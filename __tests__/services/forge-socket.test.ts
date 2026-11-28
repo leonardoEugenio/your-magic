@@ -100,6 +100,20 @@ describe("forja no servidor", () => {
     expect(view.points).toBe(0);
   });
 
+  it("@spec:AC-069 o erro da API vai junto da falha, para o toast", async () => {
+    await startServer(async () => {
+      throw new Error("Gemini respondeu 429 RESOURCE_EXHAUSTED: Quota exceeded");
+    });
+    const merlin = await redPlayer("merlin");
+
+    sendMessage(merlin, { type: "forgeWeapon", prompt: "espada" });
+
+    expect(await merlin.next("error")).toMatchObject({
+      code: "FORJA_FALHOU",
+      detail: "Gemini respondeu 429 RESOURCE_EXHAUSTED: Quota exceeded",
+    });
+  });
+
   it("@spec:AC-047 com os 9 espaços ocupados avisa 'Sem espaço livre na barra' e não chama a IA", async () => {
     const ai = aiReturning("Lança", 5);
     await startServer(ai);

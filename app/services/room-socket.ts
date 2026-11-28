@@ -71,7 +71,7 @@ export function attachRoomSocket(
       if (message.type === "forgeWeapon") {
         void cave.forgeWeapon(playerId, message.prompt).then((reply) => {
           if (!reply.ok) {
-            send(socket, { type: "error", code: reply.code, message: FORGE_ERROR_MESSAGES[reply.code] });
+            send(socket, { type: "error", code: reply.code, message: FORGE_ERROR_MESSAGES[reply.code], detail: reply.detail });
             return;
           }
           send(socket, { type: "forgeResult", slot: reply.slot, status: reply.status });

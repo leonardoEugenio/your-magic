@@ -25,6 +25,32 @@ const geminiResponseSchema = z.object({
     .min(1),
 });
 
+// Corpo de erro do Gemini: { error: { code, message, status } }.
+const geminiErrorSchema = z.object({
+  error: z.object({ message: z.string(), status: z.string().optional() }),
+});
+
+// Mensagem do erro da API para o jogador: status HTTP + status/mensagem do Gemini.
+async function apiErrorMessage(response: Response): Promise<string> {
+  const body = await response.text().catch(() => "");
+  let parsed: z.infer<typeof geminiErrorSchema> | null = null;
+  try {
+    const result = geminiErrorSchema.safeParse(JSON.parse(body));
+    if (result.success) parsed = result.data;
+  } catch {
+    parsed = null;
+  }
+  if (!parsed) return `Gemini respondeu ${response.status}${body ? `: ${body}` : ""}`;
+  const status = parsed.error.status ? ` ${parsed.error.status}` : "";
+  return `Gemini respondeu ${response.status}${status}: ${parsed.error.message}`;
+}
+
+// O motivo do tempo esgotado é um DOMException, que nem sempre é `instanceof Error`.
+function isTimeout(error: unknown): boolean {
+  const name = (error as { name?: unknown } | null)?.name;
+  return name === "TimeoutError" || name === "AbortError";
+}
+
 type GeminiOptions = {
   apiKey: string | undefined;
   model?: string;
@@ -40,9 +66,15 @@ export function createGeminiGenerator(options: GeminiOptions): WeaponGenerator {
   return async (prompt) => {
     if (!options.apiKey) throw new Error("GEMINI_API_KEY não configurada");
 
-    const response = await fetchImpl(`${GEMINI_URL}/${model}:generateContent`, {
+    const apiKey = options.apiKey;
+    // A mensagem do erro vai para a tela do jogador: a chave nunca aparece nela.
+    const fail = (message: string): never => {
+      throw new Error(message.replaceAll(apiKey, "***"));
+    };
+
+    const request = fetchImpl(`${GEMINI_URL}/${model}:generateContent`, {
       method: "POST",
-      headers: { "content-type": "application/json", "x-goog-api-key": options.apiKey },
+      headers: { "content-type": "application/json", "x-goog-api-key": apiKey },
       signal: AbortSignal.timeout(timeoutMs),
       body: JSON.stringify({
         systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
@@ -53,10 +85,22 @@ export function createGeminiGenerator(options: GeminiOptions): WeaponGenerator {
         },
       }),
     });
-    if (!response.ok) throw new Error(`Gemini respondeu ${response.status}`);
+    const response = await request.catch((error: unknown) =>
+      fail(
+        isTimeout(error)
+          ? `Gemini não respondeu em ${timeoutMs / 1000} s`
+          : `Falha de rede ao chamar o Gemini: ${error instanceof Error ? error.message : String(error)}`,
+      ),
+    );
+    if (!response.ok) fail(await apiErrorMessage(response));
 
-    const data = geminiResponseSchema.parse(await response.json());
-    return JSON.parse(data.candidates[0].content.parts[0].text) as unknown;
+    const data = geminiResponseSchema.safeParse(await response.json().catch(() => null));
+    if (!data.success) return fail("Resposta do Gemini sem conteúdo");
+    try {
+      return JSON.parse(data.data.candidates[0].content.parts[0].text) as unknown;
+    } catch {
+      return fail("Resposta do Gemini não é JSON");
+    }
   };
 }
 
@@ -67,7 +111,7 @@ export function createGeminiGenerator(options: GeminiOptions): WeaponGenerator {
 export function createFakeGenerator(delayMs = 300): WeaponGenerator {
   return async (prompt) => {
     await new Promise((resolve) => setTimeout(resolve, delayMs));
-    if (prompt.includes("falhar")) throw new Error("IA falsa falhou de propósito");
+    if (prompt.includes("falhar")) throw new Error("Gemini respondeu 400 INVALID_ARGUMENT: falha simulada pela IA falsa");
     const price = Number(prompt.match(/\d+/)?.[0] ?? 1);
     return {
       name: `Arma ${prompt}`.slice(0, 40),

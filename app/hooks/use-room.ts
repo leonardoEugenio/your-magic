@@ -23,6 +23,8 @@ export function useRoom() {
   const forgingRef = useRef(false);
   const [forging, setForging] = useState(false);
   const [forgeError, setForgeError] = useState<string | null>(null);
+  // Erro da API da IA para o toast; `id` muda a cada erro (reinicia o tempo).
+  const [apiError, setApiError] = useState<{ id: number; text: string } | null>(null);
 
   useEffect(() => {
     const socket = new WebSocket(socketUrl());
@@ -35,6 +37,8 @@ export function useRoom() {
         forgingRef.current = false;
         setForging(false);
         setForgeError(message.type === "error" ? message.message : null);
+        const detail = message.type === "error" ? message.detail : undefined;
+        if (detail) setApiError((previous) => ({ id: (previous?.id ?? 0) + 1, text: detail }));
         return;
       }
       if (message.type === "error") return setError(message.message);
@@ -69,6 +73,8 @@ export function useRoom() {
     [send],
   );
 
+  const dismissApiError = useCallback(() => setApiError(null), []);
+
   return {
     connected,
     player,
@@ -77,6 +83,8 @@ export function useRoom() {
     error,
     forging,
     forgeError,
+    apiError,
+    dismissApiError,
     join,
     chooseTeam,
     move,

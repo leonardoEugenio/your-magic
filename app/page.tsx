@@ -5,6 +5,7 @@ import { CaveHud } from "@/app/components/cave/cave-hud";
 import { CaveView } from "@/app/components/cave/cave-view";
 import { WeaponBar } from "@/app/components/cave/weapon-bar";
 import { WeaponForge } from "@/app/components/cave/weapon-forge";
+import { Toast } from "@/app/components/toast";
 import { JoinForm } from "@/app/components/room/join-form";
 import { TeamBoard } from "@/app/components/room/team-board";
 import { useMoveKeys } from "@/app/hooks/use-move-keys";
@@ -20,6 +21,8 @@ export default function Home() {
     error,
     forging,
     forgeError,
+    apiError,
+    dismissApiError,
     join,
     chooseTeam,
     move,
@@ -76,6 +79,9 @@ export default function Home() {
       </div>
       <WeaponBar view={view} />
       <WeaponForge forging={forging} error={forgeError} onForge={forgeWeapon} />
+      {apiError && (
+        <Toast key={apiError.id} title="Erro da API da IA" message={apiError.text} onClose={dismissApiError} />
+      )}
 
       {teamsOpen && (
         <div className="fixed inset-0 flex flex-col items-center justify-center gap-4 overflow-auto bg-white/95 p-6 dark:bg-black/95">

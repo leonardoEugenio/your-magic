@@ -138,3 +138,14 @@ test("@spec:AC-049 @spec:AC-050 @spec:AC-051 sem pontos a arma fica em construç
   await expect(slot(page, 2)).toHaveAttribute("data-selected", "true");
   await expect(self(page)).toHaveAttribute("data-weapon", "Arma lança 3");
 });
+
+test("@spec:AC-069 erro da API aparece num toast que fecha", async ({ browser }) => {
+  const page = await enterCave(browser);
+
+  await forge(page, "falhar de novo");
+
+  const toast = page.getByRole("alert", { name: "Erro da API da IA" });
+  await expect(toast).toContainText("Gemini respondeu 400 INVALID_ARGUMENT: falha simulada pela IA falsa");
+  await toast.getByRole("button", { name: "Fechar" }).click();
+  await expect(toast).toHaveCount(0);
+});

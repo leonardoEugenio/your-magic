@@ -36,7 +36,8 @@ export type ServerMessage =
   | { type: "room"; room: RoomSnapshot }
   | { type: "view"; view: PlayerView }
   | { type: "forgeResult"; slot: number; status: SlotStatus }
-  | { type: "error"; code: ServerErrorCode; message: string };
+  // `detail`: erro da API da IA (só em FORJA_FALHOU), mostrado num toast.
+  | { type: "error"; code: ServerErrorCode; message: string; detail?: string };
 
 export function parseClientMessage(raw: string): ClientMessage | null {
   try {

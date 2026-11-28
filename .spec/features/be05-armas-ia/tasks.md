@@ -85,3 +85,14 @@
 - Notas: Depende de T-020 e T-021. `WEAPON_AI=fake` no webServer do
   Playwright. Trocar "Pontos de construção" por "Pontos de matéria" nos testes
   e no texto das specs be02/be03.
+
+## T-025 — Toast com o erro da API da IA [pendente]
+- Refs: US-015, AC-046, AC-069
+- Arquivos: app/services/weapon-generator.ts, app/services/cave-session.ts, app/services/room-socket.ts, app/lib/room-messages.ts, app/hooks/use-room.ts, app/components/toast.tsx, app/page.tsx, __tests__/services/weapon-generator.test.ts, __tests__/services/forge-socket.test.ts, __tests__/components/toast.test.tsx, app/tests/forja.spec.ts
+- Esforço: medio
+- Notas: O gerador lança erro com o status e o `error.message` do Gemini
+  (ou a causa local). A sessão devolve esse texto em `detail` junto do
+  FORJA_FALHOU; o socket manda `{ type: "error", code, message, detail }`.
+  O cliente mostra `detail` num toast (role="alert", "Fechar", ~6 s). A IA
+  falsa simula o erro com o prompt "falhar".
+

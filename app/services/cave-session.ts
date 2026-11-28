@@ -17,7 +17,10 @@ export type CaveSessionOptions = {
   generateWeapon?: WeaponGenerator;
 };
 
-export type ForgeReply = ({ ok: true } & ForgeOutcome) | { ok: false; code: ForgeErrorCode };
+// `detail`: o erro da API da IA, para o toast do jogador (sem a chave).
+export type ForgeReply = ({ ok: true } & ForgeOutcome) | { ok: false; code: ForgeErrorCode; detail?: string };
+
+const DETAIL_MAX_LENGTH = 300;
 
 // A caverna atual e o ciclo de vida dos jogadores nela:
 // entra ao escolher time, renasce ao trocar, sai ao desconectar,
@@ -97,8 +100,9 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
         const outcome = addForgedWeapon(cave, playerId, weapon);
         return outcome ? { ok: true, ...outcome } : { ok: false, code: "SEM_ESPACO" };
       } catch (error) {
-        console.warn("Falha ao gerar arma:", error instanceof Error ? error.message : error);
-        return { ok: false, code: "FORJA_FALHOU" };
+        const detail = (error instanceof Error ? error.message : String(error)).slice(0, DETAIL_MAX_LENGTH);
+        console.warn("Falha ao gerar arma:", detail);
+        return { ok: false, code: "FORJA_FALHOU", detail };
       } finally {
         forging.delete(playerId);
       }

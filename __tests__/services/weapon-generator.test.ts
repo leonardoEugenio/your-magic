@@ -95,6 +95,46 @@ describe("gerador de armas: Gemini", () => {
   });
 });
 
+describe("gerador de armas: erro da API para o toast", () => {
+  it("@spec:AC-069 o erro carrega o status e a mensagem do Gemini, sem a chave", async () => {
+    const body = {
+      error: { code: 400, message: "API key not valid. Please pass a valid API key. (chave-secreta)", status: "INVALID_ARGUMENT" },
+    };
+    const generate = createGeminiGenerator({
+      apiKey: "chave-secreta",
+      fetch: fakeFetch(() => new Response(JSON.stringify(body), { status: 400 })),
+    });
+
+    const error = await generate("espada").catch((caught: Error) => caught);
+
+    expect(error.message).toBe("Gemini respondeu 400 INVALID_ARGUMENT: API key not valid. Please pass a valid API key. (***)");
+    expect(error.message).not.toContain("chave-secreta");
+  });
+
+  it("@spec:AC-069 causas locais viram mensagens legíveis", async () => {
+    const slow = jest.fn(
+      (url: string | URL | Request, init?: RequestInit) =>
+        new Promise<Response>((_, reject) => {
+          void url;
+          init?.signal?.addEventListener("abort", () => reject(init.signal?.reason));
+        }),
+    );
+    await expect(createGeminiGenerator({ apiKey: "k", timeoutMs: 20, fetch: slow })("x")).rejects.toThrow(
+      "Gemini não respondeu em 0.02 s",
+    );
+    await expect(
+      createGeminiGenerator({ apiKey: "k", fetch: fakeFetch(() => geminiReply("uma espada!")) })("x"),
+    ).rejects.toThrow("Resposta do Gemini não é JSON");
+    await expect(
+      createGeminiGenerator({ apiKey: "k", fetch: fakeFetch(() => new Response("{}")) })("x"),
+    ).rejects.toThrow("Resposta do Gemini sem conteúdo");
+    await expect(
+      createGeminiGenerator({ apiKey: "k", fetch: fakeFetch(() => new Response("Bad Gateway", { status: 502 })) })("x"),
+    ).rejects.toThrow("Gemini respondeu 502: Bad Gateway");
+    await expect(createGeminiGenerator({ apiKey: undefined })("x")).rejects.toThrow("GEMINI_API_KEY não configurada");
+  });
+});
+
 describe("gerador de armas: IA falsa dos testes", () => {
   it("@spec:AC-046 a IA falsa é previsível e falha quando o prompt pede", async () => {
     const generate = createFakeGenerator(0);

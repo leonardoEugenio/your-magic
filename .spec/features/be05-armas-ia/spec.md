@@ -62,6 +62,13 @@ receber uma arma de verdade na barra, para lutar do meu jeito.
 - **Quando** ele digita "wasd 2 " (letras de movimento, número e Espaço)
 - **Então** o texto aparece no campo, o boneco não anda, não bate e a seleção da barra não muda
 
+#### AC-069 — Erro da API aparece num toast
+
+- **Dado** um jogador na caverna
+- **Quando** ele pede uma arma e a API da IA responde com erro (ex.: "API key not valid", status 400)
+- **Então** aparece um toast no canto da tela com o erro da API (status e mensagem dela)
+- **E** o toast some sozinho depois de cerca de 6 s ou ao clicar em "Fechar", e a chave da API nunca aparece nele
+
 ### US-016 — Construir a arma aos poucos
 
 Como jogador sem pontos suficientes, quero que a arma fique em construção e
@@ -206,6 +213,8 @@ entender que eles constroem as armas.
 | ASM-034 | Prompt de 3 a 300 caracteres e um pedido por vez por jogador; a IA tem 20 s para responder | aberta | — |
 | ASM-035 | As armas criadas se perdem ao sair da caverna, como os pontos | aberta | — |
 | ASM-036 | Nos testes E2E a IA é um gerador falso e previsível (WEAPON_AI=fake), sem chamar o Gemini | aberta | — |
+| ASM-041 | O toast é só para erros da API da IA (falha, demora, resposta inválida, sem chave); "Sem espaço livre" e "pedido em andamento" continuam só na forja | aberta | — |
+| ASM-042 | O texto do toast é o erro devolvido pelo Gemini (status + campo error.message), ou a causa local (sem chave, demora > 20 s, resposta não-JSON), cortado em 300 caracteres | aberta | — |
 
 ## Perguntas em aberto
 
