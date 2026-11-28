@@ -19,10 +19,10 @@ separado do dano em jogador (novo).
 
 | Item | Dano em jogador | Outras mudanças |
 |---|---|---|
-| Picareta | 10 | dash de 2 células, como a Espada; continua quebrando parede num golpe |
-| Espada | 10 | dash de 2 células; continua rachando parede |
-| Arco | 33,4 | intervalo 150 ms (3 flechas matam) |
-| Pistola | 25 | 6 balas; depois de recarregar fica 200 ms sem atirar (4 tiros matam) |
+| Picareta | 10 | dash de 2 células, como a Espada; intervalo 500 ms; continua quebrando parede num golpe |
+| Espada | 10 | dash de 2 células; intervalo 400 ms; continua rachando parede |
+| Arco | 33,4 | intervalo 300 ms (3 flechas matam) |
+| Pistola | 25 | 6 balas; intervalo 500 ms; depois de recarregar fica 200 ms sem atirar (4 tiros matam) |
 | C4 | por distância | ≤1 bloco: 100 · 2 blocos: 80 · −20 por bloco até o raio; cada C4 extra na mesma célula: +1 no raio e +20 em cada anel |
 
 ## Histórias
@@ -96,12 +96,12 @@ frente, para alcançar e ferir o inimigo.
 Como jogador, quero que flechas e balas firam o inimigo, para lutar à
 distância.
 
-#### AC-160 — Arco: flecha tira 33,4 e atira a cada 150 ms
+#### AC-160 — Arco: flecha tira 33,4 e atira a cada 300 ms
 
 - **Dado** um jogador com o Arco e um inimigo com 100 de vida na mira
 - **Quando** ele dispara e a flecha chega ao inimigo
 - **Então** a flecha para no inimigo e ele fica com 66,6 de vida (a tela mostra 67)
-- **E** um novo disparo só sai 150 ms depois do anterior, e a terceira flecha que acerta faz o inimigo renascer
+- **E** um novo disparo só sai 300 ms depois do anterior, e a terceira flecha que acerta faz o inimigo renascer
 
 #### AC-161 — Pistola: 6 balas de 25 de dano
 
@@ -191,6 +191,7 @@ para sentir o golpe.
 | ASM-096 | Soco e armas da IA também ferem inimigos com o próprio `damage` (soco = 1), pelo mesmo golpe/projétil | aberta | — |
 | ASM-097 | "Perto" para tremer a tela = até 5 células do centro da explosão; partículas duram 600 ms | aberta | — |
 | ASM-098 | O golpe automático (andar contra a parede) com Espada/Picareta segue sem dash | aberta | — |
+| ASM-100 | Intervalos dobrados depois de jogar: Espada 400 ms, Picareta 500 ms, Arco 300 ms (o pedido era 150 ms), Pistola 500 ms entre balas; a trava de 200 ms da recarga não muda | confirmada | Usuário achou rápido demais e escolheu "O dobro do atual" em 2026-11-28 |
 | ASM-099 | O dash segue a direção reta (cima/baixo/esquerda/direita) mais próxima da mira, sem diagonal | invalidada | Usuário pediu dash também na diagonal em 2026-11-28: a mira escolhe entre 8 direções |
 
 ## Perguntas em aberto

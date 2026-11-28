@@ -31,8 +31,9 @@
   enquanto `now < player.reloadReadyAt`. `buildView` põe `health`/`dashes` em
   cada sprite, `weapon` (nome) em cada projétil visível e `explosions` visíveis
   (coordenadas da view). Catálogo (shop.ts): Picareta e Espada
-  `playerDamage: 10, dash: 2, max_range: 2`; Arco `playerDamage: 33.4,
-  cooldown: 150`; Pistola `playerDamage: 25, ammo_capacity: 6, reloadMs: 200`;
+  `playerDamage: 10, dash: 2, max_range: 2` (intervalo 500 / 400 ms); Arco
+  `playerDamage: 33.4, cooldown: 300`; Pistola `playerDamage: 25,
+  ammo_capacity: 6, cooldown: 500, reloadMs: 200` (ASM-100);
   C4 sem `playerDamage` (ver T-061). Descrições do catálogo atualizadas.
   Ajuste os testes antigos da loja que quebrarem só pelos números novos
   (ex.: 8 → 6 balas), sem enfraquecer o que eles provam.
