@@ -192,7 +192,7 @@ para sentir o golpe.
 | ASM-094 | Dash de Espada e Picareta: até 2 células na mira, para antes de parede/rocha/bandeira/jogador; o primeiro inimigo no caminho leva 10 de dano | confirmada | Usuário escolheu "Avança 2 células" em 2026-11-28 |
 | ASM-095 | Quebrar parede continua como na be14; o dano em jogador é um valor separado | confirmada | Usuário escolheu "Paredes como hoje" em 2026-11-28 |
 | ASM-096 | C4: dano = 100 + 20 × (C4 extras) − 20 × (distância − 1), com distância em blocos (o maior entre Δx e Δy); raio = 2 + C4 extras na mesma célula | confirmada | Usuário escolheu "−20 por bloco, +1 raio" em 2026-11-28; a fórmula de distância (Δx/Δy) é palpite |
-| ASM-097 | Sem fogo amigo: só o time adversário leva dano (o dono do C4 também não) | confirmada | Usuário escolheu "Não machuca aliado" em 2026-11-28 |
+| ASM-097 | Sem fogo amigo: só o time adversário leva dano (o dono do C4 também não — desde a be17 o dono se fere, ver ASM-118) | confirmada | Usuário escolheu "Não machuca aliado" em 2026-11-28 |
 | ASM-098 | Barra de vida no HUD de cima e sobre cada boneco visível | confirmada | Usuário escolheu "HUD + sobre os bonecos" em 2026-11-28 |
 | ASM-099 | Pistola: a recarga segue cobrando matéria e trava o disparo por 200 ms (depois mudou para 300 ms, ver ASM-105) | confirmada | Usuário escolheu "200 ms e custa matéria" em 2026-11-28 |
 | ASM-100 | Soco e armas da IA também ferem inimigos com o próprio `damage` (soco = 1), pelo mesmo golpe/projétil | aberta | — |

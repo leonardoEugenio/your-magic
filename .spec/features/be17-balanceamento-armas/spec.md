@@ -9,7 +9,7 @@ Depois de jogar a be16 (vida e combate), as armas da loja precisam de ajuste:
 a Picareta vira ferramenta de cavar (área grande, sem dash), a Espada fica
 mais certeira no combate e quebra menos parede, a Pistola vira uma arma de
 rajada (tiro automático segurando o mouse) e o Arco recarrega mais devagar.
-O C4 passa a empurrar quem sobrevive, o que permite o "pulo de C4". De carona,
+O C4 passa a ferir também quem o acionou e a empurrar quem sobrevive. De carona,
 o tiro e a explosão passam a **iluminar a caverna**: a luz da bala, da flecha
 e da explosão revela quem estiver escondido na sombra, o que dá ao tiro um
 papel de reconhecimento e ao jogador escondido um risco novo.
@@ -22,7 +22,7 @@ papel de reconhecimento e ao jogador escondido um risco novo.
 | Picareta | dash de 2; 10 de dano; quebra a parede da frente (e as vizinhas) num golpe | sem dash; 15 de dano em quem está colado à frente; quebra uma área de 4×4 paredes à frente num golpe; no máximo 4 pontos de matéria por golpe |
 | Pistola | 6 balas; 500 ms entre tiros; recarga (R) de 300 ms | 6 balas; 150 ms entre tiros; recarga (R) de 600 ms; segurar o mouse dispara sem parar |
 | Arco | 1 flecha; volta sozinha em 100 ms | 1 flecha; volta sozinha em 300 ms |
-| C4 | fere por distância | fere por distância e empurra 3 células quem sobrevive no raio (inclusive o dono e aliados) |
+| C4 | fere por distância só inimigos | fere por distância inimigos **e quem acionou**; empurra 3 células quem sobrevive no raio (inimigos, dono e aliados) |
 
 ## Histórias
 
@@ -163,10 +163,10 @@ Arco não virar metralhadora.
 - **Então** a carga fica em 0 e continua em 0 aos 299 ms
 - **E** aos 300 ms volta a 1 sozinha, cobrando 1 ponto de matéria
 
-### US-062 — C4 que empurra, ilumina e solta partículas
+### US-062 — C4 que empurra, fere quem acionou, ilumina e solta partículas
 
-Como jogador, quero que o C4 empurre quem sobrevive, ilumine onde estoura e
-solte partículas, para a explosão ter impacto (e eu poder pular com ela).
+Como jogador, quero que o C4 empurre quem sobrevive, fira quem o acionou,
+ilumine onde estoura e solte partículas, para a explosão ter impacto e risco.
 
 #### AC-201 — Quem sobrevive no raio é empurrado 3 células para longe
 
@@ -175,18 +175,19 @@ solte partículas, para a explosão ter impacto (e eu poder pular com ela).
 - **Então** o inimigo fica com 20 de vida e é empurrado 3 células para a direita (fica a 5 blocos do C4)
 - **E** um inimigo que morreu com a explosão renasce na base e não é empurrado
 
-#### AC-202 — O dono e os aliados também são empurrados, sem dano
+#### AC-202 — Quem acionou o C4 também se fere; aliados são só empurrados
 
-- **Dado** um C4 plantado, o dono a 1 bloco à esquerda dele e um aliado a 1 bloco acima, com uma parede 2 células acima do aliado
+- **Dado** um C4 plantado, o dono a 2 blocos à esquerda dele e um aliado a 1 bloco acima, com uma parede 2 células acima do aliado (os dois com 100 de vida)
 - **Quando** o dono detona
-- **Então** o dono é empurrado 3 células para a esquerda e o aliado para cima só até a célula antes da parede
-- **E** nenhum dos dois perde vida
+- **Então** o dono fica com 20 de vida (80 de dano, como um inimigo a 2 blocos) e é empurrado 3 células para a esquerda
+- **E** o aliado não perde vida e é empurrado para cima só até a célula antes da parede
 
-#### AC-203 — Em cima do C4, o empurrão segue a mira (pulo de C4)
+#### AC-203 — Dono colado ou em cima do C4 morre na explosão
 
-- **Dado** o dono parado em cima do próprio C4, mirando para baixo, com caminho livre
+- **Dado** o dono parado em cima do próprio C4 (ou a 1 bloco dele), com armas e pontos de matéria
 - **Quando** ele detona
-- **Então** ele é empurrado 3 células para baixo e continua com 100 de vida
+- **Então** ele leva 100 de dano, renasce na base com 100 de vida, mantendo armas e matéria
+- **E** não é empurrado
 
 #### AC-204 — A explosão ilumina onde estourou
 
@@ -225,6 +226,7 @@ solte partículas, para a explosão ter impacto (e eu poder pular com ela).
 | ASM-114 | A recarga da Pistola (R) continua cobrando 2 pontos de matéria, enche a carga na hora e trava o disparo por 600 ms | aberta | — |
 | ASM-115 | Empurrão do C4: direção do centro até o jogador, presa a 8 direções; quem está no centro vai na direção da mira; 3 células, parando antes de parede, rocha, bandeira ou jogador, sem passar espremido pela quina na diagonal | aberta | Quem e quanto: usuário escolheu "Todos no raio, 3 células" em 2026-11-28; falta confirmar direção e parada |
 | ASM-116 | A explosão ilumina as células a até raio + 1 do centro pelos mesmos 600 ms em que ela fica na caverna | aberta | — |
+| ASM-118 | A explosão fere quem acionou pela mesma tabela de distância dos inimigos (colado = 100, morre); aliados continuam sem dano | aberta | Usuário pediu em 2026-11-28 "a explosão deve dar dano em quem acionou"; aliados sem dano é palpite |
 | ASM-117 | Os números novos da Espada, Picareta, Pistola e Arco substituem os da be16; os critérios de aceite da be16 com números antigos (AC-174, AC-177 e AC-184) são reescritos para não mentir | aberta | — |
 
 ## Perguntas em aberto
@@ -234,4 +236,5 @@ solte partículas, para a explosão ter impacto (e eu poder pular com ela).
 | Q-049 | Quem enxerga as células iluminadas pelo tiro? | respondida | Quem tem linha de visão até elas, mesmo além do raio (2026-11-28) |
 | Q-050 | Quem o C4 empurra e quanto? | respondida | Todos no raio que sobrevivem (inimigos, aliados e o dono), 3 células (2026-11-28) |
 | Q-051 | A Picareta fere inimigos dentro da área de 4×4? | respondida | Não: só tira 15 de quem ela bate de frente; quebrar paredes não fere ninguém (2026-11-28) |
+| Q-053 | A explosão do C4 fere quem acionou? | respondida | Sim, pedido do usuário em 2026-11-28 (substitui a regra da be16, ASM-097, para o dono) |
 | Q-052 | Quantos pontos de matéria a Picareta dá quebrando 16 paredes? | respondida | No máximo 4 por golpe (2026-11-28) |
