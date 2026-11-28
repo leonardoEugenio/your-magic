@@ -145,6 +145,21 @@ describe("gerador de armas: erro da API para o toast", () => {
   });
 });
 
+describe("gerador de armas: área e munição nas instruções", () => {
+  it("@spec:AC-087 as instruções explicam raio em células (5 por 5 = raio 2) e que a explosão quebra paredes", async () => {
+    const fetch = fakeFetch(() => geminiReply("{}"));
+    await createGeminiGenerator({ apiKey: "k", fetch })("picareta que quebra 5 por 5");
+
+    const body = JSON.parse(String(fetch.mock.calls[0][1]?.body));
+    expect(body.contents[0].parts[0].text).toContain("picareta que quebra 5 por 5");
+    const rules = body.systemInstruction.parts[0].text as string;
+    expect(rules).toContain('"5 por 5" = raio 2');
+    expect(rules).toContain("impact_radius");
+    expect(rules).toContain("explosion_enabled");
+    expect(rules).toContain("ammo_capacity");
+  });
+});
+
 describe("gerador de armas: IA falsa dos testes", () => {
   it("@spec:AC-046 a IA falsa é previsível e falha quando o prompt pede", async () => {
     const generate = createFakeGenerator(0);

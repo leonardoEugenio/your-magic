@@ -115,12 +115,17 @@ describe("forja no servidor", () => {
   });
 
   it("@spec:AC-047 com os 9 espaços ocupados avisa 'Sem espaço livre na barra' e não chama a IA", async () => {
-    const ai = aiReturning("Lança", 5);
+    const ai = aiReturning("Lança", 1);
     await startServer(ai);
     const merlin = await redPlayer("merlin");
+    // Semente 42: 12 paredes seguidas acima do vermelho. Andar contra a parede
+    // quebra (golpe automático) e o passo seguinte anda até ela.
+    // 15 passos para cima = 8 paredes quebradas (a 1ª e depois uma a cada 2 passos).
+    for (let i = 0; i < 15; i++) sendMessage(merlin, { type: "move", direction: "up" });
+    await merlin.viewWhere((view) => view.points === 8);
     for (let i = 0; i < 8; i++) {
       sendMessage(merlin, { type: "forgeWeapon", prompt: `lança ${i}` });
-      await merlin.next("forgeResult");
+      expect(await merlin.next("forgeResult")).toMatchObject({ status: "pronta" });
     }
 
     sendMessage(merlin, { type: "forgeWeapon", prompt: "mais uma" });
@@ -128,6 +133,23 @@ describe("forja no servidor", () => {
     expect(await merlin.next("error")).toMatchObject({ code: "SEM_ESPACO", message: "Sem espaço livre na barra" });
     expect(ai).toHaveBeenCalledTimes(8);
   });
+
+  it("@spec:AC-053 com uma arma em construção, outra é recusada sem chamar a IA", async () => {
+    const ai = aiReturning("Lança", 5);
+    await startServer(ai);
+    const merlin = await redPlayer("merlin");
+    sendMessage(merlin, { type: "forgeWeapon", prompt: "lança" });
+    expect(await merlin.next("forgeResult")).toMatchObject({ status: "construindo" });
+
+    sendMessage(merlin, { type: "forgeWeapon", prompt: "arco" });
+
+    expect(await merlin.next("error")).toMatchObject({
+      code: "CONSTRUCAO_EM_ANDAMENTO",
+      message: "Termine a arma em construção primeiro",
+    });
+    expect(ai).toHaveBeenCalledTimes(1);
+  });
+
 
   it("@spec:AC-045 um pedido por vez: o segundo, antes da resposta, é recusado", async () => {
     let answer: (value: unknown) => void = () => {};

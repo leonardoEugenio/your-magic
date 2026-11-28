@@ -44,7 +44,7 @@
 
 ## T-031 — Servidor: relógio do jogo, recarga e recusa de nova construção [pendente]
 - Refs: US-023, US-024, US-025, US-026, AC-053, AC-074, AC-076, AC-080, AC-081, AC-087
-- Arquivos: app/services/cave-session.ts, app/services/room-socket.ts, app/services/weapon-generator.ts, __tests__/services/projectile-socket.test.ts, __tests__/services/forge-socket.test.ts
+- Arquivos: app/services/cave-session.ts, app/services/room-socket.ts, app/services/weapon-generator.ts, __tests__/services/projectile-socket.test.ts, __tests__/services/forge-socket.test.ts, __tests__/services/weapon-generator.test.ts
 - Esforço: medio
 - Notas: Depende de T-030. `step()` na sessão avança os projéteis; o socket
   chama a cada 50 ms (`setInterval`, parado quando o servidor fecha) e reenvia

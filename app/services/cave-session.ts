@@ -1,4 +1,5 @@
-import { addForgedWeapon, freeSlot, type ForgeOutcome } from "@/app/game/forge";
+import { addForgedWeapon, freeSlot, hasPendingWeapon, type ForgeOutcome } from "@/app/game/forge";
+import { reload, stepProjectiles, type ReloadResult } from "@/app/game/projectile";
 import { normalizeWeapon } from "@/app/game/weapon";
 import type { ForgeErrorCode } from "@/app/lib/room-messages";
 import { defaultWeaponGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
@@ -30,6 +31,9 @@ export type CaveSession = {
   leave(playerId: string): void;
   move(playerId: string, direction: Direction): boolean;
   attack(playerId: string): boolean;
+  reload(playerId: string): ReloadResult;
+  // Avança os projéteis até agora. Devolve true se algum mudou.
+  step(): boolean;
   selectSlot(playerId: string, slot: number): boolean;
   cycleSlot(playerId: string, delta: 1 | -1): boolean;
   forgeWeapon(playerId: string, prompt: string): Promise<ForgeReply>;
@@ -69,10 +73,18 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       return move(cave, playerId, direction, now()) !== "unknown-player";
     },
 
-    // Devolve true se o golpe saiu (no ar ou quebrando parede): o braço anima para quem vê.
+    // Devolve true se o golpe saiu (no ar, quebrando parede ou disparando): o braço anima para quem vê.
     attack(playerId) {
       const result = attack(cave, playerId, now());
-      return result === "broke" || result === "swung";
+      return result === "broke" || result === "swung" || result === "shot";
+    },
+
+    reload(playerId) {
+      return reload(cave, playerId);
+    },
+
+    step() {
+      return stepProjectiles(cave, now());
     },
 
     // Devolve true se a seleção mudou.
@@ -89,6 +101,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     async forgeWeapon(playerId, prompt) {
       const player = cave.players.get(playerId);
       if (!player) return { ok: false, code: "FORJA_FALHOU" };
+      if (hasPendingWeapon(player)) return { ok: false, code: "CONSTRUCAO_EM_ANDAMENTO" };
       if (freeSlot(player) === -1) return { ok: false, code: "SEM_ESPACO" };
       if (forging.has(playerId)) return { ok: false, code: "FORJA_OCUPADA" };
 
@@ -98,7 +111,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
         // A caverna pode ter sido refeita enquanto a IA pensava.
         if (!cave.players.has(playerId)) return { ok: false, code: "FORJA_FALHOU" };
         const outcome = addForgedWeapon(cave, playerId, weapon);
-        return outcome ? { ok: true, ...outcome } : { ok: false, code: "SEM_ESPACO" };
+        if (outcome) return { ok: true, ...outcome };
+        return { ok: false, code: hasPendingWeapon(player) ? "CONSTRUCAO_EM_ANDAMENTO" : "SEM_ESPACO" };
       } catch (error) {
         const detail = (error instanceof Error ? error.message : String(error)).slice(0, DETAIL_MAX_LENGTH);
         console.warn("Falha ao gerar arma:", detail);

@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { WebSocket, type WebSocketServer } from "ws";
 import { chooseTeam, createRoom, joinRoom, leaveRoom, ROOM_ERROR_MESSAGES, roomSnapshot, type Room } from "@/app/game/room";
 import {
+  AMMO_ERROR_MESSAGES,
   FORGE_ERROR_MESSAGES,
   parseClientMessage,
   type ClientMessage,
@@ -9,6 +10,8 @@ import {
 } from "@/app/lib/room-messages";
 import { createCaveSession, type CaveSession } from "@/app/services/cave-session";
 import type { RoomResult } from "@/app/types/room";
+
+export const TICK_MS = 50;
 
 function send(socket: WebSocket, message: ServerMessage) {
   if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
@@ -46,6 +49,13 @@ export function attachRoomSocket(
 ) {
   const sockets = new Map<string, WebSocket>();
 
+  // Relógio do jogo (be08): a cada TICK_MS os projéteis andam e quem os vê recebe a view.
+  const ticker = setInterval(() => {
+    if (cave.step()) sendViews(sockets, cave);
+  }, TICK_MS);
+  ticker.unref?.();
+  wss.on("close", () => clearInterval(ticker));
+
   wss.on("connection", (socket) => {
     const playerId = randomUUID();
     sockets.set(playerId, socket);
@@ -66,6 +76,14 @@ export function attachRoomSocket(
       }
       if (message.type === "selectSlot") {
         if (cave.selectSlot(playerId, message.slot)) sendViews(sockets, cave);
+        return;
+      }
+      if (message.type === "reload") {
+        const result = cave.reload(playerId);
+        if (result === "reloaded") sendViews(sockets, cave);
+        if (result === "no-matter") {
+          send(socket, { type: "error", code: "SEM_MATERIA", message: AMMO_ERROR_MESSAGES.SEM_MATERIA });
+        }
         return;
       }
       if (message.type === "forgeWeapon") {
