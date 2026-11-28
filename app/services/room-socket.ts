@@ -2,6 +2,7 @@ import { randomUUID } from "node:crypto";
 import { WebSocket, type WebSocketServer } from "ws";
 import { chooseTeam, createRoom, joinRoom, leaveRoom, ROOM_ERROR_MESSAGES, roomSnapshot, type Room } from "@/app/game/room";
 import { parseClientMessage, type ClientMessage, type ServerMessage } from "@/app/lib/room-messages";
+import { createCaveSession, type CaveSession } from "@/app/services/cave-session";
 import type { RoomResult } from "@/app/types/room";
 
 function send(socket: WebSocket, message: ServerMessage) {
@@ -13,6 +14,15 @@ function broadcastRoom(wss: WebSocketServer, room: Room) {
   wss.clients.forEach((client) => send(client, message));
 }
 
+// Cada jogador na caverna recebe a própria visão, já recortada pelo servidor.
+function sendViews(sockets: Map<string, WebSocket>, cave: CaveSession) {
+  for (const id of cave.playerIds()) {
+    const socket = sockets.get(id);
+    const view = cave.viewFor(id);
+    if (socket && view) send(socket, { type: "view", view });
+  }
+}
+
 function sendError(socket: WebSocket, result: Extract<RoomResult<unknown>, { ok: false }>) {
   send(socket, { type: "error", code: result.error, message: ROOM_ERROR_MESSAGES[result.error] });
 }
@@ -22,9 +32,16 @@ function applyMessage(room: Room, playerId: string, message: Exclude<ClientMessa
   return chooseTeam(room, playerId, message.team);
 }
 
-export function attachRoomSocket(wss: WebSocketServer, room: Room = createRoom()) {
+export function attachRoomSocket(
+  wss: WebSocketServer,
+  room: Room = createRoom(),
+  cave: CaveSession = createCaveSession(),
+) {
+  const sockets = new Map<string, WebSocket>();
+
   wss.on("connection", (socket) => {
     const playerId = randomUUID();
+    sockets.set(playerId, socket);
 
     socket.on("message", (data) => {
       const message = parseClientMessage(String(data));
@@ -32,19 +49,29 @@ export function attachRoomSocket(wss: WebSocketServer, room: Room = createRoom()
         send(socket, { type: "error", code: "MENSAGEM_INVALIDA", message: "Mensagem inválida" });
         return;
       }
-      if (message.type === "move") return;
+      if (message.type === "move") {
+        if (cave.move(playerId, message.direction)) sendViews(sockets, cave);
+        return;
+      }
       if (message.type === "join" && room.players.has(playerId)) return;
 
       const result = applyMessage(room, playerId, message);
       if (!result.ok) return sendError(socket, result);
       if (message.type === "join") send(socket, { type: "joined", player: result.value });
       broadcastRoom(wss, room);
+      if (result.value.team) {
+        cave.enter(playerId, result.value.username, result.value.team);
+        sendViews(sockets, cave);
+      }
     });
 
     socket.on("close", () => {
+      sockets.delete(playerId);
       if (!room.players.has(playerId)) return;
       leaveRoom(room, playerId);
+      cave.leave(playerId);
       broadcastRoom(wss, room);
+      sendViews(sockets, cave);
     });
   });
 }
