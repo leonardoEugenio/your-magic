@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
 import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
@@ -8,6 +8,7 @@ import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
 import { useCaveRenderer } from "@/app/hooks/use-cave-renderer";
 import { useExplored } from "@/app/hooks/use-explored";
+import { HOLD_REPEAT_MS } from "@/app/hooks/use-move-keys";
 import type { SelfMotion } from "@/app/lib/self-prediction";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type SpriteState } from "@/app/types/cave";
 
@@ -59,6 +60,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   // C4 explodiu perto (be16): o canvas e o quadro tremem juntos.
   const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
   const shake = shaking ? "screen-shake" : "";
+  const attackHandlers = useHeldMouseAttack(aimAngle, onAim, onAttack);
 
   return (
     <>
@@ -75,11 +77,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           const angle = angleFromCenter(event);
           if (angle !== null) onAim(angle);
         }}
-        onClick={(event) => {
-          const angle = angleFromCenter(event) ?? aimAngle;
-          onAim(angle);
-          onAttack(angle);
-        }}
+        {...attackHandlers}
         className={`absolute inset-0 m-auto ${shake}`}
         style={FRAME_STYLE}
       >
@@ -90,6 +88,56 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
       </div>
     </>
   );
+}
+
+// Segurar o botão do mouse ataca sem parar (be17): ataca ao apertar e repete
+// no mesmo ritmo do Espaço segurado, sempre com a mira atual; quem decide se
+// o golpe ou o tiro sai é o servidor. Soltar o botão ou sair da janela para.
+function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, onAttack: (angle: number) => void) {
+  const latest = useRef({ aimAngle, onAim, onAttack });
+  useLayoutEffect(() => {
+    latest.current = { aimAngle, onAim, onAttack };
+  });
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pressed = useRef(false);
+
+  const stop = () => {
+    if (timer.current) clearInterval(timer.current);
+    timer.current = null;
+  };
+
+  useEffect(() => {
+    window.addEventListener("mouseup", stop);
+    window.addEventListener("blur", stop);
+    return () => {
+      stop();
+      window.removeEventListener("mouseup", stop);
+      window.removeEventListener("blur", stop);
+    };
+  }, []);
+
+  // Aperta: ataca e começa a repetir. O click que fecha o mousedown não
+  // ataca de novo; um click sem mousedown (teclado, teste) ataca uma vez.
+  return {
+    onMouseDown(event: React.MouseEvent<HTMLElement>) {
+      if (event.button !== 0) return;
+      const angle = angleFromCenter(event) ?? latest.current.aimAngle;
+      stop();
+      pressed.current = true;
+      latest.current.onAim(angle);
+      latest.current.onAttack(angle);
+      timer.current = setInterval(() => latest.current.onAttack(latest.current.aimAngle), HOLD_REPEAT_MS);
+    },
+    onClick(event: React.MouseEvent<HTMLElement>) {
+      if (pressed.current) {
+        pressed.current = false;
+        return;
+      }
+      const angle = angleFromCenter(event) ?? latest.current.aimAngle;
+      latest.current.onAim(angle);
+      latest.current.onAttack(angle);
+    },
+  };
 }
 
 // O próprio boneco fica preso ao centro da tela; quem anda é a câmera.
