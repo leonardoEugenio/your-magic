@@ -360,6 +360,60 @@
       "primeiraVez": "2026-11-28T05:33:11.607Z",
       "ultimaVez": "2026-11-28T05:33:11.607Z",
       "gitRev": "101945c"
+    },
+    "VERIFY_FALHOU::be02-mapa-caverna::AC-009": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-009",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:38:46.677Z",
+      "ultimaVez": "2026-11-28T05:38:46.677Z",
+      "gitRev": "a58e9e1"
+    },
+    "VERIFY_OBSOLETO::be01-sala-escolha-time::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be01-sala-escolha-time",
+      "ref": "—",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:38:46.822Z",
+      "ultimaVez": "2026-11-28T05:38:46.822Z",
+      "gitRev": "a58e9e1"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be02-mapa-caverna::T-005": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be02-mapa-caverna",
+      "ref": "T-005",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:38:46.822Z",
+      "ultimaVez": "2026-11-28T05:38:46.822Z",
+      "gitRev": "a58e9e1"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be02-mapa-caverna::T-007": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be02-mapa-caverna",
+      "ref": "T-007",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:38:46.822Z",
+      "ultimaVez": "2026-11-28T05:38:46.822Z",
+      "gitRev": "a58e9e1"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be02-mapa-caverna::T-008": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be02-mapa-caverna",
+      "ref": "T-008",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:38:46.822Z",
+      "ultimaVez": "2026-11-28T05:38:46.822Z",
+      "gitRev": "a58e9e1"
+    },
+    "AC_SEM_PROVA::be02-mapa-caverna::AC-009": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-009",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:38:46.822Z",
+      "ultimaVez": "2026-11-28T05:38:46.822Z",
+      "gitRev": "a58e9e1"
     }
   }
 }

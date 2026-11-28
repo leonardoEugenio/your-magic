@@ -1,0 +1,87 @@
+{
+  "feature": "be02-mapa-caverna",
+  "timestamp": "2026-11-28T05:38:46.672Z",
+  "gitRev": "a58e9e1",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 84,
+  "results": {
+    "AC-009": {
+      "status": "fail",
+      "testName": "@spec:AC-009 escolher o time leva o jogador para a base do time @spec:AC-009 escolher o time leva o jogador para a base do time",
+      "method": "jest-json"
+    },
+    "AC-010": {
+      "status": "pass",
+      "testName": "geração do mapa @spec:AC-010 mapa 100 × 60 com borda de rocha (semente 1) @spec:AC-010 mapa 100 × 60 com borda de rocha (semente 1)",
+      "method": "jest-json"
+    },
+    "AC-011": {
+      "status": "pass",
+      "testName": "geração do mapa @spec:AC-011 células vazias fora das bases somam de 3% a 7% do mapa (semente 1) @spec:AC-011 células vazias fora das bases somam de 3% a 7% do mapa (semente 1)",
+      "method": "jest-json"
+    },
+    "AC-022": {
+      "status": "pass",
+      "testName": "sessão da caverna no servidor @spec:AC-022 trocar de time leva o jogador para a base azul e mantém os pontos @spec:AC-022 trocar de time leva o jogador para a base azul e mantém os pontos",
+      "method": "jest-json"
+    },
+    "AC-023": {
+      "status": "pass",
+      "testName": "sessão da caverna no servidor @spec:AC-023 caverna vazia ganha um mapa novo, sem as paredes quebradas antes @spec:AC-023 caverna vazia ganha um mapa novo, sem as paredes quebradas antes",
+      "method": "jest-json"
+    },
+    "AC-012": {
+      "status": "pass",
+      "testName": "regras da caverna @spec:AC-012 andar para uma célula vazia move uma célula nas quatro direções @spec:AC-012 andar para uma célula vazia move uma célula nas quatro direções",
+      "method": "jest-json"
+    },
+    "AC-013": {
+      "status": "pass",
+      "testName": "regras da caverna @spec:AC-013 andar contra parede quebra a parede, dá 1 ponto e mantém o jogador no lugar @spec:AC-013 andar contra parede quebra a parede, dá 1 ponto e mantém o jogador no lugar",
+      "method": "jest-json"
+    },
+    "AC-014": {
+      "status": "pass",
+      "testName": "regras da caverna @spec:AC-014 rocha da borda não quebra @spec:AC-014 rocha da borda não quebra",
+      "method": "jest-json"
+    },
+    "AC-015": {
+      "status": "pass",
+      "testName": "sessão da caverna no servidor @spec:AC-015 parede quebrada por um jogador vira caminho para quem também a enxerga @spec:AC-015 parede quebrada por um jogador vira caminho para quem também a enxerga",
+      "method": "jest-json"
+    },
+    "AC-016": {
+      "status": "pass",
+      "testName": "regras da caverna @spec:AC-016 segundo soco antes de 100 ms é ignorado e volta a funcionar depois @spec:AC-016 segundo soco antes de 100 ms é ignorado e volta a funcionar depois",
+      "method": "jest-json"
+    },
+    "AC-024": {
+      "status": "pass",
+      "testName": "regras da caverna @spec:AC-024 jogadores podem ocupar a mesma célula @spec:AC-024 jogadores podem ocupar a mesma célula",
+      "method": "jest-json"
+    },
+    "AC-017": {
+      "status": "pass",
+      "testName": "visão do jogador @spec:AC-017 mostra uma janela de 21 × 15 com o jogador no centro @spec:AC-017 mostra uma janela de 21 × 15 com o jogador no centro",
+      "method": "jest-json"
+    },
+    "AC-018": {
+      "status": "pass",
+      "testName": "visão do jogador @spec:AC-018 células atrás das paredes ficam escuras e as paredes aparecem @spec:AC-018 células atrás das paredes ficam escuras e as paredes aparecem",
+      "method": "jest-json"
+    },
+    "AC-019": {
+      "status": "pass",
+      "testName": "sessão da caverna no servidor @spec:AC-019 só aparecem os jogadores à vista, e se veem quando um caminho aberto os liga @spec:AC-019 só aparecem os jogadores à vista, e se veem quando um caminho aberto os liga",
+      "method": "jest-json"
+    },
+    "AC-020": {
+      "status": "pass",
+      "testName": "visão do jogador @spec:AC-020 jogador vermelho na base vê a seta apontando para a direita @spec:AC-020 jogador vermelho na base vê a seta apontando para a direita",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
