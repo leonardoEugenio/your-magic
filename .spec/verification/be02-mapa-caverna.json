@@ -1,15 +1,15 @@
 {
   "feature": "be02-mapa-caverna",
-  "timestamp": "2026-11-28T12:43:03.819Z",
-  "gitRev": "cea6090",
+  "timestamp": "2026-11-28T12:49:07.999Z",
+  "gitRev": "cb2e2a7",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 0,
-  "testsParsed": 175,
+  "testsParsed": 178,
   "results": {
     "AC-009": {
       "status": "pass",
-      "testName": "sessão da caverna no servidor @spec:AC-009 escolher o time leva o jogador para a base com a bandeira ao lado @spec:AC-009 escolher o time leva o jogador para a base com a bandeira ao lado",
+      "testName": "regras da caverna: time, passos e barra de armas @spec:AC-009 escolher o time leva o jogador para a base do time, ao lado da bandeira @spec:AC-009 escolher o time leva o jogador para a base do time, ao lado da bandeira",
       "method": "jest-json"
     },
     "AC-010": {
@@ -24,7 +24,7 @@
     },
     "AC-022": {
       "status": "pass",
-      "testName": "sessão da caverna no servidor @spec:AC-022 trocar de time leva o jogador para a base azul e mantém os pontos @spec:AC-022 trocar de time leva o jogador para a base azul e mantém os pontos",
+      "testName": "regras da caverna: time, passos e barra de armas @spec:AC-022 trocar de time leva à outra base e mantém os pontos @spec:AC-022 trocar de time leva à outra base e mantém os pontos",
       "method": "jest-json"
     },
     "AC-023": {

@@ -1,11 +1,11 @@
 {
   "feature": "be04-animacoes-boneco",
-  "timestamp": "2026-11-28T12:44:49.802Z",
-  "gitRev": "cea6090",
+  "timestamp": "2026-11-28T12:50:54.580Z",
+  "gitRev": "cb2e2a7",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 0,
-  "testsParsed": 175,
+  "testsParsed": 178,
   "results": {
     "AC-038": {
       "status": "pass",

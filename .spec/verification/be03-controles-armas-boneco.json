@@ -1,11 +1,11 @@
 {
   "feature": "be03-controles-armas-boneco",
-  "timestamp": "2026-11-28T12:43:56.468Z",
-  "gitRev": "cea6090",
+  "timestamp": "2026-11-28T12:50:01.184Z",
+  "gitRev": "cb2e2a7",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 0,
-  "testsParsed": 175,
+  "testsParsed": 178,
   "results": {
     "AC-025": {
       "status": "pass",
@@ -14,7 +14,7 @@
     },
     "AC-037": {
       "status": "pass",
-      "testName": "regras da caverna: bater com Espaço @spec:AC-037 soco no ar sai, conta o golpe, não muda o mapa nem dá ponto e respeita os 100 ms @spec:AC-037 soco no ar sai, conta o golpe, não muda o mapa nem dá ponto e respeita os 100 ms",
+      "testName": "regras da caverna: bater com Espaço @spec:AC-037 soco no ar sai, conta o golpe, não muda o mapa nem dá ponto e respeita os 200 ms @spec:AC-037 soco no ar sai, conta o golpe, não muda o mapa nem dá ponto e respeita os 200 ms",
       "method": "jest-json"
     },
     "AC-026": {
