@@ -11,6 +11,7 @@ import {
 } from "@/app/types/cave";
 import { angleForDirection, cellAt, directionForAngle, stepFrom } from "@/app/game/grid";
 import { autoHit, strike } from "@/app/game/melee";
+import { plant } from "@/app/game/charge";
 import { fire } from "@/app/game/projectile";
 import { isRanged, isReady } from "@/app/types/weapon";
 import type { Team } from "@/app/types/room";
@@ -20,7 +21,7 @@ const BASE_RADIUS = 2;
 
 export type MoveResult = "moved" | "punched" | "blocked" | "too-soon" | "unknown-player";
 // "shot": a arma de distância soltou um projétil · "no-ammo": sem munição.
-export type AttackResult = "broke" | "cracked" | "swung" | "shot" | "no-ammo" | "no-weapon" | "too-soon" | "unknown-player";
+export type AttackResult = "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "no-weapon" | "too-soon" | "unknown-player";
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
@@ -74,6 +75,8 @@ export function switchTeam(cave: Cave, id: string, team: Team): CavePlayer | und
 
 export function removePlayer(cave: Cave, id: string): void {
   cave.players.delete(id);
+  // Os C4 de quem sai somem sem explodir.
+  cave.charges = cave.charges.filter((charge) => charge.ownerId !== id);
 }
 
 // Vira o boneco para `direction` e anda se a célula à frente for caminho.
@@ -113,6 +116,12 @@ export function attack(cave: Cave, id: string, now: number, angle?: number): Att
   if (now - player.lastPunchAt < slot.weapon.cooldown) return "too-soon";
   player.aimAngle = angle ?? angleForDirection(player.facing);
   player.facing = directionForAngle(player.aimAngle);
+  if (slot.weapon.plantable) {
+    if (plant(cave, player) === "no-ammo") return "no-ammo";
+    player.lastPunchAt = now;
+    player.punches += 1;
+    return "planted";
+  }
   if (isRanged(slot.weapon) && fire(cave, player, now) === "no-ammo") return "no-ammo";
 
   player.lastPunchAt = now;

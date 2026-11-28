@@ -148,6 +148,11 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     if (x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT && rows[y][x] === "#") cracks.push({ x, y });
   }
 
+  // C4 plantados em células que o jogador enxerga.
+  const charges = cave.charges
+    .map(({ position }) => ({ x: position.x - originX, y: position.y - originY }))
+    .filter(({ x, y }) => x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT && rows[y][x] !== HIDDEN);
+
   const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
   return {
     rows,
@@ -163,5 +168,6 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     aimAngle: me.aimAngle,
     projectiles,
     cracks,
+    charges,
   };
 }
