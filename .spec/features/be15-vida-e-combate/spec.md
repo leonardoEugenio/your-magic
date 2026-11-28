@@ -21,8 +21,8 @@ separado do dano em jogador (novo).
 |---|---|---|
 | Picareta | 10 | dash de 2 células, como a Espada; intervalo 500 ms; continua quebrando parede num golpe |
 | Espada | 10 | dash de 2 células; intervalo 400 ms; continua rachando parede |
-| Arco | 33,4 | intervalo 300 ms (3 flechas matam) |
-| Pistola | 25 | 6 balas; intervalo 500 ms; depois de recarregar fica 200 ms sem atirar (4 tiros matam) |
+| Arco | 33,4 | intervalo 300 ms; 1 flecha, que volta sozinha 100 ms depois do tiro por 1 de matéria (3 flechas matam) |
+| Pistola | 25 | 6 balas; intervalo 500 ms; a recarga (R) leva 300 ms (4 tiros matam) |
 | C4 | por distância | ≤1 bloco: 100 · 2 blocos: 80 · −20 por bloco até o raio; cada C4 extra na mesma célula: +1 no raio e +20 em cada anel |
 
 ## Histórias
@@ -103,6 +103,13 @@ distância.
 - **Então** a flecha para no inimigo e ele fica com 66,6 de vida (a tela mostra 67)
 - **E** um novo disparo só sai 300 ms depois do anterior, e a terceira flecha que acerta faz o inimigo renascer
 
+#### AC-169 — Arco tem 1 flecha, que volta sozinha em 100 ms
+
+- **Dado** um jogador com o Arco recém-comprado (1 flecha) e pontos de matéria
+- **Quando** ele dispara
+- **Então** a carga fica em 0 e, 100 ms depois, volta a 1 sozinha, cobrando 1 ponto de matéria
+- **E** sem matéria a flecha não volta, e o Arco não dispara até ele recarregar
+
 #### AC-161 — Pistola: 6 balas de 25 de dano
 
 - **Dado** um jogador com a Pistola recém-comprada e um inimigo com 100 de vida na mira
@@ -110,12 +117,12 @@ distância.
 - **Então** a bala para no inimigo, que fica com 75 de vida
 - **E** a carga começa com 6 balas e cai para 5
 
-#### AC-162 — Pistola fica 200 ms sem atirar depois de recarregar
+#### AC-162 — Recarga da Pistola leva 300 ms
 
 - **Dado** um jogador com a Pistola com balas faltando e pontos de matéria para recarregar
 - **Quando** ele recarrega (tecla R) e logo em seguida dispara
 - **Então** a recarga cobra os pontos de matéria e enche a carga
-- **E** o disparo feito antes de 200 ms não sai; depois de 200 ms, sai
+- **E** o disparo feito antes de 300 ms não sai; depois de 300 ms, sai
 
 ### US-050 — C4 que fere por distância
 
@@ -187,11 +194,12 @@ para sentir o golpe.
 | ASM-092 | C4: dano = 100 + 20 × (C4 extras) − 20 × (distância − 1), com distância em blocos (o maior entre Δx e Δy); raio = 2 + C4 extras na mesma célula | confirmada | Usuário escolheu "−20 por bloco, +1 raio" em 2026-11-28; a fórmula de distância (Δx/Δy) é palpite |
 | ASM-093 | Sem fogo amigo: só o time adversário leva dano (o dono do C4 também não) | confirmada | Usuário escolheu "Não machuca aliado" em 2026-11-28 |
 | ASM-094 | Barra de vida no HUD de cima e sobre cada boneco visível | confirmada | Usuário escolheu "HUD + sobre os bonecos" em 2026-11-28 |
-| ASM-095 | Pistola: a recarga segue cobrando matéria e trava o disparo por 200 ms | confirmada | Usuário escolheu "200 ms e custa matéria" em 2026-11-28 |
+| ASM-095 | Pistola: a recarga segue cobrando matéria e trava o disparo por 200 ms (depois mudou para 300 ms, ver ASM-101) | confirmada | Usuário escolheu "200 ms e custa matéria" em 2026-11-28 |
 | ASM-096 | Soco e armas da IA também ferem inimigos com o próprio `damage` (soco = 1), pelo mesmo golpe/projétil | aberta | — |
 | ASM-097 | "Perto" para tremer a tela = até 5 células do centro da explosão; partículas duram 600 ms | aberta | — |
 | ASM-098 | O golpe automático (andar contra a parede) com Espada/Picareta segue sem dash | aberta | — |
 | ASM-100 | Intervalos dobrados depois de jogar: Espada 400 ms, Picareta 500 ms, Arco 300 ms (o pedido era 150 ms), Pistola 500 ms entre balas; a trava de 200 ms da recarga não muda | confirmada | Usuário achou rápido demais e escolheu "O dobro do atual" em 2026-11-28 |
+| ASM-101 | Arco com 1 flecha e recarga automática de 100 ms que custa 1 de matéria (sem matéria não recarrega); recarga da Pistola (R) passa de 200 para 300 ms | confirmada | Usuário pediu e escolheu "Automática, custa matéria" em 2026-11-28 |
 | ASM-099 | O dash segue a direção reta (cima/baixo/esquerda/direita) mais próxima da mira, sem diagonal | invalidada | Usuário pediu dash também na diagonal em 2026-11-28: a mira escolhe entre 8 direções |
 
 ## Perguntas em aberto

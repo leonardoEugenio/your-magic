@@ -53,13 +53,16 @@
   com `damage` (ASM-096).
 
 ## T-060 — Flechas e balas ferem; trava da recarga da pistola [em-andamento]
-- Refs: US-049, AC-156, AC-160, AC-161, AC-162
-- Arquivos: app/game/projectile.ts, app/services/cave-session.ts, __tests__/game/projectile-damage.test.ts
+- Refs: US-049, AC-156, AC-160, AC-161, AC-162, AC-169
+- Arquivos: app/game/projectile.ts, app/services/cave-session.ts, app/types/weapon.ts, app/game/shop.ts, __tests__/game/projectile-damage.test.ts
 - Esforço: medio
 - Notas: em `advance`, célula com inimigo (`enemyAt`) para o projétil e
   aplica `playerDamageOf(weapon)`; aliado é atravessado. `reload(cave, id,
   now)` passa a receber o relógio e, se a arma tem `reloadMs`, põe
   `player.reloadReadyAt = now + reloadMs`. cave-session repassa `now()`.
+  Arco (`autoReload`, ASM-101): a carga zerou no disparo → `slot.reloadAt =
+  now + reloadMs`; `stepAutoReloads` (no `step()` da sessão) e o próprio
+  `fire` terminam a recarga cobrando `ammo_cost`; sem matéria, cancela.
 
 ## T-061 — C4 fere por distância, empilha e registra a explosão [em-andamento]
 - Refs: US-050, AC-163, AC-164

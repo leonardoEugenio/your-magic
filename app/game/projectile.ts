@@ -2,7 +2,7 @@ import { breakArea } from "@/app/game/area";
 import { cellAt, directionForAngle } from "@/app/game/grid";
 import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
 import type { Cave, CavePlayer, Projectile } from "@/app/types/cave";
-import { isRanged, isReady } from "@/app/types/weapon";
+import { isRanged, isReady, type WeaponSlot } from "@/app/types/weapon";
 
 // Velocidade do projétil em células por segundo (ASM-050).
 export const PROJECTILE_MIN_SPEED = 4;
@@ -56,8 +56,11 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
 // que já aparece à frente do boneco. Quem chama confere o intervalo.
 export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
   const slot = player.slots[player.selectedSlot];
+  if (slot) finishAutoReload(player, slot, now);
   if (!slot || slot.ammo <= 0) return "no-ammo";
   slot.ammo -= 1;
+  // Arco (be15): a carga acabou, a recarga automática começa agora.
+  if (slot.ammo === 0 && slot.weapon.autoReload) slot.reloadAt = now + (slot.weapon.reloadMs ?? 0);
 
   const stepMs = stepMsFor(slot.weapon.projectile_speed);
   const projectile: Projectile = {
@@ -74,6 +77,29 @@ export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
   };
   if (advance(cave, projectile, 1)) cave.projectiles.push(projectile);
   return "shot";
+}
+
+// Recarga automática (Arco, be15): chegou a hora, paga `ammo_cost` e enche a
+// carga. Sem matéria, a recarga é cancelada e a arma fica vazia (R tenta de
+// novo). Devolve true se a carga ou a matéria mudaram.
+function finishAutoReload(player: CavePlayer, slot: WeaponSlot, now: number): boolean {
+  if (slot.reloadAt === undefined || now < slot.reloadAt) return false;
+  slot.reloadAt = undefined;
+  if (player.points < slot.weapon.ammo_cost) return false;
+  player.points -= slot.weapon.ammo_cost;
+  slot.ammo = slot.weapon.ammo_capacity;
+  return true;
+}
+
+// Termina as recargas automáticas que já deram a hora. Devolve true se alguma terminou.
+export function stepAutoReloads(cave: Cave, now: number): boolean {
+  let changed = false;
+  for (const player of cave.players.values()) {
+    for (const slot of player.slots) {
+      if (slot && finishAutoReload(player, slot, now)) changed = true;
+    }
+  }
+  return changed;
 }
 
 // Avança todos os projéteis até `now`. Devolve true se algum mudou.

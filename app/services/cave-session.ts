@@ -1,5 +1,5 @@
 import { addForgedWeapon, freeSlot, hasPendingWeapon, type ForgeOutcome } from "@/app/game/forge";
-import { reload, stepProjectiles, type ReloadResult } from "@/app/game/projectile";
+import { reload, stepAutoReloads, stepProjectiles, type ReloadResult } from "@/app/game/projectile";
 import { normalizeWeapon } from "@/app/game/weapon";
 import type { ForgeErrorCode } from "@/app/lib/room-messages";
 import { defaultWeaponGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
@@ -35,7 +35,8 @@ export type CaveSession = {
   move(playerId: string, direction: Direction): boolean;
   attack(playerId: string, angle?: number): boolean;
   reload(playerId: string): ReloadResult;
-  // Avança os projéteis e apaga explosões terminadas. Devolve true se algo mudou.
+  // Avança os projéteis, termina recargas automáticas e apaga explosões terminadas.
+  // Devolve true se algo mudou.
   step(): boolean;
   selectSlot(playerId: string, slot: number): boolean;
   cycleSlot(playerId: string, delta: 1 | -1): boolean;
@@ -93,7 +94,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     step() {
       const moved = stepProjectiles(cave, now());
       const cleared = clearOldExplosions(cave, now());
-      return moved || cleared;
+      const reloaded = stepAutoReloads(cave, now());
+      return moved || cleared || reloaded;
     },
 
     // Devolve true se a seleção mudou.

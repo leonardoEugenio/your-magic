@@ -27,18 +27,22 @@ export type WeaponSpec = { [K in WeaponFieldName]: FieldValue<(typeof WEAPON_FIE
 // `plantable` (C4 da loja, be14): Espaço planta o explosivo em vez de disparar.
 // be15 — `playerDamage`: dano em jogador (sem ele vale `damage`; o dano em
 // parede continua sendo `damage`) · `dash`: células que o boneco avança no
-// golpe · `reloadMs`: tempo sem disparar depois de recarregar.
+// golpe · `reloadMs`: tempo da recarga (sem disparar até ela terminar) ·
+// `autoReload` (Arco): a carga acabou, recarrega sozinha em `reloadMs`,
+// cobrando `ammo_cost` pontos de matéria.
 export type Weapon = WeaponSpec & {
   price: number;
   plantable?: boolean;
   playerDamage?: number;
   dash?: number;
   reloadMs?: number;
+  autoReload?: boolean;
 };
 
 // Um espaço ocupado da barra. Fica pronta quando `progress` chega a `weapon.price`.
 // `ammo`: tiros na carga (só armas de distância; corpo a corpo fica em 0).
-export type WeaponSlot = { weapon: Weapon; progress: number; ammo: number };
+// `reloadAt`: quando termina a recarga automática em andamento (Arco, be15).
+export type WeaponSlot = { weapon: Weapon; progress: number; ammo: number; reloadAt?: number };
 
 export type SlotStatus = "pronta" | "construindo";
 
