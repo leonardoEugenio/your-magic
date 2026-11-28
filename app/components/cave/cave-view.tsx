@@ -1,5 +1,6 @@
 "use client";
 
+import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type ViewChar } from "@/app/types/cave";
 
 type CaveViewProps = {
@@ -41,16 +42,8 @@ export function CaveView({ view, username }: CaveViewProps) {
               data-y={y}
               className={`flex aspect-square items-center justify-center ${CELL_CLASS[char as ViewChar] ?? CELL_CLASS[" "]}`}
             >
-              {isSelf && (
-                <span data-player="self" aria-label="Você" className="h-3/4 w-3/4 rounded-full border-2 border-white bg-amber-400" />
-              )}
-              {other && (
-                <span
-                  data-player="other"
-                  title={other.username}
-                  className={`h-3/4 w-3/4 rounded-full border-2 border-white ${other.team === "vermelho" ? "bg-red-700" : "bg-blue-700"}`}
-                />
-              )}
+              {isSelf && <PlayerSprite sprite={view.self} self />}
+              {other && <PlayerSprite sprite={other} />}
             </div>
           );
         }),
