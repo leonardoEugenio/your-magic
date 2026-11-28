@@ -1,0 +1,92 @@
+import type { Cave, CellChar, PlayerView, Position, ViewChar, VisiblePlayer } from "@/app/types/cave";
+import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
+import type { Team } from "@/app/types/room";
+
+const HIDDEN: ViewChar = " ";
+
+function cellAt(cave: Cave, x: number, y: number): CellChar | null {
+  const { width, height, cells } = cave.map;
+  if (x < 0 || y < 0 || x >= width || y >= height) return null;
+  return cells[y * width + x];
+}
+
+function blocksSight(cell: CellChar): boolean {
+  return cell === "#" || cell === "X";
+}
+
+// Células da linha reta (Bresenham) de `from` até `to`, incluindo as duas pontas.
+function lineBetween(from: Position, to: Position): Position[] {
+  const points: Position[] = [];
+  const dx = Math.abs(to.x - from.x);
+  const dy = Math.abs(to.y - from.y);
+  const stepX = from.x < to.x ? 1 : -1;
+  const stepY = from.y < to.y ? 1 : -1;
+  let error = dx - dy;
+  let x = from.x;
+  let y = from.y;
+  while (true) {
+    points.push({ x, y });
+    if (x === to.x && y === to.y) return points;
+    const doubled = 2 * error;
+    if (doubled > -dy) {
+      error -= dy;
+      x += stepX;
+    }
+    if (doubled < dx) {
+      error += dx;
+      y += stepY;
+    }
+  }
+}
+
+// Uma célula é visível se nenhuma célula intermediária da linha reta bloqueia a vista.
+// A própria célula alvo pode ser parede: é a parede que bloqueia, e ela aparece.
+function isVisible(cave: Cave, from: Position, to: Position): boolean {
+  const line = lineBetween(from, to);
+  return line.slice(1, -1).every((p) => {
+    const cell = cellAt(cave, p.x, p.y);
+    return cell !== null && !blocksSight(cell);
+  });
+}
+
+export function arrowAngle(from: Position, to: Position): number {
+  return (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
+}
+
+export function buildView(cave: Cave, playerId: string): PlayerView {
+  const me = cave.players.get(playerId);
+  if (!me) throw new Error(`Jogador ${playerId} não está na caverna`);
+
+  const originX = me.position.x - Math.floor(VIEW_WIDTH / 2);
+  const originY = me.position.y - Math.floor(VIEW_HEIGHT / 2);
+
+  const rows: string[] = [];
+  for (let row = 0; row < VIEW_HEIGHT; row++) {
+    let line = "";
+    for (let col = 0; col < VIEW_WIDTH; col++) {
+      const target = { x: originX + col, y: originY + row };
+      const cell = cellAt(cave, target.x, target.y);
+      line += cell !== null && isVisible(cave, me.position, target) ? cell : HIDDEN;
+    }
+    rows.push(line);
+  }
+
+  const players: VisiblePlayer[] = [];
+  for (const other of cave.players.values()) {
+    if (other.id === playerId) continue;
+    const x = other.position.x - originX;
+    const y = other.position.y - originY;
+    if (x < 0 || y < 0 || x >= VIEW_WIDTH || y >= VIEW_HEIGHT) continue;
+    if (rows[y][x] === HIDDEN) continue;
+    players.push({ username: other.username, team: other.team, x, y });
+  }
+
+  const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
+  return {
+    rows,
+    players,
+    points: me.points,
+    team: me.team,
+    arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
+  };
+}
