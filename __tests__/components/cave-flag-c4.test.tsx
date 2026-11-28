@@ -23,10 +23,11 @@ const withChars = (y: number, text: string) => rows.map((row, i) => (i === y ? t
 describe("bandeira e C4 desenhados", () => {
   it("@spec:AC-148 bandeira vermelha e azul sobre o chão, na janela", () => {
     const { container } = render(<CaveView view={viewWith(withChars(1, "rb"))} username="robin" />);
-    expect(container.querySelector('[data-x="0"][data-y="1"] [data-part="floor"]')).toBeInTheDocument();
-    expect(container.querySelector('[data-x="0"][data-y="1"] [data-flag="vermelho"]')).toBeInTheDocument();
-    expect(container.querySelector('[data-x="1"][data-y="1"] [data-flag="azul"]')).toBeInTheDocument();
-    expect(container.querySelectorAll('[data-cell="."] [data-flag]')).toHaveLength(0);
+    // A grade diz o que o PixiJS pinta em cada célula (a mesma tilePropsAt).
+    expect(container.querySelector('[data-x="0"][data-y="1"]')).toHaveAttribute("data-tile", "floor");
+    expect(container.querySelector('[data-x="0"][data-y="1"]')).toHaveAttribute("data-flag", "vermelho");
+    expect(container.querySelector('[data-x="1"][data-y="1"]')).toHaveAttribute("data-flag", "azul");
+    expect(container.querySelectorAll('[data-cell="."][data-flag]')).toHaveLength(0);
   });
 
   it("@spec:AC-148 bandeira em célula só explorada (memória) continua desenhada", () => {
@@ -37,7 +38,8 @@ describe("bandeira e C4 desenhados", () => {
 
   it("@spec:AC-145 C4 plantado visível aparece desenhado na célula", () => {
     const { container } = render(<CaveView view={viewWith(rows, [{ x: 4, y: 3 }])} username="robin" />);
-    expect(container.querySelectorAll("[data-c4]")).toHaveLength(1);
-    expect(container.querySelector('[data-x="4"][data-y="3"] [data-c4]')).toBeInTheDocument();
+    expect(container.querySelectorAll("svg[data-c4]")).toHaveLength(1);
+    expect(container.querySelector('[data-at="4,3"] svg[data-c4]')).toBeInTheDocument();
+    expect(container.querySelector('[data-x="4"][data-y="3"]')).toHaveAttribute("data-charge", "true");
   });
 });

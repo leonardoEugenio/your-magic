@@ -44,6 +44,8 @@ function Game({ view }: { view: PlayerView }) {
 }
 
 const shadowButton = () => screen.getByRole("button", { name: /sombra/i });
+// Desde a be15 a sombra é pintada pelo PixiJS; a janela diz se ela está ligada.
+const shadowState = (container: HTMLElement) => container.querySelector("[data-cave-frame]")!.getAttribute("data-shadow");
 
 describe("be13 — sombra liga/desliga", () => {
   it("@spec:AC-132 o botão Sombra do HUD de cima desliga a sombra e as células lembradas ficam com brilho pleno", () => {
@@ -52,15 +54,13 @@ describe("be13 — sombra liga/desliga", () => {
     for (let step = 1; step <= 20; step++) rerender(<Game view={viewAt(step, step)} />);
     expect(container.querySelector("[data-hud='top']")).toContainElement(shadowButton());
     expect(shadowButton()).toHaveAttribute("aria-pressed", "true");
-    expect(container.querySelector("[data-light-layer]")).toBeInTheDocument();
+    expect(shadowState(container)).toBe("on");
 
     fireEvent.click(shadowButton());
 
+    // Sem sombra, a cena do PixiJS esconde toda a escuridão (luz e penumbra da memória).
     expect(shadowButton()).toHaveAttribute("aria-pressed", "false");
-    expect(container.querySelector("[data-light-layer]")).not.toBeInTheDocument();
-    const memory = container.querySelectorAll<HTMLElement>("[data-memory-cell]");
-    expect(memory.length).toBeGreaterThan(0);
-    memory.forEach((cell) => expect(cell.style.opacity).toBe("1"));
+    expect(shadowState(container)).toBe("off");
   });
 
   it("@spec:AC-133 clicar de novo religa a sombra e o botão não fica com o foco", () => {
@@ -70,7 +70,7 @@ describe("be13 — sombra liga/desliga", () => {
     fireEvent.click(shadowButton());
 
     expect(shadowButton()).toHaveAttribute("aria-pressed", "true");
-    expect(container.querySelector("[data-light-layer]")).toBeInTheDocument();
+    expect(shadowState(container)).toBe("on");
     expect(shadowButton()).not.toHaveFocus();
   });
 
@@ -81,7 +81,7 @@ describe("be13 — sombra liga/desliga", () => {
 
     const reloaded = render(<Game view={viewAt(0, 0)} />);
     expect(shadowButton()).toHaveAttribute("aria-pressed", "false");
-    expect(reloaded.container.querySelector("[data-light-layer]")).not.toBeInTheDocument();
+    expect(shadowState(reloaded.container)).toBe("off");
   });
 
   it("@spec:AC-135 com a sombra desligada, o que o servidor não mandou continua preto, sem bloco nem jogador", () => {
@@ -91,10 +91,9 @@ describe("be13 — sombra liga/desliga", () => {
 
     const unknown = container.querySelectorAll('[data-vis="desconhecido"]');
     expect(unknown.length).toBeGreaterThan(0);
-    unknown.forEach((cell) => {
-      expect(cell.querySelector("[data-tile]")).not.toBeInTheDocument();
-      expect(cell.querySelector("[data-player]")).not.toBeInTheDocument();
-    });
-    expect(container.querySelectorAll('[data-vis="visivel"] [data-tile]').length).toBeGreaterThan(0);
+    // Célula desconhecida não tem bloco a pintar (a textura fica transparente, preta).
+    unknown.forEach((cell) => expect(cell).not.toHaveAttribute("data-tile"));
+    expect(container.querySelectorAll("[data-sprite-of]")).toHaveLength(0);
+    expect(container.querySelectorAll('[data-vis="visivel"][data-tile]').length).toBeGreaterThan(0);
   });
 });

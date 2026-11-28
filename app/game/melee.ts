@@ -99,6 +99,8 @@ function dashStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: numbe
   for (let moved = 0; moved < (weapon.dash ?? 0) && canDashTo(cave, player.position, step); moved++) {
     player.position = { x: player.position.x + step.x, y: player.position.y + step.y };
   }
+  // Movimento livre (be15-canvas-fluido): o dash termina no centro da célula.
+  player.exact = { ...player.position };
   player.dashes += 1;
 
   const ahead = { x: player.position.x + step.x, y: player.position.y + step.y };

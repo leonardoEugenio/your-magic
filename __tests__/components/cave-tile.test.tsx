@@ -64,8 +64,9 @@ describe("tile da caverna", () => {
     const rows = Array.from({ length: VIEW_HEIGHT }, () => "#".repeat(VIEW_WIDTH));
     const view = { ...emptyView(), rows, cracks: [{ x: 3, y: 2 }] };
     const { container } = render(<CaveView view={view} username="robin" />);
-    expect(container.querySelector('[data-x="3"][data-y="2"] [data-part="cracks"]')).toBeInTheDocument();
-    expect(container.querySelectorAll('[data-cell] [data-part="cracks"]')).toHaveLength(1);
+    // A grade diz o que o PixiJS pinta: a mesma tilePropsAt alimenta os dois.
+    expect(container.querySelector('[data-x="3"][data-y="2"]')).toHaveAttribute("data-cracked", "true");
+    expect(container.querySelectorAll('[data-cell][data-cracked]')).toHaveLength(1);
   });
 });
 

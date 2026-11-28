@@ -1,8 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { createSelfMotion, predictStep, reconcile, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
+import { createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
 import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
-import type { Direction, PlayerView } from "@/app/types/cave";
+import type { PlayerView } from "@/app/types/cave";
 import type { Player, RoomSnapshot, Team } from "@/app/types/room";
 import type { ShopItemId } from "@/app/types/shop";
 import type { SlotView } from "@/app/types/weapon";
@@ -17,6 +19,11 @@ function socketUrl(): string {
 export function useRoom() {
   const socketRef = useRef<WebSocket | null>(null);
   const pointerAimActive = useRef(false);
+  // A mira já foi decidida aqui (mouse ou passo): a do servidor não a sobrescreve mais.
+  const aimDecided = useRef(false);
+  // Previsão do próprio boneco (be15) e a última view, para a colisão prevista.
+  const [selfMotion] = useState<SelfMotion>(createSelfMotion);
+  const viewRef = useRef<PlayerView | null>(null);
   const aimAngleRef = useRef(0);
   const [connected, setConnected] = useState(false);
   const [player, setPlayer] = useState<Player | null>(null);
@@ -54,11 +61,23 @@ export function useRoom() {
       if (message.type === "error") return setError(message.message);
       setError(null);
       if (message.type === "joined") setPlayer(message.player);
-      if (message.type === "view") setView(message.view);
+      if (message.type === "view") {
+        viewRef.current = message.view;
+        reconcile(selfMotion, message.view, performance.now());
+        setView(message.view);
+        // Antes de mirar ou andar, a mira (e o rosto) é a que o servidor conhece:
+        // nasce olhando para o lado do time, como antes (be15). Depois, só a
+        // daqui vale — uma view atrasada não pode desfazer a mira recém-virada.
+        const serverLook = message.view.self.lookAngle;
+        if (!aimDecided.current && serverLook !== undefined) {
+          aimAngleRef.current = serverLook;
+          setAimAngle(serverLook);
+        }
+      }
       if (message.type === "room") setRoom(message.room);
     };
     return () => socket.close();
-  }, []);
+  }, [selfMotion]);
 
   const send = useCallback((message: ClientMessage) => {
     socketRef.current?.send(JSON.stringify(message));
@@ -70,22 +89,39 @@ export function useRoom() {
   }, [send]);
   const chooseTeam = useCallback((team: Team) => send({ type: "chooseTeam", team }), [send]);
 
-  const setAim = useCallback((angle: number) => {
-    pointerAimActive.current = true;
-    aimAngleRef.current = angle;
-    setAimAngle(angle);
-  }, []);
-
-  const move = useCallback((direction: Direction) => {
-    if (!pointerAimActive.current) {
-      const angle = direction === "right" ? 0 : direction === "down" ? 90 : direction === "left" ? 180 : -90;
-      aimAngleRef.current = angle;
-      setAimAngle(angle);
-    }
-    send({ type: "move", direction });
+  // A mira também vai ao servidor (be15), limitada, para os outros verem o rosto virar.
+  const aimThrottle = useRef<AimThrottle | null>(null);
+  useEffect(() => {
+    const throttle = createAimThrottle((angle) => send({ type: "aim", angle }));
+    aimThrottle.current = throttle;
+    return () => throttle.dispose();
   }, [send]);
 
-  const attack = useCallback((angle = aimAngleRef.current) => send({ type: "attack", angle }), [send]);
+  const setAim = useCallback((angle: number) => {
+    pointerAimActive.current = true;
+    aimDecided.current = true;
+    aimAngleRef.current = angle;
+    setAimAngle(angle);
+    aimThrottle.current?.aim(angle);
+  }, []);
+
+  // Um passo de movimento livre (be15): anda na hora aqui (previsão) e pede ao servidor.
+  const move = useCallback((dx: number, dy: number) => {
+    if (!pointerAimActive.current) {
+      aimDecided.current = true;
+      const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
+      aimAngleRef.current = angle;
+      setAimAngle(angle);
+      aimThrottle.current?.aim(angle);
+    }
+    if (!viewRef.current) return;
+    send({ type: "move", dx, dy, seq: predictStep(selfMotion, dx, dy, viewSolid(viewRef.current), performance.now()) });
+  }, [send, selfMotion]);
+
+  const attack = useCallback((angle = aimAngleRef.current) => {
+    aimThrottle.current?.sentWith(angle);
+    send({ type: "attack", angle });
+  }, [send]);
   const selectSlot = useCallback((slot: number) => send({ type: "selectSlot", slot }), [send]);
   const cycleSlot = useCallback((delta: 1 | -1) => send({ type: "cycleSlot", delta }), [send]);
   const reload = useCallback(() => send({ type: "reload" }), [send]);
@@ -114,6 +150,7 @@ export function useRoom() {
   const dismissApiError = useCallback(() => setApiError(null), []);
 
   return {
+    selfMotion,
     connected,
     player,
     room,

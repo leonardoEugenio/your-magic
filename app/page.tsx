@@ -21,7 +21,14 @@ import type { Team } from "@/app/types/room";
 const FORGE_ENABLED = isForgeEnabled(process.env.NEXT_PUBLIC_WEAPON_FORGE);
 
 export default function Home() {
+  // Baixa o PixiJS já na tela de entrada (be15): ao entrar na caverna ele está
+  // pronto, sem engasgo no primeiro passo.
+  useEffect(() => {
+    void import("pixi.js");
+  }, []);
+
   const {
+    selfMotion,
     connected,
     player,
     room,
@@ -120,7 +127,7 @@ export default function Home() {
             {error}
           </p>
         )}
-        <CaveView view={view} username={player.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} />
+        <CaveView view={view} username={player.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} />
         {revealed && <ForgeReveal key={revealed.id} slot={revealed.slot} onClose={dismissReveal} />}
       </div>
       <footer

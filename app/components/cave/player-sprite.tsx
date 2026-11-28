@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { DashEffect } from "@/app/components/cave/dash-effect";
 import { HealthBar } from "@/app/components/cave/health-bar";
 import { SpriteFace } from "@/app/components/cave/sprite-face";
+import { directionForAngle } from "@/app/game/grid";
 import { WeaponGlyph } from "@/app/components/cave/weapon-glyph";
 import type { Direction, SpriteState } from "@/app/types/cave";
 import type { WeaponType } from "@/app/types/weapon";
@@ -75,9 +76,16 @@ function WeaponArm({ handX, facing, weapon, weaponType, shooting }: WeaponArmPro
 
 const FACING_ANGLE: Record<Direction, number> = { right: 0, down: 90, left: 180, up: -90 };
 
-type SpriteProps = { sprite: SpriteState; self?: boolean };
+// `lookAngle`: mira de quem desenha o próprio boneco (mais rápida que a do servidor).
+type SpriteProps = { sprite: SpriteState; self?: boolean; lookAngle?: number };
 
-export function PlayerSprite({ sprite, self = false }: SpriteProps) {
+// Para onde o rosto olha (be15): a direção mais próxima da mira. Sem mira, a
+// direção do passo, como antes.
+export function lookDirection(sprite: SpriteState, lookAngle = sprite.lookAngle): Direction {
+  return lookAngle === undefined ? sprite.facing : directionForAngle(lookAngle);
+}
+
+export function PlayerSprite({ sprite, self = false, lookAngle }: SpriteProps) {
   const walking = useFlash(sprite.steps, WALK_MS);
   const punching = useFlash(sprite.punches, PUNCH_MS);
   const forging = useFlash(sprite.forges, FORGE_MS);
@@ -90,8 +98,11 @@ export function PlayerSprite({ sprite, self = false }: SpriteProps) {
 
   // As pernas trocam de lugar a cada passo e, andando, alternam em ciclo (CSS).
   const legsSwapped = sprite.steps % 2 === 1;
+  // Rosto, faixa e braço olham para a mira; as pernas seguem o passo, então
+  // dá para andar "de costas" (be15).
+  const look = lookDirection(sprite, lookAngle);
   // A mão da arma é a do lado para onde olha; para cima ou baixo, a da direita.
-  const handX = sprite.facing === "left" ? 2.5 : 17.5;
+  const handX = look === "left" ? 2.5 : 17.5;
   const bandColor = sprite.team === "vermelho" ? "#dc2626" : "#2563eb";
 
   return (
@@ -99,6 +110,7 @@ export function PlayerSprite({ sprite, self = false }: SpriteProps) {
       className={`sprite relative flex h-full w-full items-center justify-center ${walking ? "sprite-walking" : ""} ${punching ? "sprite-punching" : ""} ${forging ? "sprite-forging" : ""} ${dashing ? "sprite-dashing" : ""}`}
       data-player={self ? "self" : "other"}
       data-facing={sprite.facing}
+      data-look={look}
       data-pose={pose}
       data-weapon={sprite.weapon ?? ""}
       data-weapon-type={sprite.weaponType ?? ""}
@@ -119,14 +131,14 @@ export function PlayerSprite({ sprite, self = false }: SpriteProps) {
         <rect data-part="leg" className="sprite-leg-b" x={11} y={legsSwapped ? 15 : 17} width={4} height={3} fill={INK} />
         <g data-part="torso" className="sprite-torso">
           <rect data-part="body" x={4} y={4} width={12} height={12} fill="#fde68a" stroke={INK} strokeWidth={1} />
-          <rect data-part="band" x={4} y={4} width={12} height={sprite.facing === "up" ? 4 : 3} fill={bandColor} />
-          <SpriteFace facing={sprite.facing} />
-          <rect data-part="arm" x={sprite.facing === "left" ? 16 : 1} y={9} width={3} height={4} fill={SKIN} />
+          <rect data-part="band" x={4} y={4} width={12} height={look === "up" ? 4 : 3} fill={bandColor} />
+          <SpriteFace facing={look} />
+          <rect data-part="arm" x={look === "left" ? 16 : 1} y={9} width={3} height={4} fill={SKIN} />
 {/* key = nº de golpes: cada golpe recomeça a animação, mesmo segurando Espaço */}
           <WeaponArm
             key={sprite.punches}
             handX={handX}
-            facing={sprite.facing}
+            facing={look}
             weapon={sprite.weapon}
             weaponType={sprite.weaponType}
             shooting={shooting}
