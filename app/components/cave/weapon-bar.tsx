@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { WeaponGlyph } from "@/app/components/cave/weapon-glyph";
 import type { PlayerView } from "@/app/types/cave";
 import type { SlotView, WeaponType } from "@/app/types/weapon";
 
@@ -26,10 +27,10 @@ function SlotProgress({ slot }: { slot: SlotView }) {
       aria-valuemin={0}
       aria-valuemax={slot.price}
       aria-valuenow={slot.progress}
-      className="relative block h-3 w-full overflow-hidden rounded bg-neutral-300 text-[9px] leading-3"
+      className="relative block h-3 w-full overflow-hidden bg-[#2a1f36] text-[9px] leading-3"
     >
-      <span className="absolute inset-y-0 left-0 bg-purple-600" style={{ width: `${percent}%` }} />
-      <span className="relative block text-center font-semibold text-black">
+      <span className="absolute inset-y-0 left-0 bg-[#a855f7]" style={{ width: `${percent}%` }} />
+      <span className="relative block text-center font-semibold text-white">
         {slot.progress}/{slot.price}
       </span>
     </span>
@@ -41,13 +42,32 @@ function SlotDetails({ slot, id }: { slot: SlotView; id: string }) {
     <span
       id={id}
       role="tooltip"
-      className="absolute bottom-full left-1/2 z-20 mb-1 w-48 -translate-x-1/2 rounded bg-neutral-900 p-2 text-left text-xs text-white shadow"
+      className="absolute bottom-full left-1/2 z-20 mb-1 w-48 -translate-x-1/2 border-2 border-[#6b4f8a] bg-[#1a1025] p-2 text-left text-xs text-white shadow"
     >
       <strong className="block">{slot.name}</strong>
       {slot.description && <span className="block">{slot.description}</span>}
       <span className="block">Tipo: {WEAPON_TYPE_LABEL[slot.weaponType]}</span>
       <span className="block">Preço: {slot.price} pontos de matéria</span>
     </span>
+  );
+}
+
+// Ícone de "+" do espaço vazio, em pixel art (cada quadrado é um pixel do viewBox 7 × 7).
+function EmptySlotIcon() {
+  return (
+    <svg data-icon="plus" viewBox="0 0 7 7" shapeRendering="crispEdges" aria-hidden="true" className="h-5 w-5">
+      <rect x={3} y={1} width={1} height={5} fill="#6b4f8a" />
+      <rect x={1} y={3} width={5} height={1} fill="#6b4f8a" />
+    </svg>
+  );
+}
+
+// Ícone da arma no espaço: o mesmo desenho que o boneco segura.
+function SlotIcon({ slot, weapon }: { slot: SlotView | null; weapon: string }) {
+  return (
+    <svg data-icon="weapon" viewBox="0 0 20 20" shapeRendering="crispEdges" aria-hidden="true" className="h-6 w-6">
+      <WeaponGlyph handX={10} weapon={weapon} weaponType={slot?.weaponType ?? "corpo_a_corpo"} />
+    </svg>
   );
 }
 
@@ -65,7 +85,10 @@ function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps
   // Mouse por cima ou foco do teclado abrem os detalhes.
   const show = () => slot && onOpen(true);
   const hide = () => onOpen(false);
-  const tone = selected ? "border-amber-400 bg-amber-100 text-black" : "border-neutral-500 bg-neutral-100 text-neutral-700";
+  // Paleta da caverna: dourado no selecionado, pedra roxa nos demais.
+  const tone = selected
+    ? "border-[#fbbf24] bg-[#3b2a4f] text-[#fbbf24] shadow-[0_0_0_2px_#1a1025,0_0_8px_#fbbf24]"
+    : "border-[#6b4f8a] bg-[#1c1326] text-[#c4b5fd]";
   // Atributos que os testes E2E usam para achar o espaço e o estado dele.
   const data = {
     "data-slot": index + 1,
@@ -82,10 +105,11 @@ function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps
       onMouseLeave={hide}
       onFocus={show}
       onBlur={hide}
-      className={`relative flex h-14 w-14 shrink-0 flex-col items-center justify-between rounded border-2 p-1 text-xs ${tone}`}
+      className={`relative flex h-16 w-14 shrink-0 flex-col items-center justify-between border-4 p-1 text-xs ${tone}`}
     >
       <span className="self-start font-bold">{index + 1}</span>
-      <span className="w-full truncate text-center">{weapon}</span>
+      {weapon ? <SlotIcon slot={slot} weapon={weapon} /> : <EmptySlotIcon />}
+      {weapon && <span className="w-full truncate text-center">{weapon}</span>}
       {slot?.status === "construindo" && <SlotProgress slot={slot} />}
       {slot?.status === "pronta" && slot.ammo !== null && (
         <span data-ammo className="text-[9px] font-semibold leading-3">{slot.ammo}/{slot.ammoCapacity}</span>

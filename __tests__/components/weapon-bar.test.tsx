@@ -93,4 +93,28 @@ describe("barra de armas", () => {
     expect(progress).toHaveTextContent("2/5");
     expect(slot).toHaveAttribute("data-status", "construindo");
   });
+
+  it("@spec:AC-088 mostra 9 espaços numerados: dourado e nome no selecionado, + nos vazios", () => {
+    const { rerender } = render(<WeaponBar view={viewWith(null)} />);
+    const slots = within(screen.getByRole("list", { name: "Barra de armas" })).getAllByRole("listitem");
+    expect(slots).toHaveLength(9);
+    slots.forEach((slot, i) => expect(slot).toHaveTextContent(String(i + 1)));
+
+    expect(slots[0]).toHaveAttribute("data-selected", "true");
+    expect(slots[0]).toHaveClass("border-[#fbbf24]");
+    expect(slots[0]).toHaveTextContent("soco");
+    expect(slots[0].querySelector("[data-icon='weapon']")).toBeInTheDocument();
+    for (const empty of slots.slice(1)) {
+      expect(empty.querySelector("[data-icon='plus']")).toBeInTheDocument();
+      expect(empty).not.toHaveClass("border-[#fbbf24]");
+    }
+
+    // Apertar 2 muda selectedSlot na view: o destaque dourado acompanha.
+    rerender(<WeaponBar view={{ ...viewWith(null), selectedSlot: 1 }} />);
+    const after = within(screen.getByRole("list", { name: "Barra de armas" })).getAllByRole("listitem");
+    expect(after[1]).toHaveAttribute("data-selected", "true");
+    expect(after[1]).toHaveClass("border-[#fbbf24]");
+    expect(after[0]).toHaveAttribute("data-selected", "false");
+    expect(after[0]).not.toHaveClass("border-[#fbbf24]");
+  });
 });
