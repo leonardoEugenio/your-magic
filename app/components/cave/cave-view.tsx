@@ -1,6 +1,6 @@
 "use client";
 
-import type { CSSProperties } from "react";
+import { memo, type CSSProperties } from "react";
 import { CaveTile, type TileKind } from "@/app/components/cave/cave-tile";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
@@ -56,6 +56,11 @@ function knowledge(view: PlayerView, explored: Explored) {
   return { known, visibility };
 }
 
+// Cada bloco só é desenhado de novo quando o que ele mostra muda (tipo, lugar no
+// mapa, bordas, rachadura): mexer a mira ou outro jogador andando não redesenha
+// a caverna, que pode ter milhares de blocos lembrados.
+const MemoCaveTile = memo(CaveTile);
+
 // Desenho da célula (x, y) do mapa, com bordas e sombras que dependem dos vizinhos.
 type TileProps = { at: Position; known: (x: number, y: number) => CellChar | undefined; cracked?: boolean };
 
@@ -66,7 +71,7 @@ function Tile({ at, known, cracked = false }: TileProps) {
   const below = known(at.x, at.y + 1);
   const stone = kind !== "floor";
   return (
-    <CaveTile
+    <MemoCaveTile
       kind={kind}
       x={at.x}
       y={at.y}
@@ -79,41 +84,7 @@ function Tile({ at, known, cracked = false }: TileProps) {
 }
 
 export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {} }: CaveViewProps) {
-  const others = view.players.filter((visible) => visible.username !== username);
   const { gridRef, breaking } = useCaveMotion(view);
-  const cracked = new Set(view.cracks.map((crack) => `${crack.x}-${crack.y}`));
-  const explored = useExplored(view);
-  const { known, visibility } = knowledge(view, explored);
-  const { origin } = view;
-
-  // Escuridão (0 = clara, 1 = preta) de cada célula, relativa à janela.
-  function darkness(x: number, y: number): number {
-    const state = visibility(origin.x + x, origin.y + y);
-    if (state === "visivel") return 1 - lightLevel(x - CENTER_X, y - CENTER_Y);
-    return state === "explorado" ? 1 - PENUMBRA : 1;
-  }
-
-  const insideWindow = (x: number, y: number) => x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT;
-  const nearWindow = (x: number, y: number) =>
-    x >= -LIGHT_MARGIN && y >= -LIGHT_MARGIN && x < VIEW_WIDTH + LIGHT_MARGIN && y < VIEW_HEIGHT + LIGHT_MARGIN;
-
-  // Células lembradas fora da janela: a caverna continua até as bordas da tela.
-  const memory = [...explored.keys()].flatMap((key) => {
-    const [mapX, mapY] = key.split(",").map(Number);
-    const x = mapX - origin.x;
-    const y = mapY - origin.y;
-    if (insideWindow(x, y)) return [];
-    if (Math.abs(x - CENTER_X) > CENTER_X + MEMORY_MARGIN_X || Math.abs(y - CENTER_Y) > CENTER_Y + MEMORY_MARGIN_Y) return [];
-    return [{ key, x, y, at: { x: mapX, y: mapY } }];
-  });
-
-  const shadows: { x: number; y: number; alpha: number }[] = [];
-  for (let y = -LIGHT_MARGIN; y < VIEW_HEIGHT + LIGHT_MARGIN; y++) {
-    for (let x = -LIGHT_MARGIN; x < VIEW_WIDTH + LIGHT_MARGIN; x++) {
-      const alpha = darkness(x, y);
-      if (alpha > 0) shadows.push({ x, y, alpha });
-    }
-  }
 
   return (
     // A janela 21 × 15 cabe inteira na área do jogo, centralizada e com
@@ -150,19 +121,74 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
       }
     >
       {/* O "mundo" desliza inteiro a cada passo: memória, janela e luz juntas. */}
-      <div ref={gridRef} data-cave-world className="relative h-full w-full">
-        <svg
-          data-aim-reticle
-          aria-hidden="true"
-          className="pointer-events-none absolute z-20 overflow-visible"
-          viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
-          style={{ width: "100%", height: "100%" }}
-        >
-          <circle cx={CENTER_X + 0.5} cy={CENTER_Y + 0.5} r={1.12} fill="none" stroke="#42b9ff" strokeWidth={0.13} strokeDasharray="0.65 0.2" />
-          <g transform={`translate(${CENTER_X + 0.5} ${CENTER_Y + 0.5}) rotate(${aimAngle})`}>
-            <line x1="0.45" y1="0" x2="1.45" y2="0" stroke="#42b9ff" strokeWidth={0.16} strokeLinecap="round" />
-          </g>
-        </svg>
+      <div ref={gridRef} data-cave-world className="relative h-full w-full will-change-transform">
+        <AimReticle angle={aimAngle} />
+        <CaveLayers view={view} username={username} breaking={breaking} />
+      </div>
+    </div>
+  );
+}
+
+// A mira muda a cada movimento do mouse: fica separada para não redesenhar a caverna.
+function AimReticle({ angle }: { angle: number }) {
+  return (
+    <svg
+      data-aim-reticle
+      aria-hidden="true"
+      className="pointer-events-none absolute z-20 overflow-visible"
+      viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
+      style={{ width: "100%", height: "100%" }}
+    >
+      <circle cx={CENTER_X + 0.5} cy={CENTER_Y + 0.5} r={1.12} fill="none" stroke="#42b9ff" strokeWidth={0.13} strokeDasharray="0.65 0.2" />
+      <g transform={`translate(${CENTER_X + 0.5} ${CENTER_Y + 0.5}) rotate(${angle})`}>
+        <line x1="0.45" y1="0" x2="1.45" y2="0" stroke="#42b9ff" strokeWidth={0.16} strokeLinecap="round" />
+      </g>
+    </svg>
+  );
+}
+
+type CaveLayersProps = { view: PlayerView; username: string; breaking: readonly string[] };
+
+// Memória, janela de visão e luz. Só é desenhada de novo quando chega outra view.
+const CaveLayers = memo(function CaveLayers({ view, username, breaking: breakingList }: CaveLayersProps) {
+  const others = view.players.filter((visible) => visible.username !== username);
+  const breaking = new Set(breakingList);
+  const cracked = new Set(view.cracks.map((crack) => `${crack.x}-${crack.y}`));
+  const explored = useExplored(view);
+  const { known, visibility } = knowledge(view, explored);
+  const { origin } = view;
+
+  // Escuridão (0 = clara, 1 = preta) de cada célula, relativa à janela.
+  function darkness(x: number, y: number): number {
+    const state = visibility(origin.x + x, origin.y + y);
+    if (state === "visivel") return 1 - lightLevel(x - CENTER_X, y - CENTER_Y);
+    return state === "explorado" ? 1 - PENUMBRA : 1;
+  }
+
+  const insideWindow = (x: number, y: number) => x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT;
+  const nearWindow = (x: number, y: number) =>
+    x >= -LIGHT_MARGIN && y >= -LIGHT_MARGIN && x < VIEW_WIDTH + LIGHT_MARGIN && y < VIEW_HEIGHT + LIGHT_MARGIN;
+
+  // Células lembradas fora da janela: a caverna continua até as bordas da tela.
+  const memory = [...explored.keys()].flatMap((key) => {
+    const [mapX, mapY] = key.split(",").map(Number);
+    const x = mapX - origin.x;
+    const y = mapY - origin.y;
+    if (insideWindow(x, y)) return [];
+    if (Math.abs(x - CENTER_X) > CENTER_X + MEMORY_MARGIN_X || Math.abs(y - CENTER_Y) > CENTER_Y + MEMORY_MARGIN_Y) return [];
+    return [{ key, x, y, at: { x: mapX, y: mapY } }];
+  });
+
+  const shadows: { x: number; y: number; alpha: number }[] = [];
+  for (let y = -LIGHT_MARGIN; y < VIEW_HEIGHT + LIGHT_MARGIN; y++) {
+    for (let x = -LIGHT_MARGIN; x < VIEW_WIDTH + LIGHT_MARGIN; x++) {
+      const alpha = darkness(x, y);
+      if (alpha > 0) shadows.push({ x, y, alpha });
+    }
+  }
+
+  return (
+    <>
         <div
           data-cave-memory
           aria-hidden="true"
@@ -261,7 +287,6 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
             ))}
           </g>
         </svg>
-      </div>
-    </div>
+    </>
   );
-}
+});

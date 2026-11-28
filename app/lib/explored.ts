@@ -11,13 +11,19 @@ export function cellKey(x: number, y: number): string {
   return `${x},${y}`;
 }
 
-// Nova memória com as células visíveis desta view (as antigas continuam).
+// Memória com as células visíveis desta view (as antigas continuam). Sem
+// nenhuma célula nova ou mudada, devolve a mesma memória (não copia o mapa,
+// que cresce conforme o jogador explora).
 export function rememberView(explored: Explored, view: PlayerView): Explored {
-  const next = new Map(explored);
+  let next: Map<string, CellChar> | null = null;
   view.rows.forEach((row, y) => {
     Array.from(row).forEach((char, x) => {
-      if (char !== " ") next.set(cellKey(view.origin.x + x, view.origin.y + y), char as CellChar);
+      if (char === " ") return;
+      const key = cellKey(view.origin.x + x, view.origin.y + y);
+      if (explored.get(key) === char) return;
+      next ??= new Map(explored);
+      next.set(key, char as CellChar);
     });
   });
-  return next;
+  return next ?? explored;
 }

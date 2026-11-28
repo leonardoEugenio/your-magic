@@ -84,5 +84,5 @@ export function useCaveMotion(view: PlayerView) {
     sprite.animate([{ transform: hold }, { transform: "none" }], { ...timing, id: "self-hold" });
   }, [steps, facing]);
 
-  return { gridRef, breaking: new Set(breaking) };
+  return { gridRef, breaking };
 }
