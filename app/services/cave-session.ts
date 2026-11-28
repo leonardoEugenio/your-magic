@@ -3,7 +3,7 @@ import { reload, stepProjectiles, type ReloadResult } from "@/app/game/projectil
 import { normalizeWeapon } from "@/app/game/weapon";
 import type { ForgeErrorCode } from "@/app/lib/room-messages";
 import { defaultWeaponGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
-import { detonate } from "@/app/game/charge";
+import { clearOldExplosions, detonate } from "@/app/game/charge";
 import { buyItem } from "@/app/game/shop";
 import { attack, createCave, cycleSlot, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
 import { generateMap } from "@/app/game/map";
@@ -35,7 +35,7 @@ export type CaveSession = {
   move(playerId: string, direction: Direction): boolean;
   attack(playerId: string, angle?: number): boolean;
   reload(playerId: string): ReloadResult;
-  // Avança os projéteis até agora. Devolve true se algum mudou.
+  // Avança os projéteis e apaga explosões terminadas. Devolve true se algo mudou.
   step(): boolean;
   selectSlot(playerId: string, slot: number): boolean;
   cycleSlot(playerId: string, delta: 1 | -1): boolean;
@@ -87,11 +87,13 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     },
 
     reload(playerId) {
-      return reload(cave, playerId);
+      return reload(cave, playerId, now());
     },
 
     step() {
-      return stepProjectiles(cave, now());
+      const moved = stepProjectiles(cave, now());
+      const cleared = clearOldExplosions(cave, now());
+      return moved || cleared;
     },
 
     // Devolve true se a seleção mudou.
@@ -135,7 +137,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     detonate(playerId) {
       if (!cave.charges.some((charge) => charge.ownerId === playerId)) return false;
-      detonate(cave, playerId);
+      detonate(cave, playerId, now());
       return true;
     },
 
