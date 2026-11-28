@@ -77,10 +77,20 @@ export type Projectile = {
   weapon: Weapon;
 };
 
+// C4 plantado (be14): fica parado até o dono detonar (tecla F).
+export type PlantedCharge = {
+  id: number;
+  ownerId: string;
+  position: Position;
+  // A arma que plantou: raio, forma e dano da explosão.
+  weapon: Weapon;
+};
+
 export type Cave = {
   map: CaveMap;
   players: Map<string, CavePlayer>;
   projectiles: Projectile[];
+  charges: PlantedCharge[];
   // Dano já levado pelas paredes de pé, por índice da célula (y * largura + x).
   wallDamage: Map<number, number>;
 };
@@ -123,4 +133,6 @@ export type PlayerView = {
   projectiles: VisibleProjectile[];
   // Paredes visíveis que já levaram golpe e seguem de pé, em coordenadas da view.
   cracks: Position[];
+  // C4 plantados em células visíveis, em coordenadas da view (ausente = nenhum).
+  charges?: Position[];
 };

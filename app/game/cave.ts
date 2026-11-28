@@ -24,7 +24,7 @@ export type AttackResult = "broke" | "cracked" | "swung" | "shot" | "no-ammo" | 
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
-  return { map, players: new Map(), projectiles: [], wallDamage: new Map() };
+  return { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map() };
 }
 
 // Primeira célula de caminho da base (ordem de leitura) sem ninguém,
