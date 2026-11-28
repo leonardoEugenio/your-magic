@@ -1,0 +1,173 @@
+# Spec: Mapa da caverna
+
+> feature: be02-mapa-caverna
+> status: rascunho
+
+## Contexto
+
+O jogador precisa de um campo de batalha: uma caverna quadriculada, quase toda
+feita de paredes, que ele quebra a socos para abrir caminho até a bandeira
+inimiga. Cada parede quebrada vale um ponto de construção, uma seta sempre indica
+onde está a bandeira inimiga e o jogador só enxerga o que está ao seu redor e
+não é bloqueado por paredes. O mapa é gerado pelo servidor, que é a autoridade
+de tudo o que acontece nele.
+
+## Histórias
+
+### US-004 — Entrar na caverna
+
+Como jogador com time, quero entrar direto na caverna, na base do meu time,
+para começar a cavar até a bandeira inimiga.
+
+#### AC-009 — Escolher o time leva o jogador para a base do time
+
+- **Dado** um jogador na sala, sem time
+- **Quando** ele escolhe o time Vermelho
+- **Então** ele vê a caverna, com ele mesmo dentro da base do time Vermelho e a bandeira vermelha a seu lado
+
+#### AC-010 — Mapa tem 100 × 60 células com bandeiras em lados opostos
+
+- **Dado** um mapa recém-gerado
+- **Quando** o mapa é inspecionado
+- **Então** ele tem 100 colunas e 60 linhas, cercado por uma borda de rocha que não quebra
+- **E** a bandeira vermelha fica no lado esquerdo e a azul no lado direito, cada uma no centro de uma área aberta de 5 × 5
+- **E** o resto do mapa é feito de paredes, exceto pelos buracos
+
+#### AC-011 — Buracos raros em pequenas cavernas
+
+- **Dado** um mapa recém-gerado
+- **Quando** contamos as células vazias fora das bases
+- **Então** elas somam entre 3% e 7% do mapa, agrupadas em bolsões de 2 a 6 células
+- **E** nenhum bolsão encosta numa base (a base é sempre cercada de paredes)
+- **E** o mesmo número de semente gera exatamente o mesmo mapa
+
+#### AC-022 — Trocar de time leva o jogador para a outra base
+
+- **Dado** um jogador do time Vermelho com 3 pontos de construção
+- **Quando** ele troca para o time Azul
+- **Então** ele reaparece na base azul
+- **E** continua com 3 pontos de construção
+
+#### AC-023 — Caverna vazia ganha um mapa novo
+
+- **Dado** uma caverna com paredes quebradas e um único jogador com time
+- **Quando** esse jogador sai da sala
+- **Então** o próximo jogador que entrar na caverna encontra um mapa novo, sem as paredes quebradas antes
+
+### US-005 — Andar e quebrar paredes
+
+Como jogador na caverna, quero andar e quebrar paredes com socos, para abrir
+caminho e juntar pontos de construção.
+
+#### AC-012 — Andar para uma célula vazia
+
+- **Dado** um jogador na caverna com uma célula vazia à sua direita
+- **Quando** ele aperta D (ou a seta para a direita)
+- **Então** ele aparece uma célula à direita
+- **E** W/↑, A/← e S/↓ movem para cima, esquerda e baixo do mesmo jeito
+
+#### AC-013 — Andar contra uma parede quebra a parede com um soco
+
+- **Dado** um jogador com 0 pontos de construção e uma parede logo acima dele
+- **Quando** ele aperta W
+- **Então** a parede vira caminho e o jogador continua no mesmo lugar
+- **E** o painel mostra "Pontos de construção: 1"
+
+#### AC-014 — Rocha da borda e bandeira não quebram
+
+- **Dado** um jogador ao lado da borda de rocha ou de uma bandeira
+- **Quando** ele anda contra ela
+- **Então** nada muda: o jogador fica no lugar, a rocha ou a bandeira continuam lá e ele não ganha ponto
+
+#### AC-015 — Parede quebrada fica quebrada para todos
+
+- **Dado** dois jogadores perto um do outro na caverna
+- **Quando** um deles quebra uma parede que o outro enxerga
+- **Então** o outro vê a parede virar caminho, sem recarregar a página
+
+#### AC-016 — O soco inicial tem alcance 1 e um intervalo de 100 ms
+
+- **Dado** um jogador que acabou de dar um soco com o soco inicial (alcance 1, intervalo de 100 ms)
+- **Quando** ele tenta socar de novo antes de passar 100 ms
+- **Então** o segundo soco é ignorado e a parede seguinte continua inteira
+- **E** depois de 100 ms o soco volta a funcionar
+- **E** andar também respeita um intervalo mínimo de 100 ms entre passos
+
+#### AC-024 — Jogadores podem ocupar a mesma célula
+
+- **Dado** dois jogadores em células vizinhas
+- **Quando** um anda para a célula do outro
+- **Então** os dois ficam na mesma célula
+
+### US-006 — Enxergar só ao redor
+
+Como jogador, quero ver só o que está perto de mim e não ver através das
+paredes, para que explorar a caverna seja parte do jogo.
+
+#### AC-017 — A tela mostra só a região ao redor do jogador
+
+- **Dado** um jogador na caverna
+- **Quando** a tela da caverna é exibida
+- **Então** ela mostra uma janela de 21 × 15 células com o jogador no centro
+
+#### AC-018 — Não se vê através de paredes
+
+- **Dado** um jogador cercado por paredes dentro da janela de visão
+- **Quando** a tela é exibida
+- **Então** as células atrás das paredes aparecem escuras (o servidor nem envia o que tem nelas)
+- **E** as próprias paredes que bloqueiam a visão aparecem normalmente
+
+#### AC-019 — Só aparecem os jogadores que estão à vista
+
+- **Dado** dois jogadores na caverna separados por paredes
+- **Quando** nenhum enxerga o outro
+- **Então** nenhum dos dois aparece na tela do outro
+- **E** assim que um caminho aberto liga os dois dentro da janela, eles passam a se ver
+
+### US-007 — Seta para a bandeira inimiga
+
+Como jogador, quero uma seta sempre apontando para a bandeira inimiga, para
+saber para onde cavar mesmo sem enxergá-la.
+
+#### AC-020 — Seta aponta para a bandeira inimiga
+
+- **Dado** um jogador do time Vermelho na sua base
+- **Quando** a tela da caverna é exibida
+- **Então** a seta aponta para a direita, na direção da bandeira azul
+- **E** quando o jogador se move, a seta é recalculada a partir da nova posição
+
+## Fora de escopo
+
+- Capturar, carregar ou devolver bandeiras, pontuação de partida e vitória.
+- Usar os pontos de construção (construir paredes, magias).
+- Melhorar o alcance ou o ritmo do soco e outras armas (só o soco inicial existe).
+- Combate entre jogadores, vida, dano.
+- Controles de toque no celular.
+- Memória do que já foi explorado (o que sai da visão volta a ficar escuro).
+- Visão compartilhada entre jogadores do mesmo time.
+
+## Suposições
+
+| ID | Suposição | Status | Resolução |
+|---|---|---|---|
+| ASM-006 | A caverna fica sempre aberta: escolher um time coloca o jogador direto no mapa, sem botão de iniciar partida | confirmada | Usuário respondeu "Sempre aberto" em 2026-11-28 |
+| ASM-007 | O mapa e as paredes quebradas persistem enquanto houver algum jogador com time; quando o último sai, um mapa novo é gerado | confirmada | Confirmada pelo usuário em 2026-11-28 |
+| ASM-008 | O ritmo de ataque é um atributo da arma; o soco inicial tem alcance 1 e intervalo de 100 ms | confirmada | Usuário: "Ritmo vai variar por arma, o soco inicial pode ser 100ms" |
+| ASM-009 | Andar tem intervalo mínimo próprio de 100 ms, independente da arma | confirmada | Confirmada pelo usuário em 2026-11-28 |
+| ASM-010 | Jogadores podem ocupar a mesma célula; a bandeira bloqueia passagem e não quebra | confirmada | Confirmada pelo usuário em 2026-11-28 |
+| ASM-011 | Trocar de time leva o jogador para a base do novo time, mantendo os pontos de construção | confirmada | Confirmada pelo usuário em 2026-11-28 |
+| ASM-012 | O jogador nasce numa célula livre da base do seu time; a visão é calculada em linha reta a partir do centro do jogador, dentro da janela 21 × 15 | confirmada | Confirmada pelo usuário em 2026-11-28 |
+| ASM-013 | Cada parede quebrada vale 1 ponto de construção | confirmada | Confirmada pelo usuário em 2026-11-28 |
+
+## Perguntas em aberto
+
+| ID | Pergunta | Status | Resposta |
+|---|---|---|---|
+| Q-005 | Como a partida começa? | respondida | Caverna sempre aberta; escolher o time entra no mapa |
+| Q-006 | Como se quebra uma parede? | respondida | 1 soco quebra 1 bloco; alcance do soco poderá ser melhorado no futuro |
+| Q-007 | O que o jogador enxerga? | respondida | Só a região ao redor, sem ver através de paredes |
+| Q-008 | Chegar na bandeira inimiga faz algo agora? | respondida | Não, só o mapa nesta feature |
+| Q-009 | Tamanho do mapa? | respondida | 100 × 60 células |
+| Q-010 | Como são os buracos? | respondida | Pequenas cavernas de 2 a 6 células, ~5% do mapa |
+| Q-011 | Como é a base? | respondida | Área aberta 5 × 5 com a bandeira no centro |
+| Q-012 | Quais controles? | respondida | Teclado: WASD e setas |

@@ -29,5 +29,8 @@
     ".next/**",
     "app/page.tsx",
     "app/favicon.ico"
-  ]
+  ],
+  "paralelo": {
+    "model": "claude-sonnet-5-5"
+  }
 }

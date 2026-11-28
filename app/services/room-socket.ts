@@ -17,7 +17,7 @@ function sendError(socket: WebSocket, result: Extract<RoomResult<unknown>, { ok:
   send(socket, { type: "error", code: result.error, message: ROOM_ERROR_MESSAGES[result.error] });
 }
 
-function applyMessage(room: Room, playerId: string, message: ClientMessage) {
+function applyMessage(room: Room, playerId: string, message: Exclude<ClientMessage, { type: "move" }>) {
   if (message.type === "join") return joinRoom(room, message.username, playerId);
   return chooseTeam(room, playerId, message.team);
 }
@@ -32,6 +32,7 @@ export function attachRoomSocket(wss: WebSocketServer, room: Room = createRoom()
         send(socket, { type: "error", code: "MENSAGEM_INVALIDA", message: "Mensagem inválida" });
         return;
       }
+      if (message.type === "move") return;
       if (message.type === "join" && room.players.has(playerId)) return;
 
       const result = applyMessage(room, playerId, message);

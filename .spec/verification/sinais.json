@@ -180,6 +180,186 @@
       "primeiraVez": "2026-11-28T05:16:41.701Z",
       "ultimaVez": "2026-11-28T05:16:41.701Z",
       "gitRev": "209d48c"
+    },
+    "ARQUIVO_INEXISTENTE::be02-mapa-caverna::T-004": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "T-004",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "ARQUIVO_INEXISTENTE::be02-mapa-caverna::T-005": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "T-005",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "ARQUIVO_INEXISTENTE::be02-mapa-caverna::T-006": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "T-006",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "ARQUIVO_INEXISTENTE::be02-mapa-caverna::T-007": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "T-007",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "ARQUIVO_INEXISTENTE::be02-mapa-caverna::T-008": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "T-008",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-009": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-009",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-010": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-010",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-011": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-011",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-022": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-022",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-023": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-023",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-012": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-012",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-013": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-013",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-014": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-014",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-015": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-015",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-016": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-016",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-024": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-024",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-017": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-017",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-018": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-018",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-019": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-019",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
+    },
+    "AC_SEM_TESTE::be02-mapa-caverna::AC-020": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-020",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:33:11.607Z",
+      "ultimaVez": "2026-11-28T05:33:11.607Z",
+      "gitRev": "101945c"
     }
   }
 }

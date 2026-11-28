@@ -1,0 +1,168 @@
+{
+  "runId": "your-magic-be02-mapa-caverna-mwzz6pbc",
+  "feature": "be02-mapa-caverna",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-28 05:34",
+  "branchTrabalho": "spec/be02-mapa-caverna",
+  "baseDir": ".spec/features/be02-mapa-caverna",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be02-mapa-caverna-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2",
+      "faixa-3"
+    ],
+    [
+      "faixa-4",
+      "faixa-5"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be02-mapa-caverna-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be02-mapa-caverna-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-004",
+          "titulo": "Tipos da caverna e geração do mapa",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/types/cave.ts",
+            "app/lib/random.ts",
+            "app/game/map.ts",
+            "__tests__/game/map.test.ts"
+          ],
+          "refs": [
+            "US-004",
+            "AC-010",
+            "AC-011"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be02-mapa-caverna-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be02-mapa-caverna-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-005",
+          "titulo": "Regras da caverna: nascer, andar, socar, trocar de time",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/game/cave.ts",
+            "__tests__/game/cave.test.ts"
+          ],
+          "refs": [
+            "US-005",
+            "AC-009",
+            "AC-012",
+            "AC-013",
+            "AC-014",
+            "AC-016",
+            "AC-022",
+            "AC-024"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-3",
+      "branch": "spec/be02-mapa-caverna-faixa-3",
+      "worktree": "../onp-worktrees/your-magic-be02-mapa-caverna-faixa-3",
+      "tarefas": [
+        {
+          "id": "T-006",
+          "titulo": "Visão em linha reta e seta para a bandeira",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/game/vision.ts",
+            "__tests__/game/vision.test.ts"
+          ],
+          "refs": [
+            "US-006",
+            "US-007",
+            "AC-017",
+            "AC-018",
+            "AC-019",
+            "AC-020"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-4",
+      "branch": "spec/be02-mapa-caverna-faixa-4",
+      "worktree": "../onp-worktrees/your-magic-be02-mapa-caverna-faixa-4",
+      "tarefas": [
+        {
+          "id": "T-007",
+          "titulo": "Servidor: sessão da caverna e mensagens de movimento/visão",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/lib/room-messages.ts",
+            "app/services/cave-session.ts",
+            "app/services/room-socket.ts",
+            "server.ts",
+            "__tests__/services/cave-socket.test.ts"
+          ],
+          "refs": [
+            "US-004",
+            "AC-009",
+            "AC-015",
+            "AC-019",
+            "AC-022",
+            "AC-023"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-5",
+      "branch": "spec/be02-mapa-caverna-faixa-5",
+      "worktree": "../onp-worktrees/your-magic-be02-mapa-caverna-faixa-5",
+      "tarefas": [
+        {
+          "id": "T-008",
+          "titulo": "Tela da caverna, painel e controles",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/hooks/use-room.ts",
+            "app/hooks/use-move-keys.ts",
+            "app/components/cave/cave-view.tsx",
+            "app/components/cave/cave-hud.tsx",
+            "app/page.tsx",
+            "playwright.config.ts",
+            "app/tests/caverna.spec.ts"
+          ],
+          "refs": [
+            "US-005",
+            "US-006",
+            "US-007",
+            "AC-009",
+            "AC-012",
+            "AC-013",
+            "AC-015",
+            "AC-017",
+            "AC-020"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [],
+  "concluidas": [],
+  "avisos": []
+}
