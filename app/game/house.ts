@@ -3,6 +3,8 @@ import { VISION_RADIUS } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import type { StructureType } from "@/app/types/structure";
 import { STRUCTURES } from "@/app/types/structure";
+import type { Weapon } from "@/app/types/weapon";
+import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
 
 // Casa inicial (fase B): um cômodo de HOUSE_SIZE × HOUSE_SIZE com a bandeira
 // no meio, paredes na borda, porta virada para o meio do mapa e uma escada
@@ -49,8 +51,38 @@ export function buildHouses(cave: Cave): void {
     }
     place(cave, team, house.door, "porta");
     place(cave, team, house.stairs, "escada");
+    clearYard(cave, house.door, toCenter);
     return house;
   });
+}
+
+// Quintal vazio na frente da porta: YARD_DEPTH células para fora, YARD_WIDTH
+// de largura, sem nada para quebrar (a rocha da borda fica).
+const YARD_DEPTH = 5;
+const YARD_WIDTH = 5;
+
+function clearYard(cave: Cave, door: Position, toCenter: number) {
+  const side = Math.floor(YARD_WIDTH / 2);
+  for (let depth = 1; depth <= YARD_DEPTH; depth++) {
+    for (let dy = -side; dy <= side; dy++) {
+      const x = door.x + toCenter * depth;
+      const y = door.y + dy;
+      const index = y * cave.map.width + x;
+      if (x <= 0 || y <= 0 || x >= cave.map.width - 1 || y >= cave.map.height - 1) continue;
+      if (cave.map.cells[index] === "#") cave.map.cells[index] = ".";
+    }
+  }
+}
+
+// Golpe dado do telhado: segue a mira até o alcance e só acerta o primeiro
+// inimigo no caminho (por cima das paredes); não quebra bloco nenhum.
+export function roofStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number): void {
+  const radians = (angle * Math.PI) / 180;
+  for (let distance = 0.5; distance <= weapon.max_range; distance += 0.5) {
+    const at = { x: Math.round(player.position.x + Math.cos(radians) * distance), y: Math.round(player.position.y + Math.sin(radians) * distance) };
+    const enemy = enemyAt(cave, player, at);
+    if (enemy) return void damagePlayer(cave, player, enemy, playerDamageOf(weapon));
+  }
 }
 
 // Andar de cima: só se anda dentro da área da casa (o telhado).

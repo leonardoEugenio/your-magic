@@ -68,8 +68,11 @@ function Debris({ x, y }: { x: number; y: number }) {
 // Mesmo elemento enquanto o jogador está à vista: ele desliza, não pisca.
 function OtherPlayer({ player }: { player: VisiblePlayer }) {
   return (
-    <div data-sprite-of={player.username} data-floor={player.floor ?? 0} className={`absolute left-0 top-0 ${player.floor === 1 ? "on-roof" : ""}`} style={{ width: "var(--cell)", height: "var(--cell)" }}>
-      <PlayerSprite sprite={player} />
+    <div data-sprite-of={player.username} data-floor={player.floor ?? 0} className="absolute left-0 top-0" style={{ width: "var(--cell)", height: "var(--cell)" }}>
+      {/* O aumento do telhado fica no desenho: no elemento que anda, ele ampliaria o deslocamento. */}
+      <div className={`h-full w-full ${player.floor === 1 ? "on-roof" : ""}`}>
+        <PlayerSprite sprite={player} />
+      </div>
     </div>
   );
 }

@@ -100,6 +100,8 @@ export type Projectile = {
   weaponType: WeaponType;
   // A arma que disparou: alcance, impacto e explosão ao parar.
   weapon: Weapon;
+  // Disparado do telhado: passa por cima das paredes e não quebra blocos.
+  fromRoof?: boolean;
 };
 
 // C4 plantado (be14): fica parado até o dono detonar (tecla F).

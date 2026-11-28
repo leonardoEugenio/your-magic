@@ -10,7 +10,7 @@ import {
 import { angleForDirection, directionForAngle } from "@/app/game/grid";
 import { facingFor, MOVE_STEP_MS, stepBody } from "@/app/game/body";
 import { blocksBody, structureAt, terrainAt } from "@/app/game/structures";
-import { blocksOnRoof, buildHouses } from "@/app/game/house";
+import { blocksOnRoof, buildHouses, roofStrike } from "@/app/game/house";
 import { autoHit, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
 import { fire } from "@/app/game/projectile";
@@ -129,7 +129,7 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
     player.steps += 1;
   }
 
-  if (push && terrainAt(cave, push.cell.x, push.cell.y) === "#" && structureAt(cave, push.cell.x, push.cell.y)?.team !== player.team) {
+  if (push && player.floor === 0 && terrainAt(cave, push.cell.x, push.cell.y) === "#" && structureAt(cave, push.cell.x, push.cell.y)?.team !== player.team) {
     player.facing = push.direction;
     const hit = autoHit(cave, player, push.cell, now);
     if (hit === "punched") return "punched";
@@ -150,6 +150,14 @@ export function attack(cave: Cave, id: string, now: number, angle?: number): Att
   player.aimAngle = angle ?? angleForDirection(player.facing);
   player.facing = directionForAngle(player.aimAngle);
   player.lookAngle = player.aimAngle;
+  // No telhado: nada de C4, e o golpe só acerta jogadores (não quebra blocos).
+  if (player.floor === 1 && (slot.weapon.plantable || !isRanged(slot.weapon))) {
+    if (slot.weapon.plantable) return "no-weapon";
+    player.lastPunchAt = now;
+    player.punches += 1;
+    roofStrike(cave, player, slot.weapon, player.aimAngle);
+    return "swung";
+  }
   if (slot.weapon.plantable) {
     if (plant(cave, player) === "no-ammo") return "no-ammo";
     player.lastPunchAt = now;

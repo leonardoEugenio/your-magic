@@ -30,15 +30,17 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
   };
   const cellPosition = { x: Math.round(next.x), y: Math.round(next.y) };
   const owner = cave.players.get(projectile.ownerId);
-  const cell = terrainAt(cave, cellPosition.x, cellPosition.y);
+  // Do telhado o tiro passa por cima das paredes; só a borda do mapa para.
+  const ground = terrainAt(cave, cellPosition.x, cellPosition.y);
+  const cell = projectile.fromRoof && ground !== undefined && ground !== "X" ? "." : ground;
   projectile.remaining = Math.max(0, projectile.remaining - distance);
 
   if (cell === "#") {
-    breakArea(cave, owner, cellPosition, projectile.direction, projectile.weapon, true);
+    if (!projectile.fromRoof) breakArea(cave, owner, cellPosition, projectile.direction, projectile.weapon, true);
     return false;
   }
   if (cell !== ".") {
-    breakArea(cave, owner, projectile.position, projectile.direction, projectile.weapon, false);
+    if (!projectile.fromRoof) breakArea(cave, owner, projectile.position, projectile.direction, projectile.weapon, false);
     return false;
   }
   // Inimigo na célula leva o dano e para o projétil; aliado é atravessado.
@@ -49,7 +51,7 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
   }
   projectile.position = next;
   if (projectile.remaining > 0) return true;
-  breakArea(cave, owner, cellPosition, projectile.direction, projectile.weapon, false);
+  if (!projectile.fromRoof) breakArea(cave, owner, cellPosition, projectile.direction, projectile.weapon, false);
   return false;
 }
 
@@ -68,6 +70,7 @@ export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
     id: nextProjectileId++,
     ownerId: player.id,
     position: { ...player.position },
+    fromRoof: player.floor === 1,
     direction: directionForAngle(player.aimAngle),
     angle: player.aimAngle,
     remaining: Math.max(0, slot.weapon.max_range - 1),
