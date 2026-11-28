@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { selfPosition, type SelfMotion } from "@/app/lib/self-prediction";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
-import { BUILD_REACH, STRUCTURE_TYPES, STRUCTURES, type StructureType } from "@/app/types/structure";
+import { BUILD_REACH, BUILDABLE_TYPES, STRUCTURES, type BuildableType } from "@/app/types/structure";
 
 // Modo construção (fase A): C liga e desliga, Esc sai, 1 a N escolhem a peça
 // (sem trocar a arma enquanto o modo está ligado). O mouse aponta a célula.
@@ -17,7 +17,7 @@ const isTyping = (target: EventTarget | null) => target instanceof HTMLInputElem
 
 export function useBuildMode(enabled: boolean) {
   const [active, setActive] = useState(false);
-  const [item, setItem] = useState<StructureType>("muro");
+  const [item, setItem] = useState<BuildableType>("muro");
   const [hover, setHover] = useState<Cell | null>(null);
 
   useEffect(() => {
@@ -28,10 +28,10 @@ export function useBuildMode(enabled: boolean) {
       const key = event.key.toLowerCase();
       if (key === "c" && !event.repeat) setActive((on) => !on);
       else if (key === "escape") setActive(false);
-      else if (/^[1-9]$/.test(key) && STRUCTURE_TYPES[Number(key) - 1]) {
+      else if (/^[1-9]$/.test(key) && BUILDABLE_TYPES[Number(key) - 1]) {
         let consumed = false;
         setActive((on) => {
-          if (on) setItem(STRUCTURE_TYPES[Number(key) - 1]);
+          if (on) setItem(BUILDABLE_TYPES[Number(key) - 1]);
           consumed = on;
           return on;
         });
@@ -57,7 +57,7 @@ export function cellUnderMouse(event: React.MouseEvent<HTMLElement>, view: Playe
 }
 
 // Dá para construir aqui? Mesma conta do servidor; quem decide é ele.
-export function canBuildAt(view: PlayerView, item: StructureType, at: Cell, motion?: SelfMotion): boolean {
+export function canBuildAt(view: PlayerView, item: BuildableType, at: Cell, motion?: SelfMotion): boolean {
   const self = motion?.ready ? selfPosition(motion, performance.now()) : view.selfAt;
   const { base } = view;
   if (!self || !base) return false;

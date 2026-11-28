@@ -3,7 +3,7 @@ import { gainMatter } from "@/app/game/forge";
 import { cellAt } from "@/app/game/grid";
 import type { Cave, CavePlayer, CellChar } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
-import { BASE_BUILD_RADIUS, BUILD_REACH, STRUCTURES, type StructureType, type VisibleStructure } from "@/app/types/structure";
+import { BASE_BUILD_RADIUS, BUILD_REACH, passes, STRUCTURES, type BuildableType, type VisibleStructure } from "@/app/types/structure";
 
 // Construções no motor do jogo. Ficam numa camada própria (cave.structures,
 // por índice da célula), em cima do chão. Para golpes, tiros e visão elas
@@ -18,10 +18,16 @@ export function terrainAt(cave: Cave, x: number, y: number): CellChar | undefine
   return structureAt(cave, x, y) ? "#" : cellAt(cave.map, x, y);
 }
 
+// A construção na célula bloqueia a visão? (A escada não.)
+export function blocksSightAt(cave: Cave, x: number, y: number): boolean {
+  const structure = structureAt(cave, x, y);
+  return structure !== undefined && STRUCTURES[structure.type].blocksSight;
+}
+
 // O corpo de um jogador do time `team` não entra na célula?
 export function blocksBody(cave: Cave, x: number, y: number, team: Team): boolean {
   const structure = structureAt(cave, x, y);
-  if (structure) return !(STRUCTURES[structure.type].teamPasses && structure.team === team);
+  if (structure) return !passes(structure.type, structure.team, team);
   return cellAt(cave.map, x, y) !== ".";
 }
 
@@ -41,7 +47,7 @@ export function hitStructure(cave: Cave, attacker: CavePlayer | undefined, x: nu
 
 export type BuildResult = "built" | "no-matter" | "out-of-base" | "too-far" | "occupied" | "unknown-player";
 
-export function build(cave: Cave, playerId: string, type: StructureType, x: number, y: number): BuildResult {
+export function build(cave: Cave, playerId: string, type: BuildableType, x: number, y: number): BuildResult {
   const player = cave.players.get(playerId);
   if (!player) return "unknown-player";
   const flag = cave.map.flags[player.team];
@@ -90,5 +96,5 @@ export function structureView(cave: Cave, me: CavePlayer, originX: number, origi
     structures.push({ x, y, type: structure.type, team: structure.team, health: structure.health });
   }
   const flag = cave.map.flags[me.team];
-  return { structures, base: { x: flag.x, y: flag.y, radius: BASE_BUILD_RADIUS } };
+  return { structures, base: { x: flag.x, y: flag.y, radius: BASE_BUILD_RADIUS }, houses: cave.houses, selfFloor: me.floor };
 }

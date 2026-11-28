@@ -102,7 +102,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           {building.active && view.base && <BaseRing {...view.base} />}
           {building.active && building.hover && <BuildGhost {...building.hover} valid={canBuildAt(view, building.item, building.hover, selfMotion)} />}
         </CameraLayer>
-        <SelfSprite sprite={view.self} lookAngle={aimAngle} />
+        <SelfSprite sprite={view.self} lookAngle={aimAngle} onRoof={view.selfFloor === 1} />
         <AimReticle angle={aimAngle} />
       </div>
       {building.active && <BuildBar item={building.item} points={view.points} onPick={building.setItem} />}
@@ -111,9 +111,9 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
 }
 
 // O próprio boneco fica preso ao centro da tela; quem anda é a câmera.
-function SelfSprite({ sprite, lookAngle }: { sprite: SpriteState; lookAngle: number }) {
+function SelfSprite({ sprite, lookAngle, onRoof }: { sprite: SpriteState; lookAngle: number; onRoof: boolean }) {
   return (
-    <div data-self-slot className="pointer-events-none absolute" style={cellPlacement(CENTER_X, CENTER_Y)}>
+    <div data-self-slot data-floor={onRoof ? 1 : 0} className={`pointer-events-none absolute ${onRoof ? "on-roof" : ""}`} style={cellPlacement(CENTER_X, CENTER_Y)}>
       <PlayerSprite sprite={sprite} self lookAngle={lookAngle} />
     </div>
   );

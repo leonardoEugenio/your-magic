@@ -10,7 +10,8 @@ import type {
   VisibleProjectile,
 } from "@/app/types/cave";
 import { VIEW_HEIGHT, VIEW_WIDTH, VISION_RADIUS } from "@/app/types/cave";
-import { structureAt, structureView } from "@/app/game/structures";
+import { blocksSightAt, structureView } from "@/app/game/structures";
+import { seenFromRoof, seesPlayer } from "@/app/game/house";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
 
@@ -60,7 +61,7 @@ function isVisible(cave: Cave, from: Position, to: Position): boolean {
   const line = lineBetween(from, to);
   return line.slice(1, -1).every((p) => {
     const cell = cellAt(cave, p.x, p.y);
-    return cell !== null && !blocksSight(cell) && !structureAt(cave, p.x, p.y);
+    return cell !== null && !blocksSight(cell) && !blocksSightAt(cave, p.x, p.y);
   });
 }
 
@@ -112,7 +113,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     for (let col = 0; col < VIEW_WIDTH; col++) {
       const target = { x: originX + col, y: originY + row };
       const cell = cellAt(cave, target.x, target.y);
-      line += cell !== null && isVisible(cave, me.position, target) ? cell : HIDDEN;
+      line += cell !== null && (me.floor === 1 ? seenFromRoof(me.position, target) : isVisible(cave, me.position, target)) ? cell : HIDDEN;
     }
     rows.push(line);
   }
@@ -123,8 +124,8 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     const x = other.position.x - originX;
     const y = other.position.y - originY;
     if (x < 0 || y < 0 || x >= VIEW_WIDTH || y >= VIEW_HEIGHT) continue;
-    if (rows[y][x] === HIDDEN) continue;
-    players.push({ ...spriteOf(other), x, y, at: { ...other.exact } });
+    if (!seesPlayer(cave, me, other, rows[y][x] !== HIDDEN)) continue;
+    players.push({ ...spriteOf(other), x, y, at: { ...other.exact }, floor: other.floor });
   }
 
   // Projéteis em células que o jogador enxerga.

@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { STRUCTURE_TYPES, STRUCTURES, type StructureType } from "@/app/types/structure";
+import { BUILDABLE_TYPES, STRUCTURES, type BuildableType } from "@/app/types/structure";
 
 const cells = (n: number) => `calc(var(--cell) * ${n})`;
 
@@ -26,7 +26,7 @@ export function BaseRing({ x, y, radius }: { x: number; y: number; radius: numbe
   return <div data-base-ring className="absolute rounded-full border-2 border-dashed border-amber-300/60" style={style} />;
 }
 
-type BarProps = { item: StructureType; points: number; onPick: (item: StructureType) => void };
+type BarProps = { item: BuildableType; points: number; onPick: (item: BuildableType) => void };
 
 // Barra do modo construção, embaixo da caverna.
 export function BuildBar({ item, points, onPick }: BarProps) {
@@ -36,7 +36,7 @@ export function BuildBar({ item, points, onPick }: BarProps) {
       className="absolute inset-x-0 bottom-2 z-20 mx-auto flex w-fit flex-col items-center gap-1 rounded bg-black/70 px-3 py-2 text-xs text-violet-100"
     >
       <div className="flex gap-2">
-        {STRUCTURE_TYPES.map((type, index) => {
+        {BUILDABLE_TYPES.map((type, index) => {
           const { name, cost } = STRUCTURES[type];
           return (
             <button

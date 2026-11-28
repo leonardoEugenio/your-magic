@@ -12,7 +12,7 @@ export function findSpawn(cave: Cave, team: Team, ignoreId?: string): Position {
   const free: Position[] = [];
   for (let y = flag.y - BASE_RADIUS; y <= flag.y + BASE_RADIUS; y++) {
     for (let x = flag.x - BASE_RADIUS; x <= flag.x + BASE_RADIUS; x++) {
-      if (cellAt(cave.map, x, y) === ".") free.push({ x, y });
+      if (cellAt(cave.map, x, y) === "." && !cave.structures.has(y * cave.map.width + x)) free.push({ x, y });
     }
   }
   const others = [...cave.players.values()].filter((p) => p.id !== ignoreId);

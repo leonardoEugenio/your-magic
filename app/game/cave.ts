@@ -10,6 +10,7 @@ import {
 import { angleForDirection, directionForAngle } from "@/app/game/grid";
 import { facingFor, MOVE_STEP_MS, stepBody } from "@/app/game/body";
 import { blocksBody, structureAt, terrainAt } from "@/app/game/structures";
+import { blocksOnRoof, buildHouses } from "@/app/game/house";
 import { autoHit, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
 import { fire } from "@/app/game/projectile";
@@ -23,7 +24,9 @@ export type AttackResult = "broke" | "cracked" | "swung" | "shot" | "planted" | 
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
-  return { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map() };
+  const cave: Cave = { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), houses: [] };
+  buildHouses(cave);
+  return cave;
 }
 
 
@@ -35,6 +38,7 @@ export function spawnPlayer(cave: Cave, id: string, username: string, team: Team
     team,
     position: spawn,
     exact: { ...spawn },
+    floor: 0,
     points: 0,
     facing: team === "vermelho" ? "right" : "left",
     aimAngle: team === "vermelho" ? 0 : 180,
@@ -65,6 +69,7 @@ export function switchTeam(cave: Cave, id: string, team: Team): CavePlayer | und
   player.team = team;
   player.position = findSpawn(cave, team, id);
   player.exact = { ...player.position };
+  player.floor = 0;
   return player;
 }
 
@@ -107,11 +112,16 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   player.moveTokens -= 1;
 
   player.facing = facingFor(dx, dy, player.facing);
-  const solid = (x: number, y: number) => blocksBody(cave, x, y, player.team);
+  // No telhado (andar 1) só se anda dentro da área da casa.
+  const solid = (x: number, y: number) => (player.floor === 1 ? blocksOnRoof(cave, x, y) : blocksBody(cave, x, y, player.team));
+  const before = player.position;
   const { at, push } = stepBody(player.exact, dx, dy, solid);
   const walked = Math.hypot(at.x - player.exact.x, at.y - player.exact.y);
   player.exact = at;
   player.position = { x: Math.round(at.x), y: Math.round(at.y) };
+  // Entrou na célula da escada: sobe ou desce um andar.
+  const moved = before.x !== player.position.x || before.y !== player.position.y;
+  if (moved && structureAt(cave, player.position.x, player.position.y)?.type === "escada") player.floor = 1 - player.floor;
   player.walked += walked;
   // As pernas trocam a cada meia célula andada.
   while (player.walked >= 0.5) {

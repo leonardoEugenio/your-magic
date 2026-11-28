@@ -53,6 +53,8 @@ export type CavePlayer = {
   position: Position;
   // Posição contínua do centro, em células (movimento livre).
   exact: { x: number; y: number };
+  // Andar: 0 no chão, 1 em cima do telhado da casa (sobe e desce pela escada).
+  floor: number;
   points: number;
   facing: Direction;
   // Ângulo atual da mira em graus (zero à direita, sentido horário).
@@ -123,7 +125,13 @@ export type Cave = {
   explosions: Explosion[];
   // Construções, por índice da célula (app/game/structures.ts).
   structures: Map<number, Structure>;
+  // Casa inicial de cada time, em volta da bandeira (app/game/house.ts).
+  houses: House[];
 };
+
+// Casa (fase B): quadrado de `size` células com canto em (x, y), paredes na
+// borda, porta e escada para o andar de cima (o telhado).
+export type House = { team: Team; x: number; y: number; size: number; door: Position; stairs: Position };
 
 // Projétil que o jogador enxerga, em coordenadas da view.
 // `weapon`: nome da arma que disparou (a tela desenha a bala da Pistola diferente da flecha).
@@ -155,7 +163,7 @@ export type SpriteState = {
 };
 
 // x, y: célula na janela · at: posição contínua no mapa (movimento livre).
-export type VisiblePlayer = SpriteState & { x: number; y: number; at?: { x: number; y: number } };
+export type VisiblePlayer = SpriteState & { x: number; y: number; at?: { x: number; y: number }; floor?: number };
 
 export type PlayerView = {
   rows: string[];
@@ -183,6 +191,9 @@ export type PlayerView = {
   // Construções à vista (coordenadas da view) e a área onde o time pode construir.
   structures?: VisibleStructure[];
   base?: { x: number; y: number; radius: number };
+  // Casas (mapa) e o andar do próprio boneco (fase B).
+  houses?: House[];
+  selfFloor?: number;
   // C4 plantados em células visíveis, em coordenadas da view (ausente = nenhum).
   charges?: Position[];
   // Explosões recentes em células visíveis (ausente = nenhuma).

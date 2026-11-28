@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode, RefObject } from "react";
 import { C4Sprite } from "@/app/components/cave/c4-sprite";
+import { HouseRoofs } from "@/app/components/cave/house-roof";
 import { ExplosionBurst } from "@/app/components/cave/explosion-burst";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
@@ -28,6 +29,7 @@ export function CameraLayer({ layerRef, view, username, breaking, children }: Pr
   const others = view.players.filter((visible) => visible.username !== username);
   return (
     <div ref={layerRef} data-cave-camera className="pointer-events-none absolute left-0 top-0 h-full w-full will-change-transform">
+      <HouseRoofs view={view} />
       {breaking.map((key) => {
         // "x-y" na janela; x ou y podem ser negativos (ex.: "-1-1").
         const [, x, y] = (/^(-?\d+)-(-?\d+)$/.exec(key) ?? []).map(Number);
@@ -66,7 +68,7 @@ function Debris({ x, y }: { x: number; y: number }) {
 // Mesmo elemento enquanto o jogador está à vista: ele desliza, não pisca.
 function OtherPlayer({ player }: { player: VisiblePlayer }) {
   return (
-    <div data-sprite-of={player.username} className="absolute left-0 top-0" style={{ width: "var(--cell)", height: "var(--cell)" }}>
+    <div data-sprite-of={player.username} data-floor={player.floor ?? 0} className={`absolute left-0 top-0 ${player.floor === 1 ? "on-roof" : ""}`} style={{ width: "var(--cell)", height: "var(--cell)" }}>
       <PlayerSprite sprite={player} />
     </div>
   );

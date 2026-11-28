@@ -31,5 +31,6 @@ export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, targe
   target.health = MAX_HEALTH;
   target.position = findSpawn(cave, target.team, target.id);
   target.exact = { ...target.position };
+  target.floor = 0;
   return "died";
 }

@@ -1,6 +1,6 @@
 import { MOVE_STEP_MS, stepBody, type Solid } from "@/app/game/body";
 import type { PlayerView } from "@/app/types/cave";
-import { STRUCTURES } from "@/app/types/structure";
+import { passes } from "@/app/types/structure";
 
 // Previsão do próprio boneco (be15): ele anda na hora no navegador, com a
 // mesma física do servidor (app/game/body.ts). Cada passo leva um número; a
@@ -39,11 +39,16 @@ export function selfPosition(motion: SelfMotion, now: number): Point {
 // Células sólidas que o navegador conhece pela view (a janela em volta do
 // boneco). Escondido conta como sólido: os vizinhos do boneco são sempre visíveis.
 export function viewSolid(view: PlayerView): Solid {
+  // No telhado (andar 1) só se anda dentro da área de alguma casa.
+  if (view.selfFloor === 1) {
+    const houses = view.houses ?? [];
+    return (x, y) => !houses.some((h) => x >= h.x && y >= h.y && x < h.x + h.size && y < h.y + h.size);
+  }
   const built = new Map((view.structures ?? []).map((s) => [`${view.origin.x + s.x},${view.origin.y + s.y}`, s]));
   return (x, y) => {
     const structure = built.get(`${x},${y}`);
     // Portão do próprio time deixa passar; o resto das construções bloqueia.
-    if (structure) return !(STRUCTURES[structure.type].teamPasses && structure.team === view.team);
+    if (structure) return !passes(structure.type, structure.team, view.team);
     return view.rows[y - view.origin.y]?.[x - view.origin.x] !== ".";
   };
 }

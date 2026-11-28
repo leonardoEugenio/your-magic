@@ -4,22 +4,33 @@ import type { Team } from "@/app/types/room";
 // base. Cada tipo tem uma chave de arte própria. Hoje o desenho é genérico, e
 // depois cada chave ganha a sua textura, sem mexer nas regras.
 
-export const STRUCTURE_TYPES = ["muro", "portao"] as const;
+export const STRUCTURE_TYPES = ["muro", "portao", "parede_casa", "porta", "escada"] as const;
 export type StructureType = (typeof STRUCTURE_TYPES)[number];
+// O que o jogador pode construir (as peças da casa já vêm prontas).
+export const BUILDABLE_TYPES = ["muro", "portao"] as const satisfies readonly StructureType[];
+export type BuildableType = (typeof BUILDABLE_TYPES)[number];
+
+// Quem atravessa a peça: ninguém, só o próprio time (portas) ou todos (escada).
+export type Passable = "none" | "team" | "all";
 
 export type StructureInfo = {
   name: string;
   // Matéria cobrada ao construir; desmontar devolve metade (para baixo).
   cost: number;
   health: number;
-  // Portão: o próprio time passa, o inimigo não.
-  teamPasses: boolean;
+  passable: Passable;
+  // Bloqueia a visão (muros e portas sim; escada não).
+  blocksSight: boolean;
   art: string;
 };
 
 export const STRUCTURES: Record<StructureType, StructureInfo> = {
-  muro: { name: "Muro", cost: 2, health: 6, teamPasses: false, art: "structure/muro" },
-  portao: { name: "Portão", cost: 4, health: 8, teamPasses: true, art: "structure/portao" },
+  muro: { name: "Muro", cost: 2, health: 6, passable: "none", blocksSight: true, art: "structure/muro" },
+  portao: { name: "Portão", cost: 4, health: 8, passable: "team", blocksSight: true, art: "structure/portao" },
+  // Casa inicial (fase B): já nasce em volta da bandeira; não se constrói.
+  parede_casa: { name: "Parede da casa", cost: 0, health: 30, passable: "none", blocksSight: true, art: "structure/parede_casa" },
+  porta: { name: "Porta", cost: 0, health: 20, passable: "team", blocksSight: true, art: "structure/porta" },
+  escada: { name: "Escada", cost: 0, health: 20, passable: "all", blocksSight: false, art: "structure/escada" },
 };
 
 // Raio (em células) em volta da própria bandeira onde o time pode construir.
@@ -28,6 +39,12 @@ export const BASE_BUILD_RADIUS = 12;
 export const BUILD_REACH = 4;
 
 export type Structure = { type: StructureType; team: Team; health: number; ownerId: string };
+
+// Quem do time `team` atravessa uma peça do time `owner`.
+export function passes(type: StructureType, owner: Team, team: Team): boolean {
+  const { passable } = STRUCTURES[type];
+  return passable === "all" || (passable === "team" && owner === team);
+}
 
 // O que a tela recebe de cada construção à vista (coordenadas da view).
 export type VisibleStructure = { x: number; y: number; type: StructureType; team: Team; health: number };

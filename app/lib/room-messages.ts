@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { SLOT_COUNT, type PlayerView } from "@/app/types/cave";
 import { SHOP_ITEM_IDS } from "@/app/types/shop";
-import { STRUCTURE_TYPES } from "@/app/types/structure";
+import { BUILDABLE_TYPES } from "@/app/types/structure";
 import type { BuildResult } from "@/app/game/structures";
 import type { SlotStatus } from "@/app/types/weapon";
 import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "@/app/lib/weapon-schema";
@@ -24,7 +24,7 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("cycleSlot"), delta: z.union([z.literal(1), z.literal(-1)]) }),
   z.object({ type: z.literal("reload") }),
   // Construção (fase A): tipo da peça e a célula do mapa; desmontar só a célula.
-  z.object({ type: z.literal("build"), item: z.enum(STRUCTURE_TYPES), x: z.number().int(), y: z.number().int() }),
+  z.object({ type: z.literal("build"), item: z.enum(BUILDABLE_TYPES), x: z.number().int(), y: z.number().int() }),
   z.object({ type: z.literal("dismantle"), x: z.number().int(), y: z.number().int() }),
   // Medição de ping: o servidor devolve o mesmo `t` na hora.
   z.object({ type: z.literal("ping"), t: z.number().finite() }),
