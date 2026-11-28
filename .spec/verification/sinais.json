@@ -1521,6 +1521,240 @@
       "primeiraVez": "2026-11-28T13:10:31.914Z",
       "ultimaVez": "2026-11-28T13:10:31.914Z",
       "gitRev": "0a8a676"
+    },
+    "ARQUIVO_INEXISTENTE::be09-interface-caverna::T-029": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be09-interface-caverna",
+      "ref": "T-029",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "ARQUIVO_INEXISTENTE::be09-interface-caverna::T-030": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be09-interface-caverna",
+      "ref": "T-030",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "ARQUIVO_INEXISTENTE::be09-interface-caverna::T-031": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be09-interface-caverna",
+      "ref": "T-031",
+      "ocorrencias": 6,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "ARQUIVO_INEXISTENTE::be09-interface-caverna::T-032": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be09-interface-caverna",
+      "ref": "T-032",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "ARQUIVO_INEXISTENTE::be09-interface-caverna::T-033": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be09-interface-caverna",
+      "ref": "T-033",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "ARQUIVO_INEXISTENTE::be09-interface-caverna::T-034": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be09-interface-caverna",
+      "ref": "T-034",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "ARQUIVO_INEXISTENTE::be09-interface-caverna::T-036": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be09-interface-caverna",
+      "ref": "T-036",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-073": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-073",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-074": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-074",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-075": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-075",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-076": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-076",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-077": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-077",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-078": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-078",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-079": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-079",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-080": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-080",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-081": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-081",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-082": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-082",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-083": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-083",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-084": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-084",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-085": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-085",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-086": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-086",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-087": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-087",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-088": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-088",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-089": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-089",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-090": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-090",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-091": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-091",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:03.859Z",
+      "ultimaVez": "2026-11-28T13:10:03.859Z",
+      "gitRev": "0a8a676"
     }
   }
 }

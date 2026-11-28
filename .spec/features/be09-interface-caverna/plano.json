@@ -1,0 +1,212 @@
+{
+  "runId": "your-magic-be09-interface-caverna-mx0fjdzg",
+  "feature": "be09-interface-caverna",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": [
+    "T-034",
+    "T-035",
+    "T-036"
+  ],
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-28 13:12",
+  "branchTrabalho": "spec/be09-interface-caverna",
+  "baseDir": ".spec/features/be09-interface-caverna",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be09-interface-caverna-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2",
+      "faixa-3"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be09-interface-caverna-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be09-interface-caverna-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-034",
+          "titulo": "HUD superior compacto",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/components/cave/cave-hud.tsx",
+            "app/components/cave/hud-icons.tsx",
+            "app/tests/interface-hud.spec.ts"
+          ],
+          "refs": [
+            "US-023",
+            "AC-075",
+            "AC-091"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be09-interface-caverna-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be09-interface-caverna-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-035",
+          "titulo": "Barra de armas em pixel art",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/components/cave/weapon-bar.tsx",
+            "__tests__/components/weapon-bar.test.tsx"
+          ],
+          "refs": [
+            "US-028",
+            "AC-088"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-3",
+      "branch": "spec/be09-interface-caverna-faixa-3",
+      "worktree": "../onp-worktrees/your-magic-be09-interface-caverna-faixa-3",
+      "tarefas": [
+        {
+          "id": "T-036",
+          "titulo": "Forja com carregamento, erro e sucesso com custo",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/components/cave/weapon-forge.tsx",
+            "app/hooks/use-room.ts",
+            "__tests__/components/weapon-forge.test.tsx",
+            "app/tests/interface-forja.spec.ts"
+          ],
+          "refs": [
+            "US-028",
+            "AC-089",
+            "AC-090",
+            "AC-091"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [
+    {
+      "id": "T-028",
+      "titulo": "Raio de visão de 7 células e origem da janela na view",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/game/vision.ts",
+        "app/types/cave.ts",
+        "__tests__/game/vision.test.ts",
+        ".spec/features/be02-mapa-caverna/spec.md"
+      ],
+      "refs": [
+        "US-026",
+        "AC-082",
+        "AC-017"
+      ]
+    },
+    {
+      "id": "T-029",
+      "titulo": "Estrutura de tela cheia em três faixas",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "high",
+      "arquivos": [
+        "app/page.tsx",
+        "app/layout.tsx",
+        "app/globals.css",
+        "app/components/cave/cave-view.tsx",
+        "app/tests/interface-tela.spec.ts"
+      ],
+      "refs": [
+        "US-023",
+        "AC-073",
+        "AC-074",
+        "AC-076",
+        "AC-077"
+      ]
+    },
+    {
+      "id": "T-030",
+      "titulo": "Chão com pedrinhas e paredes de pedra em SVG",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "high",
+      "arquivos": [
+        "app/lib/cave-art.ts",
+        "app/components/cave/cave-tile.tsx",
+        "__tests__/lib/cave-art.test.ts",
+        "__tests__/components/cave-tile.test.tsx"
+      ],
+      "refs": [
+        "US-024",
+        "AC-078",
+        "AC-079"
+      ]
+    },
+    {
+      "id": "T-031",
+      "titulo": "Luz suave e área explorada",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "high",
+      "arquivos": [
+        "app/lib/cave-light.ts",
+        "app/lib/explored.ts",
+        "app/hooks/use-explored.ts",
+        "app/components/cave/cave-view.tsx",
+        "app/globals.css",
+        "__tests__/lib/cave-light.test.ts",
+        "__tests__/lib/explored.test.ts",
+        "app/tests/interface-visao.spec.ts"
+      ],
+      "refs": [
+        "US-026",
+        "AC-083",
+        "AC-084",
+        "AC-078",
+        "AC-079"
+      ]
+    },
+    {
+      "id": "T-032",
+      "titulo": "Bandeiras como objetos do jogo",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/components/cave/flag-object.tsx",
+        "__tests__/components/flag-object.test.tsx",
+        "app/tests/interface-bandeira.spec.ts"
+      ],
+      "refs": [
+        "US-025",
+        "AC-080",
+        "AC-081"
+      ]
+    },
+    {
+      "id": "T-033",
+      "titulo": "Boneco com braços, idle e círculo mágico",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "high",
+      "arquivos": [
+        "app/components/cave/player-sprite.tsx",
+        "app/components/cave/magic-circle.tsx",
+        "__tests__/components/player-sprite.test.tsx",
+        "app/tests/interface-boneco.spec.ts"
+      ],
+      "refs": [
+        "US-027",
+        "AC-085",
+        "AC-086",
+        "AC-087"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}
