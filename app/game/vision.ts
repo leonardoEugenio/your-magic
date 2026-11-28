@@ -9,7 +9,7 @@ import type {
   VisiblePlayer,
   VisibleProjectile,
 } from "@/app/types/cave";
-import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
+import { VIEW_HEIGHT, VIEW_WIDTH, VISION_RADIUS } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
 
@@ -50,9 +50,17 @@ function lineBetween(from: Position, to: Position): Position[] {
   }
 }
 
-// Uma célula é visível se nenhuma célula intermediária da linha reta bloqueia a vista.
-// A própria célula alvo pode ser parede: é a parede que bloqueia, e ela aparece.
+function withinRadius(from: Position, to: Position): boolean {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  return dx * dx + dy * dy <= VISION_RADIUS * VISION_RADIUS;
+}
+
+// Uma célula é visível se está dentro do raio de visão e nenhuma célula
+// intermediária da linha reta bloqueia a vista. A própria célula alvo pode ser
+// parede: é a parede que bloqueia, e ela aparece.
 function isVisible(cave: Cave, from: Position, to: Position): boolean {
+  if (!withinRadius(from, to)) return false;
   const line = lineBetween(from, to);
   return line.slice(1, -1).every((p) => {
     const cell = cellAt(cave, p.x, p.y);
@@ -133,6 +141,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
   const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
   return {
     rows,
+    origin: { x: originX, y: originY },
     players,
     self: spriteOf(me),
     slots: me.slots.map((slot) => slot?.weapon.name ?? null),

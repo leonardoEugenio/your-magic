@@ -52,8 +52,12 @@ describe("visão do jogador", () => {
     expect(view.rows).toHaveLength(VIEW_HEIGHT);
     view.rows.forEach((row) => expect(row).toHaveLength(VIEW_WIDTH));
     expect(view.rows[7][10]).toBe("r");
-    expect(view.rows[0][0]).toBe(".");
-    expect(view.rows[VIEW_HEIGHT - 1][VIEW_WIDTH - 1]).toBe(".");
+    // Topo e base da janela ficam a 7 células: dentro do raio (be09).
+    expect(view.rows[0][10]).toBe(".");
+    expect(view.rows[VIEW_HEIGHT - 1][10]).toBe(".");
+    // Os cantos ficam além do raio de visão (AC-082).
+    expect(view.rows[0][0]).toBe(" ");
+    expect(view.rows[VIEW_HEIGHT - 1][VIEW_WIDTH - 1]).toBe(" ");
   });
 
   it("@spec:AC-017 fora do mapa fica escondido", () => {
@@ -100,6 +104,35 @@ describe("visão do jogador", () => {
   it("@spec:AC-019 jogador fora da janela não aparece mesmo em campo aberto", () => {
     const cave = makeCave(".", [makePlayer("a", "vermelho", 10, 20), makePlayer("b", "azul", 40, 20)]);
     expect(buildView(cave, "a").players).toEqual([]);
+  });
+
+  it("@spec:AC-082 em campo aberto, só as células a até 7 de distância chegam", () => {
+    const cave = makeCave(".", [makePlayer("a", "vermelho", 30, 20)]);
+    const view = buildView(cave, "a");
+    view.rows.forEach((row, y) =>
+      Array.from(row).forEach((char, x) => {
+        const dx = x - 10;
+        const dy = y - 7;
+        expect([x, y, char]).toEqual([x, y, dx * dx + dy * dy <= 49 ? "." : " "]);
+      }),
+    );
+    // 7 para a direita ainda aparece; 8 já não.
+    expect(view.rows[7][17]).toBe(".");
+    expect(view.rows[7][18]).toBe(" ");
+    // Diagonal (5, 5): 50 > 49, fora do raio.
+    expect(view.rows[2][5]).toBe(" ");
+  });
+
+  it("@spec:AC-082 a view traz a célula do mapa no canto superior esquerdo da janela", () => {
+    const cave = makeCave(".", [makePlayer("a", "vermelho", 30, 20)]);
+    expect(buildView(cave, "a").origin).toEqual({ x: 20, y: 13 });
+  });
+
+  it("@spec:AC-082 jogador a mais de 7 células não aparece, mesmo dentro da janela", () => {
+    const cave = makeCave(".", [makePlayer("a", "vermelho", 30, 20), makePlayer("b", "azul", 38, 20)]);
+    expect(buildView(cave, "a").players).toEqual([]);
+    cave.players.get("b")!.position = { x: 37, y: 20 };
+    expect(buildView(cave, "a").players).toMatchObject([{ username: "b", x: 17, y: 7 }]);
   });
 
   it("@spec:AC-020 jogador vermelho na base vê a seta apontando para a direita", () => {

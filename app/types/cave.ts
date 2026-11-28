@@ -7,6 +7,8 @@ export const MAP_HEIGHT = 60;
 export const VIEW_WIDTH = 21;
 export const VIEW_HEIGHT = 15;
 export const MOVE_COOLDOWN_MS = 100;
+// Até onde o jogador enxerga, em células, do centro dele (distância em linha reta).
+export const VISION_RADIUS = 7;
 
 // Um caractere por célula: "#" parede · "." caminho · "X" rocha da borda ·
 // "r" bandeira vermelha · "b" bandeira azul · " " escondida (só na view).
@@ -93,6 +95,9 @@ export type VisiblePlayer = SpriteState & { x: number; y: number };
 
 export type PlayerView = {
   rows: string[];
+  // Célula do mapa no canto superior esquerdo da janela: com ela a tela sabe
+  // a posição absoluta de cada quadrado (arte fixa por célula, área explorada).
+  origin: Position;
   players: VisiblePlayer[];
   self: SpriteState;
   // Nome da arma de cada espaço (vazio = null).
