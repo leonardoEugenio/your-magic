@@ -2,6 +2,7 @@
 
 import { memo, type CSSProperties } from "react";
 import { CaveTile, type TileKind } from "@/app/components/cave/cave-tile";
+import { C4Sprite } from "@/app/components/cave/c4-sprite";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { WallDebris } from "@/app/components/cave/wall-debris";
@@ -64,8 +65,11 @@ const MemoCaveTile = memo(CaveTile);
 // Desenho da célula (x, y) do mapa, com bordas e sombras que dependem dos vizinhos.
 type TileProps = { at: Position; known: (x: number, y: number) => CellChar | undefined; cracked?: boolean };
 
+const FLAG_TEAM: Partial<Record<CellChar, "vermelho" | "azul">> = { r: "vermelho", b: "azul" };
+
 function Tile({ at, known, cracked = false }: TileProps) {
-  const kind = TILE_KIND[known(at.x, at.y) as CellChar];
+  const char = known(at.x, at.y) as CellChar;
+  const kind = TILE_KIND[char];
   if (!kind) return null;
   const above = known(at.x, at.y - 1);
   const below = known(at.x, at.y + 1);
@@ -79,6 +83,7 @@ function Tile({ at, known, cracked = false }: TileProps) {
       rim={stone && above !== undefined && !isStone(above)}
       shadow={!stone && isStone(above)}
       cracked={cracked}
+      flag={FLAG_TEAM[char]}
     />
   );
 }
@@ -154,6 +159,7 @@ const CaveLayers = memo(function CaveLayers({ view, username, breaking: breaking
   const others = view.players.filter((visible) => visible.username !== username);
   const breaking = new Set(breakingList);
   const cracked = new Set(view.cracks.map((crack) => `${crack.x}-${crack.y}`));
+  const charges = new Set((view.charges ?? []).map((charge) => `${charge.x}-${charge.y}`));
   const explored = useExplored(view);
   const { known, visibility } = knowledge(view, explored);
   const { origin } = view;
@@ -245,6 +251,7 @@ const CaveLayers = memo(function CaveLayers({ view, username, breaking: breaking
                 >
                   {state !== "desconhecido" && <Tile at={at} known={known} cracked={cracked.has(`${x}-${y}`)} />}
                   {isBreaking && <WallDebris />}
+                  {charges.has(`${x}-${y}`) && <C4Sprite />}
                   {isSelf && <PlayerSprite sprite={view.self} self />}
                   {other && <PlayerSprite sprite={other} />}
                   {view.projectiles
