@@ -1,7 +1,12 @@
 import { randomUUID } from "node:crypto";
 import { WebSocket, type WebSocketServer } from "ws";
 import { chooseTeam, createRoom, joinRoom, leaveRoom, ROOM_ERROR_MESSAGES, roomSnapshot, type Room } from "@/app/game/room";
-import { parseClientMessage, type ClientMessage, type ServerMessage } from "@/app/lib/room-messages";
+import {
+  FORGE_ERROR_MESSAGES,
+  parseClientMessage,
+  type ClientMessage,
+  type ServerMessage,
+} from "@/app/lib/room-messages";
 import { createCaveSession, type CaveSession } from "@/app/services/cave-session";
 import type { RoomResult } from "@/app/types/room";
 
@@ -61,6 +66,17 @@ export function attachRoomSocket(
       }
       if (message.type === "selectSlot") {
         if (cave.selectSlot(playerId, message.slot)) sendViews(sockets, cave);
+        return;
+      }
+      if (message.type === "forgeWeapon") {
+        void cave.forgeWeapon(playerId, message.prompt).then((reply) => {
+          if (!reply.ok) {
+            send(socket, { type: "error", code: reply.code, message: FORGE_ERROR_MESSAGES[reply.code] });
+            return;
+          }
+          send(socket, { type: "forgeResult", slot: reply.slot, status: reply.status });
+          sendViews(sockets, cave);
+        });
         return;
       }
       if (message.type === "cycleSlot") {
