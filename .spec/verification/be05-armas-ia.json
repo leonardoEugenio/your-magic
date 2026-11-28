@@ -1,0 +1,117 @@
+{
+  "feature": "be05-armas-ia",
+  "timestamp": "2026-11-28T06:52:37.502Z",
+  "gitRev": "46d949a",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 0,
+  "testsParsed": 169,
+  "results": {
+    "AC-043": {
+      "status": "pass",
+      "testName": "forja: arma na barra @spec:AC-043 com pontos suficientes a arma vai para o primeiro espaço vazio, paga e fica selecionada @spec:AC-043 com pontos suficientes a arma vai para o primeiro espaço vazio, paga e fica selecionada",
+      "method": "jest-json"
+    },
+    "AC-044": {
+      "status": "pass",
+      "testName": "boneco com a arma criada @spec:AC-044 arma pronta faz o boneco brilhar roxo por cerca de 600 ms @spec:AC-044 arma pronta faz o boneco brilhar roxo por cerca de 600 ms",
+      "method": "jest-json"
+    },
+    "AC-045": {
+      "status": "pass",
+      "testName": "forja no servidor @spec:AC-045 um pedido por vez: o segundo, antes da resposta, é recusado @spec:AC-045 um pedido por vez: o segundo, antes da resposta, é recusado",
+      "method": "jest-json"
+    },
+    "AC-046": {
+      "status": "pass",
+      "testName": "gerador de armas: Gemini @spec:AC-046 falha quando o Gemini responde erro HTTP @spec:AC-046 falha quando o Gemini responde erro HTTP",
+      "method": "jest-json"
+    },
+    "AC-047": {
+      "status": "pass",
+      "testName": "forja: arma na barra @spec:AC-047 barra cheia não recebe arma @spec:AC-047 barra cheia não recebe arma",
+      "method": "jest-json"
+    },
+    "AC-048": {
+      "status": "pass",
+      "testName": "@spec:AC-048 digitar na forja não mexe o boneco @spec:AC-048 digitar na forja não mexe o boneco",
+      "method": "jest-json"
+    },
+    "AC-049": {
+      "status": "pass",
+      "testName": "forja: arma na barra @spec:AC-049 sem pontos suficientes a arma fica em construção e leva os pontos que o jogador tinha @spec:AC-049 sem pontos suficientes a arma fica em construção e leva os pontos que o jogador tinha",
+      "method": "jest-json"
+    },
+    "AC-050": {
+      "status": "pass",
+      "testName": "forja: arma na barra @spec:AC-050 quebrar parede enche a arma em construção e não o saldo @spec:AC-050 quebrar parede enche a arma em construção e não o saldo",
+      "method": "jest-json"
+    },
+    "AC-051": {
+      "status": "pass",
+      "testName": "forja: arma na barra @spec:AC-051 ao completar a arma fica pronta, selecionada e na mão, com o brilho roxo @spec:AC-051 ao completar a arma fica pronta, selecionada e na mão, com o brilho roxo",
+      "method": "jest-json"
+    },
+    "AC-052": {
+      "status": "pass",
+      "testName": "forja: arma na barra @spec:AC-052 arma em construção selecionada não bate nem enche @spec:AC-052 arma em construção selecionada não bate nem enche",
+      "method": "jest-json"
+    },
+    "AC-053": {
+      "status": "pass",
+      "testName": "forja: arma na barra @spec:AC-053 com várias em construção, o ponto vai para a mais à esquerda @spec:AC-053 com várias em construção, o ponto vai para a mais à esquerda",
+      "method": "jest-json"
+    },
+    "AC-054": {
+      "status": "pass",
+      "testName": "regras da arma: limites @spec:AC-054 valores fora do limite são presos ao limite, campo faltando vira o do soco e nome vazio vira 'Arma sem nome' @spec:AC-054 valores fora do limite são presos ao limite, campo faltando vira o do soco e nome vazio vira 'Arma sem nome'",
+      "method": "jest-json"
+    },
+    "AC-055": {
+      "status": "pass",
+      "testName": "regras da arma: preço @spec:AC-055 preço da IA abaixo do piso: vale o piso do servidor @spec:AC-055 preço da IA abaixo do piso: vale o piso do servidor",
+      "method": "jest-json"
+    },
+    "AC-056": {
+      "status": "pass",
+      "testName": "regras da arma: preço @spec:AC-056 uma arma idêntica ao soco tem piso 1 @spec:AC-056 uma arma idêntica ao soco tem piso 1",
+      "method": "jest-json"
+    },
+    "AC-057": {
+      "status": "pass",
+      "testName": "gerador de armas: Gemini @spec:AC-057 a requisição leva o prompt, as regras do jogo e o esquema completo, pedindo JSON @spec:AC-057 a requisição leva o prompt, as regras do jogo e o esquema completo, pedindo JSON",
+      "method": "jest-json"
+    },
+    "AC-058": {
+      "status": "pass",
+      "testName": "gerador de armas: Gemini @spec:AC-058 sem GEMINI_API_KEY falha sem chamar o Gemini @spec:AC-058 sem GEMINI_API_KEY falha sem chamar o Gemini",
+      "method": "jest-json"
+    },
+    "AC-059": {
+      "status": "pass",
+      "testName": "forja: usar a arma criada @spec:AC-059 alcance 3 quebra a primeira parede a 3 células e dá 1 ponto @spec:AC-059 alcance 3 quebra a primeira parede a 3 células e dá 1 ponto",
+      "method": "jest-json"
+    },
+    "AC-060": {
+      "status": "pass",
+      "testName": "forja: usar a arma criada @spec:AC-060 o intervalo da arma vale entre golpes @spec:AC-060 o intervalo da arma vale entre golpes",
+      "method": "jest-json"
+    },
+    "AC-061": {
+      "status": "pass",
+      "testName": "barra de armas @spec:AC-061 passar o mouse no espaço mostra descrição, tipo e preço @spec:AC-061 passar o mouse no espaço mostra descrição, tipo e preço",
+      "method": "jest-json"
+    },
+    "AC-062": {
+      "status": "pass",
+      "testName": "boneco com a arma criada @spec:AC-062 a mão mostra o desenho do tipo da arma @spec:AC-062 a mão mostra o desenho do tipo da arma",
+      "method": "jest-json"
+    },
+    "AC-063": {
+      "status": "pass",
+      "testName": "@spec:AC-063 o placar se chama Pontos de matéria @spec:AC-063 o placar se chama Pontos de matéria",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

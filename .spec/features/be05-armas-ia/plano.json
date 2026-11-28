@@ -1,17 +1,22 @@
 {
-  "runId": "your-magic-be05-armas-ia-mx00yq9e",
+  "runId": "your-magic-be05-be05-armas-ia-mx018hti",
   "feature": "be05-armas-ia",
   "agent": "claude",
   "modo": "paralelo",
-  "paralelizar": null,
+  "paralelizar": [
+    "T-017",
+    "T-018",
+    "T-019",
+    "T-021"
+  ],
   "modeloForcado": null,
   "esforcoForcado": null,
-  "geradoEm": "2026-11-28 06:24",
+  "geradoEm": "2026-11-28 06:31",
   "branchTrabalho": "spec/be05-armas-ia",
   "baseDir": ".spec/features/be05-armas-ia",
   "specDir": ".spec",
-  "repoName": "your-magic",
-  "logsDir": "../onp-worktrees/your-magic-be05-armas-ia-logs",
+  "repoName": "your-magic-be05",
+  "logsDir": "../onp-worktrees/your-magic-be05-be05-armas-ia-logs",
   "ondas": [
     [
       "faixa-1",
@@ -19,43 +24,14 @@
       "faixa-3"
     ],
     [
-      "faixa-4",
-      "faixa-5",
-      "faixa-6"
-    ],
-    [
-      "faixa-7"
+      "faixa-4"
     ]
   ],
   "faixas": [
     {
       "id": "faixa-1",
       "branch": "spec/be05-armas-ia-faixa-1",
-      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-1",
-      "tarefas": [
-        {
-          "id": "T-016",
-          "titulo": "Contrato: campos da arma, tipos e mensagens",
-          "modelo": "claude-sonnet-5-5",
-          "esforco": "high",
-          "arquivos": [
-            "app/lib/weapon-schema.ts",
-            "app/types/weapon.ts",
-            "app/types/cave.ts",
-            "app/lib/room-messages.ts"
-          ],
-          "refs": [
-            "US-017",
-            "AC-054",
-            "AC-057"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "faixa-2",
-      "branch": "spec/be05-armas-ia-faixa-2",
-      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be05-be05-armas-ia-faixa-1",
       "tarefas": [
         {
           "id": "T-017",
@@ -76,9 +52,9 @@
       ]
     },
     {
-      "id": "faixa-3",
-      "branch": "spec/be05-armas-ia-faixa-3",
-      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-3",
+      "id": "faixa-2",
+      "branch": "spec/be05-armas-ia-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be05-be05-armas-ia-faixa-2",
       "tarefas": [
         {
           "id": "T-018",
@@ -109,9 +85,9 @@
       ]
     },
     {
-      "id": "faixa-4",
-      "branch": "spec/be05-armas-ia-faixa-4",
-      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-4",
+      "id": "faixa-3",
+      "branch": "spec/be05-armas-ia-faixa-3",
+      "worktree": "../onp-worktrees/your-magic-be05-be05-armas-ia-faixa-3",
       "tarefas": [
         {
           "id": "T-019",
@@ -135,35 +111,9 @@
       ]
     },
     {
-      "id": "faixa-5",
-      "branch": "spec/be05-armas-ia-faixa-5",
-      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-5",
-      "tarefas": [
-        {
-          "id": "T-020",
-          "titulo": "Servidor: pedido de arma pelo WebSocket",
-          "modelo": "claude-sonnet-5-5",
-          "esforco": "medium",
-          "arquivos": [
-            "app/services/cave-session.ts",
-            "app/services/room-socket.ts",
-            "__tests__/services/forge-socket.test.ts"
-          ],
-          "refs": [
-            "US-015",
-            "US-016",
-            "AC-043",
-            "AC-046",
-            "AC-047",
-            "AC-058"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "faixa-6",
-      "branch": "spec/be05-armas-ia-faixa-6",
-      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-6",
+      "id": "faixa-4",
+      "branch": "spec/be05-armas-ia-faixa-4",
+      "worktree": "../onp-worktrees/your-magic-be05-be05-armas-ia-faixa-4",
       "tarefas": [
         {
           "id": "T-021",
@@ -201,44 +151,80 @@
           ]
         }
       ]
+    }
+  ],
+  "sequenciais": [
+    {
+      "id": "T-016",
+      "titulo": "Contrato: campos da arma, tipos e mensagens",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "high",
+      "arquivos": [
+        "app/lib/weapon-fields.ts",
+        "app/lib/weapon-schema.ts",
+        "app/types/weapon.ts",
+        "app/types/cave.ts",
+        "app/lib/room-messages.ts",
+        "app/game/cave.ts",
+        "app/game/vision.ts",
+        "__tests__/game/vision.test.ts"
+      ],
+      "refs": [
+        "US-017",
+        "AC-054",
+        "AC-057"
+      ]
     },
     {
-      "id": "faixa-7",
-      "branch": "spec/be05-armas-ia-faixa-7",
-      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-7",
-      "tarefas": [
-        {
-          "id": "T-022",
-          "titulo": "E2E da forja e textos de pontos de matéria",
-          "modelo": "claude-sonnet-5-5",
-          "esforco": "medium",
-          "arquivos": [
-            "app/tests/forja.spec.ts",
-            "app/tests/caverna.spec.ts",
-            "app/tests/controles.spec.ts",
-            "playwright.config.ts",
-            ".spec/features/be02-mapa-caverna/spec.md",
-            ".spec/features/be03-controles-armas-boneco/spec.md"
-          ],
-          "refs": [
-            "US-015",
-            "US-016",
-            "US-019",
-            "AC-043",
-            "AC-044",
-            "AC-045",
-            "AC-046",
-            "AC-048",
-            "AC-049",
-            "AC-050",
-            "AC-051",
-            "AC-063"
-          ]
-        }
+      "id": "T-020",
+      "titulo": "Servidor: pedido de arma pelo WebSocket",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/services/cave-session.ts",
+        "app/services/room-socket.ts",
+        "__tests__/services/forge-socket.test.ts"
+      ],
+      "refs": [
+        "US-015",
+        "US-016",
+        "AC-043",
+        "AC-046",
+        "AC-047",
+        "AC-058"
+      ]
+    },
+    {
+      "id": "T-022",
+      "titulo": "E2E da forja e textos de pontos de matéria",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/tests/forja.spec.ts",
+        "app/tests/caverna.spec.ts",
+        "app/tests/controles.spec.ts",
+        "playwright.config.ts",
+        ".spec/features/be02-mapa-caverna/spec.md",
+        ".spec/features/be03-controles-armas-boneco/spec.md"
+      ],
+      "refs": [
+        "US-015",
+        "US-016",
+        "US-019",
+        "AC-043",
+        "AC-044",
+        "AC-045",
+        "AC-046",
+        "AC-048",
+        "AC-049",
+        "AC-050",
+        "AC-051",
+        "AC-063"
       ]
     }
   ],
-  "sequenciais": [],
   "concluidas": [],
-  "avisos": []
+  "avisos": [
+    "T-016 está [em-andamento] — entrou no plano; se já houver trabalho local, commite antes de executar"
+  ]
 }

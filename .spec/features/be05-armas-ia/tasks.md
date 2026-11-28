@@ -14,7 +14,7 @@
   `onp-spec plano be05-armas-ia --paralelizar T-017,T-018,T-019,T-021`.
 -->
 
-## T-016 — Contrato: campos da arma, tipos e mensagens [em-andamento]
+## T-016 — Contrato: campos da arma, tipos e mensagens [concluida]
 - Refs: US-017, AC-054, AC-057
 - Arquivos: app/lib/weapon-fields.ts, app/lib/weapon-schema.ts, app/types/weapon.ts, app/types/cave.ts, app/lib/room-messages.ts, app/game/cave.ts, app/game/vision.ts, __tests__/game/vision.test.ts
 - Esforço: alto
@@ -27,7 +27,7 @@
   a árvore seguir verde; `PlayerView.slots` continua com os nomes e ganhou
   `slotDetails` ao lado, para a tela atual não quebrar antes de T-021.
 
-## T-017 — Regras da arma: ajustar aos limites e piso de preço [pendente]
+## T-017 — Regras da arma: ajustar aos limites e piso de preço [concluida]
 - Refs: US-017, AC-054, AC-055, AC-056
 - Arquivos: app/game/weapon.ts, __tests__/game/weapon.test.ts
 - Esforço: medio
@@ -36,7 +36,7 @@
   preço = max(ceil(raw.price), piso)). `priceFloor(spec)` = 1 + ceil(Σ peso ×
   vantagem). Só lê `WEAPON_FIELDS`.
 
-## T-018 — Regras da caverna: arma na barra, construção, alcance e intervalo [pendente]
+## T-018 — Regras da caverna: arma na barra, construção, alcance e intervalo [concluida]
 - Refs: US-015, US-016, US-018, AC-043, AC-049, AC-050, AC-051, AC-052, AC-053, AC-059, AC-060
 - Arquivos: app/game/cave.ts, app/game/forge.ts, app/game/vision.ts, __tests__/game/cave-forge.test.ts
 - Esforço: alto
@@ -47,7 +47,7 @@
   `SlotView`, `weaponType` e `forges`. Ajustar testes de be03 ao novo formato
   dos espaços.
 
-## T-019 — Gerador de armas: Gemini e gerador falso [pendente]
+## T-019 — Gerador de armas: Gemini e gerador falso [concluida]
 - Refs: US-015, US-017, AC-046, AC-057, AC-058
 - Arquivos: app/services/weapon-generator.ts, __tests__/services/weapon-generator.test.ts, .env.example
 - Esforço: medio
@@ -57,7 +57,7 @@
   `defaultWeaponGenerator()` usa `WEAPON_AI=fake` ou o Gemini. Documentar
   GEMINI_API_KEY e GEMINI_MODEL no `.env.example` (sem valores).
 
-## T-020 — Servidor: pedido de arma pelo WebSocket [pendente]
+## T-020 — Servidor: pedido de arma pelo WebSocket [concluida]
 - Refs: US-015, US-016, AC-043, AC-046, AC-047, AC-058
 - Arquivos: app/services/cave-session.ts, app/services/room-socket.ts, __tests__/services/forge-socket.test.ts
 - Esforço: medio
@@ -66,7 +66,7 @@
   por vez por jogador; sem espaço livre não chama o gerador. Socket responde
   `forgeResult` ou `error` e reenvia as views.
 
-## T-021 — Tela: forja, barra com progresso e detalhes, mão e brilho roxo [pendente]
+## T-021 — Tela: forja, barra com progresso e detalhes, mão e brilho roxo [concluida]
 - Refs: US-015, US-016, US-018, US-019, AC-043, AC-044, AC-045, AC-046, AC-047, AC-048, AC-049, AC-051, AC-061, AC-062, AC-063
 - Arquivos: app/components/cave/weapon-forge.tsx, app/components/cave/weapon-glyph.tsx, app/components/cave/weapon-bar.tsx, app/components/cave/player-sprite.tsx, app/components/cave/cave-hud.tsx, app/hooks/use-room.ts, app/globals.css, app/page.tsx, __tests__/components/weapon-bar.test.tsx, __tests__/components/player-sprite.test.tsx, __tests__/components/weapon-forge.test.tsx
 - Esforço: alto
@@ -78,7 +78,7 @@
   matéria". Layout responsivo. Feito: use-move-keys.ts já ignorava teclas em
   campo de texto (be03), então não foi alterado.
 
-## T-022 — E2E da forja e textos de pontos de matéria [pendente]
+## T-022 — E2E da forja e textos de pontos de matéria [concluida]
 - Refs: US-015, US-016, US-019, AC-043, AC-044, AC-045, AC-046, AC-048, AC-049, AC-050, AC-051, AC-063
 - Arquivos: app/tests/forja.spec.ts, app/tests/caverna.spec.ts, app/tests/controles.spec.ts, playwright.config.ts, .spec/features/be02-mapa-caverna/spec.md, .spec/features/be03-controles-armas-boneco/spec.md
 - Esforço: medio

@@ -1,11 +1,11 @@
 {
   "feature": "be06-golpe-automatico",
-  "timestamp": "2026-11-28T06:47:39.765Z",
-  "gitRev": "001a7f2",
+  "timestamp": "2026-11-28T06:57:08.504Z",
+  "gitRev": "46d949a",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 0,
-  "testsParsed": 139,
+  "testsParsed": 169,
   "results": {
     "AC-064": {
       "status": "pass",
