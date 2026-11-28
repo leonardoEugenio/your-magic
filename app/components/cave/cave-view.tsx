@@ -3,6 +3,7 @@
 import { useRef, type CSSProperties } from "react";
 import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
 import { CaveGrid } from "@/app/components/cave/cave-grid";
+import { PerfStats } from "@/app/components/cave/perf-stats";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
@@ -63,6 +64,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   return (
     <>
       <div ref={host} data-cave-host aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${shake}`} />
+      <PerfStats />
       <div
         ref={frame}
         data-cave-frame

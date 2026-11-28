@@ -83,6 +83,7 @@ export function attachRoomSocket(
         if (cave.selectSlot(playerId, message.slot)) sendViews(sockets, cave);
         return;
       }
+      if (message.type === "ping") return send(socket, { type: "pong", t: message.t });
       if (message.type === "reload") {
         const result = cave.reload(playerId);
         if (result === "reloaded") sendViews(sockets, cave);

@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createSelfMotion, predictStep, reconcile, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
+import { startPinging } from "@/app/lib/net-stats";
 import { createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
 import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
 import type { PlayerView } from "@/app/types/cave";
@@ -43,10 +44,9 @@ export function useRoom() {
   const [apiError, setApiError] = useState<{ id: number; text: string } | null>(null);
 
   useEffect(() => {
-    const socket = new WebSocket(socketUrl());
-    socketRef.current = socket;
-    socket.onopen = () => setConnected(true);
-    socket.onclose = () => setConnected(false);
+    const socket = (socketRef.current = new WebSocket(socketUrl()));
+    [socket.onopen, socket.onclose] = [() => setConnected(true), () => setConnected(false)];
+    const stopPinging = startPinging(socket);
     socket.onmessage = (event) => {
       const message = JSON.parse(event.data) as ServerMessage;
       if (forgingRef.current && (message.type === "error" || message.type === "forgeResult")) {
@@ -76,7 +76,7 @@ export function useRoom() {
       }
       if (message.type === "room") setRoom(message.room);
     };
-    return () => socket.close();
+    return () => (stopPinging(), socket.close());
   }, [selfMotion]);
 
   const send = useCallback((message: ClientMessage) => {

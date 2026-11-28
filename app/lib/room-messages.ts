@@ -21,6 +21,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("selectSlot"), slot: z.number().int().min(0).max(SLOT_COUNT - 1) }),
   z.object({ type: z.literal("cycleSlot"), delta: z.union([z.literal(1), z.literal(-1)]) }),
   z.object({ type: z.literal("reload") }),
+  // Medição de ping: o servidor devolve o mesmo `t` na hora.
+  z.object({ type: z.literal("ping"), t: z.number().finite() }),
   // Loja (be14): só o id do item vale. Preço e atributos que vierem junto são
   // descartados pelo Zod (objeto sem .strict()): o catálogo é do servidor.
   z.object({ type: z.literal("buyItem"), item: z.enum(SHOP_ITEM_IDS) }),
@@ -67,6 +69,7 @@ export type ServerMessage =
   | { type: "joined"; player: Player }
   | { type: "room"; room: RoomSnapshot }
   | { type: "view"; view: PlayerView }
+  | { type: "pong"; t: number }
   | { type: "forgeResult"; slot: number; status: SlotStatus }
   // `detail`: erro da API da IA (só em FORJA_FALHOU), mostrado num toast.
   | { type: "error"; code: ServerErrorCode; message: string; detail?: string };
