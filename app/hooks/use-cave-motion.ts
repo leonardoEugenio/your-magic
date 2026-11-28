@@ -1,22 +1,18 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Direction, PlayerView } from "@/app/types/cave";
+import type { PlayerView } from "@/app/types/cave";
 
 const DEBRIS_MS = 300;
 
-const STEP: Record<Direction, [number, number]> = {
-  up: [0, -1],
-  down: [0, 1],
-  left: [-1, 0],
-  right: [1, 0],
-};
+// O dash (be15) anda até 2 células de uma vez: a câmera ainda desliza.
+const MAX_SLIDE_CELLS = 2;
 
 const cellKey = (x: number, y: number) => `${x}-${y}`;
 
-// Quanto o jogador andou entre duas views (0 ou 1 célula na direção do passo).
+// Quanto o jogador andou entre duas views, em células (a janela anda junto com ele).
 function stepBetween(previous: PlayerView, current: PlayerView): [number, number] {
-  return current.self.steps === previous.self.steps ? [0, 0] : STEP[current.self.facing];
+  return [current.origin.x - previous.origin.x, current.origin.y - previous.origin.y];
 }
 
 // Células que eram parede na view anterior e viraram caminho nesta,
@@ -32,11 +28,11 @@ function brokenWalls(previous: PlayerView, current: PlayerView): string[] {
   return broken;
 }
 
-// A janela andou mais de uma célula (trocou de time, reapareceu): é um salto, não um passo.
+// A janela andou mais que um dash (trocou de time, renasceu): é um salto, não um passo.
 function jumped(previous: PlayerView, current: PlayerView): boolean {
   const dx = Math.abs(current.origin.x - previous.origin.x);
   const dy = Math.abs(current.origin.y - previous.origin.y);
-  return dx + dy > 1;
+  return dx + dy > MAX_SLIDE_CELLS;
 }
 
 // Movimento da caverna: se a câmera desliza até a nova posição (passo) ou pula

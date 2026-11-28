@@ -13,6 +13,15 @@ export function WeaponGlyph({ handX, weapon, weaponType }: WeaponGlyphProps) {
   }
 
   const common = { "data-part": `weapon-${weaponType}`, className: "sprite-fist" };
+  if (weapon === "Pistola") {
+    // Pistola (be15): cano e cabo; o clarão do tiro sai da ponta do cano.
+    return (
+      <g {...common} data-weapon-glyph="pistola">
+        <rect x={handX - 1} y={11.2} width={4.2} height={1.6} fill="#374151" stroke={INK} strokeWidth={0.3} />
+        <rect x={handX - 1} y={12.4} width={1.4} height={2.4} fill="#1f2937" />
+      </g>
+    );
+  }
   switch (weaponType) {
     case "corpo_a_corpo":
       // Lâmina reta saindo da mão.
