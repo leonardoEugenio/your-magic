@@ -38,8 +38,10 @@ test("@spec:AC-108 enviar limpa o campo; se a IA falhar o pedido volta", async (
   await field.fill("espada 1");
   await field.press("Enter");
   await expect(forgeForm(page).getByRole("progressbar", { name: "Criando “espada 1”…" })).toBeVisible();
-  // Sem pontos a arma fica em construção; um "w" contra a parede acima dá o ponto que falta.
+  // Sem pontos a arma fica em construção; dois "w" contra a parede acima (be11) dão o ponto que falta.
   await expect(forgeForm(page).getByRole("progressbar", { name: "Arma espada 1 0/1" })).toBeVisible();
+  await page.keyboard.press("w");
+  await page.waitForTimeout(250);
   await page.keyboard.press("w");
   await expect(page.getByLabel("Descreva sua arma")).toHaveValue("");
   await page.context().close();

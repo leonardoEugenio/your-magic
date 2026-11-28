@@ -27,7 +27,9 @@ async function press(page: Page, key: string) {
 }
 
 async function breakWallAbove(page: Page) {
+  // A parede aguenta dois socos (be11): o segundo a quebra e dá o ponto.
   await expect(cell(page, CENTER.x, CENTER.y - 1)).toHaveAttribute("data-cell", "#");
+  await press(page, "w");
   await press(page, "w");
   await expect(cell(page, CENTER.x, CENTER.y - 1)).toHaveAttribute("data-cell", ".");
 }
@@ -37,7 +39,7 @@ async function forge(page: Page, prompt: string) {
   await page.getByRole("button", { name: "Criar arma" }).click();
 }
 
-test("@spec:AC-109 @spec:AC-105 arma pronta: a tela treme e o cartão mostra a arma e o custo", async ({ browser }) => {
+test("@spec:AC-109 @spec:AC-105 @spec:AC-120 arma pronta: a tela treme e o cartão mostra a arma e o custo", async ({ browser }) => {
   const page = await enterCave(browser);
   await breakWallAbove(page);
 
@@ -49,6 +51,8 @@ test("@spec:AC-109 @spec:AC-105 arma pronta: a tela treme e o cartão mostra a a
   await expect(card(page)).toContainText("custa 1 pontos de matéria");
   await expect(screenArea(page)).toHaveAttribute("data-shaking", "true");
   await expect(screenArea(page)).toHaveCSS("animation-name", "screen-shake");
+  await expect(page.getByTestId("reveal-particles").locator("[data-particle]")).toHaveCount(40);
+  await expect(page.getByTestId("reveal-particles").locator("[data-particle]").first()).toHaveCSS("animation-name", "reveal-particle");
 
   // Com o cartão na tela, as teclas continuam movendo o boneco: ele sobe para a célula aberta.
   await press(page, "w");

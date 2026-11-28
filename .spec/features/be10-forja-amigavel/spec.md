@@ -1,7 +1,7 @@
 # Spec: Forja mais amigável
 
 > feature: be10-forja-amigavel
-> status: rascunho
+> status: pronta
 
 ## Contexto
 
@@ -54,6 +54,14 @@ sentir a recompensa e saber exatamente o que ganhei.
 - **E** o cartão some sozinho depois de cerca de 2,5 s, ou antes, ao ser clicado
 - **E** com o cartão na tela as teclas continuam movendo o boneco
 
+#### AC-120 — Explosão de partículas ao revelar a arma
+
+- **Dado** um jogador cuja arma acabou de ficar pronta
+- **Quando** o cartão da arma aparece
+- **Então** pelo menos 32 partículas saem do centro do cartão em todas as direções (as quatro diagonais da tela recebem partículas)
+- **E** as partículas têm tamanhos e distâncias variados, nas cores dourado, roxo e branco
+- **E** cada partícula some (desbota) em até 1,2 s, antes de o cartão sumir
+
 #### AC-111 — Arma em construção só é revelada quando fica pronta
 
 - **Dado** um jogador sem pontos de matéria que pediu a arma "lança 3"
@@ -75,6 +83,7 @@ sentir a recompensa e saber exatamente o que ganhei.
 | ASM-065 | A revelação é um cartão central que dura ~2,5 s (ou fecha ao clicar), com tremor de ~0,4 s, e não bloqueia as teclas do jogo | confirmada | Usuário escolheu "Cartão central 2,5s" em 2026-11-28 |
 | ASM-066 | Se a IA falhar, o pedido volta ao campo; no sucesso o campo fica vazio | confirmada | Usuário escolheu "Restaura o texto" em 2026-11-28 |
 | ASM-067 | Arma em construção é revelada quando fica pronta, não quando a IA responde | confirmada | Usuário escolheu "Quando fica pronta" em 2026-11-28 |
+| ASM-073 | "Mais partículas" é uma explosão única de 40 partículas em CSS (duas ondas, ~1 s), sem chuva contínua durante os 2,5 s do cartão | aberta | — |
 
 ## Perguntas em aberto
 

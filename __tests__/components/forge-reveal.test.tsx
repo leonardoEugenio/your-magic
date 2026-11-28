@@ -1,6 +1,6 @@
 import { act, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { ForgeReveal, REVEAL_DURATION_MS } from "@/app/components/cave/forge-reveal";
+import { ForgeReveal, PARTICLE_DURATION_MS, REVEAL_DURATION_MS, revealParticles } from "@/app/components/cave/forge-reveal";
 import type { SlotView } from "@/app/types/weapon";
 
 const sword: SlotView = {
@@ -42,5 +42,20 @@ describe("revelação da arma criada", () => {
     render(<ForgeReveal slot={sword} onClose={onClose} />);
     await userEvent.click(screen.getByRole("button"));
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it("@spec:AC-120 explosão de 32+ partículas em todas as direções, variadas e que somem antes do cartão", () => {
+    const particles = revealParticles();
+    expect(particles.length).toBeGreaterThanOrEqual(32);
+    for (const [sx, sy] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      expect(particles.some((p) => Math.sign(p.x) === sx && Math.sign(p.y) === sy)).toBe(true);
+    }
+    expect(new Set(particles.map((p) => p.size)).size).toBeGreaterThan(2);
+    expect(new Set(particles.map((p) => Math.round(Math.hypot(p.x, p.y) / 10))).size).toBeGreaterThan(5);
+    expect(new Set(particles.map((p) => p.color))).toEqual(new Set(["#fbbf24", "#a855f7", "#f5f3ff", "#c4b5fd"]));
+    expect(Math.max(...particles.map((p) => p.delayMs)) + PARTICLE_DURATION_MS).toBeLessThanOrEqual(1200);
+
+    render(<ForgeReveal slot={sword} onClose={jest.fn()} />);
+    expect(screen.getByTestId("reveal-particles").querySelectorAll("[data-particle].reveal-particle")).toHaveLength(particles.length);
   });
 });
