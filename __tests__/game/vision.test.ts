@@ -1,6 +1,6 @@
 import { buildView } from "@/app/game/vision";
 import type { Cave, CavePlayer, CellChar } from "@/app/types/cave";
-import { SLOT_COUNT, STARTING_PUNCH, VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
+import { SLOT_COUNT, punchSlot, VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 
 const WIDTH = 60;
@@ -14,10 +14,11 @@ function makePlayer(id: string, team: Team, x: number, y: number): CavePlayer {
     position: { x, y },
     points: 0,
     facing: "right",
-    slots: [STARTING_PUNCH, ...Array<null>(SLOT_COUNT - 1).fill(null)],
+    slots: [punchSlot(), ...Array<null>(SLOT_COUNT - 1).fill(null)],
     selectedSlot: 0,
     steps: 0,
     punches: 0,
+    forges: 0,
     lastMoveAt: 0,
     lastPunchAt: 0,
   };

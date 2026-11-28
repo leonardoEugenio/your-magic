@@ -1,6 +1,7 @@
 import type { Cave, CavePlayer, CellChar, PlayerView, Position, SpriteState, ViewChar, VisiblePlayer } from "@/app/types/cave";
 import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
+import { isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
 
 const HIDDEN: ViewChar = " ";
 
@@ -53,14 +54,29 @@ export function arrowAngle(from: Position, to: Position): number {
   return (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
 }
 
+function slotView(slot: WeaponSlot): SlotView {
+  return {
+    name: slot.weapon.name,
+    weaponType: slot.weapon.weapon_type,
+    description: slot.weapon.description,
+    price: slot.weapon.price,
+    progress: Math.min(slot.progress, slot.weapon.price),
+    status: isReady(slot) ? "pronta" : "construindo",
+  };
+}
+
 function spriteOf(player: CavePlayer): SpriteState {
+  const slot = player.slots[player.selectedSlot];
+  const inHand = slot && isReady(slot) ? slot.weapon : null;
   return {
     username: player.username,
     team: player.team,
     facing: player.facing,
-    weapon: player.slots[player.selectedSlot]?.name ?? null,
+    weapon: inHand?.name ?? null,
+    weaponType: inHand?.weapon_type ?? null,
     steps: player.steps,
     punches: player.punches,
+    forges: player.forges,
   };
 }
 
@@ -97,7 +113,8 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     rows,
     players,
     self: spriteOf(me),
-    slots: me.slots.map((weapon) => weapon?.name ?? null),
+    slots: me.slots.map((slot) => slot?.weapon.name ?? null),
+    slotDetails: me.slots.map((slot) => (slot ? slotView(slot) : null)),
     selectedSlot: me.selectedSlot,
     points: me.points,
     team: me.team,

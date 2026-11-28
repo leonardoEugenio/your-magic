@@ -1,4 +1,6 @@
+import { punchValues } from "@/app/lib/weapon-schema";
 import type { Team } from "@/app/types/room";
+import type { SlotView, Weapon, WeaponSlot, WeaponType } from "@/app/types/weapon";
 
 export const MAP_WIDTH = 100;
 export const MAP_HEIGHT = 60;
@@ -16,9 +18,12 @@ export type Direction = (typeof DIRECTIONS)[number];
 
 export type Position = { x: number; y: number };
 
-export type Weapon = { name: string; range: number; cooldownMs: number };
+// O soco: alcance 1, intervalo 100 ms, de graça. Toda arma criada parte dele.
+export const STARTING_PUNCH: Weapon = { ...(punchValues() as Omit<Weapon, "price">), price: 0 };
 
-export const STARTING_PUNCH: Weapon = { name: "soco", range: 1, cooldownMs: 100 };
+export function punchSlot(): WeaponSlot {
+  return { weapon: STARTING_PUNCH, progress: 0 };
+}
 
 export const SLOT_COUNT = 9;
 
@@ -36,9 +41,11 @@ export type CavePlayer = {
   position: Position;
   points: number;
   facing: Direction;
-  slots: (Weapon | null)[];
+  slots: (WeaponSlot | null)[];
   selectedSlot: number;
   steps: number;
+  // Quantas armas ficaram prontas (na compra ou ao terminar de construir).
+  forges: number;
   punches: number;
   lastMoveAt: number;
   lastPunchAt: number;
@@ -54,9 +61,13 @@ export type SpriteState = {
   username: string;
   team: Team;
   facing: Direction;
+  // Nome e tipo da arma em uso, só se estiver pronta.
   weapon: string | null;
+  weaponType: WeaponType | null;
   steps: number;
   punches: number;
+  // Cresce a cada arma pronta: a tela faz o brilho roxo.
+  forges: number;
 };
 
 export type VisiblePlayer = SpriteState & { x: number; y: number };
@@ -65,7 +76,10 @@ export type PlayerView = {
   rows: string[];
   players: VisiblePlayer[];
   self: SpriteState;
+  // Nome da arma de cada espaço (vazio = null).
   slots: (string | null)[];
+  // Detalhes de cada espaço: progresso, preço, tipo e descrição.
+  slotDetails: (SlotView | null)[];
   selectedSlot: number;
   points: number;
   team: Team;

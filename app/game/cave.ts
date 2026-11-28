@@ -6,8 +6,9 @@ import {
   type Position,
   MOVE_COOLDOWN_MS,
   SLOT_COUNT,
-  STARTING_PUNCH,
+  punchSlot,
 } from "@/app/types/cave";
+import { isReady } from "@/app/types/weapon";
 import type { Team } from "@/app/types/room";
 
 // A base é uma área de 5 × 5 com a bandeira no centro.
@@ -56,10 +57,11 @@ export function spawnPlayer(cave: Cave, id: string, username: string, team: Team
     position: findSpawn(cave, team),
     points: 0,
     facing: team === "vermelho" ? "right" : "left",
-    slots: [STARTING_PUNCH, ...Array<null>(SLOT_COUNT - 1).fill(null)],
+    slots: [punchSlot(), ...Array<null>(SLOT_COUNT - 1).fill(null)],
     selectedSlot: 0,
     steps: 0,
     punches: 0,
+    forges: 0,
     lastMoveAt: -Infinity,
     lastPunchAt: -Infinity,
   };
@@ -107,16 +109,17 @@ export function attack(cave: Cave, id: string, now: number): AttackResult {
   const player = cave.players.get(id);
   if (!player) return "unknown-player";
 
-  const weapon = player.slots[player.selectedSlot];
-  if (!weapon) return "no-weapon";
-  if (now - player.lastPunchAt < weapon.cooldownMs) return "too-soon";
+  const slot = player.slots[player.selectedSlot];
+  if (!slot || !isReady(slot)) return "no-weapon";
+  const weapon = slot.weapon;
+  if (now - player.lastPunchAt < weapon.cooldown) return "too-soon";
 
   player.lastPunchAt = now;
   player.punches += 1;
 
   const target = {
-    x: player.position.x + STEP[player.facing].x * weapon.range,
-    y: player.position.y + STEP[player.facing].y * weapon.range,
+    x: player.position.x + STEP[player.facing].x * weapon.max_range,
+    y: player.position.y + STEP[player.facing].y * weapon.max_range,
   };
   if (cellAt(cave.map, target.x, target.y) !== "#") return "swung";
 

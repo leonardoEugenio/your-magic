@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { DIRECTIONS, SLOT_COUNT, type PlayerView } from "@/app/types/cave";
+import type { SlotStatus } from "@/app/types/weapon";
+import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "@/app/lib/weapon-schema";
 import { TEAMS, type Player, type RoomError, type RoomSnapshot } from "@/app/types/room";
 
 export const clientMessageSchema = z.discriminatedUnion("type", [
@@ -9,16 +11,31 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("attack") }),
   z.object({ type: z.literal("selectSlot"), slot: z.number().int().min(0).max(SLOT_COUNT - 1) }),
   z.object({ type: z.literal("cycleSlot"), delta: z.union([z.literal(1), z.literal(-1)]) }),
+  z.object({
+    type: z.literal("forgeWeapon"),
+    prompt: z.string().trim().min(PROMPT_MIN_LENGTH).max(PROMPT_MAX_LENGTH),
+  }),
 ]);
 
 export type ClientMessage = z.infer<typeof clientMessageSchema>;
 
-export type ServerErrorCode = RoomError | "MENSAGEM_INVALIDA";
+// Erros da forja: barra sem espaço livre, pedido anterior ainda em andamento
+// ou IA que falhou (erro, demora, resposta inválida, sem chave).
+export type ForgeErrorCode = "SEM_ESPACO" | "FORJA_OCUPADA" | "FORJA_FALHOU";
+
+export const FORGE_ERROR_MESSAGES: Record<ForgeErrorCode, string> = {
+  SEM_ESPACO: "Sem espaço livre na barra",
+  FORJA_OCUPADA: "Espere a IA terminar a arma anterior",
+  FORJA_FALHOU: "Não foi possível criar a arma. Tente de novo.",
+};
+
+export type ServerErrorCode = RoomError | ForgeErrorCode | "MENSAGEM_INVALIDA";
 
 export type ServerMessage =
   | { type: "joined"; player: Player }
   | { type: "room"; room: RoomSnapshot }
   | { type: "view"; view: PlayerView }
+  | { type: "forgeResult"; slot: number; status: SlotStatus }
   | { type: "error"; code: ServerErrorCode; message: string };
 
 export function parseClientMessage(raw: string): ClientMessage | null {

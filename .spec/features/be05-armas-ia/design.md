@@ -32,9 +32,10 @@ cliente (forja)                servidor (room-socket → cave-session)          
 
 | Arquivo | Papel |
 |---|---|
-| `app/lib/weapon-schema.ts` | Tabela `WEAPON_FIELDS` (tipo, limites, valor do soco, peso) e o esquema Zod/JSON da resposta da IA |
+| `app/lib/weapon-fields.ts` | Tabela `WEAPON_FIELDS` (tipo, limites, valor do soco, sentido, peso) e enums |
+| `app/lib/weapon-schema.ts` | `punchValues()` e `weaponResponseJsonSchema()`, gerados da tabela |
 | `app/types/weapon.ts` | `WeaponSpec` (todos os campos), `Weapon` (spec + preço), `WeaponSlot` |
-| `app/types/cave.ts` | `CavePlayer.slots: (WeaponSlot \| null)[]`, `forges`; view com `SlotView` |
+| `app/types/cave.ts` | `CavePlayer.slots: (WeaponSlot \| null)[]`, `forges`; view com `slotDetails: SlotView[]` |
 | `app/game/weapon.ts` | `normalizeWeapon(raw)` e `priceFloor(spec)` — puras |
 | `app/game/cave.ts` | `addForgedWeapon`, alcance/intervalo da arma, enchimento ao quebrar |
 | `app/game/vision.ts` | `slots` como `SlotView`, `weaponType` e `forges` no `SpriteState` |
@@ -71,7 +72,7 @@ normalizado de 0 a 1 (`↑` maior é melhor, `↓` menor é melhor). Booleano li
 
 | Campo | Tipo / limites | Soco | Sentido | Peso |
 |---|---|---|---|---|
-| name | texto 1–40 | "Soco" | — | 0 |
+| name | texto 1–40 | "soco" | — | 0 |
 | description | texto 0–200 | "Um soco." | — | 0 |
 | weapon_type | corpo_a_corpo · projetil · explosiva · raio · area | corpo_a_corpo | enum | 2 |
 | damage | 0–100 | 1 | ↑ | 20 |
@@ -232,7 +233,8 @@ type SlotView = {
   progress: number;          // = price quando pronta
   status: "pronta" | "construindo";
 };
-PlayerView.slots: (SlotView | null)[]
+PlayerView.slots: (string | null)[]          // nomes (como em be03)
+PlayerView.slotDetails: (SlotView | null)[]
 SpriteState.weapon: string | null      // nome da arma em uso, só se pronta
 SpriteState.weaponType: WeaponType | null
 SpriteState.forges: number             // cresce a cada arma pronta → brilho roxo

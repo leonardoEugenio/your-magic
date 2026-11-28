@@ -7,17 +7,25 @@
     (atalho: `onp-spec tarefa <feature> <T-xxx> <status>`)
   T-016 (contrato: tipos, tabela de campos e mensagens) é feita e commitada
   ANTES das faixas — as demais tarefas só consomem o contrato (ver design.md).
+  Escolha do usuário (2026-11-28): paralelizar T-017, T-018, T-019 e T-021;
+  T-020 e T-022 depois, uma após a outra. Executar só depois que
+  be04-animacoes-boneco for commitada (ela edita player-sprite, cave-view e
+  globals.css). Com T-016 concluída, regenerar:
+  `onp-spec plano be05-armas-ia --paralelizar T-017,T-018,T-019,T-021`.
 -->
 
-## T-016 — Contrato: campos da arma, tipos e mensagens [pendente]
+## T-016 — Contrato: campos da arma, tipos e mensagens [em-andamento]
 - Refs: US-017, AC-054, AC-057
-- Arquivos: app/lib/weapon-schema.ts, app/types/weapon.ts, app/types/cave.ts, app/lib/room-messages.ts
+- Arquivos: app/lib/weapon-fields.ts, app/lib/weapon-schema.ts, app/types/weapon.ts, app/types/cave.ts, app/lib/room-messages.ts, app/game/cave.ts, app/game/vision.ts, __tests__/game/vision.test.ts
 - Esforço: alto
 - Notas: `WEAPON_FIELDS` com a tabela do design.md (tipo, limites, valor do
   soco, sentido, peso) — fonte única dos limites, do esquema JSON da IA e do
   piso. `weaponResponseJsonSchema()` (campos + `price`), `STARTING_PUNCH`
   completo (preço 0). Tipos `WeaponSpec`, `Weapon`, `WeaponSlot`, `SlotView`.
-  Mensagens `forgeWeapon`, `forgeResult` e códigos de erro.
+  Mensagens `forgeWeapon`, `forgeResult` e códigos de erro. Feito: adaptação
+  mínima de cave.ts/vision.ts ao novo formato dos espaços (`WeaponSlot`), para
+  a árvore seguir verde; `PlayerView.slots` continua com os nomes e ganhou
+  `slotDetails` ao lado, para a tela atual não quebrar antes de T-021.
 
 ## T-017 — Regras da arma: ajustar aos limites e piso de preço [pendente]
 - Refs: US-017, AC-054, AC-055, AC-056
