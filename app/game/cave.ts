@@ -5,6 +5,7 @@ import {
   type Direction,
   type Position,
   MOVE_COOLDOWN_MS,
+  SLOT_COUNT,
   STARTING_PUNCH,
 } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
@@ -31,8 +32,8 @@ function cellAt(map: CaveMap, x: number, y: number) {
   return map.cells[y * map.width + x];
 }
 
-// Primeira célula de caminho da base (ordem de leitura) sem ninguém;
-// se todas estiverem ocupadas, a primeira.
+// Primeira célula de caminho da base (ordem de leitura) sem ninguém,
+// ou a primeira delas quando todas estiverem ocupadas.
 function findSpawn(cave: Cave, team: Team, ignoreId?: string): Position {
   const flag = cave.map.flags[team];
   const free: Position[] = [];
@@ -53,7 +54,11 @@ export function spawnPlayer(cave: Cave, id: string, username: string, team: Team
     team,
     position: findSpawn(cave, team),
     points: 0,
-    weapon: STARTING_PUNCH,
+    facing: team === "vermelho" ? "right" : "left",
+    slots: [STARTING_PUNCH, ...Array<null>(SLOT_COUNT - 1).fill(null)],
+    selectedSlot: 0,
+    steps: 0,
+    punches: 0,
     lastMoveAt: -Infinity,
     lastPunchAt: -Infinity,
   };
@@ -93,7 +98,8 @@ export function act(cave: Cave, id: string, direction: Direction, now: number): 
   }
 
   if (cell === "#") {
-    if (now - player.lastPunchAt < player.weapon.cooldownMs) return "too-soon";
+    const weapon = player.slots[player.selectedSlot];
+    if (!weapon || now - player.lastPunchAt < weapon.cooldownMs) return "too-soon";
     cave.map.cells[target.y * cave.map.width + target.x] = ".";
     player.points += 1;
     player.lastPunchAt = now;

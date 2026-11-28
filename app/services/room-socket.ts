@@ -27,7 +27,9 @@ function sendError(socket: WebSocket, result: Extract<RoomResult<unknown>, { ok:
   send(socket, { type: "error", code: result.error, message: ROOM_ERROR_MESSAGES[result.error] });
 }
 
-function applyMessage(room: Room, playerId: string, message: Exclude<ClientMessage, { type: "move" }>) {
+type RoomMessage = Extract<ClientMessage, { type: "join" | "chooseTeam" }>;
+
+function applyMessage(room: Room, playerId: string, message: RoomMessage) {
   if (message.type === "join") return joinRoom(room, message.username, playerId);
   return chooseTeam(room, playerId, message.team);
 }
@@ -53,6 +55,8 @@ export function attachRoomSocket(
         if (cave.move(playerId, message.direction)) sendViews(sockets, cave);
         return;
       }
+      // attack, selectSlot e cycleSlot: comportamento entra na T-011.
+      if (message.type !== "join" && message.type !== "chooseTeam") return;
       if (message.type === "join" && room.players.has(playerId)) return;
 
       const result = applyMessage(room, playerId, message);

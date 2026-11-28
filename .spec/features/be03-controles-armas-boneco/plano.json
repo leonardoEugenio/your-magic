@@ -1,0 +1,165 @@
+{
+  "runId": "your-magic-be03-controles-armas-boneco-mwzzu7vw",
+  "feature": "be03-controles-armas-boneco",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-28 05:52",
+  "branchTrabalho": "spec/be03-controles-armas-boneco",
+  "baseDir": ".spec/features/be03-controles-armas-boneco",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be03-controles-armas-boneco-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2",
+      "faixa-3"
+    ],
+    [
+      "faixa-4"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be03-controles-armas-boneco-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be03-controles-armas-boneco-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-009",
+          "titulo": "Regras: virar, bater com Espaço e barra de armas",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/game/cave.ts",
+            "__tests__/game/cave.test.ts"
+          ],
+          "refs": [
+            "US-008",
+            "US-009",
+            "AC-013",
+            "AC-014",
+            "AC-016",
+            "AC-024",
+            "AC-025",
+            "AC-027",
+            "AC-028",
+            "AC-029",
+            "AC-037"
+          ]
+        },
+        {
+          "id": "T-011",
+          "titulo": "Servidor: mensagens de bater e trocar de arma",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/game/cave.ts",
+            "app/services/cave-session.ts",
+            "app/services/room-socket.ts",
+            "__tests__/services/cave-socket.test.ts"
+          ],
+          "refs": [
+            "US-008",
+            "US-009",
+            "AC-013",
+            "AC-015",
+            "AC-027",
+            "AC-028"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be03-controles-armas-boneco-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be03-controles-armas-boneco-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-010",
+          "titulo": "Visão: estado do boneco e da barra na view",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/game/vision.ts",
+            "__tests__/game/vision.test.ts"
+          ],
+          "refs": [
+            "US-011",
+            "AC-026",
+            "AC-033",
+            "AC-036"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-3",
+      "branch": "spec/be03-controles-armas-boneco-faixa-3",
+      "worktree": "../onp-worktrees/your-magic-be03-controles-armas-boneco-faixa-3",
+      "tarefas": [
+        {
+          "id": "T-012",
+          "titulo": "Tela cheia, botão de trocar de time, barra de armas e teclas",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/page.tsx",
+            "app/hooks/use-room.ts",
+            "app/hooks/use-move-keys.ts",
+            "app/components/cave/weapon-bar.tsx",
+            "app/components/cave/cave-hud.tsx",
+            "app/tests/caverna.spec.ts",
+            "app/tests/sala.spec.ts",
+            "app/tests/controles.spec.ts"
+          ],
+          "refs": [
+            "US-008",
+            "US-009",
+            "US-010",
+            "AC-013",
+            "AC-025",
+            "AC-026",
+            "AC-027",
+            "AC-028",
+            "AC-029",
+            "AC-030",
+            "AC-031"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-4",
+      "branch": "spec/be03-controles-armas-boneco-faixa-4",
+      "worktree": "../onp-worktrees/your-magic-be03-controles-armas-boneco-faixa-4",
+      "tarefas": [
+        {
+          "id": "T-013",
+          "titulo": "Boneco: corpo, rosto, braços, pernas, arma e nome",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/components/cave/player-sprite.tsx",
+            "app/components/cave/cave-view.tsx",
+            "app/tests/boneco.spec.ts"
+          ],
+          "refs": [
+            "US-011",
+            "AC-032",
+            "AC-033",
+            "AC-034",
+            "AC-035",
+            "AC-036"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [],
+  "concluidas": [],
+  "avisos": []
+}

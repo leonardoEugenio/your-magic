@@ -15,32 +15,38 @@ function isInBase(map: CaveMap, x: number, y: number, margin = 0) {
   );
 }
 
-// Bolsões = componentes conexos (8 vizinhos) de células "." fora das bases.
+// Células do quadrado de raio `radius` ao redor de `center` (inclui o centro).
+function square(center: Position, radius: number): Position[] {
+  const cells: Position[] = [];
+  for (let dy = -radius; dy <= radius; dy++) {
+    for (let dx = -radius; dx <= radius; dx++) cells.push({ x: center.x + dx, y: center.y + dy });
+  }
+  return cells;
+}
+
+const isFreeOutsideBase = (map: CaveMap, cell: Position) => at(map, cell.x, cell.y) === "." && !isInBase(map, cell.x, cell.y);
+
+// Um bolsão: componente conexo (8 vizinhos) de células "." fora das bases, a partir de `start`.
+function collectPocket(map: CaveMap, start: Position, seen: Set<number>): Position[] {
+  const pocket: Position[] = [];
+  const stack = [start];
+  seen.add(start.y * map.width + start.x);
+  while (stack.length > 0) {
+    const cell = stack.pop()!;
+    pocket.push(cell);
+    const unseen = square(cell, 1).filter((n) => isFreeOutsideBase(map, n) && !seen.has(n.y * map.width + n.x));
+    unseen.forEach((n) => seen.add(n.y * map.width + n.x));
+    stack.push(...unseen);
+  }
+  return pocket;
+}
+
 function findPockets(map: CaveMap): Position[][] {
   const seen = new Set<number>();
   const pockets: Position[][] = [];
   for (let y = 0; y < map.height; y++) {
     for (let x = 0; x < map.width; x++) {
-      if (at(map, x, y) !== "." || isInBase(map, x, y) || seen.has(y * map.width + x)) continue;
-      const pocket: Position[] = [];
-      const stack = [{ x, y }];
-      seen.add(y * map.width + x);
-      while (stack.length > 0) {
-        const cell = stack.pop()!;
-        pocket.push(cell);
-        for (let dy = -1; dy <= 1; dy++) {
-          for (let dx = -1; dx <= 1; dx++) {
-            const nx = cell.x + dx;
-            const ny = cell.y + dy;
-            const key = ny * map.width + nx;
-            if (at(map, nx, ny) === "." && !isInBase(map, nx, ny) && !seen.has(key)) {
-              seen.add(key);
-              stack.push({ x: nx, y: ny });
-            }
-          }
-        }
-      }
-      pockets.push(pocket);
+      if (isFreeOutsideBase(map, { x, y }) && !seen.has(y * map.width + x)) pockets.push(collectPocket(map, { x, y }, seen));
     }
   }
   return pockets;
@@ -76,12 +82,8 @@ describe("geração do mapa", () => {
       expect(at(map, vermelho.x, vermelho.y)).toBe("r");
       expect(at(map, azul.x, azul.y)).toBe("b");
       for (const flag of [vermelho, azul]) {
-        for (let dy = -2; dy <= 2; dy++) {
-          for (let dx = -2; dx <= 2; dx++) {
-            if (dx === 0 && dy === 0) continue;
-            expect(at(map, flag.x + dx, flag.y + dy)).toBe(".");
-          }
-        }
+        const baseCells = square(flag, 2).filter((cell) => cell.x !== flag.x || cell.y !== flag.y);
+        baseCells.forEach((cell) => expect(at(map, cell.x, cell.y)).toBe("."));
       }
       expect(map.cells.filter((cell) => cell === "r")).toHaveLength(1);
       expect(map.cells.filter((cell) => cell === "b")).toHaveLength(1);
@@ -124,12 +126,8 @@ describe("geração do mapa", () => {
   it.each(SEEDS)("@spec:AC-011 nenhum bolsão encosta numa base: ela é cercada de paredes (semente %d)", (seed) => {
     const map = generateMap(seed);
     for (const flag of Object.values(map.flags)) {
-      for (let dy = -3; dy <= 3; dy++) {
-        for (let dx = -3; dx <= 3; dx++) {
-          const onBaseRing = Math.abs(dx) === 3 || Math.abs(dy) === 3;
-          if (onBaseRing) expect(at(map, flag.x + dx, flag.y + dy)).toBe("#");
-        }
-      }
+      const ring = square(flag, 3).filter((cell) => Math.abs(cell.x - flag.x) === 3 || Math.abs(cell.y - flag.y) === 3);
+      ring.forEach((cell) => expect(at(map, cell.x, cell.y)).toBe("#"));
     }
     for (const pocket of findPockets(map)) {
       for (const cell of pocket) expect(isInBase(map, cell.x, cell.y, 1)).toBe(false);

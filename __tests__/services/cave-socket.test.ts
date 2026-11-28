@@ -4,18 +4,13 @@
 import { AddressInfo } from "node:net";
 import { WebSocket, WebSocketServer } from "ws";
 import { createRoom } from "@/app/game/room";
-import type { ServerMessage } from "@/app/lib/room-messages";
 import { createCaveSession } from "@/app/services/cave-session";
 import { attachRoomSocket } from "@/app/services/room-socket";
-import { VIEW_HEIGHT, VIEW_WIDTH, type Direction, type PlayerView } from "@/app/types/cave";
+import { VIEW_HEIGHT, VIEW_WIDTH, type Direction } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
+import { connectTestClient, sendMessage, type TestClient } from "@/test-utils/ws-client";
 
-type Client = {
-  socket: WebSocket;
-  next: (type: ServerMessage["type"]) => Promise<ServerMessage>;
-  // Espera uma view que satisfaça o teste, descartando as anteriores.
-  viewWhere: (accept: (view: PlayerView) => boolean) => Promise<PlayerView>;
-};
+type Client = TestClient;
 
 let wss: WebSocketServer;
 let url: string;
@@ -43,37 +38,9 @@ afterEach(async () => {
   await new Promise((resolve) => wss.close(resolve));
 });
 
-async function connect(): Promise<Client> {
-  const socket = new WebSocket(url);
-  clients.push(socket);
-  const inbox: ServerMessage[] = [];
-  socket.on("message", (data) => inbox.push(JSON.parse(String(data))));
-  await new Promise((resolve) => socket.on("open", resolve));
+const connect = () => connectTestClient(url, clients);
 
-  const next = (type: ServerMessage["type"]) =>
-    new Promise<ServerMessage>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error(`sem mensagem ${type}`)), 2000);
-      const poll = setInterval(() => {
-        const index = inbox.findIndex((message) => message.type === type);
-        if (index < 0) return;
-        clearInterval(poll);
-        clearTimeout(timer);
-        resolve(inbox.splice(index, 1)[0]);
-      }, 10);
-    });
-
-  const viewWhere = async (accept: (view: PlayerView) => boolean) => {
-    for (;;) {
-      const message = await next("view");
-      if (message.type === "view" && accept(message.view)) return message.view;
-    }
-  };
-  return { socket, next, viewWhere };
-}
-
-function send(client: Client, message: object) {
-  client.socket.send(JSON.stringify(message));
-}
+const send = sendMessage;
 
 async function playerOnTeam(username: string, team: Team): Promise<Client> {
   const client = await connect();

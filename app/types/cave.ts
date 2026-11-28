@@ -20,6 +20,8 @@ export type Weapon = { name: string; range: number; cooldownMs: number };
 
 export const STARTING_PUNCH: Weapon = { name: "soco", range: 1, cooldownMs: 100 };
 
+export const SLOT_COUNT = 9;
+
 export type CaveMap = {
   width: number;
   height: number;
@@ -33,7 +35,11 @@ export type CavePlayer = {
   team: Team;
   position: Position;
   points: number;
-  weapon: Weapon;
+  facing: Direction;
+  slots: (Weapon | null)[];
+  selectedSlot: number;
+  steps: number;
+  punches: number;
   lastMoveAt: number;
   lastPunchAt: number;
 };
@@ -43,11 +49,24 @@ export type Cave = {
   players: Map<string, CavePlayer>;
 };
 
-export type VisiblePlayer = { username: string; team: Team; x: number; y: number };
+// O que a tela precisa para desenhar e animar um boneco.
+export type SpriteState = {
+  username: string;
+  team: Team;
+  facing: Direction;
+  weapon: string | null;
+  steps: number;
+  punches: number;
+};
+
+export type VisiblePlayer = SpriteState & { x: number; y: number };
 
 export type PlayerView = {
   rows: string[];
   players: VisiblePlayer[];
+  self: SpriteState;
+  slots: (string | null)[];
+  selectedSlot: number;
   points: number;
   team: Team;
   arrowAngle: number;

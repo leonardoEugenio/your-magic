@@ -1,13 +1,26 @@
 import { buildView } from "@/app/game/vision";
 import type { Cave, CavePlayer, CellChar } from "@/app/types/cave";
-import { STARTING_PUNCH, VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
+import { SLOT_COUNT, STARTING_PUNCH, VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 
 const WIDTH = 60;
 const HEIGHT = 40;
 
 function makePlayer(id: string, team: Team, x: number, y: number): CavePlayer {
-  return { id, username: id, team, position: { x, y }, points: 0, weapon: STARTING_PUNCH, lastMoveAt: 0, lastPunchAt: 0 };
+  return {
+    id,
+    username: id,
+    team,
+    position: { x, y },
+    points: 0,
+    facing: "right",
+    slots: [STARTING_PUNCH, ...Array<null>(SLOT_COUNT - 1).fill(null)],
+    selectedSlot: 0,
+    steps: 0,
+    punches: 0,
+    lastMoveAt: 0,
+    lastPunchAt: 0,
+  };
 }
 
 // Caverna montada à mão: borda de rocha, miolo `fill`, bandeiras fixas.
@@ -78,8 +91,8 @@ describe("visão do jogador", () => {
     expect(buildView(cave, "b").players).toEqual([]);
 
     setCell(cave, 32, 20, ".");
-    expect(buildView(cave, "a").players).toEqual([{ username: "b", team: "azul", x: 15, y: 7 }]);
-    expect(buildView(cave, "b").players).toEqual([{ username: "a", team: "vermelho", x: 5, y: 7 }]);
+    expect(buildView(cave, "a").players).toMatchObject([{ username: "b", team: "azul", x: 15, y: 7 }]);
+    expect(buildView(cave, "b").players).toMatchObject([{ username: "a", team: "vermelho", x: 5, y: 7 }]);
   });
 
   it("@spec:AC-019 jogador fora da janela não aparece mesmo em campo aberto", () => {

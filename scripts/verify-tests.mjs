@@ -88,4 +88,10 @@ if (existsSync(playwrightOut)) {
 
 writeFileSync(mergedOut, `${JSON.stringify({ testResults }, null, 2)}\n`);
 
-process.exit(jestProc.status !== 0 || playwrightProc.status !== 0 ? 1 : 0);
+// Lint faz parte do gate: os padrões do projeto (CLAUDE.md) também são prova.
+const lintProc = run("npx", ["eslint", "."]);
+if (lintProc.stdout) process.stdout.write(lintProc.stdout);
+if (lintProc.status !== 0) process.stderr.write("✘ eslint encontrou problemas — o gate não passa com lint quebrado.\n");
+
+const failed = [jestProc, playwrightProc, lintProc].some((proc) => proc.status !== 0);
+process.exit(failed ? 1 : 0);

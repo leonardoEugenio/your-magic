@@ -374,10 +374,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be01-sala-escolha-time",
       "ref": "—",
-      "ocorrencias": 1,
+      "ocorrencias": 2,
       "primeiraVez": "2026-11-28T05:38:46.822Z",
-      "ultimaVez": "2026-11-28T05:38:46.822Z",
-      "gitRev": "a58e9e1"
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
     },
     "TASK_CONCLUIDA_SEM_PROVA::be02-mapa-caverna::T-005": {
       "codigo": "TASK_CONCLUIDA_SEM_PROVA",
@@ -423,6 +423,150 @@
       "primeiraVez": "2026-11-28T05:42:13.773Z",
       "ultimaVez": "2026-11-28T05:44:19.267Z",
       "gitRev": "32defea"
+    },
+    "VERIFY_OBSOLETO::be02-mapa-caverna::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be02-mapa-caverna",
+      "ref": "—",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "ARQUIVO_INEXISTENTE::be03-controles-armas-boneco::T-012": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "T-012",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "ARQUIVO_INEXISTENTE::be03-controles-armas-boneco::T-013": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "T-013",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "AC_SEM_TESTE::be03-controles-armas-boneco::AC-025": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "AC-025",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "AC_SEM_TESTE::be03-controles-armas-boneco::AC-037": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "AC-037",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "AC_SEM_TESTE::be03-controles-armas-boneco::AC-026": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "AC-026",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "AC_SEM_TESTE::be03-controles-armas-boneco::AC-027": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "AC-027",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "AC_SEM_TESTE::be03-controles-armas-boneco::AC-028": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "AC-028",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "AC_SEM_TESTE::be03-controles-armas-boneco::AC-029": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "AC-029",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "AC_SEM_TESTE::be03-controles-armas-boneco::AC-030": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "AC-030",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "AC_SEM_TESTE::be03-controles-armas-boneco::AC-031": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "AC-031",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "AC_SEM_TESTE::be03-controles-armas-boneco::AC-032": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "AC-032",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "AC_SEM_TESTE::be03-controles-armas-boneco::AC-033": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "AC-033",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "AC_SEM_TESTE::be03-controles-armas-boneco::AC-034": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "AC-034",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "AC_SEM_TESTE::be03-controles-armas-boneco::AC-035": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "AC-035",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
+    },
+    "AC_SEM_TESTE::be03-controles-armas-boneco::AC-036": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be03-controles-armas-boneco",
+      "ref": "AC-036",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:52:11.127Z",
+      "ultimaVez": "2026-11-28T05:52:11.127Z",
+      "gitRev": "473d8a2"
     }
   }
 }

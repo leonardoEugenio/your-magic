@@ -1,7 +1,7 @@
 # Spec: Mapa da caverna
 
 > feature: be02-mapa-caverna
-> status: auditada
+> status: em-implementacao
 
 ## Contexto
 
@@ -66,17 +66,19 @@ caminho e juntar pontos de construção.
 - **Então** ele aparece uma célula à direita
 - **E** W/↑, A/← e S/↓ movem para cima, esquerda e baixo do mesmo jeito
 
-#### AC-013 — Andar contra uma parede quebra a parede com um soco
+#### AC-013 — Espaço soca a parede para onde o boneco está virado
 
-- **Dado** um jogador com 0 pontos de construção e uma parede logo acima dele
-- **Quando** ele aperta W
+<!-- Alterado por be03-controles-armas-boneco: antes, andar contra a parede quebrava. -->
+
+- **Dado** um jogador com 0 pontos de construção, o soco selecionado e virado para uma parede logo acima dele
+- **Quando** ele aperta Espaço
 - **Então** a parede vira caminho e o jogador continua no mesmo lugar
 - **E** o painel mostra "Pontos de construção: 1"
 
 #### AC-014 — Rocha da borda e bandeira não quebram
 
-- **Dado** um jogador ao lado da borda de rocha ou de uma bandeira
-- **Quando** ele anda contra ela
+- **Dado** um jogador virado para a borda de rocha ou para uma bandeira, logo ao lado dela
+- **Quando** ele aperta Espaço
 - **Então** nada muda: o jogador fica no lugar, a rocha ou a bandeira continuam lá e ele não ganha ponto
 
 #### AC-015 — Parede quebrada fica quebrada para todos
@@ -87,8 +89,8 @@ caminho e juntar pontos de construção.
 
 #### AC-016 — O soco inicial tem alcance 1 e um intervalo de 100 ms
 
-- **Dado** um jogador que acabou de dar um soco com o soco inicial (alcance 1, intervalo de 100 ms)
-- **Quando** ele tenta socar de novo antes de passar 100 ms
+- **Dado** um jogador que acabou de dar um soco (Espaço) com o soco inicial (alcance 1, intervalo de 100 ms)
+- **Quando** ele aperta Espaço de novo antes de passar 100 ms
 - **Então** o segundo soco é ignorado e a parede seguinte continua inteira
 - **E** depois de 100 ms o soco volta a funcionar
 - **E** andar também respeita um intervalo mínimo de 100 ms entre passos

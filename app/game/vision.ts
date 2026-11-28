@@ -1,4 +1,4 @@
-import type { Cave, CellChar, PlayerView, Position, ViewChar, VisiblePlayer } from "@/app/types/cave";
+import type { Cave, CavePlayer, CellChar, PlayerView, Position, SpriteState, ViewChar, VisiblePlayer } from "@/app/types/cave";
 import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 
@@ -53,6 +53,17 @@ export function arrowAngle(from: Position, to: Position): number {
   return (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
 }
 
+function spriteOf(player: CavePlayer): SpriteState {
+  return {
+    username: player.username,
+    team: player.team,
+    facing: player.facing,
+    weapon: player.slots[player.selectedSlot]?.name ?? null,
+    steps: player.steps,
+    punches: player.punches,
+  };
+}
+
 export function buildView(cave: Cave, playerId: string): PlayerView {
   const me = cave.players.get(playerId);
   if (!me) throw new Error(`Jogador ${playerId} não está na caverna`);
@@ -78,13 +89,16 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     const y = other.position.y - originY;
     if (x < 0 || y < 0 || x >= VIEW_WIDTH || y >= VIEW_HEIGHT) continue;
     if (rows[y][x] === HIDDEN) continue;
-    players.push({ username: other.username, team: other.team, x, y });
+    players.push({ ...spriteOf(other), x, y });
   }
 
   const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
   return {
     rows,
     players,
+    self: spriteOf(me),
+    slots: me.slots.map((weapon) => weapon?.name ?? null),
+    selectedSlot: me.selectedSlot,
     points: me.points,
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),

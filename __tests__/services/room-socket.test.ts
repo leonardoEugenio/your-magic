@@ -5,8 +5,9 @@ import { AddressInfo } from "node:net";
 import { WebSocket, WebSocketServer } from "ws";
 import { attachRoomSocket } from "@/app/services/room-socket";
 import type { ServerMessage } from "@/app/lib/room-messages";
+import { connectTestClient, sendMessage, type TestClient } from "@/test-utils/ws-client";
 
-type Client = { socket: WebSocket; next: (type: ServerMessage["type"]) => Promise<ServerMessage> };
+type Client = TestClient;
 
 let wss: WebSocketServer;
 let url: string;
@@ -24,30 +25,9 @@ afterEach(async () => {
   await new Promise((resolve) => wss.close(resolve));
 });
 
-async function connect(): Promise<Client> {
-  const socket = new WebSocket(url);
-  clients.push(socket);
-  const inbox: ServerMessage[] = [];
-  socket.on("message", (data) => inbox.push(JSON.parse(String(data))));
-  await new Promise((resolve) => socket.on("open", resolve));
+const connect = () => connectTestClient(url, clients);
 
-  const next = (type: ServerMessage["type"]) =>
-    new Promise<ServerMessage>((resolve, reject) => {
-      const timer = setTimeout(() => reject(new Error(`sem mensagem ${type}`)), 2000);
-      const poll = setInterval(() => {
-        const index = inbox.findIndex((message) => message.type === type);
-        if (index < 0) return;
-        clearInterval(poll);
-        clearTimeout(timer);
-        resolve(inbox.splice(index, 1)[0]);
-      }, 10);
-    });
-  return { socket, next };
-}
-
-function send(client: Client, message: object) {
-  client.socket.send(JSON.stringify(message));
-}
+const send = sendMessage;
 
 async function joined(username: string): Promise<Client> {
   const client = await connect();

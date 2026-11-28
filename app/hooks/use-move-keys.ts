@@ -18,8 +18,8 @@ function isTypingTarget(target: EventTarget | null): boolean {
   return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
 }
 
-// Teclado (WASD e setas) -> intenção de movimento. Segurar a tecla repete o passo;
-// o servidor é quem aplica o intervalo mínimo entre passos.
+// Teclado (WASD e setas) vira intenção de movimento. Segurar a tecla repete o
+// passo, e o servidor é quem aplica o intervalo mínimo entre passos.
 export function useMoveKeys(enabled: boolean, onMove: (direction: Direction) => void) {
   useEffect(() => {
     if (!enabled) return;

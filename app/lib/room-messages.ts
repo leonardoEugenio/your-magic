@@ -1,11 +1,14 @@
 import { z } from "zod";
-import { DIRECTIONS, type PlayerView } from "@/app/types/cave";
+import { DIRECTIONS, SLOT_COUNT, type PlayerView } from "@/app/types/cave";
 import { TEAMS, type Player, type RoomError, type RoomSnapshot } from "@/app/types/room";
 
 export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("join"), username: z.string() }),
   z.object({ type: z.literal("chooseTeam"), team: z.enum(TEAMS) }),
   z.object({ type: z.literal("move"), direction: z.enum(DIRECTIONS) }),
+  z.object({ type: z.literal("attack") }),
+  z.object({ type: z.literal("selectSlot"), slot: z.number().int().min(0).max(SLOT_COUNT - 1) }),
+  z.object({ type: z.literal("cycleSlot"), delta: z.union([z.literal(1), z.literal(-1)]) }),
 ]);
 
 export type ClientMessage = z.infer<typeof clientMessageSchema>;
