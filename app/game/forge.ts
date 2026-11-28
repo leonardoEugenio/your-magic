@@ -3,6 +3,11 @@ import { isReady, type SlotStatus, type Weapon } from "@/app/types/weapon";
 
 export type ForgeOutcome = { slot: number; status: SlotStatus };
 
+// Uma arma em construção por vez (be08): enquanto houver uma, não se cria outra.
+export function hasPendingWeapon(player: CavePlayer): boolean {
+  return player.slots.some((slot) => slot !== null && !isReady(slot));
+}
+
 // Primeiro espaço vazio da barra (0 a 8), ou -1 se estiverem todos ocupados.
 export function freeSlot(player: CavePlayer): number {
   return player.slots.findIndex((slot) => slot === null);
@@ -21,7 +26,7 @@ export function addForgedWeapon(cave: Cave, id: string, weapon: Weapon): ForgeOu
   const player = cave.players.get(id);
   if (!player) return null;
   const slot = freeSlot(player);
-  if (slot === -1) return null;
+  if (slot === -1 || hasPendingWeapon(player)) return null;
 
   const paid = Math.min(player.points, weapon.price);
   player.points -= paid;
@@ -33,8 +38,8 @@ export function addForgedWeapon(cave: Cave, id: string, weapon: Weapon): ForgeOu
   return { slot, status: "pronta" };
 }
 
-// Um ponto de matéria ganho (parede quebrada): enche a arma em construção mais
-// à esquerda; sem nenhuma em construção, vai para o saldo.
+// Um ponto de matéria ganho (parede quebrada) enche a arma em construção.
+// Sem nenhuma em construção, ele vai para o saldo.
 export function gainMatter(player: CavePlayer): void {
   const index = player.slots.findIndex((slot) => slot !== null && !isReady(slot));
   const pending = index === -1 ? null : player.slots[index];

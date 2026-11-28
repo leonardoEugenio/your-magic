@@ -1,6 +1,7 @@
-import { gainMatter } from "@/app/game/forge";
+import { breakArea } from "@/app/game/area";
+import { cellAt, stepFrom } from "@/app/game/grid";
 import type { Cave, CavePlayer, Position } from "@/app/types/cave";
-import { isReady } from "@/app/types/weapon";
+import { isReady, type Weapon } from "@/app/types/weapon";
 
 // O golpe automático (andar contra a parede) é mais lento que o Espaço:
 // espera o dobro do intervalo da arma desde o último golpe.
@@ -8,8 +9,9 @@ export const AUTO_HIT_COOLDOWN_FACTOR = 2;
 
 export type AutoHitResult = "punched" | "too-soon" | "no-melee";
 
-// Andar contra uma parede com uma arma corpo a corpo pronta quebra a parede.
-// Espaço vazio, arma em construção ou à distância não fazem nada aqui.
+// Andar contra uma parede com uma arma corpo a corpo pronta quebra a parede
+// (e a área do impacto ou da explosão da arma, be08). Espaço vazio, arma em
+// construção ou à distância não fazem nada aqui.
 export function autoHit(cave: Cave, player: CavePlayer, target: Position, now: number): AutoHitResult {
   const slot = player.slots[player.selectedSlot];
   if (!slot || !isReady(slot) || slot.weapon.weapon_type !== "corpo_a_corpo") return "no-melee";
@@ -17,7 +19,25 @@ export function autoHit(cave: Cave, player: CavePlayer, target: Position, now: n
 
   player.lastPunchAt = now;
   player.punches += 1;
-  cave.map.cells[target.y * cave.map.width + target.x] = ".";
-  gainMatter(player);
+  breakArea(cave, player, target, player.facing, slot.weapon, true);
   return "punched";
+}
+
+// Golpe corpo a corpo na hora (Espaço). Segue até o alcance e para na primeira
+// célula que não é caminho. Parede atingida quebra com a área do impacto.
+// Rocha, bandeira, borda ou o fim do alcance só disparam a explosão (se houver)
+// na última célula livre. Devolve true se alguma parede quebrou.
+export function strike(cave: Cave, player: CavePlayer, weapon: Weapon): boolean {
+  let lastFree = player.position;
+  for (let distance = 1; distance <= weapon.max_range; distance++) {
+    const position = stepFrom(player.position, player.facing, distance);
+    const cell = cellAt(cave.map, position.x, position.y);
+    if (cell === ".") {
+      lastFree = position;
+      continue;
+    }
+    if (cell === "#") return breakArea(cave, player, position, player.facing, weapon, true) > 0;
+    break;
+  }
+  return breakArea(cave, player, lastFree, player.facing, weapon, false) > 0;
 }

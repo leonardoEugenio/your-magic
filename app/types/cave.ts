@@ -62,6 +62,8 @@ export type Projectile = {
   stepMs: number;
   nextStepAt: number;
   weaponType: WeaponType;
+  // A arma que disparou: alcance, impacto e explosão ao parar.
+  weapon: Weapon;
 };
 
 export type Cave = {

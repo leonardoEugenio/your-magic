@@ -1,5 +1,5 @@
 import { attack, move, selectSlot } from "@/app/game/cave";
-import { addForgedWeapon } from "@/app/game/forge";
+import { addForgedWeapon, hasPendingWeapon } from "@/app/game/forge";
 import { buildView } from "@/app/game/vision";
 import { normalizeWeapon } from "@/app/game/weapon";
 import { punchValues } from "@/app/lib/weapon-schema";
@@ -81,16 +81,13 @@ describe("forja: arma na barra", () => {
     expect(buildView(cave, "p1").self.weapon).toBeNull();
   });
 
-  it("@spec:AC-053 com várias em construção, o ponto vai para a mais à esquerda", () => {
-    const { cave, p1 } = facingWall();
-    p1.slots[2] = { weapon: weapon({ name: "Arco", price: 4 }), progress: 1, ammo: 0 };
-    p1.slots[4] = { weapon: weapon({ name: "Lança", price: 2 }), progress: 0, ammo: 0 };
+  it("@spec:AC-053 com uma arma em construção, outra não entra na barra", () => {
+    const { cave, p1 } = setup();
+    expect(addForgedWeapon(cave, "p1", weapon({ name: "Lança", price: 5 }))).toEqual({ slot: 1, status: "construindo" });
+    expect(hasPendingWeapon(p1)).toBe(true);
 
-    attack(cave, "p1", 1000);
-
-    const view = buildView(cave, "p1");
-    expect(view.slotDetails[2]).toMatchObject({ progress: 2, price: 4 });
-    expect(view.slotDetails[4]).toMatchObject({ progress: 0, price: 2 });
+    expect(addForgedWeapon(cave, "p1", weapon({ name: "Arco", price: 1 }))).toBeNull();
+    expect(p1.slots[2]).toBeNull();
   });
 
   it("@spec:AC-047 barra cheia não recebe arma", () => {

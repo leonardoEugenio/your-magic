@@ -30,7 +30,7 @@
 
 ## T-030 — Motor: projéteis, munição, recarga e uma construção por vez [pendente]
 - Refs: US-023, US-024, US-025, US-026, AC-053, AC-073, AC-074, AC-075, AC-076, AC-077, AC-078, AC-079, AC-080, AC-081, AC-085, AC-086
-- Arquivos: app/game/projectile.ts, app/game/area.ts, __tests__/game/cave-area.test.ts, app/game/cave.ts, app/game/forge.ts, app/game/vision.ts, __tests__/game/cave-projectile.test.ts, __tests__/game/cave-forge.test.ts
+- Arquivos: app/game/projectile.ts, app/game/area.ts, app/game/grid.ts, app/game/melee.ts, __tests__/game/cave-area.test.ts, app/game/cave.ts, app/game/forge.ts, app/game/vision.ts, app/types/cave.ts, __tests__/game/cave-projectile.test.ts, __tests__/game/cave-forge.test.ts
 - Esforço: alto
 - Notas: `attack` com arma de distância gasta 1 tiro e cria o projétil (sem
   tiro: "no-ammo"). `stepProjectiles(cave, now)` avança cada projétil célula a

@@ -8,32 +8,22 @@ import {
   SLOT_COUNT,
   punchSlot,
 } from "@/app/types/cave";
-import { gainMatter } from "@/app/game/forge";
-import { autoHit } from "@/app/game/melee";
-import { isReady } from "@/app/types/weapon";
+import { cellAt, stepFrom } from "@/app/game/grid";
+import { autoHit, strike } from "@/app/game/melee";
+import { fire } from "@/app/game/projectile";
+import { isRanged, isReady } from "@/app/types/weapon";
 import type { Team } from "@/app/types/room";
 
 // A base é uma área de 5 × 5 com a bandeira no centro.
 const BASE_RADIUS = 2;
 
-const STEP: Record<Direction, Position> = {
-  up: { x: 0, y: -1 },
-  down: { x: 0, y: 1 },
-  left: { x: -1, y: 0 },
-  right: { x: 1, y: 0 },
-};
-
 export type MoveResult = "moved" | "punched" | "blocked" | "too-soon" | "unknown-player";
-export type AttackResult = "broke" | "swung" | "no-weapon" | "too-soon" | "unknown-player";
+// "shot": a arma de distância soltou um projétil · "no-ammo": sem munição.
+export type AttackResult = "broke" | "swung" | "shot" | "no-ammo" | "no-weapon" | "too-soon" | "unknown-player";
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
   return { map, players: new Map(), projectiles: [] };
-}
-
-function cellAt(map: CaveMap, x: number, y: number) {
-  if (x < 0 || y < 0 || x >= map.width || y >= map.height) return undefined;
-  return map.cells[y * map.width + x];
 }
 
 // Primeira célula de caminho da base (ordem de leitura) sem ninguém,
@@ -92,10 +82,7 @@ export function move(cave: Cave, id: string, direction: Direction, now: number):
 
   player.facing = direction;
 
-  const target = {
-    x: player.position.x + STEP[direction].x,
-    y: player.position.y + STEP[direction].y,
-  };
+  const target = stepFrom(player.position, direction);
   const cell = cellAt(cave.map, target.x, target.y);
   if (cell === "#") {
     const hit = autoHit(cave, player, target, now);
@@ -111,32 +98,21 @@ export function move(cave: Cave, id: string, direction: Direction, now: number):
 }
 
 // Bate com a arma pronta do espaço selecionado na direção para onde o boneco
-// olha, com o intervalo dela. O golpe segue até o alcance (max_range) e para na
-// primeira célula que não é caminho: se for parede (#), quebra e dá 1 ponto de
-// matéria (que enche a arma em construção, se houver). Sai mesmo no ar.
+// olha, com o intervalo dela. Arma de distância solta um projétil e gasta 1
+// tiro. Soco e corpo a corpo quebram na hora (ver strike em melee.ts).
 export function attack(cave: Cave, id: string, now: number): AttackResult {
   const player = cave.players.get(id);
   if (!player) return "unknown-player";
 
   const slot = player.slots[player.selectedSlot];
   if (!slot || !isReady(slot)) return "no-weapon";
-  const weapon = slot.weapon;
-  if (now - player.lastPunchAt < weapon.cooldown) return "too-soon";
+  if (now - player.lastPunchAt < slot.weapon.cooldown) return "too-soon";
+  if (isRanged(slot.weapon) && fire(cave, player, now) === "no-ammo") return "no-ammo";
 
   player.lastPunchAt = now;
   player.punches += 1;
-
-  for (let distance = 1; distance <= weapon.max_range; distance++) {
-    const x = player.position.x + STEP[player.facing].x * distance;
-    const y = player.position.y + STEP[player.facing].y * distance;
-    const cell = cellAt(cave.map, x, y);
-    if (cell === ".") continue;
-    if (cell !== "#") return "swung";
-    cave.map.cells[y * cave.map.width + x] = ".";
-    gainMatter(player);
-    return "broke";
-  }
-  return "swung";
+  if (isRanged(slot.weapon)) return "shot";
+  return strike(cave, player, slot.weapon) ? "broke" : "swung";
 }
 
 // Seleciona o espaço da barra (0 a 8). Devolve true se a seleção mudou.

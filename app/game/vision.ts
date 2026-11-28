@@ -1,4 +1,14 @@
-import type { Cave, CavePlayer, CellChar, PlayerView, Position, SpriteState, ViewChar, VisiblePlayer } from "@/app/types/cave";
+import type {
+  Cave,
+  CavePlayer,
+  CellChar,
+  PlayerView,
+  Position,
+  SpriteState,
+  ViewChar,
+  VisiblePlayer,
+  VisibleProjectile,
+} from "@/app/types/cave";
 import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
@@ -111,6 +121,15 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     players.push({ ...spriteOf(other), x, y });
   }
 
+  // Projéteis em células que o jogador enxerga.
+  const projectiles: VisibleProjectile[] = [];
+  for (const projectile of cave.projectiles) {
+    const x = projectile.position.x - originX;
+    const y = projectile.position.y - originY;
+    if (x < 0 || y < 0 || x >= VIEW_WIDTH || y >= VIEW_HEIGHT || rows[y][x] === HIDDEN) continue;
+    projectiles.push({ x, y, direction: projectile.direction, weaponType: projectile.weaponType });
+  }
+
   const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
   return {
     rows,
@@ -122,6 +141,6 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     points: me.points,
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
-    projectiles: [],
+    projectiles,
   };
 }
