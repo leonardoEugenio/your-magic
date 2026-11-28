@@ -59,6 +59,16 @@ describe("gerador de armas: Gemini", () => {
     expect(String(fetch.mock.calls[0][0])).toContain("/models/gemini-3.8-flash:generateContent");
   });
 
+  it("@spec:AC-082 o esquema enviado à IA tem ammo_capacity e ammo_cost", async () => {
+    const fetch = fakeFetch(() => geminiReply("{}"));
+    await createGeminiGenerator({ apiKey: "k", fetch })("arco");
+
+    const schema = JSON.parse(String(fetch.mock.calls[0][1]?.body)).generationConfig.responseJsonSchema as JsonSchema;
+    expect(schema.properties.ammo_capacity).toMatchObject({ minimum: 0, maximum: 50 });
+    expect(schema.properties.ammo_cost).toMatchObject({ minimum: 0, maximum: 50 });
+    expect(schema.required).toEqual(expect.arrayContaining(["ammo_capacity", "ammo_cost"]));
+  });
+
   it("@spec:AC-058 sem GEMINI_API_KEY falha sem chamar o Gemini", async () => {
     const fetch = fakeFetch(() => geminiReply("{}"));
     const generate = defaultWeaponGenerator({ NODE_ENV: "test" });

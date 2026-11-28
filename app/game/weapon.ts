@@ -8,7 +8,7 @@ import {
   type WeaponField,
   type WeaponFieldName,
 } from "@/app/lib/weapon-schema";
-import type { Weapon, WeaponSpec } from "@/app/types/weapon";
+import { isRanged, type Weapon, type WeaponSpec } from "@/app/types/weapon";
 
 export const UNNAMED_WEAPON = "Arma sem nome";
 
@@ -81,6 +81,17 @@ export function priceFloor(spec: WeaponSpec): number {
   return 1 + Math.ceil(Number(total.toFixed(6)));
 }
 
+// Arma de distância precisa de pelo menos 1 tiro por carga e recarga de pelo menos 1 ponto.
+// Corpo a corpo mantém o que a tabela deu (normalmente 0).
+function ensureAmmo(weapon: WeaponSpec): WeaponSpec {
+  if (!isRanged(weapon)) return weapon;
+  return {
+    ...weapon,
+    ammo_capacity: Math.max(1, weapon.ammo_capacity),
+    ammo_cost: Math.max(1, weapon.ammo_cost),
+  };
+}
+
 // Monta a arma a partir da resposta da IA, sempre válida e dentro das regras.
 // Preço cobrado = maior entre o sugerido pela IA e o piso do servidor.
 export function normalizeWeapon(raw: unknown): Weapon {
@@ -89,7 +100,8 @@ export function normalizeWeapon(raw: unknown): Weapon {
   for (const [name, field] of fieldEntries) spec[name] = normalizeField(field, source[name]);
   if (typeof source.name !== "string" || !source.name.trim()) spec.name = UNNAMED_WEAPON;
 
-  const weapon = spec as WeaponSpec;
+  // A munição é ajustada antes do piso, para o preço contar a carga final.
+  const weapon = ensureAmmo(spec as WeaponSpec);
   const floor = priceFloor(weapon);
   const suggested = finiteNumber.safeParse(source.price);
   const aiPrice = suggested.success ? Math.ceil(clamp(suggested.data, PRICE_MIN, PRICE_MAX)) : PRICE_MIN;
