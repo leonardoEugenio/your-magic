@@ -9,6 +9,7 @@ import {
   punchSlot,
 } from "@/app/types/cave";
 import { gainMatter } from "@/app/game/forge";
+import { autoHit } from "@/app/game/melee";
 import { isReady } from "@/app/types/weapon";
 import type { Team } from "@/app/types/room";
 
@@ -22,7 +23,7 @@ const STEP: Record<Direction, Position> = {
   right: { x: 1, y: 0 },
 };
 
-export type MoveResult = "moved" | "blocked" | "too-soon" | "unknown-player";
+export type MoveResult = "moved" | "punched" | "blocked" | "too-soon" | "unknown-player";
 export type AttackResult = "broke" | "swung" | "no-weapon" | "too-soon" | "unknown-player";
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
@@ -95,7 +96,12 @@ export function move(cave: Cave, id: string, direction: Direction, now: number):
     x: player.position.x + STEP[direction].x,
     y: player.position.y + STEP[direction].y,
   };
-  if (cellAt(cave.map, target.x, target.y) !== ".") return "blocked";
+  const cell = cellAt(cave.map, target.x, target.y);
+  if (cell === "#") {
+    const hit = autoHit(cave, player, target, now);
+    return hit === "no-melee" ? "blocked" : hit;
+  }
+  if (cell !== ".") return "blocked";
   if (now - player.lastMoveAt < MOVE_COOLDOWN_MS) return "too-soon";
 
   player.position = target;

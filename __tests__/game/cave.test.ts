@@ -64,10 +64,11 @@ describe("regras da caverna: time, passos e barra de armas", () => {
     expect(p1.position).toEqual(p2.position);
   });
 
-  it("@spec:AC-025 andar contra a parede só bloqueia e vira o boneco, sem quebrar nem dar ponto", () => {
+  it("@spec:AC-025 sem arma corpo a corpo, andar contra a parede só bloqueia e vira o boneco", () => {
     const { cave, p1 } = setup();
     p1.position = { x: 2, y: 2 };
     setCell(cave.map, 2, 1, "#");
+    selectSlot(cave, "p1", 1); // espaço vazio da barra
     expect(p1.facing).toBe("right"); // o Vermelho nasce olhando para o inimigo
     expect(move(cave, "p1", "up", 1000)).toBe("blocked");
     expect(p1.position).toEqual({ x: 2, y: 2 });

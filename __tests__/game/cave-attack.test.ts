@@ -7,7 +7,8 @@ describe("regras da caverna: bater com Espaço", () => {
     p1.position = { x: 2, y: 2 };
     setCell(cave.map, 2, 1, "#");
     setCell(cave.map, 3, 2, "#");
-    move(cave, "p1", "up", 1000); // só vira: a parede à frente bloqueia
+    // Vira para a parede sem encostar nela (encostar com o soco já quebraria — be06).
+    p1.facing = "up";
     expect(p1.points).toBe(0);
     expect(attack(cave, "p1", 2000)).toBe("broke");
     expect(getCell(cave.map, 2, 1)).toBe(".");
@@ -57,9 +58,9 @@ describe("regras da caverna: bater com Espaço", () => {
     p1.position = { x: 2, y: 3 };
     setCell(cave.map, 2, 2, "#");
     setCell(cave.map, 1, 3, "#");
-    move(cave, "p1", "up", 500);
+    p1.facing = "up";
     expect(attack(cave, "p1", 1000)).toBe("broke");
-    move(cave, "p1", "left", 1050);
+    p1.facing = "left";
     expect(attack(cave, "p1", 1050)).toBe("too-soon");
     expect(getCell(cave.map, 1, 3)).toBe("#");
     expect(p1.points).toBe(1);
@@ -72,8 +73,8 @@ describe("regras da caverna: bater com Espaço", () => {
     const { cave, p1 } = setup();
     p1.position = { x: 2, y: 2 };
     setCell(cave.map, 2, 1, "#");
-    move(cave, "p1", "up", 1000);
     selectSlot(cave, "p1", 3);
+    move(cave, "p1", "up", 1000); // com espaço vazio, encostar só vira
     expect(attack(cave, "p1", 2000)).toBe("no-weapon");
     expect(getCell(cave.map, 2, 1)).toBe("#");
     expect(p1.points).toBe(0);
