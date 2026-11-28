@@ -51,16 +51,55 @@ function lineBetween(from: Position, to: Position): Position[] {
 const withinRadius = (from: Position, to: Position): boolean =>
   (to.x - from.x) ** 2 + (to.y - from.y) ** 2 <= VISION_RADIUS * VISION_RADIUS;
 
-// Uma célula é visível se está dentro do raio de visão e nenhuma célula
-// intermediária da linha reta bloqueia a vista. A própria célula alvo pode ser
-// parede: é a parede que bloqueia, e ela aparece.
-function isVisible(cave: Cave, from: Position, to: Position): boolean {
-  if (!withinRadius(from, to)) return false;
+// Nenhuma célula intermediária da linha reta bloqueia a vista. A própria célula
+// alvo pode ser parede: é a parede que bloqueia, e ela aparece.
+function hasLineOfSight(cave: Cave, from: Position, to: Position): boolean {
   const line = lineBetween(from, to);
   return line.slice(1, -1).every((p) => {
     const cell = cellAt(cave, p.x, p.y);
     return cell !== null && !blocksSight(cell);
   });
+}
+
+// Uma célula é visível se está dentro do raio de visão e há linha de visão.
+function isVisible(cave: Cave, from: Position, to: Position): boolean {
+  return withinRadius(from, to) && hasLineOfSight(cave, from, to);
+}
+
+// Quantas células de rastro a luz do projétil deixa para trás (ASM-106).
+const LIGHT_TRAIL = 3;
+
+const keyOf = ({ x, y }: Position): string => `${x},${y}`;
+
+// Acende o quadrado de células a até `reach` do centro.
+function lightSquare(lit: Map<string, Position>, center: Position, reach: number): void {
+  for (let dy = -reach; dy <= reach; dy++) {
+    for (let dx = -reach; dx <= reach; dx++) {
+      const cell = { x: center.x + dx, y: center.y + dy };
+      lit.set(keyOf(cell), cell);
+    }
+  }
+}
+
+// Células acesas na caverna (be17): 3×3 em volta de cada projétil, o rastro das
+// até 3 células que ele acabou de percorrer (sem passar de onde saiu) e, em cada
+// explosão, as células a até raio + 1 do centro (ASM-106, ASM-116).
+function litCells(cave: Cave): Map<string, Position> {
+  const lit = new Map<string, Position>();
+  for (const { position, from, angle } of cave.projectiles) {
+    lightSquare(lit, { x: Math.round(position.x), y: Math.round(position.y) }, 1);
+    const radians = (angle * Math.PI) / 180;
+    const travelled = Math.hypot(position.x - from.x, position.y - from.y);
+    for (let back = 1; back <= Math.min(LIGHT_TRAIL, Math.floor(travelled)); back++) {
+      const behind = {
+        x: Math.round(position.x - Math.cos(radians) * back),
+        y: Math.round(position.y - Math.sin(radians) * back),
+      };
+      lit.set(keyOf(behind), behind);
+    }
+  }
+  for (const { position, radius } of cave.explosions) lightSquare(lit, position, radius + 1);
+  return lit;
 }
 
 export function arrowAngle(from: Position, to: Position): number {
@@ -105,13 +144,18 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
   const originX = me.position.x - Math.floor(VIEW_WIDTH / 2);
   const originY = me.position.y - Math.floor(VIEW_HEIGHT / 2);
 
+  const lit = litCells(cave);
+  const litInView: Position[] = [];
   const rows: string[] = [];
   for (let row = 0; row < VIEW_HEIGHT; row++) {
     let line = "";
     for (let col = 0; col < VIEW_WIDTH; col++) {
       const target = { x: originX + col, y: originY + row };
       const cell = cellAt(cave, target.x, target.y);
-      line += cell !== null && isVisible(cave, me.position, target) ? cell : HIDDEN;
+      // Célula acesa vale mesmo fora do raio de visão, se houver linha de visão (ASM-107).
+      const isLit = cell !== null && lit.has(keyOf(target)) && hasLineOfSight(cave, me.position, target);
+      if (isLit) litInView.push({ x: col, y: row });
+      line += cell !== null && (isLit || isVisible(cave, me.position, target)) ? cell : HIDDEN;
     }
     rows.push(line);
   }
@@ -166,5 +210,6 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
     ...{ projectiles, cracks, charges, explosions },
+    lit: litInView,
   };
 }
