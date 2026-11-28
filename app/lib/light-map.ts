@@ -20,15 +20,23 @@ export function darkness(state: Visibility, x: number, y: number): number {
   return state === "explorado" ? MEMORY_DARKNESS : 1;
 }
 
+// Escuridão máxima de uma célula iluminada (tiro, explosão), mesmo fora do raio.
+export const LIT_DARKNESS = 0.2;
+
 // Escuridão de cada pixel da imagem de luz, linha a linha. `visibility` recebe
-// coordenadas da janela (podem sair dela, na margem).
-export function lightAlphas(visibility: (x: number, y: number) => Visibility): Float32Array {
+// coordenadas da janela (podem sair dela, na margem). `isLit` diz se a célula
+// está acesa por luz externa: ela fica clara (até LIT_DARKNESS) mesmo longe.
+export function lightAlphas(
+  visibility: (x: number, y: number) => Visibility,
+  isLit: (x: number, y: number) => boolean = () => false,
+): Float32Array {
   const alphas = new Float32Array(LIGHT_WIDTH * LIGHT_HEIGHT);
   for (let row = 0; row < LIGHT_HEIGHT; row++) {
     for (let col = 0; col < LIGHT_WIDTH; col++) {
       const x = col - LIGHT_MARGIN;
       const y = row - LIGHT_MARGIN;
-      alphas[row * LIGHT_WIDTH + col] = darkness(visibility(x, y), x, y);
+      const dark = darkness(visibility(x, y), x, y);
+      alphas[row * LIGHT_WIDTH + col] = isLit(x, y) ? Math.min(dark, LIT_DARKNESS) : dark;
     }
   }
   return alphas;

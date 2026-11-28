@@ -48,7 +48,11 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
 
   function paintLight({ view, explored }: SceneInput) {
     const { visibility } = knowledge(view, explored);
-    const alphas = lightAlphas((x, y) => visibility(view.origin.x + x, view.origin.y + y));
+    const lit = new Set((view.lit ?? []).map((cell) => `${cell.x},${cell.y}`));
+    const alphas = lightAlphas(
+      (x, y) => visibility(view.origin.x + x, view.origin.y + y),
+      (x, y) => lit.has(`${view.origin.x + x},${view.origin.y + y}`),
+    );
     const image = lightCtx.createImageData(LIGHT_WIDTH, LIGHT_HEIGHT);
     alphas.forEach((alpha, i) => {
       image.data.set([(VOID >> 16) & 0xff, (VOID >> 8) & 0xff, VOID & 0xff, Math.round(alpha * 255)], i * 4);
