@@ -9,7 +9,7 @@
   tela, a be08 só acrescenta componentes e faz mudanças pequenas e localizadas.
 -->
 
-## T-028 — Contrato: campos de munição, projétil e mensagens [em-andamento]
+## T-028 — Contrato: campos de munição, projétil e mensagens [concluida]
 - Refs: US-023, US-024, AC-073, AC-078, AC-082
 - Arquivos: app/lib/weapon-fields.ts, app/types/weapon.ts, app/types/cave.ts, app/lib/room-messages.ts, app/game/cave.ts, app/game/forge.ts, app/game/vision.ts, __tests__/game/vision.test.ts, __tests__/components/weapon-bar.test.tsx
 - Esforço: medio
@@ -21,14 +21,14 @@
   `PlayerView.projectiles`. Mensagem `reload` e erros `SEM_MATERIA` e
   `CONSTRUCAO_EM_ANDAMENTO`.
 
-## T-029 — Regras da arma: munição dentro dos limites [pendente]
+## T-029 — Regras da arma: munição dentro dos limites [concluida]
 - Refs: US-024, AC-082
 - Arquivos: app/game/weapon.ts, __tests__/game/weapon.test.ts, __tests__/services/weapon-generator.test.ts
 - Esforço: baixo
 - Notas: Arma de distância fica com `ammo_capacity` e `ammo_cost` ≥ 1. O
   esquema enviado à IA ganha os dois campos (vem da tabela).
 
-## T-030 — Motor: projéteis, munição, recarga e uma construção por vez [pendente]
+## T-030 — Motor: projéteis, munição, recarga e uma construção por vez [concluida]
 - Refs: US-023, US-024, US-025, US-026, AC-053, AC-073, AC-074, AC-075, AC-076, AC-077, AC-078, AC-079, AC-080, AC-081, AC-085, AC-086
 - Arquivos: app/game/projectile.ts, app/game/area.ts, app/game/grid.ts, app/game/melee.ts, __tests__/game/cave-area.test.ts, app/game/cave.ts, app/game/forge.ts, app/game/vision.ts, app/types/cave.ts, __tests__/game/cave-projectile.test.ts, __tests__/game/cave-forge.test.ts
 - Esforço: alto
@@ -42,7 +42,7 @@
   + área da explosão (se ligada), 1 ponto de matéria por parede; usada pelo
   golpe na hora e pelo projétil onde ele parar.
 
-## T-031 — Servidor: relógio do jogo, recarga e recusa de nova construção [pendente]
+## T-031 — Servidor: relógio do jogo, recarga e recusa de nova construção [concluida]
 - Refs: US-023, US-024, US-025, US-026, AC-053, AC-074, AC-076, AC-080, AC-081, AC-087
 - Arquivos: app/services/cave-session.ts, app/services/room-socket.ts, app/services/weapon-generator.ts, __tests__/services/projectile-socket.test.ts, __tests__/services/forge-socket.test.ts, __tests__/services/weapon-generator.test.ts
 - Esforço: medio
@@ -53,7 +53,7 @@
   quando o prompt tem "arco", e "picareta"/"bazuca" ganham raio de impacto 2 /
   explosão de raio 2. As instruções do Gemini explicam raio em células.
 
-## T-032 — Tela: projétil, munição, tecla R e progresso na forja [pendente]
+## T-032 — Tela: projétil, munição, tecla R e progresso na forja [concluida]
 - Refs: US-023, US-024, US-025, AC-045, AC-076, AC-077, AC-078, AC-079, AC-081, AC-083, AC-084
 - Arquivos: app/components/cave/projectile-sprite.tsx, app/components/cave/forge-progress.tsx, app/components/cave/ammo-status.tsx, app/components/cave/cave-view.tsx, app/components/cave/weapon-bar.tsx, app/components/cave/weapon-forge.tsx, app/hooks/use-move-keys.ts, app/hooks/use-room.ts, app/page.tsx, __tests__/components/projectile-sprite.test.tsx, __tests__/components/forge-progress.test.tsx, __tests__/components/ammo-status.test.tsx, __tests__/components/weapon-forge.test.tsx, .spec/features/be05-armas-ia/spec.md
 - Esforço: alto
@@ -61,7 +61,7 @@
   reestiliza tudo). R envia `reload`. Aviso "Sem munição — aperte R (N pontos
   de matéria)" com a arma de distância vazia selecionada.
 
-## T-033 — E2E do disparo, da munição e da forja [pendente]
+## T-033 — E2E do disparo, da munição e da forja [concluida]
 - Refs: US-023, US-024, US-025, US-026, AC-045, AC-073, AC-074, AC-078, AC-079, AC-080, AC-083, AC-084, AC-085
 - Arquivos: app/tests/disparo.spec.ts, app/tests/forja.spec.ts, app/services/weapon-generator.ts, app/components/cave/ammo-status.tsx
 - Esforço: medio

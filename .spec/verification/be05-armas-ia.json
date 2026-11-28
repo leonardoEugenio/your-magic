@@ -1,11 +1,11 @@
 {
   "feature": "be05-armas-ia",
-  "timestamp": "2026-11-28T12:51:48.635Z",
-  "gitRev": "cb2e2a7",
+  "timestamp": "2026-11-28T13:44:08.627Z",
+  "gitRev": "93b86ea",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 0,
-  "testsParsed": 178,
+  "testsParsed": 211,
   "results": {
     "AC-043": {
       "status": "pass",
@@ -44,7 +44,7 @@
     },
     "AC-049": {
       "status": "pass",
-      "testName": "forja no servidor @spec:AC-049 sem pontos a arma fica em construção no espaço 2 @spec:AC-049 sem pontos a arma fica em construção no espaço 2",
+      "testName": "barra de armas @spec:AC-049 arma em construção mostra a barra de progresso pontos/preço @spec:AC-049 arma em construção mostra a barra de progresso pontos/preço",
       "method": "jest-json"
     },
     "AC-050": {
@@ -64,7 +64,7 @@
     },
     "AC-053": {
       "status": "pass",
-      "testName": "forja: arma na barra @spec:AC-053 com várias em construção, o ponto vai para a mais à esquerda @spec:AC-053 com várias em construção, o ponto vai para a mais à esquerda",
+      "testName": "forja no servidor @spec:AC-053 com uma arma em construção, outra é recusada sem chamar a IA @spec:AC-053 com uma arma em construção, outra é recusada sem chamar a IA",
       "method": "jest-json"
     },
     "AC-054": {

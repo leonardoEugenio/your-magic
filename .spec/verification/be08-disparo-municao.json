@@ -1,0 +1,87 @@
+{
+  "feature": "be08-disparo-municao",
+  "timestamp": "2026-11-28T13:42:44.177Z",
+  "gitRev": "93b86ea",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 0,
+  "testsParsed": 211,
+  "results": {
+    "AC-073": {
+      "status": "pass",
+      "testName": "projéteis @spec:AC-073 Espaço solta um projétil na célula à frente, que anda uma célula por passo @spec:AC-073 Espaço solta um projétil na célula à frente, que anda uma célula por passo",
+      "method": "jest-json"
+    },
+    "AC-074": {
+      "status": "pass",
+      "testName": "disparo e munição no servidor @spec:AC-074 o projétil voa no relógio do jogo, quebra a parede e dá matéria a quem atirou @spec:AC-074 o projétil voa no relógio do jogo, quebra a parede e dá matéria a quem atirou",
+      "method": "jest-json"
+    },
+    "AC-075": {
+      "status": "pass",
+      "testName": "projéteis @spec:AC-075 no fim do alcance o projétil some sem quebrar nada @spec:AC-075 no fim do alcance o projétil some sem quebrar nada",
+      "method": "jest-json"
+    },
+    "AC-076": {
+      "status": "pass",
+      "testName": "projétil na caverna @spec:AC-076 o projétil aparece na célula onde está, com o desenho do tipo e a direção do voo @spec:AC-076 o projétil aparece na célula onde está, com o desenho do tipo e a direção do voo",
+      "method": "jest-json"
+    },
+    "AC-077": {
+      "status": "pass",
+      "testName": "projéteis @spec:AC-077 soco e corpo a corpo não soltam projétil nem gastam munição @spec:AC-077 soco e corpo a corpo não soltam projétil nem gastam munição",
+      "method": "jest-json"
+    },
+    "AC-078": {
+      "status": "pass",
+      "testName": "munição @spec:AC-078 a arma nasce carregada e cada tiro gasta 1 @spec:AC-078 a arma nasce carregada e cada tiro gasta 1",
+      "method": "jest-json"
+    },
+    "AC-079": {
+      "status": "pass",
+      "testName": "munição @spec:AC-079 sem munição a arma não dispara @spec:AC-079 sem munição a arma não dispara",
+      "method": "jest-json"
+    },
+    "AC-080": {
+      "status": "pass",
+      "testName": "disparo e munição no servidor @spec:AC-080 R gasta matéria e enche a carga @spec:AC-080 R gasta matéria e enche a carga",
+      "method": "jest-json"
+    },
+    "AC-081": {
+      "status": "pass",
+      "testName": "disparo e munição no servidor @spec:AC-081 R sem matéria suficiente avisa e não recarrega @spec:AC-081 R sem matéria suficiente avisa e não recarrega",
+      "method": "jest-json"
+    },
+    "AC-082": {
+      "status": "pass",
+      "testName": "gerador de armas: Gemini @spec:AC-082 o esquema enviado à IA tem ammo_capacity e ammo_cost @spec:AC-082 o esquema enviado à IA tem ammo_capacity e ammo_cost",
+      "method": "jest-json"
+    },
+    "AC-083": {
+      "status": "pass",
+      "testName": "forja @spec:AC-045 @spec:AC-083 enquanto a IA trabalha o campo vira a barra Criando e não dá para pedir outra @spec:AC-045 @spec:AC-083 enquanto a IA trabalha o campo vira a barra Criando e não dá para pedir outra",
+      "method": "jest-json"
+    },
+    "AC-084": {
+      "status": "pass",
+      "testName": "forja com arma em construção @spec:AC-084 mostra o nome e o progresso da arma no lugar do campo, e o campo volta quando ela fica pronta @spec:AC-084 mostra o nome e o progresso da arma no lugar do campo, e o campo volta quando ela fica pronta",
+      "method": "jest-json"
+    },
+    "AC-085": {
+      "status": "pass",
+      "testName": "quebra em área @spec:AC-085 picareta de raio 2 quebra o quadrado 5×5 em volta da parede atingida, 1 ponto por parede @spec:AC-085 picareta de raio 2 quebra o quadrado 5×5 em volta da parede atingida, 1 ponto por parede",
+      "method": "jest-json"
+    },
+    "AC-086": {
+      "status": "pass",
+      "testName": "quebra em área @spec:AC-086 bazuca: o projétil explode em círculo onde bate @spec:AC-086 bazuca: o projétil explode em círculo onde bate",
+      "method": "jest-json"
+    },
+    "AC-087": {
+      "status": "pass",
+      "testName": "gerador de armas: área e munição nas instruções @spec:AC-087 as instruções explicam raio em células (5 por 5 = raio 2) e que a explosão quebra paredes @spec:AC-087 as instruções explicam raio em células (5 por 5 = raio 2) e que a explosão quebra paredes",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
