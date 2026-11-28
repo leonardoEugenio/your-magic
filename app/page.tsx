@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CaveHud } from "@/app/components/cave/cave-hud";
 import { CaveView } from "@/app/components/cave/cave-view";
 import { WeaponBar } from "@/app/components/cave/weapon-bar";
@@ -20,6 +20,8 @@ export default function Home() {
     player,
     room,
     view,
+    aimAngle,
+    setAimAngle,
     error,
     forging,
     forgeError,
@@ -37,6 +39,19 @@ export default function Home() {
     forgeWeapon,
   } = useRoom();
   const [teamsOpen, setTeamsOpen] = useState(false);
+  const [joiningTeam, setJoiningTeam] = useState<Team | null>(null);
+  const joiningTeamSent = useRef(false);
+
+  useEffect(() => {
+    if (!joiningTeam || error) {
+      joiningTeamSent.current = false;
+      return;
+    }
+    if (player && !joiningTeamSent.current) {
+      joiningTeamSent.current = true;
+      chooseTeam(joiningTeam);
+    }
+  }, [chooseTeam, error, joiningTeam, player]);
 
   // Com a lista de times aberta, as teclas do jogo ficam paradas.
   useMoveKeys(view !== null && !teamsOpen, {
@@ -48,15 +63,21 @@ export default function Home() {
   });
 
   function handleChooseTeam(team: Team) {
+    setJoiningTeam(null);
+    joiningTeamSent.current = false;
     chooseTeam(team);
     setTeamsOpen(false);
   }
 
-  if (!player) {
+  function handleJoinTeam(username: string, team: Team) {
+    setJoiningTeam(team);
+    join(username);
+  }
+
+  if (!player || (joiningTeam && !view && !error)) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-6">
-        <h1 className="text-3xl font-bold">Your Magic</h1>
-        <JoinForm connected={connected} error={error} onJoin={join} />
+      <main className="room-menu flex min-h-dvh flex-col items-center justify-center gap-6 overflow-y-auto p-6">
+        <JoinForm connected={connected} error={error} room={room} joining={joiningTeam !== null && !error} onJoin={handleJoinTeam} />
       </main>
     );
   }
@@ -64,7 +85,7 @@ export default function Home() {
   // Sem time ainda: só a lista de times.
   if (!view) {
     return (
-      <main className="flex min-h-screen flex-col items-center justify-center gap-6 p-6">
+      <main className="room-menu flex min-h-dvh flex-col items-center justify-center gap-6 overflow-y-auto p-4 sm:p-6">
         <TeamBoard player={player} room={room} error={error} onChooseTeam={handleChooseTeam} />
       </main>
     );
@@ -87,7 +108,7 @@ export default function Home() {
             {error}
           </p>
         )}
-        <CaveView view={view} username={player.username} />
+        <CaveView view={view} username={player.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} />
         {revealed && <ForgeReveal key={revealed.id} slot={revealed.slot} onClose={dismissReveal} />}
       </div>
       <footer

@@ -23,15 +23,15 @@ async function openPlayer(browser: Browser): Promise<Page> {
   return page;
 }
 
-async function join(page: Page, username: string) {
-  await page.getByLabel("Username").fill(username);
-  await page.getByRole("button", { name: "Entrar" }).click();
+async function join(page: Page, username: string, team: "Vermelho" | "Azul" = "Vermelho") {
+  await page.getByLabel("Seu nome").fill(username);
+  await page.getByRole("button", { name: `Entrar no ${team}` }).click();
 }
 
-async function joinPlayer(browser: Browser, username: string): Promise<Page> {
+async function joinPlayer(browser: Browser, username: string, team: "Vermelho" | "Azul" = "Vermelho"): Promise<Page> {
   const page = await openPlayer(browser);
-  await join(page, username);
-  await expect(page.getByRole("list", { name: "Sem time" })).toContainText(username);
+  await join(page, username, team);
+  await expect(page.getByRole("grid", { name: "Caverna" })).toBeVisible();
   return page;
 }
 
@@ -42,15 +42,17 @@ const openTeams = (page: Page) => page.getByRole("button", { name: "Trocar de ti
 
 test("@spec:AC-001 username válido entra na sala", async ({ browser }) => {
   const name = uniqueName("mago");
-  const page = await joinPlayer(browser, name);
-  await expect(page.getByRole("heading", { name: "Sala" })).toBeVisible();
+  const page = await joinPlayer(browser, name, "Azul");
+  await openTeams(page);
+  await expect(teamList(page, "Azul")).toContainText(name);
 });
 
 test("@spec:AC-002 username inválido é recusado", async ({ browser }) => {
   const page = await openPlayer(browser);
-  await join(page, "ab");
-  await expect(page.getByRole("main").getByRole("alert")).toHaveText("Username deve ter de 3 a 16 caracteres (letras, números ou _)");
-  await expect(page.getByRole("heading", { name: "Sala" })).toHaveCount(0);
+  await page.getByLabel("Seu nome").fill("ab");
+  await expect(page.getByRole("button", { name: "Entrar no Vermelho" })).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Entrar no Azul" })).toBeDisabled();
+  await expect(page.getByRole("grid", { name: "Caverna" })).toHaveCount(0);
 });
 
 test("@spec:AC-003 username repetido é recusado", async ({ browser }) => {
@@ -59,35 +61,28 @@ test("@spec:AC-003 username repetido é recusado", async ({ browser }) => {
   const other = await openPlayer(browser);
   await join(other, name.toUpperCase());
   await expect(other.getByRole("main").getByRole("alert")).toHaveText("Este username já está em uso");
-  await expect(other.getByRole("heading", { name: "Sala" })).toHaveCount(0);
+  await expect(other.getByRole("grid", { name: "Caverna" })).toHaveCount(0);
 });
 
 test("@spec:AC-004 jogador escolhe o time Vermelho", async ({ browser }) => {
   const name = uniqueName("mago");
   const page = await joinPlayer(browser, name);
-  await page.getByRole("button", { name: "Entrar no Vermelho" }).click();
   await openTeams(page);
   await expect(teamList(page, "Vermelho")).toContainText(name);
-  await expect(page.getByRole("list", { name: "Sem time" })).not.toContainText(name);
 });
 
 test("@spec:AC-005 time cheio não aceita mais jogadores", async ({ browser }) => {
-  for (let i = 0; i < 5; i++) {
-    const page = await joinPlayer(browser, uniqueName(`azul${i}`));
-    await page.getByRole("button", { name: "Entrar no Azul" }).click();
-  }
-  const name = uniqueName("sexto");
-  const late = await joinPlayer(browser, name);
-  await expect(teamList(late, "Azul").getByRole("listitem")).toHaveCount(5);
-  await late.getByRole("button", { name: "Entrar no Azul" }).click();
-  await expect(late.getByRole("main").getByRole("alert")).toHaveText("Time cheio");
-  await expect(late.getByRole("list", { name: "Sem time" })).toContainText(name);
+  let lastPlayer = await joinPlayer(browser, uniqueName("azul0"), "Azul");
+  for (let i = 1; i < 5; i++) lastPlayer = await joinPlayer(browser, uniqueName(`azul${i}`), "Azul");
+  await openTeams(lastPlayer);
+  await expect(teamList(lastPlayer, "Azul").getByRole("listitem")).toHaveCount(5);
+  await expect(lastPlayer.getByRole("button", { name: "Time Azul cheio" })).toBeDisabled();
+  await expect(lastPlayer.getByRole("button", { name: "Entrar no Vermelho" })).toBeEnabled();
 });
 
 test("@spec:AC-006 jogador troca de time", async ({ browser }) => {
   const name = uniqueName("mago");
   const page = await joinPlayer(browser, name);
-  await page.getByRole("button", { name: "Entrar no Vermelho" }).click();
   await openTeams(page);
   await expect(teamList(page, "Vermelho")).toContainText(name);
   await page.getByRole("button", { name: "Entrar no Azul" }).click();
@@ -98,19 +93,68 @@ test("@spec:AC-006 jogador troca de time", async ({ browser }) => {
 
 test("@spec:AC-007 mudança de outro jogador aparece sem recarregar", async ({ browser }) => {
   const merlin = await joinPlayer(browser, uniqueName("merlin"));
+  await openTeams(merlin);
   const morganaName = uniqueName("morgana");
-  const morgana = await joinPlayer(browser, morganaName);
-  await morgana.getByRole("button", { name: "Entrar no Azul" }).click();
+  await joinPlayer(browser, morganaName, "Azul");
   await expect(teamList(merlin, "Azul")).toContainText(morganaName, { timeout: 2000 });
 });
 
 test("@spec:AC-008 jogador que sai libera vaga e username", async ({ browser }) => {
   const merlin = await joinPlayer(browser, uniqueName("merlin"));
+  await openTeams(merlin);
   const morganaName = uniqueName("morgana");
-  const morgana = await joinPlayer(browser, morganaName);
-  await morgana.getByRole("button", { name: "Entrar no Azul" }).click();
+  const morgana = await joinPlayer(browser, morganaName, "Azul");
   await expect(teamList(merlin, "Azul")).toContainText(morganaName);
   await morgana.context().close();
   await expect(teamList(merlin, "Azul")).not.toContainText(morganaName);
   await joinPlayer(browser, morganaName);
+});
+
+test("@spec:AC-121 campo de nome orienta o jogador", async ({ browser }) => {
+  const page = await openPlayer(browser);
+  await expect(page.getByRole("heading", { name: "Entrar na Sala" })).toBeVisible();
+  await expect(page.getByLabel("Seu nome")).toHaveAttribute("placeholder", "Digite seu nome...");
+  await expect(page.getByRole("region", { name: "Time Vermelho" })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Time Azul" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Entrar no Vermelho" })).toBeDisabled();
+  await page.getByLabel("Seu nome").focus();
+  await expect(page.getByLabel("Seu nome")).toBeFocused();
+});
+
+test("@spec:AC-122 nome inválido não permite continuar", async ({ browser }) => {
+  const page = await openPlayer(browser);
+  const name = page.getByLabel("Seu nome");
+  await name.fill("ab");
+  await expect(page.getByRole("button", { name: "Entrar no Vermelho" })).toBeDisabled();
+  await name.fill("  Merlin_7  ");
+  await page.getByRole("button", { name: "Entrar no Vermelho" }).click();
+  await expect(page.getByRole("grid", { name: "Caverna" })).toBeVisible();
+  await page.getByRole("button", { name: "Trocar de time" }).click();
+  await expect(teamList(page, "Vermelho")).toContainText("Merlin_7");
+});
+
+test("@spec:AC-123 cartões destacam os times e mostram ocupação", async ({ browser }) => {
+  const page = await openPlayer(browser);
+  await expect(page.getByRole("heading", { name: "Entrar na Sala" })).toBeVisible();
+  const red = page.getByRole("region", { name: "Time Vermelho" });
+  const blue = page.getByRole("region", { name: "Time Azul" });
+  await expect(red.getByText("0 jogadores")).toBeVisible();
+  await expect(blue.getByText("0 jogadores")).toBeVisible();
+  await expect.poll(() => red.locator("img").evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect.poll(() => blue.locator("img").evaluate((image) => (image as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
+  await expect(red.getByRole("button", { name: "Entrar no Vermelho" })).toBeVisible();
+  await expect(blue.getByRole("button", { name: "Entrar no Azul" })).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 812 });
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
+
+test("@spec:AC-124 time cheio não parece selecionável", async ({ browser }) => {
+  let page = await joinPlayer(browser, uniqueName("lotado0"), "Azul");
+  for (let i = 1; i < 5; i++) page = await joinPlayer(browser, uniqueName(`lotado${i}`), "Azul");
+  await openTeams(page);
+  const blue = page.getByRole("region", { name: "Time Azul" });
+  const red = page.getByRole("region", { name: "Time Vermelho" });
+  await expect(blue.getByText("5 jogadores")).toBeVisible();
+  await expect(blue.getByRole("button", { name: "Time Azul cheio" })).toBeDisabled();
+  await expect(red.getByRole("button", { name: "Entrar no Vermelho" })).toBeEnabled();
 });

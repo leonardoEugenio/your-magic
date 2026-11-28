@@ -30,7 +30,7 @@ export type CaveSession = {
   enter(playerId: string, username: string, team: Team): void;
   leave(playerId: string): void;
   move(playerId: string, direction: Direction): boolean;
-  attack(playerId: string): boolean;
+  attack(playerId: string, angle?: number): boolean;
   reload(playerId: string): ReloadResult;
   // Avança os projéteis até agora. Devolve true se algum mudou.
   step(): boolean;
@@ -74,8 +74,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     },
 
     // Devolve true se o golpe saiu (no ar, rachando ou quebrando parede, ou disparando): o braço anima para quem vê.
-    attack(playerId) {
-      const result = attack(cave, playerId, now());
+    attack(playerId, angle) {
+      const result = attack(cave, playerId, now(), angle);
       return result === "broke" || result === "cracked" || result === "swung" || result === "shot";
     },
 

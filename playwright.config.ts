@@ -3,7 +3,7 @@ import dotenv from "dotenv";
 
 dotenv.config({ path: ".env.test" });
 
-const E2E_PORT = 3100;
+const E2E_PORT = Number(process.env.E2E_PORT ?? 3100);
 const E2E_URL = `http://localhost:${E2E_PORT}`;
 
 export default defineConfig({

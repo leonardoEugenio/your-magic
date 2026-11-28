@@ -9,7 +9,7 @@ import {
   SLOT_COUNT,
   punchSlot,
 } from "@/app/types/cave";
-import { cellAt, stepFrom } from "@/app/game/grid";
+import { angleForDirection, cellAt, directionForAngle, stepFrom } from "@/app/game/grid";
 import { autoHit, strike } from "@/app/game/melee";
 import { fire } from "@/app/game/projectile";
 import { isRanged, isReady } from "@/app/types/weapon";
@@ -50,6 +50,7 @@ export function spawnPlayer(cave: Cave, id: string, username: string, team: Team
     position: findSpawn(cave, team),
     points: 0,
     facing: team === "vermelho" ? "right" : "left",
+    aimAngle: team === "vermelho" ? 0 : 180,
     slots: [punchSlot(), ...Array<null>(SLOT_COUNT - 1).fill(null)],
     selectedSlot: 0,
     steps: 0,
@@ -103,19 +104,21 @@ export function move(cave: Cave, id: string, direction: Direction, now: number):
 // Bate com a arma pronta do espaço selecionado na direção para onde o boneco
 // olha, com o intervalo dela. Arma de distância solta um projétil e gasta 1
 // tiro. Soco e corpo a corpo batem na hora (ver strike em melee.ts).
-export function attack(cave: Cave, id: string, now: number): AttackResult {
+export function attack(cave: Cave, id: string, now: number, angle?: number): AttackResult {
   const player = cave.players.get(id);
   if (!player) return "unknown-player";
 
   const slot = player.slots[player.selectedSlot];
   if (!slot || !isReady(slot)) return "no-weapon";
   if (now - player.lastPunchAt < slot.weapon.cooldown) return "too-soon";
+  player.aimAngle = angle ?? angleForDirection(player.facing);
+  player.facing = directionForAngle(player.aimAngle);
   if (isRanged(slot.weapon) && fire(cave, player, now) === "no-ammo") return "no-ammo";
 
   player.lastPunchAt = now;
   player.punches += 1;
   if (isRanged(slot.weapon)) return "shot";
-  return strike(cave, player, slot.weapon);
+  return strike(cave, player, slot.weapon, player.aimAngle);
 }
 
 // Seleciona o espaço da barra (0 a 8). Devolve true se a seleção mudou.

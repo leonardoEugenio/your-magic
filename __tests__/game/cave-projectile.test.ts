@@ -34,6 +34,22 @@ function corridor(wallAt: number, weapon = rangedWeapon(), ammo = 6) {
 }
 
 describe("projéteis", () => {
+  it("@spec:AC-127 projétil viaja na diagonal apontada e colide com a primeira parede do percurso", () => {
+    const { cave, p1 } = corridor(12);
+    p1.aimAngle = 45;
+    setCell(cave.map, 7, 4, ".");
+    setCell(cave.map, 8, 5, ".");
+    setCell(cave.map, 9, 6, "#");
+
+    expect(attack(cave, "p1", 1000, 45)).toBe("shot");
+    expect(cave.projectiles[0].position).toMatchObject({ x: expect.closeTo(6 + Math.SQRT1_2), y: expect.closeTo(3 + Math.SQRT1_2) });
+    stepProjectiles(cave, 1300);
+
+    expect(getCell(cave.map, 9, 6)).toBe(".");
+    expect(cave.projectiles).toHaveLength(0);
+    expect(p1.points).toBe(1);
+  });
+
   it("@spec:AC-073 Espaço solta um projétil na célula à frente, que anda uma célula por passo", () => {
     const { cave, p1 } = corridor(11);
     expect(attack(cave, "p1", 1000)).toBe("shot");
@@ -43,7 +59,7 @@ describe("projéteis", () => {
 
     // 10 células por segundo = um passo a cada 100 ms.
     stepProjectiles(cave, 1099);
-    expect(cave.projectiles[0].position).toEqual({ x: 7, y: 3 });
+    expect(cave.projectiles[0].position).toMatchObject({ x: 7.75, y: 3 });
     stepProjectiles(cave, 1100);
     expect(cave.projectiles[0].position).toEqual({ x: 8, y: 3 });
   });
@@ -52,7 +68,7 @@ describe("projéteis", () => {
     const { cave } = corridor(11, rangedWeapon({ projectile_speed: 0 }));
     attack(cave, "p1", 1000);
     stepProjectiles(cave, 1249);
-    expect(cave.projectiles[0].position).toEqual({ x: 7, y: 3 });
+    expect(cave.projectiles[0].position).toMatchObject({ x: 7.75, y: 3 });
     stepProjectiles(cave, 1250);
     expect(cave.projectiles[0].position).toEqual({ x: 8, y: 3 });
   });

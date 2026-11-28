@@ -21,8 +21,7 @@ async function enterCave(browser: Browser, team: "Vermelho" | "Azul" = "Vermelho
   pages.push(page);
   const name = `mago_${Math.random().toString(36).slice(2, 8)}`;
   await page.goto("/");
-  await page.getByLabel("Username").fill(name);
-  await page.getByRole("button", { name: "Entrar" }).click();
+  await page.getByLabel("Seu nome").fill(name);
   await page.getByRole("button", { name: `Entrar no ${team}` }).click();
   await expect(page.getByRole("grid", { name: "Caverna" })).toBeVisible();
   return { page, name };

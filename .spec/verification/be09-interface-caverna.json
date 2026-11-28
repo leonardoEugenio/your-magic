@@ -1,0 +1,82 @@
+{
+  "feature": "be09-interface-caverna",
+  "timestamp": "2026-11-28T14:09:58.601Z",
+  "gitRev": "02d8a65",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 255,
+  "results": {
+    "AC-088": {
+      "status": "pass",
+      "testName": "@spec:AC-088 o jogo ocupa a tela toda sem rolagem em 1920 × 1080 @spec:AC-088 o jogo ocupa a tela toda sem rolagem em 1920 × 1080",
+      "method": "jest-json"
+    },
+    "AC-089": {
+      "status": "fail",
+      "testName": "@spec:AC-089 a caverna aparece inteira, quadrada, centralizada e é o maior elemento @spec:AC-089 a caverna aparece inteira, quadrada, centralizada e é o maior elemento",
+      "method": "jest-json"
+    },
+    "AC-090": {
+      "status": "pass",
+      "testName": "@spec:AC-090 o topo traz matéria, seta e troca de time numa faixa de até 64 px sem cobrir a caverna @spec:AC-090 o topo traz matéria, seta e troca de time numa faixa de até 64 px sem cobrir a caverna",
+      "method": "jest-json"
+    },
+    "AC-091": {
+      "status": "skip",
+      "testName": "@spec:AC-091 barra de armas e forja ficam abaixo da caverna, inteiras, em 1920 × 1080 @spec:AC-091 barra de armas e forja ficam abaixo da caverna, inteiras, em 1920 × 1080",
+      "method": "jest-json"
+    },
+    "AC-092": {
+      "status": "skip",
+      "testName": "@spec:AC-092 a página declara viewport-fit=cover e os HUDs recuam pela área segura @spec:AC-092 a página declara viewport-fit=cover e os HUDs recuam pela área segura",
+      "method": "jest-json"
+    },
+    "AC-093": {
+      "status": "pass",
+      "testName": "arte da caverna @spec:AC-093 entre 10% e 35% das células de chão têm pedrinhas, de tamanhos e grupos variados @spec:AC-093 entre 10% e 35% das células de chão têm pedrinhas, de tamanhos e grupos variados",
+      "method": "jest-json"
+    },
+    "AC-094": {
+      "status": "pass",
+      "testName": "arte da caverna @spec:AC-094 paredes variam entre 3 tons, sempre o mesmo por célula, com juntas desencontradas @spec:AC-094 paredes variam entre 3 tons, sempre o mesmo por célula, com juntas desencontradas",
+      "method": "jest-json"
+    },
+    "AC-097": {
+      "status": "pass",
+      "testName": "visão do jogador @spec:AC-097 em campo aberto, só as células a até 7 de distância chegam @spec:AC-097 em campo aberto, só as células a até 7 de distância chegam",
+      "method": "jest-json"
+    },
+    "AC-098": {
+      "status": "pass",
+      "testName": "luz da caverna @spec:AC-098 a luz é plena perto do jogador e cai suave até o limite da visão @spec:AC-098 a luz é plena perto do jogador e cai suave até o limite da visão",
+      "method": "jest-json"
+    },
+    "AC-099": {
+      "status": "fail",
+      "testName": "@spec:AC-099 o que saiu da visão fica em penumbra; o nunca visto fica preto e sem jogadores @spec:AC-099 o que saiu da visão fica em penumbra; o nunca visto fica preto e sem jogadores",
+      "method": "jest-json"
+    },
+    "AC-103": {
+      "status": "pass",
+      "testName": "barra de armas @spec:AC-103 mostra 9 espaços numerados: dourado e nome no selecionado, + nos vazios @spec:AC-103 mostra 9 espaços numerados: dourado e nome no selecionado, + nos vazios",
+      "method": "jest-json"
+    },
+    "AC-104": {
+      "status": "pass",
+      "testName": "forja @spec:AC-104 @spec:AC-107 carregando só a barra aparece; a área de mensagem tem tamanho fixo @spec:AC-104 @spec:AC-107 carregando só a barra aparece; a área de mensagem tem tamanho fixo",
+      "method": "jest-json"
+    },
+    "AC-105": {
+      "status": "pass",
+      "testName": "revelação da arma criada @spec:AC-109 @spec:AC-105 o cartão mostra ícone, nome, tipo e custo @spec:AC-109 @spec:AC-105 o cartão mostra ícone, nome, tipo e custo",
+      "method": "jest-json"
+    },
+    "AC-106": {
+      "status": "pass",
+      "testName": "forja @spec:AC-106 o botão tem aparências distintas por cima, pressionado e desativado @spec:AC-106 o botão tem aparências distintas por cima, pressionado e desativado",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

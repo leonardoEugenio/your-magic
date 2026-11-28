@@ -13,7 +13,7 @@ const COLOR: Record<WeaponType, string> = {
 };
 
 // Projétil voando numa célula da caverna (be08): um desenho pequeno por tipo.
-export function ProjectileSprite({ projectile }: { projectile: VisibleProjectile }) {
+export function ProjectileSprite({ projectile, offsetX = 0, offsetY = 0 }: { projectile: VisibleProjectile; offsetX?: number; offsetY?: number }) {
   const color = COLOR[projectile.weaponType];
   return (
     <svg
@@ -23,7 +23,7 @@ export function ProjectileSprite({ projectile }: { projectile: VisibleProjectile
       data-projectile={projectile.weaponType}
       data-direction={projectile.direction}
       className="pointer-events-none absolute inset-0 h-full w-full"
-      style={{ transform: `rotate(${ROTATION[projectile.direction]}deg)` }}
+      style={{ transform: `translate(${offsetX * 100}%, ${offsetY * 100}%) rotate(${projectile.angle ?? ROTATION[projectile.direction]}deg)` }}
     >
       {projectile.weaponType === "projetil" ? (
         <g stroke={color} strokeWidth={1.4}>

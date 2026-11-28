@@ -57,7 +57,7 @@ describe("forja no servidor", () => {
     const merlin = await redPlayer("merlin");
     // Com a semente 42 o jogador vermelho nasce com parede logo acima: 1 ponto.
     sendMessage(merlin, { type: "move", direction: "up" });
-    sendMessage(merlin, { type: "attack" });
+    sendMessage(merlin, { type: "attack", angle: -90 });
     await merlin.viewWhere((view) => view.points === 1);
 
     sendMessage(merlin, { type: "forgeWeapon", prompt: "espada de fogo" });

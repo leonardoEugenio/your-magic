@@ -1,0 +1,32 @@
+{
+  "feature": "menu-sala-interativo",
+  "timestamp": "2026-11-28T15:51:03.610Z",
+  "gitRev": "da1f36c",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 270,
+  "results": {
+    "AC-121": {
+      "status": "pass",
+      "testName": "@spec:AC-121 campo de nome orienta o jogador @spec:AC-121 campo de nome orienta o jogador",
+      "method": "jest-json"
+    },
+    "AC-122": {
+      "status": "pass",
+      "testName": "@spec:AC-122 nome inválido não permite continuar @spec:AC-122 nome inválido não permite continuar",
+      "method": "jest-json"
+    },
+    "AC-123": {
+      "status": "pass",
+      "testName": "@spec:AC-123 cartões destacam os times e mostram ocupação @spec:AC-123 cartões destacam os times e mostram ocupação",
+      "method": "jest-json"
+    },
+    "AC-124": {
+      "status": "pass",
+      "testName": "@spec:AC-124 time cheio não parece selecionável @spec:AC-124 time cheio não parece selecionável",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

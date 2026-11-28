@@ -49,7 +49,7 @@ describe("bater e trocar de arma no servidor", () => {
     expect(before.rows[CENTER_ROW - 1][CENTER_COL]).toBe("#");
 
     sendMessage(merlin, { type: "move", direction: "up" });
-    sendMessage(merlin, { type: "attack" });
+    sendMessage(merlin, { type: "attack", angle: -90 });
 
     const after = await merlin.viewWhere((view) => view.points === 1);
     expect(after.rows[CENTER_ROW - 1][CENTER_COL]).toBe(".");

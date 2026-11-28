@@ -27,6 +27,14 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Sala de entrada: luz roxa suave no centro, com as bordas da caverna escuras. */
+.room-menu {
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(80 43 107 / 34%), transparent 52%),
+    radial-gradient(ellipse at 50% 100%, rgb(50 25 68 / 42%), transparent 58%),
+    #0b0710;
+}
+
 /* Boneco (be04): ciclo de caminhada, balanço e soco. Transformações em SVG
    usam as unidades do desenho (viewBox 20 × 20), por isso os valores em px. */
 .sprite svg * {

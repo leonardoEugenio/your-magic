@@ -17,11 +17,11 @@ e é sincronizado com os navegadores via WebSocket.
 Como jogador, quero entrar na sala informando meu username, para que os outros
 jogadores saibam quem eu sou.
 
-#### AC-001 — Username válido entra na sala
+#### AC-001 — Nome válido entra na sala pelo time escolhido
 
 - **Dado** a sala com vagas e nenhum jogador chamado "merlin"
-- **Quando** o jogador entra com o username "merlin"
-- **Então** ele vê a tela da sala com seu nome na lista "Sem time"
+- **Quando** o jogador informa o nome "merlin" e escolhe o time Azul
+- **Então** ele entra na caverna e seu nome aparece na lista do time Azul
 
 #### AC-002 — Username inválido é recusado
 

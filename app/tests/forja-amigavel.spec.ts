@@ -6,8 +6,7 @@ import { expect, test, type Browser, type Page } from "@playwright/test";
 async function enterCave(browser: Browser, viewport = { width: 1280, height: 720 }): Promise<Page> {
   const page = await (await browser.newContext({ viewport })).newPage();
   await page.goto("/");
-  await page.getByLabel("Username").fill(`mago_${Math.random().toString(36).slice(2, 8)}`);
-  await page.getByRole("button", { name: "Entrar" }).click();
+  await page.getByLabel("Seu nome").fill(`mago_${Math.random().toString(36).slice(2, 8)}`);
   await page.getByRole("button", { name: "Entrar no Vermelho" }).click();
   await expect(page.getByRole("grid", { name: "Caverna" })).toBeVisible();
   return page;

@@ -1,5 +1,5 @@
 import { breakArea } from "@/app/game/area";
-import { cellAt, stepFrom } from "@/app/game/grid";
+import { cellAt, directionForAngle } from "@/app/game/grid";
 import type { Cave, CavePlayer, Projectile } from "@/app/types/cave";
 import { isRanged, isReady } from "@/app/types/weapon";
 
@@ -14,20 +14,25 @@ let nextProjectileId = 1;
 
 function stepMsFor(speed: number): number {
   const cellsPerSecond = Math.min(PROJECTILE_MAX_SPEED, Math.max(PROJECTILE_MIN_SPEED, speed));
-  return Math.round(1000 / cellsPerSecond);
+  return Math.max(0.1, 250 / cellsPerSecond);
 }
 
-// Avança o projétil uma célula. Parede quebra (com a área da arma) e o para.
+// Avança o projétil em frações de célula. Parede quebra (com a área da arma) e o para.
 // Rocha, bandeira, borda ou o fim do alcance também o param, e aí só a
 // explosão (se houver) quebra paredes em volta. Devolve false quando ele some.
-function advance(cave: Cave, projectile: Projectile): boolean {
-  const next = stepFrom(projectile.position, projectile.direction);
+function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
+  const radians = (projectile.angle * Math.PI) / 180;
+  const next = {
+    x: projectile.position.x + Math.cos(radians) * distance,
+    y: projectile.position.y + Math.sin(radians) * distance,
+  };
+  const cellPosition = { x: Math.round(next.x), y: Math.round(next.y) };
   const owner = cave.players.get(projectile.ownerId);
-  const cell = cellAt(cave.map, next.x, next.y);
-  projectile.remaining -= 1;
+  const cell = cellAt(cave.map, cellPosition.x, cellPosition.y);
+  projectile.remaining = Math.max(0, projectile.remaining - distance);
 
   if (cell === "#") {
-    breakArea(cave, owner, next, projectile.direction, projectile.weapon, true);
+    breakArea(cave, owner, cellPosition, projectile.direction, projectile.weapon, true);
     return false;
   }
   if (cell !== ".") {
@@ -36,12 +41,12 @@ function advance(cave: Cave, projectile: Projectile): boolean {
   }
   projectile.position = next;
   if (projectile.remaining > 0) return true;
-  breakArea(cave, owner, next, projectile.direction, projectile.weapon, false);
+  breakArea(cave, owner, cellPosition, projectile.direction, projectile.weapon, false);
   return false;
 }
 
 // Dispara a arma de distância selecionada: gasta 1 tiro e solta o projétil,
-// que já aparece na célula à frente do boneco. Quem chama confere o intervalo.
+// que já aparece à frente do boneco. Quem chama confere o intervalo.
 export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
   const slot = player.slots[player.selectedSlot];
   if (!slot || slot.ammo <= 0) return "no-ammo";
@@ -52,14 +57,15 @@ export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
     id: nextProjectileId++,
     ownerId: player.id,
     position: { ...player.position },
-    direction: player.facing,
-    remaining: slot.weapon.max_range,
+    direction: directionForAngle(player.aimAngle),
+    angle: player.aimAngle,
+    remaining: Math.max(0, slot.weapon.max_range - 1),
     stepMs,
     nextStepAt: now + stepMs,
     weaponType: slot.weapon.weapon_type,
     weapon: slot.weapon,
   };
-  if (advance(cave, projectile)) cave.projectiles.push(projectile);
+  if (advance(cave, projectile, 1)) cave.projectiles.push(projectile);
   return "shot";
 }
 

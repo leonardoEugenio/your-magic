@@ -71,7 +71,7 @@ export function attachRoomSocket(
         return;
       }
       if (message.type === "attack") {
-        if (cave.attack(playerId)) sendViews(sockets, cave);
+        if (cave.attack(playerId, message.angle)) sendViews(sockets, cave);
         return;
       }
       if (message.type === "selectSlot") {

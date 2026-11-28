@@ -82,7 +82,7 @@ describe("disparo e munição no servidor", () => {
     const { client: robin, view: before } = await archer();
     expect(before.rows[CENTER_ROW - 2][CENTER_COL]).toBe("#");
 
-    sendMessage(robin, { type: "attack" });
+    sendMessage(robin, { type: "attack", angle: -90 });
 
     const after = await robin.viewWhere((view) => view.points === 1);
     expect(after.rows[CENTER_ROW - 2][CENTER_COL]).toBe(".");
@@ -93,7 +93,7 @@ describe("disparo e munição no servidor", () => {
   it("@spec:AC-080 R gasta matéria e enche a carga", async () => {
     await startServer(bow(1));
     const { client: robin } = await archer();
-    sendMessage(robin, { type: "attack" });
+    sendMessage(robin, { type: "attack", angle: -90 });
     await robin.viewWhere((view) => view.points === 1);
 
     sendMessage(robin, { type: "reload" });
@@ -105,7 +105,7 @@ describe("disparo e munição no servidor", () => {
   it("@spec:AC-081 R sem matéria suficiente avisa e não recarrega", async () => {
     await startServer(bow(5));
     const { client: robin } = await archer();
-    sendMessage(robin, { type: "attack" });
+    sendMessage(robin, { type: "attack", angle: -90 });
     await robin.viewWhere((view) => view.points === 1);
 
     sendMessage(robin, { type: "reload" });

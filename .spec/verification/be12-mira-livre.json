@@ -1,0 +1,32 @@
+{
+  "feature": "be12-mira-livre",
+  "timestamp": "2026-11-28T17:26:19.006Z",
+  "gitRev": "da1f36c",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 274,
+  "results": {
+    "AC-125": {
+      "status": "pass",
+      "testName": "mira livre @spec:AC-125 a mira circular acompanha o mouse com um traço de direção @spec:AC-125 a mira circular acompanha o mouse com um traço de direção",
+      "method": "jest-json"
+    },
+    "AC-126": {
+      "status": "pass",
+      "testName": "sessão da caverna no servidor @spec:AC-126 recebe o ângulo de mira e o devolve na visão do jogador @spec:AC-126 recebe o ângulo de mira e o devolve na visão do jogador",
+      "method": "jest-json"
+    },
+    "AC-127": {
+      "status": "pass",
+      "testName": "projéteis @spec:AC-127 projétil viaja na diagonal apontada e colide com a primeira parede do percurso @spec:AC-127 projétil viaja na diagonal apontada e colide com a primeira parede do percurso",
+      "method": "jest-json"
+    },
+    "AC-128": {
+      "status": "pass",
+      "testName": "mira livre @spec:AC-128 o servidor rejeita ângulo ausente, não finito ou fora do intervalo @spec:AC-128 o servidor rejeita ângulo ausente, não finito ou fora do intervalo",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

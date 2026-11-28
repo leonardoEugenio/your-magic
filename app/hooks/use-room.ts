@@ -15,10 +15,13 @@ function socketUrl(): string {
 
 export function useRoom() {
   const socketRef = useRef<WebSocket | null>(null);
+  const pointerAimActive = useRef(false);
+  const aimAngleRef = useRef(0);
   const [connected, setConnected] = useState(false);
   const [player, setPlayer] = useState<Player | null>(null);
   const [room, setRoom] = useState<RoomSnapshot>(EMPTY_ROOM);
   const [view, setView] = useState<PlayerView | null>(null);
+  const [aimAngle, setAimAngle] = useState(0);
   const [error, setError] = useState<string | null>(null);
   // Forja: pedido à IA em andamento e o último erro dela (fica na própria forja).
   const forgingRef = useRef(false);
@@ -60,12 +63,28 @@ export function useRoom() {
     socketRef.current?.send(JSON.stringify(message));
   }, []);
 
-  const join = useCallback((username: string) => send({ type: "join", username }), [send]);
+  const join = useCallback((username: string) => {
+    setError(null);
+    send({ type: "join", username });
+  }, [send]);
   const chooseTeam = useCallback((team: Team) => send({ type: "chooseTeam", team }), [send]);
 
-  const move = useCallback((direction: Direction) => send({ type: "move", direction }), [send]);
+  const setAim = useCallback((angle: number) => {
+    pointerAimActive.current = true;
+    aimAngleRef.current = angle;
+    setAimAngle(angle);
+  }, []);
 
-  const attack = useCallback(() => send({ type: "attack" }), [send]);
+  const move = useCallback((direction: Direction) => {
+    if (!pointerAimActive.current) {
+      const angle = direction === "right" ? 0 : direction === "down" ? 90 : direction === "left" ? 180 : -90;
+      aimAngleRef.current = angle;
+      setAimAngle(angle);
+    }
+    send({ type: "move", direction });
+  }, [send]);
+
+  const attack = useCallback((angle = aimAngleRef.current) => send({ type: "attack", angle }), [send]);
   const selectSlot = useCallback((slot: number) => send({ type: "selectSlot", slot }), [send]);
   const cycleSlot = useCallback((delta: 1 | -1) => send({ type: "cycleSlot", delta }), [send]);
   const reload = useCallback(() => send({ type: "reload" }), [send]);
@@ -95,6 +114,8 @@ export function useRoom() {
     player,
     room,
     view,
+    aimAngle,
+    setAimAngle: setAim,
     error,
     forging,
     forgeError,

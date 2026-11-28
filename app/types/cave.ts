@@ -49,6 +49,8 @@ export type CavePlayer = {
   position: Position;
   points: number;
   facing: Direction;
+  // Ângulo atual da mira em graus (zero à direita, sentido horário).
+  aimAngle: number;
   slots: (WeaponSlot | null)[];
   selectedSlot: number;
   steps: number;
@@ -66,6 +68,7 @@ export type Projectile = {
   ownerId: string;
   position: Position;
   direction: Direction;
+  angle: number;
   remaining: number;
   stepMs: number;
   nextStepAt: number;
@@ -83,7 +86,7 @@ export type Cave = {
 };
 
 // Projétil que o jogador enxerga, em coordenadas da view.
-export type VisibleProjectile = { x: number; y: number; direction: Direction; weaponType: WeaponType };
+export type VisibleProjectile = { x: number; y: number; direction: Direction; angle?: number; weaponType: WeaponType };
 
 // O que a tela precisa para desenhar e animar um boneco.
 export type SpriteState = {
@@ -116,6 +119,7 @@ export type PlayerView = {
   points: number;
   team: Team;
   arrowAngle: number;
+  aimAngle?: number;
   projectiles: VisibleProjectile[];
   // Paredes visíveis que já levaram golpe e seguem de pé, em coordenadas da view.
   cracks: Position[];

@@ -14,6 +14,9 @@ import { VIEW_HEIGHT, VIEW_WIDTH, type CellChar, type PlayerView, type Position 
 type CaveViewProps = {
   view: PlayerView;
   username: string;
+  aimAngle?: number;
+  onAim?: (angle: number) => void;
+  onAttack?: (angle: number) => void;
 };
 
 const CENTER_X = Math.floor(VIEW_WIDTH / 2);
@@ -75,7 +78,7 @@ function Tile({ at, known, cracked = false }: TileProps) {
   );
 }
 
-export function CaveView({ view, username }: CaveViewProps) {
+export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {} }: CaveViewProps) {
   const others = view.players.filter((visible) => visible.username !== username);
   const { gridRef, breaking } = useCaveMotion(view);
   const cracked = new Set(view.cracks.map((crack) => `${crack.x}-${crack.y}`));
@@ -118,6 +121,25 @@ export function CaveView({ view, username }: CaveViewProps) {
     // tela; quem corta é a própria tela (overflow da página).
     <div
       data-cave-frame
+      data-aim-angle={aimAngle}
+      onMouseMove={(event) => {
+        if (event.movementX === 0 && event.movementY === 0) return;
+        const bounds = event.currentTarget.getBoundingClientRect();
+        const centerX = bounds.left + bounds.width / 2;
+        const centerY = bounds.top + bounds.height / 2;
+        const dx = event.clientX - centerX;
+        const dy = event.clientY - centerY;
+        if (dx * dx + dy * dy < 16) return;
+        onAim((Math.atan2(dy, dx) * 180) / Math.PI);
+      }}
+      onClick={(event) => {
+        const bounds = event.currentTarget.getBoundingClientRect();
+        const dx = event.clientX - (bounds.left + bounds.width / 2);
+        const dy = event.clientY - (bounds.top + bounds.height / 2);
+        const angle = dx * dx + dy * dy < 16 ? aimAngle : (Math.atan2(dy, dx) * 180) / Math.PI;
+        onAim(angle);
+        onAttack(angle);
+      }}
       className="absolute inset-0 m-auto"
       style={
         {
@@ -129,6 +151,18 @@ export function CaveView({ view, username }: CaveViewProps) {
     >
       {/* O "mundo" desliza inteiro a cada passo: memória, janela e luz juntas. */}
       <div ref={gridRef} data-cave-world className="relative h-full w-full">
+        <svg
+          data-aim-reticle
+          aria-hidden="true"
+          className="pointer-events-none absolute z-20 overflow-visible"
+          viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
+          style={{ width: "100%", height: "100%" }}
+        >
+          <circle cx={CENTER_X + 0.5} cy={CENTER_Y + 0.5} r={1.12} fill="none" stroke="#42b9ff" strokeWidth={0.13} strokeDasharray="0.65 0.2" />
+          <g transform={`translate(${CENTER_X + 0.5} ${CENTER_Y + 0.5}) rotate(${aimAngle})`}>
+            <line x1="0.45" y1="0" x2="1.45" y2="0" stroke="#42b9ff" strokeWidth={0.16} strokeLinecap="round" />
+          </g>
+        </svg>
         <div
           data-cave-memory
           aria-hidden="true"
@@ -188,9 +222,14 @@ export function CaveView({ view, username }: CaveViewProps) {
                   {isSelf && <PlayerSprite sprite={view.self} self />}
                   {other && <PlayerSprite sprite={other} />}
                   {view.projectiles
-                    .filter((projectile) => projectile.x === x && projectile.y === y)
+                    .filter((projectile) => Math.floor(projectile.x) === x && Math.floor(projectile.y) === y)
                     .map((projectile, index) => (
-                      <ProjectileSprite key={index} projectile={projectile} />
+                      <ProjectileSprite
+                        key={index}
+                        projectile={projectile}
+                        offsetX={projectile.x - x}
+                        offsetY={projectile.y - y}
+                      />
                     ))}
                 </div>
               );

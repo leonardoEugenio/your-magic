@@ -59,8 +59,8 @@ function walk(client: Client, ...directions: Direction[]) {
 function digUp(client: Client, count: number) {
   walk(client, "up");
   for (let i = 0; i < count; i++) {
-    send(client, { type: "attack" });
-    send(client, { type: "attack" });
+    send(client, { type: "attack", angle: -90 });
+    send(client, { type: "attack", angle: -90 });
     walk(client, "up");
   }
 }
@@ -74,6 +74,16 @@ async function waitUntilGone(witness: Client, username: string) {
 }
 
 describe("sessão da caverna no servidor", () => {
+  it("@spec:AC-126 recebe o ângulo de mira e o devolve na visão do jogador", async () => {
+    const merlin = await playerOnTeam("merlin", "vermelho");
+    await merlin.viewWhere(() => true);
+
+    send(merlin, { type: "attack", angle: 37 });
+    const view = await merlin.viewWhere((candidate) => candidate.aimAngle === 37);
+
+    expect(view.aimAngle).toBe(37);
+  });
+
   it("@spec:AC-009 escolher o time leva o jogador para a base com a bandeira ao lado", async () => {
     const merlin = await playerOnTeam("merlin", "vermelho");
 
@@ -110,7 +120,7 @@ describe("sessão da caverna no servidor", () => {
     expect(before.rows[CENTER_ROW - 1][CENTER_COL - 1]).toBe("#");
 
     walk(merlin, "up");
-    send(merlin, { type: "attack" });
+    send(merlin, { type: "attack", angle: -90 });
 
     const after = await morgana.viewWhere((view) => view.rows[CENTER_ROW - 1][CENTER_COL - 1] === ".");
     expect(after.rows[CENTER_ROW - 1][CENTER_COL - 1]).toBe(".");
@@ -162,7 +172,7 @@ describe("sessão da caverna no servidor", () => {
     const merlin = await playerOnTeam("merlin", "vermelho");
     await merlin.viewWhere(() => true);
     walk(merlin, "up");
-    send(merlin, { type: "attack" });
+    send(merlin, { type: "attack", angle: -90 });
     const broken = await merlin.viewWhere((view) => view.points === 1);
     expect(broken.rows[CENTER_ROW - 1][CENTER_COL]).toBe(".");
 
@@ -180,7 +190,7 @@ describe("sessão da caverna no servidor", () => {
     const morgana = await playerOnTeam("morgana", "vermelho");
     await merlin.viewWhere((view) => view.players.length === 1);
     walk(merlin, "up");
-    send(merlin, { type: "attack" });
+    send(merlin, { type: "attack", angle: -90 });
     await merlin.viewWhere((view) => view.points === 1);
 
     merlin.socket.close();

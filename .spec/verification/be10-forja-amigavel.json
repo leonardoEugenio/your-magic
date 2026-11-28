@@ -1,0 +1,37 @@
+{
+  "feature": "be10-forja-amigavel",
+  "timestamp": "2026-11-28T14:14:07.781Z",
+  "gitRev": "509e819",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 257,
+  "results": {
+    "AC-107": {
+      "status": "pass",
+      "testName": "forja @spec:AC-104 @spec:AC-107 carregando só a barra aparece; a área de mensagem tem tamanho fixo @spec:AC-104 @spec:AC-107 carregando só a barra aparece; a área de mensagem tem tamanho fixo",
+      "method": "jest-json"
+    },
+    "AC-108": {
+      "status": "fail",
+      "testName": "@spec:AC-108 enviar limpa o campo; se a IA falhar o pedido volta @spec:AC-108 enviar limpa o campo; se a IA falhar o pedido volta",
+      "method": "jest-json"
+    },
+    "AC-110": {
+      "status": "pass",
+      "testName": "@spec:AC-110 campo e botão centralizados na tela (computador) @spec:AC-110 campo e botão centralizados na tela (computador)",
+      "method": "jest-json"
+    },
+    "AC-109": {
+      "status": "fail",
+      "testName": "@spec:AC-109 @spec:AC-105 arma pronta: a tela treme e o cartão mostra a arma e o custo @spec:AC-109 @spec:AC-105 arma pronta: a tela treme e o cartão mostra a arma e o custo",
+      "method": "jest-json"
+    },
+    "AC-111": {
+      "status": "fail",
+      "testName": "@spec:AC-111 arma em construção só é revelada quando fica pronta @spec:AC-111 arma em construção só é revelada quando fica pronta",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

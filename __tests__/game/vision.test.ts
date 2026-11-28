@@ -14,6 +14,7 @@ function makePlayer(id: string, team: Team, x: number, y: number): CavePlayer {
     position: { x, y },
     points: 0,
     facing: "right",
+    aimAngle: 0,
     slots: [punchSlot(), ...Array<null>(SLOT_COUNT - 1).fill(null)],
     selectedSlot: 0,
     steps: 0,

@@ -16,3 +16,15 @@ export function cellAt(map: CaveMap, x: number, y: number): CellChar | undefined
 export function stepFrom(position: Position, direction: Direction, distance = 1): Position {
   return { x: position.x + STEP[direction].x * distance, y: position.y + STEP[direction].y * distance };
 }
+
+export function angleForDirection(direction: Direction): number {
+  return direction === "right" ? 0 : direction === "down" ? 90 : direction === "left" ? 180 : -90;
+}
+
+export function directionForAngle(angle: number): Direction {
+  const normalized = ((angle % 360) + 360) % 360;
+  if (normalized >= 45 && normalized < 135) return "down";
+  if (normalized >= 135 && normalized < 225) return "left";
+  if (normalized >= 225 && normalized < 315) return "up";
+  return "right";
+}

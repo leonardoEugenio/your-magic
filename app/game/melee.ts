@@ -1,5 +1,5 @@
 import { breakArea } from "@/app/game/area";
-import { cellAt, stepFrom } from "@/app/game/grid";
+import { angleForDirection, cellAt, directionForAngle, stepFrom } from "@/app/game/grid";
 import type { Cave, CavePlayer, Position } from "@/app/types/cave";
 import { isReady, type Weapon } from "@/app/types/weapon";
 
@@ -31,17 +31,26 @@ export type StrikeResult = "broke" | "cracked" | "swung";
 // célula que não é caminho. Parede atingida leva o dano com a área do impacto.
 // Rocha, bandeira, borda ou o fim do alcance só disparam a explosão (se houver)
 // na última célula livre.
-export function strike(cave: Cave, player: CavePlayer, weapon: Weapon): StrikeResult {
+export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = angleForDirection(player.facing)): StrikeResult {
   let lastFree = player.position;
-  for (let distance = 1; distance <= weapon.max_range; distance++) {
-    const position = stepFrom(player.position, player.facing, distance);
+  const radians = (angle * Math.PI) / 180;
+  const rayDirection = directionForAngle(angle);
+  const visited = new Set<string>();
+  for (let distance = 0.25; distance <= weapon.max_range; distance += 0.25) {
+    const position = {
+      x: Math.round(player.position.x + Math.cos(radians) * distance),
+      y: Math.round(player.position.y + Math.sin(radians) * distance),
+    };
+    const key = `${position.x},${position.y}`;
+    if (visited.has(key)) continue;
+    visited.add(key);
     const cell = cellAt(cave.map, position.x, position.y);
     if (cell === ".") {
       lastFree = position;
       continue;
     }
-    if (cell === "#") return breakArea(cave, player, position, player.facing, weapon, true) > 0 ? "broke" : "cracked";
+    if (cell === "#") return breakArea(cave, player, position, rayDirection, weapon, true) > 0 ? "broke" : "cracked";
     break;
   }
-  return breakArea(cave, player, lastFree, player.facing, weapon, false) > 0 ? "broke" : "swung";
+  return breakArea(cave, player, lastFree, rayDirection, weapon, false) > 0 ? "broke" : "swung";
 }

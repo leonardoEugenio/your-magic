@@ -374,10 +374,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be01-sala-escolha-time",
       "ref": "—",
-      "ocorrencias": 10,
+      "ocorrencias": 20,
       "primeiraVez": "2026-11-28T05:38:46.822Z",
-      "ultimaVez": "2026-11-28T13:10:31.913Z",
-      "gitRev": "0a8a676"
+      "ultimaVez": "2026-11-28T17:26:57.632Z",
+      "gitRev": "da1f36c"
     },
     "TASK_CONCLUIDA_SEM_PROVA::be02-mapa-caverna::T-005": {
       "codigo": "TASK_CONCLUIDA_SEM_PROVA",
@@ -428,10 +428,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be02-mapa-caverna",
       "ref": "—",
-      "ocorrencias": 9,
+      "ocorrencias": 19,
       "primeiraVez": "2026-11-28T05:52:11.127Z",
-      "ultimaVez": "2026-11-28T13:10:31.914Z",
-      "gitRev": "0a8a676"
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
     },
     "ARQUIVO_INEXISTENTE::be03-controles-armas-boneco::T-012": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -644,10 +644,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be03-controles-armas-boneco",
       "ref": "—",
-      "ocorrencias": 7,
+      "ocorrencias": 17,
       "primeiraVez": "2026-11-28T06:23:47.079Z",
-      "ultimaVez": "2026-11-28T13:10:31.914Z",
-      "gitRev": "0a8a676"
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
     },
     "ARQUIVO_INEXISTENTE::be04-animacoes-boneco::T-015": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -1319,37 +1319,37 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be04-animacoes-boneco",
       "ref": "—",
-      "ocorrencias": 5,
+      "ocorrencias": 15,
       "primeiraVez": "2026-11-28T06:52:44.412Z",
-      "ultimaVez": "2026-11-28T13:10:31.914Z",
-      "gitRev": "0a8a676"
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
     },
     "VERIFY_OBSOLETO::be06-golpe-automatico::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be06-golpe-automatico",
       "ref": "—",
-      "ocorrencias": 5,
+      "ocorrencias": 15,
       "primeiraVez": "2026-11-28T06:52:44.412Z",
-      "ultimaVez": "2026-11-28T13:10:31.914Z",
-      "gitRev": "0a8a676"
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
     },
     "VERIFY_OBSOLETO::be05-armas-ia::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be05-armas-ia",
       "ref": "—",
-      "ocorrencias": 4,
+      "ocorrencias": 14,
       "primeiraVez": "2026-11-28T12:22:56.699Z",
-      "ultimaVez": "2026-11-28T13:10:31.914Z",
-      "gitRev": "0a8a676"
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
     },
     "VERIFY_OBSOLETO::be07-ritmo-do-soco::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be07-ritmo-do-soco",
       "ref": "—",
-      "ocorrencias": 2,
+      "ocorrencias": 12,
       "primeiraVez": "2026-11-28T13:06:29.949Z",
-      "ultimaVez": "2026-11-28T13:10:31.914Z",
-      "gitRev": "0a8a676"
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
     },
     "ARQUIVO_INEXISTENTE::be08-disparo-municao::T-030": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -1755,6 +1755,627 @@
       "primeiraVez": "2026-11-28T13:10:03.859Z",
       "ultimaVez": "2026-11-28T13:10:03.859Z",
       "gitRev": "0a8a676"
+    },
+    "VERIFY_OBSOLETO::be08-disparo-municao::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be08-disparo-municao",
+      "ref": "—",
+      "ocorrencias": 10,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "ARQUIVO_INEXISTENTE::be09-interface-caverna::T-038": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be09-interface-caverna",
+      "ref": "T-038",
+      "ocorrencias": 30,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "ARQUIVO_INEXISTENTE::be09-interface-caverna::T-039": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be09-interface-caverna",
+      "ref": "T-039",
+      "ocorrencias": 20,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-088": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-088",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-089": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-089",
+      "ocorrencias": 10,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-090": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-090",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-091": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-091",
+      "ocorrencias": 10,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-092": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-092",
+      "ocorrencias": 10,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-093": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-093",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-094": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-094",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-095": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-095",
+      "ocorrencias": 10,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-096": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-096",
+      "ocorrencias": 10,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-097": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-097",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-098": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-098",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-099": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-099",
+      "ocorrencias": 10,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-100": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-100",
+      "ocorrencias": 10,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-101": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-101",
+      "ocorrencias": 10,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_TESTE::be09-interface-caverna::AC-102": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-102",
+      "ocorrencias": 10,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-103": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-103",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-104": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-104",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-105": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-105",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_PROVA::be09-interface-caverna::AC-106": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-106",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "ARQUIVO_INEXISTENTE::be10-forja-amigavel::T-043": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be10-forja-amigavel",
+      "ref": "T-043",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "ARQUIVO_INEXISTENTE::be10-forja-amigavel::T-044": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be10-forja-amigavel",
+      "ref": "T-044",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_TESTE::be10-forja-amigavel::AC-107": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be10-forja-amigavel",
+      "ref": "AC-107",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_TESTE::be10-forja-amigavel::AC-108": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be10-forja-amigavel",
+      "ref": "AC-108",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_TESTE::be10-forja-amigavel::AC-110": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be10-forja-amigavel",
+      "ref": "AC-110",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_TESTE::be10-forja-amigavel::AC-109": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be10-forja-amigavel",
+      "ref": "AC-109",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "AC_SEM_TESTE::be10-forja-amigavel::AC-111": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be10-forja-amigavel",
+      "ref": "AC-111",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:59:06.273Z",
+      "ultimaVez": "2026-11-28T13:59:06.273Z",
+      "gitRev": "6fff24e"
+    },
+    "VERIFY_FALHOU::be09-interface-caverna::AC-089": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-089",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T14:09:58.607Z",
+      "ultimaVez": "2026-11-28T14:09:58.607Z",
+      "gitRev": "02d8a65"
+    },
+    "VERIFY_PULADO::be09-interface-caverna::AC-091": {
+      "codigo": "VERIFY_PULADO",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-091",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T14:09:58.607Z",
+      "ultimaVez": "2026-11-28T14:09:58.607Z",
+      "gitRev": "02d8a65"
+    },
+    "VERIFY_PULADO::be09-interface-caverna::AC-092": {
+      "codigo": "VERIFY_PULADO",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-092",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T14:09:58.607Z",
+      "ultimaVez": "2026-11-28T14:09:58.607Z",
+      "gitRev": "02d8a65"
+    },
+    "VERIFY_FALHOU::be09-interface-caverna::AC-099": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "be09-interface-caverna",
+      "ref": "AC-099",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T14:09:58.607Z",
+      "ultimaVez": "2026-11-28T14:09:58.607Z",
+      "gitRev": "02d8a65"
+    },
+    "VERIFY_OBSOLETO::be09-interface-caverna::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be09-interface-caverna",
+      "ref": "—",
+      "ocorrencias": 9,
+      "primeiraVez": "2026-11-28T14:11:30.641Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "VERIFY_OBSOLETO::be10-forja-amigavel::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be10-forja-amigavel",
+      "ref": "—",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-28T14:11:30.641Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "ARQUIVO_INEXISTENTE::be11-passo-fluido-vida-do-bloco::T-046": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be11-passo-fluido-vida-do-bloco",
+      "ref": "T-046",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T14:11:30.641Z",
+      "ultimaVez": "2026-11-28T14:14:07.916Z",
+      "gitRev": "509e819"
+    },
+    "AC_SEM_PROVA::be11-passo-fluido-vida-do-bloco::AC-112": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be11-passo-fluido-vida-do-bloco",
+      "ref": "AC-112",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T14:11:30.641Z",
+      "ultimaVez": "2026-11-28T14:14:07.916Z",
+      "gitRev": "509e819"
+    },
+    "AC_SEM_PROVA::be11-passo-fluido-vida-do-bloco::AC-113": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be11-passo-fluido-vida-do-bloco",
+      "ref": "AC-113",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T14:11:30.641Z",
+      "ultimaVez": "2026-11-28T14:14:07.916Z",
+      "gitRev": "509e819"
+    },
+    "AC_SEM_TESTE::be11-passo-fluido-vida-do-bloco::AC-114": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be11-passo-fluido-vida-do-bloco",
+      "ref": "AC-114",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T14:11:30.641Z",
+      "ultimaVez": "2026-11-28T14:14:07.916Z",
+      "gitRev": "509e819"
+    },
+    "AC_SEM_TESTE::be11-passo-fluido-vida-do-bloco::AC-115": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be11-passo-fluido-vida-do-bloco",
+      "ref": "AC-115",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T14:11:30.641Z",
+      "ultimaVez": "2026-11-28T14:14:07.916Z",
+      "gitRev": "509e819"
+    },
+    "AC_SEM_TESTE::be11-passo-fluido-vida-do-bloco::AC-116": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be11-passo-fluido-vida-do-bloco",
+      "ref": "AC-116",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T14:11:30.641Z",
+      "ultimaVez": "2026-11-28T14:14:07.916Z",
+      "gitRev": "509e819"
+    },
+    "AC_SEM_TESTE::be11-passo-fluido-vida-do-bloco::AC-117": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be11-passo-fluido-vida-do-bloco",
+      "ref": "AC-117",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T14:11:30.641Z",
+      "ultimaVez": "2026-11-28T14:14:07.916Z",
+      "gitRev": "509e819"
+    },
+    "AC_SEM_TESTE::be11-passo-fluido-vida-do-bloco::AC-118": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be11-passo-fluido-vida-do-bloco",
+      "ref": "AC-118",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T14:11:30.641Z",
+      "ultimaVez": "2026-11-28T14:14:07.916Z",
+      "gitRev": "509e819"
+    },
+    "AC_SEM_TESTE::be11-passo-fluido-vida-do-bloco::AC-119": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be11-passo-fluido-vida-do-bloco",
+      "ref": "AC-119",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T14:11:30.641Z",
+      "ultimaVez": "2026-11-28T14:14:07.916Z",
+      "gitRev": "509e819"
+    },
+    "VERIFY_FALHOU::be10-forja-amigavel::AC-108": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "be10-forja-amigavel",
+      "ref": "AC-108",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T14:14:07.786Z",
+      "ultimaVez": "2026-11-28T14:14:07.786Z",
+      "gitRev": "509e819"
+    },
+    "VERIFY_FALHOU::be10-forja-amigavel::AC-109": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "be10-forja-amigavel",
+      "ref": "AC-109",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T14:14:07.786Z",
+      "ultimaVez": "2026-11-28T14:14:07.786Z",
+      "gitRev": "509e819"
+    },
+    "VERIFY_FALHOU::be10-forja-amigavel::AC-111": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "be10-forja-amigavel",
+      "ref": "AC-111",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T14:14:07.786Z",
+      "ultimaVez": "2026-11-28T14:14:07.786Z",
+      "gitRev": "509e819"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be10-forja-amigavel::T-043": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be10-forja-amigavel",
+      "ref": "T-043",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-28T14:14:07.916Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be10-forja-amigavel::T-044": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be10-forja-amigavel",
+      "ref": "T-044",
+      "ocorrencias": 16,
+      "primeiraVez": "2026-11-28T14:14:07.916Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be10-forja-amigavel::AC-108": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be10-forja-amigavel",
+      "ref": "AC-108",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-28T14:14:07.916Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be10-forja-amigavel::AC-109": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be10-forja-amigavel",
+      "ref": "AC-109",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-28T14:14:07.916Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be10-forja-amigavel::AC-111": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be10-forja-amigavel",
+      "ref": "AC-111",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-28T14:14:07.916Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be10-forja-amigavel::AC-120": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be10-forja-amigavel",
+      "ref": "AC-120",
+      "ocorrencias": 7,
+      "primeiraVez": "2026-11-28T14:20:11.663Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "VERIFY_OBSOLETO::be11-passo-fluido-vida-do-bloco::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be11-passo-fluido-vida-do-bloco",
+      "ref": "—",
+      "ocorrencias": 6,
+      "primeiraVez": "2026-11-28T15:46:42.617Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "VERIFY_OBSOLETO::menu-sala-interativo::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "menu-sala-interativo",
+      "ref": "—",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-28T15:46:42.617Z",
+      "ultimaVez": "2026-11-28T17:26:57.633Z",
+      "gitRev": "da1f36c"
+    },
+    "VERIFICACAO_MALFORMADA::—::P-002": {
+      "codigo": "VERIFICACAO_MALFORMADA",
+      "feature": "—",
+      "ref": "P-002",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-11-28T15:46:42.617Z",
+      "ultimaVez": "2026-11-28T15:54:02.685Z",
+      "gitRev": "da1f36c"
+    },
+    "ID_DUPLICADO::be12-mira-livre::ASM-060": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be12-mira-livre",
+      "ref": "ASM-060",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T15:54:02.685Z",
+      "ultimaVez": "2026-11-28T15:54:02.685Z",
+      "gitRev": "da1f36c"
+    },
+    "ID_DUPLICADO::be12-mira-livre::ASM-061": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be12-mira-livre",
+      "ref": "ASM-061",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T15:54:02.685Z",
+      "ultimaVez": "2026-11-28T15:54:02.685Z",
+      "gitRev": "da1f36c"
+    },
+    "ID_DUPLICADO::be12-mira-livre::ASM-062": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be12-mira-livre",
+      "ref": "ASM-062",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T15:54:02.685Z",
+      "ultimaVez": "2026-11-28T15:54:02.685Z",
+      "gitRev": "da1f36c"
+    },
+    "ID_DUPLICADO::be12-mira-livre::Q-040": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be12-mira-livre",
+      "ref": "Q-040",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T15:54:02.685Z",
+      "ultimaVez": "2026-11-28T15:54:02.685Z",
+      "gitRev": "da1f36c"
+    },
+    "ARQUIVO_INEXISTENTE::be12-mira-livre::T-001": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be12-mira-livre",
+      "ref": "T-001",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T15:54:02.685Z",
+      "ultimaVez": "2026-11-28T15:54:02.685Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_TESTE::be12-mira-livre::AC-125": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be12-mira-livre",
+      "ref": "AC-125",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T15:54:02.685Z",
+      "ultimaVez": "2026-11-28T15:54:02.685Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_TESTE::be12-mira-livre::AC-126": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be12-mira-livre",
+      "ref": "AC-126",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T15:54:02.685Z",
+      "ultimaVez": "2026-11-28T15:54:02.685Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_TESTE::be12-mira-livre::AC-127": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be12-mira-livre",
+      "ref": "AC-127",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T15:54:02.685Z",
+      "ultimaVez": "2026-11-28T15:54:02.685Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_TESTE::be12-mira-livre::AC-128": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be12-mira-livre",
+      "ref": "AC-128",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T15:54:02.685Z",
+      "ultimaVez": "2026-11-28T15:54:02.685Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be12-mira-livre::AC-125": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be12-mira-livre",
+      "ref": "AC-125",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T17:21:02.670Z",
+      "ultimaVez": "2026-11-28T17:21:02.670Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be12-mira-livre::AC-126": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be12-mira-livre",
+      "ref": "AC-126",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T17:21:02.670Z",
+      "ultimaVez": "2026-11-28T17:21:02.670Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be12-mira-livre::AC-127": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be12-mira-livre",
+      "ref": "AC-127",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T17:21:02.670Z",
+      "ultimaVez": "2026-11-28T17:21:02.670Z",
+      "gitRev": "da1f36c"
+    },
+    "AC_SEM_PROVA::be12-mira-livre::AC-128": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be12-mira-livre",
+      "ref": "AC-128",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T17:21:02.670Z",
+      "ultimaVez": "2026-11-28T17:21:02.670Z",
+      "gitRev": "da1f36c"
     }
   }
 }

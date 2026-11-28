@@ -1,0 +1,52 @@
+{
+  "feature": "be11-passo-fluido-vida-do-bloco",
+  "timestamp": "2026-11-28T14:20:06.556Z",
+  "gitRev": "da1f36c",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 266,
+  "results": {
+    "AC-112": {
+      "status": "pass",
+      "testName": "passo fluido @spec:AC-112 segurar uma direção dá um passo a cada 100 ms mesmo com atraso de rede @spec:AC-112 segurar uma direção dá um passo a cada 100 ms mesmo com atraso de rede",
+      "method": "jest-json"
+    },
+    "AC-113": {
+      "status": "pass",
+      "testName": "passo fluido @spec:AC-113 andar não passa de 10 passos por segundo @spec:AC-113 andar não passa de 10 passos por segundo",
+      "method": "jest-json"
+    },
+    "AC-114": {
+      "status": "pass",
+      "testName": "vida da parede @spec:AC-114 o soco volta a ter intervalo de 100 ms, base do preço das armas @spec:AC-114 o soco volta a ter intervalo de 100 ms, base do preço das armas",
+      "method": "jest-json"
+    },
+    "AC-115": {
+      "status": "pass",
+      "testName": "vida da parede @spec:AC-115 uma parede aguenta dois socos e só o segundo dá o ponto @spec:AC-115 uma parede aguenta dois socos e só o segundo dá o ponto",
+      "method": "jest-json"
+    },
+    "AC-116": {
+      "status": "pass",
+      "testName": "vida da parede @spec:AC-116 dano 2 quebra a área de uma vez; dano 1 só racha a área @spec:AC-116 dano 2 quebra a área de uma vez; dano 1 só racha a área",
+      "method": "jest-json"
+    },
+    "AC-117": {
+      "status": "pass",
+      "testName": "vida da parede @spec:AC-117 segurar Espaço e andar com o soco quebra no máximo 10 blocos em 2 s @spec:AC-117 segurar Espaço e andar com o soco quebra no máximo 10 blocos em 2 s",
+      "method": "jest-json"
+    },
+    "AC-118": {
+      "status": "pass",
+      "testName": "parede rachada na view @spec:AC-118 quem enxerga a parede rachada recebe a rachadura, na posição da janela @spec:AC-118 quem enxerga a parede rachada recebe a rachadura, na posição da janela",
+      "method": "jest-json"
+    },
+    "AC-119": {
+      "status": "pass",
+      "testName": "tile da caverna @spec:AC-119 parede rachada é desenhada com rachaduras escuras; a inteira não @spec:AC-119 parede rachada é desenhada com rachaduras escuras; a inteira não",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
