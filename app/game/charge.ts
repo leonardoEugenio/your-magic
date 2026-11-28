@@ -12,8 +12,17 @@ const C4_STEP = 20;
 // Quantas células o C4 empurra quem sobrevive (be17, ASM-115).
 const C4_PUSH_CELLS = 3;
 
+// Explosão ainda sem hora (a mina quebrada por golpe não sabe o relógio):
+// clearOldExplosions carimba a hora dela no próximo tique.
+const UNSTAMPED = -Infinity;
+
 let nextChargeId = 1;
 let nextExplosionId = 1;
+
+// Registra uma explosão na caverna para a tela animar (C4 e mina, be19).
+export function addExplosion(cave: Cave, position: Position, radius: number, now = UNSTAMPED): void {
+  cave.explosions.push({ id: nextExplosionId++, position: { ...position }, radius, at: now });
+}
 
 // Espaço com C4 na mão: planta na célula do jogador e gasta 1 carga.
 // Quem chama confere que a arma está pronta, é `plantable` e o intervalo.
@@ -57,7 +66,7 @@ export function detonate(cave: Cave, id: string, now = 0): number {
     const { position, weapon } = group[0];
     const radius = Math.round(weapon.explosion_radius) + group.length - 1;
     broken += breakArea(cave, owner, position, "right", { ...weapon, explosion_radius: radius }, false);
-    cave.explosions.push({ id: nextExplosionId++, position: { ...position }, radius, at: now });
+    addExplosion(cave, position, radius, now);
 
     const survivors: { target: CavePlayer; distance: number; step: Position }[] = [];
     for (const target of [...cave.players.values()]) {
@@ -82,6 +91,9 @@ export function detonate(cave: Cave, id: string, now = 0): number {
 // Tira da caverna as explosões que já terminaram. Devolve true se tirou alguma.
 export function clearOldExplosions(cave: Cave, now: number): boolean {
   const before = cave.explosions.length;
+  for (const explosion of cave.explosions) {
+    if (explosion.at === UNSTAMPED) explosion.at = now;
+  }
   cave.explosions = cave.explosions.filter((explosion) => now - explosion.at < EXPLOSION_MS);
   return cave.explosions.length !== before;
 }
