@@ -37,12 +37,14 @@
   baixo não é parede. O encaixe em cave-view.tsx é feito em T-031.
 
 ## T-031 — Luz suave e área explorada [pendente]
-- Refs: US-026, AC-083, AC-084, AC-078, AC-079
-- Arquivos: app/lib/cave-light.ts, app/lib/explored.ts, app/hooks/use-explored.ts, app/components/cave/cave-view.tsx, app/globals.css, __tests__/lib/cave-light.test.ts, __tests__/lib/explored.test.ts, app/tests/interface-visao.spec.ts
+- Refs: US-026, AC-083, AC-084, AC-078, AC-079, AC-074, AC-075
+- Arquivos: app/lib/cave-light.ts, app/lib/explored.ts, app/hooks/use-explored.ts, app/components/cave/cave-view.tsx, app/components/cave/cave-hud.tsx, app/page.tsx, app/globals.css, __tests__/lib/cave-light.test.ts, __tests__/lib/explored.test.ts, app/tests/interface-visao.spec.ts
 - Esforço: alto
 - Notas: depende de T-028, T-029 e T-030. Liga os tiles na grade, a camada
   de sombra desfocada por célula e `data-vis`. `data-cell` continua o que o
-  servidor mandou.
+  servidor mandou. O desenho ocupa a tela inteira: em volta da janela
+  21 × 15, as células lembradas (fora da janela) continuam até as bordas,
+  por trás dos HUDs translúcidos (AC-074).
 
 ## T-032 — Bandeiras como objetos do jogo [pendente]
 - Refs: US-025, AC-080, AC-081

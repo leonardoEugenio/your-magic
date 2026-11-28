@@ -72,6 +72,20 @@ test("@spec:AC-074 a caverna aparece inteira, quadrada, centralizada e é o maio
   });
   expect(style.border).toBe("0px");
   expect(style.page).toBe("rgb(11, 7, 16)");
+
+  // O desenho da caverna se estende até as quatro bordas da tela, por trás dos HUDs.
+  const memory = (await page.locator("[data-cave-memory]").boundingBox())!;
+  expect(memory.x).toBeLessThanOrEqual(0);
+  expect(memory.y).toBeLessThanOrEqual(0);
+  expect(memory.x + memory.width).toBeGreaterThanOrEqual(DESKTOP.width);
+  expect(memory.y + memory.height).toBeGreaterThanOrEqual(DESKTOP.height);
+  // HUDs translúcidos: a caverna aparece por trás deles.
+  for (const hud of ['[data-hud="top"]', '[data-hud="bottom"]']) {
+    const image = await page.locator(hud).evaluate((el) => getComputedStyle(el).backgroundImage);
+    expect(image).toContain("gradient");
+    // Gradiente com cor de alfa < 1 (rgba): não é um painel opaco.
+    expect(image).toMatch(/rgba\(11, 7, 16, 0?\.\d+\)/);
+  }
 });
 
 for (const size of [DESKTOP, PHONE]) {

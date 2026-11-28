@@ -13,7 +13,7 @@ export function CaveHud({ view, onSwitchTeam }: CaveHudProps) {
   return (
     <header
       data-hud="top"
-      className="box-border flex h-14 w-full shrink-0 items-center justify-between gap-3 overflow-hidden border-b border-[#1c1326] bg-[#1a1025] px-3 text-sm text-[#e9d5ff] sm:text-base"
+      className="relative z-20 box-border flex h-14 w-full shrink-0 items-center justify-center gap-2 overflow-hidden bg-gradient-to-b from-cave-void/85 to-cave-void/30 px-3 text-sm text-[#e9d5ff] sm:gap-4 sm:text-base"
       style={{
         paddingTop: "env(safe-area-inset-top)",
         paddingLeft: "max(0.75rem, env(safe-area-inset-left))",
@@ -21,9 +21,11 @@ export function CaveHud({ view, onSwitchTeam }: CaveHudProps) {
         height: "calc(3.5rem + env(safe-area-inset-top))",
       }}
     >
-      <div className="flex min-w-0 items-center gap-2">
+      <div className="flex min-w-0 items-center gap-2 rounded-full border-2 border-cave-stone/80 bg-cave-panel/80 px-3 py-1 shadow-[0_0_10px_rgba(168,85,247,0.35)]">
         <MatterIcon className="h-6 w-6 shrink-0" />
-        <p className="truncate">Pontos de matéria: {view.points}</p>
+        <p className="truncate">
+          Pontos de matéria: <strong className="font-bold text-cave-gold">{view.points}</strong>
+        </p>
       </div>
       <span
         role="img"
@@ -40,7 +42,7 @@ export function CaveHud({ view, onSwitchTeam }: CaveHudProps) {
           event.currentTarget.blur();
           onSwitchTeam();
         }}
-        className="shrink-0 rounded border-2 border-[#1c1326] bg-[#6b4f8a] px-3 py-1 text-white hover:brightness-125 active:translate-y-0.5 active:brightness-75 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100"
+        className="shrink-0 rounded-lg border-2 border-violet-400/70 bg-violet-800/80 px-3 py-1 text-white shadow-[0_0_10px_rgba(168,85,247,0.45)] hover:brightness-125 active:translate-y-0.5 active:brightness-75 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:brightness-100"
       >
         Trocar de time
       </button>

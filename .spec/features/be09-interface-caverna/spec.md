@@ -36,15 +36,15 @@ controles nas bordas, para me concentrar na caverna.
 - **Dado** um jogador na caverna em 1920 × 1080
 - **Quando** a tela é exibida
 - **Então** as 21 × 15 células aparecem inteiras, quadradas e centralizadas
-- **E** a caverna ocupa a maior área da tela (pelo menos metade dela)
-- **E** as sobras dos lados são escuridão contínua, sem moldura em volta do mapa
+- **E** a janela ocupa a maior área da tela (pelo menos metade dela)
+- **E** o desenho da caverna se estende até as quatro bordas da tela, inclusive por trás dos HUDs: em volta da janela continua a área já explorada, em penumbra, e o que nunca foi visto fica escuro, sem moldura
 
 #### AC-075 — HUD superior compacto
 
 - **Dado** um jogador com 3 pontos de matéria
 - **Quando** a tela é exibida
 - **Então** o topo mostra o ícone de matéria, "Pontos de matéria: 3", a seta para a bandeira inimiga e o botão "Trocar de time" numa única faixa
-- **E** essa faixa tem no máximo 64 px de altura e não cobre nenhuma célula da caverna
+- **E** essa faixa tem no máximo 64 px de altura, tem fundo translúcido (a caverna aparece por trás) e não cobre nenhuma célula da janela 21 × 15
 
 #### AC-076 — HUD inferior com barra de armas e forja, também no celular
 
@@ -205,7 +205,7 @@ visíveis, para saber sempre o que tenho na mão e o que aconteceu com o pedido.
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-045 | A arte (tiles, pedras, bases, bandeiras, boneco, ícones) é redesenhada em SVG/CSS seguindo a paleta das referências; nada é recortado das imagens | confirmada | Usuário escolheu "SVG/CSS no código" em 2026-11-28 |
-| ASM-046 | A janela continua 21 × 15; as células crescem até a janela caber inteira na área livre entre os HUDs, e as sobras são escuridão contínua | confirmada | Usuário: "mantém o mesmo tamanho de quadrados que serão vistos, porém o canvas deve se espalhar pela tela toda" + "Caber inteira + fundo escuro" em 2026-11-28 |
+| ASM-046 | A janela continua 21 × 15 e cabe inteira na área entre os HUDs; o desenho da caverna se estende até as bordas da tela (área explorada em penumbra, desconhecida escura) e os HUDs ficam translúcidos por cima | confirmada | Usuário: "mantém o mesmo tamanho de quadrados que serão vistos, porém o canvas deve se espalhar pela tela toda" e, depois, "quero que o canva ocupe a tela inteira" em 2026-11-28 |
 | ASM-047 | Raio de visão de 7 células (distância euclidiana do centro do jogador), calculado no servidor, somado ao bloqueio por paredes que já existe | confirmada | Usuário escolheu 7 células em 2026-11-28 |
 | ASM-048 | A memória da área explorada fica só no navegador do jogador (some ao recarregar) e mostra cada célula como ela estava da última vez que foi vista | confirmada | Usuário escolheu "Só no navegador" em 2026-11-28 |
 | ASM-049 | O círculo mágico fica sob todos os bonecos, sempre na cor do time de cada um (inclusive o próprio) | confirmada | Usuário escolheu "Cor do time em todos" em 2026-11-28 |
@@ -216,6 +216,6 @@ visíveis, para saber sempre o que tenho na mão e o que aconteceu com o pedido.
 | ID | Pergunta | Status | Resposta |
 |---|---|---|---|
 | Q-029 | Como desenhar a arte? | respondida | Em SVG/CSS no código, seguindo as referências |
-| Q-030 | Tela cheia muda quantas células se vê? | respondida | Não: 21 × 15 inteiras, ocupando a tela, com sobras escuras |
+| Q-030 | Tela cheia muda quantas células se vê? | respondida | Não: 21 × 15 inteiras; o desenho da caverna ocupa a tela inteira, por trás dos HUDs |
 | Q-031 | O que o campo de visão ganha? | respondida | Raio de 7 células, borda suave e área já explorada |
 | Q-032 | As bandeiras ficam interativas agora? | respondida | São objetos do jogo; a captura (pegar e levar à base) vem numa feature futura |

@@ -12,7 +12,7 @@ describe("tile da caverna", () => {
   it("@spec:AC-078 chão roxo escuro com as pedrinhas da célula, e nada além de pedras", () => {
     const [x, y] = findCell(true);
     const { container } = render(<CaveTile kind="floor" x={x} y={y} />);
-    expect(container.querySelector('[data-tile="floor"] rect')).toHaveAttribute("fill", "#33243f");
+    expect(container.querySelector('[data-tile="floor"] rect')).toHaveAttribute("fill", "#3b2a4f");
     const decor = container.querySelectorAll("[data-decor]");
     expect(decor).toHaveLength(pebblesAt(x, y).length);
     decor.forEach((el) => expect(el).toHaveAttribute("data-decor", "pedra"));

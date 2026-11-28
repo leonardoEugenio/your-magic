@@ -84,7 +84,7 @@ export default function Home() {
       </div>
       <footer
         data-hud="bottom"
-        className="flex shrink-0 flex-col items-center gap-2 px-3 pt-2"
+        className="relative z-20 flex shrink-0 flex-col items-center gap-2 bg-gradient-to-t from-cave-void/85 to-cave-void/30 px-3 pt-2"
         style={{
           paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))",
           paddingLeft: "max(0.75rem, env(safe-area-inset-left))",

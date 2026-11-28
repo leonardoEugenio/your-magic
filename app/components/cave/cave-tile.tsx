@@ -10,8 +10,8 @@ type StonePalette = { ink: string; top: [string, string, string]; light: string;
 // Paleta da design.md: parede roxa; rocha da borda bem mais escura.
 const WALL: StonePalette = {
   ink: "#1c1326",
-  top: ["#6b4f8a", "#644a82", "#72568f"],
-  light: "#9a7cbd",
+  top: ["#7a5c9c", "#725594", "#8163a3"],
+  light: "#ab8fce",
   front: "#4a3563",
   frontShade: "#33243f",
 };
@@ -23,11 +23,11 @@ const ROCK: StonePalette = {
   frontShade: "#170f1f",
 };
 
-const FLOOR = "#33243f";
-const FLOOR_LIGHT = "#3d2c50";
-const FLOOR_DARK = "#2b1e36";
+const FLOOR = "#3b2a4f";
+const FLOOR_LIGHT = "#46335d";
+const FLOOR_DARK = "#322342";
 const FLOOR_SHADOW = "#22172d";
-const PEBBLE = { body: "#5b4577", light: "#7d63a0", shadow: "#1c1326" };
+const PEBBLE = { body: "#654d84", light: "#8a6fae", shadow: "#1c1326" };
 
 type CaveTileProps = {
   kind: TileKind;
