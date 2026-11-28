@@ -1,7 +1,7 @@
 # Spec: Mapa da caverna
 
 > feature: be02-mapa-caverna
-> status: rascunho
+> status: auditada
 
 ## Contexto
 

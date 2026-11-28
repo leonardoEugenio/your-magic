@@ -414,6 +414,15 @@
       "primeiraVez": "2026-11-28T05:38:46.822Z",
       "ultimaVez": "2026-11-28T05:38:46.822Z",
       "gitRev": "a58e9e1"
+    },
+    "VERIFY_FALHOU::be02-mapa-caverna::AC-012": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "be02-mapa-caverna",
+      "ref": "AC-012",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T05:42:13.773Z",
+      "ultimaVez": "2026-11-28T05:44:19.267Z",
+      "gitRev": "32defea"
     }
   }
 }

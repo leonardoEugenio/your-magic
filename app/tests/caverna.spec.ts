@@ -13,6 +13,15 @@ test.afterEach(async () => {
 
 const CENTER = { x: 10, y: 7 };
 
+// O servidor ignora passos com menos de 100 ms entre si (AC-016): entre uma
+// tecla e outra o teste espera um pouco mais que isso, como um jogador real.
+const STEP_INTERVAL_MS = 150;
+
+async function step(page: Page, key: string) {
+  await page.waitForTimeout(STEP_INTERVAL_MS);
+  await page.keyboard.press(key);
+}
+
 const cell = (page: Page, x: number, y: number) => page.locator(`[data-cell][data-x="${x}"][data-y="${y}"]`);
 
 async function enterCave(browser: Browser, team: "Vermelho" | "Azul" = "Vermelho"): Promise<Page> {
@@ -41,16 +50,16 @@ test("@spec:AC-012 andar para uma célula vazia", async ({ browser }) => {
   const startY = Number(await flag.getAttribute("data-y"));
 
   // D anda para a direita: a janela acompanha o jogador, então a bandeira vai para a esquerda.
-  await page.keyboard.press("d");
+  await step(page, "d");
   await expect(flag).toHaveAttribute("data-x", String(startX - 1));
   // S anda para baixo (a seta ↓ faz o mesmo).
-  await page.keyboard.press("ArrowDown");
+  await step(page, "ArrowDown");
   await expect(flag).toHaveAttribute("data-y", String(startY - 1));
   // A anda para a esquerda.
-  await page.keyboard.press("a");
+  await step(page, "a");
   await expect(flag).toHaveAttribute("data-x", String(startX));
   // W anda para cima.
-  await page.keyboard.press("ArrowUp");
+  await step(page, "ArrowUp");
   await expect(flag).toHaveAttribute("data-y", String(startY));
 });
 
@@ -60,7 +69,7 @@ test("@spec:AC-013 andar contra uma parede quebra a parede com um soco", async (
   await expect(above).toHaveAttribute("data-cell", "#");
   await expect(page.getByText("Pontos de construção: 0")).toBeVisible();
 
-  await page.keyboard.press("w");
+  await step(page, "w");
 
   await expect(above).toHaveAttribute("data-cell", ".");
   await expect(cell(page, CENTER.x, CENTER.y).locator('[data-player="self"]')).toBeVisible();
@@ -75,7 +84,7 @@ test("@spec:AC-015 parede quebrada fica quebrada para todos", async ({ browser }
   const wall = cell(watcher, CENTER.x - 1, CENTER.y - 1);
   await expect(wall).toHaveAttribute("data-cell", "#");
 
-  await puncher.keyboard.press("w");
+  await step(puncher, "w");
 
   await expect(wall).toHaveAttribute("data-cell", ".", { timeout: 2000 });
 });
@@ -96,6 +105,6 @@ test("@spec:AC-020 seta aponta para a bandeira inimiga", async ({ browser }) => 
   const before = Number(await arrow.getAttribute("data-angle"));
   expect(Math.abs(before)).toBeLessThan(45);
 
-  await page.keyboard.press("d");
+  await step(page, "d");
   await expect(arrow).not.toHaveAttribute("data-angle", String(before));
 });

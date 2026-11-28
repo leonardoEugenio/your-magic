@@ -39,12 +39,11 @@ if (jestProc.stderr) process.stderr.write(jestProc.stderr);
 // (libavif16 e afins; `playwright install-deps` pede sudo). O gate do
 // verify prova a REGRA (uma vez basta); cobertura cross-browser continua
 // disponível rodando `npx playwright test` manualmente com todos os projetos.
-// --workers=2: neste sandbox, o default (1 worker por núcleo) disputa CPU
-// com o Jest rodando pouco antes e derrubou testes por timeout que passam
-// isolados — não é bug do teste, é contenção de recursos do ambiente.
+// --workers=1: o jogo tem uma única sala e uma única caverna na memória do
+// servidor — arquivos E2E rodando em paralelo mexeriam no mesmo estado.
 const playwrightProc = run(
   "npx",
-  ["playwright", "test", "--project=setup", "--project=chromium", "--workers=2", "--reporter=json"],
+  ["playwright", "test", "--project=setup", "--project=chromium", "--workers=1", "--reporter=json"],
   { PLAYWRIGHT_JSON_OUTPUT_NAME: playwrightOut },
 );
 if (playwrightProc.stdout) process.stdout.write(playwrightProc.stdout);

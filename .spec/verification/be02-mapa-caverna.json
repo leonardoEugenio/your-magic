@@ -1,15 +1,15 @@
 {
   "feature": "be02-mapa-caverna",
-  "timestamp": "2026-11-28T05:38:46.672Z",
-  "gitRev": "a58e9e1",
+  "timestamp": "2026-11-28T05:45:55.996Z",
+  "gitRev": "32defea",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
-  "exitCode": 1,
+  "exitCode": 0,
   "testsParsed": 84,
   "results": {
     "AC-009": {
-      "status": "fail",
-      "testName": "@spec:AC-009 escolher o time leva o jogador para a base do time @spec:AC-009 escolher o time leva o jogador para a base do time",
+      "status": "pass",
+      "testName": "regras da caverna @spec:AC-009 escolher o time leva o jogador para a base do time, ao lado da bandeira @spec:AC-009 escolher o time leva o jogador para a base do time, ao lado da bandeira",
       "method": "jest-json"
     },
     "AC-010": {
@@ -24,7 +24,7 @@
     },
     "AC-022": {
       "status": "pass",
-      "testName": "sessão da caverna no servidor @spec:AC-022 trocar de time leva o jogador para a base azul e mantém os pontos @spec:AC-022 trocar de time leva o jogador para a base azul e mantém os pontos",
+      "testName": "regras da caverna @spec:AC-022 trocar de time leva à outra base e mantém os pontos @spec:AC-022 trocar de time leva à outra base e mantém os pontos",
       "method": "jest-json"
     },
     "AC-023": {
@@ -74,7 +74,7 @@
     },
     "AC-019": {
       "status": "pass",
-      "testName": "sessão da caverna no servidor @spec:AC-019 só aparecem os jogadores à vista, e se veem quando um caminho aberto os liga @spec:AC-019 só aparecem os jogadores à vista, e se veem quando um caminho aberto os liga",
+      "testName": "visão do jogador @spec:AC-019 jogadores separados por parede não se veem; com caminho aberto, se veem @spec:AC-019 jogadores separados por parede não se veem; com caminho aberto, se veem",
       "method": "jest-json"
     },
     "AC-020": {
