@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Browser, type Page } from "@playwright/test";
 
 // Mesma sala e caverna únicas dos outros E2E: em série, cada teste fecha seus
 // navegadores. MAP_SEED fixo: o vermelho nasce no canto da base, com parede acima.
@@ -41,31 +41,27 @@ const cell = (page: Page, x: number, y: number) => page.locator(`[data-cell][dat
 
 const camera = (page: Page) => page.locator("[data-cave-camera]");
 
-// Duração das transições de transform em andamento num elemento.
-function slideDurations(locator: Locator): Promise<number[]> {
-  return locator.evaluate((element) =>
-    element
-      .getAnimations()
-      .filter((animation) => (animation as CSSTransition).transitionProperty === "transform")
-      .map((animation) => Number(animation.effect?.getTiming().duration)),
-  );
-}
+// Deslocamento horizontal da câmera (px), movido a cada quadro pelo laço do PixiJS (be15).
+const cameraX = (page: Page) => camera(page).evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m41);
 
 test("@spec:AC-038 a caverna desliza a cada passo", async ({ browser }) => {
   const page = await enterCave(browser);
   const restingBox = await self(page).boundingBox();
-  expect(await slideDurations(camera(page))).toEqual([]);
+  const start = await cameraX(page);
+  const cellSize = (await cell(page, 0, 0).boundingBox())!.width;
 
-  // be13: o deslize é a transição de 100 ms do transform da câmera.
+  // O passo não é um salto: a câmera passa por posições no meio do caminho.
   await press(page, "d");
-  await expect.poll(() => slideDurations(camera(page)), { intervals: [5] }).toEqual([100]);
+  await expect.poll(() => cameraX(page), { intervals: [5] }).toBeLessThan(start - 1);
+  const midway = await cameraX(page);
+  expect(midway).toBeGreaterThan(start - cellSize + 1);
 
   // Durante o deslize, o boneco não sai do centro da tela.
   const movingBox = await self(page).boundingBox();
   expect(Math.abs(movingBox!.x - restingBox!.x)).toBeLessThan(2);
   expect(Math.abs(movingBox!.y - restingBox!.y)).toBeLessThan(2);
 
-  await expect.poll(() => slideDurations(camera(page))).toEqual([]);
+  await expect.poll(() => cameraX(page)).toBeCloseTo(start - cellSize, 0);
 });
 
 test("@spec:AC-041 a parede quebra em pedaços", async ({ browser }) => {

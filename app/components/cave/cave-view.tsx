@@ -1,10 +1,15 @@
 "use client";
 
-import type { CSSProperties } from "react";
-import { CaveWorld, CENTER_X, CENTER_Y, cellPlacement } from "@/app/components/cave/cave-world";
+import { useRef, type CSSProperties } from "react";
+import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
+import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
-import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
+import { useCaveRenderer } from "@/app/hooks/use-cave-renderer";
+import { useExplored } from "@/app/hooks/use-explored";
+import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type SpriteState } from "@/app/types/cave";
+
+export { cellPlacement };
 
 type CaveViewProps = {
   view: PlayerView;
@@ -16,6 +21,15 @@ type CaveViewProps = {
   shadow?: boolean;
 };
 
+export const CENTER_X = Math.floor(VIEW_WIDTH / 2);
+export const CENTER_Y = Math.floor(VIEW_HEIGHT / 2);
+
+const FRAME_STYLE = {
+  width: `min(100cqw, 100cqh * ${VIEW_WIDTH} / ${VIEW_HEIGHT})`,
+  aspectRatio: `${VIEW_WIDTH} / ${VIEW_HEIGHT}`,
+  "--cell": `calc(min(100cqw, 100cqh * ${VIEW_WIDTH} / ${VIEW_HEIGHT}) / ${VIEW_WIDTH})`,
+} as CSSProperties;
+
 // Ângulo do centro da janela até o ponteiro; perto demais do centro não conta.
 function angleFromCenter(event: React.MouseEvent<HTMLElement>): number | null {
   const bounds = event.currentTarget.getBoundingClientRect();
@@ -25,43 +39,53 @@ function angleFromCenter(event: React.MouseEvent<HTMLElement>): number | null {
   return (Math.atan2(dy, dx) * 180) / Math.PI;
 }
 
+// Caverna (be15): terreno e sombra desenhados pelo PixiJS num canvas atrás de
+// tudo (cobrindo a tela, por trás dos HUDs). Por cima: a grade da janela sem
+// desenho, a camada da câmera, o próprio boneco no centro e a mira.
 export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {}, shadow = true }: CaveViewProps) {
-  const { breaking, slide } = useCaveMotion(view);
+  const { breaking } = useCaveMotion(view);
+  const explored = useExplored(view);
+  const host = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const cameraLayer = useRef<HTMLDivElement>(null);
+  useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow, username });
 
   return (
-    // A janela 21 × 15 cabe inteira na área do jogo, centralizada e com
-    // células quadradas (--cell). O desenho transborda dela até as bordas da
-    // tela; quem corta é a própria tela (overflow da página).
-    <div
-      data-cave-frame
-      data-aim-angle={aimAngle}
-      onMouseMove={(event) => {
-        if (event.movementX === 0 && event.movementY === 0) return;
-        const angle = angleFromCenter(event);
-        if (angle !== null) onAim(angle);
-      }}
-      onClick={(event) => {
-        const angle = angleFromCenter(event) ?? aimAngle;
-        onAim(angle);
-        onAttack(angle);
-      }}
-      className="absolute inset-0 m-auto"
-      style={
-        {
-          width: `min(100cqw, 100cqh * ${VIEW_WIDTH} / ${VIEW_HEIGHT})`,
-          aspectRatio: `${VIEW_WIDTH} / ${VIEW_HEIGHT}`,
-          "--cell": `calc(min(100cqw, 100cqh * ${VIEW_WIDTH} / ${VIEW_HEIGHT}) / ${VIEW_WIDTH})`,
-        } as CSSProperties
-      }
-    >
-      {/* O mundo: a câmera desliza por dentro; o boneco, a mira e a luz ficam presos à tela. */}
-      <div data-cave-world className="relative h-full w-full">
-        <CaveWorld view={view} username={username} breaking={breaking} slide={slide} shadow={shadow} />
-        <div data-self-slot className="pointer-events-none absolute" style={cellPlacement(CENTER_X, CENTER_Y)}>
-          <PlayerSprite sprite={view.self} self lookAngle={aimAngle} />
-        </div>
+    <>
+      <div ref={host} data-cave-host aria-hidden="true" className="pointer-events-none fixed inset-0 overflow-hidden" />
+      <div
+        ref={frame}
+        data-cave-frame
+        data-cave-world
+        data-aim-angle={aimAngle}
+        data-shadow={shadow ? "on" : "off"}
+        onMouseMove={(event) => {
+          if (event.movementX === 0 && event.movementY === 0) return;
+          const angle = angleFromCenter(event);
+          if (angle !== null) onAim(angle);
+        }}
+        onClick={(event) => {
+          const angle = angleFromCenter(event) ?? aimAngle;
+          onAim(angle);
+          onAttack(angle);
+        }}
+        className="absolute inset-0 m-auto"
+        style={FRAME_STYLE}
+      >
+        <CaveGrid view={view} explored={explored} breaking={breaking} />
+        <CameraLayer layerRef={cameraLayer} view={view} username={username} breaking={breaking} />
+        <SelfSprite sprite={view.self} lookAngle={aimAngle} />
         <AimReticle angle={aimAngle} />
       </div>
+    </>
+  );
+}
+
+// O próprio boneco fica preso ao centro da tela; quem anda é a câmera.
+function SelfSprite({ sprite, lookAngle }: { sprite: SpriteState; lookAngle: number }) {
+  return (
+    <div data-self-slot className="pointer-events-none absolute" style={cellPlacement(CENTER_X, CENTER_Y)}>
+      <PlayerSprite sprite={sprite} self lookAngle={lookAngle} />
     </div>
   );
 }

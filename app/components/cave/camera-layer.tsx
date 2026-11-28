@@ -1,0 +1,59 @@
+import type { CSSProperties, RefObject } from "react";
+import { C4Sprite } from "@/app/components/cave/c4-sprite";
+import { PlayerSprite } from "@/app/components/cave/player-sprite";
+import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
+import { WallDebris } from "@/app/components/cave/wall-debris";
+import type { PlayerView, VisiblePlayer } from "@/app/types/cave";
+
+const cells = (n: number) => `calc(var(--cell) * ${n})`;
+
+export function cellPlacement(x: number, y: number): CSSProperties {
+  return { left: cells(x), top: cells(y), width: "var(--cell)", height: "var(--cell)" };
+}
+
+type Props = { layerRef: RefObject<HTMLDivElement | null>; view: PlayerView; username: string; breaking: readonly string[] };
+
+// Tudo que fica preso ao mapa e anda com a câmera, em células do mapa. A
+// camada e os outros bonecos são movidos a cada quadro por useCaveRenderer.
+export function CameraLayer({ layerRef, view, username, breaking }: Props) {
+  const { origin } = view;
+  const others = view.players.filter((visible) => visible.username !== username);
+  return (
+    <div ref={layerRef} data-cave-camera className="pointer-events-none absolute left-0 top-0 h-full w-full will-change-transform">
+      {breaking.map((key) => {
+        const [x, y] = key.split("-").map(Number);
+        return <Debris key={`debris-${key}`} x={origin.x + x} y={origin.y + y} />;
+      })}
+      {(view.charges ?? []).map((charge) => (
+        <div key={`c4-${charge.x},${charge.y}`} data-at={`${origin.x + charge.x},${origin.y + charge.y}`} className="absolute" style={cellPlacement(origin.x + charge.x, origin.y + charge.y)}>
+          <C4Sprite />
+        </div>
+      ))}
+      {view.projectiles.map((projectile, index) => (
+        <div key={`shot-${index}`} data-at={`${origin.x + projectile.x},${origin.y + projectile.y}`} className="absolute" style={cellPlacement(origin.x + projectile.x, origin.y + projectile.y)}>
+          <ProjectileSprite projectile={projectile} />
+        </div>
+      ))}
+      {others.map((other) => (
+        <OtherPlayer key={other.username} player={other} />
+      ))}
+    </div>
+  );
+}
+
+function Debris({ x, y }: { x: number; y: number }) {
+  return (
+    <div data-debris-at={`${x},${y}`} className="cell-breaking absolute" style={cellPlacement(x, y)}>
+      <WallDebris />
+    </div>
+  );
+}
+
+// Mesmo elemento enquanto o jogador está à vista: ele desliza, não pisca.
+function OtherPlayer({ player }: { player: VisiblePlayer }) {
+  return (
+    <div data-sprite-of={player.username} className="absolute left-0 top-0" style={{ width: "var(--cell)", height: "var(--cell)" }}>
+      <PlayerSprite sprite={player} />
+    </div>
+  );
+}
