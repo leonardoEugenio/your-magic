@@ -8,6 +8,7 @@ import {
   SLOT_COUNT,
   punchSlot,
 } from "@/app/types/cave";
+import { gainMatter } from "@/app/game/forge";
 import { isReady } from "@/app/types/weapon";
 import type { Team } from "@/app/types/room";
 
@@ -69,7 +70,7 @@ export function spawnPlayer(cave: Cave, id: string, username: string, team: Team
   return player;
 }
 
-// Reaparece na base do novo time, mantendo os pontos de construção.
+// Reaparece na base do novo time, mantendo os pontos de matéria e as armas.
 export function switchTeam(cave: Cave, id: string, team: Team): CavePlayer | undefined {
   const player = cave.players.get(id);
   if (!player) return undefined;
@@ -103,8 +104,10 @@ export function move(cave: Cave, id: string, direction: Direction, now: number):
   return "moved";
 }
 
-// Bate com a arma do espaço selecionado na direção para onde o boneco olha.
-// O golpe sai mesmo no ar; só uma parede (#) quebra, e dá 1 ponto de construção.
+// Bate com a arma pronta do espaço selecionado na direção para onde o boneco
+// olha, com o intervalo dela. O golpe segue até o alcance (max_range) e para na
+// primeira célula que não é caminho: se for parede (#), quebra e dá 1 ponto de
+// matéria (que enche a arma em construção, se houver). Sai mesmo no ar.
 export function attack(cave: Cave, id: string, now: number): AttackResult {
   const player = cave.players.get(id);
   if (!player) return "unknown-player";
@@ -117,15 +120,17 @@ export function attack(cave: Cave, id: string, now: number): AttackResult {
   player.lastPunchAt = now;
   player.punches += 1;
 
-  const target = {
-    x: player.position.x + STEP[player.facing].x * weapon.max_range,
-    y: player.position.y + STEP[player.facing].y * weapon.max_range,
-  };
-  if (cellAt(cave.map, target.x, target.y) !== "#") return "swung";
-
-  cave.map.cells[target.y * cave.map.width + target.x] = ".";
-  player.points += 1;
-  return "broke";
+  for (let distance = 1; distance <= weapon.max_range; distance++) {
+    const x = player.position.x + STEP[player.facing].x * distance;
+    const y = player.position.y + STEP[player.facing].y * distance;
+    const cell = cellAt(cave.map, x, y);
+    if (cell === ".") continue;
+    if (cell !== "#") return "swung";
+    cave.map.cells[y * cave.map.width + x] = ".";
+    gainMatter(player);
+    return "broke";
+  }
+  return "swung";
 }
 
 // Seleciona o espaço da barra (0 a 8). Devolve true se a seleção mudou.

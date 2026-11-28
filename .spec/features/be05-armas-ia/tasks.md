@@ -38,7 +38,7 @@
 
 ## T-018 — Regras da caverna: arma na barra, construção, alcance e intervalo [pendente]
 - Refs: US-015, US-016, US-018, AC-043, AC-049, AC-050, AC-051, AC-052, AC-053, AC-059, AC-060
-- Arquivos: app/game/cave.ts, app/game/vision.ts, __tests__/game/cave-forge.test.ts, __tests__/game/cave.test.ts, __tests__/game/vision.test.ts
+- Arquivos: app/game/cave.ts, app/game/forge.ts, app/game/vision.ts, __tests__/game/cave-forge.test.ts
 - Esforço: alto
 - Notas: `freeSlot(cave, id)`, `addForgedWeapon(cave, id, weapon)` (paga ou
   deixa em construção, seleciona e `forges++` quando pronta). `attack` usa
