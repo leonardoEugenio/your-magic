@@ -32,7 +32,7 @@ export function advance(mover: Mover, elapsedMs: number): void {
   const dx = mover.targetX - mover.x;
   const dy = mover.targetY - mover.y;
   const distance = Math.hypot(dx, dy);
-  if (distance === 0) return;
+  if (distance === 0 || elapsedMs <= 0) return;
   const speed = distance > 1 ? CELLS_PER_MS * CATCH_UP_FACTOR : CELLS_PER_MS;
   const step = speed * Math.min(elapsedMs, MAX_FRAME_MS);
   if (step >= distance) {

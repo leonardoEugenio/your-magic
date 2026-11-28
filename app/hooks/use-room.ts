@@ -19,6 +19,8 @@ function socketUrl(): string {
 export function useRoom() {
   const socketRef = useRef<WebSocket | null>(null);
   const pointerAimActive = useRef(false);
+  // A mira já foi decidida aqui (mouse ou passo): a do servidor não a sobrescreve mais.
+  const aimDecided = useRef(false);
   const aimAngleRef = useRef(0);
   const [connected, setConnected] = useState(false);
   const [player, setPlayer] = useState<Player | null>(null);
@@ -58,10 +60,11 @@ export function useRoom() {
       if (message.type === "joined") setPlayer(message.player);
       if (message.type === "view") {
         setView(message.view);
-        // Antes de mexer o mouse, a mira (e o rosto) é a que o servidor conhece:
-        // nasce olhando para o lado do time, como antes (be15).
+        // Antes de mirar ou andar, a mira (e o rosto) é a que o servidor conhece:
+        // nasce olhando para o lado do time, como antes (be15). Depois, só a
+        // daqui vale — uma view atrasada não pode desfazer a mira recém-virada.
         const serverLook = message.view.self.lookAngle;
-        if (!pointerAimActive.current && serverLook !== undefined) {
+        if (!aimDecided.current && serverLook !== undefined) {
           aimAngleRef.current = serverLook;
           setAimAngle(serverLook);
         }
@@ -91,6 +94,7 @@ export function useRoom() {
 
   const setAim = useCallback((angle: number) => {
     pointerAimActive.current = true;
+    aimDecided.current = true;
     aimAngleRef.current = angle;
     setAimAngle(angle);
     aimThrottle.current?.aim(angle);
@@ -98,6 +102,7 @@ export function useRoom() {
 
   const move = useCallback((direction: Direction) => {
     if (!pointerAimActive.current) {
+      aimDecided.current = true;
       const angle = angleForDirection(direction);
       aimAngleRef.current = angle;
       setAimAngle(angle);

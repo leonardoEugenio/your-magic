@@ -21,6 +21,12 @@ import type { Team } from "@/app/types/room";
 const FORGE_ENABLED = isForgeEnabled(process.env.NEXT_PUBLIC_WEAPON_FORGE);
 
 export default function Home() {
+  // Baixa o PixiJS já na tela de entrada (be15): ao entrar na caverna ele está
+  // pronto, sem engasgo no primeiro passo.
+  useEffect(() => {
+    void import("pixi.js");
+  }, []);
+
   const {
     connected,
     player,

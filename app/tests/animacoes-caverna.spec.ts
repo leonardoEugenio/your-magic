@@ -39,29 +39,46 @@ async function enterCave(browser: Browser): Promise<Page> {
 const self = (page: Page) => page.locator('[data-player="self"]');
 const cell = (page: Page, x: number, y: number) => page.locator(`[data-cell][data-x="${x}"][data-y="${y}"]`);
 
-const camera = (page: Page) => page.locator("[data-cave-camera]");
-
-// Deslocamento horizontal da câmera (px), movido a cada quadro pelo laço do PixiJS (be15).
-const cameraX = (page: Page) => camera(page).evaluate((element) => new DOMMatrix(getComputedStyle(element).transform).m41);
 
 test("@spec:AC-038 a caverna desliza a cada passo", async ({ browser }) => {
   const page = await enterCave(browser);
   const restingBox = await self(page).boundingBox();
-  const start = await cameraX(page);
   const cellSize = (await cell(page, 0, 0).boundingBox())!.width;
 
-  // O passo não é um salto: a câmera passa por posições no meio do caminho.
+  // Grava, a cada quadro, a câmera e o boneco, durante um passo.
+  await page.evaluate(() => {
+    const win = window as unknown as { frames: { camera: number; selfX: number; selfY: number }[]; recording: boolean };
+    const camera = document.querySelector("[data-cave-camera]")!;
+    const sprite = document.querySelector('[data-player="self"]')!;
+    win.frames = [];
+    win.recording = true;
+    const sample = () => {
+      if (!win.recording) return;
+      const box = sprite.getBoundingClientRect();
+      win.frames.push({ camera: new DOMMatrix(getComputedStyle(camera).transform).m41, selfX: box.x, selfY: box.y });
+      requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
   await press(page, "d");
-  await expect.poll(() => cameraX(page), { intervals: [5] }).toBeLessThan(start - 1);
-  const midway = await cameraX(page);
-  expect(midway).toBeGreaterThan(start - cellSize + 1);
+  await page.waitForTimeout(400);
+  const frames = await page.evaluate(() => {
+    const win = window as unknown as { frames: { camera: number; selfX: number; selfY: number }[]; recording: boolean };
+    win.recording = false;
+    return win.frames;
+  });
 
+  const start = frames[0].camera;
+  const end = frames[frames.length - 1].camera;
+  expect(start - end).toBeCloseTo(cellSize, 0);
+  // O passo não é um salto: a câmera passa por posições no meio do caminho.
+  const midway = frames.filter((frame) => frame.camera < start - 1 && frame.camera > end + 1);
+  expect(midway.length).toBeGreaterThanOrEqual(2);
   // Durante o deslize, o boneco não sai do centro da tela.
-  const movingBox = await self(page).boundingBox();
-  expect(Math.abs(movingBox!.x - restingBox!.x)).toBeLessThan(2);
-  expect(Math.abs(movingBox!.y - restingBox!.y)).toBeLessThan(2);
-
-  await expect.poll(() => cameraX(page)).toBeCloseTo(start - cellSize, 0);
+  for (const frame of frames) {
+    expect(Math.abs(frame.selfX - restingBox!.x)).toBeLessThan(2);
+    expect(Math.abs(frame.selfY - restingBox!.y)).toBeLessThan(2);
+  }
 });
 
 test("@spec:AC-041 a parede quebra em pedaços", async ({ browser }) => {

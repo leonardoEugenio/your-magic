@@ -62,7 +62,8 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
       }
       const app = new PIXI.Application();
       try {
-        await app.init({ resizeTo: hostElement, backgroundAlpha: 0, antialias: false, autoDensity: true, resolution: window.devicePixelRatio || 1, preference: "webgl" });
+        // autoStart desligado: a tela só é desenhada quando algo muda (abaixo).
+        await app.init({ resizeTo: hostElement, autoStart: false, backgroundAlpha: 0, antialias: false, autoDensity: true, resolution: window.devicePixelRatio || 1, preference: "webgl" });
       } catch {
         return; // navegador sem WebGL
       }
@@ -73,26 +74,47 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
       hostElement.appendChild(app.canvas);
 
       const scene = createCaveScene(PIXI, app.stage);
-      syncScene.current = () => scene.sync(input.current);
+      // Desenha só quando algo muda: parado, a caverna não custa nada (PC
+      // fraco, notebook na bateria, navegador sem placa de vídeo).
+      let dirty = true;
+      let placed = "";
+      let frameId = 0;
+      syncScene.current = () => {
+        scene.sync(input.current);
+        dirty = true;
+      };
       syncScene.current();
       destroy = () => {
         syncScene.current = null;
+        cancelAnimationFrame(frameId);
         app.destroy(true, { children: true, texture: true, textureSource: true });
       };
 
-      app.ticker.add((ticker) => {
-        advance(camera.current, ticker.deltaMS);
-        for (const mover of others.current.values()) advance(mover, ticker.deltaMS);
+      let last = performance.now();
+      const tick = (now: number) => {
+        frameId = requestAnimationFrame(tick);
+        // O horário do quadro pode vir antes do último lido: nunca anda para trás.
+        const elapsed = Math.max(0, now - last);
+        last = Math.max(last, now);
+        advance(camera.current, elapsed);
+        for (const mover of others.current.values()) advance(mover, elapsed);
         const frameElement = frame.current;
         const cell = cellSize(frameElement);
-        if (frameElement && cell > 0) {
-          // O canvas cobre a tela; a janela fica centralizada na área do jogo.
-          const hostBox = hostElement.getBoundingClientRect();
-          const frameBox = frameElement.getBoundingClientRect();
-          scene.place(camera.current.x, camera.current.y, cell, frameBox.left - hostBox.left, frameBox.top - hostBox.top, app.renderer.resolution);
-        }
+        if (!frameElement || cell === 0) return;
+        // O canvas cobre a tela; a janela fica centralizada na área do jogo.
+        const hostBox = hostElement.getBoundingClientRect();
+        const frameBox = frameElement.getBoundingClientRect();
+        const left = frameBox.left - hostBox.left;
+        const top = frameBox.top - hostBox.top;
+        const where = [camera.current.x, camera.current.y, cell, left, top, hostBox.width, hostBox.height, ...[...others.current.values()].flatMap((m) => [m.x, m.y])].join();
+        if (where === placed && !dirty) return;
+        placed = where;
+        dirty = false;
+        scene.place(camera.current.x, camera.current.y, cell, left, top, app.renderer.resolution);
         placeDom(frameElement, cameraLayer.current, camera.current, others.current);
-      });
+        app.render();
+      };
+      frameId = requestAnimationFrame(tick);
     })();
 
     return () => {
