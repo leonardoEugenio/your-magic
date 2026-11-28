@@ -20,9 +20,11 @@ critérios de be02-mapa-caverna (AC-013, AC-014 e AC-016): socar deixa de ser
 Como jogador, quero bater com a tecla Espaço na direção para onde estou virado,
 para controlar quando quebro uma parede.
 
-#### AC-025 — Andar contra a parede só bloqueia e vira o boneco
+#### AC-025 — Sem arma corpo a corpo, andar contra a parede só bloqueia e vira o boneco
 
-- **Dado** um jogador virado para a direita, com uma parede logo acima dele
+<!-- Alterado por be06-golpe-automatico: com arma corpo a corpo, encostar quebra (AC-064). -->
+
+- **Dado** um jogador virado para a direita, com um espaço vazio selecionado na barra e uma parede logo acima dele
 - **Quando** ele aperta W
 - **Então** ele continua no mesmo lugar e a parede continua inteira, sem ponto de construção
 - **E** o boneco passa a olhar para cima
@@ -131,7 +133,7 @@ que se mexe e segura a arma, para sentir o movimento e saber o que cada um faz.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-014 | Andar contra parede, rocha ou bandeira só bloqueia; o Espaço bate na direção para onde o boneco está virado | confirmada | Usuário em 2026-11-28 |
+| ASM-014 | Andar contra parede, rocha ou bandeira só bloqueia; o Espaço bate na direção para onde o boneco está virado (be06: com arma corpo a corpo, encostar na parede quebra) | confirmada | Usuário em 2026-11-28; revista em be06 |
 | ASM-015 | A barra tem 9 espaços; o espaço 1 é o soco e os outros ficam vazios até existirem armas | confirmada | Usuário em 2026-11-28 |
 | ASM-016 | Rodinha para baixo vai para o próximo espaço, para cima para o anterior, com volta do 9 ao 1 e do 1 ao 9 | confirmada | Usuário em 2026-11-28 |
 | ASM-017 | O boneco nasce virado para o inimigo (Vermelho à direita, Azul à esquerda) e tentar andar bloqueado também vira o boneco | confirmada | Usuário em 2026-11-28 |
