@@ -45,5 +45,9 @@ export function useRoom() {
 
   const move = useCallback((direction: Direction) => send({ type: "move", direction }), [send]);
 
-  return { connected, player, room, view, error, join, chooseTeam, move };
+  const attack = useCallback(() => send({ type: "attack" }), [send]);
+  const selectSlot = useCallback((slot: number) => send({ type: "selectSlot", slot }), [send]);
+  const cycleSlot = useCallback((delta: 1 | -1) => send({ type: "cycleSlot", delta }), [send]);
+
+  return { connected, player, room, view, error, join, chooseTeam, move, attack, selectSlot, cycleSlot };
 }

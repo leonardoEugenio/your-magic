@@ -63,13 +63,15 @@ test("@spec:AC-012 andar para uma célula vazia", async ({ browser }) => {
   await expect(flag).toHaveAttribute("data-y", String(startY));
 });
 
-test("@spec:AC-013 andar contra uma parede quebra a parede com um soco", async ({ browser }) => {
+test("@spec:AC-013 Espaço soca a parede para onde o boneco está virado", async ({ browser }) => {
   const page = await enterCave(browser);
   const above = cell(page, CENTER.x, CENTER.y - 1);
   await expect(above).toHaveAttribute("data-cell", "#");
   await expect(page.getByText("Pontos de construção: 0")).toBeVisible();
 
+  // W só vira o boneco para a parede (AC-025); quem quebra é o Espaço.
   await step(page, "w");
+  await step(page, " ");
 
   await expect(above).toHaveAttribute("data-cell", ".");
   await expect(cell(page, CENTER.x, CENTER.y).locator('[data-player="self"]')).toBeVisible();
@@ -85,6 +87,7 @@ test("@spec:AC-015 parede quebrada fica quebrada para todos", async ({ browser }
   await expect(wall).toHaveAttribute("data-cell", "#");
 
   await step(puncher, "w");
+  await step(puncher, " ");
 
   await expect(wall).toHaveAttribute("data-cell", ".", { timeout: 2000 });
 });
