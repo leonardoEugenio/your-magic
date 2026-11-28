@@ -6,6 +6,7 @@ import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { WallDebris } from "@/app/components/cave/wall-debris";
 import { useExplored } from "@/app/hooks/use-explored";
 import { C4Sprite } from "@/app/components/cave/c4-sprite";
+import { ExplosionBurst } from "@/app/components/cave/explosion-burst";
 import { CaveLightLayer, LIGHT_MARGIN } from "@/app/components/cave/cave-light-layer";
 import { lightLevel, PENUMBRA } from "@/app/lib/cave-light";
 import { knowledge, Tile } from "@/app/components/cave/known-tile";
@@ -154,6 +155,10 @@ export const CaveWorld = memo(function CaveWorld({ view, username, breaking: bre
           </div>
         ))}
 
+        {/* Explosões de C4: a chave é o id, então cada uma anima uma vez só. */}
+        {(view.explosions ?? []).map((explosion) => (
+          <ExplosionBurst key={explosion.id} explosion={explosion} left={origin.x + explosion.x} top={origin.y + explosion.y} />
+        ))}
       </div>
 
       {shadow && <CaveLightLayer visibility={(x, y) => visibility(origin.x + x, origin.y + y)} />}

@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { CaveWorld, CENTER_X, CENTER_Y, cellPlacement } from "@/app/components/cave/cave-world";
+import { useExplosionShake } from "@/app/components/cave/explosion-burst";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
@@ -16,6 +17,9 @@ type CaveViewProps = {
   shadow?: boolean;
 };
 
+const NO_EXPLOSIONS: NonNullable<PlayerView["explosions"]> = [];
+const SELF_CELL = { x: CENTER_X, y: CENTER_Y };
+
 // Ângulo do centro da janela até o ponteiro; perto demais do centro não conta.
 function angleFromCenter(event: React.MouseEvent<HTMLElement>): number | null {
   const bounds = event.currentTarget.getBoundingClientRect();
@@ -27,6 +31,7 @@ function angleFromCenter(event: React.MouseEvent<HTMLElement>): number | null {
 
 export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {}, shadow = true }: CaveViewProps) {
   const { breaking, slide } = useCaveMotion(view);
+  const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
 
   return (
     // A janela 21 × 15 cabe inteira na área do jogo, centralizada e com
@@ -35,6 +40,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
     <div
       data-cave-frame
       data-aim-angle={aimAngle}
+      data-shake={shaking ? "true" : undefined}
       onMouseMove={(event) => {
         if (event.movementX === 0 && event.movementY === 0) return;
         const angle = angleFromCenter(event);
@@ -45,7 +51,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
         onAim(angle);
         onAttack(angle);
       }}
-      className="absolute inset-0 m-auto"
+      className={`absolute inset-0 m-auto ${shaking ? "screen-shake" : ""}`}
       style={
         {
           width: `min(100cqw, 100cqh * ${VIEW_WIDTH} / ${VIEW_HEIGHT})`,
