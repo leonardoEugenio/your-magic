@@ -1,7 +1,7 @@
 {
   "feature": "be17-balanceamento-armas",
-  "timestamp": "2026-11-28T23:18:25.527Z",
-  "gitRev": "bca9ee4",
+  "timestamp": "2026-11-28T23:26:56.749Z",
+  "gitRev": "aa4ce64",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
@@ -27,9 +27,9 @@
       "testName": "be17 sombra com luz externa @spec:AC-188 célula iluminada longe fica clara e as outras continuam escuras @spec:AC-188 célula iluminada longe fica clara e as outras continuam escuras",
       "method": "jest-json"
     },
-    "AC-206": {
+    "AC-210": {
       "status": "pass",
-      "testName": "visão do jogador @spec:AC-206 jogador e terreno a nove células aparecem em campo aberto @spec:AC-206 jogador e terreno a nove células aparecem em campo aberto",
+      "testName": "be17 — o próprio tiro nunca some na sombra @spec:AC-210 quem atirou vê a própria bala numa célula escondida; outro jogador no mesmo lugar, não @spec:AC-210 quem atirou vê a própria bala numa célula escondida; outro jogador no mesmo lugar, não",
       "method": "jest-json"
     },
     "AC-189": {

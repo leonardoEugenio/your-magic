@@ -58,7 +58,7 @@ quem está escondido na sombra quando eu atiro.
 - **Então** a célula iluminada fica clara (escuridão de no máximo 0,2)
 - **E** as células não iluminadas fora do raio continuam escuras como antes
 
-#### AC-206 — O próprio tiro nunca some na sombra
+#### AC-210 — O próprio tiro nunca some na sombra
 
 - **Dado** um jogador que atirou e cuja bala está numa célula da tela que ele não enxerga (na sombra ou atrás de uma quina)
 - **Quando** o servidor monta a view dele
