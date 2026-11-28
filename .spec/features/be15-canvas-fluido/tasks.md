@@ -7,8 +7,7 @@
     (atalho: `onp-spec tarefa <feature> <T-xxx> <status>`)
 -->
 
-## T-058 — Teclas seguradas não se perdem ao redesenhar [pendente]
-
+## T-058 — Teclas seguradas não se perdem ao redesenhar [em-andamento]
 - Refs: US-048, AC-157
 - Arquivos: app/hooks/use-move-keys.ts, __tests__/hooks/use-move-keys.test.tsx
 - Notas: callbacks num ref; o efeito só depende de `enabled`. Corrige o "anda só 1 bloco".
