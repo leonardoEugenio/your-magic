@@ -30,10 +30,9 @@
   sala a todos. Conexão fechada chama `leaveRoom`. Scripts `dev`/`start` passam
   a usar `server.ts`. Teste de integração com `ws` real em porta aleatória.
 
-## T-003 — Telas de entrada e da sala [pendente]
-
+## T-003 — Telas de entrada e da sala [concluida]
 - Refs: US-001, US-002, US-003, AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-007, AC-008
-- Arquivos: app/page.tsx, app/hooks/use-room.ts, app/components/room/join-form.tsx, app/components/room/team-board.tsx, app/tests/sala.spec.ts
+- Arquivos: app/page.tsx, app/layout.tsx, app/globals.css, app/hooks/use-room.ts, app/components/room/join-form.tsx, app/components/room/team-board.tsx, app/tests/sala.spec.ts
 - Esforço: medio
 - Notas: Depende de T-002. Tela inicial com campo de username; depois a tela
   da sala com três colunas (Vermelho, Azul, Sem time) e botões para entrar em

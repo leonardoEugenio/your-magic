@@ -1,7 +1,7 @@
 # Spec: Sala única e escolha de time
 
 > feature: be01-sala-escolha-time
-> status: pronta
+> status: auditada
 
 ## Contexto
 
