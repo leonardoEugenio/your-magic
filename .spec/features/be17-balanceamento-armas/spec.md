@@ -226,7 +226,7 @@ ilumine onde estoura e solte partículas, para a explosão ter impacto e risco.
 | ASM-114 | A recarga da Pistola (R) continua cobrando 2 pontos de matéria, enche a carga na hora e trava o disparo por 600 ms | aberta | — |
 | ASM-115 | Empurrão do C4: direção do centro até o jogador, presa a 8 direções; quem está no centro vai na direção da mira; 3 células, parando antes de parede, rocha, bandeira ou jogador, sem passar espremido pela quina na diagonal | aberta | Quem e quanto: usuário escolheu "Todos no raio, 3 células" em 2026-11-28; falta confirmar direção e parada |
 | ASM-116 | A explosão ilumina as células a até raio + 1 do centro pelos mesmos 600 ms em que ela fica na caverna | aberta | — |
-| ASM-118 | A explosão fere quem acionou pela mesma tabela de distância dos inimigos (colado = 100, morre); aliados continuam sem dano | aberta | Usuário pediu em 2026-11-28 "a explosão deve dar dano em quem acionou"; aliados sem dano é palpite |
+| ASM-120 | A explosão fere quem acionou pela mesma tabela de distância dos inimigos (colado = 100, morre); aliados continuam sem dano | aberta | Usuário pediu em 2026-11-28 "a explosão deve dar dano em quem acionou"; aliados sem dano é palpite |
 | ASM-117 | Os números novos da Espada, Picareta, Pistola e Arco substituem os da be16; os critérios de aceite da be16 com números antigos (AC-174, AC-177 e AC-184) são reescritos para não mentir | aberta | — |
 
 ## Perguntas em aberto

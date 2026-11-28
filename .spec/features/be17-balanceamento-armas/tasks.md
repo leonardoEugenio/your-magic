@@ -55,7 +55,7 @@
 - Refs: US-062, AC-201, AC-202, AC-203
 - Arquivos: app/game/charge.ts, __tests__/game/be17-c4-empurrao.test.ts
 - Esforço: medio
-- Notas: o dono também leva o dano da distância (ASM-118, pedido do usuário:
+- Notas: o dono também leva o dano da distância (ASM-120, pedido do usuário:
   "a explosão deve dar dano em quem acionou"); aliados não. Em `detonate`, depois do dano, cada jogador no raio que não morreu
   (inimigo "hurt", dono e aliados "ally") é empurrado com `slide` 3 células na
   direção do centro até ele (`snapStep`); no centro, na direção da mira

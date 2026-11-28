@@ -1,0 +1,77 @@
+{
+  "feature": "be14-loja-de-armas",
+  "timestamp": "2026-11-28T23:05:47.823Z",
+  "gitRev": "3a9fce7",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 292,
+  "results": {
+    "AC-136": {
+      "status": "pass",
+      "testName": "loja de armas e equipamentos @spec:AC-136 mostra os cinco itens com nome, descrição e preço, e fecha com Fechar, Esc ou B @spec:AC-136 mostra os cinco itens com nome, descrição e preço, e fecha com Fechar, Esc ou B",
+      "method": "jest-json"
+    },
+    "AC-137": {
+      "status": "pass",
+      "testName": "catálogo da loja @spec:AC-137 comprar com saldo põe o item pronto no primeiro espaço livre, na mão, e desconta o preço @spec:AC-137 comprar com saldo põe o item pronto no primeiro espaço livre, na mão, e desconta o preço",
+      "method": "jest-json"
+    },
+    "AC-138": {
+      "status": "pass",
+      "testName": "loja de armas e equipamentos @spec:AC-138 sem saldo ou com a barra cheia o botão fica desabilitado e explica o motivo @spec:AC-138 sem saldo ou com a barra cheia o botão fica desabilitado e explica o motivo",
+      "method": "jest-json"
+    },
+    "AC-139": {
+      "status": "pass",
+      "testName": "loja no servidor @spec:AC-139 item fora do catálogo é recusado como mensagem inválida @spec:AC-139 item fora do catálogo é recusado como mensagem inválida",
+      "method": "jest-json"
+    },
+    "AC-140": {
+      "status": "pass",
+      "testName": "forja por IA desligada por padrão @spec:AC-140 sem a chave NEXT_PUBLIC_WEAPON_FORGE a forja não aparece; só com 'on' @spec:AC-140 sem a chave NEXT_PUBLIC_WEAPON_FORGE a forja não aparece; só com 'on'",
+      "method": "jest-json"
+    },
+    "AC-141": {
+      "status": "fail",
+      "testName": "catálogo da loja @spec:AC-141 Picareta quebra a parede inteira num golpe e dá 1 ponto de matéria @spec:AC-141 Picareta quebra a parede inteira num golpe e dá 1 ponto de matéria",
+      "method": "jest-json"
+    },
+    "AC-142": {
+      "status": "pass",
+      "testName": "catálogo da loja @spec:AC-142 Espada alcança uma parede a 2 células e a racha @spec:AC-142 Espada alcança uma parede a 2 células e a racha",
+      "method": "jest-json"
+    },
+    "AC-143": {
+      "status": "pass",
+      "testName": "catálogo da loja @spec:AC-143 Arco dispara flecha de alcance 7 e a carga cai de 1 para 0 @spec:AC-143 Arco dispara flecha de alcance 7 e a carga cai de 1 para 0",
+      "method": "jest-json"
+    },
+    "AC-144": {
+      "status": "pass",
+      "testName": "catálogo da loja @spec:AC-144 Pistola dispara bala mais rápida que a flecha, quebra a parede inteira num tiro e a carga cai de 6 para 5 @spec:AC-144 Pistola dispara bala mais rápida que a flecha, quebra a parede inteira num tiro e a carga cai de 6 para 5",
+      "method": "jest-json"
+    },
+    "AC-145": {
+      "status": "pass",
+      "testName": "C4 @spec:AC-145 Espaço planta o C4 na célula do jogador, gasta 1 carga e a view o mostra @spec:AC-145 Espaço planta o C4 na célula do jogador, gasta 1 carga e a view o mostra",
+      "method": "jest-json"
+    },
+    "AC-146": {
+      "status": "pass",
+      "testName": "C4 @spec:AC-146 detonar quebra as paredes a até 2 células, dá matéria, remove os C4 e não gasta carga @spec:AC-146 detonar quebra as paredes a até 2 células, dá matéria, remove os C4 e não gasta carga",
+      "method": "jest-json"
+    },
+    "AC-147": {
+      "status": "pass",
+      "testName": "C4 @spec:AC-147 C4 de quem sai da caverna some sem explodir @spec:AC-147 C4 de quem sai da caverna some sem explodir",
+      "method": "jest-json"
+    },
+    "AC-148": {
+      "status": "pass",
+      "testName": "bandeira e C4 desenhados @spec:AC-148 bandeira vermelha e azul sobre o chão, na janela @spec:AC-148 bandeira vermelha e azul sobre o chão, na janela",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
