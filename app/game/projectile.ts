@@ -1,5 +1,6 @@
 import { breakArea } from "@/app/game/area";
 import { cellAt, directionForAngle } from "@/app/game/grid";
+import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
 import type { Cave, CavePlayer, Projectile } from "@/app/types/cave";
 import { isRanged, isReady } from "@/app/types/weapon";
 
@@ -37,6 +38,12 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
   }
   if (cell !== ".") {
     breakArea(cave, owner, projectile.position, projectile.direction, projectile.weapon, false);
+    return false;
+  }
+  // Inimigo na célula leva o dano e para o projétil; aliado é atravessado.
+  const enemy = owner && enemyAt(cave, owner, cellPosition);
+  if (enemy) {
+    damagePlayer(cave, owner, enemy, playerDamageOf(projectile.weapon));
     return false;
   }
   projectile.position = next;
@@ -85,8 +92,9 @@ export function stepProjectiles(cave: Cave, now: number): boolean {
 }
 
 // Tecla R: paga `ammo_cost` pontos de matéria e enche a carga da arma de
-// distância selecionada. Carga cheia não cobra.
-export function reload(cave: Cave, id: string): ReloadResult {
+// distância selecionada. Carga cheia não cobra. Arma com `reloadMs` (Pistola)
+// fica esse tempo sem disparar depois de recarregar.
+export function reload(cave: Cave, id: string, now = 0): ReloadResult {
   const player = cave.players.get(id);
   const slot = player?.slots[player.selectedSlot];
   if (!player || !slot || !isReady(slot) || !isRanged(slot.weapon)) return "not-ranged";
@@ -95,5 +103,6 @@ export function reload(cave: Cave, id: string): ReloadResult {
 
   player.points -= slot.weapon.ammo_cost;
   slot.ammo = slot.weapon.ammo_capacity;
+  if (slot.weapon.reloadMs) player.reloadReadyAt = now + slot.weapon.reloadMs;
   return "reloaded";
 }
