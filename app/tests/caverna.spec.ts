@@ -1,4 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
+import { expectSelfOnCell } from "./self-on-cell";
 
 // Mesma sala única do be01: testes em série, cada um fecha seus navegadores.
 // O servidor sobe com MAP_SEED fixo (playwright.config.ts), então a base
@@ -44,7 +45,7 @@ async function enterCave(browser: Browser, team: "Vermelho" | "Azul" = "Vermelho
 
 test("@spec:AC-009 escolher o time leva o jogador para a base do time", async ({ browser }) => {
   const page = await enterCave(browser, "Vermelho");
-  await expect(cell(page, CENTER.x, CENTER.y).locator('[data-player="self"]')).toBeVisible();
+  await expectSelfOnCell(page, cell(page, CENTER.x, CENTER.y));
   await expect(cell(page, CENTER.x, CENTER.y)).toHaveAttribute("data-cell", ".");
   await expect(page.locator('[data-cell="r"]')).toHaveCount(1);
   await expect(page.locator('[data-cell="b"]')).toHaveCount(0);
@@ -81,7 +82,7 @@ test("@spec:AC-013 Espaço soca a parede para onde o boneco está virado", async
   await step(page, " ");
 
   await expect(above).toHaveAttribute("data-cell", ".");
-  await expect(cell(page, CENTER.x, CENTER.y).locator('[data-player="self"]')).toBeVisible();
+  await expectSelfOnCell(page, cell(page, CENTER.x, CENTER.y));
   await expect(page.getByText("Pontos de matéria: 1")).toBeVisible();
 });
 
@@ -105,7 +106,7 @@ test("@spec:AC-017 a tela mostra só a região ao redor do jogador", async ({ br
   await expect(page.locator('[data-cell][data-y="0"]')).toHaveCount(21);
   await expect(page.locator('[data-cell][data-x="0"]')).toHaveCount(15);
   await expect(page.locator('[data-player="self"]')).toHaveCount(1);
-  await expect(cell(page, CENTER.x, CENTER.y).locator('[data-player="self"]')).toBeVisible();
+  await expectSelfOnCell(page, cell(page, CENTER.x, CENTER.y));
 });
 
 test("@spec:AC-020 seta aponta para a bandeira inimiga", async ({ browser }) => {

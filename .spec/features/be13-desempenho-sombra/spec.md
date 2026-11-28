@@ -17,6 +17,18 @@ ambiente de teste (jsdom) com só ~500 células lembradas na tela: **169 ms por
 mudança de mira**, com 12 mil elementos na página. Com a sombra ligada, o
 desfoque da camada de luz ainda é recalculado a cada redesenho.
 
+**Depois da primeira rodada (mira e blocos memorizados)**, andar continuava aos
+pulos e piscando: cada passo recomeçava um deslize de 100 ms do zero (passo que
+chega antes corta o deslize e a caverna volta; passo que chega depois deixa a
+caverna parada), e a janela inteira (315 blocos) era desenhada de novo, porque
+as células eram presas à posição na tela e não ao mapa.
+
+Esta feature revê o teste do AC-038 (be04, a caverna desliza a cada passo): o
+deslize passa a ser uma transição CSS da câmera, não uma animação "cave-slide"
+recomeçada a cada passo. Os testes que procuravam o boneco DENTRO da célula do
+centro passam a conferir que ele está SOBRE a célula do centro (o boneco fica
+preso à tela).
+
 **Soluções estudadas.**
 
 | Opção | Ganho | Custo | Decisão |
@@ -25,6 +37,7 @@ desfoque da camada de luz ainda é recalculado a cada redesenho.
 | Memorizar cada bloco pelo que ele mostra (tipo, posição no mapa, bordas, rachadura) | alto: passo e views redesenham só o que mudou | baixo | **fazer** |
 | Memória da área explorada não se copia quando a view não traz célula nova | médio | baixo | **fazer** |
 | Avisar o navegador que o mundo desliza (`will-change: transform`) | médio no passo | trivial | **fazer** |
+| Câmera contínua: blocos parados na posição do mapa, só a câmera anda, com transição que segue de onde está (pedido do dono depois de testar: ainda travava ao andar) | alto: fim dos pulos e do redesenho a cada passo | médio: revê como a caverna é desenhada | **fazer** |
 | Sombra liga/desliga (sem desfoque, sem camada de luz) | médio, e é escolha do jogador | baixo | **fazer** (pedido) |
 | Desenhar a caverna num `<canvas>` em vez de SVG por bloco | muito alto | alto: reescreve toda a arte e os testes que olham o DOM | fora de escopo — próximo passo se ainda travar |
 | Diminuir a margem de memória desenhada fora da janela | médio | muda o visual nas bordas da tela | não agora |
@@ -43,17 +56,42 @@ partida.
 - **Quando** ele mexe a mira 20 vezes
 - **Então** nenhum bloco da caverna é desenhado de novo — só a mira gira
 
-#### AC-130 — Dar um passo redesenha só a janela de visão
+#### AC-130 — Dar um passo só desenha os blocos que entram ou saem da janela
 
 - **Dado** um jogador com mais de 400 células lembradas na tela
 - **Quando** ele dá um passo
-- **Então** as células lembradas que continuam na tela não são desenhadas de novo (no máximo 400 blocos redesenhados: a janela 21 × 15 e as células que entram ou saem dela)
+- **Então** os blocos que continuam na tela não são desenhados de novo (no máximo 100 blocos desenhados: a coluna ou linha que entra na tela e as que passam da janela para a memória e vice-versa)
 
 #### AC-131 — Outro jogador andando não redesenha a caverna
 
 - **Dado** um jogador parado com mais de 400 células lembradas na tela
 - **Quando** chega uma view nova em que só outro jogador mudou de lugar
 - **Então** nenhum bloco da caverna é desenhado de novo
+
+### US-046 — Andar com sensação de movimento
+
+Como jogador, quero que a caverna deslize contínua enquanto ando vários blocos,
+com o meu boneco parado no centro, para que o movimento pareça fluido e não aos
+pulos.
+
+#### AC-149 — Andando vários blocos, a caverna desliza sem voltar e o boneco não sai do centro
+
+- **Dado** um jogador com 4 células livres à frente
+- **Quando** ele segura essa direção por 1 segundo
+- **Então** a caverna anda pelo menos 4 células sempre no mesmo sentido, sem nenhum quadro em que ela volte para trás
+- **E** o boneco do jogador fica no centro da tela o tempo todo (a menos de 2 px)
+
+#### AC-150 — Outro jogador desliza de uma célula para a outra
+
+- **Dado** um jogador vendo outro jogador
+- **Quando** o outro anda uma célula
+- **Então** o boneco dele continua sendo o mesmo desenho e desliza até a nova célula em 100 ms, em vez de sumir de uma e aparecer na outra
+
+#### AC-151 — Reaparecer longe pula direto, sem atravessar o mapa deslizando
+
+- **Dado** um jogador na caverna
+- **Quando** a janela dele salta mais de uma célula de uma vez (trocou de time, reapareceu)
+- **Então** a caverna vai direto para a nova posição, sem deslizar
 
 ### US-042 — Ligar e desligar a sombra da visão
 
@@ -99,7 +137,8 @@ toda clara (e mais leve) quando eu preferir.
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-078 | A causa principal do travamento é redesenhar todos os blocos lembrados a cada mudança de mira e a cada view | confirmada | medido: 169 ms por mudança de mira com ~500 células lembradas (jsdom) |
-| ASM-079 | Com os blocos memorizados e a mira separada, o jogo fica fluido no navegador real sem precisar de canvas | aberta | — |
+| ASM-088 | Com a sombra ligada, a sombra fica presa à tela (acompanha o boneco) e troca de desenho de uma vez a cada passo; durante o deslize de 100 ms ela pode ficar até 1 célula desalinhada das paredes, o que o desfoque esconde | aberta | — |
+| ASM-079 | Com a câmera contínua (e os blocos memorizados e a mira separada), o jogo fica fluido no navegador real sem precisar de canvas | aberta | — |
 
 ## Perguntas em aberto
 

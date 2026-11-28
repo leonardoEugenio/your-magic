@@ -1,0 +1,62 @@
+{
+  "feature": "be13-desempenho-sombra",
+  "timestamp": "2026-11-28T18:37:40.946Z",
+  "gitRev": "e5649df",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 302,
+  "results": {
+    "AC-129": {
+      "status": "pass",
+      "testName": "be13 — caverna redesenha só o que mudou @spec:AC-129 mexer a mira 20 vezes não redesenha nenhum bloco, só a mira gira @spec:AC-129 mexer a mira 20 vezes não redesenha nenhum bloco, só a mira gira",
+      "method": "jest-json"
+    },
+    "AC-130": {
+      "status": "pass",
+      "testName": "be13 — caverna redesenha só o que mudou @spec:AC-130 um passo desenha no máximo 100 blocos, não os que continuam na tela @spec:AC-130 um passo desenha no máximo 100 blocos, não os que continuam na tela",
+      "method": "jest-json"
+    },
+    "AC-131": {
+      "status": "pass",
+      "testName": "be13 — caverna redesenha só o que mudou @spec:AC-131 outro jogador andando não redesenha nenhum bloco @spec:AC-131 outro jogador andando não redesenha nenhum bloco",
+      "method": "jest-json"
+    },
+    "AC-149": {
+      "status": "pass",
+      "testName": "@spec:AC-149 andando vários blocos, a caverna desliza sem voltar e o boneco não sai do centro @spec:AC-149 andando vários blocos, a caverna desliza sem voltar e o boneco não sai do centro",
+      "method": "jest-json"
+    },
+    "AC-150": {
+      "status": "pass",
+      "testName": "be13 — câmera contínua @spec:AC-150 outro jogador andando continua o mesmo desenho e desliza até a nova célula em 100 ms @spec:AC-150 outro jogador andando continua o mesmo desenho e desliza até a nova célula em 100 ms",
+      "method": "jest-json"
+    },
+    "AC-151": {
+      "status": "pass",
+      "testName": "be13 — câmera contínua @spec:AC-151 um passo desliza a câmera; saltar mais de uma célula vai direto, sem deslizar @spec:AC-151 um passo desliza a câmera; saltar mais de uma célula vai direto, sem deslizar",
+      "method": "jest-json"
+    },
+    "AC-132": {
+      "status": "pass",
+      "testName": "be13 — sombra liga/desliga @spec:AC-132 o botão Sombra do HUD de cima desliga a sombra e as células lembradas ficam com brilho pleno @spec:AC-132 o botão Sombra do HUD de cima desliga a sombra e as células lembradas ficam com brilho pleno",
+      "method": "jest-json"
+    },
+    "AC-133": {
+      "status": "pass",
+      "testName": "be13 — sombra liga/desliga @spec:AC-133 clicar de novo religa a sombra e o botão não fica com o foco @spec:AC-133 clicar de novo religa a sombra e o botão não fica com o foco",
+      "method": "jest-json"
+    },
+    "AC-134": {
+      "status": "pass",
+      "testName": "be13 — sombra liga/desliga @spec:AC-134 a sombra desligada continua desligada depois de recarregar a página @spec:AC-134 a sombra desligada continua desligada depois de recarregar a página",
+      "method": "jest-json"
+    },
+    "AC-135": {
+      "status": "pass",
+      "testName": "be13 — sombra liga/desliga @spec:AC-135 com a sombra desligada, o que o servidor não mandou continua preto, sem bloco nem jogador @spec:AC-135 com a sombra desligada, o que o servidor não mandou continua preto, sem bloco nem jogador",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

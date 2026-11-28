@@ -1,4 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
+import { expectSelfOnCell } from "./self-on-cell";
 
 // Mesma sala única dos outros E2E: em série, cada teste fecha seus navegadores.
 // MAP_SEED fixo: o jogador nasce no canto superior esquerdo da base vermelha (5 × 5).
@@ -55,7 +56,7 @@ test("@spec:AC-098 luz plena perto do jogador, mais fraca no limite, borda desfo
 
   // A luz acompanha o jogador: depois de andar, o centro continua plenamente aceso.
   await step(page, "d");
-  await expect(center(page).locator('[data-player="self"]')).toBeVisible();
+  await expectSelfOnCell(page, center(page));
   await expect(center(page)).toHaveAttribute("data-light", "1.00");
 
   // Os HUDs não estão dentro do mundo sombreado e aparecem nítidos.

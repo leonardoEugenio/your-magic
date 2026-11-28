@@ -76,11 +76,11 @@ describe("be13 — caverna redesenha só o que mudou", () => {
     expect(container.querySelector("[data-aim-reticle] g")).toHaveAttribute("transform", expect.stringContaining("rotate(20)"));
   });
 
-  it("@spec:AC-130 um passo redesenha no máximo 400 blocos, não as células lembradas que continuam na tela", () => {
+  it("@spec:AC-130 um passo desenha no máximo 100 blocos, não os que continuam na tela", () => {
     const { rerender, last } = explore();
     rerender(<CaveView view={viewAt(last.origin.x + 1, last.origin.y, last.self.steps + 1)} username="robin" aimAngle={0} />);
     expect(drawn.mock.calls.length).toBeGreaterThan(0);
-    expect(drawn.mock.calls.length).toBeLessThanOrEqual(400);
+    expect(drawn.mock.calls.length).toBeLessThanOrEqual(100);
   });
 
   it("@spec:AC-131 outro jogador andando não redesenha nenhum bloco", () => {

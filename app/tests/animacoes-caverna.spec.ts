@@ -36,30 +36,36 @@ async function enterCave(browser: Browser): Promise<Page> {
   return page;
 }
 
-const grid = (page: Page) => page.getByRole("grid", { name: "Caverna" });
 const self = (page: Page) => page.locator('[data-player="self"]');
 const cell = (page: Page, x: number, y: number) => page.locator(`[data-cell][data-x="${x}"][data-y="${y}"]`);
 
-function animationIds(locator: Locator): Promise<string[]> {
-  return locator.evaluate((element) => element.getAnimations().map((animation) => animation.id));
+const camera = (page: Page) => page.locator("[data-cave-camera]");
+
+// Duração das transições de transform em andamento num elemento.
+function slideDurations(locator: Locator): Promise<number[]> {
+  return locator.evaluate((element) =>
+    element
+      .getAnimations()
+      .filter((animation) => (animation as CSSTransition).transitionProperty === "transform")
+      .map((animation) => Number(animation.effect?.getTiming().duration)),
+  );
 }
 
 test("@spec:AC-038 a caverna desliza a cada passo", async ({ browser }) => {
   const page = await enterCave(browser);
   const restingBox = await self(page).boundingBox();
-  expect(await animationIds(grid(page))).toEqual([]);
+  expect(await slideDurations(camera(page))).toEqual([]);
 
+  // be13: o deslize é a transição de 100 ms do transform da câmera.
   await press(page, "d");
-  await expect.poll(() => animationIds(grid(page)), { intervals: [5] }).toContain("cave-slide");
-  const timing = await grid(page).evaluate((element) => element.getAnimations()[0].effect?.getTiming().duration);
-  expect(timing).toBe(100);
+  await expect.poll(() => slideDurations(camera(page)), { intervals: [5] }).toEqual([100]);
 
   // Durante o deslize, o boneco não sai do centro da tela.
   const movingBox = await self(page).boundingBox();
   expect(Math.abs(movingBox!.x - restingBox!.x)).toBeLessThan(2);
   expect(Math.abs(movingBox!.y - restingBox!.y)).toBeLessThan(2);
 
-  await expect.poll(() => animationIds(grid(page))).toEqual([]);
+  await expect.poll(() => slideDurations(camera(page))).toEqual([]);
 });
 
 test("@spec:AC-041 a parede quebra em pedaços", async ({ browser }) => {
