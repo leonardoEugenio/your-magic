@@ -18,6 +18,14 @@ async function press(page: Page, key: string) {
   await page.keyboard.press(key);
 }
 
+// Vira o boneco para `key` sem quebrar a parede da frente: com o soco na mão,
+// encostar já quebraria (be06). Usa um espaço vazio da barra e volta ao soco.
+async function turn(page: Page, key: string) {
+  await press(page, "2");
+  await press(page, key);
+  await press(page, "1");
+}
+
 async function enterCave(browser: Browser): Promise<Page> {
   const page = await (await browser.newContext()).newPage();
   pages.push(page);
@@ -61,7 +69,7 @@ test("@spec:AC-041 a parede quebra em pedaços", async ({ browser }) => {
   const above = cell(puncher, CENTER.x, CENTER.y - 1);
   await expect(above).toHaveAttribute("data-cell", "#");
 
-  await press(puncher, "w");
+  await turn(puncher, "w");
   await press(puncher, " ");
 
   await expect(above).toHaveAttribute("data-breaking", "true");

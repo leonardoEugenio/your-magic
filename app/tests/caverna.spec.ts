@@ -22,6 +22,14 @@ async function step(page: Page, key: string) {
   await page.keyboard.press(key);
 }
 
+// Vira o boneco para `key` sem quebrar a parede da frente: com o soco na mão,
+// encostar já quebraria (be06). Usa um espaço vazio da barra e volta ao soco.
+async function turn(page: Page, key: string) {
+  await step(page, "2");
+  await step(page, key);
+  await step(page, "1");
+}
+
 const cell = (page: Page, x: number, y: number) => page.locator(`[data-cell][data-x="${x}"][data-y="${y}"]`);
 
 async function enterCave(browser: Browser, team: "Vermelho" | "Azul" = "Vermelho"): Promise<Page> {
@@ -69,8 +77,8 @@ test("@spec:AC-013 Espaço soca a parede para onde o boneco está virado", async
   await expect(above).toHaveAttribute("data-cell", "#");
   await expect(page.getByText("Pontos de construção: 0")).toBeVisible();
 
-  // W só vira o boneco para a parede (AC-025); quem quebra é o Espaço.
-  await step(page, "w");
+  // Só vira o boneco para a parede; quem quebra aqui é o Espaço.
+  await turn(page, "w");
   await step(page, " ");
 
   await expect(above).toHaveAttribute("data-cell", ".");
@@ -86,7 +94,7 @@ test("@spec:AC-015 parede quebrada fica quebrada para todos", async ({ browser }
   const wall = cell(watcher, CENTER.x - 1, CENTER.y - 1);
   await expect(wall).toHaveAttribute("data-cell", "#");
 
-  await step(puncher, "w");
+  await turn(puncher, "w");
   await step(puncher, " ");
 
   await expect(wall).toHaveAttribute("data-cell", ".", { timeout: 2000 });

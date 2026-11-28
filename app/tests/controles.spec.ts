@@ -37,11 +37,13 @@ async function enterCave(browser: Browser): Promise<Page> {
   return page;
 }
 
-test("@spec:AC-025 andar contra a parede só bloqueia", async ({ browser }) => {
+test("@spec:AC-025 sem arma corpo a corpo, andar contra a parede só bloqueia", async ({ browser }) => {
   const page = await enterCave(browser);
   const above = cell(page, CENTER.x, CENTER.y - 1);
   await expect(above).toHaveAttribute("data-cell", "#");
 
+  // Espaço vazio da barra: com o soco na mão, encostar quebraria (be06, AC-064).
+  await press(page, "2");
   await press(page, "w");
   await press(page, "w");
 
@@ -99,9 +101,9 @@ test("@spec:AC-029 espaço vazio selecionado não bate", async ({ browser }) => 
   const page = await enterCave(browser);
   const above = cell(page, CENTER.x, CENTER.y - 1);
 
-  await press(page, "w"); // vira o boneco para a parede
   await page.keyboard.press("2");
   await expect(slot(page, 2)).toHaveAttribute("data-selected", "true");
+  await press(page, "w"); // com o espaço vazio, só vira o boneco para a parede
   await press(page, " ");
 
   await page.waitForTimeout(300);

@@ -1,0 +1,37 @@
+{
+  "feature": "be06-golpe-automatico",
+  "timestamp": "2026-11-28T06:47:39.765Z",
+  "gitRev": "001a7f2",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 0,
+  "testsParsed": 139,
+  "results": {
+    "AC-064": {
+      "status": "pass",
+      "testName": "golpe automático corpo a corpo @spec:AC-064 encostar andando com o soco quebra a parede, dá o ponto e anima o soco @spec:AC-064 encostar andando com o soco quebra a parede, dá o ponto e anima o soco",
+      "method": "jest-json"
+    },
+    "AC-065": {
+      "status": "pass",
+      "testName": "golpe automático corpo a corpo @spec:AC-065 o golpe automático espera o dobro do intervalo da arma; o Espaço não @spec:AC-065 o golpe automático espera o dobro do intervalo da arma; o Espaço não",
+      "method": "jest-json"
+    },
+    "AC-066": {
+      "status": "pass",
+      "testName": "golpe automático corpo a corpo @spec:AC-066 rocha, bandeira e espaço vazio continuam bloqueando @spec:AC-066 rocha, bandeira e espaço vazio continuam bloqueando",
+      "method": "jest-json"
+    },
+    "AC-067": {
+      "status": "pass",
+      "testName": "@spec:AC-067 segurar Espaço e uma direção anda e bate ao mesmo tempo @spec:AC-067 segurar Espaço e uma direção anda e bate ao mesmo tempo",
+      "method": "jest-json"
+    },
+    "AC-068": {
+      "status": "pass",
+      "testName": "@spec:AC-068 soltar a tecla para o boneco na hora @spec:AC-068 soltar a tecla para o boneco na hora",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

@@ -14,6 +14,12 @@ const DIRECTION_BY_KEY: Record<string, Direction> = {
   arrowright: "right",
 };
 
+const ATTACK_KEY = " ";
+
+// Com teclas seguradas, a intenção é reenviada neste ritmo; quem decide se o
+// passo ou o golpe acontece é o servidor, pelos intervalos de cada ação.
+const HOLD_REPEAT_MS = 50;
+
 export type CaveControls = {
   onMove: (direction: Direction) => void;
   onAttack: () => void;
@@ -27,33 +33,54 @@ function isTypingTarget(target: EventTarget | null): boolean {
 
 // Teclado e mouse viram intenções: WASD/setas andam, Espaço bate, 1 a 9
 // escolhem o espaço da barra e a rodinha passa para o próximo (baixo) ou o
-// anterior (cima). Segurar a tecla repete a ação, e o servidor é quem aplica
-// os intervalos mínimos.
+// anterior (cima). O navegador só repete a última tecla apertada, então as
+// teclas de andar e o Espaço são guardados enquanto estão seguradas e
+// reenviados juntos — assim dá para andar e bater ao mesmo tempo.
 export function useMoveKeys(enabled: boolean, controls: CaveControls) {
   const { onMove, onAttack, onSelectSlot, onCycleSlot } = controls;
 
   useEffect(() => {
     if (!enabled) return;
 
+    // Direções seguradas, da mais antiga para a mais recente (vale a última).
+    let heldDirections: Direction[] = [];
+    let attackHeld = false;
+
+    function sendHeld() {
+      const direction = heldDirections.at(-1);
+      if (direction) onMove(direction);
+      if (attackHeld) onAttack();
+    }
+
     function handleKeyDown(event: KeyboardEvent) {
       if (isTypingTarget(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
-
       const direction = DIRECTION_BY_KEY[event.key.toLowerCase()];
-      if (direction) {
-        event.preventDefault();
-        return onMove(direction);
-      }
 
-      // preventDefault no Espaço evita rolar a página.
-      if (event.key === " ") {
+      if (direction || event.key === ATTACK_KEY) {
+        // preventDefault também evita que o Espaço role a página.
         event.preventDefault();
-        return onAttack();
+        if (event.repeat) return; // a repetição do navegador dá lugar ao ritmo próprio
+        if (direction) heldDirections = [...heldDirections.filter((held) => held !== direction), direction];
+        else attackHeld = true;
+        return direction ? onMove(direction) : onAttack();
       }
 
       if (/^[1-9]$/.test(event.key)) {
         event.preventDefault();
         onSelectSlot(Number(event.key) - 1);
       }
+    }
+
+    function handleKeyUp(event: KeyboardEvent) {
+      const direction = DIRECTION_BY_KEY[event.key.toLowerCase()];
+      if (direction) heldDirections = heldDirections.filter((held) => held !== direction);
+      if (event.key === ATTACK_KEY) attackHeld = false;
+    }
+
+    // Trocar de aba ou de janela solta tudo, senão o boneco seguiria andando.
+    function releaseAll() {
+      heldDirections = [];
+      attackHeld = false;
     }
 
     // Listener não passivo: só assim o preventDefault impede a página de rolar.
@@ -63,10 +90,16 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
       onCycleSlot(event.deltaY > 0 ? 1 : -1);
     }
 
+    const repeat = setInterval(sendHeld, HOLD_REPEAT_MS);
     window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keyup", handleKeyUp);
+    window.addEventListener("blur", releaseAll);
     window.addEventListener("wheel", handleWheel, { passive: false });
     return () => {
+      clearInterval(repeat);
       window.removeEventListener("keydown", handleKeyDown);
+      window.removeEventListener("keyup", handleKeyUp);
+      window.removeEventListener("blur", releaseAll);
       window.removeEventListener("wheel", handleWheel);
     };
   }, [enabled, onMove, onAttack, onSelectSlot, onCycleSlot]);

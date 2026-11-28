@@ -1,7 +1,7 @@
 # Spec: Golpe automático corpo a corpo e teclas seguradas
 
 > feature: be06-golpe-automatico
-> status: pronta
+> status: auditada
 
 ## Contexto
 

@@ -1,11 +1,11 @@
 {
   "feature": "be02-mapa-caverna",
-  "timestamp": "2026-11-28T06:29:06.268Z",
-  "gitRev": "b0bc9de",
+  "timestamp": "2026-11-28T06:45:27.042Z",
+  "gitRev": "001a7f2",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 0,
-  "testsParsed": 113,
+  "testsParsed": 139,
   "results": {
     "AC-009": {
       "status": "pass",

@@ -78,6 +78,7 @@ export function PlayerSprite({ sprite, self = false }: SpriteProps) {
       data-pose={pose}
       data-weapon={sprite.weapon ?? ""}
       data-team={sprite.team}
+      data-punches={sprite.punches}
     >
       <span className="pointer-events-none absolute bottom-full z-10 whitespace-nowrap rounded bg-black/60 px-1 text-[10px] leading-tight text-white">
         {sprite.username}
@@ -90,7 +91,8 @@ export function PlayerSprite({ sprite, self = false }: SpriteProps) {
           <rect data-part="band" x={4} y={4} width={12} height={sprite.facing === "up" ? 4 : 3} fill={bandColor} />
           <SpriteFace facing={sprite.facing} />
           <rect data-part="arm" x={sprite.facing === "left" ? 16 : 1} y={9} width={3} height={4} fill={SKIN} />
-          <WeaponArm handX={handX} facing={sprite.facing} weapon={sprite.weapon} />
+          {/* key = nº de golpes: cada golpe recomeça a animação, mesmo segurando Espaço */}
+          <WeaponArm key={sprite.punches} handX={handX} facing={sprite.facing} weapon={sprite.weapon} />
         </g>
       </svg>
     </span>

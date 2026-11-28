@@ -1,15 +1,15 @@
 {
   "feature": "be03-controles-armas-boneco",
-  "timestamp": "2026-11-28T06:29:45.055Z",
-  "gitRev": "b0bc9de",
+  "timestamp": "2026-11-28T06:46:10.190Z",
+  "gitRev": "001a7f2",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 0,
-  "testsParsed": 113,
+  "testsParsed": 139,
   "results": {
     "AC-025": {
       "status": "pass",
-      "testName": "regras da caverna: time, passos e barra de armas @spec:AC-025 andar contra a parede só bloqueia e vira o boneco, sem quebrar nem dar ponto @spec:AC-025 andar contra a parede só bloqueia e vira o boneco, sem quebrar nem dar ponto",
+      "testName": "regras da caverna: time, passos e barra de armas @spec:AC-025 sem arma corpo a corpo, andar contra a parede só bloqueia e vira o boneco @spec:AC-025 sem arma corpo a corpo, andar contra a parede só bloqueia e vira o boneco",
       "method": "jest-json"
     },
     "AC-037": {

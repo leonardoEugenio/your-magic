@@ -1,11 +1,11 @@
 {
   "feature": "be01-sala-escolha-time",
-  "timestamp": "2026-11-28T06:28:27.430Z",
-  "gitRev": "b0bc9de",
+  "timestamp": "2026-11-28T06:44:44.068Z",
+  "gitRev": "001a7f2",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 0,
-  "testsParsed": 113,
+  "testsParsed": 139,
   "results": {
     "AC-001": {
       "status": "pass",
