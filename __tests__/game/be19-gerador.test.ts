@@ -63,7 +63,7 @@ function oreRatios(map: CaveMap) {
 const average = (values: number[]) => values.reduce((sum, v) => sum + v, 0) / values.length;
 
 describe("be19 — gerador do mapa em zonas", () => {
-  it.each(SEEDS)("@spec:AC-210 o mapa tem 160 × 60, bandeiras em (5, 30) e (154, 30) e borda de rocha (semente %d)", (seed) => {
+  it.each(SEEDS)("@spec:AC-226 o mapa tem 160 × 60, bandeiras em (5, 30) e (154, 30) e borda de rocha (semente %d)", (seed) => {
     const map = generateMap(seed);
     expect([map.width, map.height, map.cells.length]).toEqual([160, 60, 160 * 60]);
     expect(map.flags.vermelho).toEqual({ x: 5, y: 30 });
@@ -75,7 +75,7 @@ describe("be19 — gerador do mapa em zonas", () => {
     expect(map.cells.filter((cell) => cell === "X")).toHaveLength(160 * 2 + 58 * 2);
   });
 
-  it("@spec:AC-210 a mesma semente gera o mesmo mapa (com mineradora e minas)", () => {
+  it("@spec:AC-226 a mesma semente gera o mesmo mapa (com mineradora e minas)", () => {
     expect(generateMap(77)).toEqual(generateMap(77));
     expect(generateMap(77).cells).not.toEqual(generateMap(78).cells);
   });

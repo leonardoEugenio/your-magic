@@ -34,7 +34,7 @@ Como jogador, quero que a minha base seja de parede roxa e o meio do mapa
 seja de um bloco mais duro, para que cavar perto de casa seja rápido e
 atravessar até a bandeira inimiga custe esforço.
 
-#### AC-210 — O mapa cresce para caber as duas bases e o meio
+#### AC-226 — O mapa cresce para caber as duas bases e o meio
 
 - **Dado** um mapa gerado com qualquer semente
 - **Quando** o servidor cria a caverna
