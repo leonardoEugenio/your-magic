@@ -12,6 +12,7 @@ import { JoinForm } from "@/app/components/room/join-form";
 import { TeamBoard } from "@/app/components/room/team-board";
 import { useMoveKeys } from "@/app/hooks/use-move-keys";
 import { useRoom } from "@/app/hooks/use-room";
+import { useShadowSetting } from "@/app/hooks/use-shadow-setting";
 import type { Team } from "@/app/types/room";
 
 export default function Home() {
@@ -38,6 +39,7 @@ export default function Home() {
     reload,
     forgeWeapon,
   } = useRoom();
+  const { shadow, toggleShadow } = useShadowSetting();
   const [teamsOpen, setTeamsOpen] = useState(false);
   const [joiningTeam, setJoiningTeam] = useState<Team | null>(null);
   const joiningTeamSent = useRef(false);
@@ -100,7 +102,7 @@ export default function Home() {
       data-shaking={revealed ? "true" : undefined}
       className={`fixed inset-0 flex h-dvh w-screen flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
     >
-      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} />
+      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} shadow={shadow} onToggleShadow={toggleShadow} />
       <div data-game-area className="relative min-h-0 flex-1 [container-type:size]">
         {/* Erro do jogo por cima da escuridão do topo: não empurra nada. */}
         {error && !teamsOpen && (
@@ -108,7 +110,7 @@ export default function Home() {
             {error}
           </p>
         )}
-        <CaveView view={view} username={player.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} />
+        <CaveView view={view} username={player.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} />
         {revealed && <ForgeReveal key={revealed.id} slot={revealed.slot} onClose={dismissReveal} />}
       </div>
       <footer

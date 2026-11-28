@@ -31,3 +31,13 @@ export function PlusIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+// Meia-lua: metade clara, metade escura (botão da sombra da visão).
+export function ShadeIcon({ className }: IconProps) {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true" className={className} style={PIXEL}>
+      <circle cx="8" cy="8" r="6" fill="#fde68a" stroke="#1c1326" strokeWidth="1" />
+      <path d="M8 2 A6 6 0 0 1 8 14 Z" fill="#2a1f36" />
+    </svg>
+  );
+}
