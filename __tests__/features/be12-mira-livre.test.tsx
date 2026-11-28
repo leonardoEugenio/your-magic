@@ -8,7 +8,7 @@ function emptyView(): PlayerView {
     rows: Array.from({ length: VIEW_HEIGHT }, () => ".".repeat(VIEW_WIDTH)),
     origin: { x: 0, y: 0 },
     players: [],
-    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps: 0, punches: 0, forges: 0 },
+    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps: 0, punches: 0, forges: 0, health: 100, dashes: 0 },
     slots: [],
     slotDetails: [],
     selectedSlot: 0,

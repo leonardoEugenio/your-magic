@@ -15,6 +15,8 @@ export const VISION_RADIUS = 7;
 // Vida de cada parede: cada golpe tira o dano da arma (no mínimo 1). O soco
 // (dano 1) quebra em dois golpes — é isso que dá o ritmo de cavar.
 export const WALL_HEALTH = 2;
+// Vida de cada jogador (be15). Chegou a 0, renasce na base com a vida cheia.
+export const MAX_HEALTH = 100;
 
 // Um caractere por célula: "#" parede · "." caminho · "X" rocha da borda ·
 // "r" bandeira vermelha · "b" bandeira azul · " " escondida (só na view).
@@ -59,6 +61,12 @@ export type CavePlayer = {
   punches: number;
   lastMoveAt: number;
   lastPunchAt: number;
+  // Vida atual (0 a MAX_HEALTH; pode ter casas decimais, ex.: 66,6).
+  health: number;
+  // Quantos dashes deu (Espada/Picareta): a tela anima a cada mudança.
+  dashes: number;
+  // Antes disso não dispara: trava depois de recarregar (Pistola, be15).
+  reloadReadyAt: number;
 };
 
 // Projétil de arma de distância voando (be08): anda uma célula a cada
@@ -86,6 +94,10 @@ export type PlantedCharge = {
   weapon: Weapon;
 };
 
+// Explosão de C4 recente (be15): a tela solta partículas e treme por perto.
+// Fica na caverna por pouco tempo (`at` = quando explodiu).
+export type Explosion = { id: number; position: Position; radius: number; at: number };
+
 export type Cave = {
   map: CaveMap;
   players: Map<string, CavePlayer>;
@@ -93,10 +105,15 @@ export type Cave = {
   charges: PlantedCharge[];
   // Dano já levado pelas paredes de pé, por índice da célula (y * largura + x).
   wallDamage: Map<number, number>;
+  explosions: Explosion[];
 };
 
 // Projétil que o jogador enxerga, em coordenadas da view.
-export type VisibleProjectile = { x: number; y: number; direction: Direction; angle?: number; weaponType: WeaponType };
+// `weapon`: nome da arma que disparou (a tela desenha a bala da Pistola diferente da flecha).
+export type VisibleProjectile = { x: number; y: number; direction: Direction; angle?: number; weaponType: WeaponType; weapon?: string };
+
+// Explosão que o jogador enxerga, em coordenadas da view (`id` = cada explosão anima uma vez).
+export type VisibleExplosion = { id: number; x: number; y: number; radius: number };
 
 // O que a tela precisa para desenhar e animar um boneco.
 export type SpriteState = {
@@ -110,6 +127,9 @@ export type SpriteState = {
   punches: number;
   // Cresce a cada arma pronta: a tela faz o brilho roxo.
   forges: number;
+  // Vida atual (0 a MAX_HEALTH) e nº de dashes (a tela anima a cada mudança).
+  health: number;
+  dashes: number;
 };
 
 export type VisiblePlayer = SpriteState & { x: number; y: number };
@@ -135,4 +155,6 @@ export type PlayerView = {
   cracks: Position[];
   // C4 plantados em células visíveis, em coordenadas da view (ausente = nenhum).
   charges?: Position[];
+  // Explosões recentes em células visíveis (ausente = nenhuma).
+  explosions?: VisibleExplosion[];
 };

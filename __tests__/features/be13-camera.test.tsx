@@ -8,7 +8,7 @@ function viewAt(originX: number, originY: number, steps: number, players: Visibl
     rows,
     origin: { x: originX, y: originY },
     players,
-    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps, punches: 0, forges: 0 },
+    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps, punches: 0, forges: 0, health: 100, dashes: 0 },
     slots: [],
     slotDetails: [],
     selectedSlot: 0,
@@ -28,7 +28,7 @@ const ana = (x: number): VisiblePlayer => ({
   weaponType: null,
   steps: x,
   punches: 0,
-  forges: 0,
+  forges: 0, health: 100, dashes: 0,
   x,
   y: 3,
 });

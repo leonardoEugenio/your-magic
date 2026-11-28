@@ -30,7 +30,7 @@ function viewAt(originX: number, originY: number, steps: number, players: Visibl
     rows,
     origin: { x: originX, y: originY },
     players,
-    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps, punches: 0, forges: 0 },
+    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps, punches: 0, forges: 0, health: 100, dashes: 0 },
     slots: [],
     slotDetails: [],
     selectedSlot: 0,
@@ -63,7 +63,7 @@ const other: VisiblePlayer = {
   weaponType: null,
   steps: 0,
   punches: 0,
-  forges: 0,
+  forges: 0, health: 100, dashes: 0,
   x: 3,
   y: 3,
 };

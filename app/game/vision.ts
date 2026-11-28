@@ -98,6 +98,8 @@ function spriteOf(player: CavePlayer): SpriteState {
     steps: player.steps,
     punches: player.punches,
     forges: player.forges,
+    health: player.health,
+    dashes: player.dashes,
   };
 }
 
@@ -137,7 +139,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     const cellX = Math.floor(x);
     const cellY = Math.floor(y);
     if (cellX < 0 || cellY < 0 || cellX >= VIEW_WIDTH || cellY >= VIEW_HEIGHT || rows[cellY][cellX] === HIDDEN) continue;
-    projectiles.push({ x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType });
+    projectiles.push({ x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType, weapon: projectile.weapon.name });
   }
 
   // Paredes rachadas que o jogador enxerga.
@@ -151,6 +153,11 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
   // C4 plantados em células que o jogador enxerga.
   const charges = cave.charges
     .map(({ position }) => ({ x: position.x - originX, y: position.y - originY }))
+    .filter(({ x, y }) => x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT && rows[y][x] !== HIDDEN);
+
+  // Explosões recentes cujo centro o jogador enxerga.
+  const explosions = cave.explosions
+    .map(({ id, position, radius }) => ({ id, x: position.x - originX, y: position.y - originY, radius }))
     .filter(({ x, y }) => x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT && rows[y][x] !== HIDDEN);
 
   const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
@@ -169,5 +176,6 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     projectiles,
     cracks,
     charges,
+    explosions,
   };
 }

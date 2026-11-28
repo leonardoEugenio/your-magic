@@ -20,7 +20,7 @@ function viewAt(originX: number, steps: number): PlayerView {
     rows,
     origin: { x: originX, y: 0 },
     players: [],
-    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps, punches: 0, forges: 0 },
+    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps, punches: 0, forges: 0, health: 100, dashes: 0 },
     slots: [],
     slotDetails: [],
     selectedSlot: 0,

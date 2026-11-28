@@ -3,7 +3,7 @@ import {
   type CaveMap,
   type CavePlayer,
   type Direction,
-  type Position,
+  MAX_HEALTH,
   MOVE_COOLDOWN_MS,
   MOVE_TOLERANCE_MS,
   SLOT_COUNT,
@@ -13,11 +13,9 @@ import { angleForDirection, cellAt, directionForAngle, stepFrom } from "@/app/ga
 import { autoHit, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
 import { fire } from "@/app/game/projectile";
+import { findSpawn } from "@/app/game/spawn";
 import { isRanged, isReady } from "@/app/types/weapon";
 import type { Team } from "@/app/types/room";
-
-// A base é uma área de 5 × 5 com a bandeira no centro.
-const BASE_RADIUS = 2;
 
 export type MoveResult = "moved" | "punched" | "blocked" | "too-soon" | "unknown-player";
 // "shot": a arma de distância soltou um projétil · "no-ammo": sem munição.
@@ -25,23 +23,9 @@ export type AttackResult = "broke" | "cracked" | "swung" | "shot" | "planted" | 
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
-  return { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map() };
+  return { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [] };
 }
 
-// Primeira célula de caminho da base (ordem de leitura) sem ninguém,
-// ou a primeira delas quando todas estiverem ocupadas.
-function findSpawn(cave: Cave, team: Team, ignoreId?: string): Position {
-  const flag = cave.map.flags[team];
-  const free: Position[] = [];
-  for (let y = flag.y - BASE_RADIUS; y <= flag.y + BASE_RADIUS; y++) {
-    for (let x = flag.x - BASE_RADIUS; x <= flag.x + BASE_RADIUS; x++) {
-      if (cellAt(cave.map, x, y) === ".") free.push({ x, y });
-    }
-  }
-  const others = [...cave.players.values()].filter((p) => p.id !== ignoreId);
-  const empty = free.find((c) => !others.some((p) => p.position.x === c.x && p.position.y === c.y));
-  return { ...(empty ?? free[0]) };
-}
 
 export function spawnPlayer(cave: Cave, id: string, username: string, team: Team): CavePlayer {
   const player: CavePlayer = {
@@ -59,6 +43,9 @@ export function spawnPlayer(cave: Cave, id: string, username: string, team: Team
     forges: 0,
     lastMoveAt: -Infinity,
     lastPunchAt: -Infinity,
+    health: MAX_HEALTH,
+    dashes: 0,
+    reloadReadyAt: -Infinity,
   };
   cave.players.set(id, player);
   return player;
@@ -113,7 +100,7 @@ export function attack(cave: Cave, id: string, now: number, angle?: number): Att
 
   const slot = player.slots[player.selectedSlot];
   if (!slot || !isReady(slot)) return "no-weapon";
-  if (now - player.lastPunchAt < slot.weapon.cooldown) return "too-soon";
+  if (now - player.lastPunchAt < slot.weapon.cooldown || now < player.reloadReadyAt) return "too-soon";
   player.aimAngle = angle ?? angleForDirection(player.facing);
   player.facing = directionForAngle(player.aimAngle);
   if (slot.weapon.plantable) {

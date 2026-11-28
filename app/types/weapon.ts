@@ -25,7 +25,16 @@ export type WeaponSpec = { [K in WeaponFieldName]: FieldValue<(typeof WEAPON_FIE
 
 // Arma montada pelo servidor: parâmetros + preço cobrado (o soco custa 0).
 // `plantable` (C4 da loja, be14): Espaço planta o explosivo em vez de disparar.
-export type Weapon = WeaponSpec & { price: number; plantable?: boolean };
+// be15 — `playerDamage`: dano em jogador (sem ele vale `damage`; o dano em
+// parede continua sendo `damage`) · `dash`: células que o boneco avança no
+// golpe · `reloadMs`: tempo sem disparar depois de recarregar.
+export type Weapon = WeaponSpec & {
+  price: number;
+  plantable?: boolean;
+  playerDamage?: number;
+  dash?: number;
+  reloadMs?: number;
+};
 
 // Um espaço ocupado da barra. Fica pronta quando `progress` chega a `weapon.price`.
 // `ammo`: tiros na carga (só armas de distância; corpo a corpo fica em 0).
