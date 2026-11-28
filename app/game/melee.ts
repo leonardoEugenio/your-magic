@@ -1,4 +1,4 @@
-import { breakArea } from "@/app/game/area";
+import { breakArea, damageWalls } from "@/app/game/area";
 import { slide, snapStep } from "@/app/game/slide";
 import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
 import { angleForDirection, cellAt, directionForAngle } from "@/app/game/grid";
@@ -21,8 +21,39 @@ export function autoHit(cave: Cave, player: CavePlayer, target: Position, now: n
 
   player.lastPunchAt = now;
   player.punches += 1;
-  breakArea(cave, player, target, player.facing, slot.weapon, true);
+  if (slot.weapon.digArea) {
+    // Picareta (ASM-111): o golpe automático cava a mesma área do Espaço.
+    const step = snapStep(angleForDirection(player.facing));
+    damageWalls(cave, player, digCells(player.position, step, slot.weapon.digArea), slot.weapon, slot.weapon.matterCap);
+  } else {
+    breakArea(cave, player, target, player.facing, slot.weapon, true);
+  }
   return "punched";
+}
+
+// Células que uma arma com `digArea` (Picareta, be17) atinge à frente de
+// `from`, na direção `step` (uma das 8 direções).
+// Reta: `depth` células para a frente por `width` de largura, deslocadas meia
+// célula para o lado horário da mira (de 1 à esquerda até 2 à direita de quem olha).
+// Diagonal: o quadrado do canto, de 1 a `depth` células em cada eixo.
+export function digCells(from: Position, step: Position, area: { width: number; depth: number }): Position[] {
+  const cells: Position[] = [];
+  if (step.x !== 0 && step.y !== 0) {
+    for (let down = 1; down <= area.depth; down++) {
+      for (let across = 1; across <= area.depth; across++) {
+        cells.push({ x: from.x + step.x * across, y: from.y + step.y * down });
+      }
+    }
+    return cells;
+  }
+  const right = { x: -step.y, y: step.x }; // direita de quem olha (o y cresce para baixo)
+  const firstSide = -Math.floor((area.width - 1) / 2);
+  for (let ahead = 1; ahead <= area.depth; ahead++) {
+    for (let side = firstSide; side < firstSide + area.width; side++) {
+      cells.push({ x: from.x + step.x * ahead + right.x * side, y: from.y + step.y * ahead + right.y * side });
+    }
+  }
+  return cells;
 }
 
 // "broke": alguma parede quebrou · "cracked": bateu em parede, que só rachou ·
@@ -34,6 +65,7 @@ export type StrikeResult = "broke" | "cracked" | "swung";
 // Rocha, bandeira, borda ou o fim do alcance só disparam a explosão (se houver)
 // na última célula livre.
 export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = angleForDirection(player.facing)): StrikeResult {
+  if (weapon.digArea) return digStrike(cave, player, weapon, angle);
   if (weapon.dash) return dashStrike(cave, player, weapon, angle);
   let lastFree = player.position;
   const radians = (angle * Math.PI) / 180;
@@ -64,10 +96,28 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
   return breakArea(cave, player, lastFree, rayDirection, weapon, false) > 0 ? "broke" : "swung";
 }
 
-// Dash (Espada e Picareta, be15): o boneco avança até `weapon.dash` células na
-// direção da mira (8 direções, inclusive diagonal), parando antes de parede,
-// rocha, bandeira ou jogador. Depois golpeia a célula da frente: inimigo leva
-// o dano em jogador; parede leva o golpe de sempre (a Picareta quebra num golpe).
+// Golpe de cavar (Picareta, be17): sem dash. Inimigo colado na mira leva o dano
+// em jogador e o golpe para (sem quebrar parede). Senão quebra a área
+// `digArea` à frente, dando no máximo `matterCap` pontos de matéria. Quebrar
+// parede não fere ninguém.
+function digStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number): StrikeResult {
+  const step = snapStep(angle);
+  player.facing = directionForAngle(angle);
+  const ahead = { x: player.position.x + step.x, y: player.position.y + step.y };
+  const enemy = enemyAt(cave, player, ahead);
+  if (enemy) {
+    damagePlayer(cave, player, enemy, playerDamageOf(weapon));
+    return "swung";
+  }
+  const area = weapon.digArea ?? { width: 0, depth: 0 };
+  return damageWalls(cave, player, digCells(player.position, step, area), weapon, weapon.matterCap) > 0 ? "broke" : "swung";
+}
+
+// Dash (Espada, be15): o boneco avança até `weapon.dash` células na direção da
+// mira (8 direções, inclusive diagonal), parando antes de parede, rocha,
+// bandeira ou jogador. Depois golpeia a faixa da frente (`dashWidth` células de
+// largura, a da frente no meio): cada inimigo nela leva o dano em jogador; se
+// não houver inimigo, a parede da frente leva o golpe de sempre.
 function dashStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number): StrikeResult {
   const step = snapStep(angle);
   const direction = directionForAngle(angle);
@@ -77,11 +127,17 @@ function dashStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: numbe
   player.dashes += 1;
 
   const ahead = { x: player.position.x + step.x, y: player.position.y + step.y };
-  const enemy = enemyAt(cave, player, ahead);
-  if (enemy) {
+  const sideways = { x: -step.y, y: step.x }; // perpendicular à direção do dash
+  const reach = Math.floor((weapon.dashWidth ?? 1) / 2);
+  let hitSomeone = false;
+  for (let side = -reach; side <= reach; side++) {
+    const cell = { x: ahead.x + sideways.x * side, y: ahead.y + sideways.y * side };
+    const enemy = enemyAt(cave, player, cell);
+    if (!enemy) continue;
     damagePlayer(cave, player, enemy, playerDamageOf(weapon));
-    return "swung";
+    hitSomeone = true;
   }
+  if (hitSomeone) return "swung";
   if (cellAt(cave.map, ahead.x, ahead.y) === "#") {
     return breakArea(cave, player, ahead, direction, weapon, true) > 0 ? "broke" : "cracked";
   }
