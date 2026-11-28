@@ -19,7 +19,7 @@
     CaveSession — buyItem(playerId, itemId): BuyResult · detonate(playerId): boolean
 -->
 
-## T-052 — Catálogo da loja e compra no motor do jogo [pendente]
+## T-052 — Catálogo da loja e compra no motor do jogo [concluida]
 - Refs: US-043, US-044, AC-137, AC-141, AC-142, AC-143, AC-144
 - Arquivos: app/types/shop.ts, app/game/shop.ts, app/types/weapon.ts, __tests__/game/shop.test.ts
 - Esforço: medio
@@ -29,7 +29,7 @@
   Compra põe a arma pronta no primeiro espaço livre, seleciona e conta em
   `forges` (brilho roxo). `Weapon` ganha `plantable?: boolean` (C4).
 
-## T-053 — C4 plantado e detonado no motor do jogo [pendente]
+## T-053 — C4 plantado e detonado no motor do jogo [concluida]
 - Refs: US-044, AC-145, AC-146, AC-147
 - Arquivos: app/game/charge.ts, app/game/cave.ts, app/types/cave.ts, app/game/vision.ts, __tests__/game/c4.test.ts
 - Esforço: medio
@@ -38,7 +38,7 @@
   todos os C4 do dono com `breakArea` (explosão, sem parede atingida).
   `removePlayer` tira os C4 do dono. A view ganha `charges` (células visíveis).
 
-## T-054 — Mensagens de compra e detonação no servidor [pendente]
+## T-054 — Mensagens de compra e detonação no servidor [em-andamento]
 - Refs: US-043, AC-137, AC-138, AC-139, AC-146
 - Arquivos: app/lib/room-messages.ts, app/services/room-socket.ts, app/services/cave-session.ts, __tests__/services/shop-socket.test.ts
 - Esforço: medio
@@ -47,9 +47,9 @@
   insuficiente para comprar") e `SEM_ESPACO`. WebSocket, sem rota HTTP:
   nada a documentar no Scalar.
 
-## T-055 — Painel da loja na tela e forja por IA desligada [pendente]
+## T-055 — Painel da loja na tela e forja por IA desligada [em-andamento]
 - Refs: US-043, AC-136, AC-138, AC-140
-- Arquivos: app/components/cave/weapon-shop.tsx, app/components/cave/cave-hud.tsx, app/page.tsx, app/hooks/use-room.ts, app/hooks/use-move-keys.ts, playwright.config.ts, __tests__/components/weapon-shop.test.tsx, app/tests/loja.spec.ts
+- Arquivos: app/components/cave/weapon-shop.tsx, app/components/cave/cave-hud.tsx, app/page.tsx, app/hooks/use-room.ts, app/hooks/use-move-keys.ts, app/lib/forge-flag.ts, playwright.config.ts, __tests__/components/weapon-shop.test.tsx, __tests__/lib/forge-flag.test.ts, app/tests/loja.spec.ts
 - Esforço: medio
 - Notas: botão "Loja" no HUD de cima; tecla B abre/fecha, Esc fecha; com a
   loja aberta as teclas do jogo param. Cada item mostra nome, descrição,
@@ -57,10 +57,11 @@
   `NEXT_PUBLIC_WEAPON_FORGE=on` (ligada no servidor dos E2E). Tecla F envia
   `detonate`.
 
-## T-056 — Bandeira e C4 desenhados na caverna [pendente]
+## T-056 — Bandeira e C4 desenhados na caverna [concluida]
 - Refs: US-045, AC-148, AC-145
-- Arquivos: app/components/cave/cave-tile.tsx, app/components/cave/cave-view.tsx, app/components/cave/c4-sprite.tsx, __tests__/components/cave-tile.test.tsx, __tests__/components/cave-flag-c4.test.tsx
+- Arquivos: app/components/cave/cave-tile.tsx, app/components/cave/known-tile.tsx, app/components/cave/cave-world.tsx, app/components/cave/c4-sprite.tsx, __tests__/components/cave-tile.test.tsx, __tests__/components/cave-flag-c4.test.tsx
 - Esforço: baixo
 - Notas: célula `r`/`b` desenha o chão com uma bandeira da cor do time por
   cima (`data-flag="vermelho"|"azul"`), na janela e na memória. C4 plantado
-  visível vira um desenho na célula (`data-c4`).
+  visível vira um desenho na célula (`data-c4`). Com a câmera da be13, a
+  bandeira fica em known-tile.tsx e o C4 nas células da janela em cave-world.tsx.

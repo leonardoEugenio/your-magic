@@ -6,6 +6,7 @@ import { CaveView } from "@/app/components/cave/cave-view";
 import { WeaponBar } from "@/app/components/cave/weapon-bar";
 import { AmmoStatus } from "@/app/components/cave/ammo-status";
 import { WeaponForge } from "@/app/components/cave/weapon-forge";
+import { WeaponShop } from "@/app/components/cave/weapon-shop";
 import { ForgeReveal } from "@/app/components/cave/forge-reveal";
 import { Toast } from "@/app/components/toast";
 import { JoinForm } from "@/app/components/room/join-form";
@@ -13,7 +14,11 @@ import { TeamBoard } from "@/app/components/room/team-board";
 import { useMoveKeys } from "@/app/hooks/use-move-keys";
 import { useRoom } from "@/app/hooks/use-room";
 import { useShadowSetting } from "@/app/hooks/use-shadow-setting";
+import { isForgeEnabled } from "@/app/lib/forge-flag";
 import type { Team } from "@/app/types/room";
+
+// Forja por IA desligada por padrão (be14); ver app/lib/forge-flag.ts.
+const FORGE_ENABLED = isForgeEnabled(process.env.NEXT_PUBLIC_WEAPON_FORGE);
 
 export default function Home() {
   const {
@@ -37,10 +42,13 @@ export default function Home() {
     selectSlot,
     cycleSlot,
     reload,
+    buyItem,
+    detonate,
     forgeWeapon,
   } = useRoom();
   const { shadow, toggleShadow } = useShadowSetting();
   const [teamsOpen, setTeamsOpen] = useState(false);
+  const [shopOpen, setShopOpen] = useState(false);
   const [joiningTeam, setJoiningTeam] = useState<Team | null>(null);
   const joiningTeamSent = useRef(false);
 
@@ -55,13 +63,15 @@ export default function Home() {
     }
   }, [chooseTeam, error, joiningTeam, player]);
 
-  // Com a lista de times aberta, as teclas do jogo ficam paradas.
-  useMoveKeys(view !== null && !teamsOpen, {
+  // Com a lista de times ou a loja aberta, as teclas do jogo ficam paradas.
+  useMoveKeys(view !== null && !teamsOpen && !shopOpen, {
     onMove: move,
     onAttack: attack,
     onSelectSlot: selectSlot,
     onCycleSlot: cycleSlot,
     onReload: reload,
+    onOpenShop: () => setShopOpen(true),
+    onDetonate: detonate,
   });
 
   function handleChooseTeam(team: Team) {
@@ -102,7 +112,7 @@ export default function Home() {
       data-shaking={revealed ? "true" : undefined}
       className={`fixed inset-0 flex h-dvh w-screen flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
     >
-      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} shadow={shadow} onToggleShadow={toggleShadow} />
+      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} shadow={shadow} onToggleShadow={toggleShadow} onOpenShop={() => setShopOpen(true)} />
       <div data-game-area className="relative min-h-0 flex-1 [container-type:size]">
         {/* Erro do jogo por cima da escuridão do topo: não empurra nada. */}
         {error && !teamsOpen && (
@@ -124,15 +134,21 @@ export default function Home() {
       >
         <WeaponBar view={view} />
         <AmmoStatus slot={view.slotDetails[view.selectedSlot]} />
-        <WeaponForge
-          forging={forging}
-          error={forgeError}
-          onForge={forgeWeapon}
-          pending={view.slotDetails.find((slot) => slot?.status === "construindo") ?? null}
-        />
+        {FORGE_ENABLED && (
+          <WeaponForge
+            forging={forging}
+            error={forgeError}
+            onForge={forgeWeapon}
+            pending={view.slotDetails.find((slot) => slot?.status === "construindo") ?? null}
+          />
+        )}
       </footer>
       {apiError && (
         <Toast key={apiError.id} title="Erro da API da IA" message={apiError.text} onClose={dismissApiError} />
+      )}
+
+      {shopOpen && (
+        <WeaponShop points={view.points} slotsFull={view.slots.every((slot) => slot !== null)} onBuy={buyItem} onClose={() => setShopOpen(false)} />
       )}
 
       {teamsOpen && (

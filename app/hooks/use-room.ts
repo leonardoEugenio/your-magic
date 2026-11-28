@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
 import type { Direction, PlayerView } from "@/app/types/cave";
 import type { Player, RoomSnapshot, Team } from "@/app/types/room";
+import type { ShopItemId } from "@/app/types/shop";
 import type { SlotView } from "@/app/types/weapon";
 
 const EMPTY_ROOM: RoomSnapshot = { players: [] };
@@ -88,6 +89,9 @@ export function useRoom() {
   const selectSlot = useCallback((slot: number) => send({ type: "selectSlot", slot }), [send]);
   const cycleSlot = useCallback((delta: 1 | -1) => send({ type: "cycleSlot", delta }), [send]);
   const reload = useCallback(() => send({ type: "reload" }), [send]);
+  // Loja (be14): o cliente manda só o id do item; o servidor cobra e decide.
+  const buyItem = useCallback((item: ShopItemId) => send({ type: "buyItem", item }), [send]);
+  const detonate = useCallback(() => send({ type: "detonate" }), [send]);
 
   const forgeWeapon = useCallback(
     (prompt: string) => {
@@ -130,6 +134,8 @@ export function useRoom() {
     selectSlot,
     cycleSlot,
     reload,
+    buyItem,
+    detonate,
     forgeWeapon,
   };
 }

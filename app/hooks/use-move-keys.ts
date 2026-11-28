@@ -27,6 +27,9 @@ export type CaveControls = {
   onCycleSlot: (delta: 1 | -1) => void;
   // Tecla R: recarrega a arma de distância (be08).
   onReload?: () => void;
+  // Tecla B: abre a loja · tecla F: detona os C4 plantados (be14).
+  onOpenShop?: () => void;
+  onDetonate?: () => void;
 };
 
 function isTypingTarget(target: EventTarget | null): boolean {
@@ -39,7 +42,7 @@ function isTypingTarget(target: EventTarget | null): boolean {
 // teclas de andar e o Espaço são guardados enquanto estão seguradas e
 // reenviados juntos — assim dá para andar e bater ao mesmo tempo.
 export function useMoveKeys(enabled: boolean, controls: CaveControls) {
-  const { onMove, onAttack, onSelectSlot, onCycleSlot, onReload } = controls;
+  const { onMove, onAttack, onSelectSlot, onCycleSlot, onReload, onOpenShop, onDetonate } = controls;
 
   useEffect(() => {
     if (!enabled) return;
@@ -70,6 +73,18 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
       if (event.key.toLowerCase() === "r" && onReload) {
         event.preventDefault();
         if (!event.repeat) onReload();
+        return;
+      }
+
+      if (event.key.toLowerCase() === "b" && onOpenShop) {
+        event.preventDefault();
+        if (!event.repeat) onOpenShop();
+        return;
+      }
+
+      if (event.key.toLowerCase() === "f" && onDetonate) {
+        event.preventDefault();
+        if (!event.repeat) onDetonate();
         return;
       }
 
@@ -110,5 +125,5 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
       window.removeEventListener("blur", releaseAll);
       window.removeEventListener("wheel", handleWheel);
     };
-  }, [enabled, onMove, onAttack, onSelectSlot, onCycleSlot, onReload]);
+  }, [enabled, onMove, onAttack, onSelectSlot, onCycleSlot, onReload, onOpenShop, onDetonate]);
 }

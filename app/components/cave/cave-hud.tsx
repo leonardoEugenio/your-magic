@@ -9,10 +9,12 @@ type CaveHudProps = {
   // Sombra da visão ligada ou desligada (be13).
   shadow?: boolean;
   onToggleShadow?: () => void;
+  // Abre a loja de armas e equipamentos (be14).
+  onOpenShop?: () => void;
 };
 
 // Faixa única no topo (máx. 64 px). O recuo respeita a área segura do celular.
-export function CaveHud({ view, onSwitchTeam, shadow = true, onToggleShadow = () => {} }: CaveHudProps) {
+export function CaveHud({ view, onSwitchTeam, shadow = true, onToggleShadow = () => {}, onOpenShop = () => {} }: CaveHudProps) {
   return (
     <header
       data-hud="top"
@@ -54,6 +56,17 @@ export function CaveHud({ view, onSwitchTeam, shadow = true, onToggleShadow = ()
         <ShadeIcon className="h-5 w-5" />
         {/* No celular só o ícone aparece; o nome continua para leitores de tela. */}
         <span className="sr-only sm:not-sr-only">Sombra</span>
+      </button>
+      <button
+        title="Loja (B)"
+        onClick={(event) => {
+          // Sem foco no botão, o Espaço do jogo não o aciona de novo.
+          event.currentTarget.blur();
+          onOpenShop();
+        }}
+        className="shrink-0 rounded-lg border-2 border-amber-400/70 bg-amber-700/80 px-3 py-1 font-semibold text-white shadow-[0_0_10px_rgba(251,191,36,0.4)] hover:brightness-125 active:translate-y-0.5 active:brightness-75"
+      >
+        Loja
       </button>
       <button
         onClick={(event) => {
