@@ -66,3 +66,19 @@ body {
 
 .sprite-punching .sprite-arm { animation: sprite-punch 200ms ease-out; }
 .sprite-punching .sprite-fist { animation: sprite-fist 200ms ease-out; }
+
+/* Parede quebrando (be04): a célula treme e os pedaços voam e somem. */
+@keyframes wall-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-6%, 0); }
+  50% { transform: translate(6%, 0); }
+  75% { transform: translate(-3%, 0); }
+}
+
+@keyframes wall-debris {
+  from { transform: translate(-50%, -50%) rotate(0deg); opacity: 1; }
+  to { transform: translate(calc(-50% + var(--debris-x)), calc(-50% + var(--debris-y))) rotate(90deg); opacity: 0; }
+}
+
+.cell-breaking { animation: wall-shake 300ms ease-out; }
+.wall-debris { animation: wall-debris 300ms ease-out forwards; }

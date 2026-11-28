@@ -1,12 +1,17 @@
 {
   "feature": "be04-animacoes-boneco",
-  "timestamp": "2026-11-28T06:25:07.031Z",
-  "gitRev": "0160747",
+  "timestamp": "2026-11-28T06:30:23.996Z",
+  "gitRev": "b0bc9de",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 0,
-  "testsParsed": 111,
+  "testsParsed": 113,
   "results": {
+    "AC-038": {
+      "status": "pass",
+      "testName": "@spec:AC-038 a caverna desliza a cada passo @spec:AC-038 a caverna desliza a cada passo",
+      "method": "jest-json"
+    },
     "AC-039": {
       "status": "pass",
       "testName": "@spec:AC-039 ciclo de caminhada enquanto anda @spec:AC-039 ciclo de caminhada enquanto anda",
@@ -15,6 +20,11 @@
     "AC-040": {
       "status": "pass",
       "testName": "@spec:AC-040 o soco vai e volta até a célula da frente @spec:AC-040 o soco vai e volta até a célula da frente",
+      "method": "jest-json"
+    },
+    "AC-041": {
+      "status": "pass",
+      "testName": "@spec:AC-041 a parede quebra em pedaços @spec:AC-041 a parede quebra em pedaços",
       "method": "jest-json"
     },
     "AC-042": {

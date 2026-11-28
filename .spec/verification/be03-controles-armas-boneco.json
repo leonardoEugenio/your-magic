@@ -1,11 +1,11 @@
 {
   "feature": "be03-controles-armas-boneco",
-  "timestamp": "2026-11-28T06:25:42.707Z",
-  "gitRev": "0160747",
+  "timestamp": "2026-11-28T06:29:45.055Z",
+  "gitRev": "b0bc9de",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 0,
-  "testsParsed": 111,
+  "testsParsed": 113,
   "results": {
     "AC-025": {
       "status": "pass",

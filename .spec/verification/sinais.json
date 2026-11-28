@@ -959,253 +959,253 @@
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "be05-armas-ia",
       "ref": "T-016",
-      "ocorrencias": 2,
+      "ocorrencias": 8,
       "primeiraVez": "2026-11-28T06:24:01.863Z",
-      "ultimaVez": "2026-11-28T06:24:01.863Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "ARQUIVO_INEXISTENTE::be05-armas-ia::T-017": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "be05-armas-ia",
       "ref": "T-017",
-      "ocorrencias": 2,
+      "ocorrencias": 8,
       "primeiraVez": "2026-11-28T06:24:01.863Z",
-      "ultimaVez": "2026-11-28T06:24:01.863Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "ARQUIVO_INEXISTENTE::be05-armas-ia::T-018": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "be05-armas-ia",
       "ref": "T-018",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.863Z",
-      "ultimaVez": "2026-11-28T06:24:01.863Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "ARQUIVO_INEXISTENTE::be05-armas-ia::T-019": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "be05-armas-ia",
       "ref": "T-019",
-      "ocorrencias": 2,
+      "ocorrencias": 8,
       "primeiraVez": "2026-11-28T06:24:01.863Z",
-      "ultimaVez": "2026-11-28T06:24:01.863Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "ARQUIVO_INEXISTENTE::be05-armas-ia::T-020": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "be05-armas-ia",
       "ref": "T-020",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.863Z",
-      "ultimaVez": "2026-11-28T06:24:01.863Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "ARQUIVO_INEXISTENTE::be05-armas-ia::T-021": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "be05-armas-ia",
       "ref": "T-021",
-      "ocorrencias": 3,
+      "ocorrencias": 12,
       "primeiraVez": "2026-11-28T06:24:01.863Z",
-      "ultimaVez": "2026-11-28T06:24:01.863Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "ARQUIVO_INEXISTENTE::be05-armas-ia::T-022": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "be05-armas-ia",
       "ref": "T-022",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.863Z",
-      "ultimaVez": "2026-11-28T06:24:01.863Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-043": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-043",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.863Z",
-      "ultimaVez": "2026-11-28T06:24:01.863Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-044": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-044",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-045": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-045",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-046": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-046",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-047": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-047",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-048": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-048",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-049": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-049",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-050": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-050",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-051": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-051",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-052": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-052",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-053": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-053",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-054": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-054",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-055": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-055",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-056": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-056",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-057": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-057",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-058": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-058",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-059": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-059",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-060": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-060",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-061": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-061",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-062": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-062",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     },
     "AC_SEM_TESTE::be05-armas-ia::AC-063": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be05-armas-ia",
       "ref": "AC-063",
-      "ocorrencias": 1,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T06:24:01.864Z",
-      "ultimaVez": "2026-11-28T06:24:01.864Z",
-      "gitRev": "0160747"
+      "ultimaVez": "2026-11-28T06:30:59.079Z",
+      "gitRev": "b0bc9de"
     }
   }
 }

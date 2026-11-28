@@ -1,7 +1,14 @@
 "use client";
 
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
-import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type ViewChar } from "@/app/types/cave";
+import { WallDebris } from "@/app/components/cave/wall-debris";
+import { useCaveMotion } from "@/app/hooks/use-cave-motion";
+import {
+  VIEW_HEIGHT,
+  VIEW_WIDTH,
+  type PlayerView,
+  type ViewChar,
+} from "@/app/types/cave";
 
 type CaveViewProps = {
   view: PlayerView;
@@ -21,33 +28,45 @@ const CENTER_X = Math.floor(VIEW_WIDTH / 2);
 const CENTER_Y = Math.floor(VIEW_HEIGHT / 2);
 
 export function CaveView({ view, username }: CaveViewProps) {
-  const others = view.players.filter((visible) => visible.username !== username);
+  const others = view.players.filter(
+    (visible) => visible.username !== username,
+  );
+  const { gridRef, breaking } = useCaveMotion(view);
 
   return (
-    <div
-      role="grid"
-      aria-label="Caverna"
-      className="grid w-full max-w-3xl border border-neutral-700"
-      style={{ gridTemplateColumns: `repeat(${VIEW_WIDTH}, minmax(0, 1fr))` }}
-    >
-      {view.rows.flatMap((row, y) =>
-        Array.from(row).map((char, x) => {
-          const isSelf = x === CENTER_X && y === CENTER_Y;
-          const other = others.find((visible) => visible.x === x && visible.y === y);
-          return (
-            <div
-              key={`${x}-${y}`}
-              data-cell={char}
-              data-x={x}
-              data-y={y}
-              className={`flex aspect-square items-center justify-center ${CELL_CLASS[char as ViewChar] ?? CELL_CLASS[" "]}`}
-            >
-              {isSelf && <PlayerSprite sprite={view.self} self />}
-              {other && <PlayerSprite sprite={other} />}
-            </div>
-          );
-        }),
-      )}
+    // Moldura que esconde a borda da grade enquanto ela desliza.
+    <div className="w-full max-w-3xl overflow-hidden bg-black">
+      <div
+        ref={gridRef}
+        role="grid"
+        aria-label="Caverna"
+        className="grid w-full border border-neutral-700"
+        style={{ gridTemplateColumns: `repeat(${VIEW_WIDTH}, minmax(0, 1fr))` }}
+      >
+        {view.rows.flatMap((row, y) =>
+          Array.from(row).map((char, x) => {
+            const isSelf = x === CENTER_X && y === CENTER_Y;
+            const other = others.find(
+              (visible) => visible.x === x && visible.y === y,
+            );
+            const isBreaking = breaking.has(`${x}-${y}`);
+            return (
+              <div
+                key={`${x}-${y}`}
+                data-cell={char}
+                data-x={x}
+                data-y={y}
+                data-breaking={isBreaking ? "true" : undefined}
+                className={`relative flex aspect-square items-center justify-center ${CELL_CLASS[char as ViewChar] ?? CELL_CLASS[" "]} ${isBreaking ? "cell-breaking" : ""}`}
+              >
+                {isBreaking && <WallDebris />}
+                {isSelf && <PlayerSprite sprite={view.self} self />}
+                {other && <PlayerSprite sprite={other} />}
+              </div>
+            );
+          }),
+        )}
+      </div>
     </div>
   );
 }

@@ -14,10 +14,9 @@
 - Notas: Keyframes CSS em globals.css (pernas, balanço, soco por direção via
   variáveis CSS). Atualiza os E2E de be03 (AC-033/034/035) para o desenho novo.
 
-## T-015 — Caverna: deslize a cada passo e parede em pedaços [pendente]
-
+## T-015 — Caverna: deslize a cada passo e parede em pedaços [concluida]
 - Refs: US-012, US-013, AC-038, AC-041
-- Arquivos: app/components/cave/cave-view.tsx, app/hooks/use-cave-motion.ts, app/components/cave/wall-debris.tsx, app/globals.css, app/tests/animacoes.spec.ts
+- Arquivos: app/components/cave/cave-view.tsx, app/hooks/use-cave-motion.ts, app/components/cave/wall-debris.tsx, app/globals.css, app/tests/animacoes-caverna.spec.ts
 - Esforço: medio
 - Notas: Deslize com Web Animations API na grade e o inverso no próprio
   boneco (fica parado no centro sem mudar o DOM). Destroços: compara as linhas

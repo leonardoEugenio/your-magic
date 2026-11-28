@@ -1,7 +1,7 @@
 # Spec: Animações do boneco e da caverna
 
 > feature: be04-animacoes-boneco
-> status: pronta
+> status: auditada
 
 ## Contexto
 
