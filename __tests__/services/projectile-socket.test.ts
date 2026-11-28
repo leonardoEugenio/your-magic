@@ -27,7 +27,7 @@ function fakeClock() {
 
 // IA de teste: arco (arma de distância) de alcance 3, 2 tiros por carga.
 function bowAnswer(ammoCost: number) {
-  return { ...punchValues(), name: "Arco", weapon_type: "projetil", max_range: 3, ammo_capacity: 2, ammo_cost: ammoCost, price: 1 };
+  return { ...punchValues(), name: "Arco", weapon_type: "projetil", damage: 2, max_range: 3, ammo_capacity: 2, ammo_cost: ammoCost, price: 1 };
 }
 
 function bow(ammoCost: number): WeaponGenerator {
@@ -59,10 +59,15 @@ async function archer(): Promise<{ client: TestClient; view: PlayerView }> {
   await client.next("joined");
   sendMessage(client, { type: "chooseTeam", team: "vermelho" });
   await client.viewWhere(() => true);
-  sendMessage(client, { type: "move", direction: "up" });
+  // Encostar na parede acima bate (vida 2: racha e quebra) e o passo seguinte
+  // anda até ela. Para depois de quebrar a última, sem entrar nela.
+  const up = () => sendMessage(client, { type: "move", direction: "up" });
+  up();
+  up();
   for (let i = 1; i < BOW_PRICE; i++) {
-    sendMessage(client, { type: "move", direction: "up" });
-    sendMessage(client, { type: "move", direction: "up" });
+    up();
+    up();
+    up();
   }
   await client.viewWhere((view) => view.points === BOW_PRICE);
   sendMessage(client, { type: "forgeWeapon", prompt: "arco" });

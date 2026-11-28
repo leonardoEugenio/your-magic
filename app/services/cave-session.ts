@@ -73,10 +73,10 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       return move(cave, playerId, direction, now()) !== "unknown-player";
     },
 
-    // Devolve true se o golpe saiu (no ar, quebrando parede ou disparando): o braço anima para quem vê.
+    // Devolve true se o golpe saiu (no ar, rachando ou quebrando parede, ou disparando): o braço anima para quem vê.
     attack(playerId) {
       const result = attack(cave, playerId, now());
-      return result === "broke" || result === "swung" || result === "shot";
+      return result === "broke" || result === "cracked" || result === "swung" || result === "shot";
     },
 
     reload(playerId) {

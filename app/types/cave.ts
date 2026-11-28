@@ -12,6 +12,9 @@ export const MOVE_COOLDOWN_MS = 100;
 export const MOVE_TOLERANCE_MS = 20;
 // Até onde o jogador enxerga, em células, do centro dele (distância em linha reta).
 export const VISION_RADIUS = 7;
+// Vida de cada parede: cada golpe tira o dano da arma (no mínimo 1). O soco
+// (dano 1) quebra em dois golpes — é isso que dá o ritmo de cavar.
+export const WALL_HEALTH = 2;
 
 // Um caractere por célula: "#" parede · "." caminho · "X" rocha da borda ·
 // "r" bandeira vermelha · "b" bandeira azul · " " escondida (só na view).
@@ -75,6 +78,8 @@ export type Cave = {
   map: CaveMap;
   players: Map<string, CavePlayer>;
   projectiles: Projectile[];
+  // Dano já levado pelas paredes de pé, por índice da célula (y * largura + x).
+  wallDamage: Map<number, number>;
 };
 
 // Projétil que o jogador enxerga, em coordenadas da view.

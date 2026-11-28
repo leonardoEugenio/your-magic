@@ -12,25 +12,31 @@ function facingWallColumn() {
 }
 
 describe("ritmo do soco", () => {
+  // be11: o ritmo vem da vida da parede (2 socos de 100 ms), não do intervalo do soco.
   it("@spec:AC-070 o Espaço quebra no máximo um bloco a cada 200 ms", () => {
     const { cave, p1 } = facingWallColumn();
     p1.facing = "right";
     setCell(cave.map, 3, 3, "#");
-    expect(attack(cave, "p1", 1000)).toBe("broke");
+    expect(attack(cave, "p1", 1000)).toBe("cracked");
+    expect(attack(cave, "p1", 1100)).toBe("broke"); // 1º bloco
     p1.facing = "up";
     expect(attack(cave, "p1", 1150)).toBe("too-soon");
+    expect(attack(cave, "p1", 1200)).toBe("cracked");
     expect(getCell(cave.map, 2, 2)).toBe("#");
-    expect(attack(cave, "p1", 1200)).toBe("broke");
+    expect(attack(cave, "p1", 1300)).toBe("broke"); // 2º bloco, 200 ms depois
     expect(getCell(cave.map, 2, 2)).toBe(".");
   });
 
   it("@spec:AC-071 encostar quebra no máximo um bloco a cada 400 ms", () => {
     const { cave } = facingWallColumn();
-    expect(move(cave, "p1", "up", 1000)).toBe("punched"); // quebra (2,2)
-    expect(move(cave, "p1", "up", 1100)).toBe("moved"); // entra em (2,2)
-    expect(move(cave, "p1", "up", 1300)).toBe("too-soon"); // 300 ms < 400 ms
+    expect(move(cave, "p1", "up", 1000)).toBe("punched"); // racha (2,2)
+    expect(move(cave, "p1", "up", 1100)).toBe("too-soon"); // 100 ms < 200 ms
+    expect(move(cave, "p1", "up", 1200)).toBe("punched"); // quebra (2,2): 1º bloco
+    expect(move(cave, "p1", "up", 1300)).toBe("moved"); // entra em (2,2)
+    expect(move(cave, "p1", "up", 1400)).toBe("punched"); // racha (2,1)
+    expect(move(cave, "p1", "up", 1500)).toBe("too-soon");
     expect(getCell(cave.map, 2, 1)).toBe("#");
-    expect(move(cave, "p1", "up", 1400)).toBe("punched");
+    expect(move(cave, "p1", "up", 1600)).toBe("punched"); // 2º bloco, 400 ms depois
     expect(getCell(cave.map, 2, 1)).toBe(".");
   });
 

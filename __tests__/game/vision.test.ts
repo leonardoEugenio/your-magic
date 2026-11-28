@@ -37,6 +37,7 @@ function makeCave(fill: CellChar, players: CavePlayer[]): Cave {
     map: { width: WIDTH, height: HEIGHT, cells, flags: { vermelho: { x: 5, y: 20 }, azul: { x: 54, y: 20 } } },
     players: new Map(players.map((p) => [p.id, p])),
     projectiles: [],
+    wallDamage: new Map(),
   };
 }
 

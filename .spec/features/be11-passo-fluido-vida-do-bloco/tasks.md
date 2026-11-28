@@ -19,11 +19,12 @@
 ## T-046 — Parede com 2 de vida; soco volta a 100 ms [pendente]
 
 - Refs: US-036, AC-114, AC-115, AC-116, AC-117, AC-016, AC-037, AC-065, AC-070, AC-071, AC-072
-- Arquivos: app/types/cave.ts, app/game/cave.ts, app/game/area.ts, app/lib/weapon-fields.ts, app/services/weapon-generator.ts, __tests__/game/cave-wall-health.test.ts, __tests__/game/cave-punch-pace.test.ts, __tests__/game/cave-attack.test.ts, __tests__/game/cave-auto-hit.test.ts, __tests__/game/cave-area.test.ts, __tests__/game/cave-projectile.test.ts
+- Arquivos: app/types/cave.ts, app/game/cave.ts, app/game/area.ts, app/game/melee.ts, app/services/cave-session.ts, app/lib/weapon-fields.ts, app/services/weapon-generator.ts, __tests__/game/cave-wall-health.test.ts, __tests__/game/cave-punch-pace.test.ts, __tests__/game/cave-attack.test.ts, __tests__/game/cave-auto-hit.test.ts, __tests__/game/cave-area.test.ts, __tests__/game/cave-projectile.test.ts, __tests__/game/cave-forge.test.ts, __tests__/game/vision.test.ts, __tests__/services/cave-socket.test.ts, __tests__/services/forge-socket.test.ts, __tests__/services/projectile-socket.test.ts, test-utils/cave-fixture.ts
 - Esforço: medio
 - Notas: `Cave.wallDamage` guarda o dano já levado por índice de célula.
   `breakArea` tira o dano da arma (mínimo 1) de cada parede atingida e só
-  quebra e dá ponto quando a vida chega a 0. Ajusta os testes antigos que
+  quebra e dá ponto quando a vida chega a 0. Golpe que só racha devolve
+  `"cracked"`. Ajusta os testes antigos que
   assumiam "um golpe = um bloco".
 
 ## T-047 — Parede rachada na view e na tela [pendente]

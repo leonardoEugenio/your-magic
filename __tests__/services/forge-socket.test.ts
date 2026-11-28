@@ -119,9 +119,9 @@ describe("forja no servidor", () => {
     await startServer(ai);
     const merlin = await redPlayer("merlin");
     // Semente 42: 12 paredes seguidas acima do vermelho. Andar contra a parede
-    // quebra (golpe automático) e o passo seguinte anda até ela.
-    // 15 passos para cima = 8 paredes quebradas (a 1ª e depois uma a cada 2 passos).
-    for (let i = 0; i < 15; i++) sendMessage(merlin, { type: "move", direction: "up" });
+    // bate (golpe automático): dois golpes quebram (vida 2) e o passo seguinte
+    // anda até ela. 24 passos para cima = 8 paredes quebradas (uma a cada 3).
+    for (let i = 0; i < 24; i++) sendMessage(merlin, { type: "move", direction: "up" });
     await merlin.viewWhere((view) => view.points === 8);
     for (let i = 0; i < 8; i++) {
       sendMessage(merlin, { type: "forgeWeapon", prompt: `lança ${i}` });

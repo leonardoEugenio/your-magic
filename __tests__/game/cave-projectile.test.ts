@@ -4,13 +4,14 @@ import { buildView } from "@/app/game/vision";
 import { normalizeWeapon } from "@/app/game/weapon";
 import { punchValues } from "@/app/lib/weapon-schema";
 import type { Weapon } from "@/app/types/weapon";
-import { getCell, setCell, setup } from "@/test-utils/cave-fixture";
+import { getCell, setCell, setCrackedWall, setup } from "@/test-utils/cave-fixture";
 
 export function rangedWeapon(overrides: Record<string, unknown> = {}): Weapon {
   const weapon = normalizeWeapon({
     ...punchValues(),
     name: "Arco",
     weapon_type: "projetil",
+    damage: 2, // quebra a parede num tiro só (vida 2, be11)
     max_range: 5,
     projectile_speed: 10,
     ammo_capacity: 6,
@@ -102,6 +103,7 @@ describe("projéteis", () => {
   it("@spec:AC-077 soco e corpo a corpo não soltam projétil nem gastam munição", () => {
     const { cave, p1 } = corridor(7);
     selectSlot(cave, "p1", 0);
+    setCrackedWall(cave, 7, 3);
     expect(attack(cave, "p1", 1000)).toBe("broke");
     expect(cave.projectiles).toHaveLength(0);
     expect(p1.slots[1]?.ammo).toBe(6);

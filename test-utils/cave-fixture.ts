@@ -1,5 +1,5 @@
 import { createCave, spawnPlayer } from "@/app/game/cave";
-import type { CaveMap, CellChar } from "@/app/types/cave";
+import { type Cave, type CaveMap, type CellChar, WALL_HEALTH } from "@/app/types/cave";
 
 // Mapa pequeno montado à mão (sem depender do gerador): borda de rocha, miolo de
 // parede e bases 5×5 em volta de (4,4) (vermelha) e (14,4) (azul).
@@ -27,6 +27,12 @@ function buildMap(): CaveMap {
 
 export function setCell(map: CaveMap, x: number, y: number, c: CellChar) {
   map.cells[y * map.width + x] = c;
+}
+
+// Parede já rachada: falta um golpe de dano 1 para quebrar (be11).
+export function setCrackedWall(cave: Cave, x: number, y: number) {
+  setCell(cave.map, x, y, "#");
+  cave.wallDamage.set(y * cave.map.width + x, WALL_HEALTH - 1);
 }
 
 export const getCell = (map: CaveMap, x: number, y: number) => map.cells[y * map.width + x];

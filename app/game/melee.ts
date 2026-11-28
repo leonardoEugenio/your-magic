@@ -9,7 +9,7 @@ export const AUTO_HIT_COOLDOWN_FACTOR = 2;
 
 export type AutoHitResult = "punched" | "too-soon" | "no-melee";
 
-// Andar contra uma parede com uma arma corpo a corpo pronta quebra a parede
+// Andar contra uma parede com uma arma corpo a corpo pronta bate na parede
 // (e a área do impacto ou da explosão da arma, be08). Espaço vazio, arma em
 // construção ou à distância não fazem nada aqui.
 export function autoHit(cave: Cave, player: CavePlayer, target: Position, now: number): AutoHitResult {
@@ -23,11 +23,15 @@ export function autoHit(cave: Cave, player: CavePlayer, target: Position, now: n
   return "punched";
 }
 
+// "broke": alguma parede quebrou · "cracked": bateu em parede, que só rachou ·
+// "swung": golpe no ar (ou só a explosão, sem quebrar nada).
+export type StrikeResult = "broke" | "cracked" | "swung";
+
 // Golpe corpo a corpo na hora (Espaço). Segue até o alcance e para na primeira
-// célula que não é caminho. Parede atingida quebra com a área do impacto.
+// célula que não é caminho. Parede atingida leva o dano com a área do impacto.
 // Rocha, bandeira, borda ou o fim do alcance só disparam a explosão (se houver)
-// na última célula livre. Devolve true se alguma parede quebrou.
-export function strike(cave: Cave, player: CavePlayer, weapon: Weapon): boolean {
+// na última célula livre.
+export function strike(cave: Cave, player: CavePlayer, weapon: Weapon): StrikeResult {
   let lastFree = player.position;
   for (let distance = 1; distance <= weapon.max_range; distance++) {
     const position = stepFrom(player.position, player.facing, distance);
@@ -36,8 +40,8 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon): boolean 
       lastFree = position;
       continue;
     }
-    if (cell === "#") return breakArea(cave, player, position, player.facing, weapon, true) > 0;
+    if (cell === "#") return breakArea(cave, player, position, player.facing, weapon, true) > 0 ? "broke" : "cracked";
     break;
   }
-  return breakArea(cave, player, lastFree, player.facing, weapon, false) > 0;
+  return breakArea(cave, player, lastFree, player.facing, weapon, false) > 0 ? "broke" : "swung";
 }

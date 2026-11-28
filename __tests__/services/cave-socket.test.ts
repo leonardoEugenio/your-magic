@@ -54,10 +54,12 @@ function walk(client: Client, ...directions: Direction[]) {
   directions.forEach((direction) => send(client, { type: "move", direction }));
 }
 
-// Vira para cima e cava `count` paredes, andando um passo entre os socos.
+// Vira para cima e cava `count` paredes, andando um passo entre elas. Cada
+// parede leva dois socos (vida 2, be11); o primeiro passo já racha a primeira.
 function digUp(client: Client, count: number) {
   walk(client, "up");
   for (let i = 0; i < count; i++) {
+    send(client, { type: "attack" });
     send(client, { type: "attack" });
     walk(client, "up");
   }

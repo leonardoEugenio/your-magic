@@ -4,18 +4,19 @@ import { buildView } from "@/app/game/vision";
 import { normalizeWeapon } from "@/app/game/weapon";
 import { punchValues } from "@/app/lib/weapon-schema";
 import type { Weapon } from "@/app/types/weapon";
-import { getCell, setCell, setup } from "@/test-utils/cave-fixture";
+import { getCell, setCell, setCrackedWall, setup } from "@/test-utils/cave-fixture";
 
 function weapon(overrides: Record<string, unknown> = {}): Weapon {
-  return { ...normalizeWeapon({ ...punchValues(), name: "Espada de fogo" }), price: 4, ...overrides } as Weapon;
+  return { ...normalizeWeapon({ ...punchValues(), name: "Espada de fogo", damage: 2 }), price: 4, ...overrides } as Weapon;
 }
 
-// Jogador em (4,2), virado para a direita, com parede em (5,2).
+// Jogador em (4,2), virado para a direita, com parede rachada em (5,2):
+// o próximo soco quebra.
 function facingWall() {
   const ctx = setup();
   ctx.p1.position = { x: 4, y: 2 };
   ctx.p1.facing = "right";
-  setCell(ctx.cave.map, 5, 2, "#");
+  setCrackedWall(ctx.cave, 5, 2);
   return ctx;
 }
 

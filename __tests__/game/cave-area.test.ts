@@ -5,8 +5,9 @@ import { punchValues } from "@/app/lib/weapon-schema";
 import type { Weapon } from "@/app/types/weapon";
 import { getCell, setCell, setup } from "@/test-utils/cave-fixture";
 
+// Dano 2: cada parede atingida quebra num golpe só (vida 2, be11).
 function weapon(overrides: Record<string, unknown>): Weapon {
-  return { ...normalizeWeapon({ ...punchValues(), name: "Teste", ...overrides }), price: 1 } as Weapon;
+  return { ...normalizeWeapon({ ...punchValues(), name: "Teste", damage: 2, ...overrides }), price: 1 } as Weapon;
 }
 
 // Jogador em (6,3) virado para a direita, parede logo à frente (7,3) ou, com

@@ -1,6 +1,6 @@
 import { gainMatter } from "@/app/game/forge";
 import { STEP, cellAt } from "@/app/game/grid";
-import type { Cave, CavePlayer, Direction, Position } from "@/app/types/cave";
+import { type Cave, type CavePlayer, type Direction, type Position, WALL_HEALTH } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
 
 type Shape = Weapon["explosion_shape"];
@@ -24,11 +24,17 @@ export function areaCells(center: Position, radius: number, shape: Shape, direct
   return cells;
 }
 
-// Quebra as paredes atingidas por um golpe ou projétil que parou em `hit`:
-// a parede atingida (se `hitWall`), o quadrado do raio de impacto em volta
-// dela e a área da explosão (se ligada). Rocha, bandeira e caminho não mudam.
-// Cada parede quebrada dá 1 ponto de matéria a `owner` (se ele ainda estiver
-// na caverna). Devolve quantas paredes quebraram.
+// Dano de um golpe numa parede: o dano da arma, inteiro e no mínimo 1.
+export function wallDamageOf(weapon: Weapon): number {
+  return Math.max(1, Math.floor(weapon.damage));
+}
+
+// Golpe ou projétil que parou em `hit` tira o dano da arma das paredes
+// atingidas: a parede atingida (se `hitWall`), o quadrado do raio de impacto
+// em volta dela e a área da explosão (se ligada). Cada parede conta uma vez,
+// mesmo coberta por mais de uma área. Rocha, bandeira e caminho não mudam.
+// A parede que chega a WALL_HEALTH de dano quebra e dá 1 ponto de matéria a
+// `owner` (se ele ainda estiver na caverna). Devolve quantas paredes quebraram.
 export function breakArea(
   cave: Cave,
   owner: CavePlayer | undefined,
@@ -45,10 +51,21 @@ export function breakArea(
     targets.push(...areaCells(hit, Math.round(weapon.explosion_radius), weapon.explosion_shape, direction));
   }
 
-  let broken = 0;
+  const damage = wallDamageOf(weapon);
+  const hitCells = new Set<number>();
   for (const { x, y } of targets) {
-    if (cellAt(cave.map, x, y) !== "#") continue;
-    cave.map.cells[y * cave.map.width + x] = ".";
+    if (cellAt(cave.map, x, y) === "#") hitCells.add(y * cave.map.width + x);
+  }
+
+  let broken = 0;
+  for (const index of hitCells) {
+    const taken = (cave.wallDamage.get(index) ?? 0) + damage;
+    if (taken < WALL_HEALTH) {
+      cave.wallDamage.set(index, taken);
+      continue;
+    }
+    cave.wallDamage.delete(index);
+    cave.map.cells[index] = ".";
     broken += 1;
     if (owner) gainMatter(owner);
   }
