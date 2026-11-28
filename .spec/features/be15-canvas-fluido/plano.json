@@ -1,0 +1,166 @@
+{
+  "runId": "your-magicc-be15-canvas-fluido-mx0rqc63",
+  "feature": "be15-canvas-fluido",
+  "agent": "claude",
+  "modo": "sequencial",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-28 18:53",
+  "branchTrabalho": "spec/be15-canvas-fluido",
+  "baseDir": ".spec/features/be15-canvas-fluido",
+  "specDir": ".spec",
+  "repoName": "your-magicc",
+  "logsDir": "../onp-worktrees/your-magicc-be15-canvas-fluido-logs",
+  "ondas": [],
+  "faixas": [],
+  "sequenciais": [
+    {
+      "id": "T-058",
+      "titulo": "Teclas seguradas não se perdem ao redesenhar",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "low",
+      "arquivos": [
+        "app/hooks/use-move-keys.ts",
+        "__tests__/hooks/use-move-keys.test.tsx"
+      ],
+      "refs": [
+        "US-048",
+        "AC-157"
+      ]
+    },
+    {
+      "id": "T-059",
+      "titulo": "Mira vai ao servidor e chega aos outros, sem mudar mecânica",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/game/cave.ts",
+        "app/game/vision.ts",
+        "app/types/cave.ts",
+        "app/lib/room-messages.ts",
+        "app/services/cave-session.ts",
+        "app/services/room-socket.ts",
+        "app/hooks/use-room.ts",
+        "__tests__/game/cave-aim.test.ts",
+        "__tests__/services/aim-socket.test.ts",
+        "__tests__/hooks/use-room-aim.test.tsx"
+      ],
+      "refs": [
+        "US-049",
+        "US-050",
+        "AC-163",
+        "AC-164",
+        "AC-165",
+        "AC-166"
+      ]
+    },
+    {
+      "id": "T-060",
+      "titulo": "Rosto do boneco segue a mira",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "low",
+      "arquivos": [
+        "app/components/cave/player-sprite.tsx",
+        "__tests__/components/player-sprite-aim.test.tsx"
+      ],
+      "refs": [
+        "US-049",
+        "AC-162"
+      ]
+    },
+    {
+      "id": "T-061",
+      "titulo": "Arte dos blocos em dados puros para o canvas",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "high",
+      "arquivos": [
+        "app/lib/cave-paint.ts",
+        "__tests__/lib/cave-paint.test.ts"
+      ],
+      "refs": [
+        "US-047",
+        "AC-153"
+      ]
+    },
+    {
+      "id": "T-062",
+      "titulo": "Movimento em velocidade constante",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/lib/smooth-motion.ts",
+        "__tests__/lib/smooth-motion.test.ts"
+      ],
+      "refs": [
+        "US-048",
+        "AC-158",
+        "AC-159",
+        "AC-161"
+      ]
+    },
+    {
+      "id": "T-063",
+      "titulo": "Imagem do mapa com repintura só do que mudou",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/lib/cave-bitmap.ts",
+        "__tests__/lib/cave-bitmap.test.ts"
+      ],
+      "refs": [
+        "US-047",
+        "AC-154"
+      ]
+    },
+    {
+      "id": "T-064",
+      "titulo": "Caverna desenhada em canvas com laço de quadros",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "high",
+      "arquivos": [
+        "app/hooks/use-cave-renderer.ts",
+        "app/components/cave/cave-canvas.tsx",
+        "app/components/cave/cave-world.tsx",
+        "app/components/cave/cave-view.tsx",
+        "app/components/cave/cave-light-layer.tsx",
+        "app/components/cave/known-tile.tsx",
+        "app/components/cave/cave-tile.tsx",
+        "app/hooks/use-cave-motion.ts",
+        "__tests__/features/be15-canvas.test.tsx",
+        "app/tests/be15-fluidez.spec.ts"
+      ],
+      "refs": [
+        "US-047",
+        "US-048",
+        "AC-152",
+        "AC-155",
+        "AC-156",
+        "AC-160"
+      ]
+    },
+    {
+      "id": "T-065",
+      "titulo": "Testes antigos que olhavam o SVG dos blocos passam a olhar o canvas",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "high",
+      "arquivos": [
+        "__tests__/components/cave-tile.test.tsx",
+        "__tests__/components/cave-flag-c4.test.tsx",
+        "__tests__/features/be13-desempenho.test.tsx",
+        "__tests__/features/be13-sombra.test.tsx",
+        "app/tests/interface-visao.spec.ts",
+        "app/tests/caverna.spec.ts",
+        "app/tests/be13-camera.spec.ts",
+        "app/tests/animacoes-caverna.spec.ts"
+      ],
+      "refs": [
+        "US-047",
+        "AC-153",
+        "AC-152"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}
