@@ -1,3 +1,4 @@
+import { isBreakable } from "@/app/game/blocks";
 import { breakArea } from "@/app/game/area";
 import { cellAt, directionForAngle } from "@/app/game/grid";
 import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
@@ -32,7 +33,7 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
   const cell = cellAt(cave.map, cellPosition.x, cellPosition.y);
   projectile.remaining = Math.max(0, projectile.remaining - distance);
 
-  if (cell === "#") {
+  if (isBreakable(cell)) {
     breakArea(cave, owner, cellPosition, projectile.direction, projectile.weapon, true);
     return false;
   }

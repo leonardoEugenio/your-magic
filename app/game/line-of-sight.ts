@@ -1,7 +1,7 @@
+import { blocksSight } from "@/app/game/blocks";
 import type { Cave, CellChar, Position, ViewChar } from "@/app/types/cave";
 
 const HIDDEN: ViewChar = " ";
-const blocksSight = (cell: CellChar): boolean => cell === "#" || cell === "X";
 
 function cellAt(cave: Cave, x: number, y: number): CellChar | null {
   const { width, height, cells } = cave.map;

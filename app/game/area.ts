@@ -1,6 +1,7 @@
 import { gainMatter } from "@/app/game/forge";
 import { STEP, cellAt } from "@/app/game/grid";
-import { type Cave, type CavePlayer, type Direction, type Position, WALL_HEALTH } from "@/app/types/cave";
+import { isBreakable, wallHealthAt } from "@/app/game/blocks";
+import type { Cave, CavePlayer, Direction, Position } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
 
 type Shape = Weapon["explosion_shape"];
@@ -55,7 +56,7 @@ export function breakArea(
 
 // Tira o dano da arma das paredes em `cells` (cada parede conta uma vez,
 // mesmo repetida). Rocha, bandeira e caminho não mudam. A parede que chega a
-// WALL_HEALTH de dano quebra e dá 1 ponto de matéria a `owner` (se ele ainda
+// vida do bloco (wallHealthAt: 2 na base, 5 no meio, be19) quebra e dá 1 ponto de matéria a `owner` (se ele ainda
 // estiver na caverna), até `matterCap` pontos no golpe (be17, Picareta).
 // Devolve quantas paredes quebraram.
 export function damageWalls(
@@ -68,13 +69,13 @@ export function damageWalls(
   const damage = wallDamageOf(weapon);
   const hitCells = new Set<number>();
   for (const { x, y } of cells) {
-    if (cellAt(cave.map, x, y) === "#") hitCells.add(y * cave.map.width + x);
+    if (isBreakable(cellAt(cave.map, x, y))) hitCells.add(y * cave.map.width + x);
   }
 
   let broken = 0;
   for (const index of hitCells) {
     const taken = (cave.wallDamage.get(index) ?? 0) + damage;
-    if (taken < WALL_HEALTH) {
+    if (taken < wallHealthAt(cave.map, index % cave.map.width, Math.floor(index / cave.map.width))) {
       cave.wallDamage.set(index, taken);
       continue;
     }

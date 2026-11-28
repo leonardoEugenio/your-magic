@@ -23,8 +23,8 @@
     line-of-sight.ts) passa a usar isBreakable / blocksSight.
 -->
 
-## T-081 — Contrato: blocos novos, mapa 160 × 60 e Picareta com dano 3 [pendente]
-- Refs: US-064, AC-210, AC-212, AC-224
+## T-081 — Contrato: blocos novos, mapa 160 × 60 e Picareta com dano 3 [concluida]
+- Refs: US-064, AC-212
 - Arquivos: app/types/cave.ts, app/game/blocks.ts, app/game/area.ts, app/game/melee.ts, app/game/cave.ts, app/game/projectile.ts, app/game/line-of-sight.ts, app/game/shop.ts, .spec/features/be02-mapa-caverna/spec.md, __tests__/game/map.test.ts, __tests__/game/be19-blocos.test.ts
 - Esforço: medio
 - Notas: cria o contrato acima. `damageWalls` passa a ler a vida de
@@ -42,9 +42,11 @@
 - Notas: depois de T-081. Ordem: borda → zonas (coluna 51 a 108 vira "D") →
   bases → bolsões (8–16 células a até 20 da bandeira, 2–6 no resto) →
   minério (0,5% das paredes na base, 2% no meio) → mineradora (colunas 61 a
-  98, com um caminho vizinho cavado) → 4 minas a até 3 células dela.
-  `generateMap` devolve também a posição da mineradora (CaveMap ou retorno à
-  parte, conforme o contrato). Mesma semente = mesmo mapa.
+  98, com um caminho vizinho de pelo menos 2 células cavado, para não
+  quebrar o AC-011 da be02) → 4 minas a até 3 células dela.
+  `generateMap` grava a posição em `CaveMap.miner`; `createCave` (cave.ts,
+  fora desta faixa) já recebe o mapa, então a T-083 cria `cave.miner` a
+  partir dele. Mesma semente = mesmo mapa.
 
 ## T-083 — Regras: minério, mineradora e mina [pendente]
 - Refs: US-064, US-065, US-066, US-067, AC-212, AC-216, AC-220, AC-221, AC-225
@@ -53,7 +55,7 @@
 - Notas: depois de T-081. Quebrar "i" dá 1 de industrial e nenhuma matéria.
   `collectMiner(cave, player, now)` em miner.ts: 1 a cada 10 s desde
   `since`, no máximo 5; o jogador vizinho (4 direções) leva tudo e `since`
-  vira `now`; chamada no `move`. Quebrar "m" chama `explodeMine` em
+  vira `now`; chamada no `move`. `createCave` preenche `cave.miner = { position: map.miner, since: 0 }` quando o mapa tiver mineradora; o relógio começa no primeiro `collectMiner` (since 0 = agora). Quebrar "m" chama `explodeMine` em
   landmine.ts: raio 2, dano 100 em todos (sem atacante), quebra paredes no
   raio sem dar matéria e registra a explosão (reaproveita o contador de
   explosões do charge.ts). Mineradora não quebra (isBreakable falso).

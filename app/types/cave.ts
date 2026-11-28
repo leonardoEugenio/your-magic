@@ -2,7 +2,8 @@ import { punchValues } from "@/app/lib/weapon-schema";
 import type { Team } from "@/app/types/room";
 import type { SlotView, Weapon, WeaponSlot, WeaponType } from "@/app/types/weapon";
 
-export const MAP_WIDTH = 100;
+// be19: 50 colunas roxas de cada lado + 58 de terra de ninguém no meio.
+export const MAP_WIDTH = 160;
 export const MAP_HEIGHT = 60;
 export const VIEW_WIDTH = 21;
 export const VIEW_HEIGHT = 19;
@@ -14,12 +15,18 @@ export const VISION_RADIUS = 9;
 // Vida de cada parede: cada golpe tira o dano da arma (no mínimo 1). O soco
 // (dano 1) quebra em dois golpes — é isso que dá o ritmo de cavar.
 export const WALL_HEALTH = 2;
+// Vida do bloco escuro da terra de ninguém (be19): 5 socos ou 2 golpes de Picareta.
+export const DARK_WALL_HEALTH = 5;
+// Colunas de cada lado que são da base (parede roxa); o meio é terra de ninguém (be19).
+export const ZONE_COLUMNS = 50;
 // Vida de cada jogador (be15). Chegou a 0, renasce na base com a vida cheia.
 export const MAX_HEALTH = 100;
 
-// Um caractere por célula: "#" parede · "." caminho · "X" rocha da borda ·
-// "r" bandeira vermelha · "b" bandeira azul · " " escondida (só na view).
-export type CellChar = "#" | "." | "X" | "r" | "b";
+// Um caractere por célula: "#" parede roxa · "D" bloco escuro · "i" minério
+// industrial · "M" mineradora · "m" mina terrestre (a view mostra como "D") ·
+// "." caminho · "X" rocha da borda · "r" bandeira vermelha · "b" bandeira
+// azul · " " escondida (só na view).
+export type CellChar = "#" | "D" | "i" | "M" | "m" | "." | "X" | "r" | "b";
 export type ViewChar = CellChar | " ";
 
 export const DIRECTIONS = ["up", "down", "left", "right"] as const;
@@ -41,7 +48,12 @@ export type CaveMap = {
   height: number;
   cells: CellChar[];
   flags: Record<Team, Position>;
+  // Onde está a mineradora da terra de ninguém (be19); ausente = sem mineradora.
+  miner?: Position;
 };
+
+// A mineradora (be19) junta 1 de material industrial a cada intervalo desde `since`.
+export type Miner = { position: Position; since: number };
 
 export type CavePlayer = {
   id: string;
@@ -53,6 +65,8 @@ export type CavePlayer = {
   // Posição contínua do centro, em células (movimento livre).
   exact: { x: number; y: number };
   points: number;
+  // Saldo de material industrial (be19): fica ao morrer e ao trocar de time.
+  industrial: number;
   facing: Direction;
   // Ângulo atual da mira em graus (zero à direita, sentido horário).
   aimAngle: number;
@@ -122,6 +136,8 @@ export type Cave = {
   // Dano já levado pelas paredes de pé, por índice da célula (y * largura + x).
   wallDamage: Map<number, number>;
   explosions: Explosion[];
+  // Mineradora da terra de ninguém (be19), se o mapa tiver uma.
+  miner?: Miner;
 };
 
 // Projétil que o jogador enxerga, em coordenadas da view.
@@ -177,6 +193,8 @@ export type PlayerView = {
   slotDetails: (SlotView | null)[];
   selectedSlot: number;
   points: number;
+  // Saldo de material industrial do jogador (be19).
+  industrial?: number;
   team: Team;
   arrowAngle: number;
   aimAngle?: number;
