@@ -4,7 +4,7 @@ import { buildView } from "@/app/game/vision";
 import { setup } from "@/test-utils/cave-fixture";
 
 describe("be17 — o próprio tiro nunca some na sombra", () => {
-  it("@spec:AC-206 quem atirou vê a própria bala numa célula escondida; outro jogador no mesmo lugar, não", () => {
+  it("@spec:AC-210 quem atirou vê a própria bala numa célula escondida; outro jogador no mesmo lugar, não", () => {
     const { cave, p1 } = setup();
     // Base vermelha aberta de x 2 a 6; a parede em x = 7 esconde o que vem depois.
     p1.position = { x: 4, y: 4 };

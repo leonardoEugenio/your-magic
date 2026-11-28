@@ -107,8 +107,8 @@
   mandava view nova (o C4 só aparecia na próxima ação); `attack` da sessão
   passa a contar "planted" como mudança visível.
 
-## T-081 — O próprio tiro nunca some na sombra [pendente]
-- Refs: US-056, AC-206
+## T-081 — O próprio tiro nunca some na sombra [concluida]
+- Refs: US-056, AC-210
 - Arquivos: app/game/vision.ts, __tests__/game/be17-tiro-proprio.test.ts
 - Esforço: baixo
 - Notas: em `buildView`, o projétil do próprio jogador entra na view sempre

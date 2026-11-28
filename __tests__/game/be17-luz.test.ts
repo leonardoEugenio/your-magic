@@ -86,7 +86,7 @@ describe("be17 — luz do tiro e da explosão na view", () => {
     for (let y = 1; y <= 7; y++) setCell(cave.map, 5, y, "#"); // parede inteira entre o observador e a bala
     enemyAt(cave, 11);
     // A bala é de um aliado do outro lado da parede: o próprio tiro do
-    // observador sempre aparece para ele (AC-206), então não serve aqui.
+    // observador sempre aparece para ele (AC-210), então não serve aqui.
     const shooter = spawnPlayer(cave, "p3", "aliado", "vermelho");
     shooter.position = { x: 8, y: 6 };
     shooter.exact = { x: 8, y: 6 };

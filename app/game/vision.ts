@@ -91,7 +91,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
   }
 
   // Projéteis em células que o jogador enxerga. O próprio tiro nunca some na
-  // sombra (be17, AC-206): quem atirou vê a bala sempre que ela está na tela.
+  // sombra (be17, AC-210): quem atirou vê a bala sempre que ela está na tela.
   const projectiles: VisibleProjectile[] = [];
   for (const projectile of cave.projectiles) {
     const x = projectile.position.x - originX;
