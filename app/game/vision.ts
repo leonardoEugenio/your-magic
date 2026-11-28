@@ -21,9 +21,7 @@ function cellAt(cave: Cave, x: number, y: number): CellChar | null {
   return cells[y * width + x];
 }
 
-function blocksSight(cell: CellChar): boolean {
-  return cell === "#" || cell === "X";
-}
+const blocksSight = (cell: CellChar): boolean => cell === "#" || cell === "X";
 
 // Células da linha reta (Bresenham) de `from` até `to`, incluindo as duas pontas.
 function lineBetween(from: Position, to: Position): Position[] {
@@ -50,11 +48,8 @@ function lineBetween(from: Position, to: Position): Position[] {
   }
 }
 
-function withinRadius(from: Position, to: Position): boolean {
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  return dx * dx + dy * dy <= VISION_RADIUS * VISION_RADIUS;
-}
+const withinRadius = (from: Position, to: Position): boolean =>
+  (to.x - from.x) ** 2 + (to.y - from.y) ** 2 <= VISION_RADIUS * VISION_RADIUS;
 
 // Uma célula é visível se está dentro do raio de visão e nenhuma célula
 // intermediária da linha reta bloqueia a vista. A própria célula alvo pode ser
@@ -98,8 +93,7 @@ function spriteOf(player: CavePlayer): SpriteState {
     steps: player.steps,
     punches: player.punches,
     forges: player.forges,
-    health: player.health,
-    dashes: player.dashes,
+    health: player.health, dashes: player.dashes,
   };
 }
 
@@ -150,15 +144,12 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     if (x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT && rows[y][x] === "#") cracks.push({ x, y });
   }
 
-  // C4 plantados em células que o jogador enxerga.
-  const charges = cave.charges
-    .map(({ position }) => ({ x: position.x - originX, y: position.y - originY }))
-    .filter(({ x, y }) => x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT && rows[y][x] !== HIDDEN);
-
-  // Explosões recentes cujo centro o jogador enxerga.
+  const seen = ({ x, y }: Position) => x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT && rows[y][x] !== HIDDEN;
+  // C4 plantados e explosões recentes em células que o jogador enxerga.
+  const charges = cave.charges.map(({ position }) => ({ x: position.x - originX, y: position.y - originY })).filter(seen);
   const explosions = cave.explosions
     .map(({ id, position, radius }) => ({ id, x: position.x - originX, y: position.y - originY, radius }))
-    .filter(({ x, y }) => x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT && rows[y][x] !== HIDDEN);
+    .filter(seen);
 
   const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
   return {
