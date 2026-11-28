@@ -184,3 +184,7 @@ body {
 }
 .explosion-particle { opacity: 0; animation: explosion-particle 500ms ease-out both; box-shadow: 0 0 6px #f97316; }
 .explosion-smoke { opacity: 0; animation: explosion-smoke 600ms ease-out both; filter: blur(1px); }
+.explosion-rock { opacity: 0; animation: explosion-particle 700ms ease-out both; }
+
+/* Projétil (be17): desliza em linha reta entre uma view e a seguinte (TICK_MS = 50). */
+.projectile-slide { transition: left 50ms linear, top 50ms linear; }
