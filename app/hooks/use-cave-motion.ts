@@ -44,7 +44,7 @@ export function useCaveMotion(view: PlayerView) {
         const [x, y] = key.split("-").map(Number);
         return cellKey(x - dx, y - dy);
       });
-      setBreaking([...shifted, ...newlyBroken]);
+      setBreaking([...new Set([...shifted, ...newlyBroken])]);
     }
   }
 

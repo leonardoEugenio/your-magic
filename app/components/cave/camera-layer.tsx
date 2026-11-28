@@ -22,7 +22,8 @@ export function CameraLayer({ layerRef, view, username, breaking }: Props) {
   return (
     <div ref={layerRef} data-cave-camera className="pointer-events-none absolute left-0 top-0 h-full w-full will-change-transform">
       {breaking.map((key) => {
-        const [x, y] = key.split("-").map(Number);
+        // "x-y" na janela; x ou y podem ser negativos (ex.: "-1-1").
+        const [, x, y] = (/^(-?\d+)-(-?\d+)$/.exec(key) ?? []).map(Number);
         return <Debris key={`debris-${key}`} x={origin.x + x} y={origin.y + y} />;
       })}
       {(view.charges ?? []).map((charge) => (
