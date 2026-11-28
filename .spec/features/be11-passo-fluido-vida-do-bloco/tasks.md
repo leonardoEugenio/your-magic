@@ -30,7 +30,7 @@
 ## T-047 — Parede rachada na view e na tela [pendente]
 
 - Refs: US-036, AC-118, AC-119
-- Arquivos: app/types/cave.ts, app/game/vision.ts, app/components/cave/cave-tile.tsx, app/components/cave/cave-view.tsx, __tests__/game/vision.test.ts, __tests__/components/cave-tile.test.tsx
+- Arquivos: app/types/cave.ts, app/game/vision.ts, app/components/cave/cave-tile.tsx, app/components/cave/cave-view.tsx, __tests__/game/vision-cracks.test.ts, __tests__/components/cave-tile.test.tsx, __tests__/components/weapon-bar.test.tsx, __tests__/components/projectile-sprite.test.tsx
 - Esforço: baixo
 - Notas: `PlayerView.cracks` lista as paredes rachadas visíveis, em
   coordenadas da janela. `CaveTile` ganha `cracked` e desenha as rachaduras.

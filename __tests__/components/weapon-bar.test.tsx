@@ -41,6 +41,7 @@ function viewWith(slot2: SlotView | null): PlayerView {
     team: "vermelho",
     arrowAngle: 0,
     projectiles: [],
+    cracks: [],
   };
 }
 

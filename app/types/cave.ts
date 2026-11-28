@@ -117,4 +117,6 @@ export type PlayerView = {
   team: Team;
   arrowAngle: number;
   projectiles: VisibleProjectile[];
+  // Paredes visíveis que já levaram golpe e seguem de pé, em coordenadas da view.
+  cracks: Position[];
 };

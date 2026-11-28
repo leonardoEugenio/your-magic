@@ -1,5 +1,7 @@
 import { render } from "@testing-library/react";
 import { CaveTile } from "@/app/components/cave/cave-tile";
+import { CaveView } from "@/app/components/cave/cave-view";
+import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
 import { pebblesAt } from "@/app/lib/cave-art";
 
 // Primeira célula do mapa (varrendo) que tem pedrinhas / que não tem.
@@ -45,4 +47,41 @@ describe("tile da caverna", () => {
     const rock = render(<CaveTile kind="rock" x={7} y={7} />).container.querySelector('[data-part="stone"]')!;
     expect(luminance(rock.getAttribute("data-top")!)).toBeLessThan(luminance(wall.getAttribute("data-top")!));
   });
+
+  it("@spec:AC-119 parede rachada é desenhada com rachaduras escuras; a inteira não", () => {
+    const cracked = render(<CaveTile kind="wall" x={4} y={9} cracked />);
+    const cracks = cracked.container.querySelector('[data-part="cracks"]');
+    expect(cracks).toBeInTheDocument();
+    expect(cracks?.querySelector("rect")).toHaveAttribute("fill", "#1c1326");
+    // As rachaduras ficam por cima da pedra (desenhadas depois dela).
+    expect(cracked.container.querySelector("svg")?.lastElementChild).toBe(cracks);
+
+    const whole = render(<CaveTile kind="wall" x={4} y={9} />);
+    expect(whole.container.querySelector('[data-part="cracks"]')).not.toBeInTheDocument();
+  });
+
+  it("@spec:AC-119 a caverna desenha a rachadura na célula que a view marca", () => {
+    const rows = Array.from({ length: VIEW_HEIGHT }, () => "#".repeat(VIEW_WIDTH));
+    const view = { ...emptyView(), rows, cracks: [{ x: 3, y: 2 }] };
+    const { container } = render(<CaveView view={view} username="robin" />);
+    expect(container.querySelector('[data-x="3"][data-y="2"] [data-part="cracks"]')).toBeInTheDocument();
+    expect(container.querySelectorAll('[data-cell] [data-part="cracks"]')).toHaveLength(1);
+  });
 });
+
+function emptyView(): PlayerView {
+  return {
+    rows: [],
+    origin: { x: 0, y: 0 },
+    players: [],
+    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps: 0, punches: 0, forges: 0 },
+    slots: [],
+    slotDetails: [],
+    selectedSlot: 0,
+    points: 0,
+    team: "vermelho",
+    arrowAngle: 0,
+    projectiles: [],
+    cracks: [],
+  };
+}

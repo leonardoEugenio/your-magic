@@ -54,7 +54,9 @@ function knowledge(view: PlayerView, explored: Explored) {
 }
 
 // Desenho da célula (x, y) do mapa, com bordas e sombras que dependem dos vizinhos.
-function Tile({ at, known }: { at: Position; known: (x: number, y: number) => CellChar | undefined }) {
+type TileProps = { at: Position; known: (x: number, y: number) => CellChar | undefined; cracked?: boolean };
+
+function Tile({ at, known, cracked = false }: TileProps) {
   const kind = TILE_KIND[known(at.x, at.y) as CellChar];
   if (!kind) return null;
   const above = known(at.x, at.y - 1);
@@ -68,6 +70,7 @@ function Tile({ at, known }: { at: Position; known: (x: number, y: number) => Ce
       front={stone && below !== undefined && !isStone(below)}
       rim={stone && above !== undefined && !isStone(above)}
       shadow={!stone && isStone(above)}
+      cracked={cracked}
     />
   );
 }
@@ -75,6 +78,7 @@ function Tile({ at, known }: { at: Position; known: (x: number, y: number) => Ce
 export function CaveView({ view, username }: CaveViewProps) {
   const others = view.players.filter((visible) => visible.username !== username);
   const { gridRef, breaking } = useCaveMotion(view);
+  const cracked = new Set(view.cracks.map((crack) => `${crack.x}-${crack.y}`));
   const explored = useExplored(view);
   const { known, visibility } = knowledge(view, explored);
   const { origin } = view;
@@ -179,7 +183,7 @@ export function CaveView({ view, username }: CaveViewProps) {
                   data-breaking={isBreaking ? "true" : undefined}
                   className={`relative flex aspect-square items-center justify-center ${isBreaking ? "cell-breaking" : ""}`}
                 >
-                  {state !== "desconhecido" && <Tile at={at} known={known} />}
+                  {state !== "desconhecido" && <Tile at={at} known={known} cracked={cracked.has(`${x}-${y}`)} />}
                   {isBreaking && <WallDebris />}
                   {isSelf && <PlayerSprite sprite={view.self} self />}
                   {other && <PlayerSprite sprite={other} />}

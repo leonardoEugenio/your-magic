@@ -138,6 +138,14 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     projectiles.push({ x, y, direction: projectile.direction, weaponType: projectile.weaponType });
   }
 
+  // Paredes rachadas que o jogador enxerga.
+  const cracks: Position[] = [];
+  for (const index of cave.wallDamage.keys()) {
+    const x = (index % cave.map.width) - originX;
+    const y = Math.floor(index / cave.map.width) - originY;
+    if (x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT && rows[y][x] === "#") cracks.push({ x, y });
+  }
+
   const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
   return {
     rows,
@@ -151,5 +159,6 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     projectiles,
+    cracks,
   };
 }

@@ -5,6 +5,7 @@ import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
 function view(): PlayerView {
   return {
     rows: Array.from({ length: VIEW_HEIGHT }, () => ".".repeat(VIEW_WIDTH)),
+    origin: { x: 0, y: 0 },
     players: [],
     self: { username: "robin", team: "vermelho", facing: "right", weapon: "Arco", weaponType: "projetil", steps: 0, punches: 0, forges: 0 },
     slots: [],
@@ -14,6 +15,7 @@ function view(): PlayerView {
     team: "vermelho",
     arrowAngle: 0,
     projectiles: [{ x: 12, y: 7, direction: "right", weaponType: "projetil" }],
+    cracks: [],
   };
 }
 

@@ -39,9 +39,11 @@ type CaveTileProps = {
   rim?: boolean;
   // Chão com parede logo acima: sombra discreta da parede.
   shadow?: boolean;
+  // Parede que já levou golpe e segue de pé (be11): rachaduras por cima.
+  cracked?: boolean;
 };
 
-export function CaveTile({ kind, x, y, front = false, rim = false, shadow = false }: CaveTileProps) {
+export function CaveTile({ kind, x, y, front = false, rim = false, shadow = false, cracked = false }: CaveTileProps) {
   return (
     <svg
       data-tile={kind}
@@ -56,6 +58,7 @@ export function CaveTile({ kind, x, y, front = false, rim = false, shadow = fals
       ) : (
         <Stone x={x} y={y} front={front} rim={rim} palette={kind === "rock" ? ROCK : WALL} kind={kind} />
       )}
+      {cracked && kind === "wall" && <Cracks />}
     </svg>
   );
 }
@@ -129,6 +132,21 @@ function Stone({ x, y, front, rim, palette, kind }: StoneProps) {
           <rect x={0} y={15} width={16} height={1} fill={palette.frontShade} />
         </g>
       )}
+    </g>
+  );
+}
+
+// Rachadura em zigue-zague, pixel a pixel, do alto até embaixo da pedra.
+const CRACK_PIXELS: [number, number, number][] = [
+  [7, 1, 2], [8, 3, 1], [6, 4, 2], [7, 6, 1], [9, 7, 2], [10, 9, 1], [8, 10, 2], [7, 12, 2], [4, 5, 2], [3, 6, 1],
+];
+
+function Cracks() {
+  return (
+    <g data-part="cracks">
+      {CRACK_PIXELS.map(([cx, cy, w], i) => (
+        <rect key={i} x={cx} y={cy} width={w} height={1} fill={WALL.ink} />
+      ))}
     </g>
   );
 }
