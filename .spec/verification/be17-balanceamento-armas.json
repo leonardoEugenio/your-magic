@@ -1,11 +1,11 @@
 {
   "feature": "be17-balanceamento-armas",
-  "timestamp": "2026-11-28T20:56:45.536Z",
-  "gitRev": "7995ed5",
+  "timestamp": "2026-11-28T22:58:58.396Z",
+  "gitRev": "1d027a4",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 354,
+  "testsParsed": 292,
   "results": {
     "AC-185": {
       "status": "pass",
@@ -77,9 +77,29 @@
       "testName": "be17 — Pistola de rajada e Arco mais lento @spec:AC-198 recarga da Pistola (R) cobra a matéria, enche a carga e trava o disparo por 600 ms @spec:AC-198 recarga da Pistola (R) cobra a matéria, enche a carga e trava o disparo por 600 ms",
       "method": "jest-json"
     },
+    "AC-199": {
+      "status": "pass",
+      "testName": "be17 — segurar o mouse ataca sem parar @spec:AC-199 segurando o botão o ataque é pedido de novo e de novo; soltar para @spec:AC-199 segurando o botão o ataque é pedido de novo e de novo; soltar para",
+      "method": "jest-json"
+    },
     "AC-200": {
       "status": "pass",
       "testName": "be17 — Pistola de rajada e Arco mais lento @spec:AC-200 a flecha do Arco volta sozinha só aos 300 ms, cobrando 1 de matéria @spec:AC-200 a flecha do Arco volta sozinha só aos 300 ms, cobrando 1 de matéria",
+      "method": "jest-json"
+    },
+    "AC-201": {
+      "status": "pass",
+      "testName": "C4 empurra quem sobrevive @spec:AC-201 inimigo a 2 blocos fica com 20 de vida e vai parar a 5 blocos do C4 @spec:AC-201 inimigo a 2 blocos fica com 20 de vida e vai parar a 5 blocos do C4",
+      "method": "jest-json"
+    },
+    "AC-202": {
+      "status": "pass",
+      "testName": "C4 empurra quem sobrevive @spec:AC-202 quem acionou leva o dano da distância e é empurrado; o aliado só é empurrado, até a parede @spec:AC-202 quem acionou leva o dano da distância e é empurrado; o aliado só é empurrado, até a parede",
+      "method": "jest-json"
+    },
+    "AC-203": {
+      "status": "pass",
+      "testName": "C4 empurra quem sobrevive @spec:AC-203 dono em cima ou colado no C4 morre, renasce na base com armas e matéria e não é empurrado @spec:AC-203 dono em cima ou colado no C4 morre, renasce na base com armas e matéria e não é empurrado",
       "method": "jest-json"
     },
     "AC-204": {

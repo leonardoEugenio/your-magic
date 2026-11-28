@@ -51,11 +51,12 @@
   área (ASM-110) com `matterCap`. `autoHit` com `digArea` usa a mesma área
   (ASM-111).
 
-## T-075 — C4 empurra quem sobrevive [pendente]
+## T-075 — C4 empurra quem sobrevive [concluida]
 - Refs: US-062, AC-201, AC-202, AC-203
 - Arquivos: app/game/charge.ts, __tests__/game/be17-c4-empurrao.test.ts
 - Esforço: medio
-- Notas: em `detonate`, depois do dano, cada jogador no raio que não morreu
+- Notas: o dono também leva o dano da distância (ASM-118, pedido do usuário:
+  "a explosão deve dar dano em quem acionou"); aliados não. Em `detonate`, depois do dano, cada jogador no raio que não morreu
   (inimigo "hurt", dono e aliados "ally") é empurrado com `slide` 3 células na
   direção do centro até ele (`snapStep`); no centro, na direção da mira
   (ASM-115). Empurra do mais longe para o mais perto, para ninguém bloquear
@@ -87,11 +88,21 @@
   rastro mais longo; flecha também ganha brilho. Explosão: ≥ 40 partículas
   (fogo, fumaça, pedrinhas `data-kind="rock"`), tudo some em < 1 s.
 
-## T-079 — Segurar o mouse ataca sem parar [pendente]
+## T-079 — Segurar o mouse ataca sem parar [concluida]
 - Refs: US-060, AC-199
-- Arquivos: app/components/cave/cave-view.tsx, __tests__/components/be17-mouse-segurado.test.tsx
+- Arquivos: app/components/cave/cave-view.tsx, app/hooks/use-move-keys.ts, __tests__/components/be17-mouse-segurado.test.tsx
 - Esforço: baixo
 - Notas: mousedown (botão principal) no quadro do jogo começa a repetir
   `onAttack` com a mira atual (mesmo ritmo de repetição do Espaço); mouseup,
   mouseleave e blur da janela param (ASM-113). O clique simples continua
   atacando uma vez (sem ataque duplo no mousedown + click).
+
+## T-080 — Testes da loja no servidor com o movimento livre; C4 plantado aparece na hora [concluida]
+- Refs: US-062, AC-146
+- Arquivos: app/services/cave-session.ts, __tests__/services/shop-socket.test.ts
+- Esforço: baixo
+- Notas: os testes da loja mandavam `move` no formato antigo (`direction`),
+  recusado desde o movimento livre (be15); agora mandam `{ dx, dy, seq }` um
+  passo por vez até juntar a matéria. Bug achado no caminho: plantar o C4 não
+  mandava view nova (o C4 só aparecia na próxima ação); `attack` da sessão
+  passa a contar "planted" como mudança visível.
