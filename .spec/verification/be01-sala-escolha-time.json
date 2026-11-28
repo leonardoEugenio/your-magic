@@ -1,11 +1,11 @@
 {
   "feature": "be01-sala-escolha-time",
-  "timestamp": "2026-11-28T05:18:14.710Z",
-  "gitRev": "4253b01",
+  "timestamp": "2026-11-28T05:19:30.317Z",
+  "gitRev": "35ba995",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 13,
+  "testsParsed": 19,
   "results": {
     "AC-001": {
       "status": "pass",
@@ -14,12 +14,12 @@
     },
     "AC-002": {
       "status": "pass",
-      "testName": "regras da sala @spec:AC-002 username inválido é recusado (\"ab\") @spec:AC-002 username inválido é recusado (\"ab\")",
+      "testName": "servidor WebSocket da sala @spec:AC-002 recusa username inválido com a mensagem da tela @spec:AC-002 recusa username inválido com a mensagem da tela",
       "method": "jest-json"
     },
     "AC-003": {
       "status": "pass",
-      "testName": "regras da sala @spec:AC-003 username repetido é recusado sem diferenciar maiúsculas @spec:AC-003 username repetido é recusado sem diferenciar maiúsculas",
+      "testName": "servidor WebSocket da sala @spec:AC-003 recusa username repetido @spec:AC-003 recusa username repetido",
       "method": "jest-json"
     },
     "AC-004": {
@@ -29,7 +29,7 @@
     },
     "AC-005": {
       "status": "pass",
-      "testName": "regras da sala @spec:AC-005 time cheio não aceita mais jogadores @spec:AC-005 time cheio não aceita mais jogadores",
+      "testName": "servidor WebSocket da sala @spec:AC-005 avisa time cheio @spec:AC-005 avisa time cheio",
       "method": "jest-json"
     },
     "AC-006": {
@@ -37,9 +37,14 @@
       "testName": "regras da sala @spec:AC-006 jogador troca do Vermelho para o Azul @spec:AC-006 jogador troca do Vermelho para o Azul",
       "method": "jest-json"
     },
+    "AC-007": {
+      "status": "pass",
+      "testName": "servidor WebSocket da sala @spec:AC-007 transmite a escolha de time para os outros jogadores @spec:AC-007 transmite a escolha de time para os outros jogadores",
+      "method": "jest-json"
+    },
     "AC-008": {
       "status": "pass",
-      "testName": "regras da sala @spec:AC-008 jogador que sai libera a vaga e o username @spec:AC-008 jogador que sai libera a vaga e o username",
+      "testName": "servidor WebSocket da sala @spec:AC-008 conexão fechada remove o jogador para os demais @spec:AC-008 conexão fechada remove o jogador para os demais",
       "method": "jest-json"
     }
   },

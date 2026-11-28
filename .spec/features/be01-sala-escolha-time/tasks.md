@@ -18,8 +18,7 @@
   tipado (`{ ok: false, error: "USERNAME_INVALIDO" | "USERNAME_EM_USO" | "TIME_CHEIO" }`),
   sem exceções.
 
-## T-002 — Servidor WebSocket da sala [pendente]
-
+## T-002 — Servidor WebSocket da sala [concluida]
 - Refs: US-003, AC-002, AC-003, AC-005, AC-007, AC-008
 - Arquivos: server.ts, app/lib/room-messages.ts, app/services/room-socket.ts, __tests__/services/room-socket.test.ts, package.json
 - Esforço: alto

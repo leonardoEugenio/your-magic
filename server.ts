@@ -1,0 +1,30 @@
+import { createServer } from "node:http";
+import next from "next";
+import { WebSocketServer } from "ws";
+import { attachRoomSocket } from "./app/services/room-socket";
+
+const port = parseInt(process.env.PORT || "3000", 10);
+const dev = process.env.NODE_ENV !== "production";
+const ROOM_SOCKET_PATH = "/ws";
+
+async function main() {
+  const app = next({ dev, port });
+  const handleRequest = app.getRequestHandler();
+  await app.prepare();
+  const handleNextUpgrade = app.getUpgradeHandler();
+
+  const server = createServer((req, res) => handleRequest(req, res));
+  const wss = new WebSocketServer({ noServer: true });
+  attachRoomSocket(wss);
+
+  server.on("upgrade", (req, socket, head) => {
+    if (req.url !== ROOM_SOCKET_PATH) return handleNextUpgrade(req, socket, head);
+    wss.handleUpgrade(req, socket, head, (ws) => wss.emit("connection", ws, req));
+  });
+
+  server.listen(port, () => {
+    console.log(`> Your Magic em http://localhost:${port} (${dev ? "dev" : "produção"})`);
+  });
+}
+
+main();
