@@ -54,6 +54,15 @@ function walk(client: Client, ...directions: Direction[]) {
   directions.forEach((direction) => send(client, { type: "move", direction }));
 }
 
+// Vira para cima e cava `count` paredes, andando um passo entre os socos.
+function digUp(client: Client, count: number) {
+  walk(client, "up");
+  for (let i = 0; i < count; i++) {
+    send(client, { type: "attack" });
+    walk(client, "up");
+  }
+}
+
 // Espera o servidor processar a saída de um jogador (a sala avisa quem ficou).
 async function waitUntilGone(witness: Client, username: string) {
   for (;;) {
@@ -78,7 +87,7 @@ describe("sessão da caverna no servidor", () => {
     const merlin = await playerOnTeam("merlin", "vermelho");
     await merlin.viewWhere(() => true);
     // Soca 3 paredes para cima, andando entre os socos: 3 pontos de construção.
-    walk(merlin, "up", "up", "up", "up", "up");
+    digUp(merlin, 3);
     await merlin.viewWhere((view) => view.points === 3);
 
     send(merlin, { type: "chooseTeam", team: "azul" });
@@ -99,6 +108,7 @@ describe("sessão da caverna no servidor", () => {
     expect(before.rows[CENTER_ROW - 1][CENTER_COL - 1]).toBe("#");
 
     walk(merlin, "up");
+    send(merlin, { type: "attack" });
 
     const after = await morgana.viewWhere((view) => view.rows[CENTER_ROW - 1][CENTER_COL - 1] === ".");
     expect(after.rows[CENTER_ROW - 1][CENTER_COL - 1]).toBe(".");
@@ -128,7 +138,7 @@ describe("sessão da caverna no servidor", () => {
     await merlin.viewWhere((view) => view.players.length === 1);
 
     // Merlin cava um túnel reto para cima, deixando Morgana na base, atrás da parede.
-    walk(merlin, "up", "up", "up", "up", "up", "up");
+    digUp(merlin, 3);
     const merlinDeep = await merlin.viewWhere((view) => view.rows[CENTER_ROW + 3]?.[CENTER_COL] === "." && view.players.length === 0);
     const morganaHidden = await morgana.viewWhere((view) => view.players.length === 0);
     expect(merlinDeep.players).toEqual([]);
@@ -150,6 +160,7 @@ describe("sessão da caverna no servidor", () => {
     const merlin = await playerOnTeam("merlin", "vermelho");
     await merlin.viewWhere(() => true);
     walk(merlin, "up");
+    send(merlin, { type: "attack" });
     const broken = await merlin.viewWhere((view) => view.points === 1);
     expect(broken.rows[CENTER_ROW - 1][CENTER_COL]).toBe(".");
 
@@ -167,6 +178,7 @@ describe("sessão da caverna no servidor", () => {
     const morgana = await playerOnTeam("morgana", "vermelho");
     await merlin.viewWhere((view) => view.players.length === 1);
     walk(merlin, "up");
+    send(merlin, { type: "attack" });
     await merlin.viewWhere((view) => view.points === 1);
 
     merlin.socket.close();

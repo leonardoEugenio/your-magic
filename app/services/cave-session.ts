@@ -1,4 +1,4 @@
-import { act, createCave, removePlayer, spawnPlayer, switchTeam } from "@/app/game/cave";
+import { attack, createCave, cycleSlot, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
 import { generateMap } from "@/app/game/map";
 import { buildView } from "@/app/game/vision";
 import type { Cave, Direction, PlayerView } from "@/app/types/cave";
@@ -18,6 +18,9 @@ export type CaveSession = {
   enter(playerId: string, username: string, team: Team): void;
   leave(playerId: string): void;
   move(playerId: string, direction: Direction): boolean;
+  attack(playerId: string): boolean;
+  selectSlot(playerId: string, slot: number): boolean;
+  cycleSlot(playerId: string, delta: 1 | -1): boolean;
   viewFor(playerId: string): PlayerView | undefined;
   playerIds(): string[];
 };
@@ -46,10 +49,24 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       if (cave.players.size === 0) cave = createCave(newMap());
     },
 
-    // Devolve true se o mundo mudou (jogador andou ou quebrou uma parede).
+    // Devolve true se algo visível mudou (o boneco andou ou, ao menos, virou).
     move(playerId, direction) {
-      const result = act(cave, playerId, direction, now());
-      return result === "moved" || result === "punched";
+      return move(cave, playerId, direction, now()) !== "unknown-player";
+    },
+
+    // Devolve true se o golpe saiu (no ar ou quebrando parede): o braço anima para quem vê.
+    attack(playerId) {
+      const result = attack(cave, playerId, now());
+      return result === "broke" || result === "swung";
+    },
+
+    // Devolve true se a seleção mudou.
+    selectSlot(playerId, slot) {
+      return selectSlot(cave, playerId, slot);
+    },
+
+    cycleSlot(playerId, delta) {
+      return cycleSlot(cave, playerId, delta);
     },
 
     viewFor(playerId) {
