@@ -1,11 +1,11 @@
 # Plano de execução — be19-mapa-zonas
 
-> gerado por `onp-spec plano` em 2026-11-28 23:05 — NÃO edite à mão;
+> gerado por `onp-spec plano` em 2026-11-28 23:19 — NÃO edite à mão;
 > mudou tasks.md ou a config? Regenere: `onp-spec plano be19-mapa-zonas`
 
 ## Resumo — o que vai acontecer
 
-- **5 tarefa(s) pendente(s)**: 5 em 4 faixa(s) paralela(s) + 0 sequencial(is)
+- **4 tarefa(s) pendente(s)**: 4 em 4 faixa(s) paralela(s) + 0 sequencial(is) (1 já concluída(s): T-081)
 - **1 faixa = 1 worktree + 1 branch + 1 janela de contexto limpa** — faixas não compartilham nenhum arquivo entre si
 - prefere outra seleção ou uma após a outra? Regenere com `onp-spec plano be19-mapa-zonas --paralelizar T-xxx,T-yyy` ou `--sequencial`
 - tudo acontece na branch de trabalho `spec/be19-mapa-zonas`; levar para a main é decisão sua
@@ -14,20 +14,19 @@
 
 ### Onda 1 — faixa-1 ∥ faixa-2 ∥ faixa-3
 
-#### faixa-1 — branch `spec/be19-mapa-zonas-faixa-1` — worktree `../onp-worktrees/your-magic-be19-mapa-zonas-faixa-1`
-
-| tarefa | título | modelo | esforço | arquivos |
-|---|---|---|---|---|
-| T-081 | Contrato: blocos novos, mapa 160 × 60 e Picareta com dano 3 | `claude-sonnet-5-5` | medium | `app/types/cave.ts`, `app/game/blocks.ts`, `app/game/area.ts`, `app/game/melee.ts`, `app/game/cave.ts`, `app/game/projectile.ts`, `app/game/line-of-sight.ts`, `app/game/shop.ts`, `.spec/features/be02-mapa-caverna/spec.md`, `__tests__/game/map.test.ts`, `__tests__/game/be19-blocos.test.ts` |
-| T-083 | Regras: minério, mineradora e mina | `claude-sonnet-5-5` | high | `app/game/miner.ts`, `app/game/landmine.ts`, `app/game/area.ts`, `app/game/charge.ts`, `app/game/cave.ts`, `__tests__/game/be19-regras.test.ts` |
-
-#### faixa-2 — branch `spec/be19-mapa-zonas-faixa-2` — worktree `../onp-worktrees/your-magic-be19-mapa-zonas-faixa-2`
+#### faixa-1 — branch `spec/be19-mapa-zonas-faixa-1` — worktree `../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-faixa-1`
 
 | tarefa | título | modelo | esforço | arquivos |
 |---|---|---|---|---|
 | T-082 | Gerador do mapa em zonas | `claude-sonnet-5-5` | high | `app/game/map.ts`, `__tests__/game/be19-gerador.test.ts` |
 
-#### faixa-3 — branch `spec/be19-mapa-zonas-faixa-3` — worktree `../onp-worktrees/your-magic-be19-mapa-zonas-faixa-3`
+#### faixa-2 — branch `spec/be19-mapa-zonas-faixa-2` — worktree `../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-faixa-2`
+
+| tarefa | título | modelo | esforço | arquivos |
+|---|---|---|---|---|
+| T-083 | Regras: minério, mineradora e mina | `claude-sonnet-5-5` | high | `app/game/miner.ts`, `app/game/landmine.ts`, `app/game/area.ts`, `app/game/charge.ts`, `app/game/cave.ts`, `__tests__/game/be19-regras.test.ts` |
+
+#### faixa-3 — branch `spec/be19-mapa-zonas-faixa-3` — worktree `../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-faixa-3`
 
 | tarefa | título | modelo | esforço | arquivos |
 |---|---|---|---|---|
@@ -35,7 +34,7 @@
 
 ### Onda 2 — faixa-4
 
-#### faixa-4 — branch `spec/be19-mapa-zonas-faixa-4` — worktree `../onp-worktrees/your-magic-be19-mapa-zonas-faixa-4`
+#### faixa-4 — branch `spec/be19-mapa-zonas-faixa-4` — worktree `../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-faixa-4`
 
 | tarefa | título | modelo | esforço | arquivos |
 |---|---|---|---|---|
@@ -60,7 +59,7 @@ bash .spec/features/be19-mapa-zonas/executar-tarefas.sh
 Cada faixa roda `claude -p` com **janela de contexto limpa**, no seu worktree, com
 `--model` e `--effort` já definidos por tarefa e permissões `acceptEdits`. Os prompts exatos estão
 embutidos no script — quer rodar uma faixa na mão, é só copiá-los de lá.
-Logs: `../onp-worktrees/your-magic-be19-mapa-zonas-logs/`.
+Logs: `../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-logs/`.
 
 ### 📣 Acompanhamento — tabela + resumo no chat (a cada 1 min)
 

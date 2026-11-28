@@ -1,17 +1,17 @@
 {
-  "runId": "your-magic-be19-mapa-zonas-mx10q9k7",
+  "runId": "your-magic-be19-mapa-zonas-be19-mapa-zonas-mx118fp6",
   "feature": "be19-mapa-zonas",
   "agent": "claude",
   "modo": "paralelo",
   "paralelizar": null,
   "modeloForcado": null,
   "esforcoForcado": null,
-  "geradoEm": "2026-11-28 23:05",
+  "geradoEm": "2026-11-28 23:19",
   "branchTrabalho": "spec/be19-mapa-zonas",
   "baseDir": ".spec/features/be19-mapa-zonas",
   "specDir": ".spec",
-  "repoName": "your-magic",
-  "logsDir": "../onp-worktrees/your-magic-be19-mapa-zonas-logs",
+  "repoName": "your-magic-be19-mapa-zonas",
+  "logsDir": "../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-logs",
   "ondas": [
     [
       "faixa-1",
@@ -26,33 +26,37 @@
     {
       "id": "faixa-1",
       "branch": "spec/be19-mapa-zonas-faixa-1",
-      "worktree": "../onp-worktrees/your-magic-be19-mapa-zonas-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-faixa-1",
       "tarefas": [
         {
-          "id": "T-081",
-          "titulo": "Contrato: blocos novos, mapa 160 × 60 e Picareta com dano 3",
+          "id": "T-082",
+          "titulo": "Gerador do mapa em zonas",
           "modelo": "claude-sonnet-5-5",
-          "esforco": "medium",
+          "esforco": "high",
           "arquivos": [
-            "app/types/cave.ts",
-            "app/game/blocks.ts",
-            "app/game/area.ts",
-            "app/game/melee.ts",
-            "app/game/cave.ts",
-            "app/game/projectile.ts",
-            "app/game/line-of-sight.ts",
-            "app/game/shop.ts",
-            ".spec/features/be02-mapa-caverna/spec.md",
-            "__tests__/game/map.test.ts",
-            "__tests__/game/be19-blocos.test.ts"
+            "app/game/map.ts",
+            "__tests__/game/be19-gerador.test.ts"
           ],
           "refs": [
             "US-064",
+            "US-065",
+            "US-066",
+            "US-067",
             "AC-210",
-            "AC-212",
-            "AC-224"
+            "AC-211",
+            "AC-213",
+            "AC-215",
+            "AC-219",
+            "AC-223"
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be19-mapa-zonas-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-faixa-2",
+      "tarefas": [
         {
           "id": "T-083",
           "titulo": "Regras: minério, mineradora e mina",
@@ -81,38 +85,9 @@
       ]
     },
     {
-      "id": "faixa-2",
-      "branch": "spec/be19-mapa-zonas-faixa-2",
-      "worktree": "../onp-worktrees/your-magic-be19-mapa-zonas-faixa-2",
-      "tarefas": [
-        {
-          "id": "T-082",
-          "titulo": "Gerador do mapa em zonas",
-          "modelo": "claude-sonnet-5-5",
-          "esforco": "high",
-          "arquivos": [
-            "app/game/map.ts",
-            "__tests__/game/be19-gerador.test.ts"
-          ],
-          "refs": [
-            "US-064",
-            "US-065",
-            "US-066",
-            "US-067",
-            "AC-210",
-            "AC-211",
-            "AC-213",
-            "AC-215",
-            "AC-219",
-            "AC-223"
-          ]
-        }
-      ]
-    },
-    {
       "id": "faixa-3",
       "branch": "spec/be19-mapa-zonas-faixa-3",
-      "worktree": "../onp-worktrees/your-magic-be19-mapa-zonas-faixa-3",
+      "worktree": "../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-faixa-3",
       "tarefas": [
         {
           "id": "T-084",
@@ -138,7 +113,7 @@
     {
       "id": "faixa-4",
       "branch": "spec/be19-mapa-zonas-faixa-4",
-      "worktree": "../onp-worktrees/your-magic-be19-mapa-zonas-faixa-4",
+      "worktree": "../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-faixa-4",
       "tarefas": [
         {
           "id": "T-085",
@@ -163,6 +138,8 @@
     }
   ],
   "sequenciais": [],
-  "concluidas": [],
+  "concluidas": [
+    "T-081"
+  ],
   "avisos": []
 }

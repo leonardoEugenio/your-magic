@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# executar-tarefas.sh — gerado por `onp-spec plano be19-mapa-zonas` em 2026-11-28 23:05
+# executar-tarefas.sh — gerado por `onp-spec plano be19-mapa-zonas` em 2026-11-28 23:19
 # NÃO edite à mão: mudou tasks.md ou a config, regenere o plano.
 #
 # uso:
@@ -14,10 +14,10 @@
 set -u
 set -o pipefail
 
-RUN_ID='your-magic-be19-mapa-zonas-mx10q9k7'
+RUN_ID='your-magic-be19-mapa-zonas-be19-mapa-zonas-mx118fp6'
 FEATURE='be19-mapa-zonas'
 BASE_BRANCH='spec/be19-mapa-zonas'
-ENGINE='.claude/skills/onp-spec-driven/scripts/onp-spec.mjs'
+ENGINE='/home/jubz/dev/your-magic/.claude/skills/onp-spec-driven/scripts/onp-spec.mjs'
 CLAUDE_FLAGS=(--permission-mode acceptEdits --allowedTools 'Bash(git add:*),Bash(git commit:*),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(node:*)')
 STREAM_FLAGS=(--output-format stream-json --verbose)
 FALHAS=""
@@ -65,8 +65,8 @@ preparar_ambiente() {
     info "branch de trabalho: $BASE_BRANCH (a partir de $ATUAL)"
   fi
   git worktree prune
-  LOG_DIR="$(dirname "$TOPLEVEL")/onp-worktrees/your-magic-be19-mapa-zonas-logs"
-  WT_BASE="$(dirname "$TOPLEVEL")/onp-worktrees/your-magic-be19-mapa-zonas"
+  LOG_DIR="$(dirname "$TOPLEVEL")/onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-logs"
+  WT_BASE="$(dirname "$TOPLEVEL")/onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas"
   STREAMS_DIR="${ONP_SPEC_HOME:-$HOME/.onp-spec}/painel/streams/$RUN_ID"
   MERGE_LOCK="$TOPLEVEL/.git/onp-merge-$FEATURE.lock"
   mkdir -p "$LOG_DIR" "$STREAMS_DIR"
@@ -188,7 +188,7 @@ iniciar_resumos() {
   trap 'parar_resumos; node "$ENGINE" resumo "$FEATURE" --gravar >/dev/null 2>&1 || true' EXIT
 }
 
-# ── faixa-1: T-081 T-083 ──
+# ── faixa-1: T-082 ──
 executar_faixa_1() {
   local WT="$WT_BASE-faixa-1"
   preparar_worktree 'faixa-1' 'spec/be19-mapa-zonas-faixa-1' "$WT" || return 1
@@ -196,52 +196,7 @@ executar_faixa_1() {
   : > "$LOG_DIR/faixa-1.log"
   (
     cd "$WT" || exit 9
-    rodar_tarefa 'faixa-1' 'T-081' 'Você executa UMA tarefa da feature "be19-mapa-zonas" (fluxo onp-spec, spec-anchored).
-Leia primeiro: .spec/features/be19-mapa-zonas/spec.md, .spec/features/be19-mapa-zonas/tasks.md e .spec/constituicao.md.
-
-Sua tarefa (somente ela):
-T-081 — "Contrato: blocos novos, mapa 160 × 60 e Picareta com dano 3"
-  critérios/refs: AC-210 (O mapa cresce para caber as duas bases e o meio), AC-212 (O bloco escuro aguenta 5 socos ou 2 golpes de Picareta), AC-224 (A mina parece um bloco escuro para o jogador)
-  arquivos permitidos (e seus testes): app/types/cave.ts, app/game/blocks.ts, app/game/area.ts, app/game/melee.ts, app/game/cave.ts, app/game/projectile.ts, app/game/line-of-sight.ts, app/game/shop.ts, .spec/features/be02-mapa-caverna/spec.md, __tests__/game/map.test.ts, __tests__/game/be19-blocos.test.ts
-  mensagem de commit: "T-081 be19-mapa-zonas: Contrato: blocos novos, mapa 160 × 60 e Picareta com dano 3"
-
-Regras inegociáveis:
-- Todo critério de aceite referenciado vira teste com @spec:AC-xxx no título.
-- NUNCA enfraqueça, pule (skip/todo) ou apague um teste para passar — teste pulado não é prova e o audit acusa.
-- Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
-- NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
-- Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'claude-sonnet-5-5' medium &&
-    rodar_tarefa 'faixa-1' 'T-083' 'Você executa UMA tarefa da feature "be19-mapa-zonas" (fluxo onp-spec, spec-anchored).
-Leia primeiro: .spec/features/be19-mapa-zonas/spec.md, .spec/features/be19-mapa-zonas/tasks.md e .spec/constituicao.md.
-
-Sua tarefa (somente ela):
-T-083 — "Regras: minério, mineradora e mina"
-  critérios/refs: AC-212 (O bloco escuro aguenta 5 socos ou 2 golpes de Picareta), AC-216 (Quebrar o minério dá material industrial), AC-220 (A mineradora junta material com o tempo, até um limite), AC-221 (A mineradora não quebra nem deixa passar), AC-225 (Minerar a mina explode)
-  arquivos permitidos (e seus testes): app/game/miner.ts, app/game/landmine.ts, app/game/area.ts, app/game/charge.ts, app/game/cave.ts, __tests__/game/be19-regras.test.ts
-  mensagem de commit: "T-083 be19-mapa-zonas: Regras: minério, mineradora e mina"
-
-Regras inegociáveis:
-- Todo critério de aceite referenciado vira teste com @spec:AC-xxx no título.
-- NUNCA enfraqueça, pule (skip/todo) ou apague um teste para passar — teste pulado não é prova e o audit acusa.
-- Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
-- NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
-- Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'claude-sonnet-5-5' high
-  ) >> "$LOG_DIR/faixa-1.log" 2>&1
-  local st=$?
-  mesclar_faixa 'faixa-1' 'spec/be19-mapa-zonas-faixa-1' "$WT" "$st" || return 1
-  marcar_concluidas T-081 T-083
-  return 0
-}
-
-# ── faixa-2: T-082 ──
-executar_faixa_2() {
-  local WT="$WT_BASE-faixa-2"
-  preparar_worktree 'faixa-2' 'spec/be19-mapa-zonas-faixa-2' "$WT" || return 1
-  evento --tipo faixa --faixa 'faixa-2' --estado executando --tentativa "$(tentativa 'faixa-2')"
-  : > "$LOG_DIR/faixa-2.log"
-  (
-    cd "$WT" || exit 9
-    rodar_tarefa 'faixa-2' 'T-082' 'Você executa UMA tarefa da feature "be19-mapa-zonas" (fluxo onp-spec, spec-anchored).
+    rodar_tarefa 'faixa-1' 'T-082' 'Você executa UMA tarefa da feature "be19-mapa-zonas" (fluxo onp-spec, spec-anchored).
 Leia primeiro: .spec/features/be19-mapa-zonas/spec.md, .spec/features/be19-mapa-zonas/tasks.md e .spec/constituicao.md.
 
 Sua tarefa (somente ela):
@@ -256,10 +211,40 @@ Regras inegociáveis:
 - Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
 - NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
 - Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'claude-sonnet-5-5' high
+  ) >> "$LOG_DIR/faixa-1.log" 2>&1
+  local st=$?
+  mesclar_faixa 'faixa-1' 'spec/be19-mapa-zonas-faixa-1' "$WT" "$st" || return 1
+  marcar_concluidas T-082
+  return 0
+}
+
+# ── faixa-2: T-083 ──
+executar_faixa_2() {
+  local WT="$WT_BASE-faixa-2"
+  preparar_worktree 'faixa-2' 'spec/be19-mapa-zonas-faixa-2' "$WT" || return 1
+  evento --tipo faixa --faixa 'faixa-2' --estado executando --tentativa "$(tentativa 'faixa-2')"
+  : > "$LOG_DIR/faixa-2.log"
+  (
+    cd "$WT" || exit 9
+    rodar_tarefa 'faixa-2' 'T-083' 'Você executa UMA tarefa da feature "be19-mapa-zonas" (fluxo onp-spec, spec-anchored).
+Leia primeiro: .spec/features/be19-mapa-zonas/spec.md, .spec/features/be19-mapa-zonas/tasks.md e .spec/constituicao.md.
+
+Sua tarefa (somente ela):
+T-083 — "Regras: minério, mineradora e mina"
+  critérios/refs: AC-212 (O bloco escuro aguenta 5 socos ou 2 golpes de Picareta), AC-216 (Quebrar o minério dá material industrial), AC-220 (A mineradora junta material com o tempo, até um limite), AC-221 (A mineradora não quebra nem deixa passar), AC-225 (Minerar a mina explode)
+  arquivos permitidos (e seus testes): app/game/miner.ts, app/game/landmine.ts, app/game/area.ts, app/game/charge.ts, app/game/cave.ts, __tests__/game/be19-regras.test.ts
+  mensagem de commit: "T-083 be19-mapa-zonas: Regras: minério, mineradora e mina"
+
+Regras inegociáveis:
+- Todo critério de aceite referenciado vira teste com @spec:AC-xxx no título.
+- NUNCA enfraqueça, pule (skip/todo) ou apague um teste para passar — teste pulado não é prova e o audit acusa.
+- Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
+- NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
+- Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'claude-sonnet-5-5' high
   ) >> "$LOG_DIR/faixa-2.log" 2>&1
   local st=$?
   mesclar_faixa 'faixa-2' 'spec/be19-mapa-zonas-faixa-2' "$WT" "$st" || return 1
-  marcar_concluidas T-082
+  marcar_concluidas T-083
   return 0
 }
 
@@ -393,8 +378,8 @@ executar_tudo() {
 
 listar() {
   echo "execução: $RUN_ID (feature $FEATURE, branch $BASE_BRANCH)"
-  echo "  faixa-1  onda 1  T-081, T-083"
-  echo "  faixa-2  onda 1  T-082"
+  echo "  faixa-1  onda 1  T-082"
+  echo "  faixa-2  onda 1  T-083"
   echo "  faixa-3  onda 1  T-084"
   echo "  faixa-4  onda 2  T-085"
   echo
