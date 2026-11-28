@@ -7,8 +7,7 @@
     (atalho: `onp-spec tarefa <feature> <T-xxx> <status>`)
 -->
 
-## T-001 — Regras da sala em memória (lógica pura) [pendente]
-
+## T-001 — Regras da sala em memória (lógica pura) [concluida]
 - Refs: US-001, US-002, AC-001, AC-002, AC-003, AC-004, AC-005, AC-006, AC-008
 - Arquivos: app/types/room.ts, app/game/room.ts, __tests__/game/room.test.ts
 - Esforço: medio
