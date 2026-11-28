@@ -1,5 +1,6 @@
 import type {
   Cave,
+  CellChar,
   CavePlayer,
   PlayerView,
   Position,
@@ -10,6 +11,7 @@ import type {
 import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
+import { isBreakable, viewChar } from "@/app/game/blocks";
 import { hasLineOfSight, mapCell, visibleMapRows } from "@/app/game/line-of-sight";
 import { litCells } from "@/app/game/vision-light";
 
@@ -60,7 +62,10 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
 
   const lit = litCells(cave);
   const litInView: Position[] = [];
-  const sightRows = visibleMapRows(cave, me.position);
+  // A mina vai para o jogador como bloco escuro (AC-224).
+  const sightRows = visibleMapRows(cave, me.position).map((row) =>
+    [...row].map((char) => (char === HIDDEN ? char : viewChar(char as CellChar))).join(""),
+  );
   const rows: string[] = [];
   for (let row = 0; row < VIEW_HEIGHT; row++) {
     let line = "";
@@ -70,7 +75,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
       // Célula acesa vale mesmo fora do raio de visão, se houver linha de visão (ASM-107).
       const isLit = cell !== null && lit.has(keyOf(target)) && hasLineOfSight(cave, me.position, target);
       if (isLit) litInView.push({ x: col, y: row });
-      line += cell !== null && (isLit || sightRows[target.y]?.[target.x] !== HIDDEN) ? cell : HIDDEN;
+      line += cell !== null && (isLit || sightRows[target.y]?.[target.x] !== HIDDEN) ? viewChar(cell) : HIDDEN;
     }
     rows.push(line);
   }
@@ -104,7 +109,8 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
   for (const index of cave.wallDamage.keys()) {
     const x = (index % cave.map.width) - originX;
     const y = Math.floor(index / cave.map.width) - originY;
-    if (sightRows[Math.floor(index / cave.map.width)]?.[index % cave.map.width] === "#") cracks.push({ x, y });
+    const seenChar = sightRows[Math.floor(index / cave.map.width)]?.[index % cave.map.width];
+    if (seenChar !== undefined && isBreakable(seenChar as CellChar)) cracks.push({ x, y });
   }
 
   const seen = ({ x, y }: Position) => {
@@ -129,6 +135,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     slotDetails: me.slots.map((slot) => (slot ? slotView(slot) : null)),
     selectedSlot: me.selectedSlot,
     points: me.points,
+    industrial: me.industrial,
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
