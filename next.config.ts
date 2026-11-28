@@ -8,7 +8,8 @@ const nextConfig: NextConfig = {
   // Libera o dev server para quem entra pelo IP da Hamachi de quem hospeda
   // (sem isso o Next bloqueia os assets de dev e a página não hidrata para o
   // colega). Um IP por pessoa que pode hospedar.
-  allowedDevOrigins: ["25.29.155.232", "25.29.163.21"],
+  // `*.trycloudflare.com` cobre o túnel do cloudflared (o subdomínio muda a cada execução).
+  allowedDevOrigins: ["25.29.155.232", "25.29.163.21", "*.trycloudflare.com"],
   experimental: {
     agentFeedback: true,
     useTypeScriptCli: false,
