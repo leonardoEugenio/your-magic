@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# executar-tarefas.sh — gerado por `onp-spec plano be17-balanceamento-armas` em 2026-11-28 20:32
+# executar-tarefas.sh — gerado por `onp-spec plano be17-balanceamento-armas` em 2026-11-28 20:40
 # NÃO edite à mão: mudou tasks.md ou a config, regenere o plano.
 #
 # uso:
@@ -14,7 +14,7 @@
 set -u
 set -o pipefail
 
-RUN_ID='your-magic-be17-balanceamento-armas-mx0v9pzm'
+RUN_ID='your-magic-be17-balanceamento-armas-mx0vk4yr'
 FEATURE='be17-balanceamento-armas'
 BASE_BRANCH='spec/be17-balanceamento-armas'
 ENGINE='.claude/skills/onp-spec-driven/scripts/onp-spec.mjs'
@@ -188,7 +188,7 @@ iniciar_resumos() {
   trap 'parar_resumos; node "$ENGINE" resumo "$FEATURE" --gravar >/dev/null 2>&1 || true' EXIT
 }
 
-# ── faixa-1: T-073 T-074 ──
+# ── faixa-1: T-074 ──
 executar_faixa_1() {
   local WT="$WT_BASE-faixa-1"
   preparar_worktree 'faixa-1' 'spec/be17-balanceamento-armas-faixa-1' "$WT" || return 1
@@ -196,21 +196,6 @@ executar_faixa_1() {
   : > "$LOG_DIR/faixa-1.log"
   (
     cd "$WT" || exit 9
-    rodar_tarefa 'faixa-1' 'T-073' 'Você executa UMA tarefa da feature "be17-balanceamento-armas" (fluxo onp-spec, spec-anchored).
-Leia primeiro: .spec/features/be17-balanceamento-armas/spec.md, .spec/features/be17-balanceamento-armas/tasks.md e .spec/constituicao.md.
-
-Sua tarefa (somente ela):
-T-073 — "Contrato, catálogo novo e números da Pistola e do Arco"
-  critérios/refs: AC-197 (Pistola: 6 balas e 150 ms entre tiros), AC-198 (Recarga da Pistola (R) leva 600 ms), AC-200 (A flecha do Arco volta em 300 ms)
-  arquivos permitidos (e seus testes): app/types/weapon.ts, app/types/cave.ts, app/game/slide.ts, app/game/melee.ts, app/game/area.ts, app/game/projectile.ts, app/game/shop.ts, .spec/features/be16-vida-e-combate/spec.md, __tests__/game/be17-pistola-arco.test.ts
-  mensagem de commit: "T-073 be17-balanceamento-armas: Contrato, catálogo novo e números da Pistola e do Arco"
-
-Regras inegociáveis:
-- Todo critério de aceite referenciado vira teste com @spec:AC-xxx no título.
-- NUNCA enfraqueça, pule (skip/todo) ou apague um teste para passar — teste pulado não é prova e o audit acusa.
-- Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
-- NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
-- Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'claude-sonnet-5-5' medium &&
     rodar_tarefa 'faixa-1' 'T-074' 'Você executa UMA tarefa da feature "be17-balanceamento-armas" (fluxo onp-spec, spec-anchored).
 Leia primeiro: .spec/features/be17-balanceamento-armas/spec.md, .spec/features/be17-balanceamento-armas/tasks.md e .spec/constituicao.md.
 
@@ -229,7 +214,7 @@ Regras inegociáveis:
   ) >> "$LOG_DIR/faixa-1.log" 2>&1
   local st=$?
   mesclar_faixa 'faixa-1' 'spec/be17-balanceamento-armas-faixa-1' "$WT" "$st" || return 1
-  marcar_concluidas T-073 T-074
+  marcar_concluidas T-074
   return 0
 }
 
@@ -457,7 +442,7 @@ executar_tudo() {
 
 listar() {
   echo "execução: $RUN_ID (feature $FEATURE, branch $BASE_BRANCH)"
-  echo "  faixa-1  onda 1  T-073, T-074"
+  echo "  faixa-1  onda 1  T-074"
   echo "  faixa-2  onda 1  T-075"
   echo "  faixa-3  onda 1  T-076"
   echo "  faixa-4  onda 2  T-077"

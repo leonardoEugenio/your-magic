@@ -70,7 +70,6 @@
   células a até raio + 1 do centro (ASM-106, ASM-116). Na view, célula da
   janela é visível se já era, ou se está acesa e há linha de visão sem limite
   de raio (ASM-107). `lit` lista as acesas visíveis.
-  preenchido.
 
 ## T-077 — Tela clareia as células iluminadas [pendente]
 - Refs: US-056, AC-188

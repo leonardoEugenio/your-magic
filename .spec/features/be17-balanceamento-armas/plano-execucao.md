@@ -1,11 +1,12 @@
 # Plano de execução — be17-balanceamento-armas
 
-> gerado por `onp-spec plano` em 2026-11-28 20:32 — NÃO edite à mão;
-> mudou tasks.md ou a config? Regenere: `onp-spec plano be17-balanceamento-armas`
+> gerado por `onp-spec plano` em 2026-11-28 20:40 — NÃO edite à mão;
+> mudou tasks.md ou a config? Regenere: `onp-spec plano be17-balanceamento-armas --paralelizar T-074,T-075,T-076,T-077,T-078,T-079`
 
 ## Resumo — o que vai acontecer
 
-- **7 tarefa(s) pendente(s)**: 7 em 6 faixa(s) paralela(s) + 0 sequencial(is)
+- **6 tarefa(s) pendente(s)**: 6 em 6 faixa(s) paralela(s) + 0 sequencial(is) (1 já concluída(s): T-073)
+- **seleção do usuário**: paralelizar só T-074, T-075, T-076, T-077, T-078, T-079 — as demais rodam uma após a outra, ao final
 - **1 faixa = 1 worktree + 1 branch + 1 janela de contexto limpa** — faixas não compartilham nenhum arquivo entre si
 - prefere outra seleção ou uma após a outra? Regenere com `onp-spec plano be17-balanceamento-armas --paralelizar T-xxx,T-yyy` ou `--sequencial`
 - tudo acontece na branch de trabalho `spec/be17-balanceamento-armas`; levar para a main é decisão sua
@@ -18,7 +19,6 @@
 
 | tarefa | título | modelo | esforço | arquivos |
 |---|---|---|---|---|
-| T-073 | Contrato, catálogo novo e números da Pistola e do Arco | `claude-sonnet-5-5` | medium | `app/types/weapon.ts`, `app/types/cave.ts`, `app/game/slide.ts`, `app/game/melee.ts`, `app/game/area.ts`, `app/game/projectile.ts`, `app/game/shop.ts`, `.spec/features/be16-vida-e-combate/spec.md`, `__tests__/game/be17-pistola-arco.test.ts` |
 | T-074 | Espada com faixa de 3 e Picareta que cava 4×4 | `claude-sonnet-5-5` | high | `app/game/melee.ts`, `__tests__/game/be17-espada-picareta.test.ts` |
 
 #### faixa-2 — branch `spec/be17-balanceamento-armas-faixa-2` — worktree `../onp-worktrees/your-magic-be17-balanceamento-armas-faixa-2`

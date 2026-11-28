@@ -1,12 +1,19 @@
 {
-  "runId": "your-magic-be17-balanceamento-armas-mx0v9pzm",
+  "runId": "your-magic-be17-balanceamento-armas-mx0vk4yr",
   "feature": "be17-balanceamento-armas",
   "agent": "claude",
   "modo": "paralelo",
-  "paralelizar": null,
+  "paralelizar": [
+    "T-074",
+    "T-075",
+    "T-076",
+    "T-077",
+    "T-078",
+    "T-079"
+  ],
   "modeloForcado": null,
   "esforcoForcado": null,
-  "geradoEm": "2026-11-28 20:32",
+  "geradoEm": "2026-11-28 20:40",
   "branchTrabalho": "spec/be17-balanceamento-armas",
   "baseDir": ".spec/features/be17-balanceamento-armas",
   "specDir": ".spec",
@@ -30,30 +37,6 @@
       "branch": "spec/be17-balanceamento-armas-faixa-1",
       "worktree": "../onp-worktrees/your-magic-be17-balanceamento-armas-faixa-1",
       "tarefas": [
-        {
-          "id": "T-073",
-          "titulo": "Contrato, catálogo novo e números da Pistola e do Arco",
-          "modelo": "claude-sonnet-5-5",
-          "esforco": "medium",
-          "arquivos": [
-            "app/types/weapon.ts",
-            "app/types/cave.ts",
-            "app/game/slide.ts",
-            "app/game/melee.ts",
-            "app/game/area.ts",
-            "app/game/projectile.ts",
-            "app/game/shop.ts",
-            ".spec/features/be16-vida-e-combate/spec.md",
-            "__tests__/game/be17-pistola-arco.test.ts"
-          ],
-          "refs": [
-            "US-060",
-            "US-061",
-            "AC-197",
-            "AC-198",
-            "AC-200"
-          ]
-        },
         {
           "id": "T-074",
           "titulo": "Espada com faixa de 3 e Picareta que cava 4×4",
@@ -197,6 +180,8 @@
     }
   ],
   "sequenciais": [],
-  "concluidas": [],
+  "concluidas": [
+    "T-073"
+  ],
   "avisos": []
 }
