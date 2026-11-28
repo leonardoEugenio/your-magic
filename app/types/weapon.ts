@@ -30,6 +30,9 @@ export type WeaponSpec = { [K in WeaponFieldName]: FieldValue<(typeof WEAPON_FIE
 // golpe · `reloadMs`: tempo da recarga (sem disparar até ela terminar) ·
 // `autoReload` (Arco): a carga acabou, recarrega sozinha em `reloadMs`,
 // cobrando `ammo_cost` pontos de matéria.
+// be17 — `dashWidth`: largura (em células) da faixa de dano no fim do dash
+// (sem ele = 1) · `digArea`: área quebrada à frente num golpe (Picareta,
+// `width` × `depth` células) · `matterCap`: pontos de matéria máximos por golpe.
 export type Weapon = WeaponSpec & {
   price: number;
   plantable?: boolean;
@@ -37,6 +40,9 @@ export type Weapon = WeaponSpec & {
   dash?: number;
   reloadMs?: number;
   autoReload?: boolean;
+  dashWidth?: number;
+  digArea?: { width: number; depth: number };
+  matterCap?: number;
 };
 
 // Um espaço ocupado da barra. Fica pronta quando `progress` chega a `weapon.price`.

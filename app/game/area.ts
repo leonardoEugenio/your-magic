@@ -32,9 +32,8 @@ export function wallDamageOf(weapon: Weapon): number {
 // Golpe ou projétil que parou em `hit` tira o dano da arma das paredes
 // atingidas: a parede atingida (se `hitWall`), o quadrado do raio de impacto
 // em volta dela e a área da explosão (se ligada). Cada parede conta uma vez,
-// mesmo coberta por mais de uma área. Rocha, bandeira e caminho não mudam.
-// A parede que chega a WALL_HEALTH de dano quebra e dá 1 ponto de matéria a
-// `owner` (se ele ainda estiver na caverna). Devolve quantas paredes quebraram.
+// mesmo coberta por mais de uma área (ver damageWalls). Devolve quantas
+// paredes quebraram.
 export function breakArea(
   cave: Cave,
   owner: CavePlayer | undefined,
@@ -51,9 +50,24 @@ export function breakArea(
     targets.push(...areaCells(hit, Math.round(weapon.explosion_radius), weapon.explosion_shape, direction));
   }
 
+  return damageWalls(cave, owner, targets, weapon);
+}
+
+// Tira o dano da arma das paredes em `cells` (cada parede conta uma vez,
+// mesmo repetida). Rocha, bandeira e caminho não mudam. A parede que chega a
+// WALL_HEALTH de dano quebra e dá 1 ponto de matéria a `owner` (se ele ainda
+// estiver na caverna), até `matterCap` pontos no golpe (be17, Picareta).
+// Devolve quantas paredes quebraram.
+export function damageWalls(
+  cave: Cave,
+  owner: CavePlayer | undefined,
+  cells: Position[],
+  weapon: Weapon,
+  matterCap = Infinity,
+): number {
   const damage = wallDamageOf(weapon);
   const hitCells = new Set<number>();
-  for (const { x, y } of targets) {
+  for (const { x, y } of cells) {
     if (cellAt(cave.map, x, y) === "#") hitCells.add(y * cave.map.width + x);
   }
 
@@ -67,7 +81,7 @@ export function breakArea(
     cave.wallDamage.delete(index);
     cave.map.cells[index] = ".";
     broken += 1;
-    if (owner) gainMatter(owner);
+    if (owner && broken <= matterCap) gainMatter(owner);
   }
   return broken;
 }

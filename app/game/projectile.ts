@@ -67,6 +67,7 @@ export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
     id: nextProjectileId++,
     ownerId: player.id,
     position: { ...player.position },
+    from: { ...player.position },
     direction: directionForAngle(player.aimAngle),
     angle: player.aimAngle,
     remaining: Math.max(0, slot.weapon.max_range - 1),

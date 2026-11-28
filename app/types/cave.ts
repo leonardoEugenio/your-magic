@@ -89,6 +89,8 @@ export type Projectile = {
   id: number;
   ownerId: string;
   position: Position;
+  // Onde o tiro saiu (be17): a luz do rastro não passa daqui para trás.
+  from: Position;
   direction: Direction;
   angle: number;
   remaining: number;
@@ -124,7 +126,8 @@ export type Cave = {
 
 // Projétil que o jogador enxerga, em coordenadas da view.
 // `weapon`: nome da arma que disparou (a tela desenha a bala da Pistola diferente da flecha).
-export type VisibleProjectile = { x: number; y: number; direction: Direction; angle?: number; weaponType: WeaponType; weapon?: string };
+// `id`: o mesmo projétil entre views (be17): a tela desliza o mesmo desenho.
+export type VisibleProjectile = { id: number; x: number; y: number; direction: Direction; angle?: number; weaponType: WeaponType; weapon?: string };
 
 // Explosão que o jogador enxerga, em coordenadas da view (`id` = cada explosão anima uma vez).
 export type VisibleExplosion = { id: number; x: number; y: number; radius: number };
@@ -181,4 +184,7 @@ export type PlayerView = {
   charges?: Position[];
   // Explosões recentes em células visíveis (ausente = nenhuma).
   explosions?: VisibleExplosion[];
+  // Células acesas por tiro ou explosão (be17) que o jogador enxerga, em
+  // coordenadas da view (ausente = nenhuma). A tela as desenha claras.
+  lit?: Position[];
 };

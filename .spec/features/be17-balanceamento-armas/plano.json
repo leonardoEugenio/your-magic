@@ -1,0 +1,202 @@
+{
+  "runId": "your-magic-be17-balanceamento-armas-mx0v9pzm",
+  "feature": "be17-balanceamento-armas",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-28 20:32",
+  "branchTrabalho": "spec/be17-balanceamento-armas",
+  "baseDir": ".spec/features/be17-balanceamento-armas",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be17-balanceamento-armas-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2",
+      "faixa-3"
+    ],
+    [
+      "faixa-4",
+      "faixa-5",
+      "faixa-6"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be17-balanceamento-armas-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be17-balanceamento-armas-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-073",
+          "titulo": "Contrato, catálogo novo e números da Pistola e do Arco",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/types/weapon.ts",
+            "app/types/cave.ts",
+            "app/game/slide.ts",
+            "app/game/melee.ts",
+            "app/game/area.ts",
+            "app/game/projectile.ts",
+            "app/game/shop.ts",
+            ".spec/features/be16-vida-e-combate/spec.md",
+            "__tests__/game/be17-pistola-arco.test.ts"
+          ],
+          "refs": [
+            "US-060",
+            "US-061",
+            "AC-197",
+            "AC-198",
+            "AC-200"
+          ]
+        },
+        {
+          "id": "T-074",
+          "titulo": "Espada com faixa de 3 e Picareta que cava 4×4",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/game/melee.ts",
+            "__tests__/game/be17-espada-picareta.test.ts"
+          ],
+          "refs": [
+            "US-058",
+            "US-059",
+            "AC-190",
+            "AC-191",
+            "AC-192",
+            "AC-193",
+            "AC-194",
+            "AC-195",
+            "AC-196"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be17-balanceamento-armas-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be17-balanceamento-armas-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-075",
+          "titulo": "C4 empurra quem sobrevive",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/game/charge.ts",
+            "__tests__/game/be17-c4-empurrao.test.ts"
+          ],
+          "refs": [
+            "US-062",
+            "AC-201",
+            "AC-202",
+            "AC-203"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-3",
+      "branch": "spec/be17-balanceamento-armas-faixa-3",
+      "worktree": "../onp-worktrees/your-magic-be17-balanceamento-armas-faixa-3",
+      "tarefas": [
+        {
+          "id": "T-076",
+          "titulo": "Luz do tiro e da explosão na visão do servidor",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/game/vision.ts",
+            "__tests__/game/be17-luz.test.ts"
+          ],
+          "refs": [
+            "US-056",
+            "US-062",
+            "AC-185",
+            "AC-186",
+            "AC-187",
+            "AC-204"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-4",
+      "branch": "spec/be17-balanceamento-armas-faixa-4",
+      "worktree": "../onp-worktrees/your-magic-be17-balanceamento-armas-faixa-4",
+      "tarefas": [
+        {
+          "id": "T-077",
+          "titulo": "Tela clareia as células iluminadas",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/lib/light-map.ts",
+            "app/lib/cave-light.ts",
+            "app/lib/cave-scene.ts",
+            "__tests__/lib/be17-light-map.test.ts"
+          ],
+          "refs": [
+            "US-056",
+            "AC-188"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-5",
+      "branch": "spec/be17-balanceamento-armas-faixa-5",
+      "worktree": "../onp-worktrees/your-magic-be17-balanceamento-armas-faixa-5",
+      "tarefas": [
+        {
+          "id": "T-078",
+          "titulo": "Animação do tiro e partículas da explosão",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/components/cave/projectile-sprite.tsx",
+            "app/components/cave/camera-layer.tsx",
+            "app/components/cave/explosion-burst.tsx",
+            "app/globals.css",
+            "__tests__/components/be17-animacoes.test.tsx"
+          ],
+          "refs": [
+            "US-057",
+            "US-062",
+            "AC-189",
+            "AC-205"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-6",
+      "branch": "spec/be17-balanceamento-armas-faixa-6",
+      "worktree": "../onp-worktrees/your-magic-be17-balanceamento-armas-faixa-6",
+      "tarefas": [
+        {
+          "id": "T-079",
+          "titulo": "Segurar o mouse ataca sem parar",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "low",
+          "arquivos": [
+            "app/components/cave/cave-view.tsx",
+            "__tests__/components/be17-mouse-segurado.test.tsx"
+          ],
+          "refs": [
+            "US-060",
+            "AC-199"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [],
+  "concluidas": [],
+  "avisos": []
+}

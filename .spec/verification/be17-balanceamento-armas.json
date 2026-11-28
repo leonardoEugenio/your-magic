@@ -1,0 +1,27 @@
+{
+  "feature": "be17-balanceamento-armas",
+  "timestamp": "2026-11-28T20:40:25.102Z",
+  "gitRev": "ce6ad8b",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 334,
+  "results": {
+    "AC-197": {
+      "status": "pass",
+      "testName": "be17 — Pistola de rajada e Arco mais lento @spec:AC-197 Pistola começa com 6 balas e só dispara de novo 150 ms depois @spec:AC-197 Pistola começa com 6 balas e só dispara de novo 150 ms depois",
+      "method": "jest-json"
+    },
+    "AC-198": {
+      "status": "pass",
+      "testName": "be17 — Pistola de rajada e Arco mais lento @spec:AC-198 recarga da Pistola (R) cobra a matéria, enche a carga e trava o disparo por 600 ms @spec:AC-198 recarga da Pistola (R) cobra a matéria, enche a carga e trava o disparo por 600 ms",
+      "method": "jest-json"
+    },
+    "AC-200": {
+      "status": "pass",
+      "testName": "be17 — Pistola de rajada e Arco mais lento @spec:AC-200 a flecha do Arco volta sozinha só aos 300 ms, cobrando 1 de matéria @spec:AC-200 a flecha do Arco volta sozinha só aos 300 ms, cobrando 1 de matéria",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

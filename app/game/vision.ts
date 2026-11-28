@@ -134,7 +134,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     const cellX = Math.floor(x);
     const cellY = Math.floor(y);
     if (cellX < 0 || cellY < 0 || cellX >= VIEW_WIDTH || cellY >= VIEW_HEIGHT || rows[cellY][cellX] === HIDDEN) continue;
-    projectiles.push({ x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType, weapon: projectile.weapon.name });
+    projectiles.push({ id: projectile.id, x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType, weapon: projectile.weapon.name });
   }
 
   // Paredes rachadas que o jogador enxerga.

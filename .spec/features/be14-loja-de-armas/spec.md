@@ -91,14 +91,14 @@ melhor para cada situação.
 - **Dado** um jogador com o Arco recém-comprado
 - **Quando** ele dispara
 - **Então** sai uma flecha (projétil) que voa até 7 células
-- **E** a carga começa com 6 flechas e cai para 5
+- **E** a carga começa com 1 flecha e cai para 0 (números da be16/be17)
 
 #### AC-144 — Pistola dispara balas mais fortes e rápidas
 
 - **Dado** um jogador com a Pistola recém-comprada, mirando uma parede inteira
 - **Quando** ele dispara
 - **Então** a bala anda mais rápido que a flecha e quebra a parede inteira num tiro só
-- **E** a carga começa com 8 balas e cai para 7
+- **E** a carga começa com 6 balas e cai para 5 (números da be16/be17)
 
 #### AC-145 — C4: Espaço planta o explosivo
 
