@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
+import { IndustrialStatus } from "@/app/components/cave/ammo-status";
 import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
 import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
@@ -64,6 +65,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
 
   return (
     <>
+      <IndustrialStatus industrial={view.industrial ?? 0} />
       <div ref={host} data-cave-host aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${shake}`} />
       <div
         ref={frame}

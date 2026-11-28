@@ -1,5 +1,6 @@
 import { breakArea, damageWalls } from "@/app/game/area";
 import { slide, snapStep } from "@/app/game/slide";
+import { isBreakable } from "@/app/game/blocks";
 import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
 import { angleForDirection, cellAt, directionForAngle } from "@/app/game/grid";
 import type { Cave, CavePlayer, Position } from "@/app/types/cave";
@@ -90,7 +91,7 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
       lastFree = position;
       continue;
     }
-    if (cell === "#") return breakArea(cave, player, position, rayDirection, weapon, true) > 0 ? "broke" : "cracked";
+    if (isBreakable(cell)) return breakArea(cave, player, position, rayDirection, weapon, true) > 0 ? "broke" : "cracked";
     break;
   }
   return breakArea(cave, player, lastFree, rayDirection, weapon, false) > 0 ? "broke" : "swung";
@@ -138,7 +139,7 @@ function dashStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: numbe
     hitSomeone = true;
   }
   if (hitSomeone) return "swung";
-  if (cellAt(cave.map, ahead.x, ahead.y) === "#") {
+  if (isBreakable(cellAt(cave.map, ahead.x, ahead.y))) {
     return breakArea(cave, player, ahead, direction, weapon, true) > 0 ? "broke" : "cracked";
   }
   return "swung";

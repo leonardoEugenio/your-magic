@@ -18,3 +18,16 @@ export function AmmoStatus({ slot }: { slot: SlotView | null }) {
     </p>
   );
 }
+
+// Saldo de material industrial (be19), ao lado dos pontos de matéria.
+export function IndustrialStatus({ industrial }: { industrial: number }) {
+  return (
+    <p
+      aria-label="Material industrial"
+      data-hud="industrial"
+      className="pointer-events-none fixed right-3 top-16 z-20 rounded-full border-2 border-cave-stone/80 bg-cave-panel/80 px-3 py-1 text-sm text-[#e9d5ff]"
+    >
+      <strong className="font-bold text-cave-gold">{industrial}</strong> de material industrial
+    </p>
+  );
+}
