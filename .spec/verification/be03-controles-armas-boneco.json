@@ -1,15 +1,15 @@
 {
   "feature": "be03-controles-armas-boneco",
-  "timestamp": "2026-11-28T06:03:50.283Z",
-  "gitRev": "c772adb",
+  "timestamp": "2026-11-28T06:11:04.107Z",
+  "gitRev": "fd2413d",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
-  "exitCode": 1,
-  "testsParsed": 103,
+  "exitCode": 0,
+  "testsParsed": 108,
   "results": {
     "AC-025": {
-      "status": "fail",
-      "testName": "@spec:AC-025 andar contra a parede só bloqueia @spec:AC-025 andar contra a parede só bloqueia",
+      "status": "pass",
+      "testName": "regras da caverna: time, passos e barra de armas @spec:AC-025 andar contra a parede só bloqueia e vira o boneco, sem quebrar nem dar ponto @spec:AC-025 andar contra a parede só bloqueia e vira o boneco, sem quebrar nem dar ponto",
       "method": "jest-json"
     },
     "AC-037": {
@@ -38,18 +38,33 @@
       "method": "jest-json"
     },
     "AC-030": {
-      "status": "skip",
+      "status": "pass",
       "testName": "@spec:AC-030 escolher o time deixa só a caverna na tela @spec:AC-030 escolher o time deixa só a caverna na tela",
       "method": "jest-json"
     },
     "AC-031": {
-      "status": "skip",
+      "status": "pass",
       "testName": "@spec:AC-031 trocar de time pela caverna @spec:AC-031 trocar de time pela caverna",
+      "method": "jest-json"
+    },
+    "AC-032": {
+      "status": "pass",
+      "testName": "@spec:AC-032 cada jogador é um boneco com nome e faixa do time @spec:AC-032 cada jogador é um boneco com nome e faixa do time",
       "method": "jest-json"
     },
     "AC-033": {
       "status": "pass",
       "testName": "visão do jogador @spec:AC-033 o rosto olha para onde o boneco virou, na view dele e na de quem o enxerga @spec:AC-033 o rosto olha para onde o boneco virou, na view dele e na de quem o enxerga",
+      "method": "jest-json"
+    },
+    "AC-034": {
+      "status": "pass",
+      "testName": "@spec:AC-034 as pernas alternam ao andar @spec:AC-034 as pernas alternam ao andar",
+      "method": "jest-json"
+    },
+    "AC-035": {
+      "status": "pass",
+      "testName": "@spec:AC-035 o braço estica ao bater @spec:AC-035 o braço estica ao bater",
       "method": "jest-json"
     },
     "AC-036": {

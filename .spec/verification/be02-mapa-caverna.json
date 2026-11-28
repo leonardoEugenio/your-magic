@@ -1,15 +1,15 @@
 {
   "feature": "be02-mapa-caverna",
-  "timestamp": "2026-11-28T05:45:55.996Z",
-  "gitRev": "32defea",
+  "timestamp": "2026-11-28T06:10:31.576Z",
+  "gitRev": "fd2413d",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 0,
-  "testsParsed": 84,
+  "testsParsed": 108,
   "results": {
     "AC-009": {
       "status": "pass",
-      "testName": "regras da caverna @spec:AC-009 escolher o time leva o jogador para a base do time, ao lado da bandeira @spec:AC-009 escolher o time leva o jogador para a base do time, ao lado da bandeira",
+      "testName": "regras da caverna: time, passos e barra de armas @spec:AC-009 escolher o time leva o jogador para a base do time, ao lado da bandeira @spec:AC-009 escolher o time leva o jogador para a base do time, ao lado da bandeira",
       "method": "jest-json"
     },
     "AC-010": {
@@ -24,7 +24,7 @@
     },
     "AC-022": {
       "status": "pass",
-      "testName": "regras da caverna @spec:AC-022 trocar de time leva à outra base e mantém os pontos @spec:AC-022 trocar de time leva à outra base e mantém os pontos",
+      "testName": "regras da caverna: time, passos e barra de armas @spec:AC-022 trocar de time leva à outra base e mantém os pontos @spec:AC-022 trocar de time leva à outra base e mantém os pontos",
       "method": "jest-json"
     },
     "AC-023": {
@@ -34,17 +34,17 @@
     },
     "AC-012": {
       "status": "pass",
-      "testName": "regras da caverna @spec:AC-012 andar para uma célula vazia move uma célula nas quatro direções @spec:AC-012 andar para uma célula vazia move uma célula nas quatro direções",
+      "testName": "regras da caverna: time, passos e barra de armas @spec:AC-012 andar para uma célula vazia move uma célula nas quatro direções @spec:AC-012 andar para uma célula vazia move uma célula nas quatro direções",
       "method": "jest-json"
     },
     "AC-013": {
       "status": "pass",
-      "testName": "regras da caverna @spec:AC-013 andar contra parede quebra a parede, dá 1 ponto e mantém o jogador no lugar @spec:AC-013 andar contra parede quebra a parede, dá 1 ponto e mantém o jogador no lugar",
+      "testName": "bater e trocar de arma no servidor @spec:AC-013 Espaço soca a parede para onde o boneco está virado e dá 1 ponto @spec:AC-013 Espaço soca a parede para onde o boneco está virado e dá 1 ponto",
       "method": "jest-json"
     },
     "AC-014": {
       "status": "pass",
-      "testName": "regras da caverna @spec:AC-014 rocha da borda não quebra @spec:AC-014 rocha da borda não quebra",
+      "testName": "regras da caverna: bater com Espaço @spec:AC-014 Espaço contra a rocha da borda não quebra @spec:AC-014 Espaço contra a rocha da borda não quebra",
       "method": "jest-json"
     },
     "AC-015": {
@@ -54,12 +54,12 @@
     },
     "AC-016": {
       "status": "pass",
-      "testName": "regras da caverna @spec:AC-016 segundo soco antes de 100 ms é ignorado e volta a funcionar depois @spec:AC-016 segundo soco antes de 100 ms é ignorado e volta a funcionar depois",
+      "testName": "regras da caverna: time, passos e barra de armas @spec:AC-016 andar respeita intervalo mínimo de 100 ms entre passos @spec:AC-016 andar respeita intervalo mínimo de 100 ms entre passos",
       "method": "jest-json"
     },
     "AC-024": {
       "status": "pass",
-      "testName": "regras da caverna @spec:AC-024 jogadores podem ocupar a mesma célula @spec:AC-024 jogadores podem ocupar a mesma célula",
+      "testName": "regras da caverna: time, passos e barra de armas @spec:AC-024 jogadores podem ocupar a mesma célula @spec:AC-024 jogadores podem ocupar a mesma célula",
       "method": "jest-json"
     },
     "AC-017": {

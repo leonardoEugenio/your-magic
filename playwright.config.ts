@@ -3,6 +3,9 @@ import dotenv from "dotenv";
 
 dotenv.config({ path: ".env.test" });
 
+const E2E_PORT = 3100;
+const E2E_URL = `http://localhost:${E2E_PORT}`;
+
 export default defineConfig({
   testDir: "./app/tests",
   fullyParallel: true,
@@ -12,16 +15,19 @@ export default defineConfig({
   workers: 1,
   reporter: "html",
   use: {
-    baseURL: process.env.BASE_URL ?? "http://localhost:3000",
+    baseURL: E2E_URL,
     trace: "on-first-retry",
   },
 
+  // Servidor próprio dos testes, sempre novo: porta e pasta de build
+  // separadas do `npm run dev` de quem está jogando (que pode estar com
+  // código antigo, já que o server.ts não recarrega sozinho).
   webServer: {
     command: "npm run dev",
-    url: process.env.BASE_URL ?? "http://localhost:3000",
-    reuseExistingServer: !process.env.CI,
+    url: E2E_URL,
+    reuseExistingServer: false,
     // Semente fixa: o mapa (e a base onde o jogador nasce) é o mesmo em todo teste.
-    env: { MAP_SEED: "1" },
+    env: { MAP_SEED: "1", PORT: String(E2E_PORT), NEXT_DIST_DIR: ".next-e2e" },
   },
 
   projects: [

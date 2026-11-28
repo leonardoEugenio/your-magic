@@ -1,7 +1,7 @@
 # Spec: Controles, barra de armas e boneco
 
 > feature: be03-controles-armas-boneco
-> status: pronta
+> status: auditada
 
 ## Contexto
 
