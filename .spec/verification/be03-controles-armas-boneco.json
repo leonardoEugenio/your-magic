@@ -1,0 +1,62 @@
+{
+  "feature": "be03-controles-armas-boneco",
+  "timestamp": "2026-11-28T06:03:50.283Z",
+  "gitRev": "c772adb",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 103,
+  "results": {
+    "AC-025": {
+      "status": "fail",
+      "testName": "@spec:AC-025 andar contra a parede só bloqueia @spec:AC-025 andar contra a parede só bloqueia",
+      "method": "jest-json"
+    },
+    "AC-037": {
+      "status": "pass",
+      "testName": "regras da caverna: bater com Espaço @spec:AC-037 soco no ar sai, conta o golpe, não muda o mapa nem dá ponto e respeita os 100 ms @spec:AC-037 soco no ar sai, conta o golpe, não muda o mapa nem dá ponto e respeita os 100 ms",
+      "method": "jest-json"
+    },
+    "AC-026": {
+      "status": "pass",
+      "testName": "visão do jogador @spec:AC-026 a view traz 9 espaços com o soco no primeiro, já selecionado, e os demais vazios @spec:AC-026 a view traz 9 espaços com o soco no primeiro, já selecionado, e os demais vazios",
+      "method": "jest-json"
+    },
+    "AC-027": {
+      "status": "pass",
+      "testName": "bater e trocar de arma no servidor @spec:AC-027 teclas 1 a 9 selecionam o espaço pedido @spec:AC-027 teclas 1 a 9 selecionam o espaço pedido",
+      "method": "jest-json"
+    },
+    "AC-028": {
+      "status": "pass",
+      "testName": "bater e trocar de arma no servidor @spec:AC-028 rodinha passa para o próximo e o anterior, com volta nas pontas @spec:AC-028 rodinha passa para o próximo e o anterior, com volta nas pontas",
+      "method": "jest-json"
+    },
+    "AC-029": {
+      "status": "pass",
+      "testName": "regras da caverna: bater com Espaço @spec:AC-029 espaço vazio selecionado não bate: a parede fica inteira e sem ponto @spec:AC-029 espaço vazio selecionado não bate: a parede fica inteira e sem ponto",
+      "method": "jest-json"
+    },
+    "AC-030": {
+      "status": "skip",
+      "testName": "@spec:AC-030 escolher o time deixa só a caverna na tela @spec:AC-030 escolher o time deixa só a caverna na tela",
+      "method": "jest-json"
+    },
+    "AC-031": {
+      "status": "skip",
+      "testName": "@spec:AC-031 trocar de time pela caverna @spec:AC-031 trocar de time pela caverna",
+      "method": "jest-json"
+    },
+    "AC-033": {
+      "status": "pass",
+      "testName": "visão do jogador @spec:AC-033 o rosto olha para onde o boneco virou, na view dele e na de quem o enxerga @spec:AC-033 o rosto olha para onde o boneco virou, na view dele e na de quem o enxerga",
+      "method": "jest-json"
+    },
+    "AC-036": {
+      "status": "pass",
+      "testName": "visão do jogador @spec:AC-036 a arma selecionada aparece na mão; espaço vazio deixa a mão vazia @spec:AC-036 a arma selecionada aparece na mão; espaço vazio deixa a mão vazia",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

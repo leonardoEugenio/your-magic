@@ -9,8 +9,7 @@
   já commitado antes das faixas — ver design.md.
 -->
 
-## T-009 — Regras: virar, bater com Espaço e barra de armas [pendente]
-
+## T-009 — Regras: virar, bater com Espaço e barra de armas [concluida]
 - Refs: US-008, US-009, AC-013, AC-014, AC-016, AC-024, AC-025, AC-027, AC-028, AC-029, AC-037
 - Arquivos: app/game/cave.ts, __tests__/game/cave.test.ts
 - Esforço: alto
@@ -21,16 +20,14 @@
   e `cycleSlot(cave, id, +1|-1)` com volta. Nascimento virado para o inimigo.
   Atualizar os testes de be02 (AC-013, AC-014, AC-016) para a nova regra.
 
-## T-010 — Visão: estado do boneco e da barra na view [pendente]
-
+## T-010 — Visão: estado do boneco e da barra na view [concluida]
 - Refs: US-011, AC-026, AC-033, AC-036
 - Arquivos: app/game/vision.ts, __tests__/game/vision.test.ts
 - Esforço: medio
 - Notas: Preencher `self`, `slots`, `selectedSlot` e os campos de boneco
   (`facing`, `weapon`, `steps`, `punches`) de cada jogador visível.
 
-## T-011 — Servidor: mensagens de bater e trocar de arma [pendente]
-
+## T-011 — Servidor: mensagens de bater e trocar de arma [concluida]
 - Refs: US-008, US-009, AC-013, AC-015, AC-027, AC-028
 - Arquivos: app/game/cave.ts, app/services/cave-session.ts, app/services/room-socket.ts, __tests__/services/cave-socket.test.ts
 - Esforço: medio
@@ -38,8 +35,7 @@
   enxerga a mudança. Atualizar o teste de be02 AC-015 (agora quebra com
   `attack`).
 
-## T-012 — Tela cheia, botão de trocar de time, barra de armas e teclas [pendente]
-
+## T-012 — Tela cheia, botão de trocar de time, barra de armas e teclas [concluida]
 - Refs: US-008, US-009, US-010, AC-013, AC-025, AC-026, AC-027, AC-028, AC-029, AC-030, AC-031
 - Arquivos: app/page.tsx, app/hooks/use-room.ts, app/hooks/use-move-keys.ts, app/components/cave/weapon-bar.tsx, app/components/cave/cave-hud.tsx, app/tests/caverna.spec.ts, app/tests/sala.spec.ts, app/tests/controles.spec.ts
 - Esforço: alto
