@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "proximoId": 3,
+  "licoes": [
+    {
+      "id": "L-001",
+      "texto": "E2E sempre sobem um servidor próprio e isolado (porta e distDir separados); nunca reaproveitar um dev server já aberto, que pode estar com server.ts antigo",
+      "chave": "VERIFY_FALHOU::e2e sempre sobem um servidor proprio e isolado porta e distdir separados nunca reaproveitar um dev server ja aberto que pode estar com server ts antigo",
+      "sinal": "VERIFY_FALHOU",
+      "escopo": "e2e",
+      "status": "candidata",
+      "recorrencia": 1,
+      "features": [
+        "be03-controles-armas-boneco"
+      ],
+      "evidencias": [
+        {
+          "fonte": "AC-025",
+          "feature": "be03-controles-armas-boneco",
+          "quando": "2026-11-28T06:11:25.592Z",
+          "gitRev": "c772adb"
+        }
+      ],
+      "penalidades": 0,
+      "criadaEm": "2026-11-28T06:11:25.592Z",
+      "ultimaVez": "2026-11-28T06:11:25.592Z"
+    },
+    {
+      "id": "L-002",
+      "texto": "Em faixas paralelas, tarefa cujos testes dependem do código de outra faixa só é considerada pronta depois do verify na branch de trabalho, já com todas as faixas mescladas",
+      "chave": "TASK_CONCLUIDA_SEM_PROVA::em faixas paralelas tarefa cujos testes dependem do codigo de outra faixa so e considerada pronta depois do verify na branch de trabalho ja com todas as faixas mescladas",
+      "sinal": "TASK_CONCLUIDA_SEM_PROVA",
+      "escopo": null,
+      "status": "candidata",
+      "recorrencia": 1,
+      "features": [
+        "be03-controles-armas-boneco"
+      ],
+      "evidencias": [
+        {
+          "fonte": "T-012",
+          "feature": "be03-controles-armas-boneco",
+          "quando": "2026-11-28T06:11:25.691Z",
+          "gitRev": "c772adb"
+        }
+      ],
+      "penalidades": 0,
+      "criadaEm": "2026-11-28T06:11:25.691Z",
+      "ultimaVez": "2026-11-28T06:11:25.691Z"
+    }
+  ]
+}
