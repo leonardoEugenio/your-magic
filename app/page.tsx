@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CaveHud } from "@/app/components/cave/cave-hud";
 import { CaveView } from "@/app/components/cave/cave-view";
 import { WeaponBar } from "@/app/components/cave/weapon-bar";
+import { AmmoStatus } from "@/app/components/cave/ammo-status";
 import { WeaponForge } from "@/app/components/cave/weapon-forge";
 import { Toast } from "@/app/components/toast";
 import { JoinForm } from "@/app/components/room/join-form";
@@ -29,6 +30,7 @@ export default function Home() {
     attack,
     selectSlot,
     cycleSlot,
+    reload,
     forgeWeapon,
   } = useRoom();
   const [teamsOpen, setTeamsOpen] = useState(false);
@@ -39,6 +41,7 @@ export default function Home() {
     onAttack: attack,
     onSelectSlot: selectSlot,
     onCycleSlot: cycleSlot,
+    onReload: reload,
   });
 
   function handleChooseTeam(team: Team) {
@@ -78,7 +81,13 @@ export default function Home() {
         <CaveView view={view} username={player.username} />
       </div>
       <WeaponBar view={view} />
-      <WeaponForge forging={forging} error={forgeError} onForge={forgeWeapon} />
+      <AmmoStatus slot={view.slotDetails[view.selectedSlot]} />
+      <WeaponForge
+        forging={forging}
+        error={forgeError}
+        onForge={forgeWeapon}
+        pending={view.slotDetails.find((slot) => slot?.status === "construindo") ?? null}
+      />
       {apiError && (
         <Toast key={apiError.id} title="Erro da API da IA" message={apiError.text} onClose={dismissApiError} />
       )}

@@ -1,6 +1,7 @@
 "use client";
 
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
+import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { WallDebris } from "@/app/components/cave/wall-debris";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
 import {
@@ -62,6 +63,11 @@ export function CaveView({ view, username }: CaveViewProps) {
                 {isBreaking && <WallDebris />}
                 {isSelf && <PlayerSprite sprite={view.self} self />}
                 {other && <PlayerSprite sprite={other} />}
+                {view.projectiles
+                  .filter((projectile) => projectile.x === x && projectile.y === y)
+                  .map((projectile, index) => (
+                    <ProjectileSprite key={index} projectile={projectile} />
+                  ))}
               </div>
             );
           }),

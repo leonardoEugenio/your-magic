@@ -54,8 +54,8 @@
   explosão de raio 2. As instruções do Gemini explicam raio em células.
 
 ## T-032 — Tela: projétil, munição, tecla R e progresso na forja [pendente]
-- Refs: US-023, US-024, US-025, AC-076, AC-078, AC-079, AC-081, AC-083, AC-084
-- Arquivos: app/components/cave/projectile-sprite.tsx, app/components/cave/forge-progress.tsx, app/components/cave/ammo-status.tsx, app/components/cave/cave-view.tsx, app/components/cave/weapon-bar.tsx, app/components/cave/weapon-forge.tsx, app/hooks/use-move-keys.ts, app/hooks/use-room.ts, app/page.tsx, __tests__/components/projectile-sprite.test.tsx, __tests__/components/forge-progress.test.tsx, __tests__/components/ammo-status.test.tsx
+- Refs: US-023, US-024, US-025, AC-045, AC-076, AC-077, AC-078, AC-079, AC-081, AC-083, AC-084
+- Arquivos: app/components/cave/projectile-sprite.tsx, app/components/cave/forge-progress.tsx, app/components/cave/ammo-status.tsx, app/components/cave/cave-view.tsx, app/components/cave/weapon-bar.tsx, app/components/cave/weapon-forge.tsx, app/hooks/use-move-keys.ts, app/hooks/use-room.ts, app/page.tsx, __tests__/components/projectile-sprite.test.tsx, __tests__/components/forge-progress.test.tsx, __tests__/components/ammo-status.test.tsx, __tests__/components/weapon-forge.test.tsx, .spec/features/be05-armas-ia/spec.md
 - Esforço: alto
 - Notas: Componentes novos; nos existentes, só mudanças pequenas (a be09
   reestiliza tudo). R envia `reload`. Aviso "Sem munição — aperte R (N pontos

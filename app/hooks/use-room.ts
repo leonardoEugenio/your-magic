@@ -62,6 +62,7 @@ export function useRoom() {
   const attack = useCallback(() => send({ type: "attack" }), [send]);
   const selectSlot = useCallback((slot: number) => send({ type: "selectSlot", slot }), [send]);
   const cycleSlot = useCallback((delta: 1 | -1) => send({ type: "cycleSlot", delta }), [send]);
+  const reload = useCallback(() => send({ type: "reload" }), [send]);
 
   const forgeWeapon = useCallback(
     (prompt: string) => {
@@ -91,6 +92,7 @@ export function useRoom() {
     attack,
     selectSlot,
     cycleSlot,
+    reload,
     forgeWeapon,
   };
 }

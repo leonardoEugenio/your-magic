@@ -40,7 +40,7 @@ receber uma arma de verdade na barra, para lutar do meu jeito.
 
 - **Dado** um jogador que acabou de clicar em "Criar arma" com um prompt preenchido
 - **Quando** a IA ainda não respondeu
-- **Então** o botão mostra "Criando…" e fica desativado até a resposta
+- **Então** no lugar do campo e do botão aparece a barra "Criando “<prompt>”…" até a resposta, e não dá para pedir outra arma (revisto na be08, AC-083)
 - **E** com o campo do prompt vazio o botão "Criar arma" fica desativado
 
 #### AC-046 — Falha da IA não gasta nada

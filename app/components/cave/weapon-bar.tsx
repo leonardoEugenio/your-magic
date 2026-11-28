@@ -87,6 +87,9 @@ function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps
       <span className="self-start font-bold">{index + 1}</span>
       <span className="w-full truncate text-center">{weapon}</span>
       {slot?.status === "construindo" && <SlotProgress slot={slot} />}
+      {slot?.status === "pronta" && slot.ammo !== null && (
+        <span data-ammo className="text-[9px] font-semibold leading-3">{slot.ammo}/{slot.ammoCapacity}</span>
+      )}
       {slot && open && <SlotDetails slot={slot} id={detailsId} />}
     </li>
   );

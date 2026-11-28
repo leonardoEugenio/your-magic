@@ -15,10 +15,19 @@ describe("forja", () => {
     expect(onForge).toHaveBeenCalledWith("espada de fogo");
   });
 
-  it("@spec:AC-045 enquanto a IA trabalha o botão mostra 'Criando…' e fica desativado", async () => {
-    render(<WeaponForge forging error={null} onForge={jest.fn()} />);
-    await userEvent.type(screen.getByLabelText("Descreva sua arma"), "espada");
-    expect(screen.getByRole("button", { name: "Criando…" })).toBeDisabled();
+  it("@spec:AC-045 @spec:AC-083 enquanto a IA trabalha o campo vira a barra Criando e não dá para pedir outra", async () => {
+    const onForge = jest.fn();
+    const { rerender } = render(<WeaponForge forging={false} error={null} onForge={onForge} />);
+    await userEvent.type(screen.getByLabelText("Descreva sua arma"), "arco de gelo");
+
+    rerender(<WeaponForge forging error={null} onForge={onForge} />);
+
+    expect(screen.getByRole("progressbar", { name: "Criando “arco de gelo”…" })).toHaveTextContent("Criando “arco de gelo”…");
+    expect(screen.queryByLabelText("Descreva sua arma")).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Criar arma" })).not.toBeInTheDocument();
+
+    rerender(<WeaponForge forging={false} error={null} onForge={onForge} />);
+    expect(screen.getByLabelText("Descreva sua arma")).toHaveValue("arco de gelo");
   });
 
   it("@spec:AC-046 mostra o erro da forja", () => {

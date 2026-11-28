@@ -25,6 +25,8 @@ export type CaveControls = {
   onAttack: () => void;
   onSelectSlot: (slot: number) => void;
   onCycleSlot: (delta: 1 | -1) => void;
+  // Tecla R: recarrega a arma de distância (be08).
+  onReload?: () => void;
 };
 
 function isTypingTarget(target: EventTarget | null): boolean {
@@ -37,7 +39,7 @@ function isTypingTarget(target: EventTarget | null): boolean {
 // teclas de andar e o Espaço são guardados enquanto estão seguradas e
 // reenviados juntos — assim dá para andar e bater ao mesmo tempo.
 export function useMoveKeys(enabled: boolean, controls: CaveControls) {
-  const { onMove, onAttack, onSelectSlot, onCycleSlot } = controls;
+  const { onMove, onAttack, onSelectSlot, onCycleSlot, onReload } = controls;
 
   useEffect(() => {
     if (!enabled) return;
@@ -63,6 +65,12 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
         if (direction) heldDirections = [...heldDirections.filter((held) => held !== direction), direction];
         else attackHeld = true;
         return direction ? onMove(direction) : onAttack();
+      }
+
+      if (event.key.toLowerCase() === "r" && onReload) {
+        event.preventDefault();
+        if (!event.repeat) onReload();
+        return;
       }
 
       if (/^[1-9]$/.test(event.key)) {
@@ -102,5 +110,5 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
       window.removeEventListener("blur", releaseAll);
       window.removeEventListener("wheel", handleWheel);
     };
-  }, [enabled, onMove, onAttack, onSelectSlot, onCycleSlot]);
+  }, [enabled, onMove, onAttack, onSelectSlot, onCycleSlot, onReload]);
 }
