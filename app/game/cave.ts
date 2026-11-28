@@ -5,6 +5,7 @@ import {
   type Direction,
   type Position,
   MOVE_COOLDOWN_MS,
+  MOVE_TOLERANCE_MS,
   SLOT_COUNT,
   punchSlot,
 } from "@/app/types/cave";
@@ -89,10 +90,12 @@ export function move(cave: Cave, id: string, direction: Direction, now: number):
     return hit === "no-melee" ? "blocked" : hit;
   }
   if (cell !== ".") return "blocked";
-  if (now - player.lastMoveAt < MOVE_COOLDOWN_MS) return "too-soon";
+  if (now - player.lastMoveAt < MOVE_COOLDOWN_MS - MOVE_TOLERANCE_MS) return "too-soon";
 
   player.position = target;
-  player.lastMoveAt = now;
+  // Passo adiantado: o relógio anda os 100 ms inteiros, e o próximo passo
+  // espera o que este adiantou. Passo atrasado não acumula crédito.
+  player.lastMoveAt = Math.max(now, player.lastMoveAt + MOVE_COOLDOWN_MS);
   player.steps += 1;
   return "moved";
 }

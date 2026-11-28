@@ -1,0 +1,90 @@
+{
+  "runId": "your-magic-be11-passo-fluido-vida-do-bloco-mx0hl5gi",
+  "feature": "be11-passo-fluido-vida-do-bloco",
+  "agent": "claude",
+  "modo": "sequencial",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-28 14:09",
+  "branchTrabalho": "spec/be11-passo-fluido-vida-do-bloco",
+  "baseDir": ".spec/features/be11-passo-fluido-vida-do-bloco",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be11-passo-fluido-vida-do-bloco-logs",
+  "ondas": [],
+  "faixas": [],
+  "sequenciais": [
+    {
+      "id": "T-045",
+      "titulo": "Passo com tolerância de 20 ms",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "low",
+      "arquivos": [
+        "app/game/cave.ts",
+        "app/types/cave.ts",
+        "__tests__/game/cave-walk-pace.test.ts",
+        "__tests__/game/cave.test.ts"
+      ],
+      "refs": [
+        "US-035",
+        "AC-112",
+        "AC-113",
+        "AC-016"
+      ]
+    },
+    {
+      "id": "T-046",
+      "titulo": "Parede com 2 de vida; soco volta a 100 ms",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/types/cave.ts",
+        "app/game/cave.ts",
+        "app/game/area.ts",
+        "app/lib/weapon-fields.ts",
+        "app/services/weapon-generator.ts",
+        "__tests__/game/cave-wall-health.test.ts",
+        "__tests__/game/cave-punch-pace.test.ts",
+        "__tests__/game/cave-attack.test.ts",
+        "__tests__/game/cave-auto-hit.test.ts",
+        "__tests__/game/cave-area.test.ts",
+        "__tests__/game/cave-projectile.test.ts"
+      ],
+      "refs": [
+        "US-036",
+        "AC-114",
+        "AC-115",
+        "AC-116",
+        "AC-117",
+        "AC-016",
+        "AC-037",
+        "AC-065",
+        "AC-070",
+        "AC-071",
+        "AC-072"
+      ]
+    },
+    {
+      "id": "T-047",
+      "titulo": "Parede rachada na view e na tela",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "low",
+      "arquivos": [
+        "app/types/cave.ts",
+        "app/game/vision.ts",
+        "app/components/cave/cave-tile.tsx",
+        "app/components/cave/cave-view.tsx",
+        "__tests__/game/vision.test.ts",
+        "__tests__/components/cave-tile.test.tsx"
+      ],
+      "refs": [
+        "US-036",
+        "AC-118",
+        "AC-119"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}

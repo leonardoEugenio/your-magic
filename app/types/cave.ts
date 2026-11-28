@@ -7,6 +7,9 @@ export const MAP_HEIGHT = 60;
 export const VIEW_WIDTH = 21;
 export const VIEW_HEIGHT = 15;
 export const MOVE_COOLDOWN_MS = 100;
+// O passo pode chegar até 20 ms adiantado (atraso variável da rede); o
+// adiantamento sai do passo seguinte, então a média continua 10 por segundo.
+export const MOVE_TOLERANCE_MS = 20;
 // Até onde o jogador enxerga, em células, do centro dele (distância em linha reta).
 export const VISION_RADIUS = 7;
 
@@ -20,7 +23,7 @@ export type Direction = (typeof DIRECTIONS)[number];
 
 export type Position = { x: number; y: number };
 
-// O soco: alcance 1, intervalo 100 ms, de graça. Toda arma criada parte dele.
+// O soco: dano 1, alcance 1, intervalo 100 ms, de graça. Toda arma criada parte dele.
 export const STARTING_PUNCH: Weapon = { ...(punchValues() as Omit<Weapon, "price">), price: 0 };
 
 export function punchSlot(): WeaponSlot {

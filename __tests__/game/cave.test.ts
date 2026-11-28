@@ -34,13 +34,13 @@ describe("regras da caverna: time, passos e barra de armas", () => {
     expect(p1.steps).toBe(4);
   });
 
-  it("@spec:AC-016 andar respeita intervalo mínimo de 100 ms entre passos", () => {
+  it("@spec:AC-016 andar respeita intervalo de 100 ms entre passos (até 20 ms de tolerância)", () => {
     const { cave, p1 } = setup();
     const start = { x: p1.position.x, y: p1.position.y };
     expect(move(cave, "p1", "right", 1000)).toBe("moved");
-    expect(move(cave, "p1", "right", 1099)).toBe("too-soon");
+    expect(move(cave, "p1", "right", 1079)).toBe("too-soon");
     expect(p1.position).toEqual({ x: start.x + 1, y: start.y });
-    expect(move(cave, "p1", "right", 1100)).toBe("moved");
+    expect(move(cave, "p1", "right", 1080)).toBe("moved");
     expect(p1.position).toEqual({ x: start.x + 2, y: start.y });
   });
 
