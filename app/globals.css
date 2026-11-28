@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Caverna mágica (be09): fundo é o preto-roxo da área desconhecida. */
+  --background: #0b0710;
+  --foreground: #ede9fe;
 }
 
 @theme inline {
@@ -10,13 +11,14 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* Paleta da caverna (design.md de be09-interface-caverna). */
+  --color-cave-void: #0b0710;
+  --color-cave-panel: #1a1025;
+  --color-cave-floor: #3b2a4f;
+  --color-cave-stone: #6b4f8a;
+  --color-cave-stone-dark: #4a3563;
+  --color-cave-ink: #1c1326;
+  --color-cave-gold: #fbbf24;
 }
 
 body {

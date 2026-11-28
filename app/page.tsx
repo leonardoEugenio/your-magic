@@ -22,6 +22,7 @@ export default function Home() {
     error,
     forging,
     forgeError,
+    forgeMessage,
     apiError,
     dismissApiError,
     join,
@@ -67,35 +68,47 @@ export default function Home() {
     );
   }
 
-  // Com time: a caverna ocupa a tela e a lista de times só abre pelo botão.
+  // Com time: tela cheia em três faixas — HUD superior, caverna e HUD inferior.
+  // Os HUDs ficam fora da caverna: a câmera e a sombra da visão não os alcançam.
   return (
-    <main className="flex h-screen flex-col items-center justify-center gap-3 p-3">
+    <main data-screen="cave" className="fixed inset-0 flex h-dvh w-screen flex-col overflow-hidden bg-cave-void text-violet-100">
       <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} />
-      {error && !teamsOpen && (
-        <p role="alert" className="text-sm text-red-600">
-          {error}
-        </p>
-      )}
-      {/* A caverna cresce até caber na altura da tela (proporção 21 × 15 das células). */}
-      <div className="w-full [&>[role=grid]]:max-w-none" style={{ maxWidth: "calc((100vh - 11rem) * 21 / 15)" }}>
+      <div data-game-area className="relative min-h-0 flex-1 [container-type:size]">
+        {/* Erro do jogo por cima da escuridão do topo: não empurra nada. */}
+        {error && !teamsOpen && (
+          <p role="alert" className="absolute inset-x-0 top-2 z-20 mx-auto w-fit rounded border-2 border-red-500/70 bg-cave-panel px-3 py-1 text-sm text-red-300">
+            {error}
+          </p>
+        )}
         <CaveView view={view} username={player.username} />
       </div>
-      <WeaponBar view={view} />
-      <AmmoStatus slot={view.slotDetails[view.selectedSlot]} />
-      <WeaponForge
-        forging={forging}
-        error={forgeError}
-        onForge={forgeWeapon}
-        pending={view.slotDetails.find((slot) => slot?.status === "construindo") ?? null}
-      />
+      <footer
+        data-hud="bottom"
+        className="flex shrink-0 flex-col items-center gap-2 px-3 pt-2"
+        style={{
+          paddingBottom: "max(0.5rem, env(safe-area-inset-bottom))",
+          paddingLeft: "max(0.75rem, env(safe-area-inset-left))",
+          paddingRight: "max(0.75rem, env(safe-area-inset-right))",
+        }}
+      >
+        <WeaponBar view={view} />
+        <AmmoStatus slot={view.slotDetails[view.selectedSlot]} />
+        <WeaponForge
+          forging={forging}
+          error={forgeError}
+          success={forgeMessage}
+          onForge={forgeWeapon}
+          pending={view.slotDetails.find((slot) => slot?.status === "construindo") ?? null}
+        />
+      </footer>
       {apiError && (
         <Toast key={apiError.id} title="Erro da API da IA" message={apiError.text} onClose={dismissApiError} />
       )}
 
       {teamsOpen && (
-        <div className="fixed inset-0 flex flex-col items-center justify-center gap-4 overflow-auto bg-white/95 p-6 dark:bg-black/95">
+        <div className="fixed inset-0 z-30 flex flex-col items-center justify-center gap-4 overflow-auto bg-cave-void/95 p-6">
           <TeamBoard player={player} room={room} error={error} onChooseTeam={handleChooseTeam} />
-          <button onClick={() => setTeamsOpen(false)} className="rounded border border-neutral-500 px-4 py-2">
+          <button onClick={() => setTeamsOpen(false)} className="rounded border-2 border-cave-stone bg-cave-panel px-4 py-2 hover:brightness-125 active:translate-y-px">
             Voltar para a caverna
           </button>
         </div>

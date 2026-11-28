@@ -105,7 +105,7 @@ function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps
       onMouseLeave={hide}
       onFocus={show}
       onBlur={hide}
-      className={`relative flex h-16 w-14 shrink-0 flex-col items-center justify-between border-4 p-1 text-xs ${tone}`}
+      className={`relative flex h-14 w-[min(3.5rem,calc((100vw-4.5rem)/9))] shrink-0 flex-col items-center justify-between border-4 p-0.5 text-[10px] sm:h-16 sm:w-14 sm:p-1 sm:text-xs ${tone}`}
     >
       <span className="self-start font-bold">{index + 1}</span>
       {weapon ? <SlotIcon slot={slot} weapon={weapon} /> : <EmptySlotIcon />}
@@ -123,7 +123,7 @@ export function WeaponBar({ view }: WeaponBarProps) {
   const [openSlot, setOpenSlot] = useState<number | null>(null);
 
   return (
-    <ol aria-label="Barra de armas" className="flex max-w-full gap-1 overflow-x-auto sm:overflow-visible">
+    <ol aria-label="Barra de armas" className="flex max-w-full gap-1">
       {view.slots.map((weapon, index) => (
         <SlotCell
           key={index}

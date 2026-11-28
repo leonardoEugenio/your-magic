@@ -35,13 +35,18 @@ export function CaveView({ view, username }: CaveViewProps) {
   const { gridRef, breaking } = useCaveMotion(view);
 
   return (
-    // Moldura que esconde a borda da grade enquanto ela desliza.
-    <div className="w-full max-w-3xl overflow-hidden bg-black">
+    // A janela 21 × 15 cabe inteira na área do jogo (container de tamanho),
+    // centralizada, com células quadradas; o que sobra é a escuridão da página.
+    <div
+      data-cave-frame
+      className="absolute inset-0 m-auto overflow-hidden"
+      style={{ width: `min(100cqw, 100cqh * ${VIEW_WIDTH} / ${VIEW_HEIGHT})`, aspectRatio: `${VIEW_WIDTH} / ${VIEW_HEIGHT}` }}
+    >
       <div
         ref={gridRef}
         role="grid"
         aria-label="Caverna"
-        className="grid w-full border border-neutral-700"
+        className="grid w-full"
         style={{ gridTemplateColumns: `repeat(${VIEW_WIDTH}, minmax(0, 1fr))` }}
       >
         {view.rows.flatMap((row, y) =>

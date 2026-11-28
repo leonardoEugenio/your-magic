@@ -58,7 +58,7 @@
 - Notas: keyframes em globals.css (feito junto, depois de T-031). Mantém
   `data-part`, `data-pose` e `data-facing` atuais (testes de be03/be04).
 
-## T-034 — HUD superior compacto [pendente]
+## T-034 — HUD superior compacto [em-andamento]
 - Refs: US-023, AC-075, AC-091
 - Arquivos: app/components/cave/cave-hud.tsx, app/components/cave/hud-icons.tsx, app/tests/interface-hud.spec.ts
 - Esforço: medio
@@ -71,7 +71,7 @@
   `node node_modules/typescript/bin/tsc --noEmit`. Não mexa em app/page.tsx
   (a T-029 liga as props novas).
 
-## T-035 — Barra de armas em pixel art [pendente]
+## T-035 — Barra de armas em pixel art [em-andamento]
 - Refs: US-028, AC-088
 - Arquivos: app/components/cave/weapon-bar.tsx, __tests__/components/weapon-bar.test.tsx
 - Esforço: medio
@@ -85,7 +85,7 @@
   `node node_modules/typescript/bin/tsc --noEmit`. Não mexa em app/page.tsx
   (a T-029 liga as props novas).
 
-## T-036 — Forja com carregamento, erro e sucesso com custo [pendente]
+## T-036 — Forja com carregamento, erro e sucesso com custo [em-andamento]
 - Refs: US-028, AC-089, AC-090, AC-091
 - Arquivos: app/components/cave/weapon-forge.tsx, app/hooks/use-room.ts, __tests__/components/weapon-forge.test.tsx, app/tests/interface-forja.spec.ts
 - Esforço: medio

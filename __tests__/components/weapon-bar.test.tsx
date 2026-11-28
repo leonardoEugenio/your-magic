@@ -31,6 +31,7 @@ function viewWith(slot2: SlotView | null): PlayerView {
   const slotDetails = [PUNCH, slot2, ...Array<null>(7).fill(null)];
   return {
     rows: [],
+    origin: { x: 0, y: 0 },
     players: [],
     self: SELF,
     slots: slotDetails.map((slot) => slot?.name ?? null),
