@@ -107,3 +107,33 @@ describe("regras da arma: preço", () => {
     }
   });
 });
+
+describe("regras da arma: munição", () => {
+  it("@spec:AC-082 arma de distância sem munição, ou com 0, fica com 1 tiro por carga e recarga de 1 ponto", () => {
+    const missing: Record<string, unknown> = { ...punchValues(), weapon_type: "projetil" };
+    delete missing.ammo_capacity;
+    delete missing.ammo_cost;
+    const zero = { ...punchValues(), weapon_type: "projetil", ammo_capacity: 0, ammo_cost: 0 };
+
+    for (const raw of [missing, zero]) {
+      const weapon = normalizeWeapon(raw);
+      expect(weapon.ammo_capacity).toBe(1);
+      expect(weapon.ammo_cost).toBe(1);
+    }
+  });
+
+  it("@spec:AC-082 arma corpo a corpo continua com munição 0", () => {
+    const weapon = normalizeWeapon({ ...punchValues(), weapon_type: "corpo_a_corpo", ammo_capacity: 0, ammo_cost: 0 });
+
+    expect(weapon.ammo_capacity).toBe(0);
+    expect(weapon.ammo_cost).toBe(0);
+  });
+
+  it("@spec:AC-082 uma carga maior aumenta o piso de preço de uma arma de distância", () => {
+    const small = priceFloor(punchSpec({ weapon_type: "projetil", ammo_capacity: 1, ammo_cost: 1 }));
+    const large = priceFloor(punchSpec({ weapon_type: "projetil", ammo_capacity: 50, ammo_cost: 1 }));
+
+    expect(large).toBeGreaterThan(small);
+    expect(normalizeWeapon({ ...punchValues(), weapon_type: "projetil", ammo_capacity: 50, price: 1 }).price).toBe(large);
+  });
+});
