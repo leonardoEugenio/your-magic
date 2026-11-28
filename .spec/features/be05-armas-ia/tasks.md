@@ -68,14 +68,15 @@
 
 ## T-021 — Tela: forja, barra com progresso e detalhes, mão e brilho roxo [pendente]
 - Refs: US-015, US-016, US-018, US-019, AC-043, AC-044, AC-045, AC-046, AC-047, AC-048, AC-049, AC-051, AC-061, AC-062, AC-063
-- Arquivos: app/components/cave/weapon-forge.tsx, app/components/cave/weapon-bar.tsx, app/components/cave/player-sprite.tsx, app/components/cave/cave-hud.tsx, app/components/cave/cave-view.tsx, app/hooks/use-room.ts, app/hooks/use-move-keys.ts, app/globals.css, __tests__/components/weapon-bar.test.tsx, __tests__/components/player-sprite.test.tsx
+- Arquivos: app/components/cave/weapon-forge.tsx, app/components/cave/weapon-glyph.tsx, app/components/cave/weapon-bar.tsx, app/components/cave/player-sprite.tsx, app/components/cave/cave-hud.tsx, app/hooks/use-room.ts, app/globals.css, app/page.tsx, __tests__/components/weapon-bar.test.tsx, __tests__/components/player-sprite.test.tsx, __tests__/components/weapon-forge.test.tsx
 - Esforço: alto
 - Notas: Forja com campo (3–300 caracteres) e botão "Criar arma"/"Criando…",
   mensagens de erro do servidor. Teclas do jogo ignoradas com foco em campo de
   texto. Barra: nome, barra de progresso `n/preço` (`role="progressbar"`),
   detalhes (descrição, tipo, preço) no hover/foco. Mão com desenho por
   `weaponType`; brilho roxo ~600 ms quando `forges` aumenta. "Pontos de
-  matéria". Layout responsivo.
+  matéria". Layout responsivo. Feito: use-move-keys.ts já ignorava teclas em
+  campo de texto (be03), então não foi alterado.
 
 ## T-022 — E2E da forja e textos de pontos de matéria [pendente]
 - Refs: US-015, US-016, US-019, AC-043, AC-044, AC-045, AC-046, AC-048, AC-049, AC-050, AC-051, AC-063

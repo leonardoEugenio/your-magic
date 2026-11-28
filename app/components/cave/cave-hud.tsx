@@ -10,7 +10,7 @@ type CaveHudProps = {
 export function CaveHud({ view, onSwitchTeam }: CaveHudProps) {
   return (
     <div className="flex items-center gap-6">
-      <p>Pontos de construção: {view.points}</p>
+      <p>Pontos de matéria: {view.points}</p>
       <span
         role="img"
         aria-label="Seta para a bandeira inimiga"

@@ -19,6 +19,10 @@ export function useRoom() {
   const [room, setRoom] = useState<RoomSnapshot>(EMPTY_ROOM);
   const [view, setView] = useState<PlayerView | null>(null);
   const [error, setError] = useState<string | null>(null);
+  // Forja: pedido à IA em andamento e o último erro dela (fica na própria forja).
+  const forgingRef = useRef(false);
+  const [forging, setForging] = useState(false);
+  const [forgeError, setForgeError] = useState<string | null>(null);
 
   useEffect(() => {
     const socket = new WebSocket(socketUrl());
@@ -27,6 +31,12 @@ export function useRoom() {
     socket.onclose = () => setConnected(false);
     socket.onmessage = (event) => {
       const message = JSON.parse(event.data) as ServerMessage;
+      if (forgingRef.current && (message.type === "error" || message.type === "forgeResult")) {
+        forgingRef.current = false;
+        setForging(false);
+        setForgeError(message.type === "error" ? message.message : null);
+        return;
+      }
       if (message.type === "error") return setError(message.message);
       setError(null);
       if (message.type === "joined") setPlayer(message.player);
@@ -49,5 +59,30 @@ export function useRoom() {
   const selectSlot = useCallback((slot: number) => send({ type: "selectSlot", slot }), [send]);
   const cycleSlot = useCallback((delta: 1 | -1) => send({ type: "cycleSlot", delta }), [send]);
 
-  return { connected, player, room, view, error, join, chooseTeam, move, attack, selectSlot, cycleSlot };
+  const forgeWeapon = useCallback(
+    (prompt: string) => {
+      forgingRef.current = true;
+      setForging(true);
+      setForgeError(null);
+      send({ type: "forgeWeapon", prompt });
+    },
+    [send],
+  );
+
+  return {
+    connected,
+    player,
+    room,
+    view,
+    error,
+    forging,
+    forgeError,
+    join,
+    chooseTeam,
+    move,
+    attack,
+    selectSlot,
+    cycleSlot,
+    forgeWeapon,
+  };
 }

@@ -4,6 +4,7 @@ import { useState } from "react";
 import { CaveHud } from "@/app/components/cave/cave-hud";
 import { CaveView } from "@/app/components/cave/cave-view";
 import { WeaponBar } from "@/app/components/cave/weapon-bar";
+import { WeaponForge } from "@/app/components/cave/weapon-forge";
 import { JoinForm } from "@/app/components/room/join-form";
 import { TeamBoard } from "@/app/components/room/team-board";
 import { useMoveKeys } from "@/app/hooks/use-move-keys";
@@ -11,7 +12,22 @@ import { useRoom } from "@/app/hooks/use-room";
 import type { Team } from "@/app/types/room";
 
 export default function Home() {
-  const { connected, player, room, view, error, join, chooseTeam, move, attack, selectSlot, cycleSlot } = useRoom();
+  const {
+    connected,
+    player,
+    room,
+    view,
+    error,
+    forging,
+    forgeError,
+    join,
+    chooseTeam,
+    move,
+    attack,
+    selectSlot,
+    cycleSlot,
+    forgeWeapon,
+  } = useRoom();
   const [teamsOpen, setTeamsOpen] = useState(false);
 
   // Com a lista de times aberta, as teclas do jogo ficam paradas.
@@ -59,6 +75,7 @@ export default function Home() {
         <CaveView view={view} username={player.username} />
       </div>
       <WeaponBar view={view} />
+      <WeaponForge forging={forging} error={forgeError} onForge={forgeWeapon} />
 
       {teamsOpen && (
         <div className="fixed inset-0 flex flex-col items-center justify-center gap-4 overflow-auto bg-white/95 p-6 dark:bg-black/95">

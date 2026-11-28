@@ -82,3 +82,12 @@ body {
 
 .cell-breaking { animation: wall-shake 300ms ease-out; }
 .wall-debris { animation: wall-debris 300ms ease-out forwards; }
+
+/* Arma pronta (be05): o boneco brilha roxo por 600 ms. */
+@keyframes sprite-forge {
+  0% { filter: drop-shadow(0 0 0 #a855f7); }
+  40% { filter: drop-shadow(0 0 6px #a855f7) drop-shadow(0 0 10px #7e22ce); }
+  100% { filter: drop-shadow(0 0 0 #a855f7); }
+}
+
+.sprite-forging svg { animation: sprite-forge 600ms ease-out; }

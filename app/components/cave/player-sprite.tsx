@@ -2,13 +2,17 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { SpriteFace } from "@/app/components/cave/sprite-face";
+import { WeaponGlyph } from "@/app/components/cave/weapon-glyph";
 import type { Direction, SpriteState } from "@/app/types/cave";
+import type { WeaponType } from "@/app/types/weapon";
 
 type Pose = "parado" | "andando" | "batendo";
 
 // Quanto tempo cada pose dura depois do último passo/soco (ASM-022).
 const WALK_MS = 250;
 const PUNCH_MS = 200;
+// Brilho roxo quando uma arma fica pronta (ASM-034).
+const FORGE_MS = 600;
 
 // Fica `true` por `durationMs` sempre que `trigger` muda, e continua ligado
 // enquanto ele seguir mudando (segurar a tecla). Na primeira renderização fica
@@ -39,18 +43,16 @@ const REACH: Record<Direction, [number, number]> = {
 const INK = "#111827";
 const SKIN = "#fcd34d";
 
-type WeaponArmProps = { handX: number; facing: Direction; weapon: string | null };
+type WeaponArmProps = { handX: number; facing: Direction; weapon: string | null; weaponType: WeaponType | null };
 
 // Braço que segura a arma: no soco ele vai até a célula da frente e volta (CSS).
-function WeaponArm({ handX, facing, weapon }: WeaponArmProps) {
+function WeaponArm({ handX, facing, weapon, weaponType }: WeaponArmProps) {
   const [reachX, reachY] = REACH[facing];
   const reach = { "--reach-x": reachX, "--reach-y": reachY } as CSSProperties;
   return (
     <g data-part="arm-weapon" className="sprite-arm" style={reach}>
       <rect x={handX - 1.5} y={9} width={3} height={4} fill="#f59e0b" />
-      {weapon === "soco" && (
-        <circle data-part="fist" className="sprite-fist" cx={handX} cy={13} r={2.2} fill="#f59e0b" stroke={INK} strokeWidth={0.6} />
-      )}
+      <WeaponGlyph handX={handX} weapon={weapon} weaponType={weaponType} />
     </g>
   );
 }
@@ -60,6 +62,7 @@ type SpriteProps = { sprite: SpriteState; self?: boolean };
 export function PlayerSprite({ sprite, self = false }: SpriteProps) {
   const walking = useFlash(sprite.steps, WALK_MS);
   const punching = useFlash(sprite.punches, PUNCH_MS);
+  const forging = useFlash(sprite.forges, FORGE_MS);
   let pose: Pose = "parado";
   if (punching) pose = "batendo";
   else if (walking) pose = "andando";
@@ -72,11 +75,13 @@ export function PlayerSprite({ sprite, self = false }: SpriteProps) {
 
   return (
     <span
-      className={`sprite relative flex h-full w-full items-center justify-center ${walking ? "sprite-walking" : ""} ${punching ? "sprite-punching" : ""}`}
+      className={`sprite relative flex h-full w-full items-center justify-center ${walking ? "sprite-walking" : ""} ${punching ? "sprite-punching" : ""} ${forging ? "sprite-forging" : ""}`}
       data-player={self ? "self" : "other"}
       data-facing={sprite.facing}
       data-pose={pose}
       data-weapon={sprite.weapon ?? ""}
+      data-weapon-type={sprite.weaponType ?? ""}
+      data-forging={forging ? "true" : undefined}
       data-team={sprite.team}
       data-punches={sprite.punches}
     >
@@ -91,8 +96,14 @@ export function PlayerSprite({ sprite, self = false }: SpriteProps) {
           <rect data-part="band" x={4} y={4} width={12} height={sprite.facing === "up" ? 4 : 3} fill={bandColor} />
           <SpriteFace facing={sprite.facing} />
           <rect data-part="arm" x={sprite.facing === "left" ? 16 : 1} y={9} width={3} height={4} fill={SKIN} />
-          {/* key = nº de golpes: cada golpe recomeça a animação, mesmo segurando Espaço */}
-          <WeaponArm key={sprite.punches} handX={handX} facing={sprite.facing} weapon={sprite.weapon} />
+{/* key = nº de golpes: cada golpe recomeça a animação, mesmo segurando Espaço */}
+          <WeaponArm
+            key={sprite.punches}
+            handX={handX}
+            facing={sprite.facing}
+            weapon={sprite.weapon}
+            weaponType={sprite.weaponType}
+          />
         </g>
       </svg>
     </span>
