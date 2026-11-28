@@ -114,4 +114,30 @@ describe("visão do jogador", () => {
     vermelho.players.get("r")!.position = { x: 54, y: 30 };
     expect(buildView(vermelho, "r").arrowAngle).toBeCloseTo(-90);
   });
+
+  it("@spec:AC-026 a view traz 9 espaços com o soco no primeiro, já selecionado, e os demais vazios", () => {
+    const cave = makeCave(".", [makePlayer("a", "vermelho", 30, 20)]);
+    const view = buildView(cave, "a");
+    expect(view.slots).toHaveLength(9);
+    expect(view.slots[0]).toBe("soco");
+    expect(view.slots.slice(1)).toEqual(Array(8).fill(null));
+    expect(view.selectedSlot).toBe(0);
+  });
+
+  it("@spec:AC-033 o rosto olha para onde o boneco virou, na view dele e na de quem o enxerga", () => {
+    const cave = makeCave(".", [makePlayer("a", "vermelho", 30, 20), makePlayer("b", "azul", 32, 20)]);
+    expect(buildView(cave, "a").self.facing).toBe("right");
+    cave.players.get("a")!.facing = "down";
+    expect(buildView(cave, "a").self.facing).toBe("down");
+    expect(buildView(cave, "b").players[0].facing).toBe("down");
+  });
+
+  it("@spec:AC-036 a arma selecionada aparece na mão; espaço vazio deixa a mão vazia", () => {
+    const cave = makeCave(".", [makePlayer("a", "vermelho", 30, 20), makePlayer("b", "azul", 32, 20)]);
+    expect(buildView(cave, "a").self.weapon).toBe("soco");
+    expect(buildView(cave, "b").players[0].weapon).toBe("soco");
+    cave.players.get("a")!.selectedSlot = 3;
+    expect(buildView(cave, "a").self.weapon).toBeNull();
+    expect(buildView(cave, "b").players[0].weapon).toBeNull();
+  });
 });
