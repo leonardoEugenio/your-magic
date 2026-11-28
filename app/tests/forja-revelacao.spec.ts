@@ -4,7 +4,7 @@ import { expect, test, type Browser, type Page } from "@playwright/test";
 // "Arma" seguido do pedido e o preço é o primeiro número dele. Com MAP_SEED 1 o
 // vermelho nasce com uma coluna de paredes logo acima; cada "w" contra a parede
 // quebra a parede e dá 1 ponto de matéria, e o "w" seguinte anda para a célula aberta.
-const CENTER = { x: 10, y: 7 };
+const CENTER = { x: 10, y: 9 };
 const STEP_INTERVAL_MS = 250;
 
 const cell = (page: Page, x: number, y: number) => page.locator(`[data-cell][data-x="${x}"][data-y="${y}"]`);

@@ -50,13 +50,13 @@ test("@spec:AC-089 a caverna aparece inteira, quadrada, centralizada e é o maio
   const grid = page.getByRole("grid", { name: "Caverna" });
   const box = (await grid.boundingBox())!;
 
-  // 21 × 15 células inteiras dentro da janela, todas quadradas.
-  await expect(grid.locator("[data-cell]")).toHaveCount(21 * 15);
+  // 21 × 19 células inteiras dentro da janela, todas quadradas.
+  await expect(grid.locator("[data-cell]")).toHaveCount(21 * 19);
   expect(box.x).toBeGreaterThanOrEqual(0);
   expect(box.y).toBeGreaterThanOrEqual(0);
   expect(box.x + box.width).toBeLessThanOrEqual(DESKTOP.width);
   expect(box.y + box.height).toBeLessThanOrEqual(DESKTOP.height);
-  expect(box.width / box.height).toBeCloseTo(21 / 15, 1);
+  expect(box.width / box.height).toBeCloseTo(21 / 19, 1);
   const cell = (await grid.locator('[data-cell][data-x="0"][data-y="0"]').boundingBox())!;
   expect(Math.abs(cell.width - cell.height)).toBeLessThan(1);
 

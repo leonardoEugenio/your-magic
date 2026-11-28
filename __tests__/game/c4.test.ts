@@ -43,9 +43,9 @@ describe("C4", () => {
     expect(p1.slots[1]?.ammo).toBe(1);
     expect(cave.charges).toHaveLength(2);
 
-    // A janela é 21×15 centrada no jogador: a célula dele fica em (10,7).
+    // A janela é 21×19 centrada no jogador: a célula dele fica em (10,9).
     const view = buildView(cave, "p1");
-    expect(view.charges).toContainEqual({ x: 10, y: 7 });
+    expect(view.charges).toContainEqual({ x: 10, y: 9 });
   });
 
   it("@spec:AC-145 sem carga não planta", () => {

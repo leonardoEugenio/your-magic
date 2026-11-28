@@ -6,7 +6,7 @@ import { buildView } from "@/app/game/vision";
 import { type Cave, type CavePlayer, type Position, type Projectile, VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import { setCell, setup } from "@/test-utils/cave-fixture";
 
-// O atirador (p1) fica em (2,6); a janela dele começa em (2 - 10, 6 - 7).
+// O atirador (p1) fica em (2,6); a janela dele começa em (2 - 10, 6 - 9).
 const SHOOTER = { x: 2, y: 6 };
 const ORIGIN = { x: SHOOTER.x - Math.floor(VIEW_WIDTH / 2), y: SHOOTER.y - Math.floor(VIEW_HEIGHT / 2) };
 const inView = ({ x, y }: Position): Position => ({ x: x - ORIGIN.x, y: y - ORIGIN.y });
@@ -63,18 +63,18 @@ function bulletAt(cave: Cave, p1: CavePlayer, position: Position, from: Position
 describe("be17 — luz do tiro e da explosão na view", () => {
   it("@spec:AC-185 a luz da bala revela o inimigo escondido na sombra e lista as células acesas", () => {
     const { cave, p1 } = corridor();
-    enemyAt(cave, 11); // 9 células do atirador: fora das 7 de visão
+    enemyAt(cave, 12); // 10 células do atirador: fora do raio de visão
 
     const dark = buildView(cave, "p1");
     expect(dark.players).toEqual([]);
     expect(dark.lit).toEqual([]);
 
-    bulletAt(cave, p1, { x: 10, y: 6 }, { x: 5, y: 6 }); // passa a 1 célula do inimigo
+    bulletAt(cave, p1, { x: 11, y: 6 }, { x: 5, y: 6 }); // passa a 1 célula do inimigo
     const view = buildView(cave, "p1");
 
     expect(view.players.map((p) => p.username)).toEqual(["bob"]);
-    expect(view.players[0]).toMatchObject(inView({ x: 11, y: 6 }));
-    for (const x of [9, 10, 11]) {
+    expect(view.players[0]).toMatchObject(inView({ x: 12, y: 6 }));
+    for (const x of [10, 11, 12]) {
       const { x: col, y: row } = inView({ x, y: 6 });
       expect(view.rows[row][col]).toBe(".");
       expect(view.lit).toContainEqual({ x: col, y: row });

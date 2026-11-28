@@ -5,12 +5,12 @@ import type { SlotView, Weapon, WeaponSlot, WeaponType } from "@/app/types/weapo
 export const MAP_WIDTH = 100;
 export const MAP_HEIGHT = 60;
 export const VIEW_WIDTH = 21;
-export const VIEW_HEIGHT = 15;
+export const VIEW_HEIGHT = 19;
 // Passos guardados: pedidos que chegam juntos pela rede (atraso variável)
 // ainda andam, sem deixar ninguém andar mais rápido que o ritmo na média.
 export const MOVE_BURST_STEPS = 4;
 // Até onde o jogador enxerga, em células, do centro dele (distância em linha reta).
-export const VISION_RADIUS = 7;
+export const VISION_RADIUS = 9;
 // Vida de cada parede: cada golpe tira o dano da arma (no mínimo 1). O soco
 // (dano 1) quebra em dois golpes — é isso que dá o ritmo de cavar.
 export const WALL_HEALTH = 2;
