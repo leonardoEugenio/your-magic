@@ -1,7 +1,7 @@
 import type { Cave, CavePlayer, CellChar, PlayerView, Position, SpriteState, ViewChar, VisiblePlayer } from "@/app/types/cave";
 import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
-import { isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
+import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
 
 const HIDDEN: ViewChar = " ";
 
@@ -62,6 +62,9 @@ function slotView(slot: WeaponSlot): SlotView {
     price: slot.weapon.price,
     progress: Math.min(slot.progress, slot.weapon.price),
     status: isReady(slot) ? "pronta" : "construindo",
+    ammo: isRanged(slot.weapon) ? slot.ammo : null,
+    ammoCapacity: isRanged(slot.weapon) ? slot.weapon.ammo_capacity : null,
+    ammoCost: isRanged(slot.weapon) ? slot.weapon.ammo_cost : null,
   };
 }
 
@@ -119,5 +122,6 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     points: me.points,
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
+    projectiles: [],
   };
 }

@@ -1,0 +1,212 @@
+{
+  "runId": "your-magic-be08-be08-disparo-municao-mx0fc6px",
+  "feature": "be08-disparo-municao",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-28 13:06",
+  "branchTrabalho": "spec/be08-disparo-municao",
+  "baseDir": ".spec/features/be08-disparo-municao",
+  "specDir": ".spec",
+  "repoName": "your-magic-be08",
+  "logsDir": "../onp-worktrees/your-magic-be08-be08-disparo-municao-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2",
+      "faixa-3"
+    ],
+    [
+      "faixa-4",
+      "faixa-5",
+      "faixa-6"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be08-disparo-municao-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be08-be08-disparo-municao-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-028",
+          "titulo": "Contrato: campos de munição, projétil e mensagens",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/lib/weapon-fields.ts",
+            "app/types/weapon.ts",
+            "app/types/cave.ts",
+            "app/lib/room-messages.ts"
+          ],
+          "refs": [
+            "US-023",
+            "US-024",
+            "AC-073",
+            "AC-078",
+            "AC-082"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be08-disparo-municao-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be08-be08-disparo-municao-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-029",
+          "titulo": "Regras da arma: munição dentro dos limites",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "low",
+          "arquivos": [
+            "app/game/weapon.ts",
+            "__tests__/game/weapon.test.ts",
+            "__tests__/services/weapon-generator.test.ts"
+          ],
+          "refs": [
+            "US-024",
+            "AC-082"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-3",
+      "branch": "spec/be08-disparo-municao-faixa-3",
+      "worktree": "../onp-worktrees/your-magic-be08-be08-disparo-municao-faixa-3",
+      "tarefas": [
+        {
+          "id": "T-030",
+          "titulo": "Motor: projéteis, munição, recarga e uma construção por vez",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/game/projectile.ts",
+            "app/game/cave.ts",
+            "app/game/forge.ts",
+            "app/game/vision.ts",
+            "__tests__/game/cave-projectile.test.ts",
+            "__tests__/game/cave-forge.test.ts"
+          ],
+          "refs": [
+            "US-023",
+            "US-024",
+            "US-025",
+            "AC-053",
+            "AC-073",
+            "AC-074",
+            "AC-075",
+            "AC-076",
+            "AC-077",
+            "AC-078",
+            "AC-079",
+            "AC-080",
+            "AC-081"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-4",
+      "branch": "spec/be08-disparo-municao-faixa-4",
+      "worktree": "../onp-worktrees/your-magic-be08-be08-disparo-municao-faixa-4",
+      "tarefas": [
+        {
+          "id": "T-031",
+          "titulo": "Servidor: relógio do jogo, recarga e recusa de nova construção",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/services/cave-session.ts",
+            "app/services/room-socket.ts",
+            "app/services/weapon-generator.ts",
+            "__tests__/services/projectile-socket.test.ts",
+            "__tests__/services/forge-socket.test.ts"
+          ],
+          "refs": [
+            "US-023",
+            "US-024",
+            "US-025",
+            "AC-053",
+            "AC-074",
+            "AC-076",
+            "AC-080",
+            "AC-081"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-5",
+      "branch": "spec/be08-disparo-municao-faixa-5",
+      "worktree": "../onp-worktrees/your-magic-be08-be08-disparo-municao-faixa-5",
+      "tarefas": [
+        {
+          "id": "T-032",
+          "titulo": "Tela: projétil, munição, tecla R e progresso na forja",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/components/cave/projectile-sprite.tsx",
+            "app/components/cave/forge-progress.tsx",
+            "app/components/cave/ammo-status.tsx",
+            "app/components/cave/cave-view.tsx",
+            "app/components/cave/weapon-bar.tsx",
+            "app/components/cave/weapon-forge.tsx",
+            "app/hooks/use-move-keys.ts",
+            "app/hooks/use-room.ts",
+            "app/page.tsx",
+            "__tests__/components/projectile-sprite.test.tsx",
+            "__tests__/components/forge-progress.test.tsx",
+            "__tests__/components/ammo-status.test.tsx"
+          ],
+          "refs": [
+            "US-023",
+            "US-024",
+            "US-025",
+            "AC-076",
+            "AC-078",
+            "AC-079",
+            "AC-081",
+            "AC-083",
+            "AC-084"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-6",
+      "branch": "spec/be08-disparo-municao-faixa-6",
+      "worktree": "../onp-worktrees/your-magic-be08-be08-disparo-municao-faixa-6",
+      "tarefas": [
+        {
+          "id": "T-033",
+          "titulo": "E2E do disparo, da munição e da forja",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/tests/disparo.spec.ts",
+            "app/tests/forja.spec.ts"
+          ],
+          "refs": [
+            "US-023",
+            "US-024",
+            "US-025",
+            "AC-073",
+            "AC-074",
+            "AC-079",
+            "AC-080",
+            "AC-083",
+            "AC-084"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [],
+  "concluidas": [],
+  "avisos": []
+}

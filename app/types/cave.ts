@@ -22,7 +22,7 @@ export type Position = { x: number; y: number };
 export const STARTING_PUNCH: Weapon = { ...(punchValues() as Omit<Weapon, "price">), price: 0 };
 
 export function punchSlot(): WeaponSlot {
-  return { weapon: STARTING_PUNCH, progress: 0 };
+  return { weapon: STARTING_PUNCH, progress: 0, ammo: 0 };
 }
 
 export const SLOT_COUNT = 9;
@@ -51,10 +51,27 @@ export type CavePlayer = {
   lastPunchAt: number;
 };
 
+// Projétil de arma de distância voando (be08): anda uma célula a cada
+// `stepMs` na direção do disparo, até gastar `remaining` células.
+export type Projectile = {
+  id: number;
+  ownerId: string;
+  position: Position;
+  direction: Direction;
+  remaining: number;
+  stepMs: number;
+  nextStepAt: number;
+  weaponType: WeaponType;
+};
+
 export type Cave = {
   map: CaveMap;
   players: Map<string, CavePlayer>;
+  projectiles: Projectile[];
 };
+
+// Projétil que o jogador enxerga, em coordenadas da view.
+export type VisibleProjectile = { x: number; y: number; direction: Direction; weaponType: WeaponType };
 
 // O que a tela precisa para desenhar e animar um boneco.
 export type SpriteState = {
@@ -84,4 +101,5 @@ export type PlayerView = {
   points: number;
   team: Team;
   arrowAngle: number;
+  projectiles: VisibleProjectile[];
 };

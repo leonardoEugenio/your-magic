@@ -25,7 +25,8 @@ export function addForgedWeapon(cave: Cave, id: string, weapon: Weapon): ForgeOu
 
   const paid = Math.min(player.points, weapon.price);
   player.points -= paid;
-  player.slots[slot] = { weapon, progress: paid };
+  // A arma nasce carregada (só as de distância usam munição).
+  player.slots[slot] = { weapon, progress: paid, ammo: weapon.ammo_capacity };
 
   if (paid < weapon.price) return { slot, status: "construindo" };
   finish(player, slot);

@@ -83,8 +83,8 @@ describe("forja: arma na barra", () => {
 
   it("@spec:AC-053 com várias em construção, o ponto vai para a mais à esquerda", () => {
     const { cave, p1 } = facingWall();
-    p1.slots[2] = { weapon: weapon({ name: "Arco", price: 4 }), progress: 1 };
-    p1.slots[4] = { weapon: weapon({ name: "Lança", price: 2 }), progress: 0 };
+    p1.slots[2] = { weapon: weapon({ name: "Arco", price: 4 }), progress: 1, ammo: 0 };
+    p1.slots[4] = { weapon: weapon({ name: "Lança", price: 2 }), progress: 0, ammo: 0 };
 
     attack(cave, "p1", 1000);
 
@@ -95,7 +95,7 @@ describe("forja: arma na barra", () => {
 
   it("@spec:AC-047 barra cheia não recebe arma", () => {
     const { cave, p1 } = setup();
-    for (let slot = 1; slot < 9; slot++) p1.slots[slot] = { weapon: weapon(), progress: 0 };
+    for (let slot = 1; slot < 9; slot++) p1.slots[slot] = { weapon: weapon(), progress: 0, ammo: 0 };
     expect(addForgedWeapon(cave, "p1", weapon())).toBeNull();
   });
 });
@@ -108,7 +108,7 @@ describe("forja: usar a arma criada", () => {
     ctx.p1.facing = "right";
     for (let x = 5; x < wallAt; x++) setCell(ctx.cave.map, x, 2, ".");
     setCell(ctx.cave.map, wallAt, 2, "#");
-    ctx.p1.slots[1] = { weapon: weapon({ max_range: 3, price: 1 }), progress: 1 };
+    ctx.p1.slots[1] = { weapon: weapon({ max_range: 3, price: 1 }), progress: 1, ammo: 0 };
     selectSlot(ctx.cave, "p1", 1);
     return ctx;
   }
@@ -138,7 +138,7 @@ describe("forja: usar a arma criada", () => {
 
   it("@spec:AC-060 o intervalo da arma vale entre golpes", () => {
     const { cave, p1 } = setup();
-    p1.slots[1] = { weapon: weapon({ cooldown: 1000, price: 1 }), progress: 1 };
+    p1.slots[1] = { weapon: weapon({ cooldown: 1000, price: 1 }), progress: 1, ammo: 0 };
     selectSlot(cave, "p1", 1);
 
     expect(attack(cave, "p1", 10000)).toBe("swung");

@@ -11,6 +11,7 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("attack") }),
   z.object({ type: z.literal("selectSlot"), slot: z.number().int().min(0).max(SLOT_COUNT - 1) }),
   z.object({ type: z.literal("cycleSlot"), delta: z.union([z.literal(1), z.literal(-1)]) }),
+  z.object({ type: z.literal("reload") }),
   z.object({
     type: z.literal("forgeWeapon"),
     prompt: z.string().trim().min(PROMPT_MIN_LENGTH).max(PROMPT_MAX_LENGTH),
@@ -21,15 +22,24 @@ export type ClientMessage = z.infer<typeof clientMessageSchema>;
 
 // Erros da forja: barra sem espaço livre, pedido anterior ainda em andamento
 // ou IA que falhou (erro, demora, resposta inválida, sem chave).
-export type ForgeErrorCode = "SEM_ESPACO" | "FORJA_OCUPADA" | "FORJA_FALHOU";
+// CONSTRUCAO_EM_ANDAMENTO: só uma arma em construção por vez (be08).
+export type ForgeErrorCode = "SEM_ESPACO" | "FORJA_OCUPADA" | "FORJA_FALHOU" | "CONSTRUCAO_EM_ANDAMENTO";
 
 export const FORGE_ERROR_MESSAGES: Record<ForgeErrorCode, string> = {
   SEM_ESPACO: "Sem espaço livre na barra",
   FORJA_OCUPADA: "Espere a IA terminar a arma anterior",
   FORJA_FALHOU: "Não foi possível criar a arma. Tente de novo.",
+  CONSTRUCAO_EM_ANDAMENTO: "Termine a arma em construção primeiro",
 };
 
-export type ServerErrorCode = RoomError | ForgeErrorCode | "MENSAGEM_INVALIDA";
+// Recarga (tecla R) sem pontos de matéria suficientes.
+export type AmmoErrorCode = "SEM_MATERIA";
+
+export const AMMO_ERROR_MESSAGES: Record<AmmoErrorCode, string> = {
+  SEM_MATERIA: "Sem matéria para munição",
+};
+
+export type ServerErrorCode = RoomError | ForgeErrorCode | AmmoErrorCode | "MENSAGEM_INVALIDA";
 
 export type ServerMessage =
   | { type: "joined"; player: Player }

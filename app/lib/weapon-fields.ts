@@ -9,18 +9,8 @@ export const EXPLOSION_SHAPES = ["circulo", "quadrado", "cone"] as const;
 export const TARGET_PRIORITIES = ["mais_proximo", "menor_vida", "maior_vida", "aleatorio"] as const;
 export const ACTIVATION_TYPES = ["golpe", "disparo", "contato", "carregamento"] as const;
 export const EFFECTS = [
-  "nenhum",
-  "veneno",
-  "queimadura",
-  "congelamento",
-  "lentidao",
-  "cegueira",
-  "paralisia",
-  "confusao",
-  "sangramento",
-  "explosao",
-  "empurrao",
-  "atracao",
+  "nenhum", "veneno", "queimadura", "congelamento", "lentidao", "cegueira",
+  "paralisia", "confusao", "sangramento", "explosao", "empurrao", "atracao",
 ] as const;
 
 export type Effect = (typeof EFFECTS)[number];
@@ -171,6 +161,10 @@ export const WEAPON_FIELDS = {
   effect_repeat: num(0, 5, 0, "up", 2, true),
   effect_stacking: bool(2),
   effect_duration: num(0, 10000, 0, "up", 2, true),
+
+  // 9. Munição (só armas de distância, be08): tiros por carga e custo da recarga (R).
+  ammo_capacity: num(0, 50, 0, "up", 3, true),
+  ammo_cost: num(0, 50, 0, "down", 0, true),
 } satisfies Record<string, WeaponField>;
 
 export type WeaponFieldName = keyof typeof WEAPON_FIELDS;

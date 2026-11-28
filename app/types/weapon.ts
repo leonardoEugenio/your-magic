@@ -27,7 +27,8 @@ export type WeaponSpec = { [K in WeaponFieldName]: FieldValue<(typeof WEAPON_FIE
 export type Weapon = WeaponSpec & { price: number };
 
 // Um espaço ocupado da barra. Fica pronta quando `progress` chega a `weapon.price`.
-export type WeaponSlot = { weapon: Weapon; progress: number };
+// `ammo`: tiros na carga (só armas de distância; corpo a corpo fica em 0).
+export type WeaponSlot = { weapon: Weapon; progress: number; ammo: number };
 
 export type SlotStatus = "pronta" | "construindo";
 
@@ -39,7 +40,16 @@ export type SlotView = {
   price: number;
   progress: number;
   status: SlotStatus;
+  // Munição (null para soco e corpo a corpo): tiros, tiros por carga, custo da recarga.
+  ammo: number | null;
+  ammoCapacity: number | null;
+  ammoCost: number | null;
 };
+
+// Armas de distância soltam projétil e gastam munição; corpo a corpo, não.
+export function isRanged(weapon: Pick<WeaponSpec, "weapon_type">): boolean {
+  return weapon.weapon_type !== "corpo_a_corpo";
+}
 
 export function isReady(slot: WeaponSlot): boolean {
   return slot.progress >= slot.weapon.price;

@@ -374,10 +374,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be01-sala-escolha-time",
       "ref": "—",
-      "ocorrencias": 8,
+      "ocorrencias": 10,
       "primeiraVez": "2026-11-28T05:38:46.822Z",
-      "ultimaVez": "2026-11-28T12:23:00.444Z",
-      "gitRev": "8afa33f"
+      "ultimaVez": "2026-11-28T13:10:31.913Z",
+      "gitRev": "0a8a676"
     },
     "TASK_CONCLUIDA_SEM_PROVA::be02-mapa-caverna::T-005": {
       "codigo": "TASK_CONCLUIDA_SEM_PROVA",
@@ -428,10 +428,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be02-mapa-caverna",
       "ref": "—",
-      "ocorrencias": 7,
+      "ocorrencias": 9,
       "primeiraVez": "2026-11-28T05:52:11.127Z",
-      "ultimaVez": "2026-11-28T12:23:00.444Z",
-      "gitRev": "8afa33f"
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
     },
     "ARQUIVO_INEXISTENTE::be03-controles-armas-boneco::T-012": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -644,10 +644,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be03-controles-armas-boneco",
       "ref": "—",
-      "ocorrencias": 5,
+      "ocorrencias": 7,
       "primeiraVez": "2026-11-28T06:23:47.079Z",
-      "ultimaVez": "2026-11-28T12:23:00.444Z",
-      "gitRev": "8afa33f"
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
     },
     "ARQUIVO_INEXISTENTE::be04-animacoes-boneco::T-015": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -1319,28 +1319,208 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be04-animacoes-boneco",
       "ref": "—",
-      "ocorrencias": 3,
+      "ocorrencias": 5,
       "primeiraVez": "2026-11-28T06:52:44.412Z",
-      "ultimaVez": "2026-11-28T12:23:00.444Z",
-      "gitRev": "8afa33f"
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
     },
     "VERIFY_OBSOLETO::be06-golpe-automatico::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be06-golpe-automatico",
       "ref": "—",
-      "ocorrencias": 3,
+      "ocorrencias": 5,
       "primeiraVez": "2026-11-28T06:52:44.412Z",
-      "ultimaVez": "2026-11-28T12:23:00.444Z",
-      "gitRev": "8afa33f"
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
     },
     "VERIFY_OBSOLETO::be05-armas-ia::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be05-armas-ia",
       "ref": "—",
-      "ocorrencias": 2,
+      "ocorrencias": 4,
       "primeiraVez": "2026-11-28T12:22:56.699Z",
-      "ultimaVez": "2026-11-28T12:23:00.444Z",
-      "gitRev": "8afa33f"
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "VERIFY_OBSOLETO::be07-ritmo-do-soco::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be07-ritmo-do-soco",
+      "ref": "—",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "ARQUIVO_INEXISTENTE::be08-disparo-municao::T-030": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be08-disparo-municao",
+      "ref": "T-030",
+      "ocorrencias": 6,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "ARQUIVO_INEXISTENTE::be08-disparo-municao::T-031": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be08-disparo-municao",
+      "ref": "T-031",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "ARQUIVO_INEXISTENTE::be08-disparo-municao::T-032": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be08-disparo-municao",
+      "ref": "T-032",
+      "ocorrencias": 12,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "ARQUIVO_INEXISTENTE::be08-disparo-municao::T-033": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be08-disparo-municao",
+      "ref": "T-033",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-073": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-073",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-074": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-074",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-075": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-075",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-076": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-076",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-077": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-077",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-078": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-078",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-079": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-079",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-080": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-080",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-081": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-081",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-082": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-082",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-083": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-083",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-084": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-084",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T13:06:29.949Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-085": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-085",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:31.914Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-086": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-086",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:31.914Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
+    },
+    "AC_SEM_TESTE::be08-disparo-municao::AC-087": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be08-disparo-municao",
+      "ref": "AC-087",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T13:10:31.914Z",
+      "ultimaVez": "2026-11-28T13:10:31.914Z",
+      "gitRev": "0a8a676"
     }
   }
 }

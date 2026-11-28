@@ -105,7 +105,7 @@ describe("gerador de armas: erro da API para o toast", () => {
       fetch: fakeFetch(() => new Response(JSON.stringify(body), { status: 400 })),
     });
 
-    const error = await generate("espada").catch((caught: Error) => caught);
+    const error = (await generate("espada").catch((caught: unknown) => caught)) as Error;
 
     expect(error.message).toBe("Gemini respondeu 400 INVALID_ARGUMENT: API key not valid. Please pass a valid API key. (***)");
     expect(error.message).not.toContain("chave-secreta");

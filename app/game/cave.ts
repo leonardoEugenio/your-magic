@@ -28,7 +28,7 @@ export type AttackResult = "broke" | "swung" | "no-weapon" | "too-soon" | "unkno
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
-  return { map, players: new Map() };
+  return { map, players: new Map(), projectiles: [] };
 }
 
 function cellAt(map: CaveMap, x: number, y: number) {

@@ -22,6 +22,9 @@ const PUNCH: SlotView = {
   price: 0,
   progress: 0,
   status: "pronta",
+  ammo: null,
+  ammoCapacity: null,
+  ammoCost: null,
 };
 
 function viewWith(slot2: SlotView | null): PlayerView {
@@ -36,6 +39,7 @@ function viewWith(slot2: SlotView | null): PlayerView {
     points: 0,
     team: "vermelho",
     arrowAngle: 0,
+    projectiles: [],
   };
 }
 
@@ -50,6 +54,9 @@ describe("barra de armas", () => {
           price: 12,
           progress: 12,
           status: "pronta",
+          ammo: null,
+          ammoCapacity: null,
+          ammoCost: null,
         })}
       />,
     );

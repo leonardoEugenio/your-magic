@@ -100,11 +100,11 @@ encha conforme eu quebro paredes, para não perder o que a IA criou.
 - **Quando** ele aperta Espaço
 - **Então** a parede continua inteira e a arma não enche
 
-#### AC-053 — Várias em construção: enche a mais à esquerda primeiro
+#### AC-053 — Uma arma em construção por vez (revisto na be08)
 
-- **Dado** um jogador com armas em construção nos espaços 3 (1/4) e 5 (0/2)
-- **Quando** ele quebra uma parede
-- **Então** o espaço 3 passa a 2/4 e o espaço 5 continua 0/2
+- **Dado** um jogador com uma arma em construção no espaço 2
+- **Quando** ele pede outra arma
+- **Então** a forja mostra "Termine a arma em construção primeiro" e a IA não é chamada
 
 ### US-017 — A arma sempre respeita as regras do jogo
 
@@ -201,7 +201,7 @@ entender que eles constroem as armas.
 |---|---|---|---|
 | ASM-023 | "Pontos de construção" passam a se chamar "pontos de matéria" e são a moeda das armas | confirmada | Usuário em 2026-11-28 |
 | ASM-024 | A IA define o preço pela vantagem da arma; o servidor calcula um piso pela distância do soco e cobra o maior dos dois | confirmada | Usuário em 2026-11-28 |
-| ASM-025 | Sem pontos suficientes a arma fica em construção no espaço e enche sozinha; pode haver várias, uma por espaço | confirmada | Usuário em 2026-11-28 |
+| ASM-025 | Sem pontos suficientes a arma fica em construção no espaço e enche sozinha; uma por vez (antes: várias, uma por espaço) | confirmada | Usuário em 2026-11-28; revista na be08 |
 | ASM-026 | Ao concluir (na hora ou depois) a arma faz a animação roxa e fica selecionada, indo para a mão | confirmada | Usuário em 2026-11-28 |
 | ASM-027 | Saem do esquema gravity, gravity_effect, launch_force, screen_shake e a trajetória parábola | confirmada | Usuário em 2026-11-28 |
 | ASM-028 | Nesta feature a arma só age no mapa por alcance (max_range) e intervalo (cooldown); os demais parâmetros ficam guardados | confirmada | Usuário em 2026-11-28 |
