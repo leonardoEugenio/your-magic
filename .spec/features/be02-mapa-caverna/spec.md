@@ -7,7 +7,7 @@
 
 O jogador precisa de um campo de batalha: uma caverna quadriculada, quase toda
 feita de paredes, que ele quebra a socos para abrir caminho até a bandeira
-inimiga. Cada parede quebrada vale um ponto de construção, uma seta sempre indica
+inimiga. Cada parede quebrada vale um ponto de matéria, uma seta sempre indica
 onde está a bandeira inimiga e o jogador só enxerga o que está ao seu redor e
 não é bloqueado por paredes. O mapa é gerado pelo servidor, que é a autoridade
 de tudo o que acontece nele.
@@ -43,10 +43,10 @@ para começar a cavar até a bandeira inimiga.
 
 #### AC-022 — Trocar de time leva o jogador para a outra base
 
-- **Dado** um jogador do time Vermelho com 3 pontos de construção
+- **Dado** um jogador do time Vermelho com 3 pontos de matéria
 - **Quando** ele troca para o time Azul
 - **Então** ele reaparece na base azul
-- **E** continua com 3 pontos de construção
+- **E** continua com 3 pontos de matéria
 
 #### AC-023 — Caverna vazia ganha um mapa novo
 
@@ -57,7 +57,7 @@ para começar a cavar até a bandeira inimiga.
 ### US-005 — Andar e quebrar paredes
 
 Como jogador na caverna, quero andar e quebrar paredes com socos, para abrir
-caminho e juntar pontos de construção.
+caminho e juntar pontos de matéria.
 
 #### AC-012 — Andar para uma célula vazia
 
@@ -70,10 +70,10 @@ caminho e juntar pontos de construção.
 
 <!-- Alterado por be03-controles-armas-boneco: antes, andar contra a parede quebrava. -->
 
-- **Dado** um jogador com 0 pontos de construção, o soco selecionado e virado para uma parede logo acima dele
+- **Dado** um jogador com 0 pontos de matéria, o soco selecionado e virado para uma parede logo acima dele
 - **Quando** ele aperta Espaço
 - **Então** a parede vira caminho e o jogador continua no mesmo lugar
-- **E** o painel mostra "Pontos de construção: 1"
+- **E** o painel mostra "Pontos de matéria: 1"
 
 #### AC-014 — Rocha da borda e bandeira não quebram
 
@@ -141,7 +141,7 @@ saber para onde cavar mesmo sem enxergá-la.
 ## Fora de escopo
 
 - Capturar, carregar ou devolver bandeiras, pontuação de partida e vitória.
-- Usar os pontos de construção (construir paredes, magias).
+- Usar os pontos de matéria (construir paredes, magias).
 - Melhorar o alcance ou o ritmo do soco e outras armas (só o soco inicial existe).
 - Combate entre jogadores, vida, dano.
 - Controles de toque no celular.
@@ -157,9 +157,9 @@ saber para onde cavar mesmo sem enxergá-la.
 | ASM-008 | O ritmo de ataque é um atributo da arma; o soco inicial tem alcance 1 e intervalo de 100 ms | confirmada | Usuário: "Ritmo vai variar por arma, o soco inicial pode ser 100ms" |
 | ASM-009 | Andar tem intervalo mínimo próprio de 100 ms, independente da arma | confirmada | Confirmada pelo usuário em 2026-11-28 |
 | ASM-010 | Jogadores podem ocupar a mesma célula; a bandeira bloqueia passagem e não quebra | confirmada | Confirmada pelo usuário em 2026-11-28 |
-| ASM-011 | Trocar de time leva o jogador para a base do novo time, mantendo os pontos de construção | confirmada | Confirmada pelo usuário em 2026-11-28 |
+| ASM-011 | Trocar de time leva o jogador para a base do novo time, mantendo os pontos de matéria | confirmada | Confirmada pelo usuário em 2026-11-28 |
 | ASM-012 | O jogador nasce numa célula livre da base do seu time; a visão é calculada em linha reta a partir do centro do jogador, dentro da janela 21 × 15 | confirmada | Confirmada pelo usuário em 2026-11-28 |
-| ASM-013 | Cada parede quebrada vale 1 ponto de construção | confirmada | Confirmada pelo usuário em 2026-11-28 |
+| ASM-013 | Cada parede quebrada vale 1 ponto de matéria | confirmada | Confirmada pelo usuário em 2026-11-28 |
 
 ## Perguntas em aberto
 

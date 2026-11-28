@@ -47,11 +47,11 @@ test("@spec:AC-025 sem arma corpo a corpo, andar contra a parede só bloqueia", 
   await press(page, "w");
   await press(page, "w");
 
-  // Segue no mesmo lugar, a parede está inteira e não houve ponto de construção.
+  // Segue no mesmo lugar, a parede está inteira e não houve ponto de matéria.
   await page.waitForTimeout(300);
   await expect(above).toHaveAttribute("data-cell", "#");
   await expect(cell(page, CENTER.x, CENTER.y).locator('[data-player="self"]')).toBeVisible();
-  await expect(page.getByText("Pontos de construção: 0")).toBeVisible();
+  await expect(page.getByText("Pontos de matéria: 0")).toBeVisible();
 });
 
 test("@spec:AC-026 barra com 9 espaços e o soco no primeiro", async ({ browser }) => {
@@ -108,7 +108,7 @@ test("@spec:AC-029 espaço vazio selecionado não bate", async ({ browser }) => 
 
   await page.waitForTimeout(300);
   await expect(above).toHaveAttribute("data-cell", "#");
-  await expect(page.getByText("Pontos de construção: 0")).toBeVisible();
+  await expect(page.getByText("Pontos de matéria: 0")).toBeVisible();
 });
 
 test("@spec:AC-030 escolher o time deixa só a caverna na tela", async ({ browser }) => {

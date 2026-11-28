@@ -29,7 +29,8 @@ export default defineConfig({
     url: E2E_URL,
     reuseExistingServer: false,
     // Semente fixa: o mapa (e a base onde o jogador nasce) é o mesmo em todo teste.
-    env: { MAP_SEED: "1", PORT: String(E2E_PORT), NEXT_DIST_DIR: ".next-e2e" },
+    // IA falsa e previsível no lugar do Gemini (app/services/weapon-generator.ts).
+    env: { MAP_SEED: "1", PORT: String(E2E_PORT), NEXT_DIST_DIR: ".next-e2e", WEAPON_AI: "fake" },
   },
 
   projects: [

@@ -26,7 +26,7 @@ para controlar quando quebro uma parede.
 
 - **Dado** um jogador virado para a direita, com um espaço vazio selecionado na barra e uma parede logo acima dele
 - **Quando** ele aperta W
-- **Então** ele continua no mesmo lugar e a parede continua inteira, sem ponto de construção
+- **Então** ele continua no mesmo lugar e a parede continua inteira, sem ponto de matéria
 - **E** o boneco passa a olhar para cima
 
 #### AC-037 — Soco no ar anima mas não quebra nada
