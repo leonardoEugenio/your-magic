@@ -20,7 +20,8 @@ const STEP: Record<Direction, Position> = {
   right: { x: 1, y: 0 },
 };
 
-export type ActResult = "moved" | "punched" | "blocked" | "too-soon" | "unknown-player";
+export type MoveResult = "moved" | "blocked" | "too-soon" | "unknown-player";
+export type AttackResult = "broke" | "swung" | "no-weapon" | "too-soon" | "unknown-player";
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
@@ -79,32 +80,63 @@ export function removePlayer(cave: Cave, id: string): void {
   cave.players.delete(id);
 }
 
-// Anda para a célula vazia, ou soca a parede à frente (1 soco quebra 1 parede, +1 ponto).
-export function act(cave: Cave, id: string, direction: Direction, now: number): ActResult {
+// Vira o boneco para `direction` e anda se a célula à frente for caminho.
+// Parede, rocha, bandeira ou borda só bloqueiam: quebrar é com `attack`.
+export function move(cave: Cave, id: string, direction: Direction, now: number): MoveResult {
   const player = cave.players.get(id);
   if (!player) return "unknown-player";
+
+  player.facing = direction;
 
   const target = {
     x: player.position.x + STEP[direction].x,
     y: player.position.y + STEP[direction].y,
   };
-  const cell = cellAt(cave.map, target.x, target.y);
+  if (cellAt(cave.map, target.x, target.y) !== ".") return "blocked";
+  if (now - player.lastMoveAt < MOVE_COOLDOWN_MS) return "too-soon";
 
-  if (cell === ".") {
-    if (now - player.lastMoveAt < MOVE_COOLDOWN_MS) return "too-soon";
-    player.position = target;
-    player.lastMoveAt = now;
-    return "moved";
-  }
+  player.position = target;
+  player.lastMoveAt = now;
+  player.steps += 1;
+  return "moved";
+}
 
-  if (cell === "#") {
-    const weapon = player.slots[player.selectedSlot];
-    if (!weapon || now - player.lastPunchAt < weapon.cooldownMs) return "too-soon";
-    cave.map.cells[target.y * cave.map.width + target.x] = ".";
-    player.points += 1;
-    player.lastPunchAt = now;
-    return "punched";
-  }
+// Bate com a arma do espaço selecionado na direção para onde o boneco olha.
+// O golpe sai mesmo no ar; só uma parede (#) quebra, e dá 1 ponto de construção.
+export function attack(cave: Cave, id: string, now: number): AttackResult {
+  const player = cave.players.get(id);
+  if (!player) return "unknown-player";
 
-  return "blocked"; // rocha da borda, bandeira ou fora do mapa
+  const weapon = player.slots[player.selectedSlot];
+  if (!weapon) return "no-weapon";
+  if (now - player.lastPunchAt < weapon.cooldownMs) return "too-soon";
+
+  player.lastPunchAt = now;
+  player.punches += 1;
+
+  const target = {
+    x: player.position.x + STEP[player.facing].x * weapon.range,
+    y: player.position.y + STEP[player.facing].y * weapon.range,
+  };
+  if (cellAt(cave.map, target.x, target.y) !== "#") return "swung";
+
+  cave.map.cells[target.y * cave.map.width + target.x] = ".";
+  player.points += 1;
+  return "broke";
+}
+
+// Seleciona o espaço da barra (0 a 8). Devolve true se a seleção mudou.
+export function selectSlot(cave: Cave, id: string, slot: number): boolean {
+  const player = cave.players.get(id);
+  if (!player || !Number.isInteger(slot) || slot < 0 || slot >= SLOT_COUNT) return false;
+  const changed = player.selectedSlot !== slot;
+  player.selectedSlot = slot;
+  return changed;
+}
+
+// Passa para o próximo (+1) ou o anterior (-1) espaço, com volta do 9 ao 1 e do 1 ao 9.
+export function cycleSlot(cave: Cave, id: string, delta: 1 | -1): boolean {
+  const player = cave.players.get(id);
+  if (!player) return false;
+  return selectSlot(cave, id, (player.selectedSlot + delta + SLOT_COUNT) % SLOT_COUNT);
 }
