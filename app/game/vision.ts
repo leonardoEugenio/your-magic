@@ -93,6 +93,7 @@ function spriteOf(player: CavePlayer): SpriteState {
     username: player.username,
     team: player.team,
     facing: player.facing,
+    lookAngle: player.lookAngle,
     weapon: inHand?.name ?? null,
     weaponType: inHand?.weapon_type ?? null,
     steps: player.steps,

@@ -5,7 +5,7 @@ import type { ForgeErrorCode } from "@/app/lib/room-messages";
 import { defaultWeaponGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
 import { detonate } from "@/app/game/charge";
 import { buyItem } from "@/app/game/shop";
-import { attack, createCave, cycleSlot, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
+import { attack, createCave, cycleSlot, look, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
 import { generateMap } from "@/app/game/map";
 import { buildView } from "@/app/game/vision";
 import type { BuyResult, ShopItemId } from "@/app/types/shop";
@@ -34,6 +34,8 @@ export type CaveSession = {
   leave(playerId: string): void;
   move(playerId: string, direction: Direction): boolean;
   attack(playerId: string, angle?: number): boolean;
+  // Vira o rosto para a mira (be15, só aparência). Devolve true se mudou.
+  look(playerId: string, angle: number): boolean;
   reload(playerId: string): ReloadResult;
   // Avança os projéteis até agora. Devolve true se algum mudou.
   step(): boolean;
@@ -81,6 +83,10 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     },
 
     // Devolve true se o golpe saiu (no ar, rachando ou quebrando parede, ou disparando): o braço anima para quem vê.
+    look(playerId, angle) {
+      return look(cave, playerId, angle);
+    },
+
     attack(playerId, angle) {
       const result = attack(cave, playerId, now(), angle);
       return result === "broke" || result === "cracked" || result === "swung" || result === "shot";

@@ -52,6 +52,7 @@ export function spawnPlayer(cave: Cave, id: string, username: string, team: Team
     points: 0,
     facing: team === "vermelho" ? "right" : "left",
     aimAngle: team === "vermelho" ? 0 : 180,
+    lookAngle: team === "vermelho" ? 0 : 180,
     slots: [punchSlot(), ...Array<null>(SLOT_COUNT - 1).fill(null)],
     selectedSlot: 0,
     steps: 0,
@@ -71,6 +72,21 @@ export function switchTeam(cave: Cave, id: string, team: Team): CavePlayer | und
   player.team = team;
   player.position = findSpawn(cave, team, id);
   return player;
+}
+
+// Menor mudança de mira que vale a pena mostrar aos outros (be15).
+export const LOOK_MIN_CHANGE = 1;
+
+// Para onde o rosto olha (be15): só aparência. Não mexe na direção do passo
+// (`facing`), na mira dos golpes (`aimAngle`) nem em nenhuma outra regra.
+// Devolve true se mudou o bastante para os outros verem.
+export function look(cave: Cave, id: string, angle: number): boolean {
+  const player = cave.players.get(id);
+  if (!player || !Number.isFinite(angle)) return false;
+  const difference = Math.abs((((angle - player.lookAngle) % 360) + 540) % 360 - 180);
+  if (difference < LOOK_MIN_CHANGE) return false;
+  player.lookAngle = angle;
+  return true;
 }
 
 export function removePlayer(cave: Cave, id: string): void {
@@ -116,6 +132,7 @@ export function attack(cave: Cave, id: string, now: number, angle?: number): Att
   if (now - player.lastPunchAt < slot.weapon.cooldown) return "too-soon";
   player.aimAngle = angle ?? angleForDirection(player.facing);
   player.facing = directionForAngle(player.aimAngle);
+  player.lookAngle = player.aimAngle;
   if (slot.weapon.plantable) {
     if (plant(cave, player) === "no-ammo") return "no-ammo";
     player.lastPunchAt = now;

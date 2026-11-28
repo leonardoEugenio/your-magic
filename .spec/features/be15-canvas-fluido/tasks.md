@@ -13,10 +13,9 @@
 - Notas: callbacks num ref; o efeito só depende de `enabled`. Corrige o "anda só 1 bloco".
 - Esforço: baixo
 
-## T-059 — Mira vai ao servidor e chega aos outros, sem mudar mecânica [pendente]
-
+## T-059 — Mira vai ao servidor e chega aos outros, sem mudar mecânica [em-andamento]
 - Refs: US-049, US-050, AC-163, AC-164, AC-165, AC-166
-- Arquivos: app/game/cave.ts, app/game/vision.ts, app/types/cave.ts, app/lib/room-messages.ts, app/services/cave-session.ts, app/services/room-socket.ts, app/hooks/use-room.ts, __tests__/game/cave-aim.test.ts, __tests__/services/aim-socket.test.ts, __tests__/hooks/use-room-aim.test.tsx
+- Arquivos: app/game/cave.ts, app/game/vision.ts, app/types/cave.ts, app/lib/room-messages.ts, app/services/cave-session.ts, app/services/room-socket.ts, app/hooks/use-room.ts, app/lib/aim-throttle.ts, __tests__/game/cave-aim.test.ts, __tests__/services/aim-socket.test.ts, __tests__/lib/aim-throttle.test.ts, __tests__/game/vision.test.ts
 - Notas: `aim` guarda só `aimAngle`; `facing` continua só do passo. Cliente limita a 20/s e só manda se mudou ≥ 1°.
 - Esforço: medio
 

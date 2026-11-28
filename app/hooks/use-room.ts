@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { angleForDirection } from "@/app/game/grid";
+import { createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
 import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
 import type { Direction, PlayerView } from "@/app/types/cave";
 import type { Player, RoomSnapshot, Team } from "@/app/types/room";
@@ -70,22 +72,35 @@ export function useRoom() {
   }, [send]);
   const chooseTeam = useCallback((team: Team) => send({ type: "chooseTeam", team }), [send]);
 
+  // A mira também vai ao servidor (be15), limitada, para os outros verem o rosto virar.
+  const aimThrottle = useRef<AimThrottle | null>(null);
+  useEffect(() => {
+    const throttle = createAimThrottle((angle) => send({ type: "aim", angle }));
+    aimThrottle.current = throttle;
+    return () => throttle.dispose();
+  }, [send]);
+
   const setAim = useCallback((angle: number) => {
     pointerAimActive.current = true;
     aimAngleRef.current = angle;
     setAimAngle(angle);
+    aimThrottle.current?.aim(angle);
   }, []);
 
   const move = useCallback((direction: Direction) => {
     if (!pointerAimActive.current) {
-      const angle = direction === "right" ? 0 : direction === "down" ? 90 : direction === "left" ? 180 : -90;
+      const angle = angleForDirection(direction);
       aimAngleRef.current = angle;
       setAimAngle(angle);
+      aimThrottle.current?.aim(angle);
     }
     send({ type: "move", direction });
   }, [send]);
 
-  const attack = useCallback((angle = aimAngleRef.current) => send({ type: "attack", angle }), [send]);
+  const attack = useCallback((angle = aimAngleRef.current) => {
+    aimThrottle.current?.sentWith(angle);
+    send({ type: "attack", angle });
+  }, [send]);
   const selectSlot = useCallback((slot: number) => send({ type: "selectSlot", slot }), [send]);
   const cycleSlot = useCallback((delta: 1 | -1) => send({ type: "cycleSlot", delta }), [send]);
   const reload = useCallback(() => send({ type: "reload" }), [send]);

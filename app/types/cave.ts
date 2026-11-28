@@ -51,6 +51,9 @@ export type CavePlayer = {
   facing: Direction;
   // Ângulo atual da mira em graus (zero à direita, sentido horário).
   aimAngle: number;
+  // Para onde o rosto do boneco olha (be15): a mira que o navegador manda,
+  // só para o desenho. Nenhuma regra lê este campo.
+  lookAngle: number;
   slots: (WeaponSlot | null)[];
   selectedSlot: number;
   steps: number;
@@ -103,6 +106,9 @@ export type SpriteState = {
   username: string;
   team: Team;
   facing: Direction;
+  // Ângulo da mira, em graus: o rosto olha para lá (be15). Sem ele, o rosto
+  // olha para `facing`.
+  lookAngle?: number;
   // Nome e tipo da arma em uso, só se estiver pronta.
   weapon: string | null;
   weaponType: WeaponType | null;

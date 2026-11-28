@@ -71,6 +71,10 @@ export function attachRoomSocket(
         if (cave.move(playerId, message.direction)) sendViews(sockets, cave);
         return;
       }
+      if (message.type === "aim") {
+        if (cave.look(playerId, message.angle)) sendViews(sockets, cave);
+        return;
+      }
       if (message.type === "attack") {
         if (cave.attack(playerId, message.angle)) sendViews(sockets, cave);
         return;

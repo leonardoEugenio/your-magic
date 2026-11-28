@@ -10,6 +10,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("chooseTeam"), team: z.enum(TEAMS) }),
   z.object({ type: z.literal("move"), direction: z.enum(DIRECTIONS) }),
   z.object({ type: z.literal("attack"), angle: z.number().finite().min(-180).max(180) }),
+  // Mira do mouse (be15): só vira o rosto do boneco, para os outros verem.
+  z.object({ type: z.literal("aim"), angle: z.number().finite().min(-180).max(180) }),
   z.object({ type: z.literal("selectSlot"), slot: z.number().int().min(0).max(SLOT_COUNT - 1) }),
   z.object({ type: z.literal("cycleSlot"), delta: z.union([z.literal(1), z.literal(-1)]) }),
   z.object({ type: z.literal("reload") }),
