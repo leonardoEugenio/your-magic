@@ -1,0 +1,75 @@
+{
+  "runId": "your-magic-be04-animacoes-boneco-mx00scp3",
+  "feature": "be04-animacoes-boneco",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-28 06:19",
+  "branchTrabalho": "spec/be04-animacoes-boneco",
+  "baseDir": ".spec/features/be04-animacoes-boneco",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be04-animacoes-boneco-logs",
+  "ondas": [
+    [
+      "faixa-1"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be04-animacoes-boneco-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be04-animacoes-boneco-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-014",
+          "titulo": "Boneco: desenho por direção, ciclo de caminhada e soco vai e volta",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/components/cave/player-sprite.tsx",
+            "app/components/cave/sprite-face.tsx",
+            "app/globals.css",
+            "app/tests/boneco.spec.ts",
+            "app/tests/animacoes.spec.ts"
+          ],
+          "refs": [
+            "US-012",
+            "US-013",
+            "US-014",
+            "AC-033",
+            "AC-034",
+            "AC-035",
+            "AC-039",
+            "AC-040",
+            "AC-042"
+          ]
+        },
+        {
+          "id": "T-015",
+          "titulo": "Caverna: deslize a cada passo e parede em pedaços",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/components/cave/cave-view.tsx",
+            "app/hooks/use-cave-motion.ts",
+            "app/components/cave/wall-debris.tsx",
+            "app/globals.css",
+            "app/tests/animacoes.spec.ts"
+          ],
+          "refs": [
+            "US-012",
+            "US-013",
+            "AC-038",
+            "AC-041"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [],
+  "concluidas": [],
+  "avisos": []
+}
