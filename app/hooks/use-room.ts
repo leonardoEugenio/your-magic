@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
+import type { Direction, PlayerView } from "@/app/types/cave";
 import type { Player, RoomSnapshot, Team } from "@/app/types/room";
 
 const EMPTY_ROOM: RoomSnapshot = { players: [] };
@@ -16,6 +17,7 @@ export function useRoom() {
   const [connected, setConnected] = useState(false);
   const [player, setPlayer] = useState<Player | null>(null);
   const [room, setRoom] = useState<RoomSnapshot>(EMPTY_ROOM);
+  const [view, setView] = useState<PlayerView | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -28,6 +30,7 @@ export function useRoom() {
       if (message.type === "error") return setError(message.message);
       setError(null);
       if (message.type === "joined") setPlayer(message.player);
+      if (message.type === "view") setView(message.view);
       if (message.type === "room") setRoom(message.room);
     };
     return () => socket.close();
@@ -40,5 +43,7 @@ export function useRoom() {
   const join = useCallback((username: string) => send({ type: "join", username }), [send]);
   const chooseTeam = useCallback((team: Team) => send({ type: "chooseTeam", team }), [send]);
 
-  return { connected, player, room, error, join, chooseTeam };
+  const move = useCallback((direction: Direction) => send({ type: "move", direction }), [send]);
+
+  return { connected, player, room, view, error, join, chooseTeam, move };
 }

@@ -19,6 +19,8 @@ export default defineConfig({
     command: "npm run dev",
     url: process.env.BASE_URL ?? "http://localhost:3000",
     reuseExistingServer: !process.env.CI,
+    // Semente fixa: o mapa (e a base onde o jogador nasce) é o mesmo em todo teste.
+    env: { MAP_SEED: "1" },
   },
 
   projects: [
