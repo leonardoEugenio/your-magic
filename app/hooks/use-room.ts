@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
 import type { Direction, PlayerView } from "@/app/types/cave";
 import type { Player, RoomSnapshot, Team } from "@/app/types/room";
+import type { SlotView } from "@/app/types/weapon";
 
 const EMPTY_ROOM: RoomSnapshot = { players: [] };
 
@@ -23,8 +24,10 @@ export function useRoom() {
   const forgingRef = useRef(false);
   const [forging, setForging] = useState(false);
   const [forgeError, setForgeError] = useState<string | null>(null);
-  // Espaço (índice) da última arma criada com sucesso; o custo sai dos detalhes dele.
-  const [forgeSuccess, setForgeSuccess] = useState<{ slot: number } | null>(null);
+  // Espaço (índice) da arma criada que ainda espera ficar pronta para ser revelada (be10).
+  const [awaitingSlot, setAwaitingSlot] = useState<number | null>(null);
+  // Arma revelada no cartão; `id` muda a cada revelação (reinicia o tremor e o tempo).
+  const [revealed, setRevealed] = useState<{ id: number; slot: SlotView } | null>(null);
   // Erro da API da IA para o toast; `id` muda a cada erro (reinicia o tempo).
   const [apiError, setApiError] = useState<{ id: number; text: string } | null>(null);
 
@@ -39,7 +42,7 @@ export function useRoom() {
         forgingRef.current = false;
         setForging(false);
         setForgeError(message.type === "error" ? message.message : null);
-        setForgeSuccess(message.type === "forgeResult" ? { slot: message.slot } : null);
+        if (message.type === "forgeResult") setAwaitingSlot(message.slot);
         const detail = message.type === "error" ? message.detail : undefined;
         if (detail) setApiError((previous) => ({ id: (previous?.id ?? 0) + 1, text: detail }));
         return;
@@ -72,14 +75,18 @@ export function useRoom() {
       forgingRef.current = true;
       setForging(true);
       setForgeError(null);
-      setForgeSuccess(null);
       send({ type: "forgeWeapon", prompt });
     },
     [send],
   );
 
-  const forgedSlot = forgeSuccess ? view?.slotDetails[forgeSuccess.slot] : null;
-  const forgeMessage = forgedSlot ? `${forgedSlot.name} criada — custa ${forgedSlot.price} pontos de matéria` : null;
+  // A arma pedida é revelada quando fica pronta: na hora, ou quando a construção termina.
+  const awaited = awaitingSlot === null ? null : view?.slotDetails[awaitingSlot];
+  if (awaited?.status === "pronta") {
+    setAwaitingSlot(null);
+    setRevealed({ id: (revealed?.id ?? 0) + 1, slot: awaited });
+  }
+  const dismissReveal = useCallback(() => setRevealed(null), []);
 
   const dismissApiError = useCallback(() => setApiError(null), []);
 
@@ -91,7 +98,8 @@ export function useRoom() {
     error,
     forging,
     forgeError,
-    forgeMessage,
+    revealed,
+    dismissReveal,
     apiError,
     dismissApiError,
     join,

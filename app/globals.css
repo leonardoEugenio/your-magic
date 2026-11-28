@@ -93,3 +93,22 @@ body {
 }
 
 .sprite-forging svg { animation: sprite-forge 600ms ease-out; }
+
+/* Arma revelada (be10): a tela treme por 400 ms e o cartão salta para a frente. */
+@keyframes screen-shake {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-8px, 3px); }
+  30% { transform: translate(7px, -4px); }
+  45% { transform: translate(-6px, -2px); }
+  60% { transform: translate(5px, 3px); }
+  80% { transform: translate(-2px, -1px); }
+}
+
+@keyframes forge-reveal {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.screen-shake { animation: screen-shake 400ms ease-out; }
+.forge-reveal { animation: forge-reveal 350ms ease-out; }

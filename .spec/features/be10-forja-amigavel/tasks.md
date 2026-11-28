@@ -17,7 +17,7 @@
   só a barra (sem botão nem área de mensagem). Campo + botão centralizados
   (`mx-auto`); erro numa linha fixa, centralizada, abaixo.
 
-## T-044 — Tremor da tela e cartão da arma criada [pendente]
+## T-044 — Tremor da tela e cartão da arma criada [em-andamento]
 - Refs: US-034, AC-109, AC-111, AC-105
 - Arquivos: app/components/cave/forge-reveal.tsx, app/hooks/use-room.ts, app/page.tsx, app/globals.css, app/components/cave/weapon-forge.tsx, __tests__/components/forge-reveal.test.tsx, __tests__/components/weapon-forge.test.tsx, app/tests/forja-revelacao.spec.ts, app/tests/interface-forja.spec.ts
 - Esforço: medio

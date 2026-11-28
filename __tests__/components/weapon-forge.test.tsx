@@ -72,17 +72,10 @@ describe("forja", () => {
       ammoCapacity: null,
       ammoCost: null,
     };
-    render(<WeaponForge forging={false} error={null} success="Lança criada — custa 3 pontos de matéria" pending={pending} onForge={jest.fn()} />);
+    render(<WeaponForge forging={false} error={null} pending={pending} onForge={jest.fn()} />);
     expect(screen.getByRole("progressbar", { name: "Lança 1/3" })).toBeInTheDocument();
     expect(screen.queryByRole("button")).not.toBeInTheDocument();
     expect(screen.getByTestId("forge-message")).toBeEmptyDOMElement();
-  });
-
-  it("@spec:AC-105 sucesso mostra a mensagem com o custo, em verde", () => {
-    render(<WeaponForge forging={false} error={null} success="Espada criada — custa 3 pontos de matéria" onForge={jest.fn()} />);
-    const message = screen.getByRole("status");
-    expect(message).toHaveTextContent("Espada criada — custa 3 pontos de matéria");
-    expect(message).toHaveClass("text-green-500");
   });
 
   it("@spec:AC-106 o botão tem aparências distintas por cima, pressionado e desativado", () => {

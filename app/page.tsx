@@ -6,6 +6,7 @@ import { CaveView } from "@/app/components/cave/cave-view";
 import { WeaponBar } from "@/app/components/cave/weapon-bar";
 import { AmmoStatus } from "@/app/components/cave/ammo-status";
 import { WeaponForge } from "@/app/components/cave/weapon-forge";
+import { ForgeReveal } from "@/app/components/cave/forge-reveal";
 import { Toast } from "@/app/components/toast";
 import { JoinForm } from "@/app/components/room/join-form";
 import { TeamBoard } from "@/app/components/room/team-board";
@@ -22,7 +23,8 @@ export default function Home() {
     error,
     forging,
     forgeError,
-    forgeMessage,
+    revealed,
+    dismissReveal,
     apiError,
     dismissApiError,
     join,
@@ -70,8 +72,13 @@ export default function Home() {
 
   // Com time: tela cheia em três faixas — HUD superior, caverna e HUD inferior.
   // Os HUDs ficam fora da caverna: a câmera e a sombra da visão não os alcançam.
+  // Arma revelada (be10): a tela inteira treme e o cartão aparece no centro da caverna.
   return (
-    <main data-screen="cave" className="fixed inset-0 flex h-dvh w-screen flex-col overflow-hidden bg-cave-void text-violet-100">
+    <main
+      data-screen="cave"
+      data-shaking={revealed ? "true" : undefined}
+      className={`fixed inset-0 flex h-dvh w-screen flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
+    >
       <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} />
       <div data-game-area className="relative min-h-0 flex-1 [container-type:size]">
         {/* Erro do jogo por cima da escuridão do topo: não empurra nada. */}
@@ -81,6 +88,7 @@ export default function Home() {
           </p>
         )}
         <CaveView view={view} username={player.username} />
+        {revealed && <ForgeReveal key={revealed.id} slot={revealed.slot} onClose={dismissReveal} />}
       </div>
       <footer
         data-hud="bottom"
@@ -96,7 +104,6 @@ export default function Home() {
         <WeaponForge
           forging={forging}
           error={forgeError}
-          success={forgeMessage}
           onForge={forgeWeapon}
           pending={view.slotDetails.find((slot) => slot?.status === "construindo") ?? null}
         />

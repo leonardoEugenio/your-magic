@@ -8,8 +8,6 @@ import type { SlotView } from "@/app/types/weapon";
 type WeaponForgeProps = {
   forging: boolean;
   error: string | null;
-  // Mensagem pronta de sucesso, com o nome e o custo da arma.
-  success?: string | null;
   onForge: (prompt: string) => void;
   // Arma em construção (be08): a forja mostra a barra dela no lugar do campo.
   pending?: SlotView | null;
@@ -17,7 +15,7 @@ type WeaponForgeProps = {
 
 // Forja: o jogador descreve a arma e o servidor pede à IA. Enquanto as teclas
 // vão para o campo de texto, o boneco não anda nem bate (use-move-keys).
-export function WeaponForge({ forging, error, success = null, onForge, pending = null }: WeaponForgeProps) {
+export function WeaponForge({ forging, error, onForge, pending = null }: WeaponForgeProps) {
   const [prompt, setPrompt] = useState("");
   // Último pedido enviado: rótulo da barra "Criando…" e o que volta ao campo se a IA falhar.
   const [sent, setSent] = useState("");
@@ -87,20 +85,14 @@ export function WeaponForge({ forging, error, success = null, onForge, pending =
         )}
       </div>
       {/* Linha de mensagem de altura fixa, abaixo do campo: o erro não empurra nada
-          e, enquanto carrega, fica vazia (só a barra aparece). */}
+          e, enquanto carrega, fica vazia (só a barra aparece). O sucesso vira o
+          cartão de revelação (be10). */}
       <div data-testid="forge-message" className="h-5 w-full max-w-xl overflow-hidden text-center text-sm">
-        {!busy &&
-          (error ? (
-            <p role="alert" className="text-red-400">
-              {error}
-            </p>
-          ) : (
-            success && (
-              <p role="status" className="text-green-500">
-                {success}
-              </p>
-            )
-          ))}
+        {!busy && error && (
+          <p role="alert" className="text-red-400">
+            {error}
+          </p>
+        )}
       </div>
     </form>
   );
