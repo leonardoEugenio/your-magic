@@ -22,8 +22,7 @@
       (aliado não leva dano; vida ≤ 0 renasce na base com MAX_HEALTH)
 -->
 
-## T-058 — Contrato, vida no motor e catálogo novo [pendente]
-
+## T-058 — Contrato, vida no motor e catálogo novo [em-andamento]
 - Refs: US-047, AC-152, AC-155
 - Arquivos: app/types/cave.ts, app/types/weapon.ts, app/game/spawn.ts, app/game/health.ts, app/game/cave.ts, app/game/vision.ts, app/game/shop.ts, __tests__/game/health.test.ts
 - Esforço: medio
@@ -38,8 +37,7 @@
   Ajuste os testes antigos da loja que quebrarem só pelos números novos
   (ex.: 8 → 6 balas), sem enfraquecer o que eles provam.
 
-## T-059 — Dash de Espada e Picareta [pendente]
-
+## T-059 — Dash de Espada e Picareta [em-andamento]
 - Refs: US-048, AC-156, AC-157, AC-158, AC-159
 - Arquivos: app/game/melee.ts, __tests__/game/dash.test.ts
 - Esforço: medio
@@ -52,8 +50,7 @@
   (ASM-098). Soco/armas sem dash: o golpe que acha um inimigo no raio o fere
   com `damage` (ASM-096).
 
-## T-060 — Flechas e balas ferem; trava da recarga da pistola [pendente]
-
+## T-060 — Flechas e balas ferem; trava da recarga da pistola [em-andamento]
 - Refs: US-049, AC-156, AC-160, AC-161, AC-162
 - Arquivos: app/game/projectile.ts, app/services/cave-session.ts, __tests__/game/projectile-damage.test.ts
 - Esforço: medio
@@ -62,8 +59,7 @@
   now)` passa a receber o relógio e, se a arma tem `reloadMs`, põe
   `player.reloadReadyAt = now + reloadMs`. cave-session repassa `now()`.
 
-## T-061 — C4 fere por distância, empilha e registra a explosão [pendente]
-
+## T-061 — C4 fere por distância, empilha e registra a explosão [em-andamento]
 - Refs: US-050, AC-163, AC-164
 - Arquivos: app/game/charge.ts, app/services/cave-session.ts, __tests__/game/c4-damage.test.ts
 - Esforço: medio
@@ -75,8 +71,7 @@
   cave-session: `step()` remove explosões com mais de 600 ms (ASM-097) e
   devolve true quando remove alguma.
 
-## T-062 — Barra de vida no HUD e sobre os bonecos [pendente]
-
+## T-062 — Barra de vida no HUD e sobre os bonecos [em-andamento]
 - Refs: US-047, AC-153, AC-154
 - Arquivos: app/components/cave/health-bar.tsx, app/components/cave/cave-hud.tsx, app/components/cave/player-sprite.tsx, __tests__/components/health-bar.test.tsx
 - Esforço: baixo
@@ -85,10 +80,9 @@
   texto) em cima do nome do boneco. Verde > 50, amarelo > 25, vermelho.
   Responsiva: no celular o HUD mostra só a barra e o número.
 
-## T-063 — Animação do tiro da pistola e do dash [pendente]
-
+## T-063 — Animação do tiro da pistola e do dash [em-andamento]
 - Refs: US-051, AC-167, AC-168
-- Arquivos: app/components/cave/projectile-sprite.tsx, app/components/cave/player-sprite.tsx, app/hooks/use-cave-motion.ts, app/globals.css, __tests__/components/combat-animations.test.tsx
+- Arquivos: app/components/cave/projectile-sprite.tsx, app/components/cave/player-sprite.tsx, app/components/cave/dash-effect.tsx, app/components/cave/weapon-glyph.tsx, app/hooks/use-cave-motion.ts, app/globals.css, __tests__/components/combat-animations.test.tsx
 - Esforço: medio
 - Notas: projétil com `weapon === "Pistola"` desenha bala com rastro
   luminoso (`data-variant="bala"`); a flecha continua igual. No boneco, golpe
@@ -98,8 +92,7 @@
   `use-cave-motion`: passo/salto calculado pela diferença de `origin` (até 2
   células desliza; mais é salto), para a câmera acompanhar o dash.
 
-## T-064 — Partículas da explosão e tremor de tela [pendente]
-
+## T-064 — Partículas da explosão e tremor de tela [em-andamento]
 - Refs: US-050, AC-165, AC-166
 - Arquivos: app/components/cave/explosion-burst.tsx, app/components/cave/cave-world.tsx, app/components/cave/cave-view.tsx, app/globals.css, __tests__/components/explosion.test.tsx
 - Esforço: medio
