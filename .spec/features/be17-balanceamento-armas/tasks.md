@@ -40,7 +40,7 @@
   AC-177, AC-184) para os novos (ASM-117). Testes antigos que quebrarem só
   pelos números novos são ajustados sem enfraquecer o que provam.
 
-## T-074 — Espada com faixa de 3 e Picareta que cava 4×4 [pendente]
+## T-074 — Espada com faixa de 3 e Picareta que cava 4×4 [concluida]
 - Refs: US-058, US-059, AC-190, AC-191, AC-192, AC-193, AC-194, AC-195, AC-196
 - Arquivos: app/game/melee.ts, __tests__/game/be17-espada-picareta.test.ts
 - Esforço: alto
@@ -61,7 +61,7 @@
   (ASM-115). Empurra do mais longe para o mais perto, para ninguém bloquear
   quem vem atrás.
 
-## T-076 — Luz do tiro e da explosão na visão do servidor [pendente]
+## T-076 — Luz do tiro e da explosão na visão do servidor [concluida]
 - Refs: US-056, US-062, AC-185, AC-186, AC-187, AC-204
 - Arquivos: app/game/vision.ts, __tests__/game/be17-luz.test.ts
 - Esforço: alto
@@ -71,14 +71,14 @@
   janela é visível se já era, ou se está acesa e há linha de visão sem limite
   de raio (ASM-107). `lit` lista as acesas visíveis.
 
-## T-077 — Tela clareia as células iluminadas [pendente]
+## T-077 — Tela clareia as células iluminadas [concluida]
 - Refs: US-056, AC-188
 - Arquivos: app/lib/light-map.ts, app/lib/cave-light.ts, app/lib/cave-scene.ts, __tests__/lib/be17-light-map.test.ts
 - Esforço: medio
 - Notas: `lightAlphas` recebe também quais células estão acesas; célula acesa
   fica com escuridão ≤ 0,2 mesmo fora do raio. cave-scene passa `view.lit`.
 
-## T-078 — Animação do tiro e partículas da explosão [pendente]
+## T-078 — Animação do tiro e partículas da explosão [concluida]
 - Refs: US-057, US-062, AC-189, AC-205
 - Arquivos: app/components/cave/projectile-sprite.tsx, app/components/cave/camera-layer.tsx, app/components/cave/explosion-burst.tsx, app/globals.css, __tests__/components/be17-animacoes.test.tsx
 - Esforço: medio

@@ -1,12 +1,72 @@
 {
   "feature": "be17-balanceamento-armas",
-  "timestamp": "2026-11-28T20:40:25.102Z",
-  "gitRev": "ce6ad8b",
+  "timestamp": "2026-11-28T20:56:45.536Z",
+  "gitRev": "7995ed5",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 334,
+  "testsParsed": 354,
   "results": {
+    "AC-185": {
+      "status": "pass",
+      "testName": "be17 — luz do tiro e da explosão na view @spec:AC-185 a luz da bala revela o inimigo escondido na sombra e lista as células acesas @spec:AC-185 a luz da bala revela o inimigo escondido na sombra e lista as células acesas",
+      "method": "jest-json"
+    },
+    "AC-186": {
+      "status": "pass",
+      "testName": "be17 — luz do tiro e da explosão na view @spec:AC-186 atrás de uma parede inteira a luz não revela o inimigo nem as células @spec:AC-186 atrás de uma parede inteira a luz não revela o inimigo nem as células",
+      "method": "jest-json"
+    },
+    "AC-187": {
+      "status": "pass",
+      "testName": "be17 — luz do tiro e da explosão na view @spec:AC-187 a luz é o 3×3 da bala mais o rastro de 3 células e some quando a bala some @spec:AC-187 a luz é o 3×3 da bala mais o rastro de 3 células e some quando a bala some",
+      "method": "jest-json"
+    },
+    "AC-188": {
+      "status": "pass",
+      "testName": "be17 sombra com luz externa @spec:AC-188 célula iluminada longe fica clara e as outras continuam escuras @spec:AC-188 célula iluminada longe fica clara e as outras continuam escuras",
+      "method": "jest-json"
+    },
+    "AC-189": {
+      "status": "pass",
+      "testName": "animação do tiro @spec:AC-189 a próxima view move o mesmo elemento do projétil, com transição linear @spec:AC-189 a próxima view move o mesmo elemento do projétil, com transição linear",
+      "method": "jest-json"
+    },
+    "AC-190": {
+      "status": "pass",
+      "testName": "be17 — Espada com faixa de 3 @spec:AC-190 o dash da Espada fere a célula ao lado da frente e não fere quem está a 2 células @spec:AC-190 o dash da Espada fere a célula ao lado da frente e não fere quem está a 2 células",
+      "method": "jest-json"
+    },
+    "AC-191": {
+      "status": "pass",
+      "testName": "be17 — Espada com faixa de 3 @spec:AC-191 a Espada racha só a parede da frente e deixa as vizinhas inteiras @spec:AC-191 a Espada racha só a parede da frente e deixa as vizinhas inteiras",
+      "method": "jest-json"
+    },
+    "AC-192": {
+      "status": "pass",
+      "testName": "be17 — Picareta que cava 4×4 @spec:AC-192 quebra de uma vez as 16 paredes das 4 colunas à frente, de 1 acima a 2 abaixo @spec:AC-192 quebra de uma vez as 16 paredes das 4 colunas à frente, de 1 acima a 2 abaixo",
+      "method": "jest-json"
+    },
+    "AC-193": {
+      "status": "pass",
+      "testName": "be17 — Picareta que cava 4×4 @spec:AC-193 na diagonal quebra o quadrado 4×4 do canto, de 1 a 4 células à direita e abaixo @spec:AC-193 na diagonal quebra o quadrado 4×4 do canto, de 1 a 4 células à direita e abaixo",
+      "method": "jest-json"
+    },
+    "AC-194": {
+      "status": "pass",
+      "testName": "be17 — Picareta que cava 4×4 @spec:AC-194 a Picareta não dá dash: o boneco fica na mesma célula @spec:AC-194 a Picareta não dá dash: o boneco fica na mesma célula",
+      "method": "jest-json"
+    },
+    "AC-195": {
+      "status": "pass",
+      "testName": "be17 — Picareta que cava 4×4 @spec:AC-195 a Picareta tira 15 de quem está colado à frente e não quebra parede nesse golpe @spec:AC-195 a Picareta tira 15 de quem está colado à frente e não quebra parede nesse golpe",
+      "method": "jest-json"
+    },
+    "AC-196": {
+      "status": "pass",
+      "testName": "be17 — Picareta que cava 4×4 @spec:AC-196 quebrar 16 paredes de uma vez dá só 4 pontos de matéria @spec:AC-196 quebrar 16 paredes de uma vez dá só 4 pontos de matéria",
+      "method": "jest-json"
+    },
     "AC-197": {
       "status": "pass",
       "testName": "be17 — Pistola de rajada e Arco mais lento @spec:AC-197 Pistola começa com 6 balas e só dispara de novo 150 ms depois @spec:AC-197 Pistola começa com 6 balas e só dispara de novo 150 ms depois",
@@ -20,6 +80,16 @@
     "AC-200": {
       "status": "pass",
       "testName": "be17 — Pistola de rajada e Arco mais lento @spec:AC-200 a flecha do Arco volta sozinha só aos 300 ms, cobrando 1 de matéria @spec:AC-200 a flecha do Arco volta sozinha só aos 300 ms, cobrando 1 de matéria",
+      "method": "jest-json"
+    },
+    "AC-204": {
+      "status": "pass",
+      "testName": "be17 — luz do tiro e da explosão na view @spec:AC-204 a explosão ilumina o raio mais 1, mostra quem está nele e escurece 600 ms depois @spec:AC-204 a explosão ilumina o raio mais 1, mostra quem está nele e escurece 600 ms depois",
+      "method": "jest-json"
+    },
+    "AC-205": {
+      "status": "pass",
+      "testName": "partículas da explosão @spec:AC-205 a explosão de raio 2 solta 40+ partículas de fogo, fumaça e pedra que somem em menos de 1 s @spec:AC-205 a explosão de raio 2 solta 40+ partículas de fogo, fumaça e pedra que somem em menos de 1 s",
       "method": "jest-json"
     }
   },
