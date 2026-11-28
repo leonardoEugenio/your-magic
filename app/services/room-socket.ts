@@ -4,6 +4,7 @@ import { chooseTeam, createRoom, joinRoom, leaveRoom, ROOM_ERROR_MESSAGES, roomS
 import {
   AMMO_ERROR_MESSAGES,
   FORGE_ERROR_MESSAGES,
+  SHOP_ERROR_MESSAGES,
   parseClientMessage,
   type ClientMessage,
   type ServerMessage,
@@ -84,6 +85,21 @@ export function attachRoomSocket(
         if (result === "no-matter") {
           send(socket, { type: "error", code: "SEM_MATERIA", message: AMMO_ERROR_MESSAGES.SEM_MATERIA });
         }
+        return;
+      }
+      if (message.type === "buyItem") {
+        const result = cave.buyItem(playerId, message.item);
+        if (result === "bought") sendViews(sockets, cave);
+        if (result === "no-matter") {
+          send(socket, { type: "error", code: "MATERIA_INSUFICIENTE", message: SHOP_ERROR_MESSAGES.MATERIA_INSUFICIENTE });
+        }
+        if (result === "no-slot") {
+          send(socket, { type: "error", code: "SEM_ESPACO", message: SHOP_ERROR_MESSAGES.SEM_ESPACO });
+        }
+        return;
+      }
+      if (message.type === "detonate") {
+        if (cave.detonate(playerId)) sendViews(sockets, cave);
         return;
       }
       if (message.type === "forgeWeapon") {

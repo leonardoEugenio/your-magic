@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { DIRECTIONS, SLOT_COUNT, type PlayerView } from "@/app/types/cave";
+import { SHOP_ITEM_IDS } from "@/app/types/shop";
 import type { SlotStatus } from "@/app/types/weapon";
 import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "@/app/lib/weapon-schema";
 import { TEAMS, type Player, type RoomError, type RoomSnapshot } from "@/app/types/room";
@@ -12,6 +13,11 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("selectSlot"), slot: z.number().int().min(0).max(SLOT_COUNT - 1) }),
   z.object({ type: z.literal("cycleSlot"), delta: z.union([z.literal(1), z.literal(-1)]) }),
   z.object({ type: z.literal("reload") }),
+  // Loja (be14): só o id do item vale. Preço e atributos que vierem junto são
+  // descartados pelo Zod (objeto sem .strict()): o catálogo é do servidor.
+  z.object({ type: z.literal("buyItem"), item: z.enum(SHOP_ITEM_IDS) }),
+  // Tecla F: detona todos os C4 do jogador.
+  z.object({ type: z.literal("detonate") }),
   z.object({
     type: z.literal("forgeWeapon"),
     prompt: z.string().trim().min(PROMPT_MIN_LENGTH).max(PROMPT_MAX_LENGTH),
@@ -39,7 +45,15 @@ export const AMMO_ERROR_MESSAGES: Record<AmmoErrorCode, string> = {
   SEM_MATERIA: "Sem matéria para munição",
 };
 
-export type ServerErrorCode = RoomError | ForgeErrorCode | AmmoErrorCode | "MENSAGEM_INVALIDA";
+// Compra na loja recusada: saldo menor que o preço ou barra cheia.
+export type ShopErrorCode = "MATERIA_INSUFICIENTE" | "SEM_ESPACO";
+
+export const SHOP_ERROR_MESSAGES: Record<ShopErrorCode, string> = {
+  MATERIA_INSUFICIENTE: "Matéria insuficiente para comprar",
+  SEM_ESPACO: FORGE_ERROR_MESSAGES.SEM_ESPACO,
+};
+
+export type ServerErrorCode = RoomError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | "MENSAGEM_INVALIDA";
 
 export type ServerMessage =
   | { type: "joined"; player: Player }

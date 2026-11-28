@@ -3,9 +3,12 @@ import { reload, stepProjectiles, type ReloadResult } from "@/app/game/projectil
 import { normalizeWeapon } from "@/app/game/weapon";
 import type { ForgeErrorCode } from "@/app/lib/room-messages";
 import { defaultWeaponGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
+import { detonate } from "@/app/game/charge";
+import { buyItem } from "@/app/game/shop";
 import { attack, createCave, cycleSlot, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
 import { generateMap } from "@/app/game/map";
 import { buildView } from "@/app/game/vision";
+import type { BuyResult, ShopItemId } from "@/app/types/shop";
 import type { Cave, Direction, PlayerView } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 
@@ -37,6 +40,10 @@ export type CaveSession = {
   selectSlot(playerId: string, slot: number): boolean;
   cycleSlot(playerId: string, delta: 1 | -1): boolean;
   forgeWeapon(playerId: string, prompt: string): Promise<ForgeReply>;
+  // Loja: o servidor decide preço e atributos pelo catálogo.
+  buyItem(playerId: string, itemId: ShopItemId): BuyResult;
+  // Tecla F: explode os C4 do jogador. Devolve true se havia C4 para explodir.
+  detonate(playerId: string): boolean;
   viewFor(playerId: string): PlayerView | undefined;
   playerIds(): string[];
 };
@@ -120,6 +127,16 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       } finally {
         forging.delete(playerId);
       }
+    },
+
+    buyItem(playerId, itemId) {
+      return buyItem(cave, playerId, itemId);
+    },
+
+    detonate(playerId) {
+      if (!cave.charges.some((charge) => charge.ownerId === playerId)) return false;
+      detonate(cave, playerId);
+      return true;
     },
 
     viewFor(playerId) {
