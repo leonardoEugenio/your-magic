@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { HealthBar } from "@/app/components/cave/health-bar";
 import { SpriteFace } from "@/app/components/cave/sprite-face";
 import { WeaponGlyph } from "@/app/components/cave/weapon-glyph";
 import type { Direction, SpriteState } from "@/app/types/cave";
@@ -85,8 +86,11 @@ export function PlayerSprite({ sprite, self = false }: SpriteProps) {
       data-team={sprite.team}
       data-punches={sprite.punches}
     >
-      <span className="pointer-events-none absolute bottom-full z-10 whitespace-nowrap rounded bg-black/60 px-1 text-[10px] leading-tight text-white">
-        {sprite.username}
+      <span className="pointer-events-none absolute bottom-full z-10 flex w-full flex-col items-center gap-px">
+        <span className="whitespace-nowrap rounded bg-black/60 px-1 text-[10px] leading-tight text-white">{sprite.username}</span>
+        <span className="block w-4/5">
+          <HealthBar health={sprite.health} variant="sprite" />
+        </span>
       </span>
       <svg viewBox="0 0 20 20" className="h-full w-full overflow-visible" role="img" aria-label={self ? "Você" : sprite.username}>
         <rect data-part="leg" className="sprite-leg-a" x={5} y={legsSwapped ? 17 : 15} width={4} height={3} fill={INK} />
