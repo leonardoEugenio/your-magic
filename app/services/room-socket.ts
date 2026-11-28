@@ -3,6 +3,8 @@ import { WebSocket, type WebSocketServer } from "ws";
 import { chooseTeam, createRoom, joinRoom, leaveRoom, ROOM_ERROR_MESSAGES, roomSnapshot, type Room } from "@/app/game/room";
 import {
   AMMO_ERROR_MESSAGES,
+  BUILD_ERROR_CODE,
+  BUILD_ERROR_MESSAGES,
   FORGE_ERROR_MESSAGES,
   SHOP_ERROR_MESSAGES,
   parseClientMessage,
@@ -101,6 +103,17 @@ export function attachRoomSocket(
         if (result === "no-slot") {
           send(socket, { type: "error", code: "SEM_ESPACO", message: SHOP_ERROR_MESSAGES.SEM_ESPACO });
         }
+        return;
+      }
+      if (message.type === "build") {
+        const result = cave.build(playerId, message.item, message.x, message.y);
+        if (result === "built") sendViews(sockets, cave);
+        const code = BUILD_ERROR_CODE[result];
+        if (code) send(socket, { type: "error", code, message: BUILD_ERROR_MESSAGES[code] });
+        return;
+      }
+      if (message.type === "dismantle") {
+        if (cave.dismantle(playerId, message.x, message.y) === "dismantled") sendViews(sockets, cave);
         return;
       }
       if (message.type === "detonate") {

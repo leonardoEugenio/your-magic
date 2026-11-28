@@ -1,5 +1,6 @@
 import { breakArea } from "@/app/game/area";
-import { cellAt, directionForAngle } from "@/app/game/grid";
+import { terrainAt } from "@/app/game/structures";
+import { directionForAngle } from "@/app/game/grid";
 import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
 import type { Cave, CavePlayer, Projectile } from "@/app/types/cave";
 import { isRanged, isReady, type WeaponSlot } from "@/app/types/weapon";
@@ -29,7 +30,7 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
   };
   const cellPosition = { x: Math.round(next.x), y: Math.round(next.y) };
   const owner = cave.players.get(projectile.ownerId);
-  const cell = cellAt(cave.map, cellPosition.x, cellPosition.y);
+  const cell = terrainAt(cave, cellPosition.x, cellPosition.y);
   projectile.remaining = Math.max(0, projectile.remaining - distance);
 
   if (cell === "#") {

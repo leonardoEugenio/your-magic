@@ -1,5 +1,7 @@
 import type { Explored } from "@/app/lib/explored";
+import type { StructureLook } from "@/app/lib/structure-art";
 import { tileArt, type TileArtProps } from "@/app/lib/tile-art";
+import { STRUCTURES } from "@/app/types/structure";
 import { knowledge, tilePropsAt } from "@/app/lib/tile-knowledge";
 import { paintArt, type PaintTarget } from "@/app/lib/tile-paint";
 import type { PlayerView } from "@/app/types/cave";
@@ -17,8 +19,9 @@ export type ChunkSurface = { ctx: PaintTarget & Pick<CanvasRenderingContext2D, "
 // Assinatura do que a célula mostra: mudou, repinta.
 function signature(props: TileArtProps | null): string {
   if (!props) return "";
-  const { kind, front, rim, shadow, cracked, flag } = props;
-  return `${kind}${front ? "f" : ""}${rim ? "r" : ""}${shadow ? "s" : ""}${cracked ? "c" : ""}${flag ?? ""}`;
+  const { kind, front, rim, shadow, cracked, flag, structure: s } = props;
+  const built = s ? `|${s.type}${s.team}${s.damaged ? "d" : ""}` : "";
+  return `${kind}${front ? "f" : ""}${rim ? "r" : ""}${shadow ? "s" : ""}${cracked ? "c" : ""}${flag ?? ""}${built}`;
 }
 
 export const chunkKey = (cx: number, cy: number) => `${cx},${cy}`;
@@ -26,6 +29,18 @@ export const chunkKey = (cx: number, cy: number) => `${cx},${cy}`;
 export function createMapChunks(createSurface: (cx: number, cy: number) => ChunkSurface) {
   const chunks = new Map<string, ChunkSurface>();
   const painted = new Map<string, string>();
+  // Construções que o jogador já viu (ficam desenhadas na memória, como o terreno).
+  const structures = new Map<string, StructureLook>();
+
+  function rememberStructures(view: PlayerView) {
+    view.rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) if (row[x] !== " ") structures.delete(`${view.origin.x + x},${view.origin.y + y}`);
+    });
+    for (const { x, y, type, team, health } of view.structures ?? []) {
+      const look = { type, team, damaged: health <= STRUCTURES[type].health / 2 };
+      structures.set(`${view.origin.x + x},${view.origin.y + y}`, look);
+    }
+  }
 
   function surfaceFor(x: number, y: number) {
     const cx = Math.floor(x / CHUNK_CELLS);
@@ -65,6 +80,7 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
     sync(view: PlayerView, explored: Explored, everything = false): Set<string> {
       const { known } = knowledge(view, explored);
       const cracked = new Set(view.cracks.map((crack) => `${view.origin.x + crack.x},${view.origin.y + crack.y}`));
+      rememberStructures(view);
       const cells: [number, number][] = [];
       const height = view.rows.length;
       const width = view.rows[0]?.length ?? 0;
@@ -77,7 +93,11 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
           cells.push([x, y]);
         }
       }
-      return paintCells(cells, (x, y) => tilePropsAt(known, x, y, cracked.has(`${x},${y}`)));
+      return paintCells(cells, (x, y) => {
+        const props = tilePropsAt(known, x, y, cracked.has(`${x},${y}`));
+        const structure = structures.get(`${x},${y}`);
+        return props && structure ? { ...props, structure } : props;
+      });
     },
   };
 }

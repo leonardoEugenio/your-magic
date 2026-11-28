@@ -1,4 +1,4 @@
-import type { CSSProperties, RefObject } from "react";
+import type { CSSProperties, ReactNode, RefObject } from "react";
 import { C4Sprite } from "@/app/components/cave/c4-sprite";
 import { ExplosionBurst } from "@/app/components/cave/explosion-burst";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
@@ -12,11 +12,18 @@ export function cellPlacement(x: number, y: number): CSSProperties {
   return { left: cells(x), top: cells(y), width: "var(--cell)", height: "var(--cell)" };
 }
 
-type Props = { layerRef: RefObject<HTMLDivElement | null>; view: PlayerView; username: string; breaking: readonly string[] };
+type Props = {
+  layerRef: RefObject<HTMLDivElement | null>;
+  view: PlayerView;
+  username: string;
+  breaking: readonly string[];
+  // Extras presos ao mapa (prévia da construção, área da base).
+  children?: ReactNode;
+};
 
 // Tudo que fica preso ao mapa e anda com a câmera, em células do mapa. A
 // camada e os outros bonecos são movidos a cada quadro por useCaveRenderer.
-export function CameraLayer({ layerRef, view, username, breaking }: Props) {
+export function CameraLayer({ layerRef, view, username, breaking, children }: Props) {
   const { origin } = view;
   const others = view.players.filter((visible) => visible.username !== username);
   return (
@@ -43,6 +50,7 @@ export function CameraLayer({ layerRef, view, username, breaking }: Props) {
       {(view.explosions ?? []).map((explosion) => (
         <ExplosionBurst key={`boom-${explosion.id}`} explosion={explosion} left={origin.x + explosion.x} top={origin.y + explosion.y} />
       ))}
+      {children}
     </div>
   );
 }

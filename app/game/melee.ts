@@ -1,6 +1,7 @@
 import { breakArea } from "@/app/game/area";
 import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
-import { angleForDirection, cellAt, directionForAngle } from "@/app/game/grid";
+import { angleForDirection, directionForAngle } from "@/app/game/grid";
+import { terrainAt } from "@/app/game/structures";
 import type { Cave, CavePlayer, Position } from "@/app/types/cave";
 import { isReady, type Weapon } from "@/app/types/weapon";
 
@@ -46,7 +47,7 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
     const key = `${position.x},${position.y}`;
     if (visited.has(key)) continue;
     visited.add(key);
-    const cell = cellAt(cave.map, position.x, position.y);
+    const cell = terrainAt(cave, position.x, position.y);
     if (cell === ".") {
       // Inimigo no caminho do golpe leva o dano e segura o golpe (ASM-100).
       const enemy = enemyAt(cave, player, position);
@@ -76,7 +77,7 @@ function dashStep(angle: number): Position {
   return { x: Math.round(Math.cos(snapped)), y: Math.round(Math.sin(snapped)) };
 }
 
-const isPath = (cave: Cave, x: number, y: number) => cellAt(cave.map, x, y) === ".";
+const isPath = (cave: Cave, x: number, y: number) => terrainAt(cave, x, y) === ".";
 
 // Pode dar um passo de `from` para `from + step`: a célula de destino é
 // caminho sem ninguém e, na diagonal, não passa espremido entre duas paredes.
@@ -109,7 +110,7 @@ function dashStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: numbe
     damagePlayer(cave, player, enemy, playerDamageOf(weapon));
     return "swung";
   }
-  if (cellAt(cave.map, ahead.x, ahead.y) === "#") {
+  if (terrainAt(cave, ahead.x, ahead.y) === "#") {
     return breakArea(cave, player, ahead, direction, weapon, true) > 0 ? "broke" : "cracked";
   }
   return "swung";

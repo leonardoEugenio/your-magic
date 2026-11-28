@@ -2,14 +2,17 @@
 
 import { useRef, type CSSProperties } from "react";
 import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
+import { BaseRing, BuildBar, BuildGhost } from "@/app/components/cave/build-overlay";
 import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { PerfStats } from "@/app/components/cave/perf-stats";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
+import { canBuildAt, cellUnderMouse, useBuildMode } from "@/app/hooks/use-build-mode";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
 import { useCaveRenderer } from "@/app/hooks/use-cave-renderer";
 import { useExplored } from "@/app/hooks/use-explored";
 import type { SelfMotion } from "@/app/lib/self-prediction";
+import type { ClientMessage } from "@/app/lib/room-messages";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type SpriteState } from "@/app/types/cave";
 
 export { cellPlacement };
@@ -24,6 +27,8 @@ type CaveViewProps = {
   shadow?: boolean;
   // Previsão do próprio boneco (movimento livre): a câmera segue ela.
   selfMotion?: SelfMotion;
+  // Mensagens ao servidor (construir e desmontar, no modo construção).
+  onSend?: (message: ClientMessage) => void;
 };
 
 export const CENTER_X = Math.floor(VIEW_WIDTH / 2);
@@ -50,7 +55,7 @@ function angleFromCenter(event: React.MouseEvent<HTMLElement>): number | null {
 // Caverna (be15): terreno e sombra desenhados pelo PixiJS num canvas atrás de
 // tudo (cobrindo a tela, por trás dos HUDs). Por cima: a grade da janela sem
 // desenho, a camada da câmera, o próprio boneco no centro e a mira.
-export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {}, shadow = true, selfMotion }: CaveViewProps) {
+export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {}, shadow = true, selfMotion, onSend = () => {} }: CaveViewProps) {
   const { breaking } = useCaveMotion(view);
   const explored = useExplored(view);
   const host = useRef<HTMLDivElement>(null);
@@ -60,6 +65,8 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   // C4 explodiu perto (be16): o canvas e o quadro tremem juntos.
   const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
   const shake = shaking ? "screen-shake" : "";
+  // Modo construção (fase A): o clique constrói em vez de atacar.
+  const building = useBuildMode(true);
 
   return (
     <>
@@ -69,15 +76,20 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
         ref={frame}
         data-cave-frame
         data-cave-world
-        data-aim-angle={aimAngle}
-        data-shadow={shadow ? "on" : "off"}
-        data-shake={shaking ? "true" : undefined}
+        {...{ "data-aim-angle": aimAngle, "data-shadow": shadow ? "on" : "off", "data-shake": shaking ? "true" : undefined }}
         onMouseMove={(event) => {
+          if (building.active) building.setHover(cellUnderMouse(event, view, selfMotion));
           if (event.movementX === 0 && event.movementY === 0) return;
           const angle = angleFromCenter(event);
           if (angle !== null) onAim(angle);
         }}
+        onContextMenu={(event) => {
+          if (!building.active) return;
+          event.preventDefault();
+          onSend({ type: "dismantle", ...cellUnderMouse(event, view, selfMotion) });
+        }}
         onClick={(event) => {
+          if (building.active) return onSend({ type: "build", item: building.item, ...cellUnderMouse(event, view, selfMotion) });
           const angle = angleFromCenter(event) ?? aimAngle;
           onAim(angle);
           onAttack(angle);
@@ -86,10 +98,14 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
         style={FRAME_STYLE}
       >
         <CaveGrid view={view} explored={explored} breaking={breaking} />
-        <CameraLayer layerRef={cameraLayer} view={view} username={username} breaking={breaking} />
+        <CameraLayer layerRef={cameraLayer} view={view} username={username} breaking={breaking}>
+          {building.active && view.base && <BaseRing {...view.base} />}
+          {building.active && building.hover && <BuildGhost {...building.hover} valid={canBuildAt(view, building.item, building.hover, selfMotion)} />}
+        </CameraLayer>
         <SelfSprite sprite={view.self} lookAngle={aimAngle} />
         <AimReticle angle={aimAngle} />
       </div>
+      {building.active && <BuildBar item={building.item} points={view.points} onPick={building.setItem} />}
     </>
   );
 }

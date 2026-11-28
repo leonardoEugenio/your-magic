@@ -1,5 +1,6 @@
 import { gainMatter } from "@/app/game/forge";
 import { STEP, cellAt } from "@/app/game/grid";
+import { hitStructure, structureAt } from "@/app/game/structures";
 import { type Cave, type CavePlayer, type Direction, type Position, WALL_HEALTH } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
 
@@ -53,8 +54,15 @@ export function breakArea(
 
   const damage = wallDamageOf(weapon);
   const hitCells = new Set<number>();
+  const hitStructures = new Set<string>();
   for (const { x, y } of targets) {
-    if (cellAt(cave.map, x, y) === "#") hitCells.add(y * cave.map.width + x);
+    // Construção na célula: só ela leva o golpe (e só se for do inimigo).
+    if (structureAt(cave, x, y)) hitStructures.add(`${x},${y}`);
+    else if (cellAt(cave.map, x, y) === "#") hitCells.add(y * cave.map.width + x);
+  }
+  for (const key of hitStructures) {
+    const [x, y] = key.split(",").map(Number);
+    hitStructure(cave, owner, x, y, damage);
   }
 
   let broken = 0;

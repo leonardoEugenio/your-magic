@@ -150,7 +150,7 @@ export function useRoom() {
   const dismissApiError = useCallback(() => setApiError(null), []);
 
   return {
-    selfMotion,
+    selfMotion, send,
     connected,
     player,
     room,

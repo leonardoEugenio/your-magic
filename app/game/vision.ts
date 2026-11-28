@@ -10,6 +10,7 @@ import type {
   VisibleProjectile,
 } from "@/app/types/cave";
 import { VIEW_HEIGHT, VIEW_WIDTH, VISION_RADIUS } from "@/app/types/cave";
+import { structureAt, structureView } from "@/app/game/structures";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
 
@@ -59,7 +60,7 @@ function isVisible(cave: Cave, from: Position, to: Position): boolean {
   const line = lineBetween(from, to);
   return line.slice(1, -1).every((p) => {
     const cell = cellAt(cave, p.x, p.y);
-    return cell !== null && !blocksSight(cell);
+    return cell !== null && !blocksSight(cell) && !structureAt(cave, p.x, p.y);
   });
 }
 
@@ -165,6 +166,6 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions },
+    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows) },
   };
 }

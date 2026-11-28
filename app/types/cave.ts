@@ -1,5 +1,6 @@
 import { punchValues } from "@/app/lib/weapon-schema";
 import type { Team } from "@/app/types/room";
+import type { Structure, VisibleStructure } from "@/app/types/structure";
 import type { SlotView, Weapon, WeaponSlot, WeaponType } from "@/app/types/weapon";
 
 export const MAP_WIDTH = 100;
@@ -120,6 +121,8 @@ export type Cave = {
   // Dano já levado pelas paredes de pé, por índice da célula (y * largura + x).
   wallDamage: Map<number, number>;
   explosions: Explosion[];
+  // Construções, por índice da célula (app/game/structures.ts).
+  structures: Map<number, Structure>;
 };
 
 // Projétil que o jogador enxerga, em coordenadas da view.
@@ -177,6 +180,9 @@ export type PlayerView = {
   projectiles: VisibleProjectile[];
   // Paredes visíveis que já levaram golpe e seguem de pé, em coordenadas da view.
   cracks: Position[];
+  // Construções à vista (coordenadas da view) e a área onde o time pode construir.
+  structures?: VisibleStructure[];
+  base?: { x: number; y: number; radius: number };
   // C4 plantados em células visíveis, em coordenadas da view (ausente = nenhum).
   charges?: Position[];
   // Explosões recentes em células visíveis (ausente = nenhuma).

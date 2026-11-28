@@ -1,4 +1,5 @@
 import { blockSeam, cellHash, pebblesAt, wallTone, type Pebble } from "@/app/lib/cave-art";
+import { structureArt, type StructureLook } from "@/app/lib/structure-art";
 
 // Arte de uma célula da caverna em pixel art (tile de 16 × 16 unidades), como
 // DADOS: uma árvore de grupos, retângulos e caminhos. A mesma árvore vira o SVG
@@ -16,6 +17,8 @@ export type ArtNode =
   | { tag: "path"; attrs: Attrs };
 
 export type TileArtProps = {
+  // Construção em cima do chão (fase A): desenhada por cima de tudo.
+  structure?: StructureLook;
   kind: TileKind;
   x: number;
   y: number;
@@ -61,11 +64,11 @@ const rect = (attrs: Attrs): ArtNode => ({ tag: "rect", attrs });
 const group = (attrs: Attrs, children: ArtNode[]): ArtNode => ({ tag: "g", attrs, children });
 
 // Desenho do tile, de baixo para cima (ordem de pintura).
-export function tileArt({ kind, x, y, front = false, rim = false, shadow = false, cracked = false, flag }: TileArtProps): ArtNode[] {
+export function tileArt({ kind, x, y, front = false, rim = false, shadow = false, cracked = false, flag, structure }: TileArtProps): ArtNode[] {
   const nodes = [kind === "floor" ? floor(x, y, shadow) : stone(x, y, front, rim, kind === "rock" ? ROCK : WALL, kind)];
   if (cracked && kind === "wall") nodes.push(cracks());
   if (flag && kind === "floor") nodes.push(flagArt(flag));
-  return nodes;
+  return structure ? [...nodes, ...structureArt(structure)] : nodes;
 }
 
 function floor(x: number, y: number, shadow: boolean): ArtNode {

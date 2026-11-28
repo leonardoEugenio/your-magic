@@ -7,8 +7,9 @@ import {
   SLOT_COUNT,
   punchSlot,
 } from "@/app/types/cave";
-import { angleForDirection, cellAt, directionForAngle } from "@/app/game/grid";
+import { angleForDirection, directionForAngle } from "@/app/game/grid";
 import { facingFor, MOVE_STEP_MS, stepBody } from "@/app/game/body";
+import { blocksBody, structureAt, terrainAt } from "@/app/game/structures";
 import { autoHit, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
 import { fire } from "@/app/game/projectile";
@@ -22,7 +23,7 @@ export type AttackResult = "broke" | "cracked" | "swung" | "shot" | "planted" | 
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
-  return { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [] };
+  return { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map() };
 }
 
 
@@ -106,7 +107,7 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   player.moveTokens -= 1;
 
   player.facing = facingFor(dx, dy, player.facing);
-  const solid = (x: number, y: number) => cellAt(cave.map, x, y) !== ".";
+  const solid = (x: number, y: number) => blocksBody(cave, x, y, player.team);
   const { at, push } = stepBody(player.exact, dx, dy, solid);
   const walked = Math.hypot(at.x - player.exact.x, at.y - player.exact.y);
   player.exact = at;
@@ -118,7 +119,7 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
     player.steps += 1;
   }
 
-  if (push && cellAt(cave.map, push.cell.x, push.cell.y) === "#") {
+  if (push && terrainAt(cave, push.cell.x, push.cell.y) === "#" && structureAt(cave, push.cell.x, push.cell.y)?.team !== player.team) {
     player.facing = push.direction;
     const hit = autoHit(cave, player, push.cell, now);
     if (hit === "punched") return "punched";

@@ -1,6 +1,8 @@
 import { z } from "zod";
 import { SLOT_COUNT, type PlayerView } from "@/app/types/cave";
 import { SHOP_ITEM_IDS } from "@/app/types/shop";
+import { STRUCTURE_TYPES } from "@/app/types/structure";
+import type { BuildResult } from "@/app/game/structures";
 import type { SlotStatus } from "@/app/types/weapon";
 import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "@/app/lib/weapon-schema";
 import { TEAMS, type Player, type RoomError, type RoomSnapshot } from "@/app/types/room";
@@ -21,6 +23,9 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("selectSlot"), slot: z.number().int().min(0).max(SLOT_COUNT - 1) }),
   z.object({ type: z.literal("cycleSlot"), delta: z.union([z.literal(1), z.literal(-1)]) }),
   z.object({ type: z.literal("reload") }),
+  // Construção (fase A): tipo da peça e a célula do mapa; desmontar só a célula.
+  z.object({ type: z.literal("build"), item: z.enum(STRUCTURE_TYPES), x: z.number().int(), y: z.number().int() }),
+  z.object({ type: z.literal("dismantle"), x: z.number().int(), y: z.number().int() }),
   // Medição de ping: o servidor devolve o mesmo `t` na hora.
   z.object({ type: z.literal("ping"), t: z.number().finite() }),
   // Loja (be14): só o id do item vale. Preço e atributos que vierem junto são
@@ -63,7 +68,25 @@ export const SHOP_ERROR_MESSAGES: Record<ShopErrorCode, string> = {
   SEM_ESPACO: FORGE_ERROR_MESSAGES.SEM_ESPACO,
 };
 
-export type ServerErrorCode = RoomError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | "MENSAGEM_INVALIDA";
+// Construção recusada (a peça não é colocada nem cobrada).
+export type BuildErrorCode = "MATERIA_INSUFICIENTE" | "FORA_DA_BASE" | "LONGE_DEMAIS" | "CELULA_OCUPADA";
+
+export const BUILD_ERROR_MESSAGES: Record<BuildErrorCode, string> = {
+  MATERIA_INSUFICIENTE: "Matéria insuficiente para construir",
+  FORA_DA_BASE: "Só dá para construir na área da sua base",
+  LONGE_DEMAIS: "Chegue mais perto para construir",
+  CELULA_OCUPADA: "Não dá para construir aí",
+};
+
+// Resultado da construção que vira aviso na tela.
+export const BUILD_ERROR_CODE: Partial<Record<BuildResult, BuildErrorCode>> = {
+  "no-matter": "MATERIA_INSUFICIENTE",
+  "out-of-base": "FORA_DA_BASE",
+  "too-far": "LONGE_DEMAIS",
+  occupied: "CELULA_OCUPADA",
+};
+
+export type ServerErrorCode = RoomError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | BuildErrorCode | "MENSAGEM_INVALIDA";
 
 export type ServerMessage =
   | { type: "joined"; player: Player }
