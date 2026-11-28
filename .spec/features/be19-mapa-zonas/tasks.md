@@ -35,7 +35,7 @@
   be19-mapa-zonas", e ajusta os testes deles ao novo tamanho. Testes antigos
   que dependem do mapa 100 × 60 só mudam o número, nunca a regra.
 
-## T-082 — Gerador do mapa em zonas [pendente]
+## T-082 — Gerador do mapa em zonas [concluida]
 - Refs: US-064, US-065, US-066, US-067, AC-210, AC-211, AC-213, AC-215, AC-219, AC-223
 - Arquivos: app/game/map.ts, __tests__/game/be19-gerador.test.ts
 - Esforço: alto
@@ -48,7 +48,7 @@
   fora desta faixa) já recebe o mapa, então a T-083 cria `cave.miner` a
   partir dele. Mesma semente = mesmo mapa.
 
-## T-083 — Regras: minério, mineradora e mina [pendente]
+## T-083 — Regras: minério, mineradora e mina [concluida]
 - Refs: US-064, US-065, US-066, US-067, AC-212, AC-216, AC-220, AC-221, AC-225
 - Arquivos: app/game/miner.ts, app/game/landmine.ts, app/game/area.ts, app/game/charge.ts, app/game/cave.ts, __tests__/game/be19-regras.test.ts
 - Esforço: alto
@@ -60,7 +60,7 @@
   raio sem dar matéria e registra a explosão (reaproveita o contador de
   explosões do charge.ts). Mineradora não quebra (isBreakable falso).
 
-## T-084 — View e barra de status com material industrial [pendente]
+## T-084 — View e barra de status com material industrial [concluida]
 - Refs: US-065, US-067, AC-217, AC-224
 - Arquivos: app/game/vision.ts, app/components/cave/ammo-status.tsx, app/components/cave/cave-view.tsx, __tests__/game/be19-view.test.ts, __tests__/components/be19-industrial.test.tsx
 - Esforço: medio
@@ -69,7 +69,7 @@
   `PlayerView.industrial` = saldo do jogador. A barra mostra
   "N de material industrial" ao lado da matéria.
 
-## T-085 — Arte: bloco escuro, minério e mineradora [pendente]
+## T-085 — Arte: bloco escuro, minério e mineradora [concluida]
 - Refs: US-064, US-065, US-066, AC-214, AC-218, AC-222
 - Arquivos: app/lib/tile-art.ts, app/lib/tile-knowledge.ts, __tests__/lib/be19-tile-art.test.ts
 - Esforço: medio
