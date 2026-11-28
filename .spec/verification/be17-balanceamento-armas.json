@@ -1,11 +1,11 @@
 {
   "feature": "be17-balanceamento-armas",
-  "timestamp": "2026-11-28T22:58:58.396Z",
-  "gitRev": "1d027a4",
+  "timestamp": "2026-11-28T23:18:25.527Z",
+  "gitRev": "bca9ee4",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 292,
+  "testsParsed": 293,
   "results": {
     "AC-185": {
       "status": "pass",
@@ -25,6 +25,11 @@
     "AC-188": {
       "status": "pass",
       "testName": "be17 sombra com luz externa @spec:AC-188 célula iluminada longe fica clara e as outras continuam escuras @spec:AC-188 célula iluminada longe fica clara e as outras continuam escuras",
+      "method": "jest-json"
+    },
+    "AC-206": {
+      "status": "pass",
+      "testName": "visão do jogador @spec:AC-206 jogador e terreno a nove células aparecem em campo aberto @spec:AC-206 jogador e terreno a nove células aparecem em campo aberto",
       "method": "jest-json"
     },
     "AC-189": {
