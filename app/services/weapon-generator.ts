@@ -5,7 +5,7 @@ import { weaponResponseJsonSchema } from "@/app/lib/weapon-schema";
 // Quem monta a arma dentro das regras é normalizeWeapon (app/game/weapon.ts).
 export type WeaponGenerator = (prompt: string) => Promise<unknown>;
 
-export const DEFAULT_GEMINI_MODEL = "gemini-2.5-flash";
+export const DEFAULT_GEMINI_MODEL = "gemini-3.8-flash";
 export const GEMINI_TIMEOUT_MS = 20_000;
 const GEMINI_URL = "https://generativelanguage.googleapis.com/v1beta/models";
 

@@ -208,7 +208,7 @@ entender que eles constroem as armas.
 | ASM-029 | Ao criar, os pontos atuais vão para a nova arma até o preço; cada ponto novo vai para a arma em construção mais à esquerda, e só sem nenhuma em construção vai para o saldo | aberta | — |
 | ASM-030 | A arma ocupa o primeiro espaço vazio no momento em que a IA responde | aberta | — |
 | ASM-031 | Valor fora do limite é ajustado ao limite (não rejeitado); campo ausente ou inválido recebe o valor do soco | aberta | — |
-| ASM-032 | Gemini via API REST com GEMINI_API_KEY e modelo gemini-2.5-flash, trocável por GEMINI_MODEL; GEMINI_API_KEY_NAME, GEMINI_API_PROJECT e GEMINI_API_PROJECT_NUMBER não são necessários para autenticar com chave | aberta | — |
+| ASM-032 | Gemini via API REST com GEMINI_API_KEY e modelo gemini-3.8-flash (o gemini-2.5-flash respondeu 404, "no longer available to new users", em 2026-11-28), trocável por GEMINI_MODEL; GEMINI_API_KEY_NAME, GEMINI_API_PROJECT e GEMINI_API_PROJECT_NUMBER não são necessários para autenticar com chave | aberta | — |
 | ASM-033 | O pedido de arma vai pelo WebSocket do jogo (não por rota HTTP), porque o servidor detém os pontos e a barra | aberta | — |
 | ASM-034 | Prompt de 3 a 300 caracteres e um pedido por vez por jogador; a IA tem 20 s para responder | aberta | — |
 | ASM-035 | As armas criadas se perdem ao sair da caverna, como os pontos | aberta | — |

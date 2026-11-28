@@ -96,3 +96,11 @@
   O cliente mostra `detail` num toast (role="alert", "Fechar", ~6 s). A IA
   falsa simula o erro com o prompt "falhar".
 
+
+## T-026 — Modelo padrão do Gemini: gemini-3.8-flash [concluida]
+- Refs: US-017, AC-057
+- Arquivos: app/services/weapon-generator.ts, __tests__/services/weapon-generator.test.ts, .env.example
+- Esforço: baixo
+- Notas: Em 2026-11-28 o Gemini recusou `gemini-2.5-flash` com 404 NOT_FOUND
+  ("no longer available to new users") e indicou `gemini-3.8-flash`. O erro
+  chegou ao jogador pelo toast (AC-069). GEMINI_MODEL continua sobrescrevendo.

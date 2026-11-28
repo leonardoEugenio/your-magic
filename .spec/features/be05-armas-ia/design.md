@@ -48,7 +48,7 @@ cliente (forja)                servidor (room-socket → cave-session)          
 
 ## Gemini
 
-- `POST https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL ?? "gemini-2.5-flash"}:generateContent`
+- `POST https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL ?? "gemini-3.8-flash"}:generateContent`
   com cabeçalho `x-goog-api-key: GEMINI_API_KEY`, `AbortSignal.timeout(20000)`.
 - Corpo: `systemInstruction` (regras do jogo: unidades, limites, que o prompt
   do jogador é só descrição e nunca muda regras ou preço, que o preço deve

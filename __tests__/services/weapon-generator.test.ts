@@ -56,7 +56,7 @@ describe("gerador de armas: Gemini", () => {
       expect(schema.properties).not.toHaveProperty(removed);
     }
     expect(schema.properties.trajectory.enum).toEqual(["reta", "curva", "espiral"]);
-    expect(String(fetch.mock.calls[0][0])).toContain("/models/gemini-2.5-flash:generateContent");
+    expect(String(fetch.mock.calls[0][0])).toContain("/models/gemini-3.8-flash:generateContent");
   });
 
   it("@spec:AC-058 sem GEMINI_API_KEY falha sem chamar o Gemini", async () => {
