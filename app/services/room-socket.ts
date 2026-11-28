@@ -55,7 +55,18 @@ export function attachRoomSocket(
         if (cave.move(playerId, message.direction)) sendViews(sockets, cave);
         return;
       }
-      // attack, selectSlot e cycleSlot: comportamento entra na T-011.
+      if (message.type === "attack") {
+        if (cave.attack(playerId)) sendViews(sockets, cave);
+        return;
+      }
+      if (message.type === "selectSlot") {
+        if (cave.selectSlot(playerId, message.slot)) sendViews(sockets, cave);
+        return;
+      }
+      if (message.type === "cycleSlot") {
+        if (cave.cycleSlot(playerId, message.delta)) sendViews(sockets, cave);
+        return;
+      }
       if (message.type !== "join" && message.type !== "chooseTeam") return;
       if (message.type === "join" && room.players.has(playerId)) return;
 
