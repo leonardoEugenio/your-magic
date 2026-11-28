@@ -58,7 +58,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
       <div data-cave-world className="relative h-full w-full">
         <CaveWorld view={view} username={username} breaking={breaking} slide={slide} shadow={shadow} />
         <div data-self-slot className="pointer-events-none absolute" style={cellPlacement(CENTER_X, CENTER_Y)}>
-          <PlayerSprite sprite={view.self} self />
+          <PlayerSprite sprite={view.self} self lookAngle={aimAngle} />
         </div>
         <AimReticle angle={aimAngle} />
       </div>

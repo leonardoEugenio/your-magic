@@ -19,10 +19,9 @@
 - Notas: `aim` guarda só `aimAngle`; `facing` continua só do passo. Cliente limita a 20/s e só manda se mudou ≥ 1°.
 - Esforço: medio
 
-## T-060 — Rosto do boneco segue a mira [pendente]
-
+## T-060 — Rosto do boneco segue a mira [em-andamento]
 - Refs: US-049, AC-162
-- Arquivos: app/components/cave/player-sprite.tsx, __tests__/components/player-sprite-aim.test.tsx
+- Arquivos: app/components/cave/player-sprite.tsx, app/components/cave/cave-view.tsx, app/hooks/use-room.ts, __tests__/components/player-sprite-aim.test.tsx
 - Notas: rosto, faixa e braço usam directionForAngle(aimAngle); pernas seguem steps. Depende do campo aimAngle de T-059.
 - Esforço: baixo
 

@@ -56,7 +56,16 @@ export function useRoom() {
       if (message.type === "error") return setError(message.message);
       setError(null);
       if (message.type === "joined") setPlayer(message.player);
-      if (message.type === "view") setView(message.view);
+      if (message.type === "view") {
+        setView(message.view);
+        // Antes de mexer o mouse, a mira (e o rosto) é a que o servidor conhece:
+        // nasce olhando para o lado do time, como antes (be15).
+        const serverLook = message.view.self.lookAngle;
+        if (!pointerAimActive.current && serverLook !== undefined) {
+          aimAngleRef.current = serverLook;
+          setAimAngle(serverLook);
+        }
+      }
       if (message.type === "room") setRoom(message.room);
     };
     return () => socket.close();
