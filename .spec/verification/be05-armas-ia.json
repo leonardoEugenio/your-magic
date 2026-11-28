@@ -1,15 +1,15 @@
 {
   "feature": "be05-armas-ia",
-  "timestamp": "2026-11-28T06:52:37.502Z",
-  "gitRev": "46d949a",
+  "timestamp": "2026-11-28T12:45:43.219Z",
+  "gitRev": "cea6090",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 0,
-  "testsParsed": 169,
+  "testsParsed": 175,
   "results": {
     "AC-043": {
       "status": "pass",
-      "testName": "forja: arma na barra @spec:AC-043 com pontos suficientes a arma vai para o primeiro espaço vazio, paga e fica selecionada @spec:AC-043 com pontos suficientes a arma vai para o primeiro espaço vazio, paga e fica selecionada",
+      "testName": "forja no servidor @spec:AC-043 com pontos suficientes a arma vai para o espaço 2, é paga e fica na mão @spec:AC-043 com pontos suficientes a arma vai para o espaço 2, é paga e fica na mão",
       "method": "jest-json"
     },
     "AC-044": {
@@ -29,7 +29,7 @@
     },
     "AC-047": {
       "status": "pass",
-      "testName": "forja: arma na barra @spec:AC-047 barra cheia não recebe arma @spec:AC-047 barra cheia não recebe arma",
+      "testName": "forja no servidor @spec:AC-047 com os 9 espaços ocupados avisa 'Sem espaço livre na barra' e não chama a IA @spec:AC-047 com os 9 espaços ocupados avisa 'Sem espaço livre na barra' e não chama a IA",
       "method": "jest-json"
     },
     "AC-048": {
@@ -37,9 +37,14 @@
       "testName": "@spec:AC-048 digitar na forja não mexe o boneco @spec:AC-048 digitar na forja não mexe o boneco",
       "method": "jest-json"
     },
+    "AC-069": {
+      "status": "pass",
+      "testName": "gerador de armas: erro da API para o toast @spec:AC-069 o erro carrega o status e a mensagem do Gemini, sem a chave @spec:AC-069 o erro carrega o status e a mensagem do Gemini, sem a chave",
+      "method": "jest-json"
+    },
     "AC-049": {
       "status": "pass",
-      "testName": "forja: arma na barra @spec:AC-049 sem pontos suficientes a arma fica em construção e leva os pontos que o jogador tinha @spec:AC-049 sem pontos suficientes a arma fica em construção e leva os pontos que o jogador tinha",
+      "testName": "forja no servidor @spec:AC-049 sem pontos a arma fica em construção no espaço 2 @spec:AC-049 sem pontos a arma fica em construção no espaço 2",
       "method": "jest-json"
     },
     "AC-050": {

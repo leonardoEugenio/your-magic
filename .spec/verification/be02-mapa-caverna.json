@@ -1,15 +1,15 @@
 {
   "feature": "be02-mapa-caverna",
-  "timestamp": "2026-11-28T06:54:33.851Z",
-  "gitRev": "46d949a",
+  "timestamp": "2026-11-28T12:43:03.819Z",
+  "gitRev": "cea6090",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 0,
-  "testsParsed": 169,
+  "testsParsed": 175,
   "results": {
     "AC-009": {
       "status": "pass",
-      "testName": "regras da caverna: time, passos e barra de armas @spec:AC-009 escolher o time leva o jogador para a base do time, ao lado da bandeira @spec:AC-009 escolher o time leva o jogador para a base do time, ao lado da bandeira",
+      "testName": "sessão da caverna no servidor @spec:AC-009 escolher o time leva o jogador para a base com a bandeira ao lado @spec:AC-009 escolher o time leva o jogador para a base com a bandeira ao lado",
       "method": "jest-json"
     },
     "AC-010": {
@@ -24,7 +24,7 @@
     },
     "AC-022": {
       "status": "pass",
-      "testName": "regras da caverna: time, passos e barra de armas @spec:AC-022 trocar de time leva à outra base e mantém os pontos @spec:AC-022 trocar de time leva à outra base e mantém os pontos",
+      "testName": "sessão da caverna no servidor @spec:AC-022 trocar de time leva o jogador para a base azul e mantém os pontos @spec:AC-022 trocar de time leva o jogador para a base azul e mantém os pontos",
       "method": "jest-json"
     },
     "AC-023": {
@@ -54,7 +54,7 @@
     },
     "AC-016": {
       "status": "pass",
-      "testName": "regras da caverna: time, passos e barra de armas @spec:AC-016 andar respeita intervalo mínimo de 100 ms entre passos @spec:AC-016 andar respeita intervalo mínimo de 100 ms entre passos",
+      "testName": "regras da caverna: bater com Espaço @spec:AC-016 o soco tem alcance 1: parede a duas células não quebra @spec:AC-016 o soco tem alcance 1: parede a duas células não quebra",
       "method": "jest-json"
     },
     "AC-024": {
