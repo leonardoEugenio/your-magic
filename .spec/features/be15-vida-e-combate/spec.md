@@ -74,7 +74,8 @@ frente, para alcançar e ferir o inimigo.
 
 - **Dado** um jogador com a Espada na mão e caminho livre à frente
 - **Quando** ele aperta Espaço
-- **Então** o boneco avança 2 células na direção da mira
+- **Então** o boneco avança 2 células na direção da mira, em uma das 8 direções (retas ou diagonais)
+- **E** na diagonal ele não passa espremido entre duas paredes que se tocam pela quina
 - **E** se houver parede, rocha, bandeira ou jogador antes disso, ele para na última célula livre
 
 #### AC-158 — Dash da Espada fere o inimigo no caminho
@@ -190,7 +191,7 @@ para sentir o golpe.
 | ASM-096 | Soco e armas da IA também ferem inimigos com o próprio `damage` (soco = 1), pelo mesmo golpe/projétil | aberta | — |
 | ASM-097 | "Perto" para tremer a tela = até 5 células do centro da explosão; partículas duram 600 ms | aberta | — |
 | ASM-098 | O golpe automático (andar contra a parede) com Espada/Picareta segue sem dash | aberta | — |
-| ASM-099 | O dash segue a direção reta (cima/baixo/esquerda/direita) mais próxima da mira, sem diagonal | aberta | — |
+| ASM-099 | O dash segue a direção reta (cima/baixo/esquerda/direita) mais próxima da mira, sem diagonal | invalidada | Usuário pediu dash também na diagonal em 2026-11-28: a mira escolhe entre 8 direções |
 
 ## Perguntas em aberto
 

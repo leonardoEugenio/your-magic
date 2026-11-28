@@ -32,7 +32,8 @@ function brokenWalls(previous: PlayerView, current: PlayerView): string[] {
 function jumped(previous: PlayerView, current: PlayerView): boolean {
   const dx = Math.abs(current.origin.x - previous.origin.x);
   const dy = Math.abs(current.origin.y - previous.origin.y);
-  return dx + dy > MAX_SLIDE_CELLS;
+  // Maior entre Δx e Δy: o dash na diagonal (2, 2) ainda desliza.
+  return Math.max(dx, dy) > MAX_SLIDE_CELLS;
 }
 
 // Movimento da caverna: se a câmera desliza até a nova posição (passo) ou pula

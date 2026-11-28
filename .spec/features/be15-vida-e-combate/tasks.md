@@ -42,7 +42,8 @@
 - Arquivos: app/game/melee.ts, __tests__/game/dash.test.ts
 - Esforço: medio
 - Notas: dentro de `strike`, arma com `dash` avança até `dash` células na
-  direção cardinal mais próxima da mira (`directionForAngle`), parando antes
+  direção da mira arredondada para 45° (8 direções, com diagonal; não passa
+  espremido entre duas paredes pela quina), parando antes
   de parede/rocha/bandeira/jogador; `steps` não muda, `dashes += 1`.
   Inimigo colado na frente ao parar leva `playerDamageOf(weapon)` via
   `damagePlayer`; aliado só bloqueia. Parede colada na frente leva o golpe de

@@ -65,6 +65,8 @@ export type CavePlayer = {
   health: number;
   // Quantos dashes deu (Espada/Picareta): a tela anima a cada mudança.
   dashes: number;
+  // Direção do último dash em graus (múltiplo de 45°: reta ou diagonal).
+  dashAngle?: number;
   // Antes disso não dispara: trava depois de recarregar (Pistola, be15).
   reloadReadyAt: number;
 };
@@ -130,6 +132,8 @@ export type SpriteState = {
   // Vida atual (0 a MAX_HEALTH) e nº de dashes (a tela anima a cada mudança).
   health: number;
   dashes: number;
+  // Direção do último dash em graus (o rastro e o corte seguem ela, inclusive na diagonal).
+  dashAngle?: number;
 };
 
 export type VisiblePlayer = SpriteState & { x: number; y: number };

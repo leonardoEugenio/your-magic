@@ -1,6 +1,6 @@
 import { breakArea } from "@/app/game/area";
 import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
-import { angleForDirection, cellAt, directionForAngle, stepFrom } from "@/app/game/grid";
+import { angleForDirection, cellAt, directionForAngle } from "@/app/game/grid";
 import type { Cave, CavePlayer, Position } from "@/app/types/cave";
 import { isReady, type Weapon } from "@/app/types/weapon";
 
@@ -70,21 +70,38 @@ function someoneAt(cave: Cave, position: Position): boolean {
   return false;
 }
 
+// As 8 direções do dash (be15): retas e diagonais, a cada 45°.
+function dashStep(angle: number): Position {
+  const snapped = (Math.round(angle / 45) * 45 * Math.PI) / 180;
+  return { x: Math.round(Math.cos(snapped)), y: Math.round(Math.sin(snapped)) };
+}
+
+const isPath = (cave: Cave, x: number, y: number) => cellAt(cave.map, x, y) === ".";
+
+// Pode dar um passo de `from` para `from + step`: a célula de destino é
+// caminho sem ninguém e, na diagonal, não passa espremido entre duas paredes.
+function canDashTo(cave: Cave, from: Position, step: Position): boolean {
+  const next = { x: from.x + step.x, y: from.y + step.y };
+  if (!isPath(cave, next.x, next.y) || someoneAt(cave, next)) return false;
+  const diagonal = step.x !== 0 && step.y !== 0;
+  return !diagonal || isPath(cave, from.x + step.x, from.y) || isPath(cave, from.x, from.y + step.y);
+}
+
 // Dash (Espada e Picareta, be15): o boneco avança até `weapon.dash` células na
-// direção reta mais próxima da mira, parando antes de parede, rocha, bandeira
-// ou jogador. Depois golpeia a célula da frente: inimigo leva o dano em
-// jogador; parede leva o golpe de sempre (a Picareta quebra num golpe).
+// direção da mira (8 direções, inclusive diagonal), parando antes de parede,
+// rocha, bandeira ou jogador. Depois golpeia a célula da frente: inimigo leva
+// o dano em jogador; parede leva o golpe de sempre (a Picareta quebra num golpe).
 function dashStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number): StrikeResult {
+  const step = dashStep(angle);
   const direction = directionForAngle(angle);
   player.facing = direction;
-  for (let moved = 0; moved < (weapon.dash ?? 0); moved++) {
-    const next = stepFrom(player.position, direction);
-    if (cellAt(cave.map, next.x, next.y) !== "." || someoneAt(cave, next)) break;
-    player.position = next;
+  player.dashAngle = (Math.atan2(step.y, step.x) * 180) / Math.PI;
+  for (let moved = 0; moved < (weapon.dash ?? 0) && canDashTo(cave, player.position, step); moved++) {
+    player.position = { x: player.position.x + step.x, y: player.position.y + step.y };
   }
   player.dashes += 1;
 
-  const ahead = stepFrom(player.position, direction);
+  const ahead = { x: player.position.x + step.x, y: player.position.y + step.y };
   const enemy = enemyAt(cave, player, ahead);
   if (enemy) {
     damagePlayer(cave, player, enemy, playerDamageOf(weapon));

@@ -73,6 +73,8 @@ function WeaponArm({ handX, facing, weapon, weaponType, shooting }: WeaponArmPro
   );
 }
 
+const FACING_ANGLE: Record<Direction, number> = { right: 0, down: 90, left: 180, up: -90 };
+
 type SpriteProps = { sprite: SpriteState; self?: boolean };
 
 export function PlayerSprite({ sprite, self = false }: SpriteProps) {
@@ -105,7 +107,7 @@ export function PlayerSprite({ sprite, self = false }: SpriteProps) {
       data-punches={sprite.punches}
     >
       {/* key = nº de dashes: cada dash recomeça a animação */}
-      {dashing && <DashEffect key={sprite.dashes} facing={sprite.facing} bandColor={bandColor} />}
+      {dashing && <DashEffect key={sprite.dashes} angle={sprite.dashAngle ?? FACING_ANGLE[sprite.facing]} bandColor={bandColor} />}
       <span className="pointer-events-none absolute bottom-full z-10 flex w-full flex-col items-center gap-px">
         <span className="whitespace-nowrap rounded bg-black/60 px-1 text-[10px] leading-tight text-white">{sprite.username}</span>
         <span className="block w-4/5">

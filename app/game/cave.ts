@@ -46,6 +46,7 @@ export function spawnPlayer(cave: Cave, id: string, username: string, team: Team
     health: MAX_HEALTH,
     dashes: 0,
     reloadReadyAt: -Infinity,
+    dashAngle: 0,
   };
   cave.players.set(id, player);
   return player;
