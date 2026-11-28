@@ -41,9 +41,14 @@ type CaveTileProps = {
   shadow?: boolean;
   // Parede que já levou golpe e segue de pé (be11): rachaduras por cima.
   cracked?: boolean;
+  // Chão da base: bandeira desenhada por cima, na cor do time (be14).
+  flag?: "vermelho" | "azul";
 };
 
-export function CaveTile({ kind, x, y, front = false, rim = false, shadow = false, cracked = false }: CaveTileProps) {
+const FLAG_COLOR = { vermelho: { cloth: "#e0453a", shade: "#a02a24" }, azul: { cloth: "#3a8fe0", shade: "#256aa8" } };
+const FLAG_POLE = "#d9cfe6";
+
+export function CaveTile({ kind, x, y, front = false, rim = false, shadow = false, cracked = false, flag }: CaveTileProps) {
   return (
     <svg
       data-tile={kind}
@@ -59,6 +64,7 @@ export function CaveTile({ kind, x, y, front = false, rim = false, shadow = fals
         <Stone x={x} y={y} front={front} rim={rim} palette={kind === "rock" ? ROCK : WALL} kind={kind} />
       )}
       {cracked && kind === "wall" && <Cracks />}
+      {flag && kind === "floor" && <Flag team={flag} />}
     </svg>
   );
 }
@@ -132,6 +138,19 @@ function Stone({ x, y, front, rim, palette, kind }: StoneProps) {
           <rect x={0} y={15} width={16} height={1} fill={palette.frontShade} />
         </g>
       )}
+    </g>
+  );
+}
+
+// Bandeira em pixel art: mastro claro e pano da cor do time.
+function Flag({ team }: { team: "vermelho" | "azul" }) {
+  const { cloth, shade } = FLAG_COLOR[team];
+  return (
+    <g data-part="flag" data-flag={team}>
+      <rect x={4} y={2} width={1} height={12} fill={FLAG_POLE} />
+      <rect x={5} y={2} width={8} height={6} fill={cloth} />
+      <rect x={5} y={6} width={8} height={2} fill={shade} />
+      <rect x={3} y={14} width={3} height={1} fill={FLAG_POLE} />
     </g>
   );
 }

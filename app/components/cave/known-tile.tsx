@@ -29,8 +29,12 @@ const MemoCaveTile = memo(CaveTile);
 type TileProps = { at: Position; known: (x: number, y: number) => CellChar | undefined; cracked?: boolean };
 
 // Desenho da célula (x, y) do mapa, com bordas e sombras que dependem dos vizinhos.
+// Chão da base: a bandeira do time é desenhada por cima (be14).
+const FLAG_TEAM: Partial<Record<CellChar, "vermelho" | "azul">> = { r: "vermelho", b: "azul" };
+
 export function Tile({ at, known, cracked = false }: TileProps) {
-  const kind = TILE_KIND[known(at.x, at.y) as CellChar];
+  const char = known(at.x, at.y) as CellChar;
+  const kind = TILE_KIND[char];
   if (!kind) return null;
   const above = known(at.x, at.y - 1);
   const below = known(at.x, at.y + 1);
@@ -44,6 +48,7 @@ export function Tile({ at, known, cracked = false }: TileProps) {
       rim={stone && above !== undefined && !isStone(above)}
       shadow={!stone && isStone(above)}
       cracked={cracked}
+      flag={FLAG_TEAM[char]}
     />
   );
 }

@@ -5,6 +5,7 @@ import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { WallDebris } from "@/app/components/cave/wall-debris";
 import { useExplored } from "@/app/hooks/use-explored";
+import { C4Sprite } from "@/app/components/cave/c4-sprite";
 import { CaveLightLayer, LIGHT_MARGIN } from "@/app/components/cave/cave-light-layer";
 import { lightLevel, PENUMBRA } from "@/app/lib/cave-light";
 import { knowledge, Tile } from "@/app/components/cave/known-tile";
@@ -51,6 +52,7 @@ type CaveWorldProps = { view: PlayerView; username: string; breaking: readonly s
 export const CaveWorld = memo(function CaveWorld({ view, username, breaking: breakingList, slide, shadow }: CaveWorldProps) {
   const breaking = new Set(breakingList);
   const cracked = new Set(view.cracks.map((crack) => `${crack.x}-${crack.y}`));
+  const charges = new Set((view.charges ?? []).map((charge) => `${charge.x}-${charge.y}`));
   const explored = useExplored(view);
   const { known, visibility } = knowledge(view, explored);
   const { origin } = view;
@@ -123,6 +125,7 @@ export const CaveWorld = memo(function CaveWorld({ view, username, breaking: bre
                 >
                   {state !== "desconhecido" && <Tile at={at} known={known} cracked={cracked.has(`${x}-${y}`)} />}
                   {isBreaking && <WallDebris />}
+                  {charges.has(`${x}-${y}`) && <C4Sprite />}
                   {view.projectiles
                     .filter((projectile) => Math.floor(projectile.x) === x && Math.floor(projectile.y) === y)
                     .map((projectile, index) => (
