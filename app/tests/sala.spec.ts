@@ -37,6 +37,9 @@ async function joinPlayer(browser: Browser, username: string): Promise<Page> {
 
 const teamList = (page: Page, team: "Vermelho" | "Azul") => page.getByRole("list", { name: `Time ${team}` });
 
+// Quem já tem time vê a caverna: a lista de times fica atrás do botão (AC-030).
+const openTeams = (page: Page) => page.getByRole("button", { name: "Trocar de time" }).click();
+
 test("@spec:AC-001 username válido entra na sala", async ({ browser }) => {
   const name = uniqueName("mago");
   const page = await joinPlayer(browser, name);
@@ -63,6 +66,7 @@ test("@spec:AC-004 jogador escolhe o time Vermelho", async ({ browser }) => {
   const name = uniqueName("mago");
   const page = await joinPlayer(browser, name);
   await page.getByRole("button", { name: "Entrar no Vermelho" }).click();
+  await openTeams(page);
   await expect(teamList(page, "Vermelho")).toContainText(name);
   await expect(page.getByRole("list", { name: "Sem time" })).not.toContainText(name);
 });
@@ -84,8 +88,10 @@ test("@spec:AC-006 jogador troca de time", async ({ browser }) => {
   const name = uniqueName("mago");
   const page = await joinPlayer(browser, name);
   await page.getByRole("button", { name: "Entrar no Vermelho" }).click();
+  await openTeams(page);
   await expect(teamList(page, "Vermelho")).toContainText(name);
   await page.getByRole("button", { name: "Entrar no Azul" }).click();
+  await openTeams(page);
   await expect(teamList(page, "Azul")).toContainText(name);
   await expect(teamList(page, "Vermelho")).not.toContainText(name);
 });
