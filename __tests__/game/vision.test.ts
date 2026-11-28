@@ -55,7 +55,7 @@ describe("visão do jogador", () => {
     // Topo e base da janela ficam a 7 células: dentro do raio (be09).
     expect(view.rows[0][10]).toBe(".");
     expect(view.rows[VIEW_HEIGHT - 1][10]).toBe(".");
-    // Os cantos ficam além do raio de visão (AC-082).
+    // Os cantos ficam além do raio de visão (AC-097).
     expect(view.rows[0][0]).toBe(" ");
     expect(view.rows[VIEW_HEIGHT - 1][VIEW_WIDTH - 1]).toBe(" ");
   });
@@ -106,7 +106,7 @@ describe("visão do jogador", () => {
     expect(buildView(cave, "a").players).toEqual([]);
   });
 
-  it("@spec:AC-082 em campo aberto, só as células a até 7 de distância chegam", () => {
+  it("@spec:AC-097 em campo aberto, só as células a até 7 de distância chegam", () => {
     const cave = makeCave(".", [makePlayer("a", "vermelho", 30, 20)]);
     const view = buildView(cave, "a");
     view.rows.forEach((row, y) =>
@@ -123,12 +123,12 @@ describe("visão do jogador", () => {
     expect(view.rows[2][5]).toBe(" ");
   });
 
-  it("@spec:AC-082 a view traz a célula do mapa no canto superior esquerdo da janela", () => {
+  it("@spec:AC-097 a view traz a célula do mapa no canto superior esquerdo da janela", () => {
     const cave = makeCave(".", [makePlayer("a", "vermelho", 30, 20)]);
     expect(buildView(cave, "a").origin).toEqual({ x: 20, y: 13 });
   });
 
-  it("@spec:AC-082 jogador a mais de 7 células não aparece, mesmo dentro da janela", () => {
+  it("@spec:AC-097 jogador a mais de 7 células não aparece, mesmo dentro da janela", () => {
     const cave = makeCave(".", [makePlayer("a", "vermelho", 30, 20), makePlayer("b", "azul", 38, 20)]);
     expect(buildView(cave, "a").players).toEqual([]);
     cave.players.get("b")!.position = { x: 37, y: 20 };

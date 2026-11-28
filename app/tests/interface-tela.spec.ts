@@ -33,7 +33,7 @@ function overlaps(a: Box, b: Box): boolean {
 }
 
 for (const size of [DESKTOP, LAPTOP, PHONE]) {
-  test(`@spec:AC-073 o jogo ocupa a tela toda sem rolagem em ${size.width} × ${size.height}`, async ({ browser }) => {
+  test(`@spec:AC-088 o jogo ocupa a tela toda sem rolagem em ${size.width} × ${size.height}`, async ({ browser }) => {
     const page = await enterCave(browser, size);
     const screen = await page.locator('[data-screen="cave"]').boundingBox();
     expect(screen).toEqual({ x: 0, y: 0, width: size.width, height: size.height });
@@ -46,7 +46,7 @@ for (const size of [DESKTOP, LAPTOP, PHONE]) {
   });
 }
 
-test("@spec:AC-074 a caverna aparece inteira, quadrada, centralizada e é o maior elemento", async ({ browser }) => {
+test("@spec:AC-089 a caverna aparece inteira, quadrada, centralizada e é o maior elemento", async ({ browser }) => {
   const page = await enterCave(browser, DESKTOP);
   const grid = page.getByRole("grid", { name: "Caverna" });
   const box = (await grid.boundingBox())!;
@@ -89,7 +89,7 @@ test("@spec:AC-074 a caverna aparece inteira, quadrada, centralizada e é o maio
 });
 
 for (const size of [DESKTOP, PHONE]) {
-  test(`@spec:AC-076 barra de armas e forja ficam abaixo da caverna, inteiras, em ${size.width} × ${size.height}`, async ({ browser }) => {
+  test(`@spec:AC-091 barra de armas e forja ficam abaixo da caverna, inteiras, em ${size.width} × ${size.height}`, async ({ browser }) => {
     const page = await enterCave(browser, size);
     const grid = (await page.getByRole("grid", { name: "Caverna" }).boundingBox())!;
     const bar = page.getByRole("list", { name: "Barra de armas" });
@@ -113,7 +113,7 @@ for (const size of [DESKTOP, PHONE]) {
   });
 }
 
-test("@spec:AC-077 a página declara viewport-fit=cover e os HUDs recuam pela área segura", async ({ browser }) => {
+test("@spec:AC-092 a página declara viewport-fit=cover e os HUDs recuam pela área segura", async ({ browser }) => {
   const page = await enterCave(browser, PHONE);
   const content = await page.locator('meta[name="viewport"]').getAttribute("content");
   expect(content).toContain("viewport-fit=cover");

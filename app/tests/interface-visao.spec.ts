@@ -39,7 +39,7 @@ async function visibleMapCells(page: Page): Promise<Set<string>> {
   return new Set(keys);
 }
 
-test("@spec:AC-083 luz plena perto do jogador, mais fraca no limite, borda desfocada e HUD fora da sombra", async ({ browser }) => {
+test("@spec:AC-098 luz plena perto do jogador, mais fraca no limite, borda desfocada e HUD fora da sombra", async ({ browser }) => {
   const page = await enterCave(browser);
   await expect(center(page)).toHaveAttribute("data-light", "1.00");
 
@@ -68,7 +68,7 @@ test("@spec:AC-083 luz plena perto do jogador, mais fraca no limite, borda desfo
   }
 });
 
-test("@spec:AC-084 o que saiu da visão fica em penumbra; o nunca visto fica preto e sem jogadores", async ({ browser }) => {
+test("@spec:AC-099 o que saiu da visão fica em penumbra; o nunca visto fica preto e sem jogadores", async ({ browser }) => {
   const page = await enterCave(browser);
   const seen = await visibleMapCells(page);
 
@@ -111,7 +111,7 @@ test("@spec:AC-084 o que saiu da visão fica em penumbra; o nunca visto fica pre
   }
 });
 
-test("@spec:AC-078 a mesma célula do mapa mostra o mesmo desenho de chão depois que o jogador anda", async ({ browser }) => {
+test("@spec:AC-093 a mesma célula do mapa mostra o mesmo desenho de chão depois que o jogador anda", async ({ browser }) => {
   const page = await enterCave(browser);
   // Uma célula de chão à vista (de preferência com pedrinhas).
   const floors = page.locator('[data-cell="."][data-vis="visivel"]');

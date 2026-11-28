@@ -95,7 +95,7 @@ describe("barra de armas", () => {
     expect(slot).toHaveAttribute("data-status", "construindo");
   });
 
-  it("@spec:AC-088 mostra 9 espaços numerados: dourado e nome no selecionado, + nos vazios", () => {
+  it("@spec:AC-103 mostra 9 espaços numerados: dourado e nome no selecionado, + nos vazios", () => {
     const { rerender } = render(<WeaponBar view={viewWith(null)} />);
     const slots = within(screen.getByRole("list", { name: "Barra de armas" })).getAllByRole("listitem");
     expect(slots).toHaveLength(9);

@@ -8,7 +8,7 @@ function everyCell(): [number, number][] {
 }
 
 describe("arte da caverna", () => {
-  it("@spec:AC-078 entre 10% e 35% das células de chão têm pedrinhas, de tamanhos e grupos variados", () => {
+  it("@spec:AC-093 entre 10% e 35% das células de chão têm pedrinhas, de tamanhos e grupos variados", () => {
     const withPebbles = everyCell().map(([x, y]) => pebblesAt(x, y)).filter((pebbles) => pebbles.length > 0);
     const ratio = withPebbles.length / (MAP_WIDTH * MAP_HEIGHT);
     expect(ratio).toBeGreaterThanOrEqual(0.1);
@@ -20,7 +20,7 @@ describe("arte da caverna", () => {
     expect([...groups].sort()).toEqual([1, 2, 3]);
   });
 
-  it("@spec:AC-078 a mesma célula do mapa tem sempre as mesmas pedrinhas, dentro do desenho", () => {
+  it("@spec:AC-093 a mesma célula do mapa tem sempre as mesmas pedrinhas, dentro do desenho", () => {
     for (const [x, y] of everyCell().slice(0, 2000)) {
       const pebbles = pebblesAt(x, y);
       expect(pebblesAt(x, y)).toEqual(pebbles);
@@ -34,12 +34,12 @@ describe("arte da caverna", () => {
     expect(cellHash(3, 4)).not.toBe(cellHash(4, 3));
   });
 
-  it("@spec:AC-078 o chão só tem pedras: nenhum cristal nem tocha", () => {
+  it("@spec:AC-093 o chão só tem pedras: nenhum cristal nem tocha", () => {
     const kinds = new Set(everyCell().flatMap(([x, y]) => pebblesAt(x, y).map((pebble) => pebble.kind)));
     expect([...kinds]).toEqual(["pedra"]);
   });
 
-  it("@spec:AC-079 paredes variam entre 3 tons, sempre o mesmo por célula, com juntas desencontradas", () => {
+  it("@spec:AC-094 paredes variam entre 3 tons, sempre o mesmo por célula, com juntas desencontradas", () => {
     const tones = everyCell().map(([x, y]) => wallTone(x, y));
     expect(new Set(tones)).toEqual(new Set([0, 1, 2]));
     // Nenhum tom domina: cada um fica entre 25% e 42% das células.

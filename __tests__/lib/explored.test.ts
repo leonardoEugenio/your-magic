@@ -6,7 +6,7 @@ function view(origin: { x: number; y: number }, rows: string[]): PlayerView {
 }
 
 describe("área explorada", () => {
-  it("@spec:AC-084 lembra as células vistas pela posição no mapa e esquece o que nunca viu", () => {
+  it("@spec:AC-099 lembra as células vistas pela posição no mapa e esquece o que nunca viu", () => {
     const first = rememberView(EMPTY_EXPLORED, view({ x: 10, y: 20 }, ["#. ", " .r"]));
     expect(first.get(cellKey(10, 20))).toBe("#");
     expect(first.get(cellKey(11, 20))).toBe(".");
@@ -15,7 +15,7 @@ describe("área explorada", () => {
     expect(first.has(cellKey(10, 21))).toBe(false);
   });
 
-  it("@spec:AC-084 o que sai da visão continua lembrado, e é atualizado quando volta a ser visto", () => {
+  it("@spec:AC-099 o que sai da visão continua lembrado, e é atualizado quando volta a ser visto", () => {
     const first = rememberView(EMPTY_EXPLORED, view({ x: 0, y: 0 }, ["#."]));
     // Andou: a parede (0,0) não está mais à vista, mas segue na memória.
     const second = rememberView(first, view({ x: 1, y: 0 }, [" ."]));

@@ -35,7 +35,7 @@ describe("forja", () => {
     expect(screen.getByRole("alert")).toHaveTextContent("Não foi possível criar a arma. Tente de novo.");
   });
 
-  it("@spec:AC-089 carregando mostra ícone girando e 'Criando…'; a área de mensagem tem tamanho fixo", () => {
+  it("@spec:AC-104 carregando mostra ícone girando e 'Criando…'; a área de mensagem tem tamanho fixo", () => {
     const { rerender } = render(<WeaponForge forging error={null} onForge={jest.fn()} />);
     const button = screen.getByRole("button", { name: "Criando…" });
     expect(screen.getByTestId("forge-spinner")).toHaveClass("animate-spin");
@@ -48,14 +48,14 @@ describe("forja", () => {
     expect(screen.queryByTestId("forge-spinner")).not.toBeInTheDocument();
   });
 
-  it("@spec:AC-090 sucesso mostra a mensagem com o custo, em verde", () => {
+  it("@spec:AC-105 sucesso mostra a mensagem com o custo, em verde", () => {
     render(<WeaponForge forging={false} error={null} success="Espada criada — custa 3 pontos de matéria" onForge={jest.fn()} />);
     const message = screen.getByRole("status");
     expect(message).toHaveTextContent("Espada criada — custa 3 pontos de matéria");
     expect(message).toHaveClass("text-green-500");
   });
 
-  it("@spec:AC-091 o botão tem aparências distintas por cima, pressionado e desativado", () => {
+  it("@spec:AC-106 o botão tem aparências distintas por cima, pressionado e desativado", () => {
     render(<WeaponForge forging={false} error={null} onForge={jest.fn()} />);
     expect(screen.getByRole("button", { name: "Criar arma" })).toHaveClass(
       "hover:bg-purple-500",

@@ -9,7 +9,7 @@ function findCell(withPebbles: boolean): [number, number] {
 }
 
 describe("tile da caverna", () => {
-  it("@spec:AC-078 chão roxo escuro com as pedrinhas da célula, e nada além de pedras", () => {
+  it("@spec:AC-093 chão roxo escuro com as pedrinhas da célula, e nada além de pedras", () => {
     const [x, y] = findCell(true);
     const { container } = render(<CaveTile kind="floor" x={x} y={y} />);
     expect(container.querySelector('[data-tile="floor"] rect')).toHaveAttribute("fill", "#3b2a4f");
@@ -22,7 +22,7 @@ describe("tile da caverna", () => {
     expect(empty.container.querySelectorAll("[data-decor]")).toHaveLength(0);
   });
 
-  it("@spec:AC-079 parede com contorno escuro, topo claro e face da frente só com chão abaixo", () => {
+  it("@spec:AC-094 parede com contorno escuro, topo claro e face da frente só com chão abaixo", () => {
     const { container, rerender } = render(<CaveTile kind="wall" x={4} y={9} />);
     const stone = container.querySelector('[data-part="stone"]')!;
     expect(stone.querySelector("rect")).toHaveAttribute("fill", "#1c1326");
@@ -36,7 +36,7 @@ describe("tile da caverna", () => {
     expect(container.querySelector('[data-part="rim"]')).toBeInTheDocument();
   });
 
-  it("@spec:AC-079 rocha da borda é mais escura que a parede comum", () => {
+  it("@spec:AC-094 rocha da borda é mais escura que a parede comum", () => {
     const luminance = (hex: string) => {
       const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
       return 0.2126 * r + 0.7152 * g + 0.0722 * b;

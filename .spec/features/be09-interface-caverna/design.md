@@ -47,7 +47,7 @@
    devolve um novo `Map<"x,y", CellChar>` com as células visíveis da view)
    + `app/hooks/use-explored.ts` (guarda o mapa entre views). Na área
    explorada a célula é desenhada com a lembrança, em penumbra, sem
-   jogadores; bandeira lembrada vira só o pedestal (AC-081).
+   jogadores; bandeira lembrada vira só o pedestal (AC-096).
    `data-cell` continua sendo o que o servidor mandou (" " fora da visão);
    o estado vai em `data-vis="visivel|explorado|desconhecido"`.
 8. **Bandeira como objeto** — `flag-object.tsx`: mastro, pano, losango,
@@ -57,7 +57,7 @@
 9. **Boneco** — o SVG ganha os dois braços e as mãos como partes próprias;
    o CSS ganha os ciclos de caminhada de frente/de perfil (por
    `data-facing`) e a respiração de idle. Círculo mágico em
-   `magic-circle.tsx`, na cor do time de cada boneco (ASM-049). Os
+   `magic-circle.tsx`, na cor do time de cada boneco (ASM-062). Os
    `data-part` e `data-pose` atuais continuam.
 10. **Forja** — `use-room` passa a guardar o último `forgeResult`
     (`forgeSuccess: { slot }`); a forja monta a mensagem com o nome e o preço

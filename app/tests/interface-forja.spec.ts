@@ -11,7 +11,7 @@ async function enterCave(browser: Browser) {
   return page;
 }
 
-test("@spec:AC-089 erro da forja não muda a posição da barra, do campo nem do botão", async ({ browser }) => {
+test("@spec:AC-104 erro da forja não muda a posição da barra, do campo nem do botão", async ({ browser }) => {
   const page = await enterCave(browser);
   const bar = page.getByRole("list", { name: "Barra de armas" });
   const field = page.getByLabel("Descreva sua arma");
@@ -26,14 +26,14 @@ test("@spec:AC-089 erro da forja não muda a posição da barra, do campo nem do
   expect(after).toEqual(before);
 });
 
-test("@spec:AC-090 sucesso mostra o custo da arma", async ({ browser }) => {
+test("@spec:AC-105 sucesso mostra o custo da arma", async ({ browser }) => {
   const page = await enterCave(browser);
   await page.getByLabel("Descreva sua arma").fill("espada 3");
   await page.getByRole("button", { name: "Criar arma" }).click();
   await expect(page.getByRole("status")).toHaveText("Arma espada 3 criada — custa 3 pontos de matéria");
 });
 
-test("@spec:AC-091 botão desativado tem cursor de bloqueio e por cima muda de cor", async ({ browser }) => {
+test("@spec:AC-106 botão desativado tem cursor de bloqueio e por cima muda de cor", async ({ browser }) => {
   const page = await enterCave(browser);
   const button = page.getByRole("button", { name: "Criar arma" });
   await expect(button).toBeDisabled();

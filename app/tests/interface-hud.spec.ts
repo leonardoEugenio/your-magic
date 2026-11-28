@@ -20,7 +20,7 @@ async function enterCave(browser: Browser): Promise<Page> {
   return page;
 }
 
-test("@spec:AC-075 o topo traz matéria, seta e troca de time numa faixa de até 64 px sem cobrir a caverna", async ({ browser }) => {
+test("@spec:AC-090 o topo traz matéria, seta e troca de time numa faixa de até 64 px sem cobrir a caverna", async ({ browser }) => {
   const page = await enterCave(browser);
   const hud = page.locator('[data-hud="top"]');
 
@@ -48,7 +48,7 @@ test("@spec:AC-075 o topo traz matéria, seta e troca de time numa faixa de até
   expect(hudBox!.y + hudBox!.height).toBeLessThanOrEqual(grid!.y + 1);
 });
 
-test("@spec:AC-091 'Trocar de time' clareia por cima, afunda ao pressionar e apaga desativado", async ({ browser }) => {
+test("@spec:AC-106 'Trocar de time' clareia por cima, afunda ao pressionar e apaga desativado", async ({ browser }) => {
   const page = await enterCave(browser);
   const button = page.getByRole("button", { name: "Trocar de time" });
   const style = () => button.evaluate((el) => {

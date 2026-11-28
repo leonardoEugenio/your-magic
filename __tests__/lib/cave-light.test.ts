@@ -2,7 +2,7 @@ import { lightLevel, PENUMBRA } from "@/app/lib/cave-light";
 import { VISION_RADIUS } from "@/app/types/cave";
 
 describe("luz da caverna", () => {
-  it("@spec:AC-083 a luz é plena perto do jogador e cai suave até o limite da visão", () => {
+  it("@spec:AC-098 a luz é plena perto do jogador e cai suave até o limite da visão", () => {
     expect(lightLevel(0, 0)).toBe(1);
     expect(lightLevel(2, 2)).toBe(1);
     const ring = [3, 4, 5, 6, 7].map((d) => lightLevel(d, 0));

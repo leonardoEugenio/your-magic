@@ -110,7 +110,7 @@ paredes, para que explorar a caverna seja parte do jogo.
 
 #### AC-017 — A tela mostra só a região ao redor do jogador
 
-<!-- Alterado por be09-interface-caverna: além da janela, a visão tem raio de 7 células (AC-082); os cantos da janela ficam escondidos. -->
+<!-- Alterado por be09-interface-caverna: além da janela, a visão tem raio de 7 células (AC-097); os cantos da janela ficam escondidos. -->
 
 - **Dado** um jogador na caverna
 - **Quando** a tela da caverna é exibida
@@ -149,7 +149,7 @@ saber para onde cavar mesmo sem enxergá-la.
 - Melhorar o alcance ou o ritmo do soco e outras armas (só o soco inicial existe).
 - Combate entre jogadores, vida, dano.
 - Controles de toque no celular.
-- Memória do que já foi explorado (o que sai da visão volta a ficar escuro). Veio depois, em be09-interface-caverna (AC-084).
+- Memória do que já foi explorado (o que sai da visão volta a ficar escuro). Veio depois, em be09-interface-caverna (AC-099).
 - Visão compartilhada entre jogadores do mesmo time.
 
 ## Suposições
