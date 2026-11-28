@@ -1,8 +1,8 @@
 import type { Explored } from "@/app/lib/explored";
 import { LIGHT_HEIGHT, LIGHT_MARGIN, LIGHT_WIDTH, lightAlphas, MEMORY_DARKNESS } from "@/app/lib/light-map";
 import { CHUNK_CELLS, createMapChunks, TILE_PX } from "@/app/lib/map-chunks";
-import { knowledge, straightCorridorTo } from "@/app/lib/tile-knowledge";
-import { MAP_HEIGHT, MAP_WIDTH, VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
+import { knowledge } from "@/app/lib/tile-knowledge";
+import { MAP_HEIGHT, MAP_WIDTH, type PlayerView } from "@/app/types/cave";
 
 // Cena do PixiJS da caverna (be15): terreno em pedaços, pintado só onde muda,
 // e a sombra da visão (imagem de 1 pixel por célula ampliada com suavização,
@@ -47,16 +47,11 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   shade.addChild(memoryDark, light);
 
   function paintLight({ view, explored }: SceneInput) {
-    const { known, visibility } = knowledge(view, explored);
+    const { visibility } = knowledge(view, explored);
     const lit = new Set((view.lit ?? []).map((cell) => `${cell.x},${cell.y}`));
     const alphas = lightAlphas(
       (x, y) => visibility(view.origin.x + x, view.origin.y + y),
       (x, y) => lit.has(`${view.origin.x + x},${view.origin.y + y}`),
-      (x, y) => straightCorridorTo(
-        known,
-        { x: view.origin.x + Math.floor(VIEW_WIDTH / 2), y: view.origin.y + Math.floor(VIEW_HEIGHT / 2) },
-        { x: view.origin.x + x, y: view.origin.y + y },
-      ),
     );
     const image = lightCtx.createImageData(LIGHT_WIDTH, LIGHT_HEIGHT);
     alphas.forEach((alpha, i) => {

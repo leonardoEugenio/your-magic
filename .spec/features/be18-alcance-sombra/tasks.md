@@ -23,7 +23,7 @@
 - Arquivos: app/types/cave.ts, __tests__/game/vision.test.ts, __tests__/lib/cave-light.test.ts, __tests__/game/be17-luz.test.ts, __tests__/game/c4.test.ts, app/tests/interface-tela.spec.ts, app/tests/caverna.spec.ts, app/tests/forja-revelacao.spec.ts, app/tests/animacoes.spec.ts, app/tests/disparo.spec.ts, app/tests/golpe-automatico.spec.ts, app/tests/animacoes-caverna.spec.ts, app/tests/controles.spec.ts, app/tests/forja.spec.ts
 - Notas: A janela passa a ter 21 × 19 células para acomodar nove células de visão em todas as direções; linha de visão continua bloqueando paredes.
 
-## T-080 — Estender a luz pela memória de corredores retos [em-andamento]
+## T-080 — Estender visão e luz até a linha de visão [em-andamento]
 - Refs: US-063, AC-208, AC-209
-- Arquivos: app/lib/cave-light.ts, app/lib/light-map.ts, app/lib/tile-knowledge.ts, app/lib/cave-scene.ts, __tests__/lib/corridor-light.test.ts
-- Notas: Iluminar até 22 células em corredores conhecidos, sem abrir a visão do servidor nem clarear terreno desconhecido.
+- Arquivos: app/game/vision.ts, app/game/line-of-sight.ts, app/game/vision-light.ts, app/types/cave.ts, app/lib/cave-light.ts, app/lib/light-map.ts, app/lib/tile-knowledge.ts, app/lib/explored.ts, app/lib/map-chunks.ts, app/lib/cave-scene.ts, app/components/cave/cave-grid.tsx, __tests__/helpers/vision-cave.ts, __tests__/game/vision.test.ts, __tests__/game/vision-unlimited.test.ts, __tests__/lib/corridor-light.test.ts, __tests__/game/be17-luz.test.ts
+- Notas: Visão e terreno novo em linha reta sem limite de distância; paredes e quinas diagonais bloqueiam. `rows` segue como janela central e `sightRows` transporta a visão do mapa inteiro.

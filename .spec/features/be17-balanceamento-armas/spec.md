@@ -58,6 +58,13 @@ quem está escondido na sombra quando eu atiro.
 - **Então** a célula iluminada fica clara (escuridão de no máximo 0,2)
 - **E** as células não iluminadas fora do raio continuam escuras como antes
 
+#### AC-206 — O próprio tiro nunca some na sombra
+
+- **Dado** um jogador que atirou e cuja bala está numa célula da tela que ele não enxerga (na sombra ou atrás de uma quina)
+- **Quando** o servidor monta a view dele
+- **Então** a view dele mostra a própria bala
+- **E** a view de outro jogador no mesmo lugar, que não atirou, não mostra essa bala
+
 ### US-057 — Tiro com mais movimento e destaque
 
 Como jogador, quero que o tiro deslize e brilhe no mapa, para acompanhar a
@@ -237,4 +244,5 @@ ilumine onde estoura e solte partículas, para a explosão ter impacto e risco.
 | Q-050 | Quem o C4 empurra e quanto? | respondida | Todos no raio que sobrevivem (inimigos, aliados e o dono), 3 células (2026-11-28) |
 | Q-051 | A Picareta fere inimigos dentro da área de 4×4? | respondida | Não: só tira 15 de quem ela bate de frente; quebrar paredes não fere ninguém (2026-11-28) |
 | Q-053 | A explosão do C4 fere quem acionou? | respondida | Sim, pedido do usuário em 2026-11-28 (substitui a regra da be16, ASM-097, para o dono) |
+| Q-054 | O atirador pode perder de vista o próprio tiro na sombra? | respondida | Não: "estou perdendo meu tiro na sombra, isso não deve acontecer" (usuário, 2026-11-28). Só a bala aparece; as células atrás de parede continuam escondidas |
 | Q-052 | Quantos pontos de matéria a Picareta dá quebrando 16 paredes? | respondida | No máximo 4 por golpe (2026-11-28) |

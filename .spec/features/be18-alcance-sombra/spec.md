@@ -47,17 +47,17 @@ que eles cheguem perto.
 - **Quando** a caverna é atualizada
 - **Então** o inimigo permanece oculto atrás da parede
 
-#### AC-208 — A luz alcança a bandeira pelo corredor reto
+#### AC-208 — A visão e a luz seguem sem limite por linha reta
 
-- **Dado** um corredor reto já explorado que leva até uma bandeira
-- **Quando** o jogador está a até 22 células da bandeira, no mesmo corredor
-- **Então** a luz clareia o corredor e deixa a bandeira mais visível que a memória ao redor
+- **Dado** um jogador e terreno em linha reta sem paredes entre eles
+- **Quando** a distância ultrapassa o antigo raio de nove células
+- **Então** o terreno aparece iluminado e jogadores nessa linha ficam visíveis, mesmo fora da janela central
 
-#### AC-209 — A luz do corredor respeita paredes e áreas desconhecidas
+#### AC-209 — Paredes e quinas bloqueiam a visão e a luz
 
-- **Dado** uma parede no caminho ou células que nunca foram exploradas
-- **Quando** a luz do corredor é desenhada
-- **Então** ela não atravessa a parede e mantém desconhecido no escuro
+- **Dado** uma parede no caminho ou duas paredes formando uma quina diagonal
+- **Quando** a visão é atualizada
+- **Então** terreno e jogadores atrás do bloqueio permanecem ocultos e sem luz
 
 ## Fora de escopo
 
@@ -71,7 +71,7 @@ que eles cheguem perto.
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-118 | O novo raio de visão adequado é nove células, mantendo a linha de visão bloqueada por paredes | confirmada | Definido a partir do pedido para ampliar a visão e evitar perder inimigos |
-| ASM-119 | O facho extra do corredor clareia apenas terreno conhecido; a visão do servidor continua limitada ao raio normal | confirmada | O pedido e a imagem apontam para clarear a bandeira no corredor sem revelar áreas desconhecidas |
+| ASM-119 | A visão fora da janela central deve persistir como terreno explorado no cliente | confirmada | O jogador esclareceu que a luz média deve ser infinita e só paredes ou quinas devem bloquear jogadores e informações novas |
 
 ## Perguntas em aberto
 

@@ -66,7 +66,7 @@ describe("be17 — luz do tiro e da explosão na view", () => {
     enemyAt(cave, 12); // 10 células do atirador: fora do raio de visão
 
     const dark = buildView(cave, "p1");
-    expect(dark.players).toEqual([]);
+    expect(dark.players.map((p) => p.username)).toEqual(["bob"]);
     expect(dark.lit).toEqual([]);
 
     bulletAt(cave, p1, { x: 11, y: 6 }, { x: 5, y: 6 }); // passa a 1 célula do inimigo
@@ -85,7 +85,13 @@ describe("be17 — luz do tiro e da explosão na view", () => {
     const { cave, p1 } = arena();
     for (let y = 1; y <= 7; y++) setCell(cave.map, 5, y, "#"); // parede inteira entre o observador e a bala
     enemyAt(cave, 11);
-    bulletAt(cave, p1, { x: 10, y: 6 }, { x: 8, y: 6 });
+    // A bala é de um aliado do outro lado da parede: o próprio tiro do
+    // observador sempre aparece para ele (AC-206), então não serve aqui.
+    const shooter = spawnPlayer(cave, "p3", "aliado", "vermelho");
+    shooter.position = { x: 8, y: 6 };
+    shooter.exact = { x: 8, y: 6 };
+    shooter.slots[1] = p1.slots[1];
+    bulletAt(cave, shooter, { x: 10, y: 6 }, { x: 8, y: 6 });
 
     const view = buildView(cave, "p1");
 
@@ -151,6 +157,6 @@ describe("be17 — luz do tiro e da explosão na view", () => {
     const later = buildView(cave, "p1");
     expect(later.lit).toEqual([]);
     expect(later.explosions).toEqual([]);
-    expect(later.players).toEqual([]);
+    expect(later.players.map((p) => p.username)).toEqual(["bob"]);
   });
 });

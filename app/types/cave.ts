@@ -159,6 +159,9 @@ export type VisiblePlayer = SpriteState & { x: number; y: number; at?: { x: numb
 
 export type PlayerView = {
   rows: string[];
+  // Visão em linha reta no mapa inteiro: espaços permanecem ocultos, sem
+  // revelar células atrás de paredes. `rows` continua sendo a janela da tela.
+  sightRows?: string[];
   // Célula do mapa no canto superior esquerdo da janela: com ela a tela sabe
   // a posição absoluta de cada quadrado (arte fixa por célula, área explorada).
   origin: Position;

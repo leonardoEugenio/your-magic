@@ -71,6 +71,12 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
       for (let y = -1; y <= height; y++) {
         for (let x = 0; x < width; x++) cells.push([view.origin.x + x, view.origin.y + y]);
       }
+      view.sightRows?.forEach((row, y) => {
+        for (let x = 0; x < row.length; x++) {
+          if (row[x] === " ") continue;
+          cells.push([x, y - 1], [x, y], [x, y + 1]);
+        }
+      });
       if (everything) {
         for (const key of explored.keys()) {
           const [x, y] = key.split(",").map(Number);

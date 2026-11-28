@@ -106,3 +106,12 @@
   passo por vez até juntar a matéria. Bug achado no caminho: plantar o C4 não
   mandava view nova (o C4 só aparecia na próxima ação); `attack` da sessão
   passa a contar "planted" como mudança visível.
+
+## T-081 — O próprio tiro nunca some na sombra [pendente]
+- Refs: US-056, AC-206
+- Arquivos: app/game/vision.ts, __tests__/game/be17-tiro-proprio.test.ts
+- Esforço: baixo
+- Notas: em `buildView`, o projétil do próprio jogador entra na view sempre
+  que cai na janela; o dos outros, só em célula visível (luz + linha de
+  visão). A célula do projétil passa a ser `Math.round` (o centro da célula é
+  o inteiro), como no resto do motor.

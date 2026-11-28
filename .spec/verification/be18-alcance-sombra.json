@@ -1,11 +1,11 @@
 {
   "feature": "be18-alcance-sombra",
-  "timestamp": "2026-11-28T21:16:26.456Z",
-  "gitRev": "12f2ac1",
+  "timestamp": "2026-11-28T22:05:55.012Z",
+  "gitRev": "1d027a4",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 282,
+  "testsParsed": 286,
   "results": {
     "AC-206": {
       "status": "pass",
@@ -15,6 +15,16 @@
     "AC-207": {
       "status": "pass",
       "testName": "visão do jogador @spec:AC-207 parede entre jogadores mantém o inimigo oculto @spec:AC-207 parede entre jogadores mantém o inimigo oculto",
+      "method": "jest-json"
+    },
+    "AC-208": {
+      "status": "pass",
+      "testName": "visão do jogador @spec:AC-208 jogador fora da janela aparece mesmo em campo aberto @spec:AC-208 jogador fora da janela aparece mesmo em campo aberto",
+      "method": "jest-json"
+    },
+    "AC-209": {
+      "status": "pass",
+      "testName": "visão do jogador @spec:AC-209 paredes em quina diagonal também bloqueiam terreno e jogadores @spec:AC-209 paredes em quina diagonal também bloqueiam terreno e jogadores",
       "method": "jest-json"
     }
   },
