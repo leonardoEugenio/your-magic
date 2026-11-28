@@ -76,14 +76,14 @@ test("@spec:AC-043 @spec:AC-044 com pontos a arma vai para o espaço 2, é paga,
   await expect(self(page)).not.toHaveAttribute("data-forging", "true", { timeout: 2000 });
 });
 
-test("@spec:AC-045 enquanto a IA trabalha o botão mostra Criando… e fica desativado", async ({ browser }) => {
+test("@spec:AC-045 enquanto a IA trabalha a forja vira a barra Criando e não aceita outro pedido", async ({ browser }) => {
   const page = await enterCave(browser);
   await expect(page.getByRole("button", { name: "Criar arma" })).toBeDisabled();
 
   await forge(page, "espada 3");
 
-  await expect(page.getByRole("button", { name: "Criando…" })).toBeDisabled();
-  await expect(page.getByRole("button", { name: "Criar arma" })).toBeEnabled();
+  await expect(page.getByRole("progressbar", { name: "Criando “espada 3”…" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Criar arma" })).toHaveCount(0);
   await expect(slot(page, 2)).toHaveAttribute("data-weapon", "Arma espada 3");
 });
 

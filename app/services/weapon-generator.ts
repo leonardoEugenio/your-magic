@@ -122,7 +122,7 @@ export function createFakeGenerator(delayMs = 300): WeaponGenerator {
     if (prompt.includes("falhar")) throw new Error("Gemini respondeu 400 INVALID_ARGUMENT: falha simulada pela IA falsa");
     const price = Number(prompt.match(/\d+/)?.[0] ?? 1);
     // Armas de distância da IA falsa: 2 tiros por carga, recarga de 1 ponto.
-    const ranged = { max_range: 6, projectile_speed: 10, ammo_capacity: 2, ammo_cost: 1 };
+    const ranged = { max_range: 2, projectile_speed: 4, ammo_capacity: 2, ammo_cost: 1 };
     const bazooka = { explosion_enabled: true, explosion_radius: 2, explosion_shape: "quadrado" };
     return {
       name: `Arma ${prompt}`.slice(0, 40),

@@ -62,7 +62,7 @@
   de matéria)" com a arma de distância vazia selecionada.
 
 ## T-033 — E2E do disparo, da munição e da forja [pendente]
-- Refs: US-023, US-024, US-025, AC-073, AC-074, AC-079, AC-080, AC-083, AC-084
-- Arquivos: app/tests/disparo.spec.ts, app/tests/forja.spec.ts
+- Refs: US-023, US-024, US-025, US-026, AC-045, AC-073, AC-074, AC-078, AC-079, AC-080, AC-083, AC-084, AC-085
+- Arquivos: app/tests/disparo.spec.ts, app/tests/forja.spec.ts, app/services/weapon-generator.ts, app/components/cave/ammo-status.tsx
 - Esforço: medio
 - Notas: Depende de T-031 e T-032. IA falsa: "arco" vira arma de distância.
