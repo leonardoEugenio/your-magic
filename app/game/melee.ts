@@ -1,4 +1,5 @@
 import { breakArea } from "@/app/game/area";
+import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
 import { angleForDirection, cellAt, directionForAngle, stepFrom } from "@/app/game/grid";
 import type { Cave, CavePlayer, Position } from "@/app/types/cave";
 import { isReady, type Weapon } from "@/app/types/weapon";
@@ -32,6 +33,7 @@ export type StrikeResult = "broke" | "cracked" | "swung";
 // Rocha, bandeira, borda ou o fim do alcance só disparam a explosão (se houver)
 // na última célula livre.
 export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = angleForDirection(player.facing)): StrikeResult {
+  if (weapon.dash) return dashStrike(cave, player, weapon, angle);
   let lastFree = player.position;
   const radians = (angle * Math.PI) / 180;
   const rayDirection = directionForAngle(angle);
@@ -46,6 +48,12 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
     visited.add(key);
     const cell = cellAt(cave.map, position.x, position.y);
     if (cell === ".") {
+      // Inimigo no caminho do golpe leva o dano e segura o golpe (ASM-096).
+      const enemy = enemyAt(cave, player, position);
+      if (enemy) {
+        damagePlayer(cave, player, enemy, playerDamageOf(weapon));
+        return "swung";
+      }
       lastFree = position;
       continue;
     }
@@ -53,4 +61,37 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
     break;
   }
   return breakArea(cave, player, lastFree, rayDirection, weapon, false) > 0 ? "broke" : "swung";
+}
+
+function someoneAt(cave: Cave, position: Position): boolean {
+  for (const other of cave.players.values()) {
+    if (other.position.x === position.x && other.position.y === position.y) return true;
+  }
+  return false;
+}
+
+// Dash (Espada e Picareta, be15): o boneco avança até `weapon.dash` células na
+// direção reta mais próxima da mira, parando antes de parede, rocha, bandeira
+// ou jogador. Depois golpeia a célula da frente: inimigo leva o dano em
+// jogador; parede leva o golpe de sempre (a Picareta quebra num golpe).
+function dashStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number): StrikeResult {
+  const direction = directionForAngle(angle);
+  player.facing = direction;
+  for (let moved = 0; moved < (weapon.dash ?? 0); moved++) {
+    const next = stepFrom(player.position, direction);
+    if (cellAt(cave.map, next.x, next.y) !== "." || someoneAt(cave, next)) break;
+    player.position = next;
+  }
+  player.dashes += 1;
+
+  const ahead = stepFrom(player.position, direction);
+  const enemy = enemyAt(cave, player, ahead);
+  if (enemy) {
+    damagePlayer(cave, player, enemy, playerDamageOf(weapon));
+    return "swung";
+  }
+  if (cellAt(cave.map, ahead.x, ahead.y) === "#") {
+    return breakArea(cave, player, ahead, direction, weapon, true) > 0 ? "broke" : "cracked";
+  }
+  return "swung";
 }
