@@ -23,6 +23,8 @@ export function useRoom() {
   const forgingRef = useRef(false);
   const [forging, setForging] = useState(false);
   const [forgeError, setForgeError] = useState<string | null>(null);
+  // Espaço (índice) da última arma criada com sucesso; o custo sai dos detalhes dele.
+  const [forgeSuccess, setForgeSuccess] = useState<{ slot: number } | null>(null);
   // Erro da API da IA para o toast; `id` muda a cada erro (reinicia o tempo).
   const [apiError, setApiError] = useState<{ id: number; text: string } | null>(null);
 
@@ -37,6 +39,7 @@ export function useRoom() {
         forgingRef.current = false;
         setForging(false);
         setForgeError(message.type === "error" ? message.message : null);
+        setForgeSuccess(message.type === "forgeResult" ? { slot: message.slot } : null);
         const detail = message.type === "error" ? message.detail : undefined;
         if (detail) setApiError((previous) => ({ id: (previous?.id ?? 0) + 1, text: detail }));
         return;
@@ -69,10 +72,14 @@ export function useRoom() {
       forgingRef.current = true;
       setForging(true);
       setForgeError(null);
+      setForgeSuccess(null);
       send({ type: "forgeWeapon", prompt });
     },
     [send],
   );
+
+  const forgedSlot = forgeSuccess ? view?.slotDetails[forgeSuccess.slot] : null;
+  const forgeMessage = forgedSlot ? `${forgedSlot.name} criada — custa ${forgedSlot.price} pontos de matéria` : null;
 
   const dismissApiError = useCallback(() => setApiError(null), []);
 
@@ -84,6 +91,7 @@ export function useRoom() {
     error,
     forging,
     forgeError,
+    forgeMessage,
     apiError,
     dismissApiError,
     join,
