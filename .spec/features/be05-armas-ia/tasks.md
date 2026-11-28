@@ -49,7 +49,7 @@
 
 ## T-019 — Gerador de armas: Gemini e gerador falso [pendente]
 - Refs: US-015, US-017, AC-046, AC-057, AC-058
-- Arquivos: app/services/weapon-generator.ts, __tests__/services/weapon-generator.test.ts, .env.example, .env.test
+- Arquivos: app/services/weapon-generator.ts, __tests__/services/weapon-generator.test.ts, .env.example
 - Esforço: medio
 - Notas: `createGeminiGenerator({ apiKey, model, fetch })` → `(prompt) =>
   Promise<unknown>`; lança erro sem chave, em HTTP ≠ 200, tempo > 20 s ou
