@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { DIRECTIONS, SLOT_COUNT, type PlayerView } from "@/app/types/cave";
+import { SLOT_COUNT, type PlayerView } from "@/app/types/cave";
 import { SHOP_ITEM_IDS } from "@/app/types/shop";
 import type { SlotStatus } from "@/app/types/weapon";
 import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "@/app/lib/weapon-schema";
@@ -8,7 +8,13 @@ import { TEAMS, type Player, type RoomError, type RoomSnapshot } from "@/app/typ
 export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("join"), username: z.string() }),
   z.object({ type: z.literal("chooseTeam"), team: z.enum(TEAMS) }),
-  z.object({ type: z.literal("move"), direction: z.enum(DIRECTIONS) }),
+  // Um passo de movimento livre (be15): direção em cada eixo e o número do pedido.
+  z.object({
+    type: z.literal("move"),
+    dx: z.number().int().min(-1).max(1),
+    dy: z.number().int().min(-1).max(1),
+    seq: z.number().int().min(0),
+  }),
   z.object({ type: z.literal("attack"), angle: z.number().finite().min(-180).max(180) }),
   // Mira do mouse (be15): só vira o rosto do boneco, para os outros verem.
   z.object({ type: z.literal("aim"), angle: z.number().finite().min(-180).max(180) }),

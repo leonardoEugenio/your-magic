@@ -127,7 +127,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     const y = other.position.y - originY;
     if (x < 0 || y < 0 || x >= VIEW_WIDTH || y >= VIEW_HEIGHT) continue;
     if (rows[y][x] === HIDDEN) continue;
-    players.push({ ...spriteOf(other), x, y });
+    players.push({ ...spriteOf(other), x, y, at: { ...other.exact } });
   }
 
   // Projéteis em células que o jogador enxerga.
@@ -159,7 +159,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     rows,
     origin: { x: originX, y: originY },
     players,
-    self: spriteOf(me),
+    ...{ self: spriteOf(me), selfAt: { ...me.exact }, inputSeq: me.inputSeq },
     slots: me.slots.map((slot) => slot?.weapon.name ?? null),
     slotDetails: me.slots.map((slot) => (slot ? slotView(slot) : null)),
     selectedSlot: me.selectedSlot,
@@ -167,8 +167,6 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    projectiles,
-    cracks,
-    charges,
+    ...{ projectiles, cracks, charges },
   };
 }

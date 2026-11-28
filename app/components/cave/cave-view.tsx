@@ -7,6 +7,7 @@ import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
 import { useCaveRenderer } from "@/app/hooks/use-cave-renderer";
 import { useExplored } from "@/app/hooks/use-explored";
+import type { SelfMotion } from "@/app/lib/self-prediction";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type SpriteState } from "@/app/types/cave";
 
 export { cellPlacement };
@@ -19,6 +20,8 @@ type CaveViewProps = {
   onAttack?: (angle: number) => void;
   // Sombra da visão ligada (padrão) ou desligada pelo jogador (be13).
   shadow?: boolean;
+  // Previsão do próprio boneco (movimento livre): a câmera segue ela.
+  selfMotion?: SelfMotion;
 };
 
 export const CENTER_X = Math.floor(VIEW_WIDTH / 2);
@@ -42,13 +45,13 @@ function angleFromCenter(event: React.MouseEvent<HTMLElement>): number | null {
 // Caverna (be15): terreno e sombra desenhados pelo PixiJS num canvas atrás de
 // tudo (cobrindo a tela, por trás dos HUDs). Por cima: a grade da janela sem
 // desenho, a camada da câmera, o próprio boneco no centro e a mira.
-export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {}, shadow = true }: CaveViewProps) {
+export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {}, shadow = true, selfMotion }: CaveViewProps) {
   const { breaking } = useCaveMotion(view);
   const explored = useExplored(view);
   const host = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const cameraLayer = useRef<HTMLDivElement>(null);
-  useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow, username });
+  useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow, username, selfMotion });
 
   return (
     <>

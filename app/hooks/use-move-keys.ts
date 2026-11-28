@@ -21,7 +21,8 @@ const ATTACK_KEY = " ";
 const HOLD_REPEAT_MS = 50;
 
 export type CaveControls = {
-  onMove: (direction: Direction) => void;
+  // Movimento livre (be15): direção em cada eixo, -1, 0 ou 1.
+  onMove: (dx: number, dy: number) => void;
   onAttack: () => void;
   onSelectSlot: (slot: number) => void;
   onCycleSlot: (delta: 1 | -1) => void;
@@ -58,14 +59,21 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
     let heldDirections: Direction[] = [];
     let attackHeld = false;
 
-    const onMove = (direction: Direction) => controlsRef.current.onMove(direction);
+    // Soma das teclas seguradas: duas juntas andam na diagonal.
+    function heldVector(): [number, number] {
+      const has = (direction: Direction) => heldDirections.includes(direction);
+      return [Number(has("right")) - Number(has("left")), Number(has("down")) - Number(has("up"))];
+    }
+    function moveHeld() {
+      const [dx, dy] = heldVector();
+      if (dx !== 0 || dy !== 0) controlsRef.current.onMove(dx, dy);
+    }
     const onAttack = () => controlsRef.current.onAttack();
     const onSelectSlot = (slot: number) => controlsRef.current.onSelectSlot(slot);
     const onCycleSlot = (delta: 1 | -1) => controlsRef.current.onCycleSlot(delta);
 
     function sendHeld() {
-      const direction = heldDirections.at(-1);
-      if (direction) onMove(direction);
+      moveHeld();
       if (attackHeld) onAttack();
     }
 
@@ -79,7 +87,7 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
         if (event.repeat) return; // a repetição do navegador dá lugar ao ritmo próprio
         if (direction) heldDirections = [...heldDirections.filter((held) => held !== direction), direction];
         else attackHeld = true;
-        return direction ? onMove(direction) : onAttack();
+        return direction ? moveHeld() : onAttack();
       }
 
       const { onReload, onOpenShop, onDetonate } = controlsRef.current;

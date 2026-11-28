@@ -1,0 +1,78 @@
+import { MOVE_STEP_MS, stepBody, type Solid } from "@/app/game/body";
+import type { PlayerView } from "@/app/types/cave";
+
+// Previsão do próprio boneco (be15): ele anda na hora no navegador, com a
+// mesma física do servidor (app/game/body.ts). Cada passo leva um número; a
+// view diz até qual número o servidor processou e onde o boneco está. A
+// previsão recomeça dali e refaz os passos ainda não confirmados — se o
+// servidor discordou, a diferença é absorvida suavemente.
+
+type Point = { x: number; y: number };
+type PendingStep = { seq: number; dx: number; dy: number };
+
+export type SelfMotion = {
+  ready: boolean;
+  // Desenho: vai de `from` até `to` em MOVE_STEP_MS a partir de `since`.
+  from: Point;
+  to: Point;
+  since: number;
+  seq: number;
+  pending: PendingStep[];
+};
+
+// Saltos maiores que isso (reapareceu, trocou de time) vão direto.
+const SNAP_CELLS = 1.5;
+
+export function createSelfMotion(): SelfMotion {
+  return { ready: false, from: { x: 0, y: 0 }, to: { x: 0, y: 0 }, since: 0, seq: 0, pending: [] };
+}
+
+// Onde desenhar o boneco agora (posição contínua no mapa).
+export function selfPosition(motion: SelfMotion, now: number): Point {
+  const t = Math.min(1, Math.max(0, (now - motion.since) / MOVE_STEP_MS));
+  return { x: motion.from.x + (motion.to.x - motion.from.x) * t, y: motion.from.y + (motion.to.y - motion.from.y) * t };
+}
+
+// Células sólidas que o navegador conhece pela view (a janela em volta do
+// boneco). Escondido conta como sólido: os vizinhos do boneco são sempre visíveis.
+export function viewSolid(view: PlayerView): Solid {
+  return (x, y) => {
+    const char = view.rows[y - view.origin.y]?.[x - view.origin.x];
+    return char !== ".";
+  };
+}
+
+// Um passo previsto. Devolve o número do pedido a mandar ao servidor.
+export function predictStep(motion: SelfMotion, dx: number, dy: number, solid: Solid, now: number): number {
+  motion.seq += 1;
+  if (!motion.ready) return motion.seq;
+  motion.pending.push({ seq: motion.seq, dx, dy });
+  motion.from = selfPosition(motion, now);
+  motion.to = stepBody(motion.to, dx, dy, solid).at;
+  motion.since = now;
+  return motion.seq;
+}
+
+// A view chegou: recomeça da posição do servidor e refaz o que ele ainda não viu.
+export function reconcile(motion: SelfMotion, view: PlayerView, now: number): void {
+  if (!view.selfAt) return;
+  const solid = viewSolid(view);
+  motion.pending = motion.pending.filter((step) => step.seq > (view.inputSeq ?? 0));
+  let at: Point = { ...view.selfAt };
+  for (const step of motion.pending) at = stepBody(at, step.dx, step.dy, solid).at;
+
+  const shown = selfPosition(motion, now);
+  if (!motion.ready || Math.hypot(at.x - shown.x, at.y - shown.y) > SNAP_CELLS) {
+    motion.ready = true;
+    motion.pending = [];
+    motion.from = { ...view.selfAt };
+    motion.to = { ...view.selfAt };
+    motion.since = now;
+    return;
+  }
+  if (at.x === motion.to.x && at.y === motion.to.y) return;
+  // Discordou: desliza de onde está até a posição corrigida.
+  motion.from = shown;
+  motion.to = at;
+  motion.since = now;
+}

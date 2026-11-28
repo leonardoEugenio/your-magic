@@ -1,22 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Direction, PlayerView } from "@/app/types/cave";
+import type { PlayerView } from "@/app/types/cave";
 
 const DEBRIS_MS = 300;
 
-const STEP: Record<Direction, [number, number]> = {
-  up: [0, -1],
-  down: [0, 1],
-  left: [-1, 0],
-  right: [1, 0],
-};
-
 const cellKey = (x: number, y: number) => `${x}-${y}`;
 
-// Quanto o jogador andou entre duas views (0 ou 1 célula na direção do passo).
+// Quanto a janela andou entre duas views (movimento livre: pode ser na diagonal).
 function stepBetween(previous: PlayerView, current: PlayerView): [number, number] {
-  return current.self.steps === previous.self.steps ? [0, 0] : STEP[current.self.facing];
+  return [current.origin.x - previous.origin.x, current.origin.y - previous.origin.y];
 }
 
 // Células que eram parede na view anterior e viraram caminho nesta,

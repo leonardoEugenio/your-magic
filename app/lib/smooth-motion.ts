@@ -1,10 +1,12 @@
+import { CELLS_PER_SECOND } from "@/app/game/body";
+
 // Movimento liso (só aparência): o que aparece na tela anda em VELOCIDADE
 // CONSTANTE até a última posição que o servidor mandou, a cada quadro. Não
 // depende da hora em que a view chegou, então views irregulares pela rede não
 // viram pulos. As regras (quando o passo acontece) continuam no servidor.
 
-// Ritmo do passo do servidor: 1 célula a cada 100 ms (MOVE_COOLDOWN_MS).
-export const CELLS_PER_MS = 1 / 100;
+// Velocidade do boneco no servidor (app/game/body.ts): 5 células por segundo.
+export const CELLS_PER_MS = CELLS_PER_SECOND / 1000;
 // Mais de 1 célula atrás: anda mais rápido até alcançar.
 const CATCH_UP_FACTOR = 2;
 // Alvo longe demais (reapareceu, trocou de time, entrou na visão): pula direto.

@@ -28,6 +28,7 @@ export default function Home() {
   }, []);
 
   const {
+    selfMotion,
     connected,
     player,
     room,
@@ -126,7 +127,7 @@ export default function Home() {
             {error}
           </p>
         )}
-        <CaveView view={view} username={player.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} />
+        <CaveView view={view} username={player.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} />
         {revealed && <ForgeReveal key={revealed.id} slot={revealed.slot} onClose={dismissReveal} />}
       </div>
       <footer

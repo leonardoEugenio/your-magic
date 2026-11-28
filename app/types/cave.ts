@@ -6,10 +6,9 @@ export const MAP_WIDTH = 100;
 export const MAP_HEIGHT = 60;
 export const VIEW_WIDTH = 21;
 export const VIEW_HEIGHT = 15;
-export const MOVE_COOLDOWN_MS = 100;
-// O passo pode chegar até 20 ms adiantado (atraso variável da rede); o
-// adiantamento sai do passo seguinte, então a média continua 10 por segundo.
-export const MOVE_TOLERANCE_MS = 20;
+// Passos guardados: pedidos que chegam juntos pela rede (atraso variável)
+// ainda andam, sem deixar ninguém andar mais rápido que o ritmo na média.
+export const MOVE_BURST_STEPS = 4;
 // Até onde o jogador enxerga, em células, do centro dele (distância em linha reta).
 export const VISION_RADIUS = 7;
 // Vida de cada parede: cada golpe tira o dano da arma (no mínimo 1). O soco
@@ -46,7 +45,11 @@ export type CavePlayer = {
   id: string;
   username: string;
   team: Team;
+  // Célula onde o centro do boneco está: é ela que as regras usam (visão,
+  // golpe, tiro, C4).
   position: Position;
+  // Posição contínua do centro, em células (movimento livre).
+  exact: { x: number; y: number };
   points: number;
   facing: Direction;
   // Ângulo atual da mira em graus (zero à direita, sentido horário).
@@ -61,6 +64,12 @@ export type CavePlayer = {
   forges: number;
   punches: number;
   lastMoveAt: number;
+  // Passos guardados (até MOVE_BURST_STEPS), repostos com o tempo.
+  moveTokens: number;
+  // Distância andada desde a última troca de pernas (anima o andar).
+  walked: number;
+  // Último pedido de passo processado: o navegador corrige a previsão a partir dele.
+  inputSeq: number;
   lastPunchAt: number;
 };
 
@@ -118,7 +127,8 @@ export type SpriteState = {
   forges: number;
 };
 
-export type VisiblePlayer = SpriteState & { x: number; y: number };
+// x, y: célula na janela · at: posição contínua no mapa (movimento livre).
+export type VisiblePlayer = SpriteState & { x: number; y: number; at?: { x: number; y: number } };
 
 export type PlayerView = {
   rows: string[];
@@ -127,6 +137,10 @@ export type PlayerView = {
   origin: Position;
   players: VisiblePlayer[];
   self: SpriteState;
+  // Posição contínua do próprio boneco no mapa e o último pedido de passo
+  // processado (para corrigir a previsão do navegador).
+  selfAt?: { x: number; y: number };
+  inputSeq?: number;
   // Nome da arma de cada espaço (vazio = null).
   slots: (string | null)[];
   // Detalhes de cada espaço: progresso, preço, tipo e descrição.

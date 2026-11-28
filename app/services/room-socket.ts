@@ -68,7 +68,7 @@ export function attachRoomSocket(
         return;
       }
       if (message.type === "move") {
-        if (cave.move(playerId, message.direction)) sendViews(sockets, cave);
+        if (cave.move(playerId, message.dx, message.dy, message.seq)) sendViews(sockets, cave);
         return;
       }
       if (message.type === "aim") {

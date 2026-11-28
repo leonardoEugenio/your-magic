@@ -3,8 +3,12 @@
 import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 import { createCaveScene, type SceneInput } from "@/app/lib/cave-scene";
 import type { Explored } from "@/app/lib/explored";
+import { selfPosition, type SelfMotion } from "@/app/lib/self-prediction";
 import { advance, createMover, setTarget, type Mover } from "@/app/lib/smooth-motion";
-import { VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
+import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
+
+const CENTER_X = Math.floor(VIEW_WIDTH / 2);
+const CENTER_Y = Math.floor(VIEW_HEIGHT / 2);
 
 // Desenho da caverna com PixiJS (WebGL) e o laço de quadros (be15). A cada
 // quadro, na taxa do monitor, a câmera e os outros jogadores andam em
@@ -19,9 +23,10 @@ type Options = {
   explored: Explored;
   shadow: boolean;
   username: string;
+  selfMotion?: SelfMotion;
 };
 
-export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow, username }: Options) {
+export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow, username, selfMotion }: Options) {
   const input = useRef<SceneInput>({ view, explored, shadow });
   const camera = useRef<Mover>(createMover(view.origin.x, view.origin.y));
   const others = useRef(new Map<string, Mover>());
@@ -35,8 +40,8 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
     for (const other of view.players) {
       if (other.username === username) continue;
       seen.add(other.username);
-      const x = view.origin.x + other.x;
-      const y = view.origin.y + other.y;
+      const x = other.at?.x ?? view.origin.x + other.x;
+      const y = other.at?.y ?? view.origin.y + other.y;
       const mover = others.current.get(other.username);
       if (mover) setTarget(mover, x, y);
       else others.current.set(other.username, createMover(x, y));
@@ -97,6 +102,13 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
         const elapsed = Math.max(0, now - last);
         last = Math.max(last, now);
         advance(camera.current, elapsed);
+        // Movimento livre: a câmera segue a previsão do próprio boneco, que
+        // fica no centro da janela.
+        if (selfMotion?.ready) {
+          const self = selfPosition(selfMotion, now);
+          camera.current.x = self.x - CENTER_X;
+          camera.current.y = self.y - CENTER_Y;
+        }
         for (const mover of others.current.values()) advance(mover, elapsed);
         const frameElement = frame.current;
         const cell = cellSize(frameElement);
