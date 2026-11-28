@@ -1,0 +1,10 @@
+# onp-spec: sinais.json é um dicionário de contadores (chave = codigo::feature::ref),
+# não texto de linha — merge de texto padrão trava quase toda vez que duas
+# branches de spec divergem, porque `audit` roda contra o projeto inteiro e
+# ambas tocam as mesmas chaves. O driver `onp-sinais` faz o merge semântico
+# (soma de deltas, min/max de timestamps) em vez de diff textual.
+#
+# O driver precisa ser registrado localmente uma vez por clone — rode
+# scripts/git/setup-merge-driver.sh (sem isso, o git cai no merge padrão e
+# ainda pode gerar conflito de texto nesse arquivo).
+.spec/verification/sinais.json merge=onp-sinais

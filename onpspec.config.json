@@ -1,0 +1,33 @@
+{
+  "testCommand": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "reporterOutputFile": ".spec/verification/raw.json",
+  "testGlobs": [
+    "__tests__/**",
+    "app/**/__tests__/**",
+    "app/tests/**"
+  ],
+  "srcGlobs": [
+    "app/lib/**",
+    "app/services/**",
+    "app/components/**",
+    "app/hooks/**",
+    "app/types/**",
+    "app/api/**",
+    "app/game/**",
+    "app/globals.css",
+    "app/layout.tsx",
+    "server.ts"
+  ],
+  "ignoreGlobs": [
+    "node_modules/**",
+    ".git/**",
+    "dist/**",
+    "build/**",
+    "coverage/**",
+    ".spec/**",
+    ".next/**",
+    "app/page.tsx",
+    "app/favicon.ico"
+  ]
+}

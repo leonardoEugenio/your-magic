@@ -32,6 +32,7 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
 
 # vercel
 .vercel
@@ -39,3 +40,25 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# logs locais
+/logs
+
+# jscpd
+/.reports
+
+# onp-spec: dump bruto do último verify — regenerado a cada execução.
+/.spec/verification/raw.json
+/.spec/verification/raw-jest.json
+/.spec/verification/raw-playwright.json
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Claude: worktrees de execução paralela e config local
+/.claude/worktrees/
+/.claude/settings.local.json
