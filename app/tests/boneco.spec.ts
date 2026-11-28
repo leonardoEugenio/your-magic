@@ -43,7 +43,9 @@ test("@spec:AC-032 cada jogador é um boneco com nome e faixa do time", async ({
   await expect(seen).toHaveCount(1);
   await expect(seen).toContainText(second.name);
   await expect(seen.locator('[data-part="body"]')).toHaveCount(1);
-  await expect(seen.locator('[data-part="eye"]')).toHaveCount(2);
+  // Rosto: nasce de perfil (olhando para o inimigo), com olho e boca à vista.
+  expect(await seen.locator('[data-part="eye"]').count()).toBeGreaterThan(0);
+  await expect(seen.locator('[data-part="mouth"]')).toHaveCount(1);
   await expect(seen.locator('[data-part="arm"], [data-part="arm-weapon"]')).toHaveCount(2);
   await expect(seen.locator('[data-part="leg"]')).toHaveCount(2);
   await expect(seen.locator('[data-part="band"]')).toHaveAttribute("fill", "#dc2626");
@@ -59,11 +61,14 @@ test("@spec:AC-033 o rosto olha para onde o boneco virou", async ({ browser }) =
   const first = await enterCave(browser, "Vermelho");
   const second = await enterCave(browser, "Vermelho");
   await expect(self(first.page)).toHaveAttribute("data-facing", "right");
-  await expect(self(first.page).locator('[data-part="eye"]').first()).toHaveAttribute("cx", "11");
+  // De perfil para a direita: um olho só, do lado direito do corpo.
+  await expect(self(first.page).locator('[data-part="eye"]')).toHaveCount(1);
+  await expect(self(first.page).locator('[data-part="eye"]')).toHaveAttribute("cx", "13");
 
   await press(first.page, "s");
   await expect(self(first.page)).toHaveAttribute("data-facing", "down");
-  await expect(self(first.page).locator('[data-part="eye"]').first()).toHaveAttribute("cy", "12");
+  // De frente: dois olhos.
+  await expect(self(first.page).locator('[data-part="eye"]')).toHaveCount(2);
   await expect(others(second.page).first()).toHaveAttribute("data-facing", "down");
 
   const blue = await enterCave(browser, "Azul");
@@ -89,15 +94,19 @@ test("@spec:AC-034 as pernas alternam ao andar", async ({ browser }) => {
 test("@spec:AC-035 o braço estica ao bater", async ({ browser }) => {
   const { page } = await enterCave(browser);
   const arm = self(page).locator('[data-part="arm-weapon"]');
+  const animations = () => arm.evaluate((element) => element.getAnimations().map((a) => (a as CSSAnimation).animationName));
   await expect(self(page)).toHaveAttribute("data-facing", "right");
-  const restX = Number(await arm.getAttribute("x"));
+  // O braço estica na direção do golpe: para a direita, uma célula inteira.
+  await expect(arm).toHaveCSS("--reach-x", "20");
+  expect(await animations()).toEqual([]);
 
   await press(page, " ");
   await expect(self(page)).toHaveAttribute("data-pose", "batendo");
-  expect(Number(await arm.getAttribute("x"))).toBeGreaterThan(restX);
+  await expect.poll(animations).toContain("sprite-punch");
 
+  // Depois do golpe, volta ao lugar.
   await expect(self(page)).toHaveAttribute("data-pose", "parado");
-  expect(Number(await arm.getAttribute("x"))).toBe(restX);
+  expect(await animations()).toEqual([]);
 });
 
 test("@spec:AC-036 a arma selecionada aparece na mão", async ({ browser }) => {

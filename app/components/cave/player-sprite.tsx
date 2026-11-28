@@ -1,15 +1,18 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { SpriteFace } from "@/app/components/cave/sprite-face";
 import type { Direction, SpriteState } from "@/app/types/cave";
 
 type Pose = "parado" | "andando" | "batendo";
 
-const WALK_MS = 200;
-const PUNCH_MS = 150;
+// Quanto tempo cada pose dura depois do último passo/soco (ASM-022).
+const WALK_MS = 250;
+const PUNCH_MS = 200;
 
-// Fica `true` por `durationMs` sempre que `trigger` muda (menos na primeira
-// renderização: o boneco que acabou de aparecer não está andando nem batendo).
+// Fica `true` por `durationMs` sempre que `trigger` muda, e continua ligado
+// enquanto ele seguir mudando (segurar a tecla). Na primeira renderização fica
+// desligado: o boneco que acabou de aparecer não está andando nem batendo.
 function useFlash(trigger: number, durationMs: number): boolean {
   const [active, setActive] = useState(false);
   const previous = useRef(trigger);
@@ -25,33 +28,32 @@ function useFlash(trigger: number, durationMs: number): boolean {
   return active;
 }
 
-// Olhos (x, y) por direção, dentro da cabeça/corpo de 12 × 12 (de 4,4 a 16,16).
-const EYES: Record<Direction, [number, number][]> = {
-  up: [
-    [7, 8],
-    [13, 8],
-  ],
-  down: [
-    [7, 12],
-    [13, 12],
-  ],
-  left: [
-    [6, 10],
-    [9, 10],
-  ],
-  right: [
-    [11, 10],
-    [14, 10],
-  ],
+// Até onde o braço vai no soco: uma célula inteira (20 unidades) à frente.
+const REACH: Record<Direction, [number, number]> = {
+  up: [0, -20],
+  down: [0, 20],
+  left: [-20, 0],
+  right: [20, 0],
 };
 
-// Quanto o braço estica na direção do golpe.
-const REACH: Record<Direction, [number, number]> = {
-  up: [0, -5],
-  down: [0, 5],
-  left: [-5, 0],
-  right: [5, 0],
-};
+const INK = "#111827";
+const SKIN = "#fcd34d";
+
+type WeaponArmProps = { handX: number; facing: Direction; weapon: string | null };
+
+// Braço que segura a arma: no soco ele vai até a célula da frente e volta (CSS).
+function WeaponArm({ handX, facing, weapon }: WeaponArmProps) {
+  const [reachX, reachY] = REACH[facing];
+  const reach = { "--reach-x": reachX, "--reach-y": reachY } as CSSProperties;
+  return (
+    <g data-part="arm-weapon" className="sprite-arm" style={reach}>
+      <rect x={handX - 1.5} y={9} width={3} height={4} fill="#f59e0b" />
+      {weapon === "soco" && (
+        <circle data-part="fist" className="sprite-fist" cx={handX} cy={13} r={2.2} fill="#f59e0b" stroke={INK} strokeWidth={0.6} />
+      )}
+    </g>
+  );
+}
 
 type SpriteProps = { sprite: SpriteState; self?: boolean };
 
@@ -62,17 +64,15 @@ export function PlayerSprite({ sprite, self = false }: SpriteProps) {
   if (punching) pose = "batendo";
   else if (walking) pose = "andando";
 
-  // As pernas trocam de posição a cada passo (paridade de `steps`).
+  // As pernas trocam de lugar a cada passo e, andando, alternam em ciclo (CSS).
   const legsSwapped = sprite.steps % 2 === 1;
-  // A mão que segura a arma é a do lado para onde olha; olhando para cima ou
-  // para baixo, é a da direita.
+  // A mão da arma é a do lado para onde olha; para cima ou baixo, a da direita.
   const handX = sprite.facing === "left" ? 2.5 : 17.5;
-  const [reachX, reachY] = punching ? REACH[sprite.facing] : [0, 0];
   const bandColor = sprite.team === "vermelho" ? "#dc2626" : "#2563eb";
 
   return (
     <span
-      className="relative flex h-full w-full items-center justify-center"
+      className={`sprite relative flex h-full w-full items-center justify-center ${walking ? "sprite-walking" : ""} ${punching ? "sprite-punching" : ""}`}
       data-player={self ? "self" : "other"}
       data-facing={sprite.facing}
       data-pose={pose}
@@ -82,38 +82,16 @@ export function PlayerSprite({ sprite, self = false }: SpriteProps) {
       <span className="pointer-events-none absolute bottom-full z-10 whitespace-nowrap rounded bg-black/60 px-1 text-[10px] leading-tight text-white">
         {sprite.username}
       </span>
-      <svg
-        viewBox="0 0 20 20"
-        className="h-full w-full overflow-visible"
-        role="img"
-        aria-label={self ? "Você" : sprite.username}
-      >
-        {/* pernas: uma desce enquanto a outra sobe */}
-        <rect data-part="leg" x={5} y={legsSwapped ? 17 : 15} width={4} height={3} fill="#1f2937" />
-        <rect data-part="leg" x={11} y={legsSwapped ? 15 : 17} width={4} height={3} fill="#1f2937" />
-        {/* corpo */}
-        <rect data-part="body" x={4} y={4} width={12} height={12} fill="#fde68a" stroke="#111827" strokeWidth={1} />
-        {/* faixa do time */}
-        <rect data-part="band" x={4} y={4} width={12} height={3} fill={bandColor} />
-        {/* rosto */}
-        {EYES[sprite.facing].map(([x, y]) => (
-          <circle key={`${x}-${y}`} data-part="eye" cx={x} cy={y} r={1} fill="#111827" />
-        ))}
-        {/* braço livre (o outro lado do que segura a arma) */}
-        <rect data-part="arm" x={sprite.facing === "left" ? 16 : 1} y={9} width={3} height={4} fill="#fcd34d" />
-        {/* braço que segura a arma: estica ao bater */}
-        <rect data-part="arm-weapon" x={handX - 1.5 + reachX} y={9 + reachY} width={3} height={4} fill="#f59e0b" />
-        {sprite.weapon === "soco" && (
-          <circle
-            data-part="fist"
-            cx={handX + reachX}
-            cy={13 + reachY}
-            r={2.2}
-            fill="#f59e0b"
-            stroke="#111827"
-            strokeWidth={0.6}
-          />
-        )}
+      <svg viewBox="0 0 20 20" className="h-full w-full overflow-visible" role="img" aria-label={self ? "Você" : sprite.username}>
+        <rect data-part="leg" className="sprite-leg-a" x={5} y={legsSwapped ? 17 : 15} width={4} height={3} fill={INK} />
+        <rect data-part="leg" className="sprite-leg-b" x={11} y={legsSwapped ? 15 : 17} width={4} height={3} fill={INK} />
+        <g data-part="torso" className="sprite-torso">
+          <rect data-part="body" x={4} y={4} width={12} height={12} fill="#fde68a" stroke={INK} strokeWidth={1} />
+          <rect data-part="band" x={4} y={4} width={12} height={sprite.facing === "up" ? 4 : 3} fill={bandColor} />
+          <SpriteFace facing={sprite.facing} />
+          <rect data-part="arm" x={sprite.facing === "left" ? 16 : 1} y={9} width={3} height={4} fill={SKIN} />
+          <WeaponArm handX={handX} facing={sprite.facing} weapon={sprite.weapon} />
+        </g>
       </svg>
     </span>
   );

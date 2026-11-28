@@ -7,8 +7,7 @@
     (atalho: `onp-spec tarefa <feature> <T-xxx> <status>`)
 -->
 
-## T-014 — Boneco: desenho por direção, ciclo de caminhada e soco vai e volta [pendente]
-
+## T-014 — Boneco: desenho por direção, ciclo de caminhada e soco vai e volta [concluida]
 - Refs: US-012, US-013, US-014, AC-033, AC-034, AC-035, AC-039, AC-040, AC-042
 - Arquivos: app/components/cave/player-sprite.tsx, app/components/cave/sprite-face.tsx, app/globals.css, app/tests/boneco.spec.ts, app/tests/animacoes.spec.ts
 - Esforço: medio

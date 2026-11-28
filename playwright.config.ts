@@ -23,7 +23,9 @@ export default defineConfig({
   // separadas do `npm run dev` de quem está jogando (que pode estar com
   // código antigo, já que o server.ts não recarrega sozinho).
   webServer: {
-    command: "npm run dev",
+    // Começa sem cache: o cache persistente do Turbopack chegou a servir um
+    // globals.css antigo (sem os keyframes novos) mesmo num servidor recém-aberto.
+    command: "rm -rf .next-e2e && npm run dev",
     url: E2E_URL,
     reuseExistingServer: false,
     // Semente fixa: o mapa (e a base onde o jogador nasce) é o mesmo em todo teste.

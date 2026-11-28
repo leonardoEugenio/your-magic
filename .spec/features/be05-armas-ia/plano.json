@@ -1,0 +1,244 @@
+{
+  "runId": "your-magic-be05-armas-ia-mx00yq9e",
+  "feature": "be05-armas-ia",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-28 06:24",
+  "branchTrabalho": "spec/be05-armas-ia",
+  "baseDir": ".spec/features/be05-armas-ia",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be05-armas-ia-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2",
+      "faixa-3"
+    ],
+    [
+      "faixa-4",
+      "faixa-5",
+      "faixa-6"
+    ],
+    [
+      "faixa-7"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be05-armas-ia-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-016",
+          "titulo": "Contrato: campos da arma, tipos e mensagens",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/lib/weapon-schema.ts",
+            "app/types/weapon.ts",
+            "app/types/cave.ts",
+            "app/lib/room-messages.ts"
+          ],
+          "refs": [
+            "US-017",
+            "AC-054",
+            "AC-057"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be05-armas-ia-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-017",
+          "titulo": "Regras da arma: ajustar aos limites e piso de preço",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/game/weapon.ts",
+            "__tests__/game/weapon.test.ts"
+          ],
+          "refs": [
+            "US-017",
+            "AC-054",
+            "AC-055",
+            "AC-056"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-3",
+      "branch": "spec/be05-armas-ia-faixa-3",
+      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-3",
+      "tarefas": [
+        {
+          "id": "T-018",
+          "titulo": "Regras da caverna: arma na barra, construção, alcance e intervalo",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/game/cave.ts",
+            "app/game/vision.ts",
+            "__tests__/game/cave-forge.test.ts",
+            "__tests__/game/cave.test.ts",
+            "__tests__/game/vision.test.ts"
+          ],
+          "refs": [
+            "US-015",
+            "US-016",
+            "US-018",
+            "AC-043",
+            "AC-049",
+            "AC-050",
+            "AC-051",
+            "AC-052",
+            "AC-053",
+            "AC-059",
+            "AC-060"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-4",
+      "branch": "spec/be05-armas-ia-faixa-4",
+      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-4",
+      "tarefas": [
+        {
+          "id": "T-019",
+          "titulo": "Gerador de armas: Gemini e gerador falso",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/services/weapon-generator.ts",
+            "__tests__/services/weapon-generator.test.ts",
+            ".env.example",
+            ".env.test"
+          ],
+          "refs": [
+            "US-015",
+            "US-017",
+            "AC-046",
+            "AC-057",
+            "AC-058"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-5",
+      "branch": "spec/be05-armas-ia-faixa-5",
+      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-5",
+      "tarefas": [
+        {
+          "id": "T-020",
+          "titulo": "Servidor: pedido de arma pelo WebSocket",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/services/cave-session.ts",
+            "app/services/room-socket.ts",
+            "__tests__/services/forge-socket.test.ts"
+          ],
+          "refs": [
+            "US-015",
+            "US-016",
+            "AC-043",
+            "AC-046",
+            "AC-047",
+            "AC-058"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-6",
+      "branch": "spec/be05-armas-ia-faixa-6",
+      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-6",
+      "tarefas": [
+        {
+          "id": "T-021",
+          "titulo": "Tela: forja, barra com progresso e detalhes, mão e brilho roxo",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/components/cave/weapon-forge.tsx",
+            "app/components/cave/weapon-bar.tsx",
+            "app/components/cave/player-sprite.tsx",
+            "app/components/cave/cave-hud.tsx",
+            "app/components/cave/cave-view.tsx",
+            "app/hooks/use-room.ts",
+            "app/hooks/use-move-keys.ts",
+            "app/globals.css",
+            "__tests__/components/weapon-bar.test.tsx",
+            "__tests__/components/player-sprite.test.tsx"
+          ],
+          "refs": [
+            "US-015",
+            "US-016",
+            "US-018",
+            "US-019",
+            "AC-043",
+            "AC-044",
+            "AC-045",
+            "AC-046",
+            "AC-047",
+            "AC-048",
+            "AC-049",
+            "AC-051",
+            "AC-061",
+            "AC-062",
+            "AC-063"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-7",
+      "branch": "spec/be05-armas-ia-faixa-7",
+      "worktree": "../onp-worktrees/your-magic-be05-armas-ia-faixa-7",
+      "tarefas": [
+        {
+          "id": "T-022",
+          "titulo": "E2E da forja e textos de pontos de matéria",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/tests/forja.spec.ts",
+            "app/tests/caverna.spec.ts",
+            "app/tests/controles.spec.ts",
+            "playwright.config.ts",
+            ".spec/features/be02-mapa-caverna/spec.md",
+            ".spec/features/be03-controles-armas-boneco/spec.md"
+          ],
+          "refs": [
+            "US-015",
+            "US-016",
+            "US-019",
+            "AC-043",
+            "AC-044",
+            "AC-045",
+            "AC-046",
+            "AC-048",
+            "AC-049",
+            "AC-050",
+            "AC-051",
+            "AC-063"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [],
+  "concluidas": [],
+  "avisos": []
+}

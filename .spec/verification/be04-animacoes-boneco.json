@@ -1,0 +1,27 @@
+{
+  "feature": "be04-animacoes-boneco",
+  "timestamp": "2026-11-28T06:25:07.031Z",
+  "gitRev": "0160747",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 0,
+  "testsParsed": 111,
+  "results": {
+    "AC-039": {
+      "status": "pass",
+      "testName": "@spec:AC-039 ciclo de caminhada enquanto anda @spec:AC-039 ciclo de caminhada enquanto anda",
+      "method": "jest-json"
+    },
+    "AC-040": {
+      "status": "pass",
+      "testName": "@spec:AC-040 o soco vai e volta até a célula da frente @spec:AC-040 o soco vai e volta até a célula da frente",
+      "method": "jest-json"
+    },
+    "AC-042": {
+      "status": "pass",
+      "testName": "@spec:AC-042 um desenho por direção @spec:AC-042 um desenho por direção",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
