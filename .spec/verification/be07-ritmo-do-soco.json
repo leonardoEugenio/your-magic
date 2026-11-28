@@ -1,0 +1,27 @@
+{
+  "feature": "be07-ritmo-do-soco",
+  "timestamp": "2026-11-28T12:40:14.911Z",
+  "gitRev": "08190fd",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 0,
+  "testsParsed": 178,
+  "results": {
+    "AC-070": {
+      "status": "pass",
+      "testName": "ritmo do soco @spec:AC-070 o Espaço quebra no máximo um bloco a cada 200 ms @spec:AC-070 o Espaço quebra no máximo um bloco a cada 200 ms",
+      "method": "jest-json"
+    },
+    "AC-071": {
+      "status": "pass",
+      "testName": "ritmo do soco @spec:AC-071 encostar quebra no máximo um bloco a cada 400 ms @spec:AC-071 encostar quebra no máximo um bloco a cada 400 ms",
+      "method": "jest-json"
+    },
+    "AC-072": {
+      "status": "pass",
+      "testName": "ritmo do soco @spec:AC-072 segurar Espaço e andar juntos não passa de um bloco a cada 200 ms @spec:AC-072 segurar Espaço e andar juntos não passa de um bloco a cada 200 ms",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

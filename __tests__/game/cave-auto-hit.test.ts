@@ -28,15 +28,15 @@ describe("golpe automático corpo a corpo", () => {
 
     expect(move(cave, "p1", "up", 1000)).toBe("punched"); // quebra (2,2)
     expect(move(cave, "p1", "up", 1100)).toBe("moved"); // anda para (2,2)
-    expect(move(cave, "p1", "up", 1150)).toBe("too-soon"); // 150 ms < 200 ms
+    expect(move(cave, "p1", "up", 1300)).toBe("too-soon"); // 300 ms < 400 ms (2 × 200 ms do soco)
     expect(getCell(cave.map, 2, 1)).toBe("#");
-    expect(move(cave, "p1", "up", 1200)).toBe("punched"); // 200 ms depois do golpe
+    expect(move(cave, "p1", "up", 1400)).toBe("punched"); // 400 ms depois do golpe
     expect(getCell(cave.map, 2, 1)).toBe(".");
 
-    // O Espaço continua no intervalo normal da arma (100 ms).
+    // O Espaço continua no intervalo normal da arma (200 ms).
     p1.facing = "right";
     setCell(cave.map, 3, 2, "#");
-    expect(attack(cave, "p1", 1300)).toBe("broke");
+    expect(attack(cave, "p1", 1600)).toBe("broke");
     expect(p1.points).toBe(3);
   });
 

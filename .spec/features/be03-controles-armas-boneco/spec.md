@@ -34,7 +34,7 @@ para controlar quando quebro uma parede.
 - **Dado** um jogador virado para uma célula vazia
 - **Quando** ele aperta Espaço
 - **Então** o braço do boneco estica, nada no mapa muda e ele não ganha ponto
-- **E** o intervalo de 100 ms do soco vale do mesmo jeito
+- **E** o intervalo do soco (200 ms, be07) vale do mesmo jeito
 
 ### US-009 — Barra de armas
 

@@ -1,0 +1,52 @@
+import { attack, move } from "@/app/game/cave";
+import { getCell, setCell, setup } from "@/test-utils/cave-fixture";
+
+// Corredor de paredes acima do jogador (fixture: borda de rocha em y = 0).
+function facingWallColumn() {
+  const { cave, p1 } = setup();
+  p1.position = { x: 2, y: 3 };
+  p1.facing = "up";
+  setCell(cave.map, 2, 2, "#");
+  setCell(cave.map, 2, 1, "#");
+  return { cave, p1 };
+}
+
+describe("ritmo do soco", () => {
+  it("@spec:AC-070 o Espaço quebra no máximo um bloco a cada 200 ms", () => {
+    const { cave, p1 } = facingWallColumn();
+    p1.facing = "right";
+    setCell(cave.map, 3, 3, "#");
+    expect(attack(cave, "p1", 1000)).toBe("broke");
+    p1.facing = "up";
+    expect(attack(cave, "p1", 1150)).toBe("too-soon");
+    expect(getCell(cave.map, 2, 2)).toBe("#");
+    expect(attack(cave, "p1", 1200)).toBe("broke");
+    expect(getCell(cave.map, 2, 2)).toBe(".");
+  });
+
+  it("@spec:AC-071 encostar quebra no máximo um bloco a cada 400 ms", () => {
+    const { cave } = facingWallColumn();
+    expect(move(cave, "p1", "up", 1000)).toBe("punched"); // quebra (2,2)
+    expect(move(cave, "p1", "up", 1100)).toBe("moved"); // entra em (2,2)
+    expect(move(cave, "p1", "up", 1300)).toBe("too-soon"); // 300 ms < 400 ms
+    expect(getCell(cave.map, 2, 1)).toBe("#");
+    expect(move(cave, "p1", "up", 1400)).toBe("punched");
+    expect(getCell(cave.map, 2, 1)).toBe(".");
+  });
+
+  it("@spec:AC-072 segurar Espaço e andar juntos não passa de um bloco a cada 200 ms", () => {
+    const { cave, p1 } = setup();
+    // Corredor horizontal de paredes à direita, na linha y = 7 (abaixo da base).
+    p1.position = { x: 1, y: 7 };
+    for (let x = 2; x < cave.map.width - 1; x++) setCell(cave.map, x, 7, "#");
+    p1.facing = "right";
+
+    // Como o navegador com as duas teclas seguradas: move + attack a cada 50 ms, por 2 s.
+    for (let now = 1000; now < 3000; now += 50) {
+      move(cave, "p1", "right", now);
+      attack(cave, "p1", now);
+    }
+    expect(p1.points).toBeLessThanOrEqual(10); // 2000 ms / 200 ms
+    expect(p1.points).toBeGreaterThanOrEqual(9);
+  });
+});

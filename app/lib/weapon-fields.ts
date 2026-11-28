@@ -69,7 +69,7 @@ export const WEAPON_FIELDS = {
   critical_chance: num(0, 100, 0, "up", 5),
   critical_multiplier: num(1, 5, 1, "up", 5),
   attack_speed: num(0.1, 3, 1, "up", 5),
-  cooldown: num(50, 10000, 100, "down", 5, true),
+  cooldown: num(50, 10000, 200, "down", 5, true),
   cast_time: num(0, 5000, 0, "down", 0, true),
   charge_time: num(0, 5000, 0, "down", 0, true),
   duration: num(0, 10000, 0, "up", 2, true),

@@ -29,10 +29,10 @@ contra ela, para cavar sem precisar apertar Espaço.
 
 #### AC-065 — O golpe automático é mais lento que o Espaço
 
-- **Dado** um jogador com o soco (intervalo de 100 ms) que acabou de quebrar uma parede andando contra ela
-- **Quando** ele anda contra a próxima parede antes de passar 200 ms (o dobro do intervalo da arma)
+- **Dado** um jogador com o soco (intervalo de 200 ms, be07) que acabou de quebrar uma parede andando contra ela
+- **Quando** ele anda contra a próxima parede antes de passar 400 ms (o dobro do intervalo da arma)
 - **Então** a parede continua inteira
-- **E** depois de 200 ms o golpe automático volta a funcionar, enquanto o Espaço continua batendo a cada 100 ms
+- **E** depois de 400 ms o golpe automático volta a funcionar, enquanto o Espaço continua batendo a cada 200 ms
 
 #### AC-066 — Rocha, bandeira e espaço vazio continuam bloqueando
 

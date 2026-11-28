@@ -87,12 +87,14 @@ caminho e juntar pontos de matéria.
 - **Quando** um deles quebra uma parede que o outro enxerga
 - **Então** o outro vê a parede virar caminho, sem recarregar a página
 
-#### AC-016 — O soco inicial tem alcance 1 e um intervalo de 100 ms
+#### AC-016 — O soco inicial tem alcance 1 e um intervalo de 200 ms
 
-- **Dado** um jogador que acabou de dar um soco (Espaço) com o soco inicial (alcance 1, intervalo de 100 ms)
-- **Quando** ele aperta Espaço de novo antes de passar 100 ms
+<!-- Alterado por be07-ritmo-do-soco: o intervalo do soco era 100 ms. -->
+
+- **Dado** um jogador que acabou de dar um soco (Espaço) com o soco inicial (alcance 1, intervalo de 200 ms)
+- **Quando** ele aperta Espaço de novo antes de passar 200 ms
 - **Então** o segundo soco é ignorado e a parede seguinte continua inteira
-- **E** depois de 100 ms o soco volta a funcionar
+- **E** depois de 200 ms o soco volta a funcionar
 - **E** andar também respeita um intervalo mínimo de 100 ms entre passos
 
 #### AC-024 — Jogadores podem ocupar a mesma célula
@@ -154,7 +156,7 @@ saber para onde cavar mesmo sem enxergá-la.
 |---|---|---|---|
 | ASM-006 | A caverna fica sempre aberta: escolher um time coloca o jogador direto no mapa, sem botão de iniciar partida | confirmada | Usuário respondeu "Sempre aberto" em 2026-11-28 |
 | ASM-007 | O mapa e as paredes quebradas persistem enquanto houver algum jogador com time; quando o último sai, um mapa novo é gerado | confirmada | Confirmada pelo usuário em 2026-11-28 |
-| ASM-008 | O ritmo de ataque é um atributo da arma; o soco inicial tem alcance 1 e intervalo de 100 ms | confirmada | Usuário: "Ritmo vai variar por arma, o soco inicial pode ser 100ms" |
+| ASM-008 | O ritmo de ataque é um atributo da arma; o soco inicial tem alcance 1 e intervalo de 200 ms (era 100 ms; be07) | confirmada | Usuário: "Ritmo vai variar por arma, o soco inicial pode ser 100ms"; depois 200 ms em be07 |
 | ASM-009 | Andar tem intervalo mínimo próprio de 100 ms, independente da arma | confirmada | Confirmada pelo usuário em 2026-11-28 |
 | ASM-010 | Jogadores podem ocupar a mesma célula; a bandeira bloqueia passagem e não quebra | confirmada | Confirmada pelo usuário em 2026-11-28 |
 | ASM-011 | Trocar de time leva o jogador para a base do novo time, mantendo os pontos de matéria | confirmada | Confirmada pelo usuário em 2026-11-28 |

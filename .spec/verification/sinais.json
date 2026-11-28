@@ -374,10 +374,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be01-sala-escolha-time",
       "ref": "—",
-      "ocorrencias": 6,
+      "ocorrencias": 8,
       "primeiraVez": "2026-11-28T05:38:46.822Z",
-      "ultimaVez": "2026-11-28T06:52:44.412Z",
-      "gitRev": "46d949a"
+      "ultimaVez": "2026-11-28T12:23:00.444Z",
+      "gitRev": "8afa33f"
     },
     "TASK_CONCLUIDA_SEM_PROVA::be02-mapa-caverna::T-005": {
       "codigo": "TASK_CONCLUIDA_SEM_PROVA",
@@ -428,10 +428,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be02-mapa-caverna",
       "ref": "—",
-      "ocorrencias": 5,
+      "ocorrencias": 7,
       "primeiraVez": "2026-11-28T05:52:11.127Z",
-      "ultimaVez": "2026-11-28T06:52:44.412Z",
-      "gitRev": "46d949a"
+      "ultimaVez": "2026-11-28T12:23:00.444Z",
+      "gitRev": "8afa33f"
     },
     "ARQUIVO_INEXISTENTE::be03-controles-armas-boneco::T-012": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -644,10 +644,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be03-controles-armas-boneco",
       "ref": "—",
-      "ocorrencias": 3,
+      "ocorrencias": 5,
       "primeiraVez": "2026-11-28T06:23:47.079Z",
-      "ultimaVez": "2026-11-28T06:52:44.412Z",
-      "gitRev": "46d949a"
+      "ultimaVez": "2026-11-28T12:23:00.444Z",
+      "gitRev": "8afa33f"
     },
     "ARQUIVO_INEXISTENTE::be04-animacoes-boneco::T-015": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -1319,19 +1319,28 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be04-animacoes-boneco",
       "ref": "—",
-      "ocorrencias": 1,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-28T06:52:44.412Z",
-      "ultimaVez": "2026-11-28T06:52:44.412Z",
-      "gitRev": "46d949a"
+      "ultimaVez": "2026-11-28T12:23:00.444Z",
+      "gitRev": "8afa33f"
     },
     "VERIFY_OBSOLETO::be06-golpe-automatico::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be06-golpe-automatico",
       "ref": "—",
-      "ocorrencias": 1,
+      "ocorrencias": 3,
       "primeiraVez": "2026-11-28T06:52:44.412Z",
-      "ultimaVez": "2026-11-28T06:52:44.412Z",
-      "gitRev": "46d949a"
+      "ultimaVez": "2026-11-28T12:23:00.444Z",
+      "gitRev": "8afa33f"
+    },
+    "VERIFY_OBSOLETO::be05-armas-ia::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be05-armas-ia",
+      "ref": "—",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T12:22:56.699Z",
+      "ultimaVez": "2026-11-28T12:23:00.444Z",
+      "gitRev": "8afa33f"
     }
   }
 }

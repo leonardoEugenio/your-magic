@@ -53,7 +53,7 @@ describe("regras da caverna: bater com Espaço", () => {
     expect(p1.points).toBe(0);
   });
 
-  it("@spec:AC-016 segundo soco antes de 100 ms é ignorado e volta a funcionar depois", () => {
+  it("@spec:AC-016 segundo soco antes de 200 ms é ignorado e volta a funcionar depois", () => {
     const { cave, p1 } = setup();
     p1.position = { x: 2, y: 3 };
     setCell(cave.map, 2, 2, "#");
@@ -61,10 +61,10 @@ describe("regras da caverna: bater com Espaço", () => {
     p1.facing = "up";
     expect(attack(cave, "p1", 1000)).toBe("broke");
     p1.facing = "left";
-    expect(attack(cave, "p1", 1050)).toBe("too-soon");
+    expect(attack(cave, "p1", 1150)).toBe("too-soon");
     expect(getCell(cave.map, 1, 3)).toBe("#");
     expect(p1.points).toBe(1);
-    expect(attack(cave, "p1", 1100)).toBe("broke");
+    expect(attack(cave, "p1", 1200)).toBe("broke");
     expect(getCell(cave.map, 1, 3)).toBe(".");
     expect(p1.points).toBe(2);
   });
@@ -81,7 +81,7 @@ describe("regras da caverna: bater com Espaço", () => {
     expect(p1.punches).toBe(0);
   });
 
-  it("@spec:AC-037 soco no ar sai, conta o golpe, não muda o mapa nem dá ponto e respeita os 100 ms", () => {
+  it("@spec:AC-037 soco no ar sai, conta o golpe, não muda o mapa nem dá ponto e respeita os 200 ms", () => {
     const { cave, p1 } = setup();
     p1.position = { x: 4, y: 3 };
     p1.facing = "up"; // (4,2) é caminho da base
@@ -90,9 +90,9 @@ describe("regras da caverna: bater com Espaço", () => {
     expect(p1.punches).toBe(1);
     expect(cave.map.cells).toEqual(before);
     expect(p1.points).toBe(0);
-    expect(attack(cave, "p1", 1050)).toBe("too-soon");
+    expect(attack(cave, "p1", 1150)).toBe("too-soon");
     expect(p1.punches).toBe(1);
-    expect(attack(cave, "p1", 1100)).toBe("swung");
+    expect(attack(cave, "p1", 1200)).toBe("swung");
     expect(p1.punches).toBe(2);
   });
 });
