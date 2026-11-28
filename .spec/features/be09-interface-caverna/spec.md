@@ -175,14 +175,14 @@ visíveis, para saber sempre o que tenho na mão e o que aconteceu com o pedido.
 
 - **Dado** um jogador com a forja exibida
 - **Quando** o pedido está carregando e depois falha
-- **Então** o botão mostra um ícone girando e "Criando…" enquanto carrega
-- **E** o erro aparece numa área de mensagem fixa, ao lado da forja, sem mudar a posição da barra de armas, do campo nem do botão
+- **Então** enquanto carrega só a barra de carregamento aparece (revisto na be10, AC-107)
+- **E** o erro aparece numa área de mensagem fixa, abaixo do campo, sem mudar a posição da barra de armas, do campo nem do botão
 
 #### AC-105 — Sucesso da forja mostra o custo
 
 - **Dado** um jogador que pediu uma arma
 - **Quando** a IA cria a arma
-- **Então** a área de mensagem mostra, em verde, "<nome> criada — custa <preço> pontos de matéria"
+- **Então** o cartão de revelação mostra o nome e "custa <preço> pontos de matéria" (revisto na be10, AC-109)
 
 #### AC-106 — Controles com estados visuais claros
 

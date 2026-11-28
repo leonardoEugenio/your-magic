@@ -1,6 +1,6 @@
 import { expect, test, type Browser } from "@playwright/test";
 
-// Forja da be09 com a IA falsa (WEAPON_AI fake): nome "Arma <prompt>", preço = primeiro número do prompt.
+// Forja da be09 com a IA falsa do servidor de testes. O nome é "Arma" seguido do pedido e o preço é o primeiro número dele.
 async function enterCave(browser: Browser) {
   const page = await (await browser.newContext()).newPage();
   await page.goto("/");
@@ -15,7 +15,7 @@ test("@spec:AC-104 erro da forja não muda a posição da barra, do campo nem do
   const page = await enterCave(browser);
   const bar = page.getByRole("list", { name: "Barra de armas" });
   const field = page.getByLabel("Descreva sua arma");
-  const button = page.getByRole("button", { name: /Criar arma|Criando…/ });
+  const button = page.getByRole("button", { name: "Criar arma" });
   const before = [await bar.boundingBox(), await field.boundingBox(), await button.boundingBox()];
 
   await field.fill("falhar agora");

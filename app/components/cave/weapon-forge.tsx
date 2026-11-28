@@ -8,7 +8,7 @@ import type { SlotView } from "@/app/types/weapon";
 type WeaponForgeProps = {
   forging: boolean;
   error: string | null;
-  // Mensagem pronta de sucesso ("<nome> criada — custa <preço> pontos de matéria").
+  // Mensagem pronta de sucesso, com o nome e o custo da arma.
   success?: string | null;
   onForge: (prompt: string) => void;
   // Arma em construção (be08): a forja mostra a barra dela no lugar do campo.
@@ -19,13 +19,26 @@ type WeaponForgeProps = {
 // vão para o campo de texto, o boneco não anda nem bate (use-move-keys).
 export function WeaponForge({ forging, error, success = null, onForge, pending = null }: WeaponForgeProps) {
   const [prompt, setPrompt] = useState("");
+  // Último pedido enviado: rótulo da barra "Criando…" e o que volta ao campo se a IA falhar.
+  const [sent, setSent] = useState("");
+  const [wasForging, setWasForging] = useState(forging);
   const fieldRef = useRef<HTMLTextAreaElement>(null);
   const ready = prompt.trim().length >= PROMPT_MIN_LENGTH && !forging;
+
+  // Quando a IA responde com erro, o pedido volta ao campo para tentar de novo (be10).
+  if (forging !== wasForging) {
+    setWasForging(forging);
+    if (!forging && error) setPrompt(sent);
+  }
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
     if (!ready) return;
-    onForge(prompt.trim());
+    const request = prompt.trim();
+    onForge(request);
+    // O campo fica limpo para o próximo pedido (be10).
+    setSent(request);
+    setPrompt("");
     // Sem foco no campo, as teclas voltam a controlar o boneco.
     fieldRef.current?.blur();
   }
@@ -38,57 +51,56 @@ export function WeaponForge({ forging, error, success = null, onForge, pending =
     handleSubmit(event);
   }
 
-  // Enquanto a IA cria (be08) ou há arma em construção, a barra ocupa o lugar do
-  // campo; o botão e a área de mensagem não saem do lugar (be09).
+  // Enquanto a IA cria (be08) ou há arma em construção, só a barra aparece,
+  // centralizada no lugar do campo e do botão (be10).
   const busy = forging || pending !== null;
-  const buttonLabel = forging ? "Criando…" : pending ? "Construindo…" : "Criar arma";
+  const progress = forging ? <ForgeProgress creating={sent} /> : <ForgeProgress pending={pending ?? undefined} />;
 
   return (
-    <form onSubmit={handleSubmit} aria-label="Forja" className="flex w-full max-w-3xl flex-col gap-1 sm:flex-row sm:items-start">
-      {busy ? (
-        forging ? <ForgeProgress creating={prompt.trim()} /> : <ForgeProgress pending={pending ?? undefined} />
-      ) : (
-        <label className="flex flex-1 flex-col text-xs">
-          <span className="sr-only">Descreva sua arma</span>
-          <textarea
-            ref={fieldRef}
-            value={prompt}
-            onKeyDown={handleKeyDown}
-            onChange={(event) => setPrompt(event.target.value)}
-            maxLength={PROMPT_MAX_LENGTH}
-            rows={1}
-            placeholder="Descreva sua arma (ex.: espada de fogo que explode)"
-            className="w-full resize-none rounded border border-neutral-500 bg-transparent px-2 py-1 text-sm"
-          />
-        </label>
-      )}
-      <button
-        type="submit"
-        disabled={!ready || busy}
-        className="flex min-w-32 items-center justify-center gap-2 rounded bg-purple-700 px-3 py-1 text-sm font-semibold text-white transition hover:bg-purple-500 active:translate-y-px active:bg-purple-900 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-purple-700"
-      >
-        {forging && (
-          <span
-            data-testid="forge-spinner"
-            aria-hidden="true"
-            className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
-          />
-        )}
-        {buttonLabel}
-      </button>
-      {/* Área de mensagem de tamanho fixo: erro e sucesso não empurram nada. */}
-      <div data-testid="forge-message" className="h-10 w-full overflow-hidden text-sm sm:w-64 sm:shrink-0">
-        {error ? (
-          <p role="alert" className="text-red-600">
-            {error}
-          </p>
+    <form onSubmit={handleSubmit} aria-label="Forja" className="flex w-full flex-col items-center gap-1">
+      <div data-testid="forge-row" className="mx-auto flex h-8 w-full max-w-xl items-stretch gap-2">
+        {busy ? (
+          progress
         ) : (
-          success && (
-            <p role="status" className="text-green-500">
-              {success}
-            </p>
-          )
+          <>
+            <label className="flex flex-1 flex-col text-xs">
+              <span className="sr-only">Descreva sua arma</span>
+              <textarea
+                ref={fieldRef}
+                value={prompt}
+                onKeyDown={handleKeyDown}
+                onChange={(event) => setPrompt(event.target.value)}
+                maxLength={PROMPT_MAX_LENGTH}
+                rows={1}
+                placeholder="Descreva sua arma (ex.: espada de fogo que explode)"
+                className="h-full w-full resize-none rounded border border-neutral-500 bg-transparent px-2 py-1 text-sm"
+              />
+            </label>
+            <button
+              type="submit"
+              disabled={!ready}
+              className="flex min-w-32 items-center justify-center rounded bg-purple-700 px-3 text-sm font-semibold text-white transition hover:bg-purple-500 active:translate-y-px active:bg-purple-900 disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-purple-700"
+            >
+              Criar arma
+            </button>
+          </>
         )}
+      </div>
+      {/* Linha de mensagem de altura fixa, abaixo do campo: o erro não empurra nada
+          e, enquanto carrega, fica vazia (só a barra aparece). */}
+      <div data-testid="forge-message" className="h-5 w-full max-w-xl overflow-hidden text-center text-sm">
+        {!busy &&
+          (error ? (
+            <p role="alert" className="text-red-400">
+              {error}
+            </p>
+          ) : (
+            success && (
+              <p role="status" className="text-green-500">
+                {success}
+              </p>
+            )
+          ))}
       </div>
     </form>
   );
