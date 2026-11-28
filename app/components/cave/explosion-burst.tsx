@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import type { VisibleExplosion } from "@/app/types/cave";
 
-// Explosão a até 5 células do jogador treme a tela por 400 ms (ASM-097).
+// Explosão a até 5 células do jogador treme a tela por 400 ms (ASM-101).
 export const SHAKE_DISTANCE = 5;
 const SHAKE_MS = 400;
 

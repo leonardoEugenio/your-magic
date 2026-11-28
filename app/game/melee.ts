@@ -48,7 +48,7 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
     visited.add(key);
     const cell = cellAt(cave.map, position.x, position.y);
     if (cell === ".") {
-      // Inimigo no caminho do golpe leva o dano e segura o golpe (ASM-096).
+      // Inimigo no caminho do golpe leva o dano e segura o golpe (ASM-100).
       const enemy = enemyAt(cave, player, position);
       if (enemy) {
         damagePlayer(cave, player, enemy, playerDamageOf(weapon));

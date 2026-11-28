@@ -2,10 +2,10 @@ import { breakArea } from "@/app/game/area";
 import { damagePlayer } from "@/app/game/health";
 import type { Cave, CavePlayer, PlantedCharge } from "@/app/types/cave";
 
-// Quanto tempo a explosão fica na caverna para a tela animar (ASM-097).
+// Quanto tempo a explosão fica na caverna para a tela animar (ASM-101).
 export const EXPLOSION_MS = 600;
 // Dano do C4 colado (até 1 bloco): mata. Cada bloco a mais tira 20; cada C4
-// extra na mesma célula soma 20 em cada anel e 1 no raio (ASM-092).
+// extra na mesma célula soma 20 em cada anel e 1 no raio (ASM-096).
 const C4_DAMAGE = 100;
 const C4_STEP = 20;
 
