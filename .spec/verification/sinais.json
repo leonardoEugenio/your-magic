@@ -1,0 +1,185 @@
+{
+  "schema": 1,
+  "sinais": {
+    "ARQUIVO_INEXISTENTE::be01-sala-escolha-time::T-001": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be01-sala-escolha-time",
+      "ref": "T-001",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "ARQUIVO_INEXISTENTE::be01-sala-escolha-time::T-002": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be01-sala-escolha-time",
+      "ref": "T-002",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "ARQUIVO_INEXISTENTE::be01-sala-escolha-time::T-003": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be01-sala-escolha-time",
+      "ref": "T-003",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "AC_SEM_TESTE::be01-sala-escolha-time::AC-001": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be01-sala-escolha-time",
+      "ref": "AC-001",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "AC_SEM_TESTE::be01-sala-escolha-time::AC-002": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be01-sala-escolha-time",
+      "ref": "AC-002",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "AC_SEM_TESTE::be01-sala-escolha-time::AC-003": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be01-sala-escolha-time",
+      "ref": "AC-003",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "AC_SEM_TESTE::be01-sala-escolha-time::AC-004": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be01-sala-escolha-time",
+      "ref": "AC-004",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "AC_SEM_TESTE::be01-sala-escolha-time::AC-005": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be01-sala-escolha-time",
+      "ref": "AC-005",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "AC_SEM_TESTE::be01-sala-escolha-time::AC-006": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be01-sala-escolha-time",
+      "ref": "AC-006",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "AC_SEM_TESTE::be01-sala-escolha-time::AC-007": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be01-sala-escolha-time",
+      "ref": "AC-007",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "AC_SEM_TESTE::be01-sala-escolha-time::AC-008": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be01-sala-escolha-time",
+      "ref": "AC-008",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "ARQUIVO_ORFAO::—::app/api/.gitkeep": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/api/.gitkeep",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "ARQUIVO_ORFAO::—::app/components/.gitkeep": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/.gitkeep",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "ARQUIVO_ORFAO::—::app/game/.gitkeep": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/.gitkeep",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "ARQUIVO_ORFAO::—::app/globals.css": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/globals.css",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "ARQUIVO_ORFAO::—::app/hooks/.gitkeep": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/hooks/.gitkeep",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "ARQUIVO_ORFAO::—::app/layout.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/layout.tsx",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/.gitkeep": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/.gitkeep",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "ARQUIVO_ORFAO::—::app/services/.gitkeep": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/services/.gitkeep",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    },
+    "ARQUIVO_ORFAO::—::app/types/.gitkeep": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/types/.gitkeep",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T05:16:41.701Z",
+      "ultimaVez": "2026-11-28T05:16:41.701Z",
+      "gitRev": "209d48c"
+    }
+  }
+}

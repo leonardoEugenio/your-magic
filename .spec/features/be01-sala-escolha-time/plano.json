@@ -1,0 +1,90 @@
+{
+  "runId": "your-magic-be01-sala-escolha-time-mwzyksgc",
+  "feature": "be01-sala-escolha-time",
+  "agent": "claude",
+  "modo": "sequencial",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-28 05:17",
+  "branchTrabalho": "spec/be01-sala-escolha-time",
+  "baseDir": ".spec/features/be01-sala-escolha-time",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be01-sala-escolha-time-logs",
+  "ondas": [],
+  "faixas": [],
+  "sequenciais": [
+    {
+      "id": "T-001",
+      "titulo": "Regras da sala em memória (lógica pura)",
+      "modelo": "claude-sonnet-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/types/room.ts",
+        "app/game/room.ts",
+        "__tests__/game/room.test.ts"
+      ],
+      "refs": [
+        "US-001",
+        "US-002",
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-008"
+      ]
+    },
+    {
+      "id": "T-002",
+      "titulo": "Servidor WebSocket da sala",
+      "modelo": "claude-sonnet-5",
+      "esforco": "high",
+      "arquivos": [
+        "server.ts",
+        "app/lib/room-messages.ts",
+        "app/services/room-socket.ts",
+        "__tests__/services/room-socket.test.ts",
+        "package.json"
+      ],
+      "refs": [
+        "US-003",
+        "AC-002",
+        "AC-003",
+        "AC-005",
+        "AC-007",
+        "AC-008"
+      ]
+    },
+    {
+      "id": "T-003",
+      "titulo": "Telas de entrada e da sala",
+      "modelo": "claude-sonnet-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/page.tsx",
+        "app/hooks/use-room.ts",
+        "app/components/room/join-form.tsx",
+        "app/components/room/team-board.tsx",
+        "app/tests/sala.spec.ts"
+      ],
+      "refs": [
+        "US-001",
+        "US-002",
+        "US-003",
+        "AC-001",
+        "AC-002",
+        "AC-003",
+        "AC-004",
+        "AC-005",
+        "AC-006",
+        "AC-007",
+        "AC-008"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}
