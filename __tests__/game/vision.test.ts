@@ -15,6 +15,7 @@ function makePlayer(id: string, team: Team, x: number, y: number): CavePlayer {
     points: 0,
     facing: "right",
     aimAngle: 0,
+    lookAngle: 0,
     slots: [punchSlot(), ...Array<null>(SLOT_COUNT - 1).fill(null)],
     selectedSlot: 0,
     steps: 0,
@@ -22,6 +23,9 @@ function makePlayer(id: string, team: Team, x: number, y: number): CavePlayer {
     forges: 0,
     lastMoveAt: 0,
     lastPunchAt: 0,
+    health: 100,
+    dashes: 0,
+    reloadReadyAt: -Infinity,
   };
 }
 
@@ -38,6 +42,7 @@ function makeCave(fill: CellChar, players: CavePlayer[]): Cave {
     map: { width: WIDTH, height: HEIGHT, cells, flags: { vermelho: { x: 5, y: 20 }, azul: { x: 54, y: 20 } } },
     players: new Map(players.map((p) => [p.id, p])),
     projectiles: [],
+    explosions: [],
     charges: [],
     wallDamage: new Map(),
   };

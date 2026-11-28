@@ -1,5 +1,6 @@
 import { render } from "@testing-library/react";
 import { CaveView } from "@/app/components/cave/cave-view";
+import { advance, createMover, setTarget } from "@/app/lib/smooth-motion";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type VisiblePlayer } from "@/app/types/cave";
 
 function viewAt(originX: number, originY: number, steps: number, players: VisiblePlayer[] = []): PlayerView {
@@ -8,7 +9,7 @@ function viewAt(originX: number, originY: number, steps: number, players: Visibl
     rows,
     origin: { x: originX, y: originY },
     players,
-    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps, punches: 0, forges: 0 },
+    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps, punches: 0, forges: 0, health: 100, dashes: 0 },
     slots: [],
     slotDetails: [],
     selectedSlot: 0,
@@ -28,40 +29,49 @@ const ana = (x: number): VisiblePlayer => ({
   weaponType: null,
   steps: x,
   punches: 0,
-  forges: 0,
+  forges: 0, health: 100, dashes: 0,
   x,
   y: 3,
 });
 
-const camera = (container: HTMLElement) => container.querySelector<HTMLElement>("[data-cave-camera]")!;
+// Simula quadros de 16 ms e devolve a posição a cada quadro.
+function frames(mover: ReturnType<typeof createMover>, count: number) {
+  const positions: number[] = [];
+  for (let i = 0; i < count; i++) {
+    advance(mover, 16);
+    positions.push(mover.x);
+  }
+  return positions;
+}
 
-describe("be13 — câmera contínua", () => {
+describe("be13 — câmera contínua (laço de quadros da be15)", () => {
   it("@spec:AC-150 outro jogador andando continua o mesmo desenho e desliza até a nova célula em 100 ms", () => {
     const { container, rerender } = render(<CaveView view={viewAt(0, 0, 0, [ana(3)])} username="robin" />);
     const before = container.querySelector<HTMLElement>('[data-sprite-of="ana"]')!;
-    const from = before.style.transform;
-
     rerender(<CaveView view={viewAt(0, 0, 0, [ana(4)])} username="robin" />);
-
     const after = container.querySelector<HTMLElement>('[data-sprite-of="ana"]')!;
     expect(after).toBe(before);
-    expect(after.style.transform).not.toBe(from);
-    expect(after.style.transition).toBe("transform 100ms linear");
     expect(after.querySelector('[data-player="other"]')).toBeInTheDocument();
+
+    // O laço de quadros leva o boneco da célula 3 à 4 em 100 ms, sem pular.
+    const mover = createMover(3, 3);
+    setTarget(mover, 4, 3);
+    const positions = frames(mover, 7);
+    expect(positions[4]).toBeLessThan(4); // 80 ms: ainda no caminho
+    expect(positions[6]).toBe(4); // 112 ms: chegou
   });
 
   it("@spec:AC-151 um passo desliza a câmera; saltar mais de uma célula vai direto, sem deslizar", () => {
-    const { container, rerender } = render(<CaveView view={viewAt(0, 0, 0)} username="robin" />);
-    rerender(<CaveView view={viewAt(1, 0, 1)} username="robin" />);
-    expect(camera(container).style.transition).toBe("transform 100ms linear");
-    const afterStep = camera(container).style.transform;
+    const camera = createMover(0, 0);
+    setTarget(camera, 1, 0);
+    expect(camera.x).toBe(0); // passo: desliza
+    advance(camera, 50);
+    expect(camera.x).toBeCloseTo(0.5);
 
-    rerender(<CaveView view={viewAt(40, 25, 1)} username="robin" />);
-    expect(camera(container).style.transition).toBe("none");
-    expect(camera(container).style.transform).not.toBe(afterStep);
+    setTarget(camera, 40, 25);
+    expect(camera).toMatchObject({ x: 40, y: 25 }); // salto: direto
 
-    // O passo seguinte volta a deslizar.
-    rerender(<CaveView view={viewAt(41, 25, 2)} username="robin" />);
-    expect(camera(container).style.transition).toBe("transform 100ms linear");
+    setTarget(camera, 41, 25);
+    expect(camera.x).toBe(40); // o passo seguinte volta a deslizar
   });
 });

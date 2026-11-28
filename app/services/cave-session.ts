@@ -1,15 +1,15 @@
 import { addForgedWeapon, freeSlot, hasPendingWeapon, type ForgeOutcome } from "@/app/game/forge";
-import { reload, stepProjectiles, type ReloadResult } from "@/app/game/projectile";
+import { reload, stepAutoReloads, stepProjectiles, type ReloadResult } from "@/app/game/projectile";
 import { normalizeWeapon } from "@/app/game/weapon";
 import type { ForgeErrorCode } from "@/app/lib/room-messages";
 import { defaultWeaponGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
-import { detonate } from "@/app/game/charge";
+import { clearOldExplosions, detonate } from "@/app/game/charge";
 import { buyItem } from "@/app/game/shop";
-import { attack, createCave, cycleSlot, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
+import { attack, createCave, cycleSlot, look, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
 import { generateMap } from "@/app/game/map";
 import { buildView } from "@/app/game/vision";
 import type { BuyResult, ShopItemId } from "@/app/types/shop";
-import type { Cave, Direction, PlayerView } from "@/app/types/cave";
+import type { Cave, PlayerView } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 
 export type CaveSessionOptions = {
@@ -32,10 +32,13 @@ const DETAIL_MAX_LENGTH = 300;
 export type CaveSession = {
   enter(playerId: string, username: string, team: Team): void;
   leave(playerId: string): void;
-  move(playerId: string, direction: Direction): boolean;
+  move(playerId: string, dx: number, dy: number, seq: number): boolean;
   attack(playerId: string, angle?: number): boolean;
+  // Vira o rosto para a mira (be15, só aparência). Devolve true se mudou.
+  look(playerId: string, angle: number): boolean;
   reload(playerId: string): ReloadResult;
-  // Avança os projéteis até agora. Devolve true se algum mudou.
+  // Avança os projéteis, termina recargas automáticas e apaga explosões terminadas.
+  // Devolve true se algo mudou.
   step(): boolean;
   selectSlot(playerId: string, slot: number): boolean;
   cycleSlot(playerId: string, delta: 1 | -1): boolean;
@@ -76,22 +79,29 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     },
 
     // Devolve true se algo visível mudou (o boneco andou ou, ao menos, virou).
-    move(playerId, direction) {
-      return move(cave, playerId, direction, now()) !== "unknown-player";
+    move(playerId, dx, dy, seq) {
+      return move(cave, playerId, dx, dy, now(), seq) !== "unknown-player";
     },
 
     // Devolve true se o golpe saiu (no ar, rachando ou quebrando parede, ou disparando): o braço anima para quem vê.
+    look(playerId, angle) {
+      return look(cave, playerId, angle);
+    },
+
     attack(playerId, angle) {
       const result = attack(cave, playerId, now(), angle);
       return result === "broke" || result === "cracked" || result === "swung" || result === "shot";
     },
 
     reload(playerId) {
-      return reload(cave, playerId);
+      return reload(cave, playerId, now());
     },
 
     step() {
-      return stepProjectiles(cave, now());
+      const moved = stepProjectiles(cave, now());
+      const cleared = clearOldExplosions(cave, now());
+      const reloaded = stepAutoReloads(cave, now());
+      return moved || cleared || reloaded;
     },
 
     // Devolve true se a seleção mudou.
@@ -135,7 +145,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     detonate(playerId) {
       if (!cave.charges.some((charge) => charge.ownerId === playerId)) return false;
-      detonate(cave, playerId);
+      detonate(cave, playerId, now());
       return true;
     },
 

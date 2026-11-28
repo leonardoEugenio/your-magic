@@ -1,6 +1,7 @@
 "use client";
 
 import type { PlayerView } from "@/app/types/cave";
+import { HealthBar } from "./health-bar";
 import { ArrowIcon, MatterIcon, ShadeIcon } from "./hud-icons";
 
 type CaveHudProps = {
@@ -26,6 +27,7 @@ export function CaveHud({ view, onSwitchTeam, shadow = true, onToggleShadow = ()
         height: "calc(3.5rem + env(safe-area-inset-top))",
       }}
     >
+      <HealthBar health={view.self.health} />
       <div className="flex min-w-0 items-center gap-2 rounded-full border-2 border-cave-stone/80 bg-cave-panel/80 px-3 py-1 shadow-[0_0_10px_rgba(168,85,247,0.35)]">
         <MatterIcon className="h-6 w-6 shrink-0" />
         <p className="truncate">

@@ -2,22 +2,19 @@ import {
   type Cave,
   type CaveMap,
   type CavePlayer,
-  type Direction,
-  type Position,
-  MOVE_COOLDOWN_MS,
-  MOVE_TOLERANCE_MS,
+  MAX_HEALTH,
+  MOVE_BURST_STEPS,
   SLOT_COUNT,
   punchSlot,
 } from "@/app/types/cave";
-import { angleForDirection, cellAt, directionForAngle, stepFrom } from "@/app/game/grid";
+import { angleForDirection, cellAt, directionForAngle } from "@/app/game/grid";
+import { facingFor, MOVE_STEP_MS, stepBody } from "@/app/game/body";
 import { autoHit, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
 import { fire } from "@/app/game/projectile";
+import { findSpawn } from "@/app/game/spawn";
 import { isRanged, isReady } from "@/app/types/weapon";
 import type { Team } from "@/app/types/room";
-
-// A base é uma área de 5 × 5 com a bandeira no centro.
-const BASE_RADIUS = 2;
 
 export type MoveResult = "moved" | "punched" | "blocked" | "too-soon" | "unknown-player";
 // "shot": a arma de distância soltou um projétil · "no-ammo": sem munição.
@@ -25,40 +22,36 @@ export type AttackResult = "broke" | "cracked" | "swung" | "shot" | "planted" | 
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
-  return { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map() };
+  return { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [] };
 }
 
-// Primeira célula de caminho da base (ordem de leitura) sem ninguém,
-// ou a primeira delas quando todas estiverem ocupadas.
-function findSpawn(cave: Cave, team: Team, ignoreId?: string): Position {
-  const flag = cave.map.flags[team];
-  const free: Position[] = [];
-  for (let y = flag.y - BASE_RADIUS; y <= flag.y + BASE_RADIUS; y++) {
-    for (let x = flag.x - BASE_RADIUS; x <= flag.x + BASE_RADIUS; x++) {
-      if (cellAt(cave.map, x, y) === ".") free.push({ x, y });
-    }
-  }
-  const others = [...cave.players.values()].filter((p) => p.id !== ignoreId);
-  const empty = free.find((c) => !others.some((p) => p.position.x === c.x && p.position.y === c.y));
-  return { ...(empty ?? free[0]) };
-}
 
 export function spawnPlayer(cave: Cave, id: string, username: string, team: Team): CavePlayer {
+  const spawn = findSpawn(cave, team);
   const player: CavePlayer = {
     id,
     username,
     team,
-    position: findSpawn(cave, team),
+    position: spawn,
+    exact: { ...spawn },
     points: 0,
     facing: team === "vermelho" ? "right" : "left",
     aimAngle: team === "vermelho" ? 0 : 180,
+    lookAngle: team === "vermelho" ? 0 : 180,
     slots: [punchSlot(), ...Array<null>(SLOT_COUNT - 1).fill(null)],
     selectedSlot: 0,
     steps: 0,
     punches: 0,
     forges: 0,
     lastMoveAt: -Infinity,
+    moveTokens: MOVE_BURST_STEPS,
+    walked: 0,
+    inputSeq: 0,
     lastPunchAt: -Infinity,
+    health: MAX_HEALTH,
+    dashes: 0,
+    reloadReadyAt: -Infinity,
+    dashAngle: 0,
   };
   cave.players.set(id, player);
   return player;
@@ -70,7 +63,23 @@ export function switchTeam(cave: Cave, id: string, team: Team): CavePlayer | und
   if (!player) return undefined;
   player.team = team;
   player.position = findSpawn(cave, team, id);
+  player.exact = { ...player.position };
   return player;
+}
+
+// Menor mudança de mira que vale a pena mostrar aos outros (be15).
+export const LOOK_MIN_CHANGE = 1;
+
+// Para onde o rosto olha (be15): só aparência. Não mexe na direção do passo
+// (`facing`), na mira dos golpes (`aimAngle`) nem em nenhuma outra regra.
+// Devolve true se mudou o bastante para os outros verem.
+export function look(cave: Cave, id: string, angle: number): boolean {
+  const player = cave.players.get(id);
+  if (!player || !Number.isFinite(angle)) return false;
+  const difference = Math.abs((((angle - player.lookAngle) % 360) + 540) % 360 - 180);
+  if (difference < LOOK_MIN_CHANGE) return false;
+  player.lookAngle = angle;
+  return true;
 }
 
 export function removePlayer(cave: Cave, id: string): void {
@@ -79,29 +88,42 @@ export function removePlayer(cave: Cave, id: string): void {
   cave.charges = cave.charges.filter((charge) => charge.ownerId !== id);
 }
 
-// Vira o boneco para `direction` e anda se a célula à frente for caminho.
-// Parede, rocha, bandeira ou borda só bloqueiam: quebrar é com `attack`.
-export function move(cave: Cave, id: string, direction: Direction, now: number): MoveResult {
+// Um passo de movimento livre (be15), com dx e dy valendo -1, 0 ou 1: anda um
+// quarto de célula, deslizando pelas paredes. Empurrando uma parede com arma
+// corpo a corpo pronta, bate nela (golpe automático). Rocha, bandeira e borda
+// só bloqueiam; quebrar é com o ataque. Os passos vêm a cada 50 ms, e pedidos
+// que chegam juntos pela rede usam os passos guardados.
+export function move(cave: Cave, id: string, dx: number, dy: number, now: number, seq = 0): MoveResult {
   const player = cave.players.get(id);
   if (!player) return "unknown-player";
+  player.inputSeq = Math.max(player.inputSeq, seq);
+  if (dx === 0 && dy === 0) return "blocked";
 
-  player.facing = direction;
+  const refill = Number.isFinite(player.lastMoveAt) ? (now - player.lastMoveAt) / MOVE_STEP_MS : MOVE_BURST_STEPS;
+  player.moveTokens = Math.min(MOVE_BURST_STEPS, player.moveTokens + Math.max(0, refill));
+  player.lastMoveAt = now;
+  if (player.moveTokens < 1) return "too-soon";
+  player.moveTokens -= 1;
 
-  const target = stepFrom(player.position, direction);
-  const cell = cellAt(cave.map, target.x, target.y);
-  if (cell === "#") {
-    const hit = autoHit(cave, player, target, now);
-    return hit === "no-melee" ? "blocked" : hit;
+  player.facing = facingFor(dx, dy, player.facing);
+  const solid = (x: number, y: number) => cellAt(cave.map, x, y) !== ".";
+  const { at, push } = stepBody(player.exact, dx, dy, solid);
+  const walked = Math.hypot(at.x - player.exact.x, at.y - player.exact.y);
+  player.exact = at;
+  player.position = { x: Math.round(at.x), y: Math.round(at.y) };
+  player.walked += walked;
+  // As pernas trocam a cada meia célula andada.
+  while (player.walked >= 0.5) {
+    player.walked -= 0.5;
+    player.steps += 1;
   }
-  if (cell !== ".") return "blocked";
-  if (now - player.lastMoveAt < MOVE_COOLDOWN_MS - MOVE_TOLERANCE_MS) return "too-soon";
 
-  player.position = target;
-  // Passo adiantado: o relógio anda os 100 ms inteiros, e o próximo passo
-  // espera o que este adiantou. Passo atrasado não acumula crédito.
-  player.lastMoveAt = Math.max(now, player.lastMoveAt + MOVE_COOLDOWN_MS);
-  player.steps += 1;
-  return "moved";
+  if (push && cellAt(cave.map, push.cell.x, push.cell.y) === "#") {
+    player.facing = push.direction;
+    const hit = autoHit(cave, player, push.cell, now);
+    if (hit === "punched") return "punched";
+  }
+  return walked > 0 ? "moved" : "blocked";
 }
 
 // Bate com a arma pronta do espaço selecionado na direção para onde o boneco
@@ -113,9 +135,10 @@ export function attack(cave: Cave, id: string, now: number, angle?: number): Att
 
   const slot = player.slots[player.selectedSlot];
   if (!slot || !isReady(slot)) return "no-weapon";
-  if (now - player.lastPunchAt < slot.weapon.cooldown) return "too-soon";
+  if (now - player.lastPunchAt < slot.weapon.cooldown || now < player.reloadReadyAt) return "too-soon";
   player.aimAngle = angle ?? angleForDirection(player.facing);
   player.facing = directionForAngle(player.aimAngle);
+  player.lookAngle = player.aimAngle;
   if (slot.weapon.plantable) {
     if (plant(cave, player) === "no-ammo") return "no-ammo";
     player.lastPunchAt = now;

@@ -21,9 +21,7 @@ function cellAt(cave: Cave, x: number, y: number): CellChar | null {
   return cells[y * width + x];
 }
 
-function blocksSight(cell: CellChar): boolean {
-  return cell === "#" || cell === "X";
-}
+const blocksSight = (cell: CellChar): boolean => cell === "#" || cell === "X";
 
 // Células da linha reta (Bresenham) de `from` até `to`, incluindo as duas pontas.
 function lineBetween(from: Position, to: Position): Position[] {
@@ -50,11 +48,8 @@ function lineBetween(from: Position, to: Position): Position[] {
   }
 }
 
-function withinRadius(from: Position, to: Position): boolean {
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  return dx * dx + dy * dy <= VISION_RADIUS * VISION_RADIUS;
-}
+const withinRadius = (from: Position, to: Position): boolean =>
+  (to.x - from.x) ** 2 + (to.y - from.y) ** 2 <= VISION_RADIUS * VISION_RADIUS;
 
 // Uma célula é visível se está dentro do raio de visão e nenhuma célula
 // intermediária da linha reta bloqueia a vista. A própria célula alvo pode ser
@@ -93,11 +88,13 @@ function spriteOf(player: CavePlayer): SpriteState {
     username: player.username,
     team: player.team,
     facing: player.facing,
+    lookAngle: player.lookAngle,
     weapon: inHand?.name ?? null,
     weaponType: inHand?.weapon_type ?? null,
     steps: player.steps,
     punches: player.punches,
     forges: player.forges,
+    health: player.health, dashes: player.dashes, dashAngle: player.dashAngle,
   };
 }
 
@@ -126,7 +123,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     const y = other.position.y - originY;
     if (x < 0 || y < 0 || x >= VIEW_WIDTH || y >= VIEW_HEIGHT) continue;
     if (rows[y][x] === HIDDEN) continue;
-    players.push({ ...spriteOf(other), x, y });
+    players.push({ ...spriteOf(other), x, y, at: { ...other.exact } });
   }
 
   // Projéteis em células que o jogador enxerga.
@@ -137,7 +134,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     const cellX = Math.floor(x);
     const cellY = Math.floor(y);
     if (cellX < 0 || cellY < 0 || cellX >= VIEW_WIDTH || cellY >= VIEW_HEIGHT || rows[cellY][cellX] === HIDDEN) continue;
-    projectiles.push({ x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType });
+    projectiles.push({ x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType, weapon: projectile.weapon.name });
   }
 
   // Paredes rachadas que o jogador enxerga.
@@ -148,17 +145,19 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     if (x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT && rows[y][x] === "#") cracks.push({ x, y });
   }
 
-  // C4 plantados em células que o jogador enxerga.
-  const charges = cave.charges
-    .map(({ position }) => ({ x: position.x - originX, y: position.y - originY }))
-    .filter(({ x, y }) => x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT && rows[y][x] !== HIDDEN);
+  const seen = ({ x, y }: Position) => x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT && rows[y][x] !== HIDDEN;
+  // C4 plantados e explosões recentes em células que o jogador enxerga.
+  const charges = cave.charges.map(({ position }) => ({ x: position.x - originX, y: position.y - originY })).filter(seen);
+  const explosions = cave.explosions
+    .map(({ id, position, radius }) => ({ id, x: position.x - originX, y: position.y - originY, radius }))
+    .filter(seen);
 
   const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
   return {
     rows,
     origin: { x: originX, y: originY },
     players,
-    self: spriteOf(me),
+    ...{ self: spriteOf(me), selfAt: { ...me.exact }, inputSeq: me.inputSeq },
     slots: me.slots.map((slot) => slot?.weapon.name ?? null),
     slotDetails: me.slots.map((slot) => (slot ? slotView(slot) : null)),
     selectedSlot: me.selectedSlot,
@@ -166,8 +165,6 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    projectiles,
-    cracks,
-    charges,
+    ...{ projectiles, cracks, charges, explosions },
   };
 }

@@ -1,4 +1,4 @@
-import { expect, test, type Browser, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Browser, type Page } from "@playwright/test";
 
 // Mesma sala e caverna únicas dos outros E2E: em série, cada teste fecha seus
 // navegadores. MAP_SEED fixo: o vermelho nasce no canto da base, com parede acima.
@@ -39,33 +39,46 @@ async function enterCave(browser: Browser): Promise<Page> {
 const self = (page: Page) => page.locator('[data-player="self"]');
 const cell = (page: Page, x: number, y: number) => page.locator(`[data-cell][data-x="${x}"][data-y="${y}"]`);
 
-const camera = (page: Page) => page.locator("[data-cave-camera]");
-
-// Duração das transições de transform em andamento num elemento.
-function slideDurations(locator: Locator): Promise<number[]> {
-  return locator.evaluate((element) =>
-    element
-      .getAnimations()
-      .filter((animation) => (animation as CSSTransition).transitionProperty === "transform")
-      .map((animation) => Number(animation.effect?.getTiming().duration)),
-  );
-}
 
 test("@spec:AC-038 a caverna desliza a cada passo", async ({ browser }) => {
   const page = await enterCave(browser);
   const restingBox = await self(page).boundingBox();
-  expect(await slideDurations(camera(page))).toEqual([]);
+  const cellSize = (await cell(page, 0, 0).boundingBox())!.width;
 
-  // be13: o deslize é a transição de 100 ms do transform da câmera.
+  // Grava, a cada quadro, a câmera e o boneco, durante um passo.
+  await page.evaluate(() => {
+    const win = window as unknown as { frames: { camera: number; selfX: number; selfY: number }[]; recording: boolean };
+    const camera = document.querySelector("[data-cave-camera]")!;
+    const sprite = document.querySelector('[data-player="self"]')!;
+    win.frames = [];
+    win.recording = true;
+    const sample = () => {
+      if (!win.recording) return;
+      const box = sprite.getBoundingClientRect();
+      win.frames.push({ camera: new DOMMatrix(getComputedStyle(camera).transform).m41, selfX: box.x, selfY: box.y });
+      requestAnimationFrame(sample);
+    };
+    requestAnimationFrame(sample);
+  });
   await press(page, "d");
-  await expect.poll(() => slideDurations(camera(page)), { intervals: [5] }).toEqual([100]);
+  await page.waitForTimeout(400);
+  const frames = await page.evaluate(() => {
+    const win = window as unknown as { frames: { camera: number; selfX: number; selfY: number }[]; recording: boolean };
+    win.recording = false;
+    return win.frames;
+  });
 
+  const start = frames[0].camera;
+  const end = frames[frames.length - 1].camera;
+  expect(start - end).toBeCloseTo(cellSize, 0);
+  // O passo não é um salto: a câmera passa por posições no meio do caminho.
+  const midway = frames.filter((frame) => frame.camera < start - 1 && frame.camera > end + 1);
+  expect(midway.length).toBeGreaterThanOrEqual(2);
   // Durante o deslize, o boneco não sai do centro da tela.
-  const movingBox = await self(page).boundingBox();
-  expect(Math.abs(movingBox!.x - restingBox!.x)).toBeLessThan(2);
-  expect(Math.abs(movingBox!.y - restingBox!.y)).toBeLessThan(2);
-
-  await expect.poll(() => slideDurations(camera(page))).toEqual([]);
+  for (const frame of frames) {
+    expect(Math.abs(frame.selfX - restingBox!.x)).toBeLessThan(2);
+    expect(Math.abs(frame.selfY - restingBox!.y)).toBeLessThan(2);
+  }
 });
 
 test("@spec:AC-041 a parede quebra em pedaços", async ({ browser }) => {

@@ -1,0 +1,154 @@
+"use client";
+
+import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
+import { createCaveScene, type SceneInput } from "@/app/lib/cave-scene";
+import type { Explored } from "@/app/lib/explored";
+import { selfPosition, type SelfMotion } from "@/app/lib/self-prediction";
+import { advance, createMover, setTarget, type Mover } from "@/app/lib/smooth-motion";
+import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
+
+const CENTER_X = Math.floor(VIEW_WIDTH / 2);
+const CENTER_Y = Math.floor(VIEW_HEIGHT / 2);
+
+// Desenho da caverna com PixiJS (WebGL) e o laço de quadros (be15). A cada
+// quadro, na taxa do monitor, a câmera e os outros jogadores andam em
+// velocidade constante até a última posição do servidor (smooth-motion). Os
+// bonecos e projéteis da página são movidos direto pelo estilo, sem o React.
+
+type Options = {
+  host: RefObject<HTMLDivElement | null>;
+  frame: RefObject<HTMLDivElement | null>;
+  cameraLayer: RefObject<HTMLDivElement | null>;
+  view: PlayerView;
+  explored: Explored;
+  shadow: boolean;
+  username: string;
+  selfMotion?: SelfMotion;
+};
+
+export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow, username, selfMotion }: Options) {
+  const input = useRef<SceneInput>({ view, explored, shadow });
+  const camera = useRef<Mover>(createMover(view.origin.x, view.origin.y));
+  const others = useRef(new Map<string, Mover>());
+  const syncScene = useRef<(() => void) | null>(null);
+
+  // Cada view nova: alvos novos para a câmera e para os outros jogadores.
+  useLayoutEffect(() => {
+    input.current = { view, explored, shadow };
+    setTarget(camera.current, view.origin.x, view.origin.y);
+    const seen = new Set<string>();
+    for (const other of view.players) {
+      if (other.username === username) continue;
+      seen.add(other.username);
+      const x = other.at?.x ?? view.origin.x + other.x;
+      const y = other.at?.y ?? view.origin.y + other.y;
+      const mover = others.current.get(other.username);
+      if (mover) setTarget(mover, x, y);
+      else others.current.set(other.username, createMover(x, y));
+    }
+    // Quem saiu da visão é esquecido; ao voltar, aparece direto no lugar.
+    for (const name of others.current.keys()) if (!seen.has(name)) others.current.delete(name);
+    placeDom(frame.current, cameraLayer.current, camera.current, others.current);
+    syncScene.current?.();
+  });
+
+  useEffect(() => {
+    const hostElement = host.current;
+    if (!hostElement) return;
+    let cancelled = false;
+    let destroy = () => {};
+
+    void (async () => {
+      let PIXI: typeof import("pixi.js");
+      try {
+        PIXI = await import("pixi.js");
+      } catch {
+        return; // sem PixiJS (ambiente de teste): a página continua sem o desenho
+      }
+      const app = new PIXI.Application();
+      try {
+        // autoStart desligado: a tela só é desenhada quando algo muda (abaixo).
+        await app.init({ resizeTo: hostElement, autoStart: false, backgroundAlpha: 0, antialias: false, autoDensity: true, resolution: window.devicePixelRatio || 1, preference: "webgl" });
+      } catch {
+        return; // navegador sem WebGL
+      }
+      if (cancelled) return app.destroy(true);
+      app.canvas.dataset.caveCanvas = "";
+      app.canvas.style.position = "absolute";
+      app.canvas.style.inset = "0";
+      hostElement.appendChild(app.canvas);
+
+      const scene = createCaveScene(PIXI, app.stage);
+      // Desenha só quando algo muda: parado, a caverna não custa nada (PC
+      // fraco, notebook na bateria, navegador sem placa de vídeo).
+      let dirty = true;
+      let placed = "";
+      let frameId = 0;
+      syncScene.current = () => {
+        scene.sync(input.current);
+        dirty = true;
+      };
+      syncScene.current();
+      destroy = () => {
+        syncScene.current = null;
+        cancelAnimationFrame(frameId);
+        app.destroy(true, { children: true, texture: true, textureSource: true });
+      };
+
+      let last = performance.now();
+      const tick = (now: number) => {
+        frameId = requestAnimationFrame(tick);
+        // O horário do quadro pode vir antes do último lido: nunca anda para trás.
+        const elapsed = Math.max(0, now - last);
+        last = Math.max(last, now);
+        advance(camera.current, elapsed);
+        // Movimento livre: a câmera segue a previsão do próprio boneco, que
+        // fica no centro da janela.
+        if (selfMotion?.ready) {
+          const self = selfPosition(selfMotion, now);
+          camera.current.x = self.x - CENTER_X;
+          camera.current.y = self.y - CENTER_Y;
+        }
+        for (const mover of others.current.values()) advance(mover, elapsed);
+        const frameElement = frame.current;
+        const cell = cellSize(frameElement);
+        if (!frameElement || cell === 0) return;
+        // O canvas cobre a tela; a janela fica centralizada na área do jogo.
+        const hostBox = hostElement.getBoundingClientRect();
+        const frameBox = frameElement.getBoundingClientRect();
+        const left = frameBox.left - hostBox.left;
+        const top = frameBox.top - hostBox.top;
+        const where = [camera.current.x, camera.current.y, cell, left, top, hostBox.width, hostBox.height, ...[...others.current.values()].flatMap((m) => [m.x, m.y])].join();
+        if (where === placed && !dirty) return;
+        placed = where;
+        dirty = false;
+        scene.place(camera.current.x, camera.current.y, cell, left, top, app.renderer.resolution);
+        placeDom(frameElement, cameraLayer.current, camera.current, others.current);
+        app.render();
+      };
+      frameId = requestAnimationFrame(tick);
+    })();
+
+    return () => {
+      cancelled = true;
+      destroy();
+    };
+    // O laço lê tudo por refs: a cena é criada uma vez por montagem.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+}
+
+// Posição na tela da camada da câmera e de cada outro boneco.
+function placeDom(frame: HTMLElement | null, layer: HTMLElement | null, camera: Mover, others: Map<string, Mover>) {
+  const cell = cellSize(frame);
+  if (!layer || cell === 0) return;
+  layer.style.transform = `translate3d(${-camera.x * cell}px, ${-camera.y * cell}px, 0)`;
+  for (const element of layer.querySelectorAll<HTMLElement>("[data-sprite-of]")) {
+    const mover = others.get(element.dataset.spriteOf ?? "");
+    if (mover) element.style.transform = `translate3d(${mover.x * cell}px, ${mover.y * cell}px, 0)`;
+  }
+}
+
+function cellSize(frame: HTMLElement | null): number {
+  return frame ? frame.clientWidth / VIEW_WIDTH : 0;
+}

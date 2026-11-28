@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import type { Direction } from "@/app/types/cave";
 
 const DIRECTION_BY_KEY: Record<string, Direction> = {
@@ -21,7 +21,8 @@ const ATTACK_KEY = " ";
 const HOLD_REPEAT_MS = 50;
 
 export type CaveControls = {
-  onMove: (direction: Direction) => void;
+  // Movimento livre (be15): direção em cada eixo, -1, 0 ou 1.
+  onMove: (dx: number, dy: number) => void;
   onAttack: () => void;
   onSelectSlot: (slot: number) => void;
   onCycleSlot: (delta: 1 | -1) => void;
@@ -41,8 +42,15 @@ function isTypingTarget(target: EventTarget | null): boolean {
 // anterior (cima). O navegador só repete a última tecla apertada, então as
 // teclas de andar e o Espaço são guardados enquanto estão seguradas e
 // reenviados juntos — assim dá para andar e bater ao mesmo tempo.
+//
+// Os controles ficam num ref (be15): a página passa funções novas a cada
+// redesenho, e se o efeito dependesse delas seria refeito a cada view do
+// servidor — esquecendo as teclas seguradas (o boneco andava só 1 bloco).
 export function useMoveKeys(enabled: boolean, controls: CaveControls) {
-  const { onMove, onAttack, onSelectSlot, onCycleSlot, onReload, onOpenShop, onDetonate } = controls;
+  const controlsRef = useRef(controls);
+  useLayoutEffect(() => {
+    controlsRef.current = controls;
+  });
 
   useEffect(() => {
     if (!enabled) return;
@@ -51,9 +59,21 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
     let heldDirections: Direction[] = [];
     let attackHeld = false;
 
+    // Soma das teclas seguradas: duas juntas andam na diagonal.
+    function heldVector(): [number, number] {
+      const has = (direction: Direction) => heldDirections.includes(direction);
+      return [Number(has("right")) - Number(has("left")), Number(has("down")) - Number(has("up"))];
+    }
+    function moveHeld() {
+      const [dx, dy] = heldVector();
+      if (dx !== 0 || dy !== 0) controlsRef.current.onMove(dx, dy);
+    }
+    const onAttack = () => controlsRef.current.onAttack();
+    const onSelectSlot = (slot: number) => controlsRef.current.onSelectSlot(slot);
+    const onCycleSlot = (delta: 1 | -1) => controlsRef.current.onCycleSlot(delta);
+
     function sendHeld() {
-      const direction = heldDirections.at(-1);
-      if (direction) onMove(direction);
+      moveHeld();
       if (attackHeld) onAttack();
     }
 
@@ -67,8 +87,10 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
         if (event.repeat) return; // a repetição do navegador dá lugar ao ritmo próprio
         if (direction) heldDirections = [...heldDirections.filter((held) => held !== direction), direction];
         else attackHeld = true;
-        return direction ? onMove(direction) : onAttack();
+        return direction ? moveHeld() : onAttack();
       }
+
+      const { onReload, onOpenShop, onDetonate } = controlsRef.current;
 
       if (event.key.toLowerCase() === "r" && onReload) {
         event.preventDefault();
@@ -125,5 +147,5 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
       window.removeEventListener("blur", releaseAll);
       window.removeEventListener("wheel", handleWheel);
     };
-  }, [enabled, onMove, onAttack, onSelectSlot, onCycleSlot, onReload, onOpenShop, onDetonate]);
+  }, [enabled]);
 }
