@@ -217,6 +217,17 @@ body {
 /* Projétil (be17): desliza em linha reta entre uma view e a seguinte (TICK_MS = 50). */
 .projectile-slide { transition: left 50ms linear, top 50ms linear; }
 
+/* Projétil em pixel art (be22): 2 quadros da folha efeitos/projeteis a 12 fps, sem suavizar. */
+@keyframes projectile-frames {
+  from { background-position: var(--frame-from) var(--frame-y); }
+  to { background-position: var(--frame-to) var(--frame-y); }
+}
+.projectile-pixel {
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  animation: projectile-frames 166ms steps(2) infinite;
+}
+
 /* Boneco em cima do telhado (fase B): um pouco maior, com sombra no chão. */
 .on-roof { transform-origin: center; scale: 1.12; filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.6)); }
 

@@ -33,11 +33,11 @@ describe("animação do tiro", () => {
     expect(container.querySelector('[data-at="12,7"]')).toBe(before);
   });
 
-  it("@spec:AC-189 bala e flecha têm brilho em volta e rastro longo", () => {
+  // be22 (AC-247): o brilho e o rastro agora vêm desenhados na pixel art da bala e da flecha.
+  it("@spec:AC-189 bala e flecha têm cada uma o seu desenho, com rastro na pixel art", () => {
     const { container } = render(<CaveView view={view([bullet(10), arrow(10)])} username="robin" />);
-    expect(container.querySelectorAll('[data-part="projectile-glow"]')).toHaveLength(2);
-    expect(container.querySelector('[data-part="bullet-trail"]')).toHaveAttribute("width", "53");
-    expect(container.querySelector('[data-part="arrow-trail"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-sprite="bala"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-sprite="flecha"]')).toBeInTheDocument();
   });
 });
 

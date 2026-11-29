@@ -16,7 +16,7 @@
 
 ## T-095 — Arte: flecha e bala em pixel art [pendente]
 - Refs: US-075, AC-247
-- Arquivos: .claude/skills/pixel-art/arte/efeitos/projeteis.mjs, public/sprites/efeitos/projeteis.png, public/sprites/efeitos/projeteis.json, app/components/cave/projectile-sprite.tsx, app/globals.css, __tests__/components/be22-projetil-pixel.test.tsx
+- Arquivos: .claude/skills/pixel-art/arte/efeitos/projeteis.mjs, public/sprites/efeitos/projeteis.png, public/sprites/efeitos/projeteis.json, app/components/cave/projectile-sprite.tsx, app/globals.css, __tests__/components/be22-projetil-pixel.test.tsx, __tests__/components/be17-animacoes.test.tsx
 - Esforço: medio
 
 ## T-096 — Motor: dash com duração que fere o caminho todo [pendente]
