@@ -61,10 +61,10 @@ export function createRoofs(PIXI: Pixi, layer: InstanceType<Pixi["Container"]>, 
       for (const house of view.houses ?? []) {
         const { shade, roof, hatch, hatchBorder } = roofs.get(house.team) ?? make(house.team);
         const seen =
+          view.reveal === true ||
           house.team === view.team ||
           view.rows.some((row, y) => [...row].some((char, x) => char !== " " && inHouse(house, view.origin.x + x, view.origin.y + y)));
-        // No cheat "ver tudo" os telhados somem (se vê por dentro).
-        const visible = !view.reveal && seen && (onRoof || !(me && inRoom(house, me.x, me.y)));
+        const visible = seen && (onRoof || !(me && inRoom(house, me.x, me.y)));
         for (const part of [shade, roof, hatch, hatchBorder]) part.visible = visible;
         if (!visible) continue;
         const inset = onRoof ? 0 : 1;
