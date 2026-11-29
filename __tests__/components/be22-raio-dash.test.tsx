@@ -39,10 +39,10 @@ describe("be22 — o dash parece um raio reto e mágico", () => {
     // A onda corre: cada pedaço ondula com um atraso diferente.
     expect(new Set(segments.map((segment) => segment.style.animationDelay)).size).toBe(5);
     segments.forEach((segment) => expect(segment).toHaveClass("dash-onda"));
-    // Semicírculo de 2 células em volta do boneco, com o relâmpago da folha.
+    // Semicírculo de 2,6 células em volta do boneco, com o relâmpago da folha.
     const shield = container.querySelector('[data-part="dash-semicircle"]') as HTMLElement;
     expect(shield).toHaveClass("dash-escudo");
-    expect(shield.style.width).toBe("calc(var(--cell) * 2)");
+    expect(shield.style.width).toBe("calc(var(--cell) * 2.6)");
     expect(shield.style.backgroundImage).toContain("/sprites/efeitos/raio-dash.png");
     // Estouro no começo do dash; nada quadrado no boneco.
     expect(container.querySelector('[data-part="dash-burst-tail"]')).toBeInTheDocument();

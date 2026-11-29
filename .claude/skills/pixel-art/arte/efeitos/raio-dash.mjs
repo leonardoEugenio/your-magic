@@ -72,17 +72,18 @@ function arco(q) {
   return t;
 }
 
-// Linha de relâmpago grossa: brilho de 3 pixels em volta e miolo branco.
+// Linha de relâmpago grossa: halo de 2 pixels, brilho de 1 e miolo branco de 2.
 function traco(t, pontos) {
-  for (let i = 0; i < pontos.length - 1; i++) {
-    const [x0, y0] = pontos[i].map(Math.round);
-    const [x1, y1] = pontos[i + 1].map(Math.round);
-    for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) t.linha(x0 + dx, y0 + dy, x1 + dx, y1 + dy, M(1));
-  }
-  for (let i = 0; i < pontos.length - 1; i++) {
-    const [x0, y0] = pontos[i].map(Math.round);
-    const [x1, y1] = pontos[i + 1].map(Math.round);
-    t.linha(x0, y0, x1, y1, BRANCO);
+  const camadas = [[2, HALO], [1, M(1)], [0, BRANCO]];
+  for (const [grossura, cor] of camadas) {
+    for (let i = 0; i < pontos.length - 1; i++) {
+      const [x0, y0] = pontos[i].map(Math.round);
+      const [x1, y1] = pontos[i + 1].map(Math.round);
+      for (let dy = -grossura; dy <= grossura; dy++) for (let dx = -grossura; dx <= grossura; dx++) {
+        if (Math.abs(dx) + Math.abs(dy) > grossura + (grossura === 0 ? 1 : 0)) continue;
+        t.linha(x0 + dx, y0 + dy, x1 + dx, y1 + dy, cor);
+      }
+    }
   }
 }
 
@@ -91,6 +92,11 @@ function escudo(q) {
   const t = new Tela(E, E);
   const r = sorte(70 + q);
   const treme = () => (r() - 0.5) * 2.4;
+  // Véu de energia transparente dentro do arco (a frente do boneco).
+  for (let y = 0; y < E; y++) for (let x = 0; x < c; x++) {
+    const d = Math.hypot(x + 0.5 - c, y + 0.5 - c);
+    if (d > 7 && d < raio - 1) t.p(x, y, 'rgba(122,232,255,0.18)');
+  }
   // Semicírculo do lado de baixo (90°) pela frente (180°) até em cima (270°).
   const arco = [];
   for (let a = 90; a <= 270; a += 15) {
@@ -102,11 +108,13 @@ function escudo(q) {
   const cima = [[c, c - raio], [c + 7, c - raio + 2 + treme()], [E - 1, 8]];
   const baixo = [[E - 1, 23], [c + 7, c + raio - 2 + treme()], [c, c + raio]];
   traco(t, [...baixo, ...arco, ...cima.slice(1)]);
-  // Faíscas soltas em volta, diferentes a cada quadro.
-  for (let i = 0; i < 4; i++) {
+  // Faíscas soltas em volta da frente, diferentes a cada quadro.
+  for (let i = 0; i < 7; i++) {
     const ang = Math.PI / 2 + r() * Math.PI;
-    const d = raio + 3 + r() * 2;
-    t.p(Math.round(c + Math.cos(ang) * d), Math.round(c + Math.sin(ang) * d), i % 2 ? M(0) : BRANCO);
+    const d = raio + 3 + r() * 1.5;
+    const [x, y] = [Math.round(c + Math.cos(ang) * d), Math.round(c + Math.sin(ang) * d)];
+    t.p(x, y, i % 2 ? M(0) : BRANCO);
+    if (i % 3 === 0) t.p(x + 1, y, M(1));
   }
   return t;
 }

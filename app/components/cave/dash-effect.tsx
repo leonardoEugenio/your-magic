@@ -19,8 +19,8 @@ const FRAME_STEP = sheet.frames["raio-1"].frame.x - sheet.frames["raio-0"].frame
 const BEAM_CELLS_HIGH = 1;
 const SPARK_CELLS = 0.6;
 const TAIL_BURST_CELLS = 1.2;
-// Semicírculo em volta do boneco: 2 células, com o boneco no meio.
-const SHIELD_CELLS = 2;
+// Semicírculo em volta do boneco: 2,6 células, com o boneco no meio.
+const SHIELD_CELLS = 2.6;
 // Atraso da onda entre um pedaço e o seguinte.
 const WAVE_STEP_MS = 40;
 
