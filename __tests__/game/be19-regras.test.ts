@@ -47,20 +47,18 @@ describe("be19 — bloco escuro e minério da terra de ninguém", () => {
     expect(p1.points).toBe(1);
   });
 
-  it("@spec:AC-212 a Picareta quebra o bloco escuro no 5º golpe e a parede roxa da base no 2º", () => {
+  it("@spec:AC-212 a Picareta (dano 2) quebra o bloco escuro no 3º golpe e a parede roxa da base no 1º", () => {
     const { cave, p1 } = inNoMansLand("D");
     p1.points = 6;
     expect(buyItem(cave, "p1", "picareta")).toBe("bought");
-    for (let hit = 1; hit <= 4; hit++) attack(cave, "p1", hit * 1000, 0);
+    for (let hit = 1; hit <= 2; hit++) attack(cave, "p1", hit * 1000, 0);
     expect(getCell(cave.map, 60, 4)).toBe("D");
-    attack(cave, "p1", 5000, 0);
+    attack(cave, "p1", 3000, 0);
     expect(getCell(cave.map, 60, 4)).toBe(".");
 
     p1.position = p1.exact = { x: 6, y: 4 };
     setCell(cave.map, 7, 4, "#");
     attack(cave, "p1", 6000, 0);
-    expect(getCell(cave.map, 7, 4)).toBe("#");
-    attack(cave, "p1", 7000, 0);
     expect(getCell(cave.map, 7, 4)).toBe(".");
   });
 

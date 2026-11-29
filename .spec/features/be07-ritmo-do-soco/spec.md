@@ -20,14 +20,18 @@ feature altera AC-016 (be02), AC-037 (be03) e AC-065 (be06).
 Como jogador, quero que quebrar blocos leve um tempo, para que cavar até a
 bandeira inimiga seja um esforço e não uma corrida.
 
-#### AC-070 — O Espaço quebra no máximo um bloco a cada 200 ms
+#### AC-070 — Com o Espaço, o soco bate num bloco no máximo a cada 300 ms
 
-- **Dado** um jogador com o soco selecionado que acabou de quebrar uma parede com Espaço
-- **Quando** ele aperta Espaço de novo contra outra parede antes de passar 200 ms
+<!-- Alterado por be21-golpe-no-bloco: era 200 ms; o soco em bloco tem o mesmo intervalo da Picareta. -->
+
+- **Dado** um jogador com o soco selecionado que acabou de bater numa parede com Espaço
+- **Quando** ele aperta Espaço de novo contra uma parede antes de passar 300 ms
 - **Então** a segunda parede continua inteira
 - **E** depois de 200 ms o soco volta a quebrar
 
 #### AC-071 — Encostar quebra no máximo um bloco a cada 400 ms
+
+<!-- be21-golpe-no-bloco: com o soco, encostar agora espera 600 ms (2 × 300 ms, AC-241). -->
 
 - **Dado** um jogador com o soco selecionado que acabou de quebrar uma parede encostando nela
 - **Quando** ele encosta na próxima parede antes de passar 400 ms (o dobro dos 200 ms do soco)

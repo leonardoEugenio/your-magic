@@ -61,20 +61,24 @@ body {
 .sprite-walking .sprite-leg-b { animation: sprite-leg-b 160ms linear infinite; }
 .sprite-walking .sprite-torso { animation: sprite-bob 160ms ease-in-out infinite; }
 
-/* Recua, dispara até a célula da frente (--reach-x/--reach-y) e volta. */
+/* Recua, dispara até o bloco (--reach-x/--reach-y), segura no impacto e volta.
+   O impacto vem cedo (40%): com o soco a cada 100 ms, cada golpe chega lá. */
 @keyframes sprite-punch {
   0% { transform: translate(0, 0); }
-  25% { transform: translate(calc(var(--reach-x) * -0.15px), calc(var(--reach-y) * -0.15px)); }
-  55% { transform: translate(calc(var(--reach-x) * 1px), calc(var(--reach-y) * 1px)); }
+  18% { transform: translate(calc(var(--reach-x) * -0.2px), calc(var(--reach-y) * -0.2px)); }
+  40% { transform: translate(calc(var(--reach-x) * 1px), calc(var(--reach-y) * 1px)); }
+  55% { transform: translate(calc(var(--reach-x) * 0.85px), calc(var(--reach-y) * 0.85px)); }
   100% { transform: translate(0, 0); }
 }
 
+/* A mão achata no impacto e volta. */
 @keyframes sprite-fist {
-  0%, 40%, 100% { transform: scale(1); }
-  55% { transform: scale(1.7); }
+  0%, 25%, 100% { transform: scale(1); }
+  40% { transform: scale(1.8, 1.4); }
+  55% { transform: scale(1.3); }
 }
 
-.sprite-punching .sprite-arm { animation: sprite-punch 200ms ease-out; }
+.sprite-punching .sprite-arm { animation: sprite-punch 200ms cubic-bezier(0.3, 0.7, 0.4, 1); }
 .sprite-punching .sprite-fist { animation: sprite-fist 200ms ease-out; }
 
 /* Tiro da Pistola (be15): clarão rápido na ponta do cano. */
@@ -108,21 +112,45 @@ body {
 .dash-trail { animation: dash-trail 220ms ease-out forwards; }
 .dash-slash { animation: dash-slash 220ms ease-out forwards; }
 
-/* Parede quebrando (be04): a célula treme e os pedaços voam e somem. */
+/* Bloco quebrando (be04, be21): a célula treme, pisca, solta poeira e os
+   pedaços (da cor do material) voam para fora, giram e caem. ~450 ms.
+   --debris-x/--debris-y estão em células (var(--cell) vem do quadro). */
 @keyframes wall-shake {
   0%, 100% { transform: translate(0, 0); }
-  25% { transform: translate(-6%, 0); }
-  50% { transform: translate(6%, 0); }
-  75% { transform: translate(-3%, 0); }
+  20% { transform: translate(-7%, 2%); }
+  40% { transform: translate(6%, -2%); }
+  60% { transform: translate(-4%, 1%); }
+  80% { transform: translate(2%, 0); }
 }
 
 @keyframes wall-debris {
-  from { transform: translate(-50%, -50%) rotate(0deg); opacity: 1; }
-  to { transform: translate(calc(-50% + var(--debris-x)), calc(-50% + var(--debris-y))) rotate(90deg); opacity: 0; }
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); opacity: 1; }
+  55% {
+    transform: translate(calc(-50% + var(--debris-x) * var(--cell, 32px)), calc(-50% + var(--debris-y) * var(--cell, 32px)))
+      rotate(var(--debris-spin)) scale(0.9);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(calc(-50% + var(--debris-x) * var(--cell, 32px) * 1.2), calc(-50% + (var(--debris-y) + 0.45) * var(--cell, 32px)))
+      rotate(calc(var(--debris-spin) * 1.5)) scale(0.5);
+    opacity: 0;
+  }
 }
 
-.cell-breaking { animation: wall-shake 300ms ease-out; }
-.wall-debris { animation: wall-debris 300ms ease-out forwards; }
+@keyframes debris-flash {
+  0% { opacity: 0.85; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.15); }
+}
+
+@keyframes debris-dust {
+  0% { transform: translate(-50%, -50%) scale(0.4); opacity: 0.9; }
+  100% { transform: translate(-50%, -50%) scale(1.9); opacity: 0; }
+}
+
+.cell-breaking { animation: wall-shake 260ms ease-out; }
+.wall-debris { opacity: 0; animation: wall-debris 450ms cubic-bezier(0.2, 0.8, 0.4, 1) both; }
+.debris-flash { animation: debris-flash 140ms ease-out forwards; }
+.debris-dust { animation: debris-dust 450ms ease-out forwards; }
 
 /* Arma pronta (be05): o boneco brilha roxo por 600 ms. */
 @keyframes sprite-forge {

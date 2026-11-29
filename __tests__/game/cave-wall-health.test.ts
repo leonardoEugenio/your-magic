@@ -44,7 +44,8 @@ describe("vida da parede", () => {
     expect(attack(cave, "p1", 1000)).toBe("cracked");
     expect(getCell(cave.map, 7, 3)).toBe("#");
     expect(p1.points).toBe(0);
-    expect(attack(cave, "p1", 1100)).toBe("broke");
+    // be21: o soco em bloco espera 300 ms entre golpes.
+    expect(attack(cave, "p1", 1300)).toBe("broke");
     expect(getCell(cave.map, 7, 3)).toBe(".");
     expect(p1.points).toBe(1);
   });

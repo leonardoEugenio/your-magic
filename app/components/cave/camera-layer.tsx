@@ -4,7 +4,8 @@ import { ExplosionBurst } from "@/app/components/cave/explosion-burst";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { WallDebris } from "@/app/components/cave/wall-debris";
-import type { PlayerView, VisiblePlayer } from "@/app/types/cave";
+import { breakingKey, type BreakingCell } from "@/app/hooks/use-cave-motion";
+import type { CellChar, PlayerView, VisiblePlayer } from "@/app/types/cave";
 
 const cells = (n: number) => `calc(var(--cell) * ${n})`;
 
@@ -12,7 +13,7 @@ export function cellPlacement(x: number, y: number): CSSProperties {
   return { left: cells(x), top: cells(y), width: "var(--cell)", height: "var(--cell)" };
 }
 
-type Props = { layerRef: RefObject<HTMLDivElement | null>; view: PlayerView; username: string; breaking: readonly string[] };
+type Props = { layerRef: RefObject<HTMLDivElement | null>; view: PlayerView; username: string; breaking: readonly BreakingCell[] };
 
 // Tudo que fica preso ao mapa e anda com a câmera, em células do mapa. A
 // camada e os outros bonecos são movidos a cada quadro por useCaveRenderer.
@@ -21,10 +22,9 @@ export function CameraLayer({ layerRef, view, username, breaking }: Props) {
   const others = view.players.filter((visible) => visible.username !== username);
   return (
     <div ref={layerRef} data-cave-camera className="pointer-events-none absolute left-0 top-0 h-full w-full will-change-transform">
-      {breaking.map((key) => {
-        const [x, y] = key.split("-").map(Number);
-        return <Debris key={`debris-${key}`} x={origin.x + x} y={origin.y + y} />;
-      })}
+      {breaking.map((cell) => (
+        <Debris key={`debris-${breakingKey(cell)}`} x={origin.x + cell.x} y={origin.y + cell.y} char={cell.char} />
+      ))}
       {(view.charges ?? []).map((charge) => (
         <div key={`c4-${charge.x},${charge.y}`} data-at={`${origin.x + charge.x},${origin.y + charge.y}`} className="absolute" style={cellPlacement(origin.x + charge.x, origin.y + charge.y)}>
           <C4Sprite />
@@ -46,10 +46,10 @@ export function CameraLayer({ layerRef, view, username, breaking }: Props) {
   );
 }
 
-function Debris({ x, y }: { x: number; y: number }) {
+function Debris({ x, y, char }: { x: number; y: number; char: CellChar }) {
   return (
     <div data-debris-at={`${x},${y}`} className="cell-breaking absolute" style={cellPlacement(x, y)}>
-      <WallDebris />
+      <WallDebris char={char} />
     </div>
   );
 }

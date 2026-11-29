@@ -9,7 +9,7 @@ import {
 } from "@/app/types/cave";
 import { angleForDirection, cellAt, directionForAngle } from "@/app/game/grid";
 import { facingFor, MOVE_STEP_MS, stepBody } from "@/app/game/body";
-import { autoHit, strike } from "@/app/game/melee";
+import { autoHit, isPunch, punchBlockResting, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
 import { collectMiner } from "@/app/game/miner";
 import { isBreakable } from "@/app/game/blocks";
@@ -144,6 +144,7 @@ export function attack(cave: Cave, id: string, now: number, angle?: number): Att
   const slot = player.slots[player.selectedSlot];
   if (!slot || !isReady(slot)) return "no-weapon";
   if (now - player.lastPunchAt < slot.weapon.cooldown || now < player.reloadReadyAt) return "too-soon";
+  if (punchBlockResting(player, slot.weapon, now)) return "too-soon";
   player.aimAngle = angle ?? angleForDirection(player.facing);
   player.facing = directionForAngle(player.aimAngle);
   player.lookAngle = player.aimAngle;
@@ -151,14 +152,18 @@ export function attack(cave: Cave, id: string, now: number, angle?: number): Att
     if (plant(cave, player) === "no-ammo") return "no-ammo";
     player.lastPunchAt = now;
     player.punches += 1;
+    player.hitAngle = player.aimAngle;
     return "planted";
   }
   if (isRanged(slot.weapon) && fire(cave, player, now) === "no-ammo") return "no-ammo";
 
   player.lastPunchAt = now;
   player.punches += 1;
+  player.hitAngle = player.aimAngle;
   if (isRanged(slot.weapon)) return "shot";
-  return strike(cave, player, slot.weapon, player.aimAngle);
+  const result = strike(cave, player, slot.weapon, player.aimAngle);
+  if (isPunch(slot.weapon) && (result === "broke" || result === "cracked")) player.punchBlockAt = now;
+  return result;
 }
 
 // Seleciona o espaço da barra (0 a 8). Devolve true se a seleção mudou.
