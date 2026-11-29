@@ -74,7 +74,7 @@
       "efeitos": {
         "dash": {
           "duracao_s": 0.6,
-          "prompt": "fast dash whoosh, sharp air swoosh with a faint subtle electric static fizz, energetic, close mic, dry, no reverb, video game movement sound effect",
+          "prompt": "fast dash whoosh, clean sharp air swoosh with a very faint soft electric hum underneath, energetic, close mic, dry, no reverb, video game movement sound effect",
           "audicao": {
             "range": 6,
             "fullVolumeRange": 2,

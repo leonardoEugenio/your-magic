@@ -1,0 +1,13 @@
+{
+  "disparos-projeteis/tiro-pistola": [
+    "tiro-pistola-v1",
+    "tiro-pistola-v2"
+  ],
+  "disparos-projeteis/flecha-voo": "flecha-voo-v3",
+  "explosoes/bomba": "bomba-v4",
+  "socos-impactos/acerto-jogador": [
+    "acerto-jogador-v1",
+    "acerto-jogador-v3",
+    "acerto-jogador-v5"
+  ]
+}
