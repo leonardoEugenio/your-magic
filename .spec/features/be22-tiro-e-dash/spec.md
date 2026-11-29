@@ -116,7 +116,7 @@ que ele seja bonito e mostre o caminho que cortou.
 
 - **Dado** a folha `public/sprites/efeitos/raio-dash.png` + `.json`, gerada pela skill pixel-art, e um boneco que começou um dash
 - **Quando** a tela recebe o dash novo (o contador de dashes muda, com o ponto de partida e a direção na view)
-- **Então** aparece um raio reto, liso e opaco, de 1 célula de altura, do ponto de partida até onde o boneco está, na direção do dash (inclusive na diagonal), com um relâmpago em zigue-zague em cada célula do caminho, um semicírculo de energia em volta do boneco que liga com a cauda (também com relâmpago tremendo, e que some junto com a cauda), pelo menos 8 faíscas e um estouro no começo do dash, tudo em pixel art, e tudo some em cerca de 300 ms
+- **Então** aparece um raio reto, liso e opaco, de 1,5 célula de altura, do ponto de partida até onde o boneco está, na direção do dash (inclusive na diagonal), com um relâmpago em zigue-zague em cada célula do caminho, um semicírculo de energia em volta do boneco que liga com a cauda (também com relâmpago tremendo, e que some junto com a cauda), pelo menos 8 faíscas e um estouro no começo do dash, tudo em pixel art, e tudo some em cerca de 300 ms
 
 ### US-078 — O próprio tiro não some na sombra
 

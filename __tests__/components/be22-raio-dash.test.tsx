@@ -26,8 +26,8 @@ describe("be22 — o dash parece um raio reto e mágico", () => {
     expect(Number(raio.dataset.length)).toBeCloseTo(Math.hypot(3, 3));
     // Aponta para trás, para onde o dash começou.
     expect(raio.style.transform).toContain("rotate(225deg)");
-    // 1 célula de altura.
-    expect(raio.style.height).toBe("calc(var(--cell) * 1)");
+    // Cauda larga: 1,5 célula de altura.
+    expect(raio.style.height).toBe("calc(var(--cell) * 1.5)");
     // Corpo do raio inteiro, liso, do boneco ao começo do dash, e um relâmpago por célula (≈ 4,24 → 5).
     const beam = container.querySelector('[data-part="dash-raio-beam"]') as HTMLElement;
     expect(beam).toHaveClass("dash-raio");

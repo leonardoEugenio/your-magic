@@ -14,7 +14,8 @@ const SHEET_URL = "/sprites/efeitos/raio-dash.png";
 const { w: SHEET_W, h: SHEET_H } = sheet.meta.size;
 // Distância entre um quadro e o próximo na folha (a mesma em todas as linhas).
 const FRAME_STEP = sheet.frames["raio-1"].frame.x - sheet.frames["raio-0"].frame.x;
-const BEAM_CELLS_HIGH = 1;
+// Altura da cauda (o raio) em células: as bordas dela batem nas pontas do semicírculo.
+const BEAM_CELLS_HIGH = 1.5;
 const SPARK_CELLS = 0.6;
 const TAIL_BURST_CELLS = 1.2;
 // Semicírculo em volta do boneco: 2,6 células, com o boneco no meio.
