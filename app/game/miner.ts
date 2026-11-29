@@ -1,5 +1,6 @@
 import { addExplosion } from "@/app/game/charge";
 import { dockPoint, inYard } from "@/app/game/scrap-yard";
+import { emitSound } from "@/app/game/sound";
 import type { Cave, CavePlayer, MinerView } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import type { NoticeCode } from "@/app/types/notice";
@@ -91,10 +92,14 @@ export function stepMiner(cave: Cave, now: number): boolean {
     cave.notices.push({ code: "MINER_OFF_OWN", team: battery.team });
     return true;
   }
+  let produced = false;
   while (now >= miner.nextAt) {
     miner.nextAt += PRODUCE_MS;
     miner.stored = Math.min(MINER_CAPACITY, miner.stored + 1);
+    produced = true;
   }
+  // be29: o clique da máquina a cada minério (um só, mesmo se o servidor atrasou).
+  if (produced) emitSound(cave, "clique-mineradora", miner.position);
   const recipient = recipientOf(cave);
   if (!recipient || miner.stored === 0) return false;
   recipient.industrial += miner.stored;

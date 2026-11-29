@@ -37,6 +37,18 @@ function sendViews(sockets: Map<string, WebSocket>, cave: CaveSession, lastSight
     if (view.sightRows) lastSight.set(id, view.sightRows);
   }
   flushNotices(sockets, cave);
+  flushSounds(sockets, cave);
+}
+
+// be29: cada jogador recebe os sons do mundo que estão ao alcance dele (a fila esvazia uma vez por envio).
+function flushSounds(sockets: Map<string, WebSocket>, cave: CaveSession) {
+  const events = cave.drainSounds();
+  if (events.length === 0) return;
+  for (const id of cave.playerIds()) {
+    const socket = sockets.get(id);
+    const sounds = socket ? cave.soundsFor(id, events) : [];
+    if (socket && sounds.length > 0) send(socket, { type: "sounds", sounds });
+  }
 }
 
 // Entrega os avisos da mineradora e da bateria: a um jogador ou ao time todo.
@@ -73,7 +85,11 @@ export function attachRoomSocket(
   // Relógio do jogo (be08): a cada TICK_MS os projéteis andam e quem os vê recebe a view.
   const ticker = setInterval(() => {
     const projectilesMoved = cave.step();
-    if (!projectilesMoved && !aimPending) return;
+    if (!projectilesMoved && !aimPending) {
+      // Som sem mudança na tela (o clique da mineradora sem ninguém para receber): vai sozinho.
+      flushSounds(sockets, cave);
+      return;
+    }
     aimPending = false;
     sendViews(sockets, cave, lastSight);
   }, TICK_MS);

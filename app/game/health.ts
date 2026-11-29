@@ -31,6 +31,8 @@ export function enemyAt(cave: Cave, attacker: CavePlayer | undefined, position: 
 export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, target: CavePlayer, amount: number, cause: DeathCause): DamageResult {
   if (target.dead) return "died";
   if (attacker && (attacker.id === target.id || attacker.team === target.team)) return "ally";
+  // be22/be29: acertou um inimigo com qualquer arma: a tela de quem atacou toca o som de acerto (ASM-191).
+  if (attacker) attacker.hitsLanded = (attacker.hitsLanded ?? 0) + 1;
   // Cheats de teste: vida infinita de quem é atingido, golpe que mata de quem ataca.
   if (cheatOn(target, "godMode")) return "hurt";
   if (cheatOn(attacker, "oneHitKill")) amount = Infinity;

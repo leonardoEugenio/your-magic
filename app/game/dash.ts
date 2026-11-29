@@ -1,4 +1,5 @@
 import { breakArea } from "@/app/game/area";
+import { emitSound } from "@/app/game/sound";
 import { isBreakable } from "@/app/game/blocks";
 import { directionForAngle } from "@/app/game/grid";
 import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
@@ -37,6 +38,7 @@ export function startDash(cave: Cave, player: CavePlayer, weapon: Weapon, angle:
   player.dashAngle = (Math.atan2(step.y, step.x) * 180) / Math.PI;
   player.dashFrom = { ...player.position };
   player.dashes += 1;
+  emitSound(cave, "dash", player.exact);
   const cells = dashSteps(weapon, step);
   // Com `dashSpeed`, ela manda; senão os passos se espalham pela duração (reta ou diagonal).
   const stepMs = weapon.dashSpeed ? 1000 / weapon.dashSpeed : (weapon.dashMs ?? DEFAULT_DASH_MS) / Math.max(1, cells);

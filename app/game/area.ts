@@ -1,4 +1,5 @@
 import { cheatOn } from "@/app/game/cheats";
+import { emitSound } from "@/app/game/sound";
 import { gainMatter } from "@/app/game/forge";
 import { explodeMine } from "@/app/game/landmine";
 import { STEP, cellAt } from "@/app/game/grid";
@@ -97,6 +98,7 @@ export function damageWalls(
   }
 
   let broken = 0;
+  let firstBroken: Position | undefined;
   for (const index of hitCells) {
     // Uma mina que explodiu neste golpe pode ter levado esta parede junto.
     if (!isBreakable(cave.map.cells[index])) continue;
@@ -109,6 +111,7 @@ export function damageWalls(
     cave.wallDamage.delete(index);
     cave.map.cells[index] = ".";
     broken += 1;
+    firstBroken ??= { x: index % cave.map.width, y: Math.floor(index / cave.map.width) };
     if (cell === "m") {
       explodeMine(cave, { x: index % cave.map.width, y: Math.floor(index / cave.map.width) });
     } else if (cell === "i") {
@@ -117,5 +120,7 @@ export function damageWalls(
       gainMatter(owner);
     }
   }
+  // be29: bloco quebrado por golpe ou tiro faz "toc"; o da explosão (skipStructures, só o C4) já tem o som dela.
+  if (firstBroken && !skipStructures) emitSound(cave, "bloco-quebra", firstBroken);
   return broken;
 }
