@@ -15,9 +15,9 @@ function corridor(wallAt: number) {
 }
 
 describe("catálogo da loja", () => {
-  it("tem os cinco itens com os preços da tabela", () => {
-    expect(SHOP_ITEMS.map((i) => i.id)).toEqual([...SHOP_ITEM_IDS]);
-    expect(SHOP_ITEMS.map((i) => i.weapon.price)).toEqual([6, 8, 10, 14, 20]);
+  it("tem os seis itens com os preços da tabela (a Bateria entrou com a mineradora)", () => {
+    expect(SHOP_ITEMS.map((i) => i.id).sort()).toEqual([...SHOP_ITEM_IDS].sort());
+    expect(SHOP_ITEMS.map((i) => i.weapon.price)).toEqual([6, 8, 10, 14, 50, 20]);
   });
 
   it("@spec:AC-137 comprar com saldo põe o item pronto no primeiro espaço livre, na mão, e desconta o preço", () => {

@@ -8,11 +8,12 @@ function everyCell(): [number, number][] {
 }
 
 describe("arte da caverna", () => {
-  it("@spec:AC-093 entre 10% e 35% das células de chão têm pedrinhas, de tamanhos e grupos variados", () => {
+  // 19ba255: metade dos enfeites do chão (antes entre 10% e 35%).
+  it("@spec:AC-093 entre 5% e 17,5% das células de chão têm pedrinhas, de tamanhos e grupos variados", () => {
     const withPebbles = everyCell().map(([x, y]) => pebblesAt(x, y)).filter((pebbles) => pebbles.length > 0);
     const ratio = withPebbles.length / (MAP_WIDTH * MAP_HEIGHT);
-    expect(ratio).toBeGreaterThanOrEqual(0.1);
-    expect(ratio).toBeLessThanOrEqual(0.35);
+    expect(ratio).toBeGreaterThanOrEqual(0.05);
+    expect(ratio).toBeLessThanOrEqual(0.175);
 
     const sizes = new Set(withPebbles.flat().map((pebble) => pebble.size));
     const groups = new Set(withPebbles.map((pebbles) => pebbles.length));

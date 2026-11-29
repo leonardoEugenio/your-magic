@@ -1,13 +1,14 @@
-import { attack, createCave, move, selectSlot, spawnPlayer } from "@/app/game/cave";
+import { attack, move, selectSlot, spawnPlayer } from "@/app/game/cave";
 import { clearOldExplosions, detonate } from "@/app/game/charge";
-import { collectMiner, MINER_CAPACITY, MINER_INTERVAL_MS } from "@/app/game/miner";
+import { MINER_CAPACITY, placeBattery, PRODUCE_MS, stepMiner } from "@/app/game/miner";
+import { yardAround } from "@/app/game/scrap-yard";
 import { stepProjectiles } from "@/app/game/projectile";
 import { buyItem } from "@/app/game/shop";
 import { normalizeWeapon } from "@/app/game/weapon";
 import { punchValues } from "@/app/lib/weapon-schema";
-import type { CaveMap, CellChar } from "@/app/types/cave";
+import { STARTING_PUNCH, type CaveMap, type CellChar } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
-import { getCell, setCell } from "@/test-utils/cave-fixture";
+import { caveWithoutHouses, getCell, place, setCell } from "@/test-utils/cave-fixture";
 
 // Mapa de 160 × 9 como o do jogo (50 colunas de base de cada lado, terra de
 // ninguém no meio), todo livre, com bandeiras em (4,4) e (155,4) e uma
@@ -21,13 +22,15 @@ function wideMap(): CaveMap {
   cells[4 * width + 4] = "r";
   cells[4 * width + 155] = "b";
   cells[4 * width + 60] = "M";
-  return { width, height, cells, flags: { vermelho: { x: 4, y: 4 }, azul: { x: 155, y: 4 } }, miner: { x: 60, y: 4 } };
+  const miner = { x: 60, y: 4 };
+  return { width, height, cells, flags: { vermelho: { x: 4, y: 4 }, azul: { x: 155, y: 4 } }, miner, yard: yardAround(miner) };
 }
 
 // Jogador vermelho em (59,4) olhando para a direita, colado em (60,4):
 // a mineradora, ou o bloco `ahead` no lugar dela.
 function inNoMansLand(ahead: CellChar = "M") {
-  const cave = createCave(wideMap());
+  // Sem as casas da fase B: a parede da base (7,4) do AC-212 seria a parede da casa.
+  const cave = caveWithoutHouses(wideMap());
   const p1 = spawnPlayer(cave, "p1", "merlin", "vermelho");
   p1.position = { x: 59, y: 4 };
   p1.exact = { x: 59, y: 4 };
@@ -74,35 +77,51 @@ describe("be19 — bloco escuro e minério da terra de ninguém", () => {
 });
 
 describe("be19 — mineradora", () => {
-  it("@spec:AC-220 depois de 35 s sem ninguém, quem encosta leva 3 e ela volta a contar do zero", () => {
+  // Bateria (510de63): a mineradora só produz ligada, 1 minério industrial a cada
+  // PRODUCE_MS, guarda até MINER_CAPACITY e entrega a quem está no ferro-velho (8 × 8 em volta dela).
+  function withBattery(now: number) {
+    const ctx = inNoMansLand();
+    place(ctx.p1, 60, 6); // no encaixe da bateria, embaixo da mineradora
+    ctx.p1.slots[1] = { weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, progress: 0, ammo: 0 };
+    expect(placeBattery(ctx.cave, ctx.p1, now)).toBe("placed");
+    return ctx;
+  }
+
+  it("@spec:AC-220 desligada não produz; ligada, dá 1 minério a cada 5 s a quem está no ferro-velho", () => {
     const { cave, p1 } = inNoMansLand();
-    expect(cave.miner).toEqual({ position: { x: 60, y: 4 }, since: 0 });
-    move(cave, "p1", 1, 0, 1000); // o relógio começa no primeiro passo
-    expect(cave.miner?.since).toBe(1000);
+    stepMiner(cave, 1000);
+    expect(stepMiner(cave, 1000 + 10 * PRODUCE_MS)).toBe(false);
     expect(p1.industrial).toBe(0);
 
-    move(cave, "p1", 1, 0, 36_000);
-    expect(p1.industrial).toBe(3);
-    expect(cave.miner?.since).toBe(36_000);
-    move(cave, "p1", 1, 0, 36_200);
-    expect(p1.industrial).toBe(3);
+    const on = withBattery(1000);
+    stepMiner(on.cave, 1000 + PRODUCE_MS - 1);
+    expect(on.p1.industrial).toBe(0);
+    stepMiner(on.cave, 1000 + PRODUCE_MS);
+    expect(on.p1.industrial).toBe(1);
+    stepMiner(on.cave, 1000 + 3 * PRODUCE_MS);
+    expect(on.p1.industrial).toBe(3);
   });
 
-  it("@spec:AC-220 depois de muito tempo parada ela guarda no máximo 5", () => {
-    const { cave, p1 } = inNoMansLand();
-    move(cave, "p1", 1, 0, 1000);
-    move(cave, "p1", 1, 0, 1000 + 20 * MINER_INTERVAL_MS);
+  it("@spec:AC-220 sem ninguém no ferro-velho ela guarda no máximo 5", () => {
+    const { cave, p1 } = withBattery(1000);
+    place(p1, 50, 4); // fora do ferro-velho
+    stepMiner(cave, 1000 + 20 * PRODUCE_MS);
+    expect(p1.industrial).toBe(0);
+    place(p1, 59, 4);
+    stepMiner(cave, 1000 + 20 * PRODUCE_MS + 1);
     expect(p1.industrial).toBe(MINER_CAPACITY);
     expect(MINER_CAPACITY).toBe(5);
   });
 
-  it("@spec:AC-220 só quem está numa das 4 células vizinhas recebe (a diagonal não vale)", () => {
-    const { cave, p1 } = inNoMansLand();
-    collectMiner(cave, p1, 1000);
-    p1.position = { x: 59, y: 3 };
-    expect(collectMiner(cave, p1, 1000 + 5 * MINER_INTERVAL_MS)).toBe(0);
-    p1.position = { x: 60, y: 3 };
-    expect(collectMiner(cave, p1, 1000 + 5 * MINER_INTERVAL_MS)).toBe(5);
+  it("@spec:AC-220 só quem está no ferro-velho recebe", () => {
+    const { cave, p1 } = withBattery(1000);
+    const yard = cave.map.yard!;
+    place(p1, yard.x - 1, 4); // uma célula fora da área
+    stepMiner(cave, 1000 + 5 * PRODUCE_MS);
+    expect(p1.industrial).toBe(0);
+    place(p1, yard.x, 4); // na borda da área
+    stepMiner(cave, 1000 + 5 * PRODUCE_MS + 1);
+    expect(p1.industrial).toBe(5);
   });
 
   it("@spec:AC-221 andar contra a mineradora, socos e Picareta não a quebram e o jogador não atravessa", () => {
@@ -149,7 +168,9 @@ describe("be19 — mina terrestre", () => {
     attack(cave, "p1", 5000, 0);
 
     expect(getCell(cave.map, 60, 4)).toBe(".");
-    expect([p1.position.x, near.position.x].every((x) => x < 10)).toBe(true); // morreram e renasceram na base
+    // Morreram e ficam na lápide onde caíram (tela de morte, e92d4cc).
+    expect([p1.dead?.cause, near.dead?.cause]).toEqual([{ how: "mine" }, { how: "mine" }]);
+    expect([p1.position, near.position]).toEqual([{ x: 59, y: 4 }, { x: 62, y: 4 }]);
     expect(far.health).toBe(100);
     expect(far.position).toEqual({ x: 64, y: 4 });
     for (const [x, y] of inRadius) expect(getCell(cave.map, x, y)).toBe(".");
