@@ -7,8 +7,8 @@
 // =====================================================================
 import { Tela, sprite, sorte, tom, base, novaRampa, TINTA } from '../../kit/pixel.mjs';
 
-novaRampa('chapa', ['#7a8494', '#566070', '#3c4454', '#262c3a']);       // aço frio azulado
-novaRampa('ferrugem', ['#f0a468', '#b8643a', '#7c3e26', '#48241c']);
+novaRampa('chapa', ['#85779c', '#5f5078', '#463a5c', '#2b2140']);       // aço opaco arroxeado, casa com a pedra da caverna
+novaRampa('ferrugem', ['#a98a86', '#7a5f68', '#574450', '#35272f']);
 novaRampa('oleo', ['#9a8cff', '#322e52', '#1e1c34', '#100e22']);
 const S = 16;
 
@@ -43,17 +43,17 @@ const chapaDobrada = () => sprite(S, S, (t) => {
   t.p(10, 9, tom('ferrugem', 1)); t.p(8, 11, tom('ferrugem', 2));
 });
 const lata = () => sprite(S, S, (t) => {
-  t.r(5, 7, 4, 6, base('amarelo')); t.r(5, 7, 4, 1, tom('metal', 0));
-  t.r(10, 11, 4, 3, base('vermelho')); t.r(10, 11, 4, 1, tom('metal', 0));
+  t.r(5, 7, 4, 6, base('ferrugem')); t.r(5, 7, 4, 1, tom('metal', 0));
+  t.r(10, 11, 4, 3, tom('ferrugem', 2)); t.r(10, 11, 4, 1, tom('metal', 0));
 }, { luz: 'cima' });
-const cabo = () => { const t = new Tela(S, S); [[2, 8], [3, 7], [4, 7], [5, 8], [6, 9], [7, 9], [8, 8], [9, 7], [10, 7], [11, 8], [12, 9], [13, 9]].forEach(([x, y]) => t.p(x, y, '#1c1626')); t.p(2, 8, tom('vermelho', 1)); t.p(13, 9, tom('amarelo', 1)); return t; };
+const cabo = () => { const t = new Tela(S, S); [[2, 8], [3, 7], [4, 7], [5, 8], [6, 9], [7, 9], [8, 8], [9, 7], [10, 7], [11, 8], [12, 9], [13, 9]].forEach(([x, y]) => t.p(x, y, '#1c1626')); t.p(2, 8, tom('ferrugem', 1)); t.p(13, 9, tom('chapa', 0)); return t; };
 
 // ---- obstáculos (colisão no jogo)
 const pilha = () => sprite(S, S, (t) => {
   t.poli([[1, 14], [3, 8], [7, 4], [11, 6], [14, 10], [15, 14]], base('chapa'));
   t.poli([[2, 14], [5, 10], [9, 9], [12, 13], [13, 14]], base('ferrugem'));
   t.r(5, 6, 5, 1, tom('metal', 0)); t.linha(10, 5, 13, 2, base('metal'));
-  t.r(3, 12, 3, 2, base('amarelo'));
+  t.r(3, 12, 3, 2, base('ferrugem'));
 }, { pontilhado: true });
 const carcaca = () => sprite(S, S, (t) => {
   t.r(1, 6, 14, 9, base('ferrugem'));
@@ -67,7 +67,7 @@ const pneus = () => sprite(S, S, (t) => {
 }, { luz: 'cima' });
 const barris = () => sprite(S, S, (t) => {
   t.r(1, 6, 7, 9, base('ferrugem')); t.r(1, 8, 7, 1, tom('ferrugem', 3)); t.r(1, 12, 7, 1, tom('ferrugem', 3));
-  t.r(8, 3, 7, 11, base('verde')); t.r(8, 6, 7, 1, tom('verde', 3)); t.r(10, 8, 3, 3, base('amarelo'));
+  t.r(8, 3, 7, 11, base('chapa')); t.r(8, 6, 7, 1, tom('chapa', 3)); t.r(10, 8, 3, 3, base('ferrugem'));
 }, { pontilhado: true });
 
 const lampada = (cor) => sprite(S, S, (t) => {

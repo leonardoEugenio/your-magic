@@ -40,7 +40,7 @@ function paintFloor(ctx: CanvasRenderingContext2D, props: TileArtProps, left: nu
 
 // Ferro-velho da mineradora: chão de sucata com enfeites; "S" é um obstáculo
 // (poste de luz ou monte de sucata) e "M" fica sob a mineradora (desenhada à parte).
-const SCRAP_DECOR_PERCENT = 30;
+const SCRAP_DECOR_PERCENT = 8;
 
 function paintScrapFloor(ctx: CanvasRenderingContext2D, props: TileArtProps, left: number, top: number) {
   const { x, y, shadow, kind } = props;

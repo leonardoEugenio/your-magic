@@ -53,7 +53,7 @@ export type CaveMap = {
   flags: Record<Team, Position>;
   // Canto de cima e da esquerda da mineradora de 2 × 2 (be19); ausente = sem mineradora.
   miner?: Position;
-  // Área aberta de 12 × 12 em volta dela e os postes de luz que a iluminam.
+  // Área aberta de 8 × 8 em volta dela e os postes de luz que a iluminam.
   yard?: Yard;
   lamps?: Position[];
 };

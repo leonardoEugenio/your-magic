@@ -175,7 +175,7 @@ function touchesPath(map: CaveMap, area: Yard): boolean {
 }
 
 // A mineradora (2 × 2) fica no meio do mapa, no centro de uma área aberta de
-// 12 × 12: 5 células livres de cada lado, sem bloco nem minério, com obstáculos
+// 8 × 8: 3 células livres de cada lado, sem bloco nem minério, com obstáculos
 // de sucata e postes de luz (scrap-yard.ts). A área encosta num bolsão, então
 // dá para chegar nela. As minas vão no lugar de blocos escuros em volta dela.
 function placeMiner(map: CaveMap, random: () => number) {
