@@ -12,7 +12,7 @@ import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
 import { isBreakable, viewChar } from "@/app/game/blocks";
-import { hasLineOfSight, mapCell, visibleMapRows } from "@/app/game/line-of-sight";
+import { mapCell, visibleMapRows } from "@/app/game/line-of-sight";
 import { litCells } from "@/app/game/vision-light";
 
 const HIDDEN = " ";
@@ -53,6 +53,30 @@ function spriteOf(player: CavePlayer): SpriteState {
   };
 }
 
+// Visão do mapa guardada por jogador: vale até ele mudar de célula ou o mapa mudar (AC-228, AC-230).
+type SightMemory = { x: number; y: number; cells: CellChar[]; sightRows: string[] };
+const sightMemories = new WeakMap<Cave, Map<string, SightMemory>>();
+
+function sightRowsOf(cave: Cave, playerId: string, position: Position): string[] {
+  let memories = sightMemories.get(cave);
+  if (!memories) {
+    memories = new Map();
+    sightMemories.set(cave, memories);
+  }
+  const { cells } = cave.map;
+  const memory = memories.get(playerId);
+  const sameCell = memory !== undefined && memory.x === position.x && memory.y === position.y;
+  if (sameCell && memory.cells.length === cells.length && memory.cells.every((cell, i) => cell === cells[i])) {
+    return memory.sightRows;
+  }
+  // A mina vai para o jogador como bloco escuro (AC-224).
+  const sightRows = visibleMapRows(cave, position).map((row) =>
+    [...row].map((char) => (char === HIDDEN ? char : viewChar(char as CellChar))).join(""),
+  );
+  memories.set(playerId, { x: position.x, y: position.y, cells: [...cells], sightRows });
+  return sightRows;
+}
+
 export function buildView(cave: Cave, playerId: string): PlayerView {
   const me = cave.players.get(playerId);
   if (!me) throw new Error(`Jogador ${playerId} não está na caverna`);
@@ -62,10 +86,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
 
   const lit = litCells(cave);
   const litInView: Position[] = [];
-  // A mina vai para o jogador como bloco escuro (AC-224).
-  const sightRows = visibleMapRows(cave, me.position).map((row) =>
-    [...row].map((char) => (char === HIDDEN ? char : viewChar(char as CellChar))).join(""),
-  );
+  const sightRows = sightRowsOf(cave, playerId, me.position);
   const rows: string[] = [];
   for (let row = 0; row < VIEW_HEIGHT; row++) {
     let line = "";
@@ -73,7 +94,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
       const target = { x: originX + col, y: originY + row };
       const cell = mapCell(cave, target.x, target.y);
       // Célula acesa vale mesmo fora do raio de visão, se houver linha de visão (ASM-107).
-      const isLit = cell !== null && lit.has(keyOf(target)) && hasLineOfSight(cave, me.position, target);
+      const isLit = cell !== null && lit.has(keyOf(target)) && sightRows[target.y][target.x] !== HIDDEN;
       if (isLit) litInView.push({ x: col, y: row });
       line += cell !== null && (isLit || sightRows[target.y]?.[target.x] !== HIDDEN) ? viewChar(cell) : HIDDEN;
     }

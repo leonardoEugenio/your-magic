@@ -9,18 +9,19 @@ function cellAt(cave: Cave, x: number, y: number): CellChar | null {
   return cells[y * width + x];
 }
 
-function lineBetween(from: Position, to: Position): Position[] {
-  const points: Position[] = [];
+// Percorre a linha reta célula a célula (Bresenham) sem montar lista de pontos.
+export function hasLineOfSight(cave: Cave, from: Position, to: Position): boolean {
   const dx = Math.abs(to.x - from.x);
   const dy = Math.abs(to.y - from.y);
   const stepX = from.x < to.x ? 1 : -1;
   const stepY = from.y < to.y ? 1 : -1;
+  const targetBlocks = blocksSight(cellAt(cave, to.x, to.y) ?? ".");
   let error = dx - dy;
   let x = from.x;
   let y = from.y;
-  while (true) {
-    points.push({ x, y });
-    if (x === to.x && y === to.y) return points;
+  while (x !== to.x || y !== to.y) {
+    const previousX = x;
+    const previousY = y;
     const doubled = 2 * error;
     if (doubled > -dy) {
       error -= dy;
@@ -30,23 +31,15 @@ function lineBetween(from: Position, to: Position): Position[] {
       error += dx;
       y += stepY;
     }
-  }
-}
-
-export function hasLineOfSight(cave: Cave, from: Position, to: Position): boolean {
-  const line = lineBetween(from, to);
-  const targetCell = cellAt(cave, to.x, to.y);
-  for (let i = 1; i < line.length; i++) {
-    const previous = line[i - 1];
-    const current = line[i];
-    if (i < line.length - 1) {
-      const cell = cellAt(cave, current.x, current.y);
+    const isTarget = x === to.x && y === to.y;
+    if (!isTarget) {
+      const cell = cellAt(cave, x, y);
       if (cell === null || blocksSight(cell)) return false;
     }
     // Uma parede alvo aparece; duas paredes adjacentes vedam a quina atrás delas.
-    if (current.x !== previous.x && current.y !== previous.y && !blocksSight(targetCell ?? ".")) {
-      const sideX = cellAt(cave, current.x, previous.y);
-      const sideY = cellAt(cave, previous.x, current.y);
+    if (x !== previousX && y !== previousY && !targetBlocks) {
+      const sideX = cellAt(cave, x, previousY);
+      const sideY = cellAt(cave, previousX, y);
       if (sideX && sideY && blocksSight(sideX) && blocksSight(sideY)) return false;
     }
   }
