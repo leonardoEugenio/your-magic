@@ -26,7 +26,7 @@ export function darkness(state: Visibility, x: number, y: number): number {
 export const LIT_DARKNESS = 0.2;
 
 // Bytes RGBA da imagem de luz: a cor `rgb` em todos os pixels, alfa 0.
-export function createLightPixels(rgb: number): Uint8ClampedArray {
+export function createLightPixels(rgb: number): Uint8ClampedArray<ArrayBuffer> {
   const pixels = new Uint8ClampedArray(LIGHT_WIDTH * LIGHT_HEIGHT * 4);
   for (let i = 0; i < pixels.length; i += 4) {
     pixels[i] = (rgb >> 16) & 0xff;

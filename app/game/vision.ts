@@ -63,6 +63,8 @@ function sightRowsOf(cave: Cave, playerId: string, position: Position): string[]
     memories = new Map();
     sightMemories.set(cave, memories);
   }
+  // Quem saiu da caverna não precisa mais da visão guardada.
+  for (const id of memories.keys()) if (!cave.players.has(id)) memories.delete(id);
   const { cells } = cave.map;
   const memory = memories.get(playerId);
   const sameCell = memory !== undefined && memory.x === position.x && memory.y === position.y;
