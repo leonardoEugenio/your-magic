@@ -6,7 +6,7 @@ import { paintTileSprites } from "@/app/lib/tile-sprites";
 import { STRUCTURES } from "@/app/types/structure";
 import { knowledge, tilePropsAt } from "@/app/lib/tile-knowledge";
 import { paintArt, type PaintTarget } from "@/app/lib/tile-paint";
-import type { PlayerView } from "@/app/types/cave";
+import { MAP_HEIGHT, MAP_WIDTH, type PlayerView } from "@/app/types/cave";
 
 // Textura do mapa que o jogador conhece, em pedaços (chunks) de
 // CHUNK_CELLS × CHUNK_CELLS células, 16 px por célula. Cada célula só é pintada
@@ -35,6 +35,7 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
   const structures = new Map<string, StructureLook>();
   // Tapetes na frente das portas das casas (as casas não mudam de lugar).
   const mats = new Map<string, FlagTeam>();
+  let wasReveal = false;
 
   function rememberMats(view: PlayerView) {
     for (const house of view.houses ?? []) {
@@ -106,6 +107,11 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
           cells.push([x, y - 1], [x, y], [x, y + 1]);
         }
       });
+      // Cheat "ver tudo": pinta o mapa inteiro; ao desligar, repinta de novo só o que o jogador conhece.
+      if (view.reveal || wasReveal) {
+        for (let y = 0; y < MAP_HEIGHT; y++) for (let x = 0; x < MAP_WIDTH; x++) cells.push([x, y]);
+      }
+      wasReveal = view.reveal === true;
       if (everything) {
         for (const key of explored.keys()) {
           const [x, y] = key.split(",").map(Number);

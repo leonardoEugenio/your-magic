@@ -26,6 +26,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   // Construção (fase A): tipo da peça e a célula do mapa; desmontar só a célula.
   z.object({ type: z.literal("build"), item: z.enum(BUILDABLE_TYPES), x: z.number().int(), y: z.number().int() }),
   z.object({ type: z.literal("dismantle"), x: z.number().int(), y: z.number().int() }),
+  // Modo de teste "ver tudo" (só em desenvolvimento): liga ou desliga.
+  z.object({ type: z.literal("debugReveal"), on: z.boolean() }),
   // Medição de ping: o servidor devolve o mesmo `t` na hora.
   z.object({ type: z.literal("ping"), t: z.number().finite() }),
   // Loja (be14): só o id do item vale. Preço e atributos que vierem junto são

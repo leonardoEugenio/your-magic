@@ -115,6 +115,10 @@ export function attachRoomSocket(
         }
         return;
       }
+      if (message.type === "debugReveal") {
+        if (cave.setReveal(playerId, message.on)) sendViews(sockets, cave, lastSight);
+        return;
+      }
       if (message.type === "build") {
         const result = cave.build(playerId, message.item, message.x, message.y);
         if (result === "built") sendViews(sockets, cave, lastSight);

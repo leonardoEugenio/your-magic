@@ -119,7 +119,7 @@ export default function Home() {
       data-shaking={revealed ? "true" : undefined}
       className={`fixed inset-0 flex h-dvh w-screen flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
     >
-      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} shadow={shadow} onToggleShadow={toggleShadow} onOpenShop={() => setShopOpen(true)} />
+      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} shadow={shadow} onToggleShadow={toggleShadow} onOpenShop={() => setShopOpen(true)} onToggleReveal={() => send({ type: "debugReveal", on: !view.reveal })} />
       <div data-game-area className="relative min-h-0 flex-1 [container-type:size]">
         {/* Erro do jogo por cima da escuridão do topo: não empurra nada. */}
         {error && !teamsOpen && (

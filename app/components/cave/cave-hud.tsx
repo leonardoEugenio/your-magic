@@ -12,10 +12,12 @@ type CaveHudProps = {
   onToggleShadow?: () => void;
   // Abre a loja de armas e equipamentos (be14).
   onOpenShop?: () => void;
+  // Cheat de teste (só em desenvolvimento): liga e desliga o "ver tudo".
+  onToggleReveal?: () => void;
 };
 
 // Faixa única no topo (máx. 64 px). O recuo respeita a área segura do celular.
-export function CaveHud({ view, onSwitchTeam, shadow = true, onToggleShadow = () => {}, onOpenShop = () => {} }: CaveHudProps) {
+export function CaveHud({ view, onSwitchTeam, shadow = true, onToggleShadow = () => {}, onOpenShop = () => {}, onToggleReveal = () => {} }: CaveHudProps) {
   return (
     <header
       data-hud="top"
@@ -70,6 +72,22 @@ export function CaveHud({ view, onSwitchTeam, shadow = true, onToggleShadow = ()
       >
         Loja
       </button>
+      {process.env.NODE_ENV !== "production" && (
+        <button
+          aria-pressed={view.reveal === true}
+          title="Cheat de teste: ver o mapa inteiro, por cima das paredes"
+          onClick={(event) => {
+            // Sem foco no botão, o Espaço do jogo não o aciona de novo.
+            event.currentTarget.blur();
+            onToggleReveal();
+          }}
+          className={`shrink-0 rounded-lg border-2 px-3 py-1 text-white hover:brightness-125 active:translate-y-0.5 active:brightness-75 ${
+            view.reveal ? "border-emerald-300 bg-emerald-700/80" : "border-emerald-400/50 bg-emerald-950/70"
+          }`}
+        >
+          Ver tudo
+        </button>
+      )}
       <button
         onClick={(event) => {
           // Sem foco no botão, o Espaço do jogo não o aciona de novo.

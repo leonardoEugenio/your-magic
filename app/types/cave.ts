@@ -90,6 +90,8 @@ export type CavePlayer = {
   // Último pedido de passo processado: o navegador corrige a previsão a partir dele.
   inputSeq: number;
   lastPunchAt: number;
+  // Modo de teste "ver tudo" (só em desenvolvimento): o mapa inteiro à vista.
+  debugReveal?: boolean;
   // Vida atual (0 a MAX_HEALTH; pode ter casas decimais, ex.: 66,6).
   health: number;
   // Quantos dashes deu (Espada/Picareta): a tela anima a cada mudança.
@@ -199,6 +201,8 @@ export type PlayerView = {
   // Visão em linha reta no mapa inteiro: espaços permanecem ocultos, sem
   // revelar células atrás de paredes. `rows` continua sendo a janela da tela.
   sightRows?: string[];
+  // Modo de teste "ver tudo" ligado: a tela mostra o mapa inteiro, sem sombra nem telhado.
+  reveal?: boolean;
   // Célula do mapa no canto superior esquerdo da janela: com ela a tela sabe
   // a posição absoluta de cada quadrado (arte fixa por célula, área explorada).
   origin: Position;

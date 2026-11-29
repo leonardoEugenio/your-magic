@@ -5,6 +5,7 @@ import type { ForgeErrorCode } from "@/app/lib/room-messages";
 import { defaultWeaponGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
 import { clearOldExplosions, detonate } from "@/app/game/charge";
 import { buyItem } from "@/app/game/shop";
+import { revealAllowed } from "@/app/game/reveal";
 import { build, dismantle, type BuildResult, type DismantleResult } from "@/app/game/structures";
 import type { BuildableType } from "@/app/types/structure";
 import { attack, createCave, cycleSlot, look, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
@@ -49,6 +50,8 @@ export type CaveSession = {
   buyItem(playerId: string, itemId: ShopItemId): BuyResult;
   // Tecla F: explode os C4 do jogador. Devolve true se havia C4 para explodir.
   detonate(playerId: string): boolean;
+  // Modo de teste "ver tudo". Devolve true se mudou (em produção nunca muda).
+  setReveal(playerId: string, on: boolean): boolean;
   build(playerId: string, item: BuildableType, x: number, y: number): BuildResult;
   dismantle(playerId: string, x: number, y: number): DismantleResult;
   viewFor(playerId: string): PlayerView | undefined;
@@ -147,6 +150,13 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     build(playerId, item, x, y) {
       return build(cave, playerId, item, x, y);
+    },
+
+    setReveal(playerId, on) {
+      const player = cave.players.get(playerId);
+      if (!player || !revealAllowed() || (player.debugReveal ?? false) === on) return false;
+      player.debugReveal = on;
+      return true;
     },
 
     dismantle(playerId, x, y) {

@@ -15,6 +15,8 @@ export function cellKey(x: number, y: number): string {
 // nenhuma célula nova ou mudada, devolve a mesma memória (não copia o mapa,
 // que cresce conforme o jogador explora).
 export function rememberView(explored: Explored, view: PlayerView): Explored {
+  // Cheat "ver tudo": o que ele mostra não conta como explorado.
+  if (view.reveal) return explored;
   let next: Map<string, CellChar> | null = null;
   view.rows.forEach((row, y) => {
     Array.from(row).forEach((char, x) => {

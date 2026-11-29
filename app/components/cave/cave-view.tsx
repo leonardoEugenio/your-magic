@@ -63,7 +63,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   const host = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const cameraLayer = useRef<HTMLDivElement>(null);
-  useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow, username, selfMotion, lookAngle: aimAngle });
+  useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow: shadow && !view.reveal, username, selfMotion, lookAngle: aimAngle });
   // C4 explodiu perto (be16): o canvas e o quadro tremem juntos.
   const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
   const shake = shaking ? "screen-shake" : "";

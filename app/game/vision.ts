@@ -16,6 +16,7 @@ import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/w
 import { isBreakable, viewChar } from "@/app/game/blocks";
 import { mapCell, visibleMapRows } from "@/app/game/line-of-sight";
 import { litCells } from "@/app/game/vision-light";
+import { fullMapRows, revealAllowed, revealedWindow } from "@/app/game/reveal";
 
 const HIDDEN = " ";
 const keyOf = ({ x, y }: Position): string => `${x},${y}`;
@@ -92,7 +93,9 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
 
   const lit = litCells(cave);
   const litInView: Position[] = [];
-  const sightRows = sightRowsOf(cave, playerId, me.position);
+  // Modo de teste: o mapa inteiro, todos os jogadores e construções (reveal.ts).
+  const reveal = me.debugReveal === true && revealAllowed();
+  const sightRows = reveal ? fullMapRows(cave) : sightRowsOf(cave, playerId, me.position);
   const rows: string[] = [];
   for (let row = 0; row < VIEW_HEIGHT; row++) {
     let line = "";
@@ -111,15 +114,16 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     }
     rows.push(line);
   }
+  if (reveal) rows.splice(0, rows.length, ...revealedWindow(cave, originX, originY));
 
   const players: VisiblePlayer[] = [];
   for (const other of cave.players.values()) {
     if (other.id === playerId) continue;
     const x = other.position.x - originX;
     const y = other.position.y - originY;
-    if (x < 0 || y < 0 || x >= VIEW_WIDTH || y >= VIEW_HEIGHT) continue;
-    const cellVisible = me.floor === 1 ? rows[y][x] !== HIDDEN : (sightRows[other.position.y]?.[other.position.x] ?? HIDDEN) !== HIDDEN;
-    if (!seesPlayer(cave, me, other, cellVisible)) continue;
+    if (!reveal && (x < 0 || y < 0 || x >= VIEW_WIDTH || y >= VIEW_HEIGHT)) continue;
+    const cellVisible = me.floor === 1 ? rows[y]?.[x] !== HIDDEN : (sightRows[other.position.y]?.[other.position.x] ?? HIDDEN) !== HIDDEN;
+    if (!reveal && !seesPlayer(cave, me, other, cellVisible)) continue;
     players.push({ ...spriteOf(other), x, y, at: { ...other.exact }, floor: other.floor });
   }
 
@@ -172,7 +176,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows) },
+    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal },
     lit: litInView,
   };
 }
