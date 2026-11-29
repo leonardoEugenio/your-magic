@@ -17,6 +17,7 @@ import { isBreakable, viewChar } from "@/app/game/blocks";
 import { mapCell, visibleMapRows } from "@/app/game/line-of-sight";
 import { litCells } from "@/app/game/vision-light";
 import { cheatOn, enabledCheats } from "@/app/game/cheats";
+import { minerView } from "@/app/game/miner";
 import { fullMapRows, revealedWindow } from "@/app/game/reveal";
 
 const HIDDEN = " ";
@@ -177,7 +178,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal, cheats: enabledCheats(me) },
+    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal) },
     lit: litInView,
   };
 }

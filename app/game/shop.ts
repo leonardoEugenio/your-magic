@@ -66,6 +66,15 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     playerDamage: 25,
     reloadMs: 600,
   }),
+  item("bateria", "equipamento", {
+    name: "Bateria",
+    description: "Encaixada na mineradora, liga ela por 5 minutos (1 minério industrial a cada 5 s). Não dá para tirar de volta.",
+    price: 50,
+    industrialPrice: 10,
+    battery: true,
+    ammo_capacity: 1,
+    cooldown: 500,
+  }),
   item("c4", "equipamento", {
     name: "C4",
     description: "Planta com Espaço, detona com F: perto mata, empilhado explode mais, empurra quem sobra; 3 C4 derrubam um muro.",
@@ -98,10 +107,12 @@ export function buyItem(cave: Cave, playerId: string, itemId: ShopItemId): BuyRe
 
   const { weapon } = shopItem(itemId);
   if (player.points < weapon.price) return "no-matter";
+  if (player.industrial < (weapon.industrialPrice ?? 0)) return "no-industrial";
   const slot = freeSlot(player);
   if (slot === -1) return "no-slot";
 
   player.points -= weapon.price;
+  player.industrial -= weapon.industrialPrice ?? 0;
   player.slots[slot] = { weapon, progress: weapon.price, ammo: weapon.ammo_capacity };
   player.selectedSlot = slot;
   player.forges += 1;

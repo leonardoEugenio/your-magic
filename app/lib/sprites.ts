@@ -1,9 +1,11 @@
 import construcoesAzul from "@/public/sprites/construcoes/base-azul.json";
 import construcoesVermelho from "@/public/sprites/construcoes/base-vermelho.json";
+import mineradora from "@/public/sprites/construcoes/mineradora.json";
 import itens from "@/public/sprites/itens/itens.json";
 import aventureiroAzul from "@/public/sprites/personagens/aventureiro-azul.json";
 import aventureiroVermelho from "@/public/sprites/personagens/aventureiro-vermelho.json";
 import tiles from "@/public/sprites/tiles/caverna.json";
+import sucata from "@/public/sprites/tiles/sucata.json";
 
 // Arte pronta em PNG (spritesheets gerados pela skill pixel-art, em
 // public/sprites). Os JSONs entram no pacote (os quadros são conhecidos na
@@ -24,6 +26,8 @@ function sheet(url: string, raw: RawSheet): Sheet {
 
 export const SHEETS = {
   tiles: sheet("/sprites/tiles/caverna.png", tiles as RawSheet),
+  sucata: sheet("/sprites/tiles/sucata.png", sucata as RawSheet),
+  mineradora: sheet("/sprites/construcoes/mineradora.png", mineradora as RawSheet),
   itens: sheet("/sprites/itens/itens.png", itens as RawSheet),
   vermelho: sheet("/sprites/construcoes/base-vermelho.png", construcoesVermelho as RawSheet),
   azul: sheet("/sprites/construcoes/base-azul.png", construcoesAzul as RawSheet),

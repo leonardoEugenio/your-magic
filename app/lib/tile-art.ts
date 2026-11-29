@@ -9,7 +9,7 @@ import { MAP_WIDTH } from "@/app/types/cave";
 // uma fonte só para a arte. `x`/`y` são a posição ABSOLUTA no mapa: a arte de
 // cada célula é sempre a mesma.
 
-export type TileKind = "floor" | "wall" | "rock" | "dark" | "ore" | "miner";
+export type TileKind = "floor" | "wall" | "rock" | "dark" | "ore" | "miner" | "scrap";
 export type FlagTeam = "vermelho" | "azul";
 
 type Attrs = Record<string, string | number | undefined>;
@@ -22,6 +22,8 @@ export type TileArtProps = {
   // Construção em cima do chão (fase A): desenhada por cima de tudo.
   structure?: StructureLook;
   kind: TileKind;
+  // Chão do ferro-velho da mineradora.
+  yard?: boolean;
   x: number;
   y: number;
   // Parede com chão logo abaixo: mostra a face da frente (profundidade).
@@ -90,7 +92,7 @@ export function tileArt({ kind, x, y, front = false, rim = false, shadow = false
 }
 
 function baseArt(kind: TileKind, x: number, y: number, front: boolean, rim: boolean, shadow: boolean): ArtNode {
-  if (kind === "floor") return floor(x, y, shadow);
+  if (kind === "floor" || kind === "scrap") return floor(x, y, shadow);
   if (kind === "miner") return miner(x, y, shadow);
   if (kind === "ore") return stone(x, y, front, rim, zoneAt({ width: MAP_WIDTH }, x) === "meio" ? DARK : WALL, kind);
   return stone(x, y, front, rim, kind === "rock" ? ROCK : kind === "dark" ? DARK : WALL, kind);

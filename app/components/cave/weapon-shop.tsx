@@ -8,6 +8,8 @@ import { MatterIcon } from "./hud-icons";
 
 type WeaponShopProps = {
   points: number;
+  // Material industrial (a bateria custa também).
+  industrial?: number;
   // Barra sem espaço livre: nada pode ser comprado.
   slotsFull: boolean;
   onBuy: (item: ShopItemId) => void;
@@ -17,15 +19,17 @@ type WeaponShopProps = {
 const CATEGORY_LABEL: Record<ShopItem["category"], string> = { arma: "Arma", equipamento: "Equipamento" };
 
 // Por que o item não pode ser comprado agora (null = pode).
-function blockedReason(item: ShopItem, points: number, slotsFull: boolean): string | null {
+function blockedReason(item: ShopItem, points: number, industrial: number, slotsFull: boolean): string | null {
   if (slotsFull) return "Barra cheia";
   if (points < item.weapon.price) return `Faltam ${item.weapon.price - points} de matéria`;
+  const lacking = item.weapon.industrialPrice ?? 0;
+  if (industrial < lacking) return `Faltam ${lacking - industrial} de industrial`;
   return null;
 }
 
 // Loja (be14): armas e equipamentos prontos, pagos com pontos de matéria.
 // Quem decide a compra é o servidor; aqui o botão só evita pedidos inúteis.
-export function WeaponShop({ points, slotsFull, onBuy, onClose }: WeaponShopProps) {
+export function WeaponShop({ points, industrial = 0, slotsFull, onBuy, onClose }: WeaponShopProps) {
   // Esc ou B fecham a loja (com ela aberta, as teclas do jogo ficam paradas).
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
@@ -53,7 +57,7 @@ export function WeaponShop({ points, slotsFull, onBuy, onClose }: WeaponShopProp
 
         <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {SHOP_ITEMS.map((item) => (
-            <ShopCard key={item.id} item={item} reason={blockedReason(item, points, slotsFull)} onBuy={onBuy} />
+            <ShopCard key={item.id} item={item} reason={blockedReason(item, points, industrial, slotsFull)} onBuy={onBuy} />
           ))}
         </ul>
 
@@ -88,6 +92,12 @@ function ShopCard({ item, reason, onBuy }: ShopCardProps) {
       <p className="flex items-center gap-1 text-sm">
         <MatterIcon className="h-4 w-4" />
         <strong className="text-cave-gold">{item.weapon.price}</strong> de matéria
+        {item.weapon.industrialPrice ? (
+          <>
+            {" + "}
+            <strong className="text-cyan-300">{item.weapon.industrialPrice}</strong> industrial
+          </>
+        ) : null}
       </p>
       <button
         type="button"

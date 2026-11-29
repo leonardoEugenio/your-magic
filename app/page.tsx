@@ -15,6 +15,7 @@ import { TeamBoard } from "@/app/components/room/team-board";
 import { useMoveKeys } from "@/app/hooks/use-move-keys";
 import { useRoom } from "@/app/hooks/use-room";
 import { useShadowSetting } from "@/app/hooks/use-shadow-setting";
+import { NOTICE_INFO } from "@/app/lib/notice-info";
 import { isForgeEnabled } from "@/app/lib/forge-flag";
 import type { Team } from "@/app/types/room";
 
@@ -43,6 +44,8 @@ export default function Home() {
     dismissReveal,
     apiError,
     dismissApiError,
+    notice,
+    dismissNotice,
     join,
     chooseTeam,
     move,
@@ -153,12 +156,15 @@ export default function Home() {
           />
         )}
       </footer>
+      {notice && (
+        <Toast key={notice.id} title={NOTICE_INFO[notice.code].title} message={NOTICE_INFO[notice.code].message} onClose={dismissNotice} />
+      )}
       {apiError && (
         <Toast key={apiError.id} title="Erro da API da IA" message={apiError.text} onClose={dismissApiError} />
       )}
 
       {shopOpen && (
-        <WeaponShop points={view.points} slotsFull={view.slots.every((slot) => slot !== null)} onBuy={buyItem} onClose={() => setShopOpen(false)} />
+        <WeaponShop points={view.points} industrial={view.industrial ?? 0} slotsFull={view.slots.every((slot) => slot !== null)} onBuy={buyItem} onClose={() => setShopOpen(false)} />
       )}
 
       {teamsOpen && (

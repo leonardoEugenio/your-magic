@@ -6,7 +6,8 @@ import { paintTileSprites } from "@/app/lib/tile-sprites";
 import { STRUCTURES } from "@/app/types/structure";
 import { knowledge, tilePropsAt } from "@/app/lib/tile-knowledge";
 import { paintArt, type PaintTarget } from "@/app/lib/tile-paint";
-import { MAP_HEIGHT, MAP_WIDTH, type PlayerView } from "@/app/types/cave";
+import { inYard } from "@/app/game/scrap-yard";
+import { MAP_HEIGHT, MAP_WIDTH, type PlayerView, type Yard } from "@/app/types/cave";
 
 // Textura do mapa que o jogador conhece, em pedaços (chunks) de
 // CHUNK_CELLS × CHUNK_CELLS células, 16 px por célula. Cada célula só é pintada
@@ -21,9 +22,9 @@ export type ChunkSurface = { ctx: PaintTarget & Pick<CanvasRenderingContext2D, "
 // Assinatura do que a célula mostra: mudou, repinta.
 function signature(props: TileArtProps | null): string {
   if (!props) return "";
-  const { kind, front, rim, shadow, cracked, flag, mat, structure: s } = props;
+  const { kind, yard, front, rim, shadow, cracked, flag, mat, structure: s } = props;
   const built = (s ? `|${s.type}${s.team}${s.damaged ? "d" : ""}` : "") + (mat ? `|tapete${mat}` : "");
-  return `${kind}${front ? "f" : ""}${rim ? "r" : ""}${shadow ? "s" : ""}${cracked ? "c" : ""}${flag ?? ""}${built}`;
+  return `${kind}${yard ? "y" : ""}${front ? "f" : ""}${rim ? "r" : ""}${shadow ? "s" : ""}${cracked ? "c" : ""}${flag ?? ""}${built}`;
 }
 
 export const chunkKey = (cx: number, cy: number) => `${cx},${cy}`;
@@ -36,6 +37,8 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
   // Tapetes na frente das portas das casas (as casas não mudam de lugar).
   const mats = new Map<string, FlagTeam>();
   let wasReveal = false;
+  // Área da mineradora, guardada na primeira vez que o jogador a vê.
+  let yard: Yard | null = null;
 
   function rememberMats(view: PlayerView) {
     for (const house of view.houses ?? []) {
@@ -112,6 +115,10 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
         for (let y = 0; y < MAP_HEIGHT; y++) for (let x = 0; x < MAP_WIDTH; x++) cells.push([x, y]);
       }
       wasReveal = view.reveal === true;
+      if (!yard && view.miner) {
+        yard = view.miner.area;
+        for (let y = yard.y; y < yard.y + yard.h; y++) for (let x = yard.x; x < yard.x + yard.w; x++) cells.push([x, y]);
+      }
       if (everything) {
         for (const key of explored.keys()) {
           const [x, y] = key.split(",").map(Number);
@@ -122,7 +129,8 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
         const props = tilePropsAt(known, x, y, cracked.has(`${x},${y}`));
         const structure = structures.get(`${x},${y}`);
         const mat = mats.get(`${x},${y}`);
-        return props && (structure || mat) ? { ...props, structure, mat } : props;
+        const inside = yard !== null && inYard(yard, x, y);
+        return props && (structure || mat || inside) ? { ...props, structure, mat, yard: inside } : props;
       });
     },
   };

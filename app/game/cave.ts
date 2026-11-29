@@ -10,11 +10,11 @@ import {
 import { angleForDirection, directionForAngle } from "@/app/game/grid";
 import { facingFor, MOVE_STEP_MS, stepBody, TURBO_SPEED } from "@/app/game/body";
 import { cheatOn } from "@/app/game/cheats";
+import { placeBattery } from "@/app/game/miner";
 import { blocksBody, structureAt, terrainAt } from "@/app/game/structures";
 import { blocksOnRoof, buildHouses, roofStrike } from "@/app/game/house";
 import { autoHit, isPunch, punchBlockResting, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
-import { collectMiner } from "@/app/game/miner";
 import { isBreakable } from "@/app/game/blocks";
 import { fire } from "@/app/game/projectile";
 import { findSpawn } from "@/app/game/spawn";
@@ -23,14 +23,15 @@ import type { Team } from "@/app/types/room";
 
 export type MoveResult = "moved" | "punched" | "blocked" | "too-soon" | "unknown-player";
 // "shot": a arma de distância soltou um projétil · "no-ammo": sem munição.
-export type AttackResult = "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "no-weapon" | "too-soon" | "unknown-player";
+// "battery": a bateria foi encaixada na mineradora · "battery-failed": não deu (aviso na tela).
+export type AttackResult = "battery" | "battery-failed" | "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "no-weapon" | "too-soon" | "unknown-player";
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
-  const cave: Cave = { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), houses: [] };
+  const cave: Cave = { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), houses: [], notices: [] };
   buildHouses(cave);
-  // O relógio da mineradora começa no primeiro passo de alguém (since 0 = agora).
-  if (map.miner) cave.miner = { position: { ...map.miner }, since: 0 };
+  // A mineradora nasce desligada: só produz com a bateria encaixada.
+  if (map.miner) cave.miner = { position: { ...map.miner }, battery: null, stored: 0, nextAt: 0, lastTick: 0, inside: new Map() };
   return cave;
 }
 
@@ -135,8 +136,6 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
     player.steps += 1;
   }
 
-  collectMiner(cave, player, now);
-
   if (push && player.floor === 0 && isBreakable(terrainAt(cave, push.cell.x, push.cell.y)) && structureAt(cave, push.cell.x, push.cell.y)?.team !== player.team) {
     player.facing = push.direction;
     const hit = autoHit(cave, player, push.cell, now);
@@ -160,6 +159,14 @@ export function attack(cave: Cave, id: string, now: number, angle?: number): Att
   player.aimAngle = angle ?? angleForDirection(player.facing);
   player.facing = directionForAngle(player.aimAngle);
   player.lookAngle = player.aimAngle;
+  // Bateria na mão: encaixa na mineradora (e some do inventário) se estiver perto do encaixe.
+  if (slot.weapon.battery) {
+    player.lastPunchAt = now;
+    if (placeBattery(cave, player, now) !== "placed") return "battery-failed";
+    player.slots[player.selectedSlot] = null;
+    player.selectedSlot = 0;
+    return "battery";
+  }
   // No telhado: nada de C4, e o golpe só acerta jogadores (não quebra blocos).
   if (player.floor === 1 && (slot.weapon.plantable || !isRanged(slot.weapon))) {
     if (slot.weapon.plantable) return "no-weapon";

@@ -66,13 +66,22 @@ const arco = () => sprite(S, S, (t) => {
   t.r(14, 6, 1, 3, tom('metal', 1)); t.p(15, 7, tom('metal', 0)); t.p(13, 7, tom('metal', 2));   // ponta
 } });
 
+// bateria: corpo verde com polo de cima, etiqueta e raio amarelo (é o item que liga a mineradora)
+const bateria = () => sprite(S, S, (t) => {
+  t.r(3, 4, 10, 11, base('verde'));
+  t.r(6, 2, 4, 2, base('metal'));                     // polo
+  t.r(3, 4, 10, 2, tom('verde', 0));
+  t.r(3, 12, 10, 3, tom('verde', 2));
+  t.r(4, 7, 8, 4, base('tecidoBranco'));              // etiqueta
+}, { depois: (t) => { t.poli([[8, 7], [6, 9], [8, 9], [7, 11], [10, 8], [8, 8]], '#ffc43a'); } });
+
 const coracao = () => sprite(S, S, (t) => {
   t.e(5, 6, 3.6, 3.4, base('vermelho')); t.e(11, 6, 3.6, 3.4, base('vermelho'));
   t.poli([[1.6, 7], [14.4, 7], [8, 14]], base('vermelho'));
 }, { depois: (t) => brilho(t, [[4, 4], [3, 5]]) });
 
 export const ITENS = () => ({
-  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(),
+  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), bateria: bateria(),
   bau: bau(), coracao: coracao(), 'pocao-vida': pocao('vermelho'),
 });
 

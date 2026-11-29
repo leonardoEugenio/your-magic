@@ -3,7 +3,7 @@ import { cellKey, type Explored } from "@/app/lib/explored";
 import type { FlagTeam, TileArtProps, TileKind } from "@/app/lib/tile-art";
 import type { CellChar, PlayerView } from "@/app/types/cave";
 
-const TILE_KIND: Partial<Record<CellChar, TileKind>> = { "#": "wall", D: "dark", i: "ore", M: "miner", X: "rock", ".": "floor", r: "floor", b: "floor" };
+const TILE_KIND: Partial<Record<CellChar, TileKind>> = { "#": "wall", D: "dark", i: "ore", M: "miner", S: "scrap", X: "rock", ".": "floor", r: "floor", b: "floor" };
 // Chão da base: a bandeira do time é desenhada por cima (be14).
 const FLAG_TEAM: Partial<Record<CellChar, FlagTeam>> = { r: "vermelho", b: "azul" };
 const isStone = (char: CellChar | undefined) => char === "#" || char === "X" || char === "D" || char === "i";
@@ -35,7 +35,7 @@ export function tilePropsAt(known: Known, x: number, y: number, cracked = false)
   if (!char || !kind) return null;
   const above = known(x, y - 1);
   const below = known(x, y + 1);
-  const stone = kind !== "floor" && kind !== "miner";
+  const stone = kind !== "floor" && kind !== "miner" && kind !== "scrap";
   return {
     kind,
     x,

@@ -1,5 +1,6 @@
 import { punchValues } from "@/app/lib/weapon-schema";
 import type { CheatId } from "@/app/types/cheats";
+import type { NoticeCode } from "@/app/types/notice";
 import type { Team } from "@/app/types/room";
 import type { Structure, VisibleStructure } from "@/app/types/structure";
 import type { SlotView, Weapon, WeaponSlot, WeaponType } from "@/app/types/weapon";
@@ -25,10 +26,10 @@ export const ZONE_COLUMNS = 50;
 export const MAX_HEALTH = 100;
 
 // Um caractere por célula: "#" parede roxa · "D" bloco escuro · "i" minério
-// industrial · "M" mineradora · "m" mina terrestre (a view mostra como "D") ·
+// industrial · "M" mineradora (2 × 2) · "S" sucata do ferro-velho (não quebra) · "m" mina terrestre (a view mostra como "D") ·
 // "." caminho · "X" rocha da borda · "r" bandeira vermelha · "b" bandeira
 // azul · " " escondida (só na view).
-export type CellChar = "#" | "D" | "i" | "M" | "m" | "." | "X" | "r" | "b";
+export type CellChar = "#" | "D" | "i" | "M" | "m" | "S" | "." | "X" | "r" | "b";
 export type ViewChar = CellChar | " ";
 
 export const DIRECTIONS = ["up", "down", "left", "right"] as const;
@@ -50,12 +51,36 @@ export type CaveMap = {
   height: number;
   cells: CellChar[];
   flags: Record<Team, Position>;
-  // Onde está a mineradora da terra de ninguém (be19); ausente = sem mineradora.
+  // Canto de cima e da esquerda da mineradora de 2 × 2 (be19); ausente = sem mineradora.
   miner?: Position;
+  // Área aberta de 12 × 12 em volta dela e os postes de luz que a iluminam.
+  yard?: Yard;
+  lamps?: Position[];
 };
 
-// A mineradora (be19) junta 1 de material industrial a cada intervalo desde `since`.
-export type Miner = { position: Position; since: number };
+// Retângulo de células do mapa: x, y é o canto de cima e da esquerda.
+export type Yard = { x: number; y: number; w: number; h: number };
+
+// A bateria encaixada na mineradora: de que time e de quem, e quando acaba.
+export type MinerBattery = { team: Team; ownerId: string; endsAt: number };
+
+// Mineradora (be19). Só produz com bateria: 1 minério industrial a cada 5 s,
+// guardado até MINER_CAPACITY e entregue a quem estiver na área (app/game/miner.ts).
+export type Miner = {
+  position: Position;
+  battery: MinerBattery | null;
+  stored: number;
+  nextAt: number;
+  lastTick: number;
+  // Quem está na área e desde quando (para decidir quem recebe).
+  inside: Map<string, number>;
+};
+
+// O que a tela recebe da mineradora (só quando alguma célula da área está à vista).
+export type MinerView = { x: number; y: number; area: Yard; on: boolean; remainingMs: number };
+
+// Aviso para um jogador ou para um time inteiro.
+export type Notice = { code: NoticeCode; team?: Team; playerId?: string };
 
 export type CavePlayer = {
   id: string;
@@ -156,6 +181,8 @@ export type Cave = {
   houses: House[];
   // Mineradora da terra de ninguém (be19), se o mapa tiver uma.
   miner?: Miner;
+  // Avisos esperando para serem enviados (o servidor esvazia a fila a cada envio).
+  notices: Notice[];
 };
 
 // Casa (fase B): quadrado de `size` células com canto em (x, y), paredes na
@@ -202,6 +229,8 @@ export type PlayerView = {
   // Visão em linha reta no mapa inteiro: espaços permanecem ocultos, sem
   // revelar células atrás de paredes. `rows` continua sendo a janela da tela.
   sightRows?: string[];
+  // Mineradora à vista (ou sempre, no cheat "ver tudo").
+  miner?: MinerView;
   // Cheats de teste ligados (a tela mostra o menu e ajusta o que depende deles).
   cheats?: CheatId[];
   // "Ver tudo" ligado: a tela mostra o mapa inteiro, sem sombra nem telhado.

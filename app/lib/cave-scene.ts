@@ -1,6 +1,8 @@
 import { type ActorFrame, createActors } from "@/app/lib/actor-scene";
 import type { Explored } from "@/app/lib/explored";
 import { createFlags } from "@/app/lib/flag-scene";
+import { createLamps } from "@/app/lib/lamp-scene";
+import { createMiner } from "@/app/lib/miner-scene";
 import { createFrames } from "@/app/lib/pixi-textures";
 import { createRoofs } from "@/app/lib/roof-scene";
 import { createLightPixels, LIGHT_HEIGHT, LIGHT_WIDTH, writeLightAlphas } from "@/app/lib/light-map";
@@ -32,9 +34,14 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   stage.addChild(world);
   const frames = createFrames(PIXI);
   const flags = createFlags(PIXI, flagLayer, frames);
+  const minerLayer = new PIXI.Container();
+  const lampLayer = new PIXI.Container();
+  flagLayer.addChild(minerLayer);
+  const miner = createMiner(PIXI, minerLayer, frames);
   const roofLayer = new PIXI.Container();
   const actorLayer = new PIXI.Container();
-  overlay.addChild(roofLayer, actorLayer);
+  overlay.addChild(lampLayer, roofLayer, actorLayer);
+  const lamps = createLamps(PIXI, lampLayer);
   const roofs = createRoofs(PIXI, roofLayer, frames);
   const actors = createActors(PIXI, actorLayer, frames);
 
@@ -86,7 +93,10 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
       if (painted && input.view === painted.view && input.shadow === painted.shadow) return;
       if (input.view !== painted?.view) {
         for (const key of chunks.sync(input.view, input.explored, painted === null)) sources.get(key)?.update();
-        flags.sync(input.view, knowledge(input.view, input.explored).known);
+        const { known } = knowledge(input.view, input.explored);
+        flags.sync(input.view, known);
+        miner.sync(input.view.miner, performance.now());
+        lamps.sync(input.view, known);
         roofs.sync(input.view);
         actors.sync(input.view, performance.now());
       }
@@ -97,7 +107,9 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
     // A cada quadro: animações (bandeira, bonecos). Devolve true se algo mudou na tela.
     update(now: number, frame: ActorFrame): boolean {
       const flagMoved = flags.update(now);
-      return actors.update(now, frame) || flagMoved;
+      const minerMoved = miner.update(now);
+      const lampsMoved = lamps.update(now);
+      return actors.update(now, frame) || flagMoved || minerMoved || lampsMoved;
     },
     // Câmera: `cell` px por célula; o canto da janela em (frameLeft, frameTop).
     place(cameraX: number, cameraY: number, cell: number, frameLeft: number, frameTop: number, resolution: number) {

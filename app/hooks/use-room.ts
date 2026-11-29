@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createSelfMotion, predictStep, reconcile, speedOf, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
+import { useNotice } from "@/app/hooks/use-notice";
 import { startPinging } from "@/app/lib/net-stats";
 import { createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
 import { withLastSight, type ClientMessage, type ServerMessage } from "@/app/lib/room-messages";
@@ -41,6 +42,7 @@ export function useRoom() {
   // Arma revelada no cartão; `id` muda a cada revelação (reinicia o tremor e o tempo).
   const [revealed, setRevealed] = useState<{ id: number; slot: SlotView } | null>(null);
   // Erro da API da IA para o toast; `id` muda a cada erro (reinicia o tempo).
+  const { notice, showNotice, dismissNotice } = useNotice();
   const [apiError, setApiError] = useState<{ id: number; text: string } | null>(null);
 
   useEffect(() => {
@@ -58,6 +60,7 @@ export function useRoom() {
         if (detail) setApiError((previous) => ({ id: (previous?.id ?? 0) + 1, text: detail }));
         return;
       }
+      if (message.type === "notice") return showNotice(message.code);
       if (message.type === "error") return setError(message.message);
       setError(null);
       if (message.type === "joined") setPlayer(message.player);
@@ -77,7 +80,7 @@ export function useRoom() {
       if (message.type === "room") setRoom(message.room);
     };
     return () => (stopPinging(), socket.close());
-  }, [selfMotion]);
+  }, [selfMotion, showNotice]);
 
   const send = useCallback((message: ClientMessage) => {
     socketRef.current?.send(JSON.stringify(message));
@@ -162,17 +165,7 @@ export function useRoom() {
     forgeError,
     revealed,
     dismissReveal,
-    apiError,
-    dismissApiError,
-    join,
-    chooseTeam,
-    move,
-    attack,
-    selectSlot,
-    cycleSlot,
-    reload,
-    buyItem,
-    detonate,
-    forgeWeapon,
+    apiError, dismissApiError, notice, dismissNotice,
+    join, chooseTeam, move, attack, selectSlot, cycleSlot, reload, buyItem, detonate, forgeWeapon,
   };
 }

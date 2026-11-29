@@ -36,6 +36,17 @@ function sendViews(sockets: Map<string, WebSocket>, cave: CaveSession, lastSight
     send(socket, { type: "view", view: omitUnchangedSight(view, lastSight.get(id)) });
     if (view.sightRows) lastSight.set(id, view.sightRows);
   }
+  flushNotices(sockets, cave);
+}
+
+// Entrega os avisos da mineradora e da bateria: a um jogador ou ao time todo.
+function flushNotices(sockets: Map<string, WebSocket>, cave: CaveSession) {
+  for (const { code, team, playerId } of cave.drainNotices()) {
+    for (const id of cave.playerIds()) {
+      const target = sockets.get(id);
+      if (target && (id === playerId || (team !== undefined && cave.teamOf(id) === team))) send(target, { type: "notice", code });
+    }
+  }
 }
 
 function sendError(socket: WebSocket, result: Extract<RoomResult<unknown>, { ok: false }>) {
@@ -109,6 +120,9 @@ export function attachRoomSocket(
         if (result === "bought") sendViews(sockets, cave, lastSight);
         if (result === "no-matter") {
           send(socket, { type: "error", code: "MATERIA_INSUFICIENTE", message: SHOP_ERROR_MESSAGES.MATERIA_INSUFICIENTE });
+        }
+        if (result === "no-industrial") {
+          send(socket, { type: "error", code: "INDUSTRIAL_INSUFICIENTE", message: SHOP_ERROR_MESSAGES.INDUSTRIAL_INSUFICIENTE });
         }
         if (result === "no-slot") {
           send(socket, { type: "error", code: "SEM_ESPACO", message: SHOP_ERROR_MESSAGES.SEM_ESPACO });

@@ -1,4 +1,5 @@
 import { zoneAt } from "@/app/game/blocks";
+import { isLamp, lampColor } from "@/app/game/scrap-yard";
 import { cellHash } from "@/app/lib/cave-art";
 import { buildingSheet, drawFrame, SHEETS, spritesReady, type Sheet } from "@/app/lib/sprites";
 import type { TileArtProps, TileKind } from "@/app/lib/tile-art";
@@ -37,6 +38,22 @@ function paintFloor(ctx: CanvasRenderingContext2D, props: TileArtProps, left: nu
   if (plain && cellHash(x, y, 31) % 100 < DECOR_PERCENT) drawFrame(ctx, SHEETS.tiles, DECOR[cellHash(x, y, 32) % DECOR.length], left, top);
 }
 
+// Ferro-velho da mineradora: chão de sucata com enfeites; "S" é um obstáculo
+// (poste de luz ou monte de sucata) e "M" fica sob a mineradora (desenhada à parte).
+const SCRAP_DECOR_PERCENT = 30;
+
+function paintScrapFloor(ctx: CanvasRenderingContext2D, props: TileArtProps, left: number, top: number) {
+  const { x, y, shadow, kind } = props;
+  if (shadow) drawFrame(ctx, SHEETS.tiles, "chao-sombra", left, top);
+  else drawFrame(ctx, SHEETS.sucata, `sucata-chao-${cellHash(x, y, 7) % 4}`, left, top);
+  if (kind === "scrap") {
+    const lamp = isLamp(x, y);
+    drawFrame(ctx, SHEETS.sucata, lamp ? `sucata-lampada-${lampColor(x, y)}` : `sucata-obs-${cellHash(x, y, 9) % 4}`, left, top);
+  } else if (kind === "floor" && !shadow && cellHash(x, y, 33) % 100 < SCRAP_DECOR_PERCENT) {
+    drawFrame(ctx, SHEETS.sucata, `sucata-deco-${cellHash(x, y, 34) % 6}`, left, top);
+  }
+}
+
 // Minério na zona do meio fica sobre a pedra escura; nas outras, sobre a parede.
 function stonePrefix(kind: TileKind, x: number): string {
   if (kind !== "ore") return STONE_PREFIX[kind] ?? "parede";
@@ -57,11 +74,11 @@ function paintStone(ctx: CanvasRenderingContext2D, props: TileArtProps, left: nu
 export function paintTileSprites(ctx: CanvasRenderingContext2D, props: TileArtProps, left: number, top: number): boolean {
   if (!spritesReady()) return false;
   ctx.imageSmoothingEnabled = false;
-  if (props.kind === "floor") paintFloor(ctx, props, left, top);
-  else if (props.kind === "miner") drawFrame(ctx, SHEETS.tiles, "minerador", left, top);
+  const { kind, yard, flag, mat, structure } = props;
+  if (kind === "scrap" || kind === "miner" || (kind === "floor" && yard && !flag && !mat && !structure)) paintScrapFloor(ctx, props, left, top);
+  else if (kind === "floor") paintFloor(ctx, props, left, top);
   else paintStone(ctx, props, left, top);
 
-  const { mat, structure } = props;
   if (mat && props.kind === "floor") drawFrame(ctx, buildingSheet(mat), "tapete", left, top);
   if (structure) {
     const [whole, cracked]: [string, string] = STRUCTURE_FRAME[structure.type];

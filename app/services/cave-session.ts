@@ -13,7 +13,8 @@ import { attack, createCave, cycleSlot, look, move, removePlayer, selectSlot, sp
 import { generateMap } from "@/app/game/map";
 import { buildView } from "@/app/game/vision";
 import type { BuyResult, ShopItemId } from "@/app/types/shop";
-import type { Cave, PlayerView } from "@/app/types/cave";
+import type { Cave, Notice, PlayerView } from "@/app/types/cave";
+import { stepMiner } from "@/app/game/miner";
 import type { Team } from "@/app/types/room";
 
 export type CaveSessionOptions = {
@@ -59,6 +60,9 @@ export type CaveSession = {
   dismantle(playerId: string, x: number, y: number): DismantleResult;
   viewFor(playerId: string): PlayerView | undefined;
   playerIds(): string[];
+  teamOf(playerId: string): Team | undefined;
+  // Avisos que esperam para ser enviados (a fila fica vazia depois).
+  drainNotices(): Notice[];
 };
 
 function seedFromEnvironment(): number | undefined {
@@ -102,7 +106,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     attack(playerId, angle) {
       const result = attack(cave, playerId, now(), angle);
       // be17: plantar o C4 também muda o que os outros veem (o C4 aparece).
-      return result === "broke" || result === "cracked" || result === "swung" || result === "shot" || result === "planted";
+      return ["broke", "cracked", "swung", "shot", "planted", "battery", "battery-failed"].includes(result);
     },
 
     reload(playerId) {
@@ -113,7 +117,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       const moved = stepProjectiles(cave, now());
       const cleared = clearOldExplosions(cave, now());
       const reloaded = stepAutoReloads(cave, now());
-      return moved || cleared || reloaded;
+      const mined = stepMiner(cave, now());
+      return moved || cleared || reloaded || mined;
     },
 
     // Devolve true se a seleção mudou.
@@ -180,6 +185,14 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     viewFor(playerId) {
       return cave.players.has(playerId) ? buildView(cave, playerId) : undefined;
+    },
+
+    teamOf(playerId) {
+      return cave.players.get(playerId)?.team;
+    },
+
+    drainNotices() {
+      return cave.notices.splice(0);
     },
 
     playerIds() {

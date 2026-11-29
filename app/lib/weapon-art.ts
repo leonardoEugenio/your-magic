@@ -22,7 +22,9 @@ const PISTOLA: WeaponArt = { frame: "pistola", baseAngle: 0, grip: { x: 5, y: 9 
 const ARCO: WeaponArt = { frame: "arco", baseAngle: 0, grip: { x: 11, y: 8 }, motion: "recoil" };
 const BOMBA: WeaponArt = { frame: "bomba", baseAngle: 0, grip: { x: 8, y: 9 }, motion: "toss" };
 
-const BY_NAME: Record<string, WeaponArt> = { Espada: ESPADA, Picareta: PICARETA, Pistola: PISTOLA, Arco: ARCO, C4: BOMBA };
+const BATERIA: WeaponArt = { frame: "bateria", baseAngle: 0, grip: { x: 8, y: 9 }, motion: "toss" };
+
+const BY_NAME: Record<string, WeaponArt> = { Bateria: BATERIA, Espada: ESPADA, Picareta: PICARETA, Pistola: PISTOLA, Arco: ARCO, C4: BOMBA };
 // Armas criadas pela IA: o desenho vem do tipo.
 const BY_TYPE: Record<WeaponType, WeaponArt> = { corpo_a_corpo: ESPADA, projetil: ARCO, explosiva: BOMBA, raio: PISTOLA, area: BOMBA };
 

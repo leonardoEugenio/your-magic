@@ -120,7 +120,7 @@
     "y": 0.5
    }
   },
-  "bau": {
+  "bateria": {
    "frame": {
     "x": 85,
     "y": 0,
@@ -144,7 +144,7 @@
     "y": 0.5
    }
   },
-  "coracao": {
+  "bau": {
    "frame": {
     "x": 102,
     "y": 0,
@@ -168,10 +168,34 @@
     "y": 0.5
    }
   },
-  "pocao-vida": {
+  "coracao": {
    "frame": {
     "x": 119,
     "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "pocao-vida": {
+   "frame": {
+    "x": 0,
+    "y": 17,
     "w": 16,
     "h": 16
    },
@@ -200,7 +224,7 @@
   "format": "RGBA8888",
   "size": {
    "w": 135,
-   "h": 16
+   "h": 33
   },
   "scale": "1"
  }

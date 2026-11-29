@@ -1,7 +1,8 @@
 import { isBreakable, zoneAt } from "@/app/game/blocks";
 import { mulberry32, randomInt } from "@/app/lib/random";
 import { MAP_HEIGHT, MAP_WIDTH } from "@/app/types/cave";
-import type { CaveMap, CellChar, Position } from "@/app/types/cave";
+import type { CaveMap, CellChar, Position, Yard } from "@/app/types/cave";
+import { inYard, layoutYard, MINER_SIZE, YARD_MARGIN, yardAround } from "@/app/game/scrap-yard";
 import { TEAMS } from "@/app/types/room";
 import type { Team } from "@/app/types/room";
 
@@ -11,11 +12,12 @@ export const POCKET_CELLS = { perto: { min: 8, max: 16 }, longe: { min: 2, max: 
 export const NEAR_FLAG_DISTANCE = 20;
 // Fração das paredes de cada zona que vira minério industrial (be19).
 export const ORE_RATIO = { base: 0.005, meio: 0.02 };
-// A mineradora fica nestas colunas (a 10+ células das bases), protegida por
-// MINE_COUNT minas a até MINE_RADIUS células dela (be19).
+// A mineradora (canto de cima e da esquerda) fica nestas colunas, longe das
+// bases, protegida por MINE_COUNT minas na faixa de MINE_RADIUS células em
+// volta da área aberta dela (be19).
 export const MINER_COLUMNS = { min: 61, max: 98 };
 export const MINE_COUNT = 4;
-export const MINE_RADIUS = 3;
+export const MINE_RADIUS = 2;
 // Fração do mapa que deve virar bolsão (o spec aceita de 3% a 7%).
 const POCKET_TARGET_RATIO = 0.05;
 const MAX_POCKET_ATTEMPTS = 20000;
@@ -153,35 +155,51 @@ function scatterOre(map: CaveMap, random: () => number) {
   });
 }
 
-// Blocos escuros a até MINE_RADIUS células (em x e em y) do centro, sem o centro.
-function darkBlocksAround(map: CaveMap, center: Position): Position[] {
+// Blocos escuros numa faixa de MINE_RADIUS células em volta da área (fora dela).
+function darkBlocksAround(map: CaveMap, area: Yard): Position[] {
   const cells: Position[] = [];
-  for (let dy = -MINE_RADIUS; dy <= MINE_RADIUS; dy++) {
-    for (let dx = -MINE_RADIUS; dx <= MINE_RADIUS; dx++) {
-      const cell = { x: center.x + dx, y: center.y + dy };
-      if (map.cells[cellIndex(map, cell.x, cell.y)] === "D") cells.push(cell);
+  for (let y = area.y - MINE_RADIUS; y < area.y + area.h + MINE_RADIUS; y++) {
+    for (let x = area.x - MINE_RADIUS; x < area.x + area.w + MINE_RADIUS; x++) {
+      if (!inYard(area, x, y) && map.cells[cellIndex(map, x, y)] === "D") cells.push({ x, y });
     }
   }
   return cells;
 }
 
-// A mineradora ocupa um bloco escuro colado num bolsão (que tem 2 células ou
-// mais), então sempre há caminho vizinho a ela sem mexer no tamanho dos
-// bolsões. As minas vão no lugar de blocos escuros em volta dela.
+// Alguma célula da área já é caminho? (então ela fica ligada aos bolsões)
+function touchesPath(map: CaveMap, area: Yard): boolean {
+  for (let y = area.y; y < area.y + area.h; y++) {
+    for (let x = area.x; x < area.x + area.w; x++) if (map.cells[cellIndex(map, x, y)] === ".") return true;
+  }
+  return false;
+}
+
+// A mineradora (2 × 2) fica no meio do mapa, no centro de uma área aberta de
+// 12 × 12: 5 células livres de cada lado, sem bloco nem minério, com obstáculos
+// de sucata e postes de luz (scrap-yard.ts). A área encosta num bolsão, então
+// dá para chegar nela. As minas vão no lugar de blocos escuros em volta dela.
 function placeMiner(map: CaveMap, random: () => number) {
   const candidates: Position[] = [];
-  forEachInterior(map, (x, y) => {
-    const touchesPath = NEIGHBORS.some((step) => map.cells[cellIndex(map, x + step.x, y + step.y)] === ".");
-    const inColumns = x >= MINER_COLUMNS.min && x <= MINER_COLUMNS.max;
-    if (inColumns && touchesPath && map.cells[cellIndex(map, x, y)] === "D" && darkBlocksAround(map, { x, y }).length > MINE_COUNT) {
-      candidates.push({ x, y });
+  for (let y = 1 + YARD_MARGIN; y + MINER_SIZE - 1 + YARD_MARGIN <= map.height - 2; y++) {
+    for (let x = Math.max(MINER_COLUMNS.min, 1 + YARD_MARGIN); x <= MINER_COLUMNS.max && x + MINER_SIZE - 1 + YARD_MARGIN <= map.width - 2; x++) {
+      if (touchesPath(map, yardAround({ x, y }))) candidates.push({ x, y });
     }
-  });
-  const miner = candidates[randomInt(random, 0, candidates.length - 1)];
-  const spots = darkBlocksAround(map, miner).filter((cell) => cell.x !== miner.x || cell.y !== miner.y);
-  map.cells[cellIndex(map, miner.x, miner.y)] = "M";
+  }
+  const miner = candidates.length > 0 ? candidates[randomInt(random, 0, candidates.length - 1)] : { x: Math.floor(map.width / 2), y: Math.floor(map.height / 2) };
+  const yard = yardAround(miner);
+  for (let y = yard.y; y < yard.y + yard.h; y++) {
+    for (let x = yard.x; x < yard.x + yard.w; x++) map.cells[cellIndex(map, x, y)] = ".";
+  }
+  const { obstacles, lamps } = layoutYard(yard, miner, random);
+  for (const cell of obstacles) map.cells[cellIndex(map, cell.x, cell.y)] = "S";
+  for (let dy = 0; dy < MINER_SIZE; dy++) {
+    for (let dx = 0; dx < MINER_SIZE; dx++) map.cells[cellIndex(map, miner.x + dx, miner.y + dy)] = "M";
+  }
   map.miner = miner;
-  for (let mine = 0; mine < MINE_COUNT; mine++) {
+  map.yard = yard;
+  map.lamps = lamps;
+  const spots = darkBlocksAround(map, yard);
+  for (let mine = 0; mine < MINE_COUNT && spots.length > 0; mine++) {
     const [spot] = spots.splice(randomInt(random, 0, spots.length - 1), 1);
     map.cells[cellIndex(map, spot.x, spot.y)] = "m";
   }

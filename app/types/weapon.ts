@@ -45,6 +45,10 @@ export type Weapon = WeaponSpec & {
   dashWidth?: number;
   digArea?: { width: number; depth: number };
   matterCap?: number;
+  // Preço em material industrial (a bateria) e "é a bateria": Espaço perto da
+  // mineradora a encaixa, e ela some do inventário.
+  industrialPrice?: number;
+  battery?: boolean;
 };
 
 // Um espaço ocupado da barra. Fica pronta quando `progress` chega a `weapon.price`.

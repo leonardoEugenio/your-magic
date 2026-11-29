@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { SLOT_COUNT, type PlayerView } from "@/app/types/cave";
 import { CHEAT_IDS } from "@/app/types/cheats";
+import type { NoticeCode } from "@/app/types/notice";
 import { SHOP_ITEM_IDS } from "@/app/types/shop";
 import { BUILDABLE_TYPES } from "@/app/types/structure";
 import type { BuildResult } from "@/app/game/structures";
@@ -64,10 +65,11 @@ export const AMMO_ERROR_MESSAGES: Record<AmmoErrorCode, string> = {
 };
 
 // Compra na loja recusada: saldo menor que o preço ou barra cheia.
-export type ShopErrorCode = "MATERIA_INSUFICIENTE" | "SEM_ESPACO";
+export type ShopErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "SEM_ESPACO";
 
 export const SHOP_ERROR_MESSAGES: Record<ShopErrorCode, string> = {
   MATERIA_INSUFICIENTE: "Matéria insuficiente para comprar",
+  INDUSTRIAL_INSUFICIENTE: "Material industrial insuficiente para comprar",
   SEM_ESPACO: FORGE_ERROR_MESSAGES.SEM_ESPACO,
 };
 
@@ -96,6 +98,8 @@ export type ServerMessage =
   | { type: "room"; room: RoomSnapshot }
   | { type: "view"; view: PlayerView }
   | { type: "pong"; t: number }
+  // Aviso da mineradora e da bateria (o texto e o som ficam na tela).
+  | { type: "notice"; code: NoticeCode }
   | { type: "forgeResult"; slot: number; status: SlotStatus }
   // `detail`: erro da API da IA (só em FORJA_FALHOU), mostrado num toast.
   | { type: "error"; code: ServerErrorCode; message: string; detail?: string };

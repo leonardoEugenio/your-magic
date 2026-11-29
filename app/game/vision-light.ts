@@ -1,6 +1,7 @@
 import type { Cave, Position } from "@/app/types/cave";
 
 const LIGHT_TRAIL = 3;
+const LAMP_REACH = 3;
 const keyOf = ({ x, y }: Position): string => `${x},${y}`;
 
 function lightSquare(lit: Map<string, Position>, center: Position, reach: number): void {
@@ -27,5 +28,7 @@ export function litCells(cave: Cave): Map<string, Position> {
     }
   }
   for (const { position, radius } of cave.explosions) lightSquare(lit, position, radius + 1);
+  // Os postes de luz do ferro-velho da mineradora acendem em volta deles, sempre.
+  for (const lamp of cave.map.lamps ?? []) lightSquare(lit, lamp, LAMP_REACH);
   return lit;
 }
