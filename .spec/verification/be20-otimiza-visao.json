@@ -1,11 +1,11 @@
 {
   "feature": "be20-otimiza-visao",
-  "timestamp": "2026-11-29T00:52:18.840Z",
-  "gitRev": "18ae5aa",
+  "timestamp": "2026-11-29T01:00:20.115Z",
+  "gitRev": "ce65fc2",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 457,
+  "testsParsed": 385,
   "results": {
     "AC-227": {
       "status": "pass",

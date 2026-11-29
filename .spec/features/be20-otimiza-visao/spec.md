@@ -117,9 +117,9 @@ desenhar, para que a tela não engasgue a cada atualização.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-131 | A visão de um jogador só depende da célula dele e das células do mapa; guardar o resultado até uma das duas mudar não altera nada do jogo | aberta | — |
-| ASM-132 | Fora do mapa a sombra fica totalmente escura, como já era na faixa em volta da janela | aberta | — |
-| ASM-133 | Os tempos dos critérios de aceite são medidos na máquina de desenvolvimento, com folga para não oscilar | aberta | — |
+| ASM-131 | A visão de um jogador só depende da célula dele e das células do mapa; guardar o resultado até uma das duas mudar não altera nada do jogo | confirmada | AC-227 (mesmo resultado do cálculo antigo) e AC-230 (parede quebrada invalida) passam |
+| ASM-132 | Fora do mapa a sombra fica totalmente escura, como já era na faixa em volta da janela | confirmada | Implementado na T-089: quatro faixas opacas em volta do mapa |
+| ASM-133 | Os tempos dos critérios de aceite são medidos na máquina de desenvolvimento, com folga para não oscilar | confirmada | Medido: view sem andar 0,27 ms · com recálculo 2,1 ms · sombra 1,7 ms |
 
 ## Perguntas em aberto
 
