@@ -116,7 +116,7 @@ que ele seja bonito e mostre o caminho que cortou.
 
 - **Dado** a folha `public/sprites/efeitos/raio-dash.png` + `.json`, gerada pela skill pixel-art, e um boneco que começou um dash
 - **Quando** a tela recebe o dash novo (o contador de dashes muda, com o ponto de partida e a direção na view)
-- **Então** aparece um raio de 1 célula de altura do ponto de partida até onde o boneco está, na direção do dash (inclusive na diagonal), que nasce afilado do boneco e afina também no começo do dash, com o corpo semitransparente, ondulando (a onda corre pelo raio enquanto ele dura), um relâmpago em zigue-zague em cada célula do caminho, um semicírculo de energia em volta do boneco que liga com a cauda (também com relâmpago tremendo, e que some junto com a cauda), pelo menos 8 faíscas e um estouro no começo do dash, tudo em pixel art, e tudo some em cerca de 300 ms
+- **Então** aparece um raio reto, liso e opaco, de 1 célula de altura, do ponto de partida até onde o boneco está, na direção do dash (inclusive na diagonal), com um relâmpago em zigue-zague em cada célula do caminho, um semicírculo de energia em volta do boneco que liga com a cauda (também com relâmpago tremendo, e que some junto com a cauda), pelo menos 8 faíscas e um estouro no começo do dash, tudo em pixel art, e tudo some em cerca de 300 ms
 
 ### US-078 — O próprio tiro não some na sombra
 
@@ -178,7 +178,7 @@ levo dano, para perceber na hora que fui atingido.
 | ASM-147 | O som de acerto é só para quem atirou, só para projéteis, feito com Web Audio como os sons de aviso (sem arquivo de áudio). | aberta | — |
 | ASM-148 | O tremor e os cantos vermelhos valem para qualquer perda de vida (tiro, dash, C4, mina), inclusive o golpe que mata, e duram ~400 ms, o mesmo tremor da explosão. | aberta | — |
 | ASM-149 | A arte do tiro e do dash é PNG em pixel art desenhado na camada HTML que já existe (imagem pixelada), não no PixiJS. | aberta | — |
-| ASM-151 | "Mais imponente" (pedido depois dos prints) = raio de 1 célula de altura com halo, um relâmpago por célula do caminho e faíscas maiores, tudo em 300 ms. Depois: a ponta no boneco virou um cone afilado (sem o estouro quadrado), o corpo ficou 70% opaco e o raio ondula pedaço a pedaço. | aberta | — |
+| ASM-151 | "Mais imponente" (pedido depois dos prints) = raio de 1 célula de altura com halo, um relâmpago por célula do caminho e faíscas maiores, tudo em 300 ms. Depois: sem o estouro quadrado no boneco, com o semicírculo na frente. A cauda ondulando, transparente e com ponta em cone foi testada e o usuário pediu de volta a cauda lisa e opaca (2026-11-29). | confirmada | Usuário aprovou a animação com o semicírculo e a cauda lisa e opaca. |
 | ASM-153 | "Aumente o dash 8 unidades" = distância de 8 células nos mesmos 180 ms (escolha do usuário entre 3 opções). "Diminua na diagonal" = a diagonal cobre a mesma distância da reta: round(8 / √2) = 6 passos. | confirmada | Usuário escolheu "8 células, mesmos 180 ms" em 2026-11-29. |
 | ASM-152 | "O cooldown do Arco dá para uns 600 ms": o intervalo entre tiros vai a 600 ms e a volta automática da flecha também (antes 300 ms), para a flecha não aparecer na barra antes de poder ser usada. | aberta | — |
 | ASM-150 | "Efeito visual" do dash é um campo da arma (`dashEffect`), por enquanto com um só valor (`raio`). | aberta | — |

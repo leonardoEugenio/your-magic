@@ -7,14 +7,13 @@ import type { SpriteState } from "@/app/types/cave";
 const BASE: SpriteState = { username: "robin", team: "vermelho", facing: "right", weapon: "Espada", weaponType: "corpo_a_corpo", steps: 0, punches: 0, forges: 0, health: 100, dashes: 0 };
 
 describe("be22 — o dash parece um raio reto e mágico", () => {
-  it("@spec:AC-255 raio que nasce afilado do boneco, semitransparente e ondulando, com relâmpago por célula, 8+ faíscas e estouro no começo, e some em ~300 ms", () => {
+  it("@spec:AC-255 raio liso e opaco do começo do dash até o boneco, com relâmpago por célula, semicírculo na frente, 8+ faíscas e estouro no começo, e some em ~300 ms", () => {
     jest.useFakeTimers();
     expect(readFileSync("public/sprites/efeitos/raio-dash.png").subarray(1, 4).toString()).toBe("PNG");
     expect(sheet.animations.raio.length).toBeGreaterThanOrEqual(2);
     expect(sheet.animations.faisca.length).toBeGreaterThanOrEqual(2);
     expect(sheet.animations.arco.length).toBeGreaterThanOrEqual(2);
     expect(sheet.animations.estouro.length).toBeGreaterThanOrEqual(2);
-    expect(sheet.animations.ponta.length).toBeGreaterThanOrEqual(2);
     expect(sheet.animations.escudo.length).toBeGreaterThanOrEqual(2);
 
     const { container, rerender } = render(<PlayerSprite sprite={BASE} at={{ x: 3, y: 3 }} />);
@@ -27,18 +26,14 @@ describe("be22 — o dash parece um raio reto e mágico", () => {
     expect(Number(raio.dataset.length)).toBeCloseTo(Math.hypot(3, 3));
     // Aponta para trás, para onde o dash começou.
     expect(raio.style.transform).toContain("rotate(225deg)");
-    const beam = container.querySelector('[data-part="dash-raio-beam"]') as HTMLElement;
-    expect(beam.style.backgroundImage).toContain("/sprites/efeitos/raio-dash.png");
     // 1 célula de altura.
     expect(raio.style.height).toBe("calc(var(--cell) * 1)");
-    // Um pedaço (com relâmpago) por célula do caminho (≈ 4,24 células → 5): a
-    // ponta afilada no boneco, o corpo no meio e a ponta espelhada no fim.
-    const segments = [...container.querySelectorAll<HTMLElement>('[data-part="dash-segment"]')];
-    expect(segments.map((segment) => segment.dataset.piece)).toEqual(["ponta", "raio", "raio", "raio", "ponta-fim"]);
+    // Corpo do raio inteiro, liso, do boneco ao começo do dash, e um relâmpago por célula (≈ 4,24 → 5).
+    const beam = container.querySelector('[data-part="dash-raio-beam"]') as HTMLElement;
+    expect(beam).toHaveClass("dash-raio");
+    expect(beam.style.backgroundImage).toContain("/sprites/efeitos/raio-dash.png");
+    expect(container.querySelectorAll('[data-part="dash-raio-beam"]')).toHaveLength(1);
     expect(container.querySelectorAll('[data-part="dash-arc"]')).toHaveLength(5);
-    // A onda corre: cada pedaço ondula com um atraso diferente.
-    expect(new Set(segments.map((segment) => segment.style.animationDelay)).size).toBe(5);
-    segments.forEach((segment) => expect(segment).toHaveClass("dash-onda"));
     // Semicírculo de 2,6 células em volta do boneco, com o relâmpago da folha.
     const shield = container.querySelector('[data-part="dash-semicircle"]') as HTMLElement;
     expect(shield).toHaveClass("dash-escudo");
@@ -60,9 +55,9 @@ describe("be22 — o dash parece um raio reto e mágico", () => {
     const fadeOf = (cls: string) => css.match(new RegExp(`\\.${cls}\\s*{[^}]*animation:([^;]*)`))?.[1].split(",")[1]?.trim();
     expect(fadeOf("dash-escudo")).toBe(fadeOf("dash-arco"));
     expect(fadeOf("dash-escudo")).toContain("300ms");
-    // Ondulação contínua e corpo semitransparente.
-    expect(css).toMatch(/\.dash-onda\s*{[^}]*animation:\s*dash-onda[^;]*infinite/);
-    expect(css).toMatch(/@keyframes dash-corpo-fade\s*{[^}]*opacity:\s*0\.7/);
+    // Cauda lisa e opaca: o corpo some com o mesmo esmaecimento dos relâmpagos, sem ondular.
+    expect(fadeOf("dash-raio")).toBe(fadeOf("dash-arco"));
+    expect(css).not.toMatch(/dash-onda/);
 
     act(() => {
       jest.advanceTimersByTime(300);
