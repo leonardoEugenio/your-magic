@@ -1,4 +1,5 @@
-import { generateMap } from "@/app/game/map";
+import { generateMap, MINE_RADIUS } from "@/app/game/map";
+import { inYard, MINER_SIZE } from "@/app/game/scrap-yard";
 import type { CaveMap, CellChar, Position } from "@/app/types/cave";
 
 const SEEDS = [1, 42, 2026, 123456789];
@@ -49,6 +50,10 @@ function findPockets(map: CaveMap): Position[][] {
   return pockets;
 }
 
+// O ferro-velho da mineradora (área aberta de 8 × 8 com sucata, scrap-yard.ts)
+// não é bolsão: o bolsão que encosta nele faz parte dele.
+const outsideYard = (map: CaveMap) => (pocket: Position[]) => !pocket.some((cell) => inYard(map.yard!, cell.x, cell.y));
+
 // Proporção de minério entre as paredes (e minério) de cada zona.
 function oreRatios(map: CaveMap) {
   const count = { base: { ore: 0, walls: 0 }, meio: { ore: 0, walls: 0 } };
@@ -85,14 +90,15 @@ describe("be19 — gerador do mapa em zonas", () => {
     const base = walls.filter(({ x }) => isBaseColumn(x));
     const middle = walls.filter(({ x }) => !isBaseColumn(x));
     expect(base.every(({ cell }) => cell === "#" || cell === "i")).toBe(true);
-    expect(middle.every(({ x, cell }) => isMiddleColumn(x) && ["D", "i", "M", "m"].includes(cell))).toBe(true);
+    // No ferro-velho do meio também há sucata ("S").
+    expect(middle.every(({ x, cell }) => isMiddleColumn(x) && ["D", "i", "M", "m", "S"].includes(cell))).toBe(true);
     expect(base.filter(({ cell }) => cell === "#").length).toBeGreaterThan(5000);
     expect(middle.filter(({ cell }) => cell === "D").length).toBeGreaterThan(2500);
   });
 
   it.each(SEEDS)("@spec:AC-213 bolsões a até 20 células de uma bandeira têm 8 a 16 células; os mais longe, 2 a 6 (semente %d)", (seed) => {
     const map = generateMap(seed);
-    const pockets = findPockets(map);
+    const pockets = findPockets(map).filter(outsideYard(map));
     const near = pockets.filter((pocket) => pocket.some((cell) => distanceToFlag(map, cell) <= 20));
     const far = pockets.filter((pocket) => pocket.every((cell) => distanceToFlag(map, cell) > 20));
     expect(near.length + far.length).toBe(pockets.length);
@@ -113,25 +119,30 @@ describe("be19 — gerador do mapa em zonas", () => {
     expect(middle).toBeGreaterThan(base);
   });
 
-  it.each([...SEEDS, ...TWENTY_SEEDS])("@spec:AC-219 há uma única mineradora nas colunas 61 a 98, com caminho vizinho (semente %d)", (seed) => {
+  it.each([...SEEDS, ...TWENTY_SEEDS])("@spec:AC-219 há uma única mineradora (2 × 2) nas colunas 61 a 98, com caminho vizinho (semente %d)", (seed) => {
     const map = generateMap(seed);
-    const miners = findAll(map, "M");
-    expect(miners).toHaveLength(1);
-    const [miner] = miners;
+    const miner = map.miner!;
     expect(miner.x).toBeGreaterThanOrEqual(61);
     expect(miner.x).toBeLessThanOrEqual(98);
-    expect(map.miner).toEqual({ x: miner.x, y: miner.y });
-    const around = [at(map, miner.x, miner.y - 1), at(map, miner.x, miner.y + 1), at(map, miner.x - 1, miner.y), at(map, miner.x + 1, miner.y)];
+    // Ferro-velho (fase B): a mineradora ocupa um quadrado de MINER_SIZE × MINER_SIZE a partir de `map.miner`.
+    const block: Position[] = [];
+    for (let dy = 0; dy < MINER_SIZE; dy++) for (let dx = 0; dx < MINER_SIZE; dx++) block.push({ x: miner.x + dx, y: miner.y + dy });
+    expect(findAll(map, "M").map(({ x, y }) => ({ x, y }))).toEqual(block);
+    const around = [at(map, miner.x, miner.y - 1), at(map, miner.x, miner.y + MINER_SIZE), at(map, miner.x - 1, miner.y), at(map, miner.x + MINER_SIZE, miner.y)];
     expect(around).toContain(".");
   });
 
-  it.each([...SEEDS, ...TWENTY_SEEDS])("@spec:AC-223 são 4 minas, todas a até 3 células da mineradora em x e em y (semente %d)", (seed) => {
+  it.each([...SEEDS, ...TWENTY_SEEDS])("@spec:AC-223 são 4 minas, todas na faixa de MINE_RADIUS células em volta do ferro-velho (semente %d)", (seed) => {
     const map = generateMap(seed);
+    const yard = map.yard!;
     const mines = findAll(map, "m");
     expect(mines).toHaveLength(4);
     for (const mine of mines) {
-      expect(Math.abs(mine.x - map.miner!.x)).toBeLessThanOrEqual(3);
-      expect(Math.abs(mine.y - map.miner!.y)).toBeLessThanOrEqual(3);
+      expect(inYard(yard, mine.x, mine.y)).toBe(false);
+      expect(mine.x).toBeGreaterThanOrEqual(yard.x - MINE_RADIUS);
+      expect(mine.x).toBeLessThan(yard.x + yard.w + MINE_RADIUS);
+      expect(mine.y).toBeGreaterThanOrEqual(yard.y - MINE_RADIUS);
+      expect(mine.y).toBeLessThan(yard.y + yard.h + MINE_RADIUS);
     }
   });
 });

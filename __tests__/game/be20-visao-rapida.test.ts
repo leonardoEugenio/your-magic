@@ -3,7 +3,7 @@ import { hasLineOfSight, visibleMapRows } from "@/app/game/line-of-sight";
 import { buildView } from "@/app/game/vision";
 import type { Cave, CellChar, Position } from "@/app/types/cave";
 import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
-import { makeCave, makePlayer, setCell } from "@/__tests__/helpers/vision-cave";
+import { makeCave, makePlayer, setCell } from "@/test-utils/vision-cave";
 
 const WIDTH = 160;
 const HEIGHT = 60;

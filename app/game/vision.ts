@@ -125,8 +125,8 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     if (other.id === playerId) continue;
     const x = other.position.x - originX;
     const y = other.position.y - originY;
-    if (!reveal && (x < 0 || y < 0 || x >= VIEW_WIDTH || y >= VIEW_HEIGHT)) continue;
-    const cellVisible = me.floor === 1 ? rows[y]?.[x] !== HIDDEN : (sightRows[other.position.y]?.[other.position.x] ?? HIDDEN) !== HIDDEN;
+    // Visão sem limite de janela (be17, AC-208): vale o que se enxerga em linha reta.
+    const cellVisible = me.floor === 1 ? seenFromRoof(me.position, other.position) : (sightRows[other.position.y]?.[other.position.x] ?? HIDDEN) !== HIDDEN;
     if (!reveal && !seesPlayer(cave, me, other, cellVisible)) continue;
     players.push({ ...spriteOf(other), x, y, at: { ...other.exact }, floor: other.floor });
   }

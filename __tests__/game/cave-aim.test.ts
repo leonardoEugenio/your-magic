@@ -1,11 +1,12 @@
-import { attack, look, move, spawnPlayer } from "@/app/game/cave";
+import { attack, look, spawnPlayer } from "@/app/game/cave";
 import { buildView } from "@/app/game/vision";
-import { getCell, setCell, setup } from "@/test-utils/cave-fixture";
+import { AUTO_HIT_COOLDOWN_FACTOR, PUNCH_BLOCK_COOLDOWN_MS } from "@/app/game/melee";
+import { getCell, place, setCell, setup, step } from "@/test-utils/cave-fixture";
 
 // O vermelho do fixture nasce na base (4,4); a célula (2,1) acima de (2,2) é parede.
 function atWallAbove() {
   const { cave, p1 } = setup();
-  p1.position = { x: 2, y: 2 };
+  place(p1, 2, 2);
   setCell(cave.map, 2, 1, "#");
   return { cave, p1 };
 }
@@ -19,8 +20,9 @@ describe("mira só vira o rosto (be15)", () => {
     expect(p1.facing).toBe("right");
     expect(p1.aimAngle).toBe(0);
 
-    expect(move(cave, "p1", "up", 1000)).toBe("punched"); // racha (vida 2)
-    expect(move(cave, "p1", "up", 1200)).toBe("punched"); // quebra
+    expect(step(cave, "p1", "up", 1000)).toBe("punched"); // racha (vida 2)
+    // Encostando num bloco o soco espera 2 × 300 ms (be21).
+    expect(step(cave, "p1", "up", 1000 + PUNCH_BLOCK_COOLDOWN_MS * AUTO_HIT_COOLDOWN_FACTOR)).toBe("punched"); // quebra
     expect(getCell(cave.map, 2, 1)).toBe(".");
     expect(p1.position).toEqual({ x: 2, y: 2 });
     // A direção do passo vem só do passo, não da mira.

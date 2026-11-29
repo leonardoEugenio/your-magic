@@ -1,11 +1,12 @@
-import { attack, move, selectSlot } from "@/app/game/cave";
+import { attack, selectSlot } from "@/app/game/cave";
 import { stepProjectiles } from "@/app/game/projectile";
 import { normalizeWeapon, priceFloor } from "@/app/game/weapon";
 import { WEAPON_FIELDS } from "@/app/lib/weapon-fields";
 import { punchValues } from "@/app/lib/weapon-schema";
 import { STARTING_PUNCH } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
-import { getCell, setCell, setup } from "@/test-utils/cave-fixture";
+import { PUNCH_BLOCK_COOLDOWN_MS } from "@/app/game/melee";
+import { getCell, place, setCell, setup, step } from "@/test-utils/cave-fixture";
 
 function weapon(overrides: Record<string, unknown>): Weapon {
   return { ...normalizeWeapon({ ...punchValues(), name: "Teste", ...overrides }), price: 1 } as Weapon;
@@ -82,16 +83,15 @@ describe("vida da parede", () => {
     expect(getCell(zero.cave.map, 7, 3)).toBe("."); // segundo tiro quebra
   });
 
-  it("@spec:AC-117 segurar Espaço e andar com o soco quebra no máximo 10 blocos em 2 s", () => {
+  it("@spec:AC-117 segurar Espaço e andar com o soco quebra no máximo 3 blocos em 2 s", () => {
     const { cave, p1 } = setup();
-    p1.position = { x: 1, y: 7 };
+    place(p1, 1, 7);
     for (let x = 2; x < cave.map.width - 1; x++) setCell(cave.map, x, 7, "#");
-    p1.facing = "right";
     for (let now = 1000; now < 3000; now += 50) {
-      move(cave, "p1", "right", now);
-      attack(cave, "p1", now);
+      step(cave, "p1", "right", now);
+      attack(cave, "p1", now, 0);
     }
-    expect(p1.points).toBeLessThanOrEqual(10);
-    expect(p1.points).toBeGreaterThanOrEqual(9);
+    // be21: 300 ms entre golpes em bloco e 2 golpes por parede → um bloco a cada 600 ms.
+    expect(p1.points).toBe(Math.floor(2000 / (2 * PUNCH_BLOCK_COOLDOWN_MS)));
   });
 });

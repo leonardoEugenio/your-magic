@@ -1,9 +1,9 @@
-import { attack, move, selectSlot } from "@/app/game/cave";
+import { attack, selectSlot } from "@/app/game/cave";
 import { stepProjectiles } from "@/app/game/projectile";
 import { normalizeWeapon } from "@/app/game/weapon";
 import { punchValues } from "@/app/lib/weapon-schema";
 import type { Weapon } from "@/app/types/weapon";
-import { getCell, setCell, setup } from "@/test-utils/cave-fixture";
+import { getCell, place, setCell, setup, step } from "@/test-utils/cave-fixture";
 
 // Dano 2: cada parede atingida quebra num golpe só (vida 2, be11).
 function weapon(overrides: Record<string, unknown>): Weapon {
@@ -52,7 +52,8 @@ describe("quebra em área", () => {
 
   it("@spec:AC-085 andar contra a parede com a picareta também quebra a área", () => {
     const { cave, p1 } = arena(weapon({ weapon_type: "corpo_a_corpo", impact_radius: 1 }));
-    expect(move(cave, "p1", "right", 1000)).toBe("punched");
+    place(p1, 6, 3);
+    expect(step(cave, "p1", "right", 1000)).toBe("punched");
     expect(wallsIn(cave.map, square(7, 3, 1))).toBe(0);
     expect(p1.points).toBeGreaterThan(1);
   });

@@ -9,15 +9,14 @@ import { punchValues } from "@/app/lib/weapon-schema";
 import { createCaveSession } from "@/app/services/cave-session";
 import { attachRoomSocket } from "@/app/services/room-socket";
 import type { WeaponGenerator } from "@/app/services/weapon-generator";
-import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
+import type { PlayerView } from "@/app/types/cave";
+import { cellIn, earnPoints, YARD_WALL } from "@/test-utils/socket-walk";
 import { connectTestClient, sendMessage, type TestClient } from "@/test-utils/ws-client";
 
 let wss: WebSocketServer;
 let url: string;
 const clients: WebSocket[] = [];
 
-const CENTER_ROW = Math.floor(VIEW_HEIGHT / 2);
-const CENTER_COL = Math.floor(VIEW_WIDTH / 2);
 
 // Relógio falso: cada leitura avança 1 s (intervalos e passos do projétil passam na hora).
 function fakeClock() {
@@ -49,27 +48,18 @@ afterEach(async () => {
   await new Promise((resolve) => wss.close(resolve));
 });
 
-// Vermelho da semente 42: 12 paredes seguidas acima. Andar contra a parede
-// quebra (golpe automático) e o passo seguinte anda até ela. Junta o preço do
-// arco assim e o compra. O arco vai para a mão virado para cima, com a próxima
-// parede a duas células.
+// Sai da casa, cava BOW_PRICE paredes depois do quintal (1 ponto cada) e
+// compra o arco na forja. Fica dentro da última parede quebrada, com a próxima
+// parede (NEXT_WALL) colada à direita, ao alcance do arco.
+const NEXT_WALL = { x: YARD_WALL.x + BOW_PRICE, y: YARD_WALL.y };
+
 async function archer(): Promise<{ client: TestClient; view: PlayerView }> {
   const client = await connectTestClient(url, clients);
   sendMessage(client, { type: "join", username: "robin" });
   await client.next("joined");
   sendMessage(client, { type: "chooseTeam", team: "vermelho" });
   await client.viewWhere(() => true);
-  // Encostar na parede acima bate (vida 2: racha e quebra) e o passo seguinte
-  // anda até ela. Para depois de quebrar a última, sem entrar nela.
-  const up = () => sendMessage(client, { type: "move", direction: "up" });
-  up();
-  up();
-  for (let i = 1; i < BOW_PRICE; i++) {
-    up();
-    up();
-    up();
-  }
-  await client.viewWhere((view) => view.points === BOW_PRICE);
+  await earnPoints(client, BOW_PRICE);
   sendMessage(client, { type: "forgeWeapon", prompt: "arco" });
   await client.next("forgeResult");
   const view = await client.viewWhere((v) => v.self.weapon === "Arco" && v.points === 0);
@@ -80,12 +70,12 @@ describe("disparo e munição no servidor", () => {
   it("@spec:AC-074 o projétil voa no relógio do jogo, quebra a parede e dá matéria a quem atirou", async () => {
     await startServer(bow(1));
     const { client: robin, view: before } = await archer();
-    expect(before.rows[CENTER_ROW - 2][CENTER_COL]).toBe("#");
+    expect(cellIn(before, NEXT_WALL)).toBe("#");
 
-    sendMessage(robin, { type: "attack", angle: -90 });
+    sendMessage(robin, { type: "attack", angle: 0 });
 
     const after = await robin.viewWhere((view) => view.points === 1);
-    expect(after.rows[CENTER_ROW - 2][CENTER_COL]).toBe(".");
+    expect(cellIn(after, NEXT_WALL)).toBe(".");
     expect(after.slotDetails[1]).toMatchObject({ ammo: 1, ammoCapacity: 2 });
     expect(after.projectiles).toHaveLength(0);
   });
@@ -93,7 +83,7 @@ describe("disparo e munição no servidor", () => {
   it("@spec:AC-080 R gasta matéria e enche a carga", async () => {
     await startServer(bow(1));
     const { client: robin } = await archer();
-    sendMessage(robin, { type: "attack", angle: -90 });
+    sendMessage(robin, { type: "attack", angle: 0 });
     await robin.viewWhere((view) => view.points === 1);
 
     sendMessage(robin, { type: "reload" });
@@ -105,7 +95,7 @@ describe("disparo e munição no servidor", () => {
   it("@spec:AC-081 R sem matéria suficiente avisa e não recarrega", async () => {
     await startServer(bow(5));
     const { client: robin } = await archer();
-    sendMessage(robin, { type: "attack", angle: -90 });
+    sendMessage(robin, { type: "attack", angle: 0 });
     await robin.viewWhere((view) => view.points === 1);
 
     sendMessage(robin, { type: "reload" });

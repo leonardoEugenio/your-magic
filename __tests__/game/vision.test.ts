@@ -1,6 +1,6 @@
 import { buildView } from "@/app/game/vision";
 import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
-import { makeCave, makePlayer, setCell } from "@/__tests__/helpers/vision-cave";
+import { makeCave, makePlayer, setCell } from "@/test-utils/vision-cave";
 
 describe("visão do jogador", () => {
   it("@spec:AC-017 mostra uma janela de 21 × 19 com o jogador no centro", () => {

@@ -8,6 +8,7 @@ import { punchValues } from "@/app/lib/weapon-schema";
 import { createCaveSession } from "@/app/services/cave-session";
 import { attachRoomSocket } from "@/app/services/room-socket";
 import type { WeaponGenerator } from "@/app/services/weapon-generator";
+import { digUntil, earnPoints, step } from "@/test-utils/socket-walk";
 import { connectTestClient, sendMessage, type TestClient } from "@/test-utils/ws-client";
 
 let wss: WebSocketServer;
@@ -48,22 +49,6 @@ async function redPlayer(username: string): Promise<TestClient> {
   return client;
 }
 
-// Semente 42: paredes seguidas acima do vermelho. Andando para cima (movimento
-// livre, be15: 1/4 de célula por passo), o boneco encosta na parede e cada
-// passo a mais bate nela (vida 2: dois golpes quebram, 1 ponto). Manda um
-// passo por vez e espera a view, até chegar a `points` pontos.
-const MAX_DIG_STEPS = 400;
-let moveSeq = 0;
-
-async function earnPoints(client: TestClient, points: number) {
-  for (let i = 0; i < MAX_DIG_STEPS; i++) {
-    sendMessage(client, { type: "move", dx: 0, dy: -1, seq: ++moveSeq });
-    const view = await client.viewWhere(() => true);
-    if (view.points >= points) return view;
-  }
-  throw new Error(`não juntou ${points} pontos em ${MAX_DIG_STEPS} passos`);
-}
-
 describe("loja no servidor", () => {
   it("@spec:AC-137 comprar com saldo põe o item pronto no primeiro espaço livre e na mão", async () => {
     const merlin = await redPlayer("merlin");
@@ -88,8 +73,7 @@ describe("loja no servidor", () => {
       message: "Matéria insuficiente para comprar",
     });
     // Um passo parado pede uma view nova sem mudar nada.
-    sendMessage(merlin, { type: "move", dx: 0, dy: 0, seq: ++moveSeq });
-    const view = await merlin.viewWhere(() => true);
+    const view = await step(merlin, 0, 0);
     expect(view.points).toBe(5);
     expect(view.slots[1]).toBeNull();
   });
@@ -104,7 +88,7 @@ describe("loja no servidor", () => {
     const full = await merlin.viewWhere((view) => view.slots.every((slot) => slot !== null));
     expect(full.points).toBe(0);
     // Saldo de sobra: só a barra cheia impede a compra.
-    await earnPoints(merlin, 6);
+    await digUntil(merlin, 6);
 
     sendMessage(merlin, { type: "buyItem", item: "picareta" });
 
