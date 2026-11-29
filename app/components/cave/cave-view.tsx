@@ -7,7 +7,7 @@ import { BaseRing, BuildBar, BuildGhost } from "@/app/components/cave/build-over
 import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { PerfStats } from "@/app/components/cave/perf-stats";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
-import { useHitSound } from "@/app/hooks/use-hit-sound";
+import { usePlayerSounds } from "@/app/hooks/use-hurt-sound";
 import { shakeClass, useHurtFlash } from "@/app/hooks/use-hurt-flash";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { canBuildAt, cellUnderMouse, useBuildMode } from "@/app/hooks/use-build-mode";
@@ -68,7 +68,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow: shadow && !view.reveal, username, selfMotion, lookAngle: aimAngle });
   // C4 explodiu perto (be16): o canvas e o quadro tremem juntos.
   const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
-  useHitSound(view.hitsLanded);
+  usePlayerSounds(view.hitsLanded, view.self.health);
   // be22: levou dano → a tela treme e os cantos ficam vermelhos.
   const hurt = useHurtFlash(view.self.health);
   const shake = shakeClass(hurt, shaking);

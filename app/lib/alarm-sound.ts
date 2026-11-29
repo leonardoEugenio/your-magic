@@ -1,9 +1,11 @@
+import { playLocalSound } from "@/app/lib/sound-player";
+
 // Sons feitos na hora com o Web Audio (sem arquivo de áudio): a sirene de duas
-// notas é para o time que sofreu o alerta, o toque suave confirma e o "hit"
-// (be22) é o estalo curto de quando o tiro acerta alguém.
+// notas é para o time que sofreu o alerta e o toque suave confirma. O som de
+// acerto (be22) agora é o arquivo aprovado `acerto-jogador` (be29).
 
 export type NoticeSound = "alarm" | "chime";
-type Sound = NoticeSound | "hit";
+type Sound = NoticeSound;
 
 type Note = { frequency: number; start: number; length: number; wave: OscillatorType; volume: number };
 
@@ -13,10 +15,6 @@ const SOUNDS: Record<Sound, Note[]> = {
     { frequency: 660, start: 0, length: 0.18, wave: "sine", volume: 0.14 },
     { frequency: 990, start: 0.16, length: 0.3, wave: "sine", volume: 0.14 },
   ],
-  hit: [
-    { frequency: 1320, start: 0, length: 0.05, wave: "square", volume: 0.1 },
-    { frequency: 1760, start: 0.03, length: 0.08, wave: "triangle", volume: 0.12 },
-  ],
 };
 
 let context: AudioContext | null = null;
@@ -25,9 +23,9 @@ export function playNoticeSound(sound: NoticeSound): void {
   play(sound);
 }
 
-// O tiro acertou alguém (be22).
+// Acertou alguém (be22; be29: o arquivo aprovado, no centro).
 export function playHitSound(): void {
-  play("hit");
+  playLocalSound("acerto-jogador");
 }
 
 function play(sound: Sound): void {
