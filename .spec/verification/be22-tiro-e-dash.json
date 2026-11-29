@@ -1,11 +1,11 @@
 {
   "feature": "be22-tiro-e-dash",
-  "timestamp": "2026-11-29T19:47:11.067Z",
-  "gitRev": "6fd2115",
+  "timestamp": "2026-11-29T20:02:29.128Z",
+  "gitRev": "8613d1b",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 487,
+  "testsParsed": 488,
   "results": {
     "AC-243": {
       "status": "pass",
@@ -25,6 +25,11 @@
     "AC-246": {
       "status": "pass",
       "testName": "be22 — tiro com velocidade e largura @spec:AC-246 Arco e Pistola com velocidade e largura novas; limites para qualquer arma @spec:AC-246 Arco e Pistola com velocidade e largura novas; limites para qualquer arma",
+      "method": "jest-json"
+    },
+    "AC-260": {
+      "status": "pass",
+      "testName": "be22 — Arco mais lento @spec:AC-260 o Arco só dispara de novo aos 600 ms, quando a flecha já voltou @spec:AC-260 o Arco só dispara de novo aos 600 ms, quando a flecha já voltou",
       "method": "jest-json"
     },
     "AC-247": {
@@ -69,7 +74,7 @@
     },
     "AC-255": {
       "status": "pass",
-      "testName": "be22 — o dash parece um raio reto e mágico @spec:AC-255 raio reto e imponente do começo do dash até o boneco: relâmpago por célula, 8+ faíscas e estouro nas pontas, e some em ~300 ms @spec:AC-255 raio reto e imponente do começo do dash até o boneco: relâmpago por célula, 8+ faíscas e estouro nas pontas, e some em ~300 ms",
+      "testName": "be22 — o dash parece um raio reto e mágico @spec:AC-255 raio que nasce afilado do boneco, semitransparente e ondulando, com relâmpago por célula, 8+ faíscas e estouro no começo, e some em ~300 ms @spec:AC-255 raio que nasce afilado do boneco, semitransparente e ondulando, com relâmpago por célula, 8+ faíscas e estouro no começo, e some em ~300 ms",
       "method": "jest-json"
     },
     "AC-256": {

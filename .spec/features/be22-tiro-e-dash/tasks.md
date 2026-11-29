@@ -43,3 +43,8 @@
 - Refs: US-080, AC-259
 - Arquivos: app/hooks/use-hurt-flash.ts, app/components/cave/cave-view.tsx, app/globals.css, __tests__/components/be22-dano-na-tela.test.tsx
 - Esforço: baixo
+
+## T-101 — Arco: 600 ms entre flechas [concluida]
+- Refs: US-074, AC-260, AC-200
+- Arquivos: app/game/shop.ts, __tests__/game/be22-arco.test.ts, __tests__/game/be17-pistola-arco.test.ts
+- Esforço: baixo

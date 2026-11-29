@@ -101,13 +101,13 @@ distância.
 - **Dado** um jogador com o Arco e um inimigo com 100 de vida na mira
 - **Quando** ele dispara e a flecha chega ao inimigo
 - **Então** a flecha para no inimigo e ele fica com 66,6 de vida (a tela mostra 67)
-- **E** um novo disparo só sai 300 ms depois do anterior, e a terceira flecha que acerta faz o inimigo renascer
+- **E** um novo disparo só sai 600 ms depois do anterior (be22, AC-260; era 300 ms), e a terceira flecha que acerta faz o inimigo renascer
 
 #### AC-184 — Arco tem 1 flecha, que volta sozinha em 300 ms
 
 - **Dado** um jogador com o Arco recém-comprado (1 flecha) e pontos de matéria
 - **Quando** ele dispara
-- **Então** a carga fica em 0 e, 300 ms depois (era 100 ms; be17, ver AC-200), volta a 1 sozinha, cobrando 1 ponto de matéria
+- **Então** a carga fica em 0 e, 300 ms depois (era 100 ms; be17, ver AC-200), volta a 1 sozinha (600 ms desde a be22, AC-260), cobrando 1 ponto de matéria
 - **E** sem matéria a flecha não volta, e o Arco não dispara até ele recarregar
 
 #### AC-176 — Pistola: 6 balas de 25 de dano

@@ -42,6 +42,12 @@ tenha largura, para que eu consiga mirar, desviar e acertar.
 - **Quando** as armas são montadas
 - **Então** o Arco tem velocidade 8 e largura 0,5, a Pistola velocidade 14 e largura 0,35; arma sem largura usa 0,35; a velocidade de qualquer arma fica entre 4 e 16 células/s e a largura entre 0,2 e 1 célula
 
+#### AC-260 — O Arco atira a cada 600 ms
+
+- **Dado** um jogador com o Arco da loja e pontos de matéria
+- **Quando** ele dispara e tenta disparar de novo
+- **Então** o segundo disparo não sai antes de 600 ms (antes 300 ms) e sai aos 600 ms, quando a flecha também já voltou sozinha
+
 ### US-075 — Flecha e bala em pixel art
 
 Como jogador, quero ver a flecha e a bala desenhadas em pixel art, no mesmo
@@ -154,7 +160,7 @@ levo dano, para perceber na hora que fui atingido.
 ## Fora de escopo
 
 - Som do dash, do golpe corpo a corpo e da explosão.
-- Mudar o dano, o alcance, o preço ou a munição das armas (só velocidade e largura do tiro e os parâmetros do dash).
+- Mudar o dano, o alcance, o preço ou a munição das armas (só velocidade e largura do tiro, os parâmetros do dash e o intervalo do Arco).
 - Dash em armas geradas pela IA (só a Espada da loja tem dash).
 - Mover o desenho dos projéteis para o PixiJS.
 
@@ -173,6 +179,7 @@ levo dano, para perceber na hora que fui atingido.
 | ASM-148 | O tremor e os cantos vermelhos valem para qualquer perda de vida (tiro, dash, C4, mina), inclusive o golpe que mata, e duram ~400 ms, o mesmo tremor da explosão. | aberta | — |
 | ASM-149 | A arte do tiro e do dash é PNG em pixel art desenhado na camada HTML que já existe (imagem pixelada), não no PixiJS. | aberta | — |
 | ASM-151 | "Mais imponente" (pedido depois dos prints) = raio de 1 célula de altura com halo, um relâmpago por célula do caminho e faíscas maiores, tudo em 300 ms. Depois: a ponta no boneco virou um cone afilado (sem o estouro quadrado), o corpo ficou 70% opaco e o raio ondula pedaço a pedaço. | aberta | — |
+| ASM-152 | "O cooldown do Arco dá para uns 600 ms": o intervalo entre tiros vai a 600 ms e a volta automática da flecha também (antes 300 ms), para a flecha não aparecer na barra antes de poder ser usada. | aberta | — |
 | ASM-150 | "Efeito visual" do dash é um campo da arma (`dashEffect`), por enquanto com um só valor (`raio`). | aberta | — |
 
 ## Perguntas em aberto

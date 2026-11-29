@@ -44,7 +44,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("arco", "arma", {
     name: "Arco",
-    description: "Uma flecha de 33,4 de dano até 7 células; volta sozinha em 300 ms por 1 de matéria.",
+    description: "Uma flecha de 33,4 de dano até 7 células; volta sozinha em 600 ms por 1 de matéria.",
     price: 10,
     weapon_type: "projetil",
     damage: 1,
@@ -52,11 +52,12 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     // be22: mais lenta e mais larga, para dar para ver e acertar.
     projectile_speed: 8,
     projectileWidth: 0.5,
-    cooldown: 300,
+    // be22: atirava rápido demais; 600 ms entre flechas, e ela volta junto.
+    cooldown: 600,
     playerDamage: 33.4,
     ammo_capacity: 1,
     ammo_cost: 1,
-    reloadMs: 300,
+    reloadMs: 600,
     autoReload: true,
   }),
   item("pistola", "arma", {
