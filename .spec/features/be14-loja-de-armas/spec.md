@@ -74,11 +74,13 @@ matéria, para saber exatamente o que vou ganhar e quanto custa.
 Como jogador, quero que cada item cave de um jeito diferente, para escolher o
 melhor para cada situação.
 
-#### AC-141 — Picareta quebra a parede num golpe
+#### AC-141 — Picareta quebra a parede com a força do soco
+
+<!-- Alterado por be19-mapa-zonas: a Picareta bate com a força do soco (1 de dano) numa área de 2×2; a parede roxa cai no 2º golpe. -->
 
 - **Dado** um jogador com a Picareta na mão, de frente para uma parede inteira
 - **Quando** ele bate (Espaço ou andando contra a parede)
-- **Então** a parede quebra no primeiro golpe e ele ganha 1 ponto de matéria
+- **Então** a parede racha no primeiro golpe e quebra no segundo, e ele ganha 1 ponto de matéria por parede quebrada (a área 2×2 pega as paredes vizinhas)
 
 #### AC-142 — Espada alcança duas células
 

@@ -18,7 +18,7 @@ bazucas); nesta feature ele só é coletado e aparece na tela.
 
 ### Zonas e blocos
 
-| Bloco | Onde | Vida | Soco (1) | Picareta (3) | Dá ao quebrar |
+| Bloco | Onde | Vida | Soco (1) | Picareta (1, área 2×2) | Dá ao quebrar |
 |---|---|---|---|---|---|
 | Parede roxa `#` | base (50 colunas de cada lado) | 2 | 2 golpes | 1 golpe | 1 de matéria |
 | Bloco escuro `D` | terra de ninguém (colunas do meio) | 5 | 5 golpes | 2 golpes | 1 de matéria |
@@ -48,13 +48,15 @@ atravessar até a bandeira inimiga custe esforço.
 - **Então** toda parede nas colunas 1 a 50 e 109 a 158 é roxa (ou minério industrial)
 - **E** toda parede nas colunas 51 a 108 é bloco escuro (ou minério, mineradora ou mina)
 
-#### AC-212 — O bloco escuro aguenta 5 socos ou 2 golpes de Picareta
+#### AC-212 — O bloco escuro aguenta 5 socos ou 5 golpes de Picareta
+
+<!-- Alterado depois do merge: a Picareta voltou a bater com a força do soco (1 de dano), numa área de 2×2 (ASM-130). -->
 
 - **Dado** um jogador colado num bloco escuro
 - **Quando** ele dá 4 socos no bloco
 - **Então** o bloco continua de pé (rachado)
 - **E** o 5º soco quebra o bloco e dá 1 ponto de matéria
-- **E** com a Picareta o bloco escuro cai no 2º golpe, e a parede roxa continua caindo no 1º
+- **E** com a Picareta o bloco escuro cai no 5º golpe e a parede roxa no 2º, como no soco, mas 4 blocos por golpe
 
 #### AC-213 — Cavernas mais largas perto do spawn
 
@@ -175,11 +177,12 @@ que cavar até ela seja arriscado.
 | ASM-121 | A zona roxa tem 50 colunas de cada lado e a altura inteira do mapa (60), e a terra de ninguém tem 58 colunas no meio, por isso o mapa fica com 160 × 60 | confirmada | Confirmado pelo dono do produto |
 | ASM-122 | As bandeiras continuam a 5 células da borda (x = 5 e x = 154, y = 30) | confirmada | Confirmado pelo dono do produto |
 | ASM-123 | "Cavernas mais largas perto do spawn" quer dizer bolsões de 8 a 16 células a até 20 células da bandeira | confirmada | Confirmado pelo dono do produto |
-| ASM-124 | A Picareta passa a tirar 3 de parede (antes era 2) para o bloco escuro cair em 2 golpes; as outras armas não mudam | confirmada | Respondido pelo dono do produto: vida 5 e Picareta tira 3 |
+| ASM-124 | A Picareta passa a tirar 3 de parede (antes era 2) para o bloco escuro cair em 2 golpes; as outras armas não mudam | invalidada | Trocado pelo dono do produto: Picareta com dano 1 e área 2×2 (ASM-130) |
 | ASM-125 | O minério tem a vida do bloco da zona em que está (2 na base, 5 no meio) e não dá matéria, só material industrial | confirmada | Confirmado pelo dono do produto |
 | ASM-126 | A mineradora junta 1 a cada 10 segundos, guarda até 5, e quem fica em célula vizinha a ela (encostado) leva tudo | confirmada | Confirmado pelo dono do produto |
 | ASM-127 | São 4 minas, a até 3 células da mineradora. A explosão tem raio de 2, mata quem estiver dentro (de qualquer time, inclusive quem minerou) e quebra paredes sem dar matéria | confirmada | Confirmado pelo dono do produto |
 | ASM-128 | O mapa maior (160 × 60) não pesa na tela nem na rede, porque a view continua mandando só a janela e a visão | confirmada | Confirmado pelo dono do produto |
+| ASM-130 | "Quebrar 2 unidades quadradas respeitando a resistência da mão" = área 2×2 à frente (reta: as 2 colunas à frente, na linha do jogador e na de baixo; diagonal: o quadrado do canto) e dano 1 em cada bloco, igual ao soco | aberta | — |
 | ASM-129 | O saldo de material industrial fica com o jogador ao morrer e ao trocar de time, como os pontos de matéria | confirmada | Confirmado pelo dono do produto |
 
 ## Perguntas em aberto

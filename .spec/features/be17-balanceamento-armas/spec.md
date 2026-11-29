@@ -101,18 +101,23 @@ quebre pouca parede, para ela ser arma de combate e não de cavar.
 Como jogador, quero que a Picareta abra um buraco grande à minha frente,
 para cavar túneis rápido.
 
-#### AC-192 — A Picareta quebra uma área de 4×4 paredes à frente
+#### AC-192 — A Picareta bate numa área de 2×2 paredes à frente
+
+<!-- Alterado por be19-mapa-zonas: a área da Picareta caiu de 4×4 para 2×2 e ela bate com a força do soco (1 de dano: a parede roxa cai em 2 golpes). -->
 
 - **Dado** um jogador com a Picareta, mirando para a direita, cercado de paredes inteiras
 - **Quando** ele golpeia (Espaço)
-- **Então** quebram de uma vez as 16 paredes das 4 colunas à frente dele e das 4 linhas que vão de 1 acima até 2 abaixo dele
+- **Então** as 4 paredes das 2 colunas à frente dele, na linha dele e na de baixo, levam 1 de dano de uma vez (racham)
+- **E** no 2º golpe as 4 quebram, como no soco
 - **E** rocha e bandeira dentro da área não mudam
 
-#### AC-193 — Na diagonal a área é o quadrado 4×4 do canto
+#### AC-193 — Na diagonal a área é o quadrado 2×2 do canto
+
+<!-- Alterado por be19-mapa-zonas: a área da Picareta caiu de 4×4 para 2×2 e ela bate com a força do soco (1 de dano: a parede roxa cai em 2 golpes). -->
 
 - **Dado** um jogador com a Picareta, mirando para baixo e para a direita (45°), cercado de paredes inteiras
 - **Quando** ele golpeia
-- **Então** quebram as 16 paredes do quadrado que vai de 1 a 4 células para a direita e de 1 a 4 células para baixo dele
+- **Então** depois de 2 golpes quebram as 4 paredes do quadrado que vai de 1 a 2 células para a direita e de 1 a 2 células para baixo dele
 
 #### AC-194 — A Picareta não tem dash
 
@@ -125,13 +130,15 @@ para cavar túneis rápido.
 - **Dado** um jogador com a Picareta e um inimigo com 100 de vida colado na frente dele, na mira
 - **Quando** ele golpeia
 - **Então** o inimigo fica com 85 de vida e nenhuma parede quebra nesse golpe
-- **E** um inimigo dentro da área de 4×4 mas não colado à frente não leva dano quando a Picareta quebra as paredes
+- **E** um inimigo dentro da área de 2×2 mas não colado à frente não leva dano quando a Picareta quebra as paredes
 
 #### AC-196 — No máximo 4 pontos de matéria por golpe da Picareta
 
+<!-- Alterado por be19-mapa-zonas: a área da Picareta caiu de 4×4 para 2×2 e ela bate com a força do soco (1 de dano: a parede roxa cai em 2 golpes). -->
+
 - **Dado** um jogador com a Picareta e 0 pontos de matéria, cercado de paredes inteiras
-- **Quando** ele golpeia e quebra 16 paredes
-- **Então** ele fica com 4 pontos de matéria
+- **Quando** ele golpeia 2 vezes e quebra as 4 paredes da área
+- **Então** ele fica com 4 pontos de matéria (1 por parede)
 
 ### US-060 — Pistola de rajada
 
