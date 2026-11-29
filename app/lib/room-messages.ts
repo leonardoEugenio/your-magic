@@ -71,6 +71,22 @@ export type ServerMessage =
   // `detail`: erro da API da IA (só em FORJA_FALHOU), mostrado num toast.
   | { type: "error"; code: ServerErrorCode; message: string; detail?: string };
 
+function sameSight(a: string[], b: string[]) {
+  return a === b || (a.length === b.length && a.every((row, y) => row === b[y]));
+}
+
+// Servidor (be20): a visão do mapa só vai quando mudou desde a última enviada.
+export function omitUnchangedSight(view: PlayerView, lastSent: string[] | undefined): PlayerView {
+  if (!view.sightRows || !lastSent || !sameSight(view.sightRows, lastSent)) return view;
+  return { ...view, sightRows: undefined };
+}
+
+// Tela (be20): view sem a visão do mapa reaproveita a última recebida.
+export function withLastSight(view: PlayerView, lastReceived: string[] | undefined): PlayerView {
+  if (view.sightRows || !lastReceived) return view;
+  return { ...view, sightRows: lastReceived };
+}
+
 export function parseClientMessage(raw: string): ClientMessage | null {
   try {
     const result = clientMessageSchema.safeParse(JSON.parse(raw));

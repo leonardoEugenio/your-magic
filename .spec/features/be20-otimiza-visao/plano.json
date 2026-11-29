@@ -1,0 +1,111 @@
+{
+  "runId": "your-magic-be20-otimiza-visao-mx139tgk",
+  "feature": "be20-otimiza-visao",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": [
+    "T-087",
+    "T-089"
+  ],
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-29 00:16",
+  "branchTrabalho": "spec/be20-otimiza-visao",
+  "baseDir": ".spec/features/be20-otimiza-visao",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be20-otimiza-visao-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be20-otimiza-visao-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be20-otimiza-visao-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-087",
+          "titulo": "Servidor: visão guardada por jogador e linha de visão sem alocação",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/game/vision.ts",
+            "app/game/line-of-sight.ts",
+            "__tests__/game/be20-visao-rapida.test.ts"
+          ],
+          "refs": [
+            "US-068",
+            "AC-227",
+            "AC-228",
+            "AC-229",
+            "AC-230",
+            "AC-231"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be20-otimiza-visao-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be20-otimiza-visao-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-089",
+          "titulo": "Cliente: sombra do tamanho do mapa, escrita direto na imagem",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/lib/light-map.ts",
+            "app/lib/cave-scene.ts",
+            "__tests__/lib/be17-light-map.test.ts",
+            "__tests__/lib/be20-sombra-leve.test.ts"
+          ],
+          "refs": [
+            "US-070",
+            "AC-234",
+            "AC-235"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [
+    {
+      "id": "T-088",
+      "titulo": "Rede: mandar a visão do mapa só quando muda",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "low",
+      "arquivos": [
+        "app/services/room-socket.ts",
+        "app/hooks/use-room.ts",
+        "app/lib/room-messages.ts",
+        "__tests__/lib/be20-visao-rede.test.ts"
+      ],
+      "refs": [
+        "US-069",
+        "AC-232",
+        "AC-233"
+      ]
+    },
+    {
+      "id": "T-090",
+      "titulo": "Rede: a mira entra no próximo tick",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "low",
+      "arquivos": [
+        "app/services/room-socket.ts",
+        "__tests__/services/be20-mira-no-tick.test.ts"
+      ],
+      "refs": [
+        "US-069",
+        "AC-236"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}

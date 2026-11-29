@@ -30,7 +30,7 @@ export const CaveGrid = memo(function CaveGrid({ view, explored, breaking }: Gri
       "data-map-y": at.y,
       "data-vis": state,
       "data-memory": state === "explorado" ? known(at.x, at.y) : undefined,
-      "data-light": state === "visivel" ? lightLevel(x - CENTER_X, y - CENTER_Y).toFixed(2) : undefined,
+      "data-light": state === "visivel" ? lightLevel(x - CENTER_X, y - CENTER_Y, true).toFixed(2) : undefined,
       "data-tile": tile?.kind,
       "data-cracked": tile?.cracked ? "true" : undefined,
       "data-flag": tile?.flag,

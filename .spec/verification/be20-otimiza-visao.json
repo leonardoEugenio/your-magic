@@ -1,0 +1,62 @@
+{
+  "feature": "be20-otimiza-visao",
+  "timestamp": "2026-11-29T01:00:20.115Z",
+  "gitRev": "ce65fc2",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 385,
+  "results": {
+    "AC-227": {
+      "status": "pass",
+      "testName": "be20 — visão rápida no servidor @spec:AC-227 a linha de visão sem alocação dá o mesmo resultado do cálculo anterior @spec:AC-227 a linha de visão sem alocação dá o mesmo resultado do cálculo anterior",
+      "method": "jest-json"
+    },
+    "AC-228": {
+      "status": "pass",
+      "testName": "be20 — visão rápida no servidor @spec:AC-228 mirar sem andar reaproveita a visão e monta a view em menos de 1 ms @spec:AC-228 mirar sem andar reaproveita a visão e monta a view em menos de 1 ms",
+      "method": "jest-json"
+    },
+    "AC-229": {
+      "status": "pass",
+      "testName": "be20 — visão rápida no servidor @spec:AC-229 andar recalcula a visão e monta a view em menos de 6 ms @spec:AC-229 andar recalcula a visão e monta a view em menos de 6 ms",
+      "method": "jest-json"
+    },
+    "AC-230": {
+      "status": "pass",
+      "testName": "be20 — visão rápida no servidor @spec:AC-230 parede quebrada mostra o corredor de trás na próxima view @spec:AC-230 parede quebrada mostra o corredor de trás na próxima view",
+      "method": "jest-json"
+    },
+    "AC-231": {
+      "status": "pass",
+      "testName": "be20 — visão rápida no servidor @spec:AC-231 célula acesa só aparece se houver linha de visão até ela @spec:AC-231 célula acesa só aparece se houver linha de visão até ela",
+      "method": "jest-json"
+    },
+    "AC-232": {
+      "status": "pass",
+      "testName": "be20 visão pela rede @spec:AC-232 omite sightRows quando a visão não mudou e manda de novo quando muda @spec:AC-232 omite sightRows quando a visão não mudou e manda de novo quando muda",
+      "method": "jest-json"
+    },
+    "AC-233": {
+      "status": "pass",
+      "testName": "be20 visão pela rede @spec:AC-233 a tela completa a view sem sightRows com a última recebida @spec:AC-233 a tela completa a view sem sightRows com a última recebida",
+      "method": "jest-json"
+    },
+    "AC-236": {
+      "status": "pass",
+      "testName": "mira no próximo tick (be20) @spec:AC-236 várias miras no mesmo tick viram no máximo uma view, com a última mira @spec:AC-236 várias miras no mesmo tick viram no máximo uma view, com a última mira",
+      "method": "jest-json"
+    },
+    "AC-234": {
+      "status": "pass",
+      "testName": "be20 sombra leve @spec:AC-234 a sombra tem um pixel por célula do mapa, com a mesma escuridão de antes @spec:AC-234 a sombra tem um pixel por célula do mapa, com a mesma escuridão de antes",
+      "method": "jest-json"
+    },
+    "AC-235": {
+      "status": "pass",
+      "testName": "be20 sombra leve @spec:AC-235 calcular a sombra leva menos de 5 ms em média @spec:AC-235 calcular a sombra leva menos de 5 ms em média",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

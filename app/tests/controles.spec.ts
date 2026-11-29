@@ -12,7 +12,7 @@ test.afterEach(async () => {
   await Promise.all(pages.splice(0).map((page) => page.context().close()));
 });
 
-const CENTER = { x: 10, y: 7 };
+const CENTER = { x: 10, y: 9 };
 
 // O servidor ignora passos e socos com menos de 100 ms entre si: o teste
 // espera um pouco mais que isso entre uma tecla e outra, como um jogador real.

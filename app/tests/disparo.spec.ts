@@ -13,7 +13,7 @@ test.afterEach(async () => {
   await Promise.all(pages.splice(0).map((page) => page.context().close()));
 });
 
-const CENTER = { x: 10, y: 7 };
+const CENTER = { x: 10, y: 9 };
 const STEP_INTERVAL_MS = 250;
 
 async function press(page: Page, key: string) {

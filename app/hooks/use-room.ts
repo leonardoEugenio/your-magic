@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createSelfMotion, predictStep, reconcile, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
 import { createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
-import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
+import { withLastSight, type ClientMessage, type ServerMessage } from "@/app/lib/room-messages";
 import type { PlayerView } from "@/app/types/cave";
 import type { Player, RoomSnapshot, Team } from "@/app/types/room";
 import type { ShopItemId } from "@/app/types/shop";
@@ -62,9 +62,9 @@ export function useRoom() {
       setError(null);
       if (message.type === "joined") setPlayer(message.player);
       if (message.type === "view") {
-        viewRef.current = message.view;
-        reconcile(selfMotion, message.view, performance.now());
-        setView(message.view);
+        viewRef.current = withLastSight(message.view, viewRef.current?.sightRows);
+        reconcile(selfMotion, viewRef.current, performance.now());
+        setView(viewRef.current);
         // Antes de mirar ou andar, a mira (e o rosto) é a que o servidor conhece:
         // nasce olhando para o lado do time, como antes (be15). Depois, só a
         // daqui vale — uma view atrasada não pode desfazer a mira recém-virada.

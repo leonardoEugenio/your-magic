@@ -11,6 +11,8 @@ import { angleForDirection, cellAt, directionForAngle } from "@/app/game/grid";
 import { facingFor, MOVE_STEP_MS, stepBody } from "@/app/game/body";
 import { autoHit, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
+import { collectMiner } from "@/app/game/miner";
+import { isBreakable } from "@/app/game/blocks";
 import { fire } from "@/app/game/projectile";
 import { findSpawn } from "@/app/game/spawn";
 import { isRanged, isReady } from "@/app/types/weapon";
@@ -22,7 +24,10 @@ export type AttackResult = "broke" | "cracked" | "swung" | "shot" | "planted" | 
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
-  return { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [] };
+  const cave: Cave = { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [] };
+  // O relógio da mineradora começa no primeiro passo de alguém (since 0 = agora).
+  if (map.miner) cave.miner = { position: { ...map.miner }, since: 0 };
+  return cave;
 }
 
 
@@ -35,6 +40,7 @@ export function spawnPlayer(cave: Cave, id: string, username: string, team: Team
     position: spawn,
     exact: { ...spawn },
     points: 0,
+    industrial: 0,
     facing: team === "vermelho" ? "right" : "left",
     aimAngle: team === "vermelho" ? 0 : 180,
     lookAngle: team === "vermelho" ? 0 : 180,
@@ -118,7 +124,9 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
     player.steps += 1;
   }
 
-  if (push && cellAt(cave.map, push.cell.x, push.cell.y) === "#") {
+  collectMiner(cave, player, now);
+
+  if (push && isBreakable(cellAt(cave.map, push.cell.x, push.cell.y))) {
     player.facing = push.direction;
     const hit = autoHit(cave, player, push.cell, now);
     if (hit === "punched") return "punched";

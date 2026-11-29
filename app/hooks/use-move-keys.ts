@@ -18,7 +18,7 @@ const ATTACK_KEY = " ";
 
 // Com teclas seguradas, a intenção é reenviada neste ritmo; quem decide se o
 // passo ou o golpe acontece é o servidor, pelos intervalos de cada ação.
-const HOLD_REPEAT_MS = 50;
+export const HOLD_REPEAT_MS = 50;
 
 export type CaveControls = {
   // Movimento livre (be15): direção em cada eixo, -1, 0 ou 1.

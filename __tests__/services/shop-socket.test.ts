@@ -48,11 +48,20 @@ async function redPlayer(username: string): Promise<TestClient> {
   return client;
 }
 
-// Semente 42: paredes seguidas acima do vermelho. Andar contra a parede bate
-// (vida 2: dois golpes quebram) e o passo seguinte anda até ela: 3 passos = 1 ponto.
+// Semente 42: paredes seguidas acima do vermelho. Andando para cima (movimento
+// livre, be15: 1/4 de célula por passo), o boneco encosta na parede e cada
+// passo a mais bate nela (vida 2: dois golpes quebram, 1 ponto). Manda um
+// passo por vez e espera a view, até chegar a `points` pontos.
+const MAX_DIG_STEPS = 400;
+let moveSeq = 0;
+
 async function earnPoints(client: TestClient, points: number) {
-  for (let i = 0; i < points * 3; i++) sendMessage(client, { type: "move", direction: "up" });
-  return client.viewWhere((view) => view.points === points);
+  for (let i = 0; i < MAX_DIG_STEPS; i++) {
+    sendMessage(client, { type: "move", dx: 0, dy: -1, seq: ++moveSeq });
+    const view = await client.viewWhere(() => true);
+    if (view.points >= points) return view;
+  }
+  throw new Error(`não juntou ${points} pontos em ${MAX_DIG_STEPS} passos`);
 }
 
 describe("loja no servidor", () => {
@@ -78,7 +87,8 @@ describe("loja no servidor", () => {
       code: "MATERIA_INSUFICIENTE",
       message: "Matéria insuficiente para comprar",
     });
-    sendMessage(merlin, { type: "selectSlot", slot: 0 });
+    // Um passo parado pede uma view nova sem mudar nada.
+    sendMessage(merlin, { type: "move", dx: 0, dy: 0, seq: ++moveSeq });
     const view = await merlin.viewWhere(() => true);
     expect(view.points).toBe(5);
     expect(view.slots[1]).toBeNull();
@@ -94,8 +104,7 @@ describe("loja no servidor", () => {
     const full = await merlin.viewWhere((view) => view.slots.every((slot) => slot !== null));
     expect(full.points).toBe(0);
     // Saldo de sobra: só a barra cheia impede a compra.
-    for (let i = 0; i < 6 * 3; i++) sendMessage(merlin, { type: "move", direction: "up" });
-    await merlin.viewWhere((view) => view.points >= 6);
+    await earnPoints(merlin, 6);
 
     sendMessage(merlin, { type: "buyItem", item: "picareta" });
 

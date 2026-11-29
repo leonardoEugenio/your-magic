@@ -11,7 +11,7 @@ test.afterEach(async () => {
 });
 
 const STEP_INTERVAL_MS = 150;
-const CENTER = { x: 10, y: 7 };
+const CENTER = { x: 10, y: 9 };
 
 async function press(page: Page, key: string) {
   await page.waitForTimeout(STEP_INTERVAL_MS);

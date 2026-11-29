@@ -31,7 +31,7 @@ export function CameraLayer({ layerRef, view, username, breaking }: Props) {
         </div>
       ))}
       {view.projectiles.map((projectile, index) => (
-        <div key={`shot-${index}`} data-at={`${origin.x + projectile.x},${origin.y + projectile.y}`} className="absolute" style={cellPlacement(origin.x + projectile.x, origin.y + projectile.y)}>
+        <div key={`shot-${projectile.id ?? index}`} data-at={`${origin.x + projectile.x},${origin.y + projectile.y}`} className="projectile-slide absolute"style={cellPlacement(origin.x + projectile.x, origin.y + projectile.y)}>
           <ProjectileSprite projectile={projectile} />
         </div>
       ))}
