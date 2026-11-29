@@ -1,0 +1,100 @@
+{
+  "runId": "your-magic-be23-barras-de-status-mx2a65ze",
+  "feature": "be23-barras-de-status",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": [
+    "T-102",
+    "T-103"
+  ],
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-29 20:17",
+  "branchTrabalho": "spec/be23-barras-de-status",
+  "baseDir": ".spec/features/be23-barras-de-status",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be23-barras-de-status-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be23-barras-de-status-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be23-barras-de-status-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-102",
+          "titulo": "Servidor: espera da arma na mão na view",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/game/weapon-wait.ts",
+            "app/game/vision.ts",
+            "app/types/cave.ts",
+            "__tests__/game/be23-espera.test.ts"
+          ],
+          "refs": [
+            "US-082",
+            "AC-265"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be23-barras-de-status-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be23-barras-de-status-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-103",
+          "titulo": "Arte: moldura, preenchimentos e ícones das barras",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            ".claude/skills/pixel-art/arte/hud/status.mjs",
+            "public/sprites/hud/status.png",
+            "public/sprites/hud/status.json"
+          ],
+          "refs": [
+            "US-081",
+            "AC-261"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [
+    {
+      "id": "T-104",
+      "titulo": "Tela: barras de vida e munição com a espera na borda",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/components/cave/status-bars.tsx",
+        "app/hooks/use-wait-progress.ts",
+        "app/components/cave/cave-hud.tsx",
+        "app/components/cave/ammo-status.tsx",
+        "app/page.tsx",
+        "app/globals.css",
+        "__tests__/components/be23-barras.test.tsx",
+        "__tests__/components/be23-espera-na-borda.test.tsx"
+      ],
+      "refs": [
+        "US-081",
+        "US-082",
+        "AC-261",
+        "AC-262",
+        "AC-263",
+        "AC-264",
+        "AC-266"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}
