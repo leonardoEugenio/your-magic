@@ -13,7 +13,7 @@ import type { StructureType } from "@/app/types/structure";
 
 const DECOR = ["deco-cristal", "deco-cogumelo", "deco-ossos", "deco-pedras"];
 // Parte do chão que ganha um enfeite (cristal, cogumelo, ossos, pedras).
-const DECOR_PERCENT = 9;
+const DECOR_PERCENT = 4.5;
 
 // Quadro da pedra (parede, rocha ou pedra escura) para os quatro casos de borda.
 function stoneFrame(prefix: string, front: boolean, rim: boolean): string {

@@ -53,25 +53,26 @@ export function buildHouses(cave: Cave): void {
     }
     place(cave, team, house.door, "porta");
     place(cave, team, house.stairs, "escada");
-    clearYard(cave, house.door, toCenter);
+    clearYard(cave, house, toCenter);
     return house;
   });
 }
 
-// Quintal vazio na frente da porta: YARD_DEPTH células para fora, YARD_WIDTH
-// de largura, sem nada para quebrar (a rocha da borda fica).
-const YARD_DEPTH = 5;
-const YARD_WIDTH = 5;
+// Quintal vazio em volta da casa, sem nada para quebrar (a rocha da borda
+// fica): YARD_SIDE células livres acima e abaixo dela e YARD_DEPTH células
+// para fora da porta, em direção ao meio do mapa. Só depois disso começa a
+// parte que dá para minerar.
+const YARD_DEPTH = 10;
+const YARD_SIDE = 6;
 
-function clearYard(cave: Cave, door: Position, toCenter: number) {
-  const side = Math.floor(YARD_WIDTH / 2);
-  for (let depth = 1; depth <= YARD_DEPTH; depth++) {
-    for (let dy = -side; dy <= side; dy++) {
-      const x = door.x + toCenter * depth;
-      const y = door.y + dy;
+function clearYard(cave: Cave, house: House, toCenter: number) {
+  const first = toCenter === 1 ? house.x : house.door.x - YARD_DEPTH;
+  const last = toCenter === 1 ? house.door.x + YARD_DEPTH : house.x + house.size - 1;
+  for (let y = house.y - YARD_SIDE; y < house.y + house.size + YARD_SIDE; y++) {
+    for (let x = first; x <= last; x++) {
       const index = y * cave.map.width + x;
       if (x <= 0 || y <= 0 || x >= cave.map.width - 1 || y >= cave.map.height - 1) continue;
-      if (cave.map.cells[index] === "#") cave.map.cells[index] = ".";
+      if (cave.map.cells[index] === "#" || cave.map.cells[index] === "i") cave.map.cells[index] = ".";
     }
   }
 }
