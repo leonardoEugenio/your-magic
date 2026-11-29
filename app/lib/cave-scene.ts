@@ -1,5 +1,5 @@
 import type { Explored } from "@/app/lib/explored";
-import { LIGHT_HEIGHT, LIGHT_MARGIN, LIGHT_WIDTH, lightAlphas, MEMORY_DARKNESS } from "@/app/lib/light-map";
+import { createLightPixels, LIGHT_HEIGHT, LIGHT_WIDTH, writeLightAlphas } from "@/app/lib/light-map";
 import { CHUNK_CELLS, createMapChunks, TILE_PX } from "@/app/lib/map-chunks";
 import { knowledge } from "@/app/lib/tile-knowledge";
 import { MAP_HEIGHT, MAP_WIDTH, type PlayerView } from "@/app/types/cave";
@@ -43,34 +43,24 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   const lightSource = new PIXI.CanvasSource({ resource: lightCanvas, scaleMode: "linear" });
   const light = new PIXI.Sprite(new PIXI.Texture({ source: lightSource }));
   light.scale.set(TILE_PX);
-  const memoryDark = new PIXI.Graphics();
-  shade.addChild(memoryDark, light);
+  // Imagem reaproveitada a cada pintura: só o alfa muda.
+  const lightImage = new ImageData(createLightPixels(VOID), LIGHT_WIDTH, LIGHT_HEIGHT);
+  // Fora do mapa tudo é escuro: quatro faixas desenhadas uma vez só (px do tile).
+  const outside = new PIXI.Graphics();
+  const t = TILE_PX;
+  outside.rect(-FAR * t, -FAR * t, (MAP_WIDTH + 2 * FAR) * t, FAR * t);
+  outside.rect(-FAR * t, MAP_HEIGHT * t, (MAP_WIDTH + 2 * FAR) * t, FAR * t);
+  outside.rect(-FAR * t, 0, FAR * t, MAP_HEIGHT * t);
+  outside.rect(MAP_WIDTH * t, 0, FAR * t, MAP_HEIGHT * t);
+  outside.fill({ color: VOID, alpha: 1 });
+  shade.addChild(outside, light);
 
   function paintLight({ view, explored }: SceneInput) {
     const { visibility } = knowledge(view, explored);
     const lit = new Set((view.lit ?? []).map((cell) => `${cell.x},${cell.y}`));
-    const alphas = lightAlphas(
-      (x, y) => visibility(view.origin.x + x, view.origin.y + y),
-      (x, y) => lit.has(`${view.origin.x + x},${view.origin.y + y}`),
-    );
-    const image = lightCtx.createImageData(LIGHT_WIDTH, LIGHT_HEIGHT);
-    alphas.forEach((alpha, i) => {
-      image.data.set([(VOID >> 16) & 0xff, (VOID >> 8) & 0xff, VOID & 0xff, Math.round(alpha * 255)], i * 4);
-    });
-    lightCtx.putImageData(image, 0, 0);
+    writeLightAlphas(lightImage.data, view.origin, visibility, (x, y) => lit.has(`${x},${y}`));
+    lightCtx.putImageData(lightImage, 0, 0);
     lightSource.update();
-    const left = view.origin.x - LIGHT_MARGIN;
-    const top = view.origin.y - LIGHT_MARGIN;
-    light.position.set(left * TILE_PX, top * TILE_PX);
-    // Quatro faixas em volta da imagem de luz (em px do tile).
-    const t = TILE_PX;
-    const wide = (LIGHT_WIDTH + 2 * FAR) * t;
-    memoryDark.clear();
-    memoryDark.rect((left - FAR) * t, (top - FAR) * t, wide, FAR * t);
-    memoryDark.rect((left - FAR) * t, (top + LIGHT_HEIGHT) * t, wide, FAR * t);
-    memoryDark.rect((left - FAR) * t, top * t, FAR * t, LIGHT_HEIGHT * t);
-    memoryDark.rect((left + LIGHT_WIDTH) * t, top * t, FAR * t, LIGHT_HEIGHT * t);
-    memoryDark.fill({ color: VOID, alpha: MEMORY_DARKNESS });
   }
 
   let painted: SceneInput | null = null;
