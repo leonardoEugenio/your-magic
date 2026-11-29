@@ -4,7 +4,9 @@ import type { Team } from "@/app/types/room";
 import type { StructureType } from "@/app/types/structure";
 import { STRUCTURES } from "@/app/types/structure";
 import type { Weapon } from "@/app/types/weapon";
+import { overlaps } from "@/app/game/body";
 import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
+import { blocksBody, structureAt } from "@/app/game/structures";
 
 // Casa inicial (fase B): um cômodo de HOUSE_SIZE × HOUSE_SIZE com a bandeira
 // no meio, paredes na borda, porta virada para o meio do mapa e uma escada
@@ -94,12 +96,28 @@ export function blocksOnRoof(cave: Cave, x: number, y: number): boolean {
 export const seenFromRoof = (from: Position, to: Position) =>
   (to.x - from.x) ** 2 + (to.y - from.y) ** 2 <= ROOF_VISION_RADIUS ** 2;
 
-// `me` vê `other`? Quem está dentro de um cômodo (no chão) fica sob o
-// telhado: só quem está no mesmo cômodo o vê. Quem está no telhado aparece
-// para todos por perto, mesmo atrás de paredes.
+// `me` vê `other`? Cada andar é um mundo à parte: quem está no telhado e quem
+// está no chão não se enxergam. No chão, quem está dentro de um cômodo fica
+// sob o telhado: só quem está no mesmo cômodo o vê.
 export function seesPlayer(cave: Cave, me: CavePlayer, other: CavePlayer, cellVisible: boolean): boolean {
+  if (me.floor !== other.floor) return false;
   const roofed = other.floor === 0 ? cave.houses.find((house) => inRoom(house, other.position.x, other.position.y)) : undefined;
-  if (roofed) return me.floor === 0 && inRoom(roofed, me.position.x, me.position.y);
-  if (other.floor === 1) return seenFromRoof(me.position, other.position) || cellVisible;
+  if (roofed) return inRoom(roofed, me.position.x, me.position.y);
   return cellVisible;
+}
+
+// Escada (sobe e desce). Só vale ao entrar na célula dela e fica travada até
+// o boneco sair dela, para não subir e descer sem parar. Para descer, o corpo
+// precisa caber no chão: senão ele nasceria enfiado numa parede e ficaria preso.
+export function takeStairs(cave: Cave, player: CavePlayer): void {
+  const onStairs = structureAt(cave, player.position.x, player.position.y)?.type === "escada";
+  if (!onStairs) {
+    player.stairsLocked = false;
+    return;
+  }
+  if (player.stairsLocked) return;
+  const fitsOnGround = !overlaps(player.exact.x, player.exact.y, (x, y) => blocksBody(cave, x, y, player.team));
+  if (player.floor === 1 && !fitsOnGround) return;
+  player.floor = 1 - player.floor;
+  player.stairsLocked = true;
 }

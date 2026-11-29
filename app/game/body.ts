@@ -33,7 +33,7 @@ const sideOf = (value: number, [negative, positive]: [Direction, Direction]): Di
 };
 
 // Corpo em (x, y) encosta em alguma célula sólida?
-function overlaps(x: number, y: number, solid: Solid): boolean {
+export function overlaps(x: number, y: number, solid: Solid): boolean {
   for (let cy = cellIndex(y - BODY_HALF + EPSILON); cy <= cellIndex(y + BODY_HALF - EPSILON); cy++) {
     for (let cx = cellIndex(x - BODY_HALF + EPSILON); cx <= cellIndex(x + BODY_HALF - EPSILON); cx++) {
       if (solid(cx, cy)) return true;

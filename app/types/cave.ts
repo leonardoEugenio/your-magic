@@ -93,6 +93,8 @@ export type CavePlayer = {
   exact: { x: number; y: number };
   // Andar: 0 no chão, 1 em cima do telhado da casa (sobe e desce pela escada).
   floor: number;
+  // Acabou de usar a escada e ainda está na célula dela: só usa de novo depois de sair.
+  stairsLocked?: boolean;
   points: number;
   // Saldo de material industrial (be19): fica ao morrer e ao trocar de time.
   industrial: number;

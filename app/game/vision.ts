@@ -139,6 +139,8 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     const cellY = Math.round(y);
     if (cellX < 0 || cellY < 0 || cellX >= VIEW_WIDTH || cellY >= VIEW_HEIGHT) continue;
     const mine = projectile.ownerId === playerId;
+    // Cada andar tem os seus tiros: do telhado não se vê o que voa no chão, e vice-versa.
+    if ((projectile.fromRoof ? 1 : 0) !== me.floor) continue;
     if (!mine && rows[cellY][cellX] === HIDDEN) continue;
     projectiles.push({ id: projectile.id, x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType, weapon: projectile.weapon.name });
   }
@@ -158,10 +160,12 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     return sightRows[mapY]?.[mapX] !== undefined && sightRows[mapY][mapX] !== HIDDEN;
   };
   // C4 plantados e explosões recentes em células que o jogador enxerga.
-  const charges = cave.charges.map(({ position }) => ({ x: position.x - originX, y: position.y - originY })).filter(seen);
-  const explosions = cave.explosions
-    .map(({ id, position, radius }) => ({ id, x: position.x - originX, y: position.y - originY, radius }))
-    .filter(seen);
+  // Bombas e explosões acontecem no chão: quem está no telhado não as vê.
+  const onGround = me.floor === 0 || reveal;
+  const charges = onGround ? cave.charges.map(({ position }) => ({ x: position.x - originX, y: position.y - originY })).filter(seen) : [];
+  const explosions = onGround
+    ? cave.explosions.map(({ id, position, radius }) => ({ id, x: position.x - originX, y: position.y - originY, radius })).filter(seen)
+    : [];
 
   const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
   return {
