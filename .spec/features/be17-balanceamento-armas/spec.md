@@ -84,12 +84,16 @@ quebre pouca parede, para ela ser arma de combate e não de cavar.
 
 #### AC-190 — O dano do dash da Espada pega 3 células de largura
 
+<!-- be22 (AC-249): a faixa de 3 vale no caminho todo, não só no fim do dash. -->
+
 - **Dado** um jogador com a Espada e um inimigo com 100 de vida na célula ao lado da célula da frente do fim do dash (uma célula para o lado da linha da mira)
 - **Quando** ele dá o dash
 - **Então** o inimigo fica com 90 de vida
 - **E** um inimigo a 2 células para o lado não leva dano
 
 #### AC-191 — A Espada racha só a parede da frente
+
+<!-- be22 (AC-248): o golpe na parede sai quando o dash termina. -->
 
 - **Dado** um jogador com a Espada, de frente para uma parede inteira com paredes inteiras dos dois lados dela
 - **Quando** ele dá o dash até a parede

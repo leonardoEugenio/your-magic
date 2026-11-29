@@ -85,6 +85,8 @@ melhor para cada situação.
 
 #### AC-142 — Espada alcança duas células
 
+<!-- be22 (AC-254): o dash anda até 3 células em 180 ms e racha a parede ao terminar. -->
+
 - **Dado** um jogador com a Espada na mão, com caminho livre à frente e uma parede a 2 células
 - **Quando** ele bate com Espaço
 - **Então** a parede a 2 células leva o golpe (racha)

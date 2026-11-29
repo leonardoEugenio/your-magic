@@ -1,4 +1,5 @@
 import { attack, move, spawnPlayer } from "@/app/game/cave";
+import { stepDashes } from "@/app/game/dash";
 import { buyItem, type ShopItemId } from "@/app/game/shop";
 import { getCell, setCell, setup } from "@/test-utils/cave-fixture";
 
@@ -33,12 +34,6 @@ function corridor(cave: ReturnType<typeof setup>["cave"], y: number, from: numbe
   for (let x = from; x <= to; x++) setCell(cave.map, x, y, ".");
 }
 
-function square(x0: number, x1: number, y0: number, y1: number) {
-  const cells: { x: number; y: number }[] = [];
-  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) cells.push({ x, y });
-  return cells;
-}
-
 describe("be17 — Espada com faixa de 3", () => {
   it("@spec:AC-190 o dash da Espada fere a célula ao lado da frente e não fere quem está a 2 células", () => {
     const { cave, p1 } = armed("espada", 8, { x: 6, y: 3 });
@@ -46,8 +41,10 @@ describe("be17 — Espada com faixa de 3", () => {
     const beside = enemyAt(cave, "p2", { x: 9, y: 4 });
     const far = enemyAt(cave, "p3", { x: 9, y: 5 });
 
+    // be22: o dash dura 180 ms e fere o caminho todo; o corredor acaba em x = 9.
     expect(attack(cave, "p1", 1000, 0)).toBe("swung");
-    expect(p1.position).toEqual({ x: 8, y: 3 });
+    stepDashes(cave, 2000);
+    expect(p1.position).toEqual({ x: 9, y: 3 });
     expect(beside.health).toBe(90);
     expect(far.health).toBe(100);
   });
@@ -60,6 +57,7 @@ describe("be17 — Espada com faixa de 3", () => {
     const below = enemyAt(cave, "p4", { x: 9, y: 4 });
 
     attack(cave, "p1", 1000, 0);
+    stepDashes(cave, 2000);
     expect([front.health, above.health, below.health]).toEqual([90, 90, 90]);
   });
 
@@ -67,7 +65,9 @@ describe("be17 — Espada com faixa de 3", () => {
     const { cave, p1 } = armed("espada", 8, { x: 6, y: 3 });
     const width = cave.map.width;
 
-    expect(attack(cave, "p1", 1000, 0)).toBe("cracked");
+    // be22: o golpe na parede sai quando o dash termina (aqui, no 1º passo: parede colada).
+    expect(attack(cave, "p1", 1000, 0)).toBe("swung");
+    stepDashes(cave, 2000);
     expect(p1.position).toEqual({ x: 6, y: 3 });
     expect(cave.wallDamage.get(3 * width + 7)).toBe(1);
     expect(cave.wallDamage.has(2 * width + 7)).toBe(false);

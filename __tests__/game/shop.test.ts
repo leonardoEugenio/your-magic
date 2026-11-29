@@ -1,4 +1,5 @@
 import { attack } from "@/app/game/cave";
+import { stepDashes } from "@/app/game/dash";
 import { stepProjectiles } from "@/app/game/projectile";
 import { SHOP_ITEMS, buyItem, shopItem } from "@/app/game/shop";
 import { SHOP_ITEM_IDS } from "@/app/types/shop";
@@ -60,7 +61,9 @@ describe("catálogo da loja", () => {
     p1.points = 8;
     buyItem(cave, "p1", "espada");
 
-    expect(attack(cave, "p1", 1000)).toBe("cracked");
+    // be22: o dash anda até a parede e a racha ao terminar.
+    expect(attack(cave, "p1", 1000)).toBe("swung");
+    stepDashes(cave, 2000);
     expect(getCell(cave.map, 8, 3)).toBe("#");
     expect(cave.wallDamage.get(3 * cave.map.width + 8)).toBe(1);
   });
