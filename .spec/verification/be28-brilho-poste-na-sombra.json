@@ -1,0 +1,32 @@
+{
+  "feature": "be28-brilho-poste-na-sombra",
+  "timestamp": "2026-11-29T23:25:28.007Z",
+  "gitRev": "9bf4281",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 558,
+  "results": {
+    "AC-283": {
+      "status": "pass",
+      "testName": "be28 brilho do poste na sombra @spec:AC-283 poste já visto mas fora da visão fica com o brilho apagado @spec:AC-283 poste já visto mas fora da visão fica com o brilho apagado",
+      "method": "jest-json"
+    },
+    "AC-284": {
+      "status": "pass",
+      "testName": "be28 brilho do poste na sombra @spec:AC-284 poste nunca visto não tem brilho nenhum @spec:AC-284 poste nunca visto não tem brilho nenhum",
+      "method": "jest-json"
+    },
+    "AC-285": {
+      "status": "pass",
+      "testName": "be28 brilho do poste na sombra @spec:AC-285 poste à vista brilha, e volta a brilhar ao reentrar na visão @spec:AC-285 poste à vista brilha, e volta a brilhar ao reentrar na visão",
+      "method": "jest-json"
+    },
+    "AC-286": {
+      "status": "pass",
+      "testName": "be28 brilho do poste na sombra @spec:AC-286 o brilho dos postes é desenhado abaixo da sombra da visão @spec:AC-286 o brilho dos postes é desenhado abaixo da sombra da visão",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

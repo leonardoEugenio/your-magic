@@ -26,8 +26,9 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   const world = new PIXI.Container();
   const terrain = new PIXI.Container();
   const shade = new PIXI.Container();
-  // De baixo para cima: terreno, bandeiras (tremulam, e a sombra as escurece),
-  // sombra da visão, e por cima da sombra telhados e bonecos (sempre nítidos).
+  // De baixo para cima: terreno, bandeiras, mineradora e brilho dos postes (a
+  // sombra os escurece, be28), sombra da visão, e por cima da sombra telhados
+  // e bonecos (sempre nítidos).
   const flagLayer = new PIXI.Container();
   const overlay = new PIXI.Container();
   world.addChild(terrain, flagLayer, shade, overlay);
@@ -36,11 +37,11 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   const flags = createFlags(PIXI, flagLayer, frames);
   const minerLayer = new PIXI.Container();
   const lampLayer = new PIXI.Container();
-  flagLayer.addChild(minerLayer);
+  flagLayer.addChild(minerLayer, lampLayer);
   const miner = createMiner(PIXI, minerLayer, frames);
   const roofLayer = new PIXI.Container();
   const actorLayer = new PIXI.Container();
-  overlay.addChild(lampLayer, roofLayer, actorLayer);
+  overlay.addChild(roofLayer, actorLayer);
   const lamps = createLamps(PIXI, lampLayer);
   const roofs = createRoofs(PIXI, roofLayer, frames);
   const actors = createActors(PIXI, actorLayer, frames);
@@ -93,10 +94,10 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
       if (painted && input.view === painted.view && input.shadow === painted.shadow) return;
       if (input.view !== painted?.view) {
         for (const key of chunks.sync(input.view, input.explored, painted === null)) sources.get(key)?.update();
-        const { known } = knowledge(input.view, input.explored);
+        const { known, visibility } = knowledge(input.view, input.explored);
         flags.sync(input.view, known);
         miner.sync(input.view.miner, performance.now());
-        lamps.sync(input.view, known);
+        lamps.sync(input.view, known, visibility);
         roofs.sync(input.view);
         actors.sync(input.view, performance.now());
       }
