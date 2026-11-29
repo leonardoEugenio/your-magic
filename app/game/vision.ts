@@ -165,10 +165,11 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     const mapY = originY + y;
     return sightRows[mapY]?.[mapX] !== undefined && sightRows[mapY][mapX] !== HIDDEN;
   };
-  // C4 plantados e explosões recentes em células que o jogador enxerga.
+  // C4 plantados (uma posição por célula, be31) e explosões recentes em células que o jogador enxerga.
   // Bombas e explosões acontecem no chão: quem está no telhado não as vê.
   const onGround = me.floor === 0 || reveal;
-  const charges = onGround ? cave.charges.map(({ position }) => ({ x: position.x - originX, y: position.y - originY })).filter(seen) : [];
+  const chargeCells = new Map(cave.charges.map(({ position }) => [`${position.x},${position.y}`, { x: position.x - originX, y: position.y - originY }]));
+  const charges = onGround ? [...chargeCells.values()].filter(seen) : [];
   const explosions = onGround
     ? cave.explosions.map(({ id, position, radius }) => ({ id, x: position.x - originX, y: position.y - originY, radius })).filter(seen)
     : [];

@@ -9,4 +9,5 @@ export const NOTICE_INFO: Record<NoticeCode, { title: string; message: string; s
   BATTERY_FAR: { title: "Bateria", message: "Chegue mais perto do encaixe da mineradora.", sound: null },
   BATTERY_BUSY: { title: "Bateria", message: "A mineradora já está ligada.", sound: null },
   BATTERY_NO_MINER: { title: "Bateria", message: "Não há mineradora neste mapa.", sound: null },
+  GROUND_FULL: { title: "Chão cheio", message: "Limite de 20 itens no chão. Exploda um C4 para plantar outro.", sound: null },
 };
