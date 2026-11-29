@@ -1,0 +1,56 @@
+{
+  "_leia": "Catálogo dos efeitos de combate. Prompts em inglês (os modelos foram treinados em inglês). duracao_s curta: efeito de jogo bom tem 0,3 a 2 s. Efeito novo: acrescente aqui antes de gerar.",
+  "variacoes": 5,
+  "categorias": {
+    "socos-impactos": {
+      "nome": "Socos e impactos",
+      "efeitos": {
+        "soco-leve": { "duracao_s": 0.6, "prompt": "single quick punch hitting a body, short dry thud, close mic, no reverb, video game sound effect" },
+        "soco-forte": { "duracao_s": 0.8, "prompt": "heavy punch impact, deep body thump with a crunchy low end, close mic, video game hit sound effect" },
+        "golpe-espada": { "duracao_s": 0.8, "prompt": "short sword slash whoosh ending in a metallic hit on armor, crisp, video game combat sound effect" },
+        "golpe-picareta": { "duracao_s": 0.8, "prompt": "iron pickaxe striking hard stone, sharp clank with small rock debris, cave, video game sound effect" }
+      }
+    },
+    "explosoes": {
+      "nome": "Explosões",
+      "efeitos": {
+        "bomba": { "duracao_s": 2.0, "prompt": "small bomb explosion in a stone cave, punchy boom with rumble and falling pebbles, video game sound effect" },
+        "explosao-magica": { "duracao_s": 1.8, "prompt": "magical energy explosion, bright shimmering burst with a deep whoomp, fantasy video game spell sound effect" },
+        "explosao-pequena": { "duracao_s": 1.0, "prompt": "tiny explosion pop, short crackle and puff of smoke, retro fantasy video game sound effect" }
+      }
+    },
+    "dash-movimento": {
+      "nome": "Dash e movimentação",
+      "efeitos": {
+        "dash": { "duracao_s": 0.6, "prompt": "fast dash whoosh, sharp air swoosh passing by, energetic, video game movement sound effect" },
+        "esquiva": { "duracao_s": 0.5, "prompt": "quick light dodge swish of cloth, short, video game movement sound effect" },
+        "passos-pedra": { "duracao_s": 1.5, "prompt": "four light footsteps on a stone cave floor, leather boots, dry, video game footsteps" }
+      }
+    },
+    "disparos-projeteis": {
+      "nome": "Disparos e projéteis",
+      "efeitos": {
+        "tiro-pistola": { "duracao_s": 0.8, "prompt": "fantasy flintlock pistol shot, punchy crack with a short tail in a cave, video game gunshot sound effect" },
+        "projetil-magico": { "duracao_s": 1.0, "prompt": "magic projectile launched, sparkling zap with a rising whoosh, fantasy video game spell sound effect" },
+        "projetil-acerta": { "duracao_s": 0.6, "prompt": "magic projectile hitting a target, short sizzling impact zap, video game sound effect" }
+      }
+    },
+    "carregamento": {
+      "nome": "Carregamento de habilidades",
+      "efeitos": {
+        "carregar-magia": { "duracao_s": 2.0, "prompt": "magic spell charging up, rising humming energy with sparkles that grows in pitch, fantasy video game sound effect" },
+        "magia-pronta": { "duracao_s": 0.8, "prompt": "short bright chime meaning ability ready, magical sparkle ding, video game UI sound effect" },
+        "cura": { "duracao_s": 1.5, "prompt": "healing spell, soft warm shimmering chimes rising gently, fantasy video game sound effect" }
+      }
+    },
+    "colisoes-blocos": {
+      "nome": "Colisões e destruição de blocos",
+      "efeitos": {
+        "bloco-racha": { "duracao_s": 0.7, "prompt": "stone block cracking, sharp crack with small grit, video game sound effect" },
+        "bloco-quebra": { "duracao_s": 1.2, "prompt": "stone block shattering into rubble, crumbling rocks falling, video game destruction sound effect" },
+        "construir-bloco": { "duracao_s": 0.7, "prompt": "heavy stone block placed on the ground, solid thunk with a short scrape, video game building sound effect" },
+        "acerta-parede": { "duracao_s": 0.6, "prompt": "small object bouncing off a stone wall, short dull knock, video game collision sound effect" }
+      }
+    }
+  }
+}

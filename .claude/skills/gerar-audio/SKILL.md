@@ -1,0 +1,115 @@
+---
+name: gerar-audio
+description: Gera efeitos sonoros de combate do Your Magic (socos, impactos, explosões, dash, passos, tiros, projéteis, carregamento de magia, cura, blocos rachando/quebrando) com o Mirli (antigo Soundbox) via MCP, localmente, em WAV, 5 variações por efeito, organizados por categoria e apresentados numa galeria para aprovação. Use quando pedirem "gera som", "efeito sonoro", "SFX", "áudio do jogo", "som de explosão/soco/dash/tiro", "biblioteca de sons" ou acionarem /gerar-audio.
+---
+
+# Áudio do Your Magic (Mirli via MCP)
+
+O Mirli (era "Soundbox"; o repositório, o comando e as ferramentas MCP ainda se chamam `soundbox`) é um gerador de áudio
+**local**: roda na máquina e escreve WAV em `~/.mirli`. Esta skill transforma o pedido em sons de combate e para na
+**aprovação**: ela **não** coloca som nenhum no jogo.
+
+## Onde fica cada coisa
+
+| caminho | o que é |
+|---|---|
+| `.mcp.json` (raiz) | registra o servidor `soundbox` em `http://127.0.0.1:17494/mcp` |
+| `efeitos.json` | catálogo: categorias → efeitos → `prompt` (inglês) e `duracao_s`. Efeito novo entra aqui primeiro |
+| `kit/organizar.mjs` | copia os WAVs do Mirli para a biblioteca, com um `.json` de metadados por variação. Nunca sobrescreve |
+| `kit/galeria.mjs` | monta `biblioteca/galeria.html` para ouvir e comparar as variações |
+| `biblioteca/<categoria>/<efeito>/originais/<efeito>-vN.wav` | as variações geradas, **intocadas** (fora do git, ver abaixo) |
+| `biblioteca/aprovados.json` | `{ "<categoria>/<efeito>": "<efeito>-vN" }`: a escolha da pessoa |
+| `prontos/<categoria>/<efeito>.wav` | cópia da variação aprovada (versionada, como os `prontos/` da skill pixel-art) |
+
+Categorias (pastas): `socos-impactos`, `explosoes`, `dash-movimento`, `disparos-projeteis`, `carregamento`, `colisoes-blocos`.
+
+## 0. Preparar (só na primeira vez)
+
+1. **Mirli rodando.** Teste: `curl -s http://127.0.0.1:17494/api/health` (responde `{"status":"ok", "device": ...}`).
+   Nesta máquina ele está instalado do código-fonte em `~/dev/soundbox` (fora do repositório do jogo). Para subir, deixe rodando
+   em segundo plano:
+   `cd ~/dev/soundbox && MIRLI_AUDIOCPP_BIN=$HOME/.mirli/bin/audiocpp/v0.9.3/audiocpp_cli node server/dist/cli.js`
+   - **Por que a v0.9.3:** o audio.cpp 0.9.4 em diante exige GLIBC 2.43 e o Linux Mint 22.1 tem a 2.39 (o som falha com
+     "`GLIBC_2.43' not found`"). A 0.9.3 pede só a 2.38. Sem a variável, o servidor pega a versão mais nova instalada.
+     Para conferir outra versão: `objdump -T <binário e .so> | grep -o 'GLIBC_2\.[0-9]*' | sort -uV | tail -1`.
+     Instalar uma versão: `node server/dist/cli.js model install audiocpp --version v0.9.3` (com o `v`).
+   - **Não use `npx soundbox`**: se o build local falhar, o npx baixa do registro um pacote `soundbox` que não tem nada a ver.
+   - Instalação do zero (pergunte antes, é software de terceiros; a pessoa roda com `!` se o auto mode bloquear):
+     `git clone https://github.com/HamSanders/soundbox ~/dev/soundbox && cd ~/dev/soundbox && npm ci --no-audit --no-fund && npm run build && node server/dist/cli.js model install audiocpp`.
+     Se o `npm ci` cair com falha de segmentação, rode de novo (ou com `--maxsockets=4`).
+   - Sem GPU (`device: "cpu"`): funciona, mas cada som leva minutos em vez de segundos. Gere em lotes pequenos.
+2. **MCP.** O `.mcp.json` já aponta para o servidor. Depois de subir o Mirli, a pessoa precisa reiniciar o Claude Code (ou rodar `/mcp`)
+   e aprovar o servidor `soundbox`. As ferramentas aparecem como `mcp__soundbox__soundbox.*` (podem vir adiadas: carregue com ToolSearch
+   `soundbox` numa chamada só). Se `SOUNDBOX_API_TOKEN` estiver definido, o `.mcp.json` precisa do header `Authorization: Bearer <token>`.
+3. **Modelo de efeitos instalado.** O único de efeitos (`category: "sfx"`) é `audiocpp-stable-audio-3-sfx` (~2,5 GB, licença
+   condicional, ver passo 1). Baixar só com o "sim" da pessoa: `curl -X POST -H 'X-Soundbox: 1' http://127.0.0.1:17494/api/models/audiocpp-stable-audio-3-sfx/download`
+   e acompanhe o job em `GET /api/jobs/<id>`. O app pede confirmação da licença antes de usar: quem aceita é a pessoa.
+
+## 1. Licença: verificar ANTES de gerar (obrigatório, toda sessão)
+
+O jogo é para uso comercial. Chame `soundbox.list_models` (ou `GET /api/models`) e leia, de cada modelo de efeitos, o campo de uso comercial (`license.commercial`):
+
+| uso comercial | o que fazer |
+|---|---|
+| `yes` | pode usar. Registre o nome e a licença no lote |
+| `conditional` | **pare e mostre a condição para a pessoa** antes de gerar. Ex.: o Stable Audio 3.0 SFX usa a Stability AI Community License, que libera uso comercial só abaixo de US$ 1 mi de receita anual (acima disso exige licença Enterprise). Só siga com o "ok" dela |
+| `no` ou ausente | não use para o jogo. Sem licença conhecida = não comercial |
+
+Não confie nesta tabela para o nome do modelo: as licenças mudam, então leia sempre o retorno do `list_models` (e o cartão do modelo
+no app, que tem o texto da licença). Escreva no lote `modelo`, `licenca` e `uso_comercial`: vai para o `.json` de cada som.
+O resumo do Mirli não é parecer jurídico: avise isso uma vez ao apresentar a galeria.
+
+## 2. Gerar (5 variações por efeito)
+
+1. Escolha os efeitos no `efeitos.json` (pedido vago como "gera os sons de combate" = todos; "som de explosão" = a categoria `explosoes`).
+   Efeito que não está no catálogo: acrescente com prompt em inglês e duração curta (0,3 a 2 s) e mostre o prompt na resposta.
+2. Para cada efeito, gere **5 variações** com `soundbox.generate`, uma chamada por variação (o `variations` vai só até 4, e seed fixa
+   deixa o som reproduzível):
+   - `prompt` e `duration_s` do catálogo; `model` = o modelo aprovado no passo 1
+   - `seed` = `1000 * <posição do efeito na categoria> + N` (N = 1 a 5), para não repetir seed entre efeitos
+   - `tags`: `["your-magic", "<categoria>", "<efeito>"]` (deixa achar no app do Mirli)
+   - Sem `negative_prompt`: o Stable Audio 3.0 SFX não aceita (`supports.negative_prompt: false`). Ponha "no music, no voice" no próprio prompt se precisar.
+3. Cada chamada do MCP devolve o caminho absoluto do WAV. (Pela API HTTP, `POST /api/generate` devolve um job; o som pronto está em
+   `GET /api/sounds/<id>` e o arquivo em `~/.mirli/sounds/<id>.wav`.) A duração pode sair menor que a pedida: o Mirli corta o silêncio
+   do fim. Anote num lote em `<scratchpad>/lote-audio.json`:
+   `{ categoria, efeito, variacao, arquivo, prompt, seed, modelo, licenca, uso_comercial, id_mirli }`.
+4. Na CPU leva uns 25 s por som de 2 s (medido aqui): 5 variações ≈ 2 min por efeito. Gere uma categoria por vez e conte para a pessoa o que já saiu.
+
+## 3. Organizar (manter os originais)
+
+```bash
+node .claude/skills/gerar-audio/kit/organizar.mjs <scratchpad>/lote-audio.json
+```
+
+- **Copia**, não move: o original continua no `~/.mirli` (biblioteca do app) e a cópia na pasta `originais/` não é editada nunca.
+- Cortar silêncio, normalizar ou converter (ex.: para `.ogg`) só **depois** da aprovação, em arquivo novo ao lado (`<efeito>-vN-editado.wav`),
+  com `ffmpeg`. O original fica.
+- Variação que já existe não é sobrescrita: para refazer, gere com outra seed e use o próximo número (`v6`, `v7`...).
+
+## 4. Apresentar para aprovação
+
+```bash
+node .claude/skills/gerar-audio/kit/galeria.mjs
+```
+
+Abra `biblioteca/galeria.html` no navegador (`xdg-open` ou o caminho absoluto em `file://`). Na resposta:
+- tabela por categoria: efeito, quantas variações saíram, modelo e `uso_comercial`
+- o caminho absoluto da galeria e o aviso de licença do passo 1
+- pergunte qual variação fica em cada efeito, ou o que refazer (prompt novo, mais curto, mais grave...)
+
+Quando a pessoa escolher: grave em `biblioteca/aprovados.json`, copie a variação para `prontos/<categoria>/<efeito>.wav`, rode a galeria de
+novo (a escolhida fica marcada ✓). **Pare aí.**
+
+## Não fazer
+
+- **Não integrar no jogo** (nada em `public/`, `app/` ou hooks de som) sem a pessoa pedir. Levar o som para o jogo é outra tarefa e,
+  se precisar de sistema de áudio novo, é mudança de arquitetura: pergunte antes, como manda o CLAUDE.md.
+- Gerar com modelo de licença `no`/desconhecida, ou `conditional` sem o "ok" da pessoa.
+- Apagar ou sobrescrever qualquer WAV de `originais/` ou do `~/.mirli` (`soundbox.delete_sound` só se a pessoa pedir).
+- Instalar o Mirli ou baixar modelos sem perguntar.
+- Prompt com nome de jogo, marca ou som famoso ("som do Mario"): descreva material, ação e espaço.
+
+## Git
+
+`biblioteca/**/originais/` fica fora do git (`.gitignore` da skill): 5 variações de ~20 efeitos passam de 100 MB. Os originais ficam no disco
+e no app do Mirli. Só `prontos/` (o aprovado) e os `.json` de metadados são versionados.
