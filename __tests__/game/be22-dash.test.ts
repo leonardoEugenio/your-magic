@@ -37,16 +37,16 @@ describe("be22 — dash com duração que fere o caminho todo", () => {
     const ctx = arena();
     expect(attack(ctx.cave, "p1", START, 0)).toBe("swung");
     expect(ctx.p1.position).toEqual({ x: 3, y: 3 });
-    // 8 células em 180 ms: uma a cada 22,5 ms. Na metade (90 ms), andou 4 de 8.
+    // 5 células em 180 ms: uma a cada 36 ms. Na metade (90 ms), andou 2 de 5 (o meio, em células inteiras).
     stepDashes(ctx.cave, START + 90);
-    expect(ctx.p1.position).toEqual({ x: 7, y: 3 });
+    expect(ctx.p1.position).toEqual({ x: 5, y: 3 });
     expect(move(ctx.cave, "p1", 0, 1, START + 95)).toBe("blocked");
     expect(attack(ctx.cave, "p1", START + 100, 0)).toBe("too-soon");
     stepDashes(ctx.cave, START + 180);
-    expect(ctx.p1.position).toEqual({ x: 11, y: 3 });
+    expect(ctx.p1.position).toEqual({ x: 8, y: 3 });
     expect(ctx.p1.dashing).toBeUndefined();
     stepDashes(ctx.cave, START + 400);
-    expect(ctx.p1.position).toEqual({ x: 11, y: 3 });
+    expect(ctx.p1.position).toEqual({ x: 8, y: 3 });
 
     // Parede a 2 células: para antes dela.
     const walled = arena();
@@ -55,24 +55,24 @@ describe("be22 — dash com duração que fere o caminho todo", () => {
     stepDashes(walled.cave, START + 500);
     expect(walled.p1.position).toEqual({ x: 4, y: 3 });
 
-    // Diagonal (8 direções): a mesma distância da reta, não 8 passos de √2 (6 passos ≈ 8,5 células), nos mesmos 180 ms.
+    // Diagonal (8 direções): a mesma distância da reta, não 5 passos de √2 (4 passos ≈ 5,7 células), nos mesmos 180 ms.
     const diagonal = arena();
     place(diagonal.p1, 4, 1);
     attack(diagonal.cave, "p1", START, 45);
     stepDashes(diagonal.cave, START + 180);
-    expect(diagonal.p1.position).toEqual({ x: 10, y: 7 });
+    expect(diagonal.p1.position).toEqual({ x: 8, y: 5 });
     expect(diagonal.p1.dashing).toBeUndefined();
-    expect(Math.abs(Math.hypot(6, 6) - 8)).toBeLessThan(Math.SQRT2 / 2 + 0.01);
+    expect(Math.abs(Math.hypot(4, 4) - 5)).toBeLessThan(Math.SQRT2 / 2 + 0.01);
   });
 
   it("@spec:AC-249 inimigos no começo e no fim do caminho, dentro da faixa, levam o dano; fora dela, não", () => {
     const ctx = arena();
     const first = enemy(ctx, "a", 4, 2); // ao lado da primeira célula do caminho
-    const last = enemy(ctx, "b", 10, 4); // ao lado do fim do caminho
+    const last = enemy(ctx, "b", 7, 4); // ao lado do fim do caminho
     const outside = enemy(ctx, "c", 5, 5); // a 2 células do caminho: fora da faixa de 3
     attack(ctx.cave, "p1", START, 0);
     stepDashes(ctx.cave, START + 500);
-    expect(ctx.p1.position.x).toBe(11);
+    expect(ctx.p1.position.x).toBe(8);
     expect(first.health).toBe(90);
     expect(last.health).toBe(90);
     expect(outside.health).toBe(100);
@@ -127,12 +127,12 @@ describe("be22 — dash com duração que fere o caminho todo", () => {
     expect(ctx.p1.dashes).toBe(2);
   });
 
-  it("@spec:AC-254 a Espada: 8 células em 180 ms (6 passos na diagonal), dano 10, faixa 3, empurrão 1, atravessa 3, cooldown 400, efeito raio", () => {
+  it("@spec:AC-254 a Espada: 5 células em 180 ms (4 passos na diagonal), dano 10, faixa 3, empurrão 1, atravessa 3, cooldown 400, efeito raio", () => {
     const weapon = espada();
-    expect(weapon).toMatchObject({ dash: 8, dashMs: 180, playerDamage: 10, dashWidth: 3, dashKnockback: 1, dashPierce: 3, cooldown: 400, dashEffect: "raio" });
-    expect(dashSpeedOf(weapon)).toBeCloseTo(44.4, 1);
-    expect(dashSteps(weapon, { x: 1, y: 0 })).toBe(8);
-    expect(dashSteps(weapon, { x: 1, y: 1 })).toBe(6);
+    expect(weapon).toMatchObject({ dash: 5, dashMs: 180, playerDamage: 10, dashWidth: 3, dashKnockback: 1, dashPierce: 3, cooldown: 400, dashEffect: "raio" });
+    expect(dashSpeedOf(weapon)).toBeCloseTo(27.8, 1);
+    expect(dashSteps(weapon, { x: 1, y: 0 })).toBe(5);
+    expect(dashSteps(weapon, { x: 1, y: 1 })).toBe(4);
     // O ponto de partida vai na view (a tela desenha o raio a partir dele).
     const ctx = arena();
     const watcher = spawnPlayer(ctx.cave, "p2", "aliado", "vermelho");

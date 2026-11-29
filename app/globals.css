@@ -280,3 +280,17 @@ body {
   70%, 100% { filter: brightness(1.7) saturate(1.4); }
 }
 .c4-blink { animation: c4-blink 500ms steps(1, end) infinite; }
+
+/* Espera da arma (be23): o traço cinza claro completa a volta da barra de munição. */
+@keyframes wait-border {
+  from { stroke-dashoffset: var(--wait-from); }
+  to { stroke-dashoffset: 0; }
+}
+.wait-border {
+  fill: none;
+  stroke: #e5e7eb;
+  stroke-width: 2;
+  animation-name: wait-border;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}

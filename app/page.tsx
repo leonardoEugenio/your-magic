@@ -6,7 +6,7 @@ import { DeathScreen } from "@/app/components/cave/death-screen";
 import { CaveView } from "@/app/components/cave/cave-view";
 import { CheatMenu } from "@/app/components/cave/cheat-menu";
 import { WeaponBar } from "@/app/components/cave/weapon-bar";
-import { AmmoStatus } from "@/app/components/cave/ammo-status";
+import { StatusBars } from "@/app/components/cave/status-bars";
 import { WeaponForge } from "@/app/components/cave/weapon-forge";
 import { WeaponShop } from "@/app/components/cave/weapon-shop";
 import { ForgeReveal } from "@/app/components/cave/forge-reveal";
@@ -148,8 +148,8 @@ export default function Home() {
           paddingRight: "max(0.75rem, env(safe-area-inset-right))",
         }}
       >
+        <StatusBars health={view.self.health} slot={view.slotDetails[view.selectedSlot]} weaponWait={view.weaponWait} />
         <WeaponBar view={view} />
-        <AmmoStatus slot={view.slotDetails[view.selectedSlot]} />
         {FORGE_ENABLED && (
           <WeaponForge
             forging={forging}

@@ -1,0 +1,42 @@
+{
+  "feature": "be23-barras-de-status",
+  "timestamp": "2026-11-29T20:49:16.344Z",
+  "gitRev": "a101044",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 500,
+  "results": {
+    "AC-261": {
+      "status": "pass",
+      "testName": "barras de status (be23) @spec:AC-261 vida com 2/3 e munição com 1/3, cada uma com ícone e moldura em pixel art @spec:AC-261 vida com 2/3 e munição com 1/3, cada uma com ícone e moldura em pixel art",
+      "method": "jest-json"
+    },
+    "AC-262": {
+      "status": "pass",
+      "testName": "barras de status (be23) @spec:AC-262 a barra de vida mostra a vida atual (66,6 vira 67) e vazia com 0 @spec:AC-262 a barra de vida mostra a vida atual (66,6 vira 67) e vazia com 0",
+      "method": "jest-json"
+    },
+    "AC-263": {
+      "status": "pass",
+      "testName": "barras de status (be23) @spec:AC-263 a barra de munição mostra a carga, ∞ sem munição e o aviso com a carga em 0 @spec:AC-263 a barra de munição mostra a carga, ∞ sem munição e o aviso com a carga em 0",
+      "method": "jest-json"
+    },
+    "AC-264": {
+      "status": "pass",
+      "testName": "barras de status (be23) @spec:AC-264 o HUD de cima não tem a vida e o texto de munição não aparece @spec:AC-264 o HUD de cima não tem a vida e o texto de munição não aparece",
+      "method": "jest-json"
+    },
+    "AC-265": {
+      "status": "pass",
+      "testName": "be23 — espera da arma na view @spec:AC-265 depois de atacar, a view traz quanto falta do intervalo e o total @spec:AC-265 depois de atacar, a view traz quanto falta do intervalo e o total",
+      "method": "jest-json"
+    },
+    "AC-266": {
+      "status": "pass",
+      "testName": "espera na borda da barra de munição (be23) @spec:AC-266 a barra fica cinza e o traço contorna a borda até acabar a espera @spec:AC-266 a barra fica cinza e o traço contorna a borda até acabar a espera",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

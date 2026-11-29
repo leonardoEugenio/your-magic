@@ -200,7 +200,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     },
 
     viewFor(playerId) {
-      return cave.players.has(playerId) ? buildView(cave, playerId) : undefined;
+      return cave.players.has(playerId) ? buildView(cave, playerId, now()) : undefined;
     },
 
     teamOf(playerId) {
