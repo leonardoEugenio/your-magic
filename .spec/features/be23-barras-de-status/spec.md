@@ -24,6 +24,7 @@ acima da barra de armas, para acompanhar tudo sem tirar o olho da ação.
 - **Dado** um jogador na caverna
 - **Quando** a tela desenha o rodapé
 - **Então** logo acima da barra de armas aparece uma faixa com a barra de vida à esquerda, ocupando 2/3 da largura, e a barra de munição à direita, ocupando 1/3
+- **E** a barra cheia fica preenchida de ponta a ponta do vão da moldura, sem bordas vazias
 - **E** cada barra tem o seu ícone em pixel art (coração na vida, munição na munição), moldura em pixel art da folha `public/sprites/hud/status.png` + `.json`, gerada pela skill pixel-art, e desenho pixelado (sem suavizar)
 
 #### AC-262 — A barra de vida mostra a vida atual
@@ -39,7 +40,7 @@ acima da barra de armas, para acompanhar tudo sem tirar o olho da ação.
 - **Quando** a tela desenha a barra de munição
 - **Então** o preenchimento ocupa 4/6 da barra e aparece "4/6" (`role="progressbar"`, nome "Munição", valor 4 de 6)
 - **E** com uma arma sem munição na mão (soco, Espada, Picareta) a barra aparece cheia, com "∞"
-- **E** com a carga em 0 a barra fica vazia e o aviso "Sem munição: aperte R" aparece junto dela
+- **E** com a carga em 0 a barra fica vazia e o aviso "Sem munição: aperte R" aparece em cima das barras
 
 #### AC-264 — A vida no topo e o texto de munição saem
 
@@ -83,6 +84,7 @@ para saber por que o ataque não saiu e quando posso atacar de novo.
 | ASM-157 | Arma sem munição (soco e corpo a corpo) mostra a barra de munição cheia com "∞", e a espera aparece nela do mesmo jeito. | confirmada | O usuário escolheu "Cheia com ∞" em 2026-11-29. |
 | ASM-158 | A vida é sempre vermelha (cor do coração), sem mudar de cor por faixa como a barra antiga (verde, amarelo, vermelho). | confirmada | O usuário escolheu "Sempre vermelha" em 2026-11-29. |
 | ASM-159 | O traço contorna a barra no sentido horário a partir do canto de cima à esquerda; a tela anima sozinha a partir do `remainingMs` da última view (sem esperar outra view). | aberta | — |
+| ASM-162 | "Os alertas como o de recarga devem aparecer em cima das barras" = os avisos da arma (sem munição, recarga) ficam logo acima das barras de status; o erro do jogo continua no topo da caverna. | aberta | — |
 | ASM-160 | O golpe automático (andar contra a parede) não aparece como espera: a espera do soco no bloco mostrada é a do Espaço (300 ms). | aberta | — |
 
 ## Perguntas em aberto

@@ -2,6 +2,7 @@
 
 import type { CSSProperties } from "react";
 import sheet from "@/public/sprites/hud/status.json";
+import { WaitBorder } from "@/app/components/cave/wait-border";
 import { useWaitProgress } from "@/app/hooks/use-wait-progress";
 import { MAX_HEALTH, type WeaponWait } from "@/app/types/cave";
 import type { SlotView } from "@/app/types/weapon";
@@ -10,6 +11,8 @@ import type { SlotView } from "@/app/types/weapon";
 const SHEET_URL = "/sprites/hud/status.png";
 const SCALE = 2;
 const CAP_PX = 6 * SCALE;
+// O vão escuro começa 2 px dentro da ponta da moldura: o preenchimento vai de ponta a ponta dele.
+const GAP_X_PX = 2 * SCALE;
 const BAR_PX = 16 * SCALE;
 const GAP_Y_PX = 4 * SCALE;
 const GAP_H_PX = 8 * SCALE;
@@ -66,7 +69,7 @@ function Bar({ label, icon, fill, fraction, now, max, text, wait, dataAttr }: Ba
           <span className="min-w-0 flex-1" style={frameStyle("moldura-meio")} />
           <span className="shrink-0" style={{ width: CAP_PX, ...frameStyle("moldura-dir") }} />
         </div>
-        <span className="absolute overflow-hidden" style={{ left: CAP_PX, right: CAP_PX, top: GAP_Y_PX, height: GAP_H_PX }}>
+        <span className="absolute overflow-hidden" style={{ left: GAP_X_PX, right: GAP_X_PX, top: GAP_Y_PX, height: GAP_H_PX }}>
           <span
             data-part="fill"
             className="block h-full transition-[width] duration-150"
@@ -76,30 +79,7 @@ function Bar({ label, icon, fill, fraction, now, max, text, wait, dataAttr }: Ba
         <span className="absolute inset-0 flex items-center justify-center text-[10px] font-bold leading-none text-white [text-shadow:1px_1px_0_#000]">
           {text}
         </span>
-        {progress && (
-          <svg
-            aria-hidden="true"
-            data-part="wait-border"
-            data-wait-from={progress.startFraction}
-            className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-          >
-            {/* Traço que contorna a borda no sentido horário, do canto de cima à esquerda. */}
-            <rect
-              key={`${progress.startFraction}-${progress.remainingMs}`}
-              x="1"
-              y="1"
-              width="calc(100% - 2px)"
-              height="calc(100% - 2px)"
-              pathLength={100}
-              fill="none"
-              stroke="#e5e7eb"
-              strokeWidth="2"
-              strokeDasharray="100 100"
-              className="wait-border"
-              style={{ "--wait-from": 100 * (1 - progress.startFraction), animationDuration: `${progress.remainingMs}ms` } as CSSProperties}
-            />
-          </svg>
-        )}
+        {progress && <WaitBorder progress={progress} />}
       </div>
     </div>
   );
@@ -116,12 +96,20 @@ type StatusBarsProps = {
 export function StatusBars({ health, slot, weaponWait }: StatusBarsProps) {
   // A vida pode ter casas decimais; a tela mostra arredondado para cima.
   const shownHealth = Math.ceil(Math.max(0, Math.min(MAX_HEALTH, health)));
-  const hasAmmo = slot?.status === "pronta" && slot.ammo !== null && slot.ammoCapacity !== null;
-  const ammo = hasAmmo ? slot.ammo : 1;
-  const capacity = hasAmmo ? slot.ammoCapacity : 1;
+  // Arma sem munição (soco e corpo a corpo): barra cheia, com "∞".
+  const ready = slot?.status === "pronta" ? slot : null;
+  const hasAmmo = ready?.ammo != null && ready.ammoCapacity != null;
+  const ammo = hasAmmo ? (ready?.ammo ?? 0) : 1;
+  const capacity = hasAmmo ? (ready?.ammoCapacity ?? 1) : 1;
 
   return (
     <div data-hud="status-bars" className="flex w-full max-w-xl flex-col gap-1">
+      {/* Avisos da arma em cima das barras. */}
+      {hasAmmo && ammo === 0 && (
+        <p role="alert" className="text-center text-sm font-semibold text-red-400">
+          Sem munição: aperte R
+        </p>
+      )}
       <div className="flex w-full gap-3">
         <div className="min-w-0 basis-2/3">
           <Bar label="Vida" icon="coracao" fill="vida" fraction={shownHealth / MAX_HEALTH} now={shownHealth} max={MAX_HEALTH} text={String(shownHealth)} dataAttr="health" />
@@ -140,11 +128,6 @@ export function StatusBars({ health, slot, weaponWait }: StatusBarsProps) {
           />
         </div>
       </div>
-      {hasAmmo && ammo === 0 && (
-        <p role="alert" className="text-center text-sm font-semibold text-red-400">
-          Sem munição: aperte R
-        </p>
-      )}
     </div>
   );
 }

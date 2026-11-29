@@ -36,6 +36,9 @@ describe("barras de status (be23)", () => {
     const pixelated = Array.from(strip.querySelectorAll<HTMLElement>("span")).filter((el) => el.style.imageRendering === "pixelated");
     expect(pixelated.length).toBeGreaterThanOrEqual(10);
     expect(pixelated.every((el) => el.style.backgroundImage.includes("/sprites/hud/status.png"))).toBe(true);
+    // Cheia de ponta a ponta do vão: o preenchimento começa 2 px (× 2) dentro da ponta da moldura, não depois dela.
+    const fillArea = (healthCell.querySelector("[data-part='fill']") as HTMLElement).parentElement!;
+    expect([fillArea.style.left, fillArea.style.right]).toEqual(["4px", "4px"]);
   });
 
   it("@spec:AC-262 a barra de vida mostra a vida atual (66,6 vira 67) e vazia com 0", () => {
@@ -64,7 +67,11 @@ describe("barras de status (be23)", () => {
 
     rerender(<StatusBars health={100} slot={{ ...PISTOL, ammo: 0 }} />);
     expect(fillWidth("Munição")).toBe("0%");
-    expect(screen.getByRole("alert")).toHaveTextContent("Sem munição: aperte R");
+    const alert = screen.getByRole("alert");
+    expect(alert).toHaveTextContent("Sem munição: aperte R");
+    // O aviso fica em cima das barras.
+    const ammoBar = screen.getByRole("progressbar", { name: "Munição" });
+    expect(alert.compareDocumentPosition(ammoBar) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it("@spec:AC-264 o HUD de cima não tem a vida e o texto de munição não aparece", () => {
