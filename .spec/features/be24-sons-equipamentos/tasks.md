@@ -7,8 +7,7 @@
     (atalho: `onp-spec tarefa <feature> <T-xxx> <status>`)
 -->
 
-## T-105 — Catálogo e metadados: flecha, clique da mineradora, duração e hash [pendente]
-
+## T-105 — Catálogo e metadados: flecha, clique da mineradora, duração e hash [em-andamento]
 - Refs: US-083, AC-267, AC-268, AC-269, AC-273
 - Arquivos: .claude/skills/gerar-audio/efeitos.json, .claude/skills/gerar-audio/kit/organizar.mjs, .claude/skills/gerar-audio/kit/galeria.mjs, .claude/skills/gerar-audio/SKILL.md
 - Notas: `flecha` em `disparos-projeteis` e categoria nova `maquinas` com `clique-mineradora`. O organizar passa a gravar

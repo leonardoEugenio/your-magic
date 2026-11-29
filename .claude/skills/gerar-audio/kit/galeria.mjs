@@ -46,10 +46,11 @@ for (const [categoria, cat] of Object.entries(catalogo.categorias)) {
       total++;
       return `<div class="var${ok ? " ok" : ""}"><b>${esc(wav.replace(/\.wav$/, ""))}${ok ? " ✓" : ""}</b>
         <audio controls preload="none" src="${esc(rel)}"></audio>
-        <small>${duracaoWav(path.join(pasta, wav)).toFixed(2)} s · seed ${esc(meta.seed)} · ${esc(meta.modelo)} · uso comercial: ${esc(meta.uso_comercial)}</small></div>`;
+        <small>${(meta.duracao_s ?? duracaoWav(path.join(pasta, wav))).toFixed(2)} s · seed ${esc(meta.seed)} · ${esc(meta.modelo)} · uso comercial: ${esc(meta.uso_comercial)}</small></div>`;
     });
     linhas += `<section><h3>${esc(efeito)} <small>${wavs.length}/${catalogo.variacoes}</small></h3>
       <p class="prompt">${esc(ef.prompt)}</p>
+      ${ef.audicao ? `<p class="prompt">ouve-se até ${ef.audicao.range} células (cheio até ${ef.audicao.fullVolumeRange}, volume ${ef.audicao.volume}, queda ${ef.audicao.falloff})</p>` : ""}
       <div class="vars">${celulas.join("") || "<em>ainda não gerado</em>"}</div></section>`;
   }
   corpo += `<h2>${esc(cat.nome)} <small>${esc(categoria)}</small></h2>${linhas}`;

@@ -21,7 +21,16 @@ O Mirli (era "Soundbox"; o repositório, o comando e as ferramentas MCP ainda se
 | `biblioteca/aprovados.json` | `{ "<categoria>/<efeito>": "<efeito>-vN" }`: a escolha da pessoa |
 | `prontos/<categoria>/<efeito>.wav` | cópia da variação aprovada (versionada, como os `prontos/` da skill pixel-art) |
 
-Categorias (pastas): `socos-impactos`, `explosoes`, `dash-movimento`, `disparos-projeteis`, `carregamento`, `colisoes-blocos`.
+Categorias (pastas): `socos-impactos`, `explosoes`, `dash-movimento`, `disparos-projeteis`, `carregamento`, `colisoes-blocos`, `maquinas`.
+
+## Multiplayer: o som é seco, a distância é do jogo
+
+Um som é ouvido por quem está até um alcance da fonte, mais baixo quanto mais longe. Por isso:
+- **Prompt seco**: todo efeito pede `close mic, dry, no reverb` (sem "in a cave"). Eco ou distância embutidos no arquivo ficam errados de perto.
+- **Perfil de audição** em cada efeito (`audicao` no `efeitos.json`): `range` (até onde se ouve, em células; a visão é 9),
+  `fullVolumeRange` (até onde sai cheio), `volume` (0 a 1) e `falloff` (`linear` ou `suave`). É o mesmo tipo `SoundProfile`
+  de `app/types/sound.ts`, validado por `soundProfileSchema` (`app/lib/sound-schema.ts`); o volume a uma distância sai de
+  `hearingVolume` (`app/game/sound.ts`). Efeito novo ganha perfil; som alto (explosão) ouve-se longe, som de detalhe (clique) perto.
 
 ## 0. Preparar (só na primeira vez)
 
