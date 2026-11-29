@@ -21,7 +21,7 @@ export function dashSpeedOf(weapon: Weapon): number {
 }
 
 // Passos do dash na direção `step`: na diagonal cada passo anda √2 células,
-// então são menos passos para cobrir a mesma distância (8 → 6).
+// então são menos passos para cobrir a mesma distância (5 → 4).
 export function dashSteps(weapon: Weapon, step: Position): number {
   const distance = weapon.dash ?? 0;
   return step.x !== 0 && step.y !== 0 ? Math.round(distance / Math.SQRT2) : distance;
