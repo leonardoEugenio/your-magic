@@ -10,8 +10,7 @@
   independente das duas. T-090 mexe no mesmo arquivo da T-088 e vem depois dela.
 -->
 
-## T-087 — Servidor: visão guardada por jogador e linha de visão sem alocação [pendente]
-
+## T-087 — Servidor: visão guardada por jogador e linha de visão sem alocação [concluida]
 - Refs: US-068, AC-227, AC-228, AC-229, AC-230, AC-231
 - Arquivos: app/game/vision.ts, app/game/line-of-sight.ts, __tests__/game/be20-visao-rapida.test.ts
 - Esforço: medio
@@ -29,8 +28,7 @@
   cada jogador e omite quando é a mesma; a tela completa a view com a última
   recebida.
 
-## T-089 — Cliente: sombra do tamanho do mapa, escrita direto na imagem [pendente]
-
+## T-089 — Cliente: sombra do tamanho do mapa, escrita direto na imagem [concluida]
 - Refs: US-070, AC-234, AC-235
 - Arquivos: app/lib/light-map.ts, app/lib/cave-scene.ts, __tests__/lib/be17-light-map.test.ts, __tests__/lib/be20-sombra-leve.test.ts
 - Esforço: medio
