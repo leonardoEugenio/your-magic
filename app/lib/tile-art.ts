@@ -24,6 +24,8 @@ export type TileArtProps = {
   kind: TileKind;
   // Chão do ferro-velho da mineradora.
   yard?: boolean;
+  // Dentro da casa ou do quintal dela: sem enfeites.
+  bare?: boolean;
   x: number;
   y: number;
   // Parede com chão logo abaixo: mostra a face da frente (profundidade).

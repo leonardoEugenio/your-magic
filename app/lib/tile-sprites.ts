@@ -13,7 +13,7 @@ import type { StructureType } from "@/app/types/structure";
 
 const DECOR = ["deco-cristal", "deco-cogumelo", "deco-ossos", "deco-pedras"];
 // Parte do chão que ganha um enfeite (cristal, cogumelo, ossos, pedras).
-const DECOR_PERCENT = 4.5;
+const DECOR_PERCENT = 2.25;
 
 // Quadro da pedra (parede, rocha ou pedra escura) para os quatro casos de borda.
 function stoneFrame(prefix: string, front: boolean, rim: boolean): string {
@@ -32,9 +32,9 @@ const STRUCTURE_FRAME: Record<StructureType, [string, string]> = {
 };
 
 function paintFloor(ctx: CanvasRenderingContext2D, props: TileArtProps, left: number, top: number) {
-  const { x, y, shadow, flag, mat, structure } = props;
+  const { x, y, shadow, flag, mat, structure, bare } = props;
   drawFrame(ctx, SHEETS.tiles, shadow ? "chao-sombra" : `chao-${cellHash(x, y, 7) % 4}`, left, top);
-  const plain = !shadow && !flag && !mat && !structure;
+  const plain = !shadow && !flag && !mat && !structure && !bare;
   if (plain && cellHash(x, y, 31) % 100 < DECOR_PERCENT) drawFrame(ctx, SHEETS.tiles, DECOR[cellHash(x, y, 32) % DECOR.length], left, top);
 }
 

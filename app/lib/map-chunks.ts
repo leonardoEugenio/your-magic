@@ -6,6 +6,7 @@ import { paintTileSprites } from "@/app/lib/tile-sprites";
 import { STRUCTURES } from "@/app/types/structure";
 import { knowledge, tilePropsAt } from "@/app/lib/tile-knowledge";
 import { paintArt, type PaintTarget } from "@/app/lib/tile-paint";
+import { inYardOf } from "@/app/game/house";
 import { inYard } from "@/app/game/scrap-yard";
 import { MAP_HEIGHT, MAP_WIDTH, type PlayerView, type Yard } from "@/app/types/cave";
 
@@ -22,9 +23,9 @@ export type ChunkSurface = { ctx: PaintTarget & Pick<CanvasRenderingContext2D, "
 // Assinatura do que a célula mostra: mudou, repinta.
 function signature(props: TileArtProps | null): string {
   if (!props) return "";
-  const { kind, yard, front, rim, shadow, cracked, flag, mat, structure: s } = props;
+  const { kind, yard, bare, front, rim, shadow, cracked, flag, mat, structure: s } = props;
   const built = (s ? `|${s.type}${s.team}${s.damaged ? "d" : ""}` : "") + (mat ? `|tapete${mat}` : "");
-  return `${kind}${yard ? "y" : ""}${front ? "f" : ""}${rim ? "r" : ""}${shadow ? "s" : ""}${cracked ? "c" : ""}${flag ?? ""}${built}`;
+  return `${kind}${yard ? "y" : ""}${bare ? "b" : ""}${front ? "f" : ""}${rim ? "r" : ""}${shadow ? "s" : ""}${cracked ? "c" : ""}${flag ?? ""}${built}`;
 }
 
 export const chunkKey = (cx: number, cy: number) => `${cx},${cy}`;
@@ -130,7 +131,8 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
         const structure = structures.get(`${x},${y}`);
         const mat = mats.get(`${x},${y}`);
         const inside = yard !== null && inYard(yard, x, y);
-        return props && (structure || mat || inside) ? { ...props, structure, mat, yard: inside } : props;
+        const bare = (view.houses ?? []).some((house) => inYardOf(house, x, y));
+        return props && (structure || mat || inside || bare) ? { ...props, structure, mat, yard: inside, bare } : props;
       });
     },
   };

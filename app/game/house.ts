@@ -53,7 +53,7 @@ export function buildHouses(cave: Cave): void {
     }
     place(cave, team, house.door, "porta");
     place(cave, team, house.stairs, "escada");
-    clearYard(cave, house, toCenter);
+    clearYard(cave, house);
     return house;
   });
 }
@@ -64,15 +64,36 @@ export function buildHouses(cave: Cave): void {
 // parte que dá para minerar.
 const YARD_DEPTH = 10;
 const YARD_SIDE = 6;
+const YARD_WALL = 2;
 
-function clearYard(cave: Cave, house: House, toCenter: number) {
-  const first = toCenter === 1 ? house.x : house.door.x - YARD_DEPTH;
-  const last = toCenter === 1 ? house.door.x + YARD_DEPTH : house.x + house.size - 1;
-  for (let y = house.y - YARD_SIDE; y < house.y + house.size + YARD_SIDE; y++) {
-    for (let x = first; x <= last; x++) {
-      const index = y * cave.map.width + x;
-      if (x <= 0 || y <= 0 || x >= cave.map.width - 1 || y >= cave.map.height - 1) continue;
-      if (cave.map.cells[index] === "#" || cave.map.cells[index] === "i") cave.map.cells[index] = ".";
+// Área protegida da casa: ela mais o quintal (retângulo reto).
+export function yardBounds(house: House): { x0: number; x1: number; y0: number; y1: number } {
+  const toCenter = house.door.x > house.x + house.size / 2 ? 1 : -1;
+  return {
+    x0: toCenter === 1 ? house.x : house.door.x - YARD_DEPTH,
+    x1: toCenter === 1 ? house.door.x + YARD_DEPTH : house.x + house.size - 1,
+    y0: house.y - YARD_SIDE,
+    y1: house.y + house.size - 1 + YARD_SIDE,
+  };
+}
+
+export function inYardOf(house: House, x: number, y: number): boolean {
+  const { x0, x1, y0, y1 } = yardBounds(house);
+  return x >= x0 && x <= x1 && y >= y0 && y <= y1;
+}
+
+// Limpa o quintal e fecha uma moldura de YARD_WALL células de parede em volta
+// dele: nenhum bolsão da caverna encosta no quintal; para sair, só minerando.
+function clearYard(cave: Cave, house: House) {
+  const { x0, x1, y0, y1 } = yardBounds(house);
+  const { width, height } = cave.map;
+  for (let y = y0 - YARD_WALL; y <= y1 + YARD_WALL; y++) {
+    for (let x = x0 - YARD_WALL; x <= x1 + YARD_WALL; x++) {
+      if (x <= 0 || y <= 0 || x >= width - 1 || y >= height - 1) continue;
+      const index = y * width + x;
+      const inside = x >= x0 && x <= x1 && y >= y0 && y <= y1;
+      if (inside && (cave.map.cells[index] === "#" || cave.map.cells[index] === "i")) cave.map.cells[index] = ".";
+      if (!inside && cave.map.cells[index] === ".") cave.map.cells[index] = "#";
     }
   }
 }
