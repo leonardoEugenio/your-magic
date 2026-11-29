@@ -259,7 +259,12 @@ export type SpriteState = {
 // x, y: célula na janela · at: posição contínua no mapa (movimento livre).
 export type VisiblePlayer = SpriteState & { x: number; y: number; at?: { x: number; y: number }; floor?: number };
 
+// be23: espera da arma na mão — quanto falta e quanto ela dura no total (ms).
+export type WeaponWait = { remainingMs: number; totalMs: number };
+
 export type PlayerView = {
+  // be23: espera da arma na mão; ausente quando não há espera.
+  weaponWait?: WeaponWait;
   rows: string[];
   // Visão em linha reta no mapa inteiro: espaços permanecem ocultos, sem
   // revelar células atrás de paredes. `rows` continua sendo a janela da tela.
