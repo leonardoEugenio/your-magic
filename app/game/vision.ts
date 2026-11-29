@@ -20,6 +20,7 @@ import { cheatOn, enabledCheats } from "@/app/game/cheats";
 import { deathView } from "@/app/game/health";
 import { minerView } from "@/app/game/miner";
 import { fullMapRows, revealedWindow } from "@/app/game/reveal";
+import { weaponWait } from "@/app/game/weapon-wait";
 import { projectileWidthOf } from "@/app/game/projectile";
 
 const HIDDEN = " ";
@@ -89,7 +90,7 @@ function sightRowsOf(cave: Cave, playerId: string, position: Position): string[]
   return sightRows;
 }
 
-export function buildView(cave: Cave, playerId: string): PlayerView {
+export function buildView(cave: Cave, playerId: string, now = Date.now()): PlayerView {
   const me = cave.players.get(playerId);
   if (!me) throw new Error(`Jogador ${playerId} não está na caverna`);
 
@@ -170,6 +171,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     ? cave.explosions.map(({ id, position, radius }) => ({ id, x: position.x - originX, y: position.y - originY, radius })).filter(seen)
     : [];
 
+  const wait = weaponWait(me, now);
   const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
   return {
     rows,
@@ -185,7 +187,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), death: deathView(me), hitsLanded: me.hitsLanded ?? 0 },
+    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
     lit: litInView,
   };
 }
