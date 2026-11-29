@@ -113,8 +113,9 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   if (!player) return "unknown-player";
   player.inputSeq = Math.max(player.inputSeq, seq);
   if (dx === 0 && dy === 0) return "blocked";
-  // be22: durante o dash o boneco não anda (é o dash que o leva).
-  if (player.dashing) return "blocked";
+  // be22: durante o dash o boneco não anda (é o dash que o leva). be30: nem
+  // durante o empurrão da explosão.
+  if (player.dashing || player.knockback) return "blocked";
 
   const refill = Number.isFinite(player.lastMoveAt) ? (now - player.lastMoveAt) / MOVE_STEP_MS : MOVE_BURST_STEPS;
   player.moveTokens = Math.min(MOVE_BURST_STEPS, player.moveTokens + Math.max(0, refill));
@@ -154,7 +155,7 @@ export function attack(cave: Cave, id: string, now: number, angle?: number): Att
 
   const slot = player.slots[player.selectedSlot];
   if (!slot || !isReady(slot)) return "no-weapon";
-  if (player.dashing) return "too-soon";
+  if (player.dashing || player.knockback) return "too-soon";
   const rushed = cheatOn(player, "noCooldown");
   if (!rushed && (now - player.lastPunchAt < slot.weapon.cooldown || now < player.reloadReadyAt)) return "too-soon";
   if (!rushed && punchBlockResting(player, slot.weapon, now)) return "too-soon";

@@ -1,0 +1,42 @@
+{
+  "feature": "be30-empurrao-explosao",
+  "timestamp": "2026-11-29T23:35:46.163Z",
+  "gitRev": "741c7b7",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 558,
+  "results": {
+    "AC-310": {
+      "status": "pass",
+      "testName": "be30 — empurrão da explosão célula a célula @spec:AC-310 o inimigo a 2 blocos anda 1 célula a cada 60 ms e chega a 3 células em 180 ms @spec:AC-310 o inimigo a 2 blocos anda 1 célula a cada 60 ms e chega a 3 células em 180 ms",
+      "method": "jest-json"
+    },
+    "AC-311": {
+      "status": "pass",
+      "testName": "be30 — empurrão da explosão célula a célula @spec:AC-311 durante o empurrão o jogador não anda nem ataca; depois volta a andar e atacar @spec:AC-311 durante o empurrão o jogador não anda nem ataca; depois volta a andar e atacar",
+      "method": "jest-json"
+    },
+    "AC-312": {
+      "status": "pass",
+      "testName": "be30 — empurrão da explosão célula a célula @spec:AC-312 com parede a 1 célula atrás, anda só 1 célula, para e recupera o controle @spec:AC-312 com parede a 1 célula atrás, anda só 1 célula, para e recupera o controle",
+      "method": "jest-json"
+    },
+    "AC-313": {
+      "status": "pass",
+      "testName": "be30 — empurrão da explosão célula a célula @spec:AC-313 o empurrão não conta como dash: nem contador nem ponto de partida do raio mudam @spec:AC-313 o empurrão não conta como dash: nem contador nem ponto de partida do raio mudam",
+      "method": "jest-json"
+    },
+    "AC-314": {
+      "status": "pass",
+      "testName": "be30 — empurrão da explosão célula a célula @spec:AC-314 a explosão no meio de um dash corta o dash e o boneco é jogado para longe do C4 @spec:AC-314 a explosão no meio de um dash corta o dash e o boneco é jogado para longe do C4",
+      "method": "jest-json"
+    },
+    "AC-315": {
+      "status": "pass",
+      "testName": "be30 — empurrão da explosão célula a célula @spec:AC-315 dois jogadores alinhados com o C4 são empurrados as 3 células, sem um travar o outro @spec:AC-315 dois jogadores alinhados com o C4 são empurrados as 3 células, sem um travar o outro",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

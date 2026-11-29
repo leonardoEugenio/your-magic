@@ -1,5 +1,6 @@
 import { spawnPlayer } from "@/app/game/cave";
 import { detonate } from "@/app/game/charge";
+import { stepKnockbacks } from "@/app/game/knockback";
 import { respawnPlayer } from "@/app/game/health";
 import { normalizeWeapon } from "@/app/game/weapon";
 import { punchValues } from "@/app/lib/weapon-schema";
@@ -39,6 +40,8 @@ describe("C4 empurra quem sobrevive", () => {
     enemy.position = { x: 10, y: 4 };
     plantAt(cave, 8, 4);
     detonate(cave, "p1");
+    // be30: o empurrão anda célula a célula; depois de 1 s já acabou.
+    stepKnockbacks(cave, 1000);
     expect(enemy.health).toBe(20);
     expect(enemy.position).toEqual({ x: 13, y: 4 });
   });
@@ -70,6 +73,7 @@ describe("C4 empurra quem sobrevive", () => {
     ally.position = { x: 8, y: 3 };
     plantAt(cave, 8, 4);
     detonate(cave, "p1");
+    stepKnockbacks(cave, 1000);
     expect(p1.health).toBe(20);
     expect(p1.position).toEqual({ x: 3, y: 4 });
     expect(ally.health).toBe(100);

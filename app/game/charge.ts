@@ -1,7 +1,8 @@
 import { areaCells, breakArea } from "@/app/game/area";
 import { cheatOn } from "@/app/game/cheats";
 import { damagePlayer } from "@/app/game/health";
-import { slide, snapStep } from "@/app/game/slide";
+import { startKnockback } from "@/app/game/knockback";
+import { snapStep } from "@/app/game/slide";
 import { hitStructure } from "@/app/game/structures";
 import type { Cave, CavePlayer, PlantedCharge, Position } from "@/app/types/cave";
 
@@ -64,7 +65,8 @@ function byCell(charges: PlantedCharge[]): PlantedCharge[][] {
 // carga. Vários C4 na mesma célula viram uma explosão maior (raio + 1 por C4
 // extra) e mais forte. Inimigos e o próprio dono (be17: quem aciona também
 // se fere) perdem vida pela distância; aliados, não. Quem sobrevive no raio
-// (inimigo, dono e aliados) é empurrado 3 células para longe do C4.
+// (inimigo, dono e aliados) é empurrado 3 células para longe do C4, célula a
+// célula ao longo do tempo (be30, app/game/knockback.ts).
 // Devolve quantas paredes quebraram.
 export function detonate(cave: Cave, id: string, now = 0): number {
   const owner = cave.players.get(id);
@@ -98,7 +100,7 @@ export function detonate(cave: Cave, id: string, now = 0): number {
     }
     // Do mais longe para o mais perto, para ninguém bloquear quem vem atrás.
     survivors.sort((a, b) => b.distance - a.distance);
-    for (const { target, step } of survivors) slide(cave, target, step, C4_PUSH_CELLS);
+    for (const { target, step } of survivors) startKnockback(target, step, C4_PUSH_CELLS, now);
   }
   return broken;
 }
