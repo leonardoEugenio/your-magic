@@ -30,6 +30,14 @@ export function wallDamageOf(weapon: Weapon): number {
   return Math.max(1, Math.floor(weapon.damage));
 }
 
+// Sem `structureDamage`, a arma tira das construções metade do que tira da
+// pedra: muro, portão e casa são bem mais duros que a parede da caverna.
+const STRUCTURE_FALLBACK_FACTOR = 0.5;
+
+export function structureDamageOf(weapon: Weapon): number {
+  return weapon.structureDamage ?? wallDamageOf(weapon) * STRUCTURE_FALLBACK_FACTOR;
+}
+
 // Golpe ou projétil que parou em `hit` tira o dano da arma das paredes
 // atingidas: a parede atingida (se `hitWall`), o quadrado do raio de impacto
 // em volta dela e a área da explosão (se ligada). Cada parede conta uma vez,
@@ -43,6 +51,7 @@ export function breakArea(
   direction: Direction,
   weapon: Weapon,
   hitWall: boolean,
+  skipStructures = false,
 ): number {
   const targets: Position[] = [];
   if (hitWall) {
@@ -57,12 +66,14 @@ export function breakArea(
   const hitStructures = new Set<string>();
   for (const { x, y } of targets) {
     // Construção na célula: só ela leva o golpe (e só se for do inimigo).
-    if (structureAt(cave, x, y)) hitStructures.add(`${x},${y}`);
+    if (structureAt(cave, x, y)) {
+      if (!skipStructures) hitStructures.add(`${x},${y}`);
+    }
     else if (cellAt(cave.map, x, y) === "#") hitCells.add(y * cave.map.width + x);
   }
   for (const key of hitStructures) {
     const [x, y] = key.split(",").map(Number);
-    hitStructure(cave, owner, x, y, damage);
+    hitStructure(cave, owner, x, y, structureDamageOf(weapon));
   }
 
   let broken = 0;

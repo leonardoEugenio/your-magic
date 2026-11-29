@@ -1,5 +1,6 @@
 import type { Explored } from "@/app/lib/explored";
 import type { StructureLook } from "@/app/lib/structure-art";
+import type { FlagTeam } from "@/app/lib/tile-art";
 import { tileArt, type TileArtProps } from "@/app/lib/tile-art";
 import { STRUCTURES } from "@/app/types/structure";
 import { knowledge, tilePropsAt } from "@/app/lib/tile-knowledge";
@@ -19,8 +20,8 @@ export type ChunkSurface = { ctx: PaintTarget & Pick<CanvasRenderingContext2D, "
 // Assinatura do que a célula mostra: mudou, repinta.
 function signature(props: TileArtProps | null): string {
   if (!props) return "";
-  const { kind, front, rim, shadow, cracked, flag, structure: s } = props;
-  const built = s ? `|${s.type}${s.team}${s.damaged ? "d" : ""}` : "";
+  const { kind, front, rim, shadow, cracked, flag, mat, structure: s } = props;
+  const built = (s ? `|${s.type}${s.team}${s.damaged ? "d" : ""}` : "") + (mat ? `|tapete${mat}` : "");
   return `${kind}${front ? "f" : ""}${rim ? "r" : ""}${shadow ? "s" : ""}${cracked ? "c" : ""}${flag ?? ""}${built}`;
 }
 
@@ -31,6 +32,15 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
   const painted = new Map<string, string>();
   // Construções que o jogador já viu (ficam desenhadas na memória, como o terreno).
   const structures = new Map<string, StructureLook>();
+  // Tapetes na frente das portas das casas (as casas não mudam de lugar).
+  const mats = new Map<string, FlagTeam>();
+
+  function rememberMats(view: PlayerView) {
+    for (const house of view.houses ?? []) {
+      const outward = house.door.x > house.x + house.size / 2 ? 1 : -1;
+      mats.set(`${house.door.x + outward},${house.door.y}`, house.team);
+    }
+  }
 
   function rememberStructures(view: PlayerView) {
     view.rows.forEach((row, y) => {
@@ -81,6 +91,7 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
       const { known } = knowledge(view, explored);
       const cracked = new Set(view.cracks.map((crack) => `${view.origin.x + crack.x},${view.origin.y + crack.y}`));
       rememberStructures(view);
+      rememberMats(view);
       const cells: [number, number][] = [];
       const height = view.rows.length;
       const width = view.rows[0]?.length ?? 0;
@@ -96,7 +107,8 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
       return paintCells(cells, (x, y) => {
         const props = tilePropsAt(known, x, y, cracked.has(`${x},${y}`));
         const structure = structures.get(`${x},${y}`);
-        return props && structure ? { ...props, structure } : props;
+        const mat = mats.get(`${x},${y}`);
+        return props && (structure || mat) ? { ...props, structure, mat } : props;
       });
     },
   };

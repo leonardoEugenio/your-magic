@@ -29,7 +29,8 @@ export type WeaponSpec = { [K in WeaponFieldName]: FieldValue<(typeof WEAPON_FIE
 // parede continua sendo `damage`) · `dash`: células que o boneco avança no
 // golpe · `reloadMs`: tempo da recarga (sem disparar até ela terminar) ·
 // `autoReload` (Arco): a carga acabou, recarrega sozinha em `reloadMs`,
-// cobrando `ammo_cost` pontos de matéria.
+// cobrando `ammo_cost` pontos de matéria · `structureDamage`: dano em
+// construções (muro, portão, casa); sem ele vale metade do dano em parede.
 export type Weapon = WeaponSpec & {
   price: number;
   plantable?: boolean;
@@ -37,6 +38,7 @@ export type Weapon = WeaponSpec & {
   dash?: number;
   reloadMs?: number;
   autoReload?: boolean;
+  structureDamage?: number;
 };
 
 // Um espaço ocupado da barra. Fica pronta quando `progress` chega a `weapon.price`.

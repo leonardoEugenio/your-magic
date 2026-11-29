@@ -56,14 +56,32 @@ const houseWall: Painter = (team) => [
   rect(1, 1, 14, 1, TEAM_COLOR[team], 0.8),
 ];
 
-// Porta da casa: madeira escura com maçaneta.
+// Porta da casa: moldura dourada com a faixa do time no alto, lanternas acesas
+// nos quatro cantos e tábuas escuras no meio. É a peça mais chamativa da casa,
+// para dar para achar a entrada de longe.
 const door: Painter = (team) => [
   rect(0, 0, 16, 16, INK),
-  rect(2, 1, 12, 15, "#6b4423"),
-  rect(2, 1, 12, 2, TEAM_COLOR[team]),
-  rect(7, 3, 1, 13, "#4a2e16"),
+  rect(1, 1, 14, 14, "#e8c547"),
+  rect(3, 2, 10, 13, "#4a2e16"),
+  rect(3, 2, 10, 2, TEAM_COLOR[team]),
+  rect(7, 4, 1, 11, "#2e1b0c"),
   rect(10, 8, 2, 2, "#e8c547"),
+  rect(1, 1, 2, 2, "#fff3b0"),
+  rect(13, 1, 2, 2, "#fff3b0"),
+  rect(1, 13, 2, 2, "#fff3b0"),
+  rect(13, 13, 2, 2, "#fff3b0"),
 ];
+
+// Tapete na frente da porta (sobre o chão, do lado de fora): borda na cor do
+// time e miolo claro, marcando por onde se entra.
+export function matArt(team: Team): ArtNode[] {
+  return [
+    rect(1, 3, 14, 10, INK),
+    rect(2, 4, 12, 8, TEAM_COLOR[team]),
+    rect(4, 6, 8, 4, "#f0d9a8"),
+    rect(7, 7, 2, 2, TEAM_COLOR[team]),
+  ];
+}
 
 // Escada: degraus de madeira subindo.
 const stairs: Painter = () => [

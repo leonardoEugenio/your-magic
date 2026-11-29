@@ -13,6 +13,8 @@ export type BuildableType = (typeof BUILDABLE_TYPES)[number];
 // Quem atravessa a peça: ninguém, só o próprio time (portas) ou todos (escada).
 export type Passable = "none" | "team" | "all";
 
+// Vida das construções: o C4 colado tira 100 de cada vez (app/game/charge.ts),
+// então o muro (300) pede 3 C4. O soco tira 0,5 por golpe e a picareta 6.
 export type StructureInfo = {
   name: string;
   // Matéria cobrada ao construir; desmontar devolve metade (para baixo).
@@ -25,12 +27,12 @@ export type StructureInfo = {
 };
 
 export const STRUCTURES: Record<StructureType, StructureInfo> = {
-  muro: { name: "Muro", cost: 2, health: 6, passable: "none", blocksSight: true, art: "structure/muro" },
-  portao: { name: "Portão", cost: 4, health: 8, passable: "team", blocksSight: true, art: "structure/portao" },
+  muro: { name: "Muro", cost: 2, health: 300, passable: "none", blocksSight: true, art: "structure/muro" },
+  portao: { name: "Portão", cost: 4, health: 400, passable: "team", blocksSight: true, art: "structure/portao" },
   // Casa inicial (fase B): já nasce em volta da bandeira; não se constrói.
-  parede_casa: { name: "Parede da casa", cost: 0, health: 30, passable: "none", blocksSight: true, art: "structure/parede_casa" },
-  porta: { name: "Porta", cost: 0, health: 20, passable: "team", blocksSight: true, art: "structure/porta" },
-  escada: { name: "Escada", cost: 0, health: 20, passable: "all", blocksSight: false, art: "structure/escada" },
+  parede_casa: { name: "Parede da casa", cost: 0, health: 450, passable: "none", blocksSight: true, art: "structure/parede_casa" },
+  porta: { name: "Porta", cost: 0, health: 300, passable: "team", blocksSight: true, art: "structure/porta" },
+  escada: { name: "Escada", cost: 0, health: 300, passable: "all", blocksSight: false, art: "structure/escada" },
 };
 
 // Raio (em células) em volta da própria bandeira onde o time pode construir.

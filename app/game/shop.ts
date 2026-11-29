@@ -11,9 +11,10 @@ function item(id: ShopItemId, category: ShopCategory, changes: Partial<Weapon>):
 export const SHOP_ITEMS: readonly ShopItem[] = [
   item("picareta", "equipamento", {
     name: "Picareta",
-    description: "Avança 2 células e tira 10 de vida; quebra a parede num golpe.",
+    description: "Avança 2 células e tira 10 de vida; quebra a pedra num golpe (muros e portões demoram).",
     price: 6,
     damage: 2,
+    structureDamage: 6,
     max_range: 2,
     cooldown: 500,
     playerDamage: 10,
@@ -24,6 +25,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     description: "Avança 2 células e tira 10 de vida do inimigo no caminho.",
     price: 8,
     damage: 1,
+    structureDamage: 2,
     max_range: 2,
     impact_radius: 1,
     cooldown: 400,
@@ -61,10 +63,11 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("c4", "equipamento", {
     name: "C4",
-    description: "Planta com Espaço, detona com F: perto mata, empilhado explode mais.",
+    description: "Planta com Espaço, detona com F: perto mata, empilhado explode mais; 3 C4 derrubam um muro.",
     price: 20,
     weapon_type: "explosiva",
     damage: 2,
+    structureDamage: 100,
     cooldown: 300,
     explosion_enabled: true,
     explosion_radius: 2,

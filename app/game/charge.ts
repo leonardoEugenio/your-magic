@@ -1,5 +1,6 @@
-import { breakArea } from "@/app/game/area";
+import { areaCells, breakArea } from "@/app/game/area";
 import { damagePlayer } from "@/app/game/health";
+import { hitStructure } from "@/app/game/structures";
 import type { Cave, CavePlayer, PlantedCharge } from "@/app/types/cave";
 
 // Quanto tempo a explosão fica na caverna para a tela animar (ASM-101).
@@ -28,6 +29,13 @@ export function c4DamageAt(distance: number, stacked: number): number {
   return C4_DAMAGE + C4_STEP * (stacked - 1) - C4_STEP * Math.max(0, distance - 1);
 }
 
+// Dano de um C4 numa construção a `distance` blocos: `perCharge` (100) colado,
+// 20 a menos a cada bloco além do primeiro. C4 empilhados na mesma célula
+// somam: 3 juntos = 3 explosões inteiras (derrubam um muro).
+export function c4StructureDamageAt(perCharge: number, distance: number, stacked: number): number {
+  return stacked * Math.max(0, perCharge - C4_STEP * Math.max(0, distance - 1));
+}
+
 // Os C4 do dono agrupados por célula.
 function byCell(charges: PlantedCharge[]): PlantedCharge[][] {
   const groups = new Map<string, PlantedCharge[]>();
@@ -51,7 +59,12 @@ export function detonate(cave: Cave, id: string, now = 0): number {
   for (const group of byCell(mine)) {
     const { position, weapon } = group[0];
     const radius = Math.round(weapon.explosion_radius) + group.length - 1;
-    broken += breakArea(cave, owner, position, "right", { ...weapon, explosion_radius: radius }, false);
+    // A pedra da caverna leva o dano de sempre; as construções, o dano por distância.
+    broken += breakArea(cave, owner, position, "right", { ...weapon, explosion_radius: radius }, false, true);
+    for (const cell of areaCells(position, radius, weapon.explosion_shape, "right")) {
+      const away = Math.max(Math.abs(cell.x - position.x), Math.abs(cell.y - position.y));
+      hitStructure(cave, owner, cell.x, cell.y, c4StructureDamageAt(weapon.structureDamage ?? 0, away, group.length));
+    }
     cave.explosions.push({ id: nextExplosionId++, position: { ...position }, radius, at: now });
 
     for (const target of [...cave.players.values()]) {
