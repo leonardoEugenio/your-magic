@@ -31,7 +31,7 @@
 
 ## T-098 — O próprio tiro por cima da sombra [pendente]
 - Refs: US-078, AC-256
-- Arquivos: app/components/cave/camera-layer.tsx, app/components/cave/cave-view.tsx, app/tests/be22-tiro-na-sombra.spec.ts
+- Arquivos: app/tests/be22-tiro-na-sombra.spec.ts
 - Esforço: medio
 
 ## T-099 — Som de acerto do tiro [pendente]
