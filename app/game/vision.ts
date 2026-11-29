@@ -185,7 +185,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), death: deathView(me) },
+    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), death: deathView(me), hitsLanded: me.hitsLanded ?? 0 },
     lit: litInView,
   };
 }

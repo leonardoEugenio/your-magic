@@ -128,6 +128,8 @@ export type CavePlayer = {
   dashes: number;
   // Direção do último dash em graus (múltiplo de 45°: reta ou diagonal).
   dashAngle?: number;
+  // be22: quantos tiros deste jogador já tiraram vida de um inimigo (a tela toca o som de acerto).
+  hitsLanded?: number;
   // be22: onde o último dash começou (a tela desenha o raio daqui até o boneco)
   // e o dash em andamento, se houver (app/game/dash.ts).
   dashFrom?: Position;
@@ -266,6 +268,8 @@ export type PlayerView = {
   miner?: MinerView;
   // Só aparece enquanto o jogador está morto.
   death?: DeathView;
+  // be22: quantos tiros do jogador já acertaram um inimigo (subiu = som de acerto).
+  hitsLanded?: number;
   // Cheats de teste ligados (a tela mostra o menu e ajusta o que depende deles).
   cheats?: CheatId[];
   // "Ver tudo" ligado: a tela mostra o mapa inteiro, sem sombra nem telhado.

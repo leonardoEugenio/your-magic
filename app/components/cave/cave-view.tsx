@@ -7,6 +7,7 @@ import { BaseRing, BuildBar, BuildGhost } from "@/app/components/cave/build-over
 import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { PerfStats } from "@/app/components/cave/perf-stats";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
+import { useHitSound } from "@/app/hooks/use-hit-sound";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { canBuildAt, cellUnderMouse, useBuildMode } from "@/app/hooks/use-build-mode";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
@@ -66,6 +67,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow: shadow && !view.reveal, username, selfMotion, lookAngle: aimAngle });
   // C4 explodiu perto (be16): o canvas e o quadro tremem juntos.
   const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
+  useHitSound(view.hitsLanded);
   const shake = shaking ? "screen-shake" : "";
   // Modo construção (fase A): o clique constrói em vez de atacar.
   const building = useBuildMode(true);

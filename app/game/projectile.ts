@@ -75,7 +75,9 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
   // Inimigo ao alcance da largura do tiro leva o dano e para o projétil (o aliado, o tiro atravessa).
   const enemy = owner && enemyNear(cave, owner, next, projectileWidthOf(projectile.weapon));
   if (enemy) {
-    damagePlayer(cave, owner, enemy, playerDamageOf(projectile.weapon), { how: "weapon", weapon: projectile.weapon.name });
+    const result = damagePlayer(cave, owner, enemy, playerDamageOf(projectile.weapon), { how: "weapon", weapon: projectile.weapon.name });
+    // be22: acertou quem não é aliado: a tela de quem atirou toca o som de acerto.
+    if (result !== "ally") owner.hitsLanded = (owner.hitsLanded ?? 0) + 1;
     return false;
   }
   projectile.position = next;
