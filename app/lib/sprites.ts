@@ -1,0 +1,70 @@
+import construcoesAzul from "@/public/sprites/construcoes/base-azul.json";
+import construcoesVermelho from "@/public/sprites/construcoes/base-vermelho.json";
+import itens from "@/public/sprites/itens/itens.json";
+import aventureiroAzul from "@/public/sprites/personagens/aventureiro-azul.json";
+import aventureiroVermelho from "@/public/sprites/personagens/aventureiro-vermelho.json";
+import tiles from "@/public/sprites/tiles/caverna.json";
+
+// Arte pronta em PNG (spritesheets gerados pela skill pixel-art, em
+// public/sprites). Os JSONs entram no pacote (os quadros são conhecidos na
+// hora); só as imagens carregam depois. Enquanto não carregam, o jogo usa o
+// desenho de reserva em código (tile-art.ts e structure-art.ts).
+
+export type Team = "vermelho" | "azul";
+export type Frame = { x: number; y: number; w: number; h: number; ax: number; ay: number };
+type RawSheet = { frames: Record<string, { frame: { x: number; y: number; w: number; h: number }; anchor?: { x: number; y: number } }>; animations: Record<string, string[]>; meta: { size: { w: number; h: number } } };
+
+export type Sheet = { url: string; width: number; height: number; frames: Record<string, Frame>; animations: Record<string, string[]>; image: HTMLImageElement | null };
+
+function sheet(url: string, raw: RawSheet): Sheet {
+  const frames: Record<string, Frame> = {};
+  for (const [name, { frame, anchor }] of Object.entries(raw.frames)) frames[name] = { ...frame, ax: anchor?.x ?? 0, ay: anchor?.y ?? 0 };
+  return { url, width: raw.meta.size.w, height: raw.meta.size.h, frames, animations: raw.animations, image: null };
+}
+
+export const SHEETS = {
+  tiles: sheet("/sprites/tiles/caverna.png", tiles as RawSheet),
+  itens: sheet("/sprites/itens/itens.png", itens as RawSheet),
+  vermelho: sheet("/sprites/construcoes/base-vermelho.png", construcoesVermelho as RawSheet),
+  azul: sheet("/sprites/construcoes/base-azul.png", construcoesAzul as RawSheet),
+  aventureiroVermelho: sheet("/sprites/personagens/aventureiro-vermelho.png", aventureiroVermelho as RawSheet),
+  aventureiroAzul: sheet("/sprites/personagens/aventureiro-azul.png", aventureiroAzul as RawSheet),
+};
+
+export type SheetName = keyof typeof SHEETS;
+
+// Construções e bandeira de cada time; o aventureiro de cada time.
+export const buildingSheet = (team: Team): Sheet => SHEETS[team];
+export const heroSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.aventureiroVermelho : SHEETS.aventureiroAzul);
+
+let loading: Promise<boolean> | null = null;
+
+// Carrega todas as imagens (uma vez só). Devolve true se todas carregaram.
+export function loadSprites(): Promise<boolean> {
+  loading ??= Promise.all(
+    Object.values(SHEETS).map(
+      (entry) =>
+        new Promise<boolean>((resolve) => {
+          const image = new Image();
+          image.onload = () => {
+            entry.image = image;
+            resolve(true);
+          };
+          image.onerror = () => resolve(false);
+          image.src = entry.url;
+        }),
+    ),
+  ).then((results) => results.every(Boolean));
+  return loading;
+}
+
+// As imagens já carregaram? Sem elas, quem desenha usa o desenho de reserva.
+export const spritesReady = () => Object.values(SHEETS).every((entry) => entry.image !== null);
+
+// Desenha um quadro num canvas 2D (1 pixel da arte = 1 pixel do canvas).
+export function drawFrame(ctx: CanvasRenderingContext2D, source: Sheet, name: string, left: number, top: number): boolean {
+  const frame = source.frames[name];
+  if (!frame || !source.image) return false;
+  ctx.drawImage(source.image, frame.x, frame.y, frame.w, frame.h, left, top, frame.w, frame.h);
+  return true;
+}

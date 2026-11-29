@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { WEAPON_TYPE_LABEL } from "@/app/components/cave/weapon-bar";
-import { WeaponGlyph } from "@/app/components/cave/weapon-glyph";
+import { WeaponIcon } from "@/app/components/cave/item-icon";
 import type { SlotView } from "@/app/types/weapon";
 
 // Quanto tempo o cartão fica na tela antes de sumir sozinho.
@@ -61,9 +61,7 @@ export function ForgeReveal({ slot, onClose }: ForgeRevealProps) {
         className="forge-reveal pointer-events-auto flex w-60 flex-col items-center gap-1 border-4 border-cave-gold bg-cave-panel px-4 py-3 text-center text-violet-100 shadow-[0_0_0_2px_#1a1025,0_0_24px_#fbbf24]"
       >
         <span className="text-xs uppercase tracking-widest text-cave-gold">Arma criada!</span>
-        <svg data-icon="weapon" viewBox="0 0 20 20" shapeRendering="crispEdges" aria-hidden="true" className="h-16 w-16">
-          <WeaponGlyph handX={10} weapon={slot.name} weaponType={slot.weaponType} />
-        </svg>
+        <WeaponIcon name={slot.name} type={slot.weaponType} className="h-16 w-16" />
         <strong className="text-lg leading-tight">{slot.name}</strong>
         <span className="text-xs">Tipo: {WEAPON_TYPE_LABEL[slot.weaponType]}</span>
         <span className="text-sm font-semibold text-cave-gold">custa {slot.price} pontos de matéria</span>

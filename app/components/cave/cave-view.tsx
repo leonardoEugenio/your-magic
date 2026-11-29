@@ -63,7 +63,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   const host = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const cameraLayer = useRef<HTMLDivElement>(null);
-  useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow, username, selfMotion });
+  useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow, username, selfMotion, lookAngle: aimAngle });
   // C4 explodiu perto (be16): o canvas e o quadro tremem juntos.
   const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
   const shake = shaking ? "screen-shake" : "";
@@ -107,7 +107,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           {building.active && view.base && <BaseRing {...view.base} />}
           {building.active && building.hover && <BuildGhost {...building.hover} valid={canBuildAt(view, building.item, building.hover, selfMotion)} />}
         </CameraLayer>
-        <SelfSprite sprite={view.self} lookAngle={aimAngle} onRoof={view.selfFloor === 1} />
+        <SelfSprite sprite={view.self} lookAngle={aimAngle} />
         <AimReticle angle={aimAngle} />
       </div>
       {building.active && <BuildBar item={building.item} points={view.points} onPick={building.setItem} />}
@@ -166,9 +166,9 @@ function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, on
 }
 
 // O próprio boneco fica preso ao centro da tela; quem anda é a câmera.
-function SelfSprite({ sprite, lookAngle, onRoof }: { sprite: SpriteState; lookAngle: number; onRoof: boolean }) {
+function SelfSprite({ sprite, lookAngle }: { sprite: SpriteState; lookAngle: number }) {
   return (
-    <div data-self-slot data-floor={onRoof ? 1 : 0} className={`pointer-events-none absolute ${onRoof ? "on-roof" : ""}`} style={cellPlacement(CENTER_X, CENTER_Y)}>
+    <div data-self-slot className="pointer-events-none absolute" style={cellPlacement(CENTER_X, CENTER_Y)}>
       <PlayerSprite sprite={sprite} self lookAngle={lookAngle} />
     </div>
   );

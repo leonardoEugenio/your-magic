@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import { SHOP_ITEMS } from "@/app/game/shop";
 import type { ShopItem, ShopItemId } from "@/app/types/shop";
+import { WeaponIcon } from "./item-icon";
 import { MatterIcon } from "./hud-icons";
 
 type WeaponShopProps = {
@@ -78,9 +79,10 @@ function ShopCard({ item, reason, onBuy }: ShopCardProps) {
       data-shop-item={item.id}
       className="flex flex-col gap-2 rounded-xl border-2 border-cave-stone/80 bg-cave-void/60 p-3"
     >
-      <div className="flex items-baseline justify-between gap-2">
+      <div className="flex items-center gap-2">
+        <WeaponIcon name={item.weapon.name} type={item.weapon.weapon_type} className="h-10 w-10 shrink-0" />
         <h3 className="text-lg font-bold text-white">{item.weapon.name}</h3>
-        <span className="text-xs uppercase tracking-wide text-violet-300">{CATEGORY_LABEL[item.category]}</span>
+        <span className="ml-auto text-xs uppercase tracking-wide text-violet-300">{CATEGORY_LABEL[item.category]}</span>
       </div>
       <p className="text-sm text-violet-200">{item.weapon.description}</p>
       <p className="flex items-center gap-1 text-sm">

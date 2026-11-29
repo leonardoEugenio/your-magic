@@ -11,7 +11,11 @@
 //    parede-rachada     sobreposição de rachadura (parede que levou golpe)
 //  Enfeites (sobrepostos ao chão, fundo transparente): deco-cristal, deco-cogumelo, deco-ossos, deco-pedras
 // =====================================================================
-import { Tela, sprite, sorte, tom, base, PALETA, sombraChao } from '../../kit/pixel.mjs';
+import { Tela, sprite, sorte, tom, base, PALETA, sombraChao, novaRampa } from '../../kit/pixel.mjs';
+
+// zona do meio do mapa (pedra cinza-azulada escura) e os veios de minério alaranjado
+novaRampa('pedraEscura', ['#2f3d4f', '#1b2430', '#121923', '#0b1018']);
+novaRampa('minerio', ['#ffc46b', '#e8922e', '#b8601c', '#8a4a14']);
 
 const S = 16;
 
@@ -113,11 +117,37 @@ const decoPedras = () => sprite(S, S, (t) => {
   t.e(5, 10, 3, 2.2, base('pedra')); t.e(10.5, 11, 2.2, 1.6, base('pedra')); t.e(9, 7, 1.6, 1.2, base('pedra'));
 }, { depois: (t) => sombraChao(t, 7.5, 12.5, 6, 1.4) });
 
+// veios de minério por cima da pedra (fundo transparente); 2 variações deslocadas 1 px, escolhidas pela posição
+function veios(dx) {
+  const t = new Tela(S, S);
+  for (const [x, y, w] of [[3, 3, 3], [4, 4, 2], [9, 2, 2], [10, 3, 3], [6, 8, 3], [7, 9, 2], [11, 9, 2], [3, 11, 2]]) {
+    t.r(x + dx, y + 1, w, 1, tom('minerio', 3)); t.r(x + dx, y, w, 1, tom('minerio', 1)); t.p(x + dx, y, tom('minerio', 0));
+  }
+  return t;
+}
+
+// minerador: máquina de aço com esteira e broca dourada, em cima do chão
+function minerador() {
+  const maq = sprite(S, S, (t) => {
+    t.r(2, 12, 12, 3, base('calca'));
+    t.r(2, 3, 12, 9, base('metal'));
+    t.r(2, 3, 12, 2, tom('metal', 0));
+    t.r(5, 6, 3, 3, base('rocha'));
+    t.r(10, 6, 2, 2, base('laranja'));
+    t.poli([[6, 12], [10, 12], [9, 15], [7, 15]], base('ouro'));
+  }, { luz: 'cima' });
+  const t = chao(61); t.colar(maq, 0, 0);
+  return t;
+}
+
 export const TILES = () => ({
   'chao-0': chao(11), 'chao-1': chao(23), 'chao-2': chao(37), 'chao-3': chao(53), 'chao-sombra': chaoSombra(),
   parede: parede(), 'parede-frente': parede({ frente: true }), 'parede-borda': parede({ borda: true }), 'parede-borda-frente': parede({ frente: true, borda: true }),
   rocha: parede({ P: 'rocha', semente: 9 }), 'rocha-frente': parede({ P: 'rocha', frente: true, semente: 9 }),
   'parede-rachada': rachadura(),
+  escuro: parede({ P: 'pedraEscura', semente: 13 }), 'escuro-frente': parede({ P: 'pedraEscura', frente: true, semente: 13 }),
+  'escuro-borda': parede({ P: 'pedraEscura', borda: true, semente: 13 }), 'escuro-borda-frente': parede({ P: 'pedraEscura', frente: true, borda: true, semente: 13 }),
+  'veios-minerio-0': veios(0), 'veios-minerio-1': veios(1), minerador: minerador(),
   'deco-cristal': decoCristal(), 'deco-cogumelo': decoCogumelo(), 'deco-ossos': decoOssos(), 'deco-pedras': decoPedras(),
 });
 

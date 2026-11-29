@@ -288,7 +288,7 @@
     "y": 0
    }
   },
-  "deco-cristal": {
+  "escuro": {
    "frame": {
     "x": 68,
     "y": 17,
@@ -312,7 +312,7 @@
     "y": 0
    }
   },
-  "deco-cogumelo": {
+  "escuro-frente": {
    "frame": {
     "x": 85,
     "y": 17,
@@ -336,7 +336,7 @@
     "y": 0
    }
   },
-  "deco-ossos": {
+  "escuro-borda": {
    "frame": {
     "x": 102,
     "y": 17,
@@ -360,10 +360,178 @@
     "y": 0
    }
   },
-  "deco-pedras": {
+  "escuro-borda-frente": {
    "frame": {
     "x": 119,
     "y": 17,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "veios-minerio-0": {
+   "frame": {
+    "x": 0,
+    "y": 34,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "veios-minerio-1": {
+   "frame": {
+    "x": 17,
+    "y": 34,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "minerador": {
+   "frame": {
+    "x": 34,
+    "y": 34,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "deco-cristal": {
+   "frame": {
+    "x": 51,
+    "y": 34,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "deco-cogumelo": {
+   "frame": {
+    "x": 68,
+    "y": 34,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "deco-ossos": {
+   "frame": {
+    "x": 85,
+    "y": 34,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "deco-pedras": {
+   "frame": {
+    "x": 102,
+    "y": 34,
     "w": 16,
     "h": 16
    },
@@ -392,7 +560,7 @@
   "format": "RGBA8888",
   "size": {
    "w": 135,
-   "h": 33
+   "h": 50
   },
   "scale": "1"
  }

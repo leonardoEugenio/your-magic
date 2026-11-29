@@ -1,4 +1,8 @@
+import { type ActorFrame, createActors } from "@/app/lib/actor-scene";
 import type { Explored } from "@/app/lib/explored";
+import { createFlags } from "@/app/lib/flag-scene";
+import { createFrames } from "@/app/lib/pixi-textures";
+import { createRoofs } from "@/app/lib/roof-scene";
 import { createLightPixels, LIGHT_HEIGHT, LIGHT_WIDTH, writeLightAlphas } from "@/app/lib/light-map";
 import { CHUNK_CELLS, createMapChunks, TILE_PX } from "@/app/lib/map-chunks";
 import { knowledge } from "@/app/lib/tile-knowledge";
@@ -20,8 +24,19 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   const world = new PIXI.Container();
   const terrain = new PIXI.Container();
   const shade = new PIXI.Container();
-  world.addChild(terrain, shade);
+  // De baixo para cima: terreno, bandeiras (tremulam, e a sombra as escurece),
+  // sombra da visão, e por cima da sombra telhados e bonecos (sempre nítidos).
+  const flagLayer = new PIXI.Container();
+  const overlay = new PIXI.Container();
+  world.addChild(terrain, flagLayer, shade, overlay);
   stage.addChild(world);
+  const frames = createFrames(PIXI);
+  const flags = createFlags(PIXI, flagLayer, frames);
+  const roofLayer = new PIXI.Container();
+  const actorLayer = new PIXI.Container();
+  overlay.addChild(roofLayer, actorLayer);
+  const roofs = createRoofs(PIXI, roofLayer, frames);
+  const actors = createActors(PIXI, actorLayer, frames);
 
   const sources = new Map<string, InstanceType<Pixi["CanvasSource"]>>();
   const chunks = createMapChunks((cx, cy) => {
@@ -71,10 +86,18 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
       if (painted && input.view === painted.view && input.shadow === painted.shadow) return;
       if (input.view !== painted?.view) {
         for (const key of chunks.sync(input.view, input.explored, painted === null)) sources.get(key)?.update();
+        flags.sync(input.view, knowledge(input.view, input.explored).known);
+        roofs.sync(input.view);
+        actors.sync(input.view, performance.now());
       }
       shade.visible = input.shadow;
       if (input.shadow) paintLight(input);
       painted = input;
+    },
+    // A cada quadro: animações (bandeira, bonecos). Devolve true se algo mudou na tela.
+    update(now: number, frame: ActorFrame): boolean {
+      const flagMoved = flags.update(now);
+      return actors.update(now, frame) || flagMoved;
     },
     // Câmera: `cell` px por célula; o canto da janela em (frameLeft, frameTop).
     place(cameraX: number, cameraY: number, cell: number, frameLeft: number, frameTop: number, resolution: number) {

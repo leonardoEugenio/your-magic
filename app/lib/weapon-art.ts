@@ -1,0 +1,33 @@
+import type { WeaponType } from "@/app/types/weapon";
+
+// Qual quadro de itens.png desenha cada arma e como ela é segurada. A arte é
+// feita na diagonal (espada, picareta) ou apontando para a direita (pistola,
+// arco); o jogo gira o desenho em volta da empunhadura para apontar a mira.
+
+// "swing": golpe em arco · "recoil": recuo ao disparar · "toss": pulo ao lançar.
+export type WeaponMotion = "swing" | "recoil" | "toss";
+
+export type WeaponArt = {
+  frame: string;
+  // Para onde a ponta aponta no desenho, em graus (zero à direita, horário).
+  baseAngle: number;
+  // Empunhadura no quadro de 16 × 16, em pixels.
+  grip: { x: number; y: number };
+  motion: WeaponMotion;
+};
+
+const ESPADA: WeaponArt = { frame: "espada", baseAngle: -45, grip: { x: 3, y: 12 }, motion: "swing" };
+const PICARETA: WeaponArt = { frame: "picareta", baseAngle: -45, grip: { x: 4, y: 13 }, motion: "swing" };
+const PISTOLA: WeaponArt = { frame: "pistola", baseAngle: 0, grip: { x: 5, y: 9 }, motion: "recoil" };
+const ARCO: WeaponArt = { frame: "arco", baseAngle: 0, grip: { x: 11, y: 8 }, motion: "recoil" };
+const BOMBA: WeaponArt = { frame: "bomba", baseAngle: 0, grip: { x: 8, y: 9 }, motion: "toss" };
+
+const BY_NAME: Record<string, WeaponArt> = { Espada: ESPADA, Picareta: PICARETA, Pistola: PISTOLA, Arco: ARCO, C4: BOMBA };
+// Armas criadas pela IA: o desenho vem do tipo.
+const BY_TYPE: Record<WeaponType, WeaponArt> = { corpo_a_corpo: ESPADA, projetil: ARCO, explosiva: BOMBA, raio: PISTOLA, area: BOMBA };
+
+// Desenho da arma em mãos; `null` para o soco (punho) ou sem arma pronta.
+export function weaponArt(name: string | null, type: WeaponType | null): WeaponArt | null {
+  if (!name || !type || name === "soco") return null;
+  return BY_NAME[name] ?? BY_TYPE[type];
+}

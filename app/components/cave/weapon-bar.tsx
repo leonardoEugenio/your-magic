@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { WeaponGlyph } from "@/app/components/cave/weapon-glyph";
+import { WeaponIcon } from "@/app/components/cave/item-icon";
 import type { PlayerView } from "@/app/types/cave";
 import type { SlotView, WeaponType } from "@/app/types/weapon";
 
@@ -62,11 +62,19 @@ function EmptySlotIcon() {
   );
 }
 
-// Ícone da arma no espaço: o mesmo desenho que o boneco segura.
+// Ícone da arma no espaço: o mesmo desenho que o boneco segura. O soco não tem
+// desenho de arma: mostra o punho.
 function SlotIcon({ slot, weapon }: { slot: SlotView | null; weapon: string }) {
+  if (weapon === "soco") return <FistIcon />;
+  return <WeaponIcon name={weapon} type={slot?.weaponType ?? "corpo_a_corpo"} className="h-7 w-7" />;
+}
+
+function FistIcon() {
   return (
-    <svg data-icon="weapon" viewBox="0 0 20 20" shapeRendering="crispEdges" aria-hidden="true" className="h-6 w-6">
-      <WeaponGlyph handX={10} weapon={weapon} weaponType={slot?.weaponType ?? "corpo_a_corpo"} />
+    <svg data-icon="fist" viewBox="0 0 8 8" shapeRendering="crispEdges" aria-hidden="true" className="h-6 w-6">
+      <rect x={1} y={2} width={6} height={5} fill="#2a1820" />
+      <rect x={2} y={3} width={4} height={3} fill="#f2ac7c" />
+      <rect x={2} y={3} width={4} height={1} fill="#ffdcb4" />
     </svg>
   );
 }

@@ -1,5 +1,5 @@
 // =====================================================================
-//  ITENS: espada, picareta, pistola, bomba, baú, coração (vida), poção de vida.
+//  ITENS: espada, picareta, pistola, bomba, arco, baú, coração (vida), poção de vida.
 //  16 x 16, âncora no centro. Poção de outra cor: pocao('<rampa>'). Contorno escuro, luz de cima/esquerda.
 //  Armas na diagonal (cabo embaixo/esquerda), do jeito que aparecem na barra e no chão.
 // =====================================================================
@@ -54,13 +54,25 @@ const bomba = () => sprite(S, S, (t) => {
   t.linha(11, 3, 13, 1, base('couro'));
 }, { depois: (t) => { brilho(t, [[5, 7], [6, 6]]); t.p(14, 0, tom('fogo', 0)); t.p(13, 0, tom('fogo', 1)); t.p(14, 1, tom('fogo', 2)); } });
 
+// arco em ")" com a flecha armada apontando pra direita (o jogo gira pra mira); corda e flecha finas vão depois do sombrear
+const arco = () => sprite(S, S, (t) => {
+  const P = [[5, 1], [8, 2], [10, 4], [11, 6], [11, 9], [10, 11], [8, 13], [5, 14]];
+  for (let i = 0; i < P.length - 1; i++) { t.linha(P[i][0], P[i][1], P[i + 1][0], P[i + 1][1], base('madeira')); t.linha(P[i][0] + 1, P[i][1], P[i + 1][0] + 1, P[i + 1][1], base('madeira')); }
+  t.r(10, 6, 3, 4, base('couro'));                    // empunhadura
+}, { depois: (t) => {
+  t.linha(5, 1, 5, 14, tom('tecidoBranco', 1));       // corda
+  t.r(4, 7, 11, 1, tom('madeira', 1));                // haste da flecha
+  t.r(2, 6, 3, 1, tom('vermelho', 1)); t.r(2, 8, 3, 1, tom('vermelho', 1)); t.r(3, 7, 1, 1, tom('vermelho', 0));   // penas
+  t.r(14, 6, 1, 3, tom('metal', 1)); t.p(15, 7, tom('metal', 0)); t.p(13, 7, tom('metal', 2));   // ponta
+} });
+
 const coracao = () => sprite(S, S, (t) => {
   t.e(5, 6, 3.6, 3.4, base('vermelho')); t.e(11, 6, 3.6, 3.4, base('vermelho'));
   t.poli([[1.6, 7], [14.4, 7], [8, 14]], base('vermelho'));
 }, { depois: (t) => brilho(t, [[4, 4], [3, 5]]) });
 
 export const ITENS = () => ({
-  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(),
+  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(),
   bau: bau(), coracao: coracao(), 'pocao-vida': pocao('vermelho'),
 });
 

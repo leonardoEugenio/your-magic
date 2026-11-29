@@ -1,0 +1,157 @@
+import { directionForAngle } from "@/app/game/grid";
+import { bodyFrame, DASH_MS, FORGE_MS, fistReach, HAND, MUZZLE_MS, PUNCH_MS, weaponPose } from "@/app/lib/actor-pose";
+import { lookDirection } from "@/app/lib/look-direction";
+import { TILE_PX } from "@/app/lib/map-chunks";
+import type { Frames } from "@/app/lib/pixi-textures";
+import { heroSheet, SHEETS } from "@/app/lib/sprites";
+import { weaponArt } from "@/app/lib/weapon-art";
+import type { PlayerView, SpriteState } from "@/app/types/cave";
+
+// Bonecos no PixiJS (be15): o aventureiro de 16 × 24 com as animações de
+// parado e andar nas quatro direções, a arma na mão girando para a mira e o
+// soco. Nome, vida e dash ficam em HTML por cima (player-sprite.tsx).
+
+type Pixi = typeof import("pixi.js");
+type Container = InstanceType<Pixi["Container"]>;
+
+export type Point = { x: number; y: number };
+// O que muda a cada quadro: onde cada um está e para onde o próprio jogador mira.
+export type ActorFrame = { self: Point | null; others: ReadonlyMap<string, Point>; lookAngle: number };
+
+type Actor = {
+  self: boolean;
+  name: string;
+  floor: number;
+  sprite: SpriteState;
+  box: InstanceType<Pixi["Container"]>;
+  body: InstanceType<Pixi["Sprite"]>;
+  weapon: InstanceType<Pixi["Sprite"]>;
+  fist: InstanceType<Pixi["Graphics"]>;
+  flash: InstanceType<Pixi["Graphics"]>;
+  roofShadow: InstanceType<Pixi["Graphics"]>;
+  seen: { steps: number; punches: number; dashes: number; forges: number };
+  at: { step: number; punch: number; dash: number; forge: number };
+  animating: boolean;
+};
+
+const FACING_ANGLE = { right: 0, down: 90, left: 180, up: -90 };
+
+// Mira de quem não está golpeando: a local do próprio jogador, ou a que o servidor mandou.
+function aimOf(actor: Actor, frame: ActorFrame): number {
+  if (actor.self) return frame.lookAngle;
+  return actor.sprite.lookAngle ?? FACING_ANGLE[actor.sprite.facing];
+}
+
+export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
+  layer.sortableChildren = true;
+  const actors = new Map<string, Actor>();
+
+  function make(sprite: SpriteState, self: boolean): Actor {
+    const box = new PIXI.Container();
+    box.sortableChildren = true;
+    const roofShadow = new PIXI.Graphics().ellipse(0, -1, 6, 2.5).fill({ color: 0x000000, alpha: 0.4 });
+    const body = new PIXI.Sprite();
+    body.anchor.set(0.5, 1);
+    const weapon = new PIXI.Sprite();
+    const fist = new PIXI.Graphics().circle(0, 0, 2.4).fill(0xf2ac7c).stroke({ width: 0.8, color: 0x2a1820 });
+    const flash = new PIXI.Graphics().circle(0, 0, 3).fill({ color: 0xffc43a, alpha: 0.7 }).circle(0, 0, 1.5).fill(0xfff6c0);
+    box.addChild(roofShadow, body, weapon, fist, flash);
+    layer.addChild(box);
+    const now = performance.now();
+    const { steps, punches, dashes, forges } = sprite;
+    return {
+      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, flash, roofShadow, animating: false,
+      seen: { steps, punches, dashes, forges },
+      at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS },
+    };
+  }
+
+  return {
+    // Uma view nova: quem apareceu, quem saiu e o que cada um acabou de fazer.
+    sync(view: PlayerView, now: number) {
+      const present = [{ sprite: view.self, self: true, floor: view.selfFloor ?? 0 }, ...view.players.map((p) => ({ sprite: p, self: false, floor: p.floor ?? 0 }))];
+      const names = new Set(present.map(({ sprite }) => sprite.username));
+      for (const [name, actor] of actors) {
+        if (names.has(name)) continue;
+        actor.box.destroy({ children: true });
+        actors.delete(name);
+      }
+      for (const { sprite, self, floor } of present) {
+        const actor = actors.get(sprite.username) ?? make(sprite, self);
+        actors.set(sprite.username, actor);
+        const { seen, at } = actor;
+        if (sprite.steps !== seen.steps) at.step = now;
+        if (sprite.punches !== seen.punches) at.punch = now;
+        if (sprite.dashes !== seen.dashes) at.dash = now;
+        if (sprite.forges !== seen.forges) at.forge = now;
+        actor.seen = { steps: sprite.steps, punches: sprite.punches, dashes: sprite.dashes, forges: sprite.forges };
+        Object.assign(actor, { sprite, floor, self });
+      }
+    },
+
+    // A cada quadro: quadro do corpo, arma e posição. Devolve true se algo mudou na tela.
+    update(now: number, frame: ActorFrame): boolean {
+      let changed = false;
+      for (const actor of actors.values()) {
+        const { sprite, box, body, weapon, fist, flash } = actor;
+        const at = actor.self ? frame.self : frame.others.get(actor.name);
+        box.visible = at !== null && at !== undefined;
+        if (!at) continue;
+
+        const punching = now - actor.at.punch < PUNCH_MS;
+        const u = punching ? (now - actor.at.punch) / PUNCH_MS : null;
+        const dashing = now - actor.at.dash < DASH_MS;
+        const forging = now - actor.at.forge < FORGE_MS;
+        // Durante o golpe o boneco olha para o bloco atingido; depois, para a mira.
+        const hitAngle = punching ? sprite.hitAngle : undefined;
+        const aim = hitAngle ?? aimOf(actor, frame);
+        const look = hitAngle === undefined ? lookDirection(sprite, actor.self ? frame.lookAngle : undefined) : directionForAngle(hitAngle);
+
+        const texture = frames(heroSheet(sprite.team), bodyFrame(look, now, actor.at.step));
+        if (texture && body.texture !== texture) {
+          body.texture = texture;
+          changed = true;
+        }
+        const x = Math.round((at.x + 0.5) * TILE_PX);
+        const y = Math.round((at.y + 0.8) * TILE_PX);
+        box.position.set(x, y);
+        box.zIndex = actor.floor * 10_000 + y;
+        box.scale.set(actor.floor === 1 ? 1.12 : 1);
+        actor.roofShadow.visible = actor.floor === 1;
+        body.tint = forging ? 0xd9b8ff : 0xffffff;
+        body.alpha = dashing ? 0.85 : 1;
+        body.scale.x = dashing ? 1.15 : 1;
+
+        const hand = HAND[look];
+        const art = weaponArt(sprite.weapon, sprite.weaponType);
+        weapon.visible = art !== null;
+        fist.visible = art === null && u !== null;
+        flash.visible = false;
+        if (art) {
+          const itemTexture = frames(SHEETS.itens, art.frame);
+          if (itemTexture) weapon.texture = itemTexture;
+          weapon.anchor.set(art.grip.x / 16, art.grip.y / 16);
+          const pose = weaponPose(art, aim, u);
+          weapon.position.set(hand.x + pose.dx, hand.y + pose.dy);
+          weapon.rotation = pose.rotation;
+          weapon.scale.set(pose.scale, pose.flipY ? -pose.scale : pose.scale);
+          weapon.tint = forging ? 0xd9b8ff : 0xffffff;
+          weapon.zIndex = look === "up" ? -1 : 1;
+          if (art.frame === "pistola" && u !== null && u * PUNCH_MS < MUZZLE_MS) {
+            const rad = (aim * Math.PI) / 180;
+            flash.position.set(hand.x + Math.cos(rad) * 11, hand.y + Math.sin(rad) * 11);
+            flash.visible = true;
+          }
+        } else if (u !== null) {
+          const rad = (aim * Math.PI) / 180;
+          fist.position.set(hand.x + Math.cos(rad) * fistReach(u), hand.y + Math.sin(rad) * fistReach(u));
+          fist.zIndex = 2;
+        }
+        const animating = punching || dashing || forging;
+        changed ||= animating || actor.animating;
+        actor.animating = animating;
+      }
+      return changed;
+    },
+  };
+}

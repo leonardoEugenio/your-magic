@@ -219,3 +219,10 @@ body {
 
 /* Boneco em cima do telhado (fase B): um pouco maior, com sombra no chão. */
 .on-roof { transform-origin: center; scale: 1.12; filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.6)); }
+
+/* C4 plantado: pisca como pavio aceso, 2 vezes por segundo. */
+@keyframes c4-blink {
+  0%, 60% { filter: none; }
+  70%, 100% { filter: brightness(1.7) saturate(1.4); }
+}
+.c4-blink { animation: c4-blink 500ms steps(1, end) infinite; }

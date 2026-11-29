@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 import { createCaveScene, type SceneInput } from "@/app/lib/cave-scene";
 import type { Explored } from "@/app/lib/explored";
+import { loadSprites } from "@/app/lib/sprites";
 import { selfPosition, type SelfMotion } from "@/app/lib/self-prediction";
 import { advance, createMover, setTarget, type Mover } from "@/app/lib/smooth-motion";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
@@ -24,17 +25,21 @@ type Options = {
   shadow: boolean;
   username: string;
   selfMotion?: SelfMotion;
+  // Para onde o próprio jogador mira (o boneco dele olha para lá, sem esperar o servidor).
+  lookAngle?: number;
 };
 
-export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow, username, selfMotion }: Options) {
+export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow, username, selfMotion, lookAngle = 0 }: Options) {
   const input = useRef<SceneInput>({ view, explored, shadow });
   const camera = useRef<Mover>(createMover(view.origin.x, view.origin.y));
   const others = useRef(new Map<string, Mover>());
   const syncScene = useRef<(() => void) | null>(null);
+  const aim = useRef(lookAngle);
 
   // Cada view nova: alvos novos para a câmera e para os outros jogadores.
   useLayoutEffect(() => {
     input.current = { view, explored, shadow };
+    aim.current = lookAngle;
     setTarget(camera.current, view.origin.x, view.origin.y);
     const seen = new Set<string>();
     for (const other of view.players) {
@@ -78,6 +83,10 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
       app.canvas.style.inset = "0";
       hostElement.appendChild(app.canvas);
 
+      // A arte em PNG tem que estar pronta antes da primeira pintura do mapa
+      // (a célula pintada não é refeita sozinha); se falhar, vale o desenho de reserva.
+      await loadSprites();
+      if (cancelled) return app.destroy(true);
       const scene = createCaveScene(PIXI, app.stage);
       // Desenha só quando algo muda: parado, a caverna não custa nada (PC
       // fraco, notebook na bateria, navegador sem placa de vídeo).
@@ -110,6 +119,10 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
           camera.current.y = self.y - CENTER_Y;
         }
         for (const mover of others.current.values()) advance(mover, elapsed);
+        // Bonecos e bandeiras animam (quadro do corpo, arma, bandeira tremulando).
+        const view = input.current.view;
+        const self = selfMotion?.ready ? selfPosition(selfMotion, now) : (view.selfAt ?? null);
+        const animated = scene.update(now, { self, others: others.current, lookAngle: aim.current });
         const frameElement = frame.current;
         const cell = cellSize(frameElement);
         if (!frameElement || cell === 0) return;
@@ -119,7 +132,7 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
         const left = frameBox.left - hostBox.left;
         const top = frameBox.top - hostBox.top;
         const where = [camera.current.x, camera.current.y, cell, left, top, hostBox.width, hostBox.height, ...[...others.current.values()].flatMap((m) => [m.x, m.y])].join();
-        if (where === placed && !dirty) return;
+        if (where === placed && !dirty && !animated) return;
         placed = where;
         dirty = false;
         scene.place(camera.current.x, camera.current.y, cell, left, top, app.renderer.resolution);

@@ -2,6 +2,7 @@ import type { Explored } from "@/app/lib/explored";
 import type { StructureLook } from "@/app/lib/structure-art";
 import type { FlagTeam } from "@/app/lib/tile-art";
 import { tileArt, type TileArtProps } from "@/app/lib/tile-art";
+import { paintTileSprites } from "@/app/lib/tile-sprites";
 import { STRUCTURES } from "@/app/types/structure";
 import { knowledge, tilePropsAt } from "@/app/lib/tile-knowledge";
 import { paintArt, type PaintTarget } from "@/app/lib/tile-paint";
@@ -76,7 +77,8 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
       painted.set(cell, sig);
       const { surface, key, left, top } = surfaceFor(x, y);
       surface.ctx.clearRect(left, top, TILE_PX, TILE_PX);
-      if (next) paintArt(surface.ctx, tileArt(next), left, top);
+      // Arte em PNG se já carregou; senão, o desenho de reserva em código.
+      if (next && !paintTileSprites(surface.ctx as CanvasRenderingContext2D, next, left, top)) paintArt(surface.ctx, tileArt(next), left, top);
       dirty.add(key);
     }
     return dirty;
