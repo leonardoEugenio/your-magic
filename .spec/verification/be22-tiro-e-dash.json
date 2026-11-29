@@ -1,0 +1,97 @@
+{
+  "feature": "be22-tiro-e-dash",
+  "timestamp": "2026-11-29T15:25:01.431Z",
+  "gitRev": "5217119",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 487,
+  "results": {
+    "AC-243": {
+      "status": "pass",
+      "testName": "be22 — tiro com velocidade e largura @spec:AC-243 o tiro anda velocidade × tempo, em passos de no máximo 0,25 célula @spec:AC-243 o tiro anda velocidade × tempo, em passos de no máximo 0,25 célula",
+      "method": "jest-json"
+    },
+    "AC-244": {
+      "status": "pass",
+      "testName": "be22 — tiro com velocidade e largura @spec:AC-244 inimigo a até largura/2 + 0,5 da linha do voo é atingido; mais longe, não @spec:AC-244 inimigo a até largura/2 + 0,5 da linha do voo é atingido; mais longe, não",
+      "method": "jest-json"
+    },
+    "AC-245": {
+      "status": "pass",
+      "testName": "be22 — tiro com velocidade e largura @spec:AC-245 o tiro some ao gastar o alcance em campo aberto @spec:AC-245 o tiro some ao gastar o alcance em campo aberto",
+      "method": "jest-json"
+    },
+    "AC-246": {
+      "status": "pass",
+      "testName": "be22 — tiro com velocidade e largura @spec:AC-246 Arco e Pistola com velocidade e largura novas; limites para qualquer arma @spec:AC-246 Arco e Pistola com velocidade e largura novas; limites para qualquer arma",
+      "method": "jest-json"
+    },
+    "AC-247": {
+      "status": "pass",
+      "testName": "be22 — flecha e bala em pixel art @spec:AC-247 flecha, bala e tiro genérico usam o seu quadro da folha, animado, pixelado e girado @spec:AC-247 flecha, bala e tiro genérico usam o seu quadro da folha, animado, pixelado e girado",
+      "method": "jest-json"
+    },
+    "AC-248": {
+      "status": "pass",
+      "testName": "be22 — dash com duração que fere o caminho todo @spec:AC-248 o boneco desliza na velocidade do dash, para na parede e não anda nem ataca durante o dash @spec:AC-248 o boneco desliza na velocidade do dash, para na parede e não anda nem ataca durante o dash",
+      "method": "jest-json"
+    },
+    "AC-249": {
+      "status": "pass",
+      "testName": "be22 — dash com duração que fere o caminho todo @spec:AC-249 inimigos no começo e no fim do caminho, dentro da faixa, levam o dano; fora dela, não @spec:AC-249 inimigos no começo e no fim do caminho, dentro da faixa, levam o dano; fora dela, não",
+      "method": "jest-json"
+    },
+    "AC-250": {
+      "status": "pass",
+      "testName": "be22 — dash com duração que fere o caminho todo @spec:AC-250 cada inimigo leva o golpe uma vez por dash, salvo dashHitsPerEnemy @spec:AC-250 cada inimigo leva o golpe uma vez por dash, salvo dashHitsPerEnemy",
+      "method": "jest-json"
+    },
+    "AC-251": {
+      "status": "pass",
+      "testName": "be22 — dash com duração que fere o caminho todo @spec:AC-251 o inimigo atingido é empurrado na direção do dash, parando na parede @spec:AC-251 o inimigo atingido é empurrado na direção do dash, parando na parede",
+      "method": "jest-json"
+    },
+    "AC-252": {
+      "status": "pass",
+      "testName": "be22 — dash com duração que fere o caminho todo @spec:AC-252 com dashPierce 2, o dash termina no segundo inimigo e o terceiro não leva dano @spec:AC-252 com dashPierce 2, o dash termina no segundo inimigo e o terceiro não leva dano",
+      "method": "jest-json"
+    },
+    "AC-253": {
+      "status": "pass",
+      "testName": "be22 — dash com duração que fere o caminho todo @spec:AC-253 outro dash antes do cooldown (contado do início) não sai; depois sai @spec:AC-253 outro dash antes do cooldown (contado do início) não sai; depois sai",
+      "method": "jest-json"
+    },
+    "AC-254": {
+      "status": "pass",
+      "testName": "be22 — dash com duração que fere o caminho todo @spec:AC-254 a Espada: 3 células em 180 ms, dano 10, faixa 3, empurrão 1, atravessa 3, cooldown 400, efeito raio @spec:AC-254 a Espada: 3 células em 180 ms, dano 10, faixa 3, empurrão 1, atravessa 3, cooldown 400, efeito raio",
+      "method": "jest-json"
+    },
+    "AC-255": {
+      "status": "pass",
+      "testName": "be22 — o dash parece um raio reto e mágico @spec:AC-255 raio reto do começo do dash até o boneco, na direção do dash, com 6+ faíscas em pixel art, e some em ~300 ms @spec:AC-255 raio reto do começo do dash até o boneco, na direção do dash, com 6+ faíscas em pixel art, e some em ~300 ms",
+      "method": "jest-json"
+    },
+    "AC-256": {
+      "status": "pass",
+      "testName": "@spec:AC-256 o tiro de quem disparou fica por cima da sombra, até parar @spec:AC-256 o tiro de quem disparou fica por cima da sombra, até parar",
+      "method": "jest-json"
+    },
+    "AC-257": {
+      "status": "pass",
+      "testName": "be22 — o servidor conta os acertos de quem atirou @spec:AC-257 acerto em inimigo sobe o contador, que vai só na view de quem atirou; parede, alcance e aliado não contam @spec:AC-257 acerto em inimigo sobe o contador, que vai só na view de quem atirou; parede, alcance e aliado não contam",
+      "method": "jest-json"
+    },
+    "AC-258": {
+      "status": "pass",
+      "testName": "be22 — a tela toca o som de acerto @spec:AC-258 toca uma vez quando o contador sobe; a primeira view e views iguais não tocam @spec:AC-258 toca uma vez quando o contador sobe; a primeira view e views iguais não tocam",
+      "method": "jest-json"
+    },
+    "AC-259": {
+      "status": "pass",
+      "testName": "be22 — levar dano se sente na tela @spec:AC-259 vida caiu: a tela treme e os cantos ficam vermelhos por ~400 ms; dano novo recomeça; vida subindo não dispara @spec:AC-259 vida caiu: a tela treme e os cantos ficam vermelhos por ~400 ms; dano novo recomeça; vida subindo não dispara",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
