@@ -1,0 +1,47 @@
+{
+  "feature": "be21-golpe-no-bloco",
+  "timestamp": "2026-11-29T01:01:56.476Z",
+  "gitRev": "8734db6",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 831,
+  "results": {
+    "AC-236": {
+      "status": "pass",
+      "testName": "direção do golpe (be21) @spec:AC-236 o golpe automático guarda a direção do bloco, mesmo com a mira para outro lado @spec:AC-236 o golpe automático guarda a direção do bloco, mesmo com a mira para outro lado",
+      "method": "jest-json"
+    },
+    "AC-237": {
+      "status": "pass",
+      "testName": "a mão vai até o bloco (be21) @spec:AC-237 com a mira à direita, o golpe para cima leva o braço para cima e depois o rosto volta à mira @spec:AC-237 com a mira à direita, o golpe para cima leva o braço para cima e depois o rosto volta à mira",
+      "method": "jest-json"
+    },
+    "AC-238": {
+      "status": "pass",
+      "testName": "a mão vai até o bloco (be21) @spec:AC-238 cada golpe refaz o braço com a animação de soco ligada @spec:AC-238 cada golpe refaz o braço com a animação de soco ligada",
+      "method": "jest-json"
+    },
+    "AC-239": {
+      "status": "pass",
+      "testName": "destroços de todo material (be21) @spec:AC-239 parede roxa, bloco escuro e minério que viram caminho entram na lista, com o material @spec:AC-239 parede roxa, bloco escuro e minério que viram caminho entram na lista, com o material",
+      "method": "jest-json"
+    },
+    "AC-240": {
+      "status": "pass",
+      "testName": "destroços de todo material (be21) @spec:AC-240 pelo menos 8 pedaços de tamanhos diferentes, na cor do material, com poeira e clarão, em ~450 ms @spec:AC-240 pelo menos 8 pedaços de tamanhos diferentes, na cor do material, com poeira e clarão, em ~450 ms",
+      "method": "jest-json"
+    },
+    "AC-241": {
+      "status": "pass",
+      "testName": "ritmo em bloco (be21) @spec:AC-241 depois de acertar um bloco, o soco espera 300 ms — o mesmo intervalo da Picareta @spec:AC-241 depois de acertar um bloco, o soco espera 300 ms — o mesmo intervalo da Picareta",
+      "method": "jest-json"
+    },
+    "AC-242": {
+      "status": "pass",
+      "testName": "ritmo em bloco (be21) @spec:AC-242 a Picareta bate a cada 300 ms com o dobro do dano do soco: a parede roxa cai num golpe @spec:AC-242 a Picareta bate a cada 300 ms com o dobro do dano do soco: a parede roxa cai num golpe",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

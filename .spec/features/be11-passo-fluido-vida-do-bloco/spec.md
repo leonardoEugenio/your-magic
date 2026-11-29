@@ -58,6 +58,8 @@ caras ou mais lentas.
 
 #### AC-115 — Uma parede aguenta dois socos
 
+<!-- be21-golpe-no-bloco: o segundo soco só sai 300 ms depois do primeiro (AC-241). -->
+
 - **Dado** um jogador com o soco diante de uma parede inteira
 - **Quando** ele bate uma vez
 - **Então** a parede continua de pé, rachada, e ele não ganha ponto

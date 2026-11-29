@@ -48,15 +48,16 @@ atravessar até a bandeira inimiga custe esforço.
 - **Então** toda parede nas colunas 1 a 50 e 109 a 158 é roxa (ou minério industrial)
 - **E** toda parede nas colunas 51 a 108 é bloco escuro (ou minério, mineradora ou mina)
 
-#### AC-212 — O bloco escuro aguenta 5 socos ou 5 golpes de Picareta
+#### AC-212 — O bloco escuro aguenta 5 socos ou 3 golpes de Picareta
 
 <!-- Alterado depois do merge: a Picareta voltou a bater com a força do soco (1 de dano), numa área de 2×2 (ASM-130). -->
+<!-- Alterado por be21-golpe-no-bloco: a Picareta quebra um bloco por golpe (o da frente), como o soco, com o dobro do dano (2). -->
 
 - **Dado** um jogador colado num bloco escuro
 - **Quando** ele dá 4 socos no bloco
 - **Então** o bloco continua de pé (rachado)
 - **E** o 5º soco quebra o bloco e dá 1 ponto de matéria
-- **E** com a Picareta o bloco escuro cai no 5º golpe e a parede roxa no 2º, como no soco, mas 4 blocos por golpe
+- **E** com a Picareta (dano 2) o bloco escuro cai no 3º golpe e a parede roxa no 1º, um bloco por golpe
 
 #### AC-213 — Cavernas mais largas perto do spawn
 

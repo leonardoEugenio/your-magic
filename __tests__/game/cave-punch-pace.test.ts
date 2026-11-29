@@ -13,17 +13,18 @@ function facingWallColumn() {
 
 describe("ritmo do soco", () => {
   // be11: o ritmo vem da vida da parede (2 socos de 100 ms), não do intervalo do soco.
-  it("@spec:AC-070 o Espaço quebra no máximo um bloco a cada 200 ms", () => {
+  it("@spec:AC-070 com o Espaço, o soco bate num bloco no máximo a cada 300 ms", () => {
     const { cave, p1 } = facingWallColumn();
     p1.facing = "right";
     setCell(cave.map, 3, 3, "#");
     expect(attack(cave, "p1", 1000)).toBe("cracked");
-    expect(attack(cave, "p1", 1100)).toBe("broke"); // 1º bloco
+    expect(attack(cave, "p1", 1200)).toBe("too-soon");
+    expect(attack(cave, "p1", 1300)).toBe("broke"); // 1º bloco
     p1.facing = "up";
-    expect(attack(cave, "p1", 1150)).toBe("too-soon");
-    expect(attack(cave, "p1", 1200)).toBe("cracked");
+    expect(attack(cave, "p1", 1500)).toBe("too-soon");
+    expect(attack(cave, "p1", 1600)).toBe("cracked");
     expect(getCell(cave.map, 2, 2)).toBe("#");
-    expect(attack(cave, "p1", 1300)).toBe("broke"); // 2º bloco, 200 ms depois
+    expect(attack(cave, "p1", 1900)).toBe("broke"); // 2º bloco, 300 ms depois
     expect(getCell(cave.map, 2, 2)).toBe(".");
   });
 

@@ -94,6 +94,7 @@ caminho e juntar pontos de matéria.
 #### AC-016 — O soco inicial tem alcance 1 e um intervalo de 200 ms
 
 <!-- Alterado por be07-ritmo-do-soco: o intervalo do soco era 100 ms. -->
+<!-- be21-golpe-no-bloco: depois de acertar um bloco, o soco espera 300 ms (AC-241). -->
 
 - **Dado** um jogador que acabou de dar um soco (Espaço) com o soco inicial (alcance 1, intervalo de 200 ms)
 - **Quando** ele aperta Espaço de novo antes de passar 200 ms

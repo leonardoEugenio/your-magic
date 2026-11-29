@@ -11,14 +11,17 @@ function item(id: ShopItemId, category: ShopCategory, changes: Partial<Weapon>):
 export const SHOP_ITEMS: readonly ShopItem[] = [
   item("picareta", "equipamento", {
     name: "Picareta",
-    description: "Bate em 2×2 paredes à frente de uma vez, com a força do soco; tira 15 de quem ela bate.",
+    description: "Quebra a parede da frente num golpe, com o dobro da força do soco; tira 15 de quem ela bate.",
     price: 6,
-    damage: 1,
+    // be21: o dobro do soco (a parede roxa cai num golpe), no mesmo intervalo dele em bloco.
+    damage: 2,
     max_range: 1,
-    cooldown: 500,
+    // be21: 500 → 300 ms; o soco em bloco espera 600 ms.
+    cooldown: 300,
     playerDamage: 15,
-    digArea: { width: 2, depth: 2 },
-    matterCap: 4,
+    // be21: um bloco por golpe, como o soco (antes 2×2).
+    digArea: { width: 1, depth: 1 },
+    matterCap: 1,
   }),
   item("espada", "arma", {
     name: "Espada",

@@ -46,14 +46,22 @@ const REACH: Record<Direction, [number, number]> = {
   right: [20, 0],
 };
 
+// Alcance na direção exata do golpe (be21), em qualquer ângulo; sem golpe, o
+// da direção para onde o boneco olha.
+function reachFor(look: Direction, hitAngle: number | undefined): [number, number] {
+  if (hitAngle === undefined) return REACH[look];
+  const radians = (hitAngle * Math.PI) / 180;
+  return [Math.round(Math.cos(radians) * 20), Math.round(Math.sin(radians) * 20)];
+}
+
 const INK = "#111827";
 const SKIN = "#fcd34d";
 
-type WeaponArmProps = { handX: number; facing: Direction; weapon: string | null; weaponType: WeaponType | null };
+type WeaponArmProps = { handX: number; facing: Direction; hitAngle?: number; weapon: string | null; weaponType: WeaponType | null };
 
-// Braço que segura a arma: no soco ele vai até a célula da frente e volta (CSS).
-function WeaponArm({ handX, facing, weapon, weaponType, shooting }: WeaponArmProps & { shooting: boolean }) {
-  const [reachX, reachY] = REACH[facing];
+// Braço que segura a arma: no golpe ele vai até o bloco atingido e volta (CSS).
+function WeaponArm({ handX, facing, hitAngle, weapon, weaponType, shooting }: WeaponArmProps & { shooting: boolean }) {
+  const [reachX, reachY] = reachFor(facing, hitAngle);
   const reach = { "--reach-x": reachX, "--reach-y": reachY } as CSSProperties;
   // O cano aponta para o lado em que o boneco olha (para cima/baixo, a direita).
   const muzzleX = facing === "left" ? handX - 2 : handX + 4;
@@ -100,7 +108,10 @@ export function PlayerSprite({ sprite, self = false, lookAngle }: SpriteProps) {
   const legsSwapped = sprite.steps % 2 === 1;
   // Rosto, faixa e braço olham para a mira; as pernas seguem o passo, então
   // dá para andar "de costas" (be15).
-  const look = lookDirection(sprite, lookAngle);
+  // Durante o golpe o boneco vira para o bloco atingido (be21); depois volta
+  // a olhar para a mira.
+  const hitAngle = punching ? sprite.hitAngle : undefined;
+  const look = hitAngle === undefined ? lookDirection(sprite, lookAngle) : directionForAngle(hitAngle);
   // A mão da arma é a do lado para onde olha; para cima ou baixo, a da direita.
   const handX = look === "left" ? 2.5 : 17.5;
   const bandColor = sprite.team === "vermelho" ? "#dc2626" : "#2563eb";
@@ -139,6 +150,7 @@ export function PlayerSprite({ sprite, self = false, lookAngle }: SpriteProps) {
             key={sprite.punches}
             handX={handX}
             facing={look}
+            hitAngle={hitAngle}
             weapon={sprite.weapon}
             weaponType={sprite.weaponType}
             shooting={shooting}

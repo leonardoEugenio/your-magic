@@ -11,7 +11,7 @@ describe("regras da caverna: bater com Espaço", () => {
     p1.facing = "up";
     expect(p1.points).toBe(0);
     expect(attack(cave, "p1", 2000)).toBe("cracked"); // parede com vida 2 (be11)
-    expect(attack(cave, "p1", 2100)).toBe("broke");
+    expect(attack(cave, "p1", 2300)).toBe("broke"); // be21: 300 ms entre socos em bloco
     expect(getCell(cave.map, 2, 1)).toBe(".");
     expect(getCell(cave.map, 3, 2)).toBe("#"); // a parede ao lado, fora da direção, fica inteira
     expect(p1.position).toEqual({ x: 2, y: 2 });
@@ -65,7 +65,9 @@ describe("regras da caverna: bater com Espaço", () => {
     expect(attack(cave, "p1", 1050)).toBe("too-soon");
     expect(getCell(cave.map, 1, 3)).toBe("#");
     expect(p1.points).toBe(1);
-    expect(attack(cave, "p1", 1100)).toBe("broke");
+    // be21: depois de acertar um bloco o soco espera 300 ms (100 ms não basta).
+    expect(attack(cave, "p1", 1100)).toBe("too-soon");
+    expect(attack(cave, "p1", 1300)).toBe("broke");
     expect(getCell(cave.map, 1, 3)).toBe(".");
     expect(p1.points).toBe(2);
   });

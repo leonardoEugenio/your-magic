@@ -3,12 +3,25 @@ import { slide, snapStep } from "@/app/game/slide";
 import { isBreakable } from "@/app/game/blocks";
 import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
 import { angleForDirection, cellAt, directionForAngle } from "@/app/game/grid";
-import type { Cave, CavePlayer, Position } from "@/app/types/cave";
+import { STARTING_PUNCH, type Cave, type CavePlayer, type Position } from "@/app/types/cave";
 import { isReady, type Weapon } from "@/app/types/weapon";
 
 // O golpe automático (andar contra a parede) é mais lento que o Espaço:
 // espera o dobro do intervalo da arma desde o último golpe.
 export const AUTO_HIT_COOLDOWN_FACTOR = 2;
+
+// Soco em bloco (be21): depois de acertar um bloco, o soco espera 300 ms — o
+// mesmo intervalo da Picareta. Os dois quebram um bloco por golpe; a Picareta
+// ganha no dano (o dobro).
+// No ar ou em jogador o soco segue com os 100 ms dele, base do preço das armas.
+export const PUNCH_BLOCK_COOLDOWN_MS = 300;
+
+export const isPunch = (weapon: Weapon) => weapon.name === STARTING_PUNCH.name;
+
+// Ainda dentro da espera do soco em bloco? `factor` é o do golpe automático.
+export function punchBlockResting(player: CavePlayer, weapon: Weapon, now: number, factor = 1): boolean {
+  return isPunch(weapon) && now - (player.punchBlockAt ?? -Infinity) < PUNCH_BLOCK_COOLDOWN_MS * factor;
+}
 
 export type AutoHitResult = "punched" | "too-soon" | "no-melee";
 
@@ -19,9 +32,13 @@ export function autoHit(cave: Cave, player: CavePlayer, target: Position, now: n
   const slot = player.slots[player.selectedSlot];
   if (!slot || !isReady(slot) || slot.weapon.weapon_type !== "corpo_a_corpo") return "no-melee";
   if (now - player.lastPunchAt < slot.weapon.cooldown * AUTO_HIT_COOLDOWN_FACTOR) return "too-soon";
+  if (punchBlockResting(player, slot.weapon, now, AUTO_HIT_COOLDOWN_FACTOR)) return "too-soon";
 
   player.lastPunchAt = now;
+  if (isPunch(slot.weapon)) player.punchBlockAt = now;
   player.punches += 1;
+  // O braço vai até o bloco empurrado, não para a mira (be21).
+  player.hitAngle = angleForDirection(player.facing);
   if (slot.weapon.digArea) {
     // Picareta (ASM-111): o golpe automático cava a mesma área do Espaço.
     const step = snapStep(angleForDirection(player.facing));
