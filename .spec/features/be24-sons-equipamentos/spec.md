@@ -82,11 +82,11 @@ para saber de onde vem a ação sem ouvir o mapa inteiro.
 - **Quando** se olham os 9 efeitos dos equipamentos
 - **Então** cada um tem um perfil de audição válido, e o prompt pede som seco (`close mic` e `dry`), sem ambiente de caverna
 
-#### AC-270 — Nenhum som entra no jogo sem aprovação
+#### AC-270 — Só os sons aprovados entram no jogo
 
 - **Dado** o código do jogo (`app/`) e os arquivos públicos (`public/`)
 - **Quando** se procura por arquivos de áudio ou referência à biblioteca de sons
-- **Então** não há nenhum `.wav`/`.ogg`/`.mp3` em `public/`, e o código do jogo não aponta para arquivo de áudio nem para a biblioteca/`prontos` da skill `gerar-audio`
+- **Então** todo `.wav`/`.ogg`/`.mp3` de `public/` está em `public/sounds/` e é uma variação aprovada (`biblioteca/aprovados.json`); o código do jogo não aponta para a biblioteca/`prontos` da skill `gerar-audio`, e só o catálogo (`app/lib/sound-catalog.ts`) monta caminho de arquivo de áudio
 
 ## Fora de escopo
 
@@ -109,6 +109,7 @@ para saber de onde vem a ação sem ouvir o mapa inteiro.
 | ASM-175 | Bloco quebrando é um "toc" seco, curto e agradável (pedido do usuário em 2026-11-29), não escombros caindo: a 1ª tentativa ("shattering into rubble, crumbling rocks") foi recusada e está em `biblioteca/_recusados/colisoes-blocos/bloco-quebra-escombros` | confirmada | pedido do usuário |
 | ASM-176 | Dano recebido é um "pim" agudo e simples (pedido do usuário em 2026-11-29), não impacto no corpo: a 1ª tentativa ("dull heavy body impact thud") foi recusada e está em `biblioteca/_recusados/` | confirmada | pedido do usuário |
 | ASM-177 | A faixa de duração do AC-268 vale só para as variações aprovadas (as que vão para o jogo); as não escolhidas são opções e podem sair curtas demais (ex.: `clique-mineradora` v3 e v5 com ~0,08 s). Decidido em 2026-11-29 sem objeção do usuário | aberta | — |
+| ASM-197 | AC-270 mudou em 2026-11-29 (be29): de "nenhum som no jogo" para "só os aprovados no jogo", quando o usuário pediu para ligar os sons | confirmada | pedido do usuário |
 | ASM-166 | O modelo usado é o Stable Audio 3.0 SFX (licença Stability AI Community, uso comercial condicional a receita anual < US$ 1 mi), aceito pelo usuário em 2026-11-29 | confirmada | escolheu "Baixar e gerar teste" sabendo da condição |
 | ASM-168 | Alcances (em células; a visão é 9): explosão 20, tiro 14, bloco quebrando 10, flecha 8, clique da mineradora 7, dash 6. Volume cheio até 2 células; explosão até 4 | aberta | — |
 | ASM-169 | A distância é a euclidiana entre o centro de quem ouve e o da fonte; paredes não abafam o som (por enquanto) | aberta | — |

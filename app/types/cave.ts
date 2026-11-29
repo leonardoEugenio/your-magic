@@ -1,3 +1,4 @@
+import type { SoundEvent } from "@/app/types/sound";
 import { punchValues } from "@/app/lib/weapon-schema";
 import type { CheatId } from "@/app/types/cheats";
 import type { NoticeCode } from "@/app/types/notice";
@@ -223,6 +224,8 @@ export type Cave = {
   miner?: Miner;
   // Avisos esperando para serem enviados (o servidor esvazia a fila a cada envio).
   notices: Notice[];
+  // be29: sons do mundo esperando para irem aos jogadores (app/game/sound.ts).
+  sounds?: SoundEvent[];
 };
 
 // Casa (fase B): quadrado de `size` células com canto em (x, y), paredes na

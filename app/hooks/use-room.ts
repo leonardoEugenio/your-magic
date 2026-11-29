@@ -1,5 +1,6 @@
 "use client";
 
+import { playHeardSounds, preloadSounds } from "@/app/lib/sound-player";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createSelfMotion, predictStep, reconcile, speedOf, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
 import { useNotice } from "@/app/hooks/use-notice";
@@ -60,11 +61,14 @@ export function useRoom() {
         if (detail) setApiError((previous) => ({ id: (previous?.id ?? 0) + 1, text: detail }));
         return;
       }
+      // be29: sons do mundo ao alcance: tocam direto, sem passar pelo estado do React.
+      if (message.type === "sounds") return playHeardSounds(message.sounds);
       if (message.type === "notice") return showNotice(message.code);
       if (message.type === "error") return setError(message.message);
       setError(null);
       if (message.type === "joined") setPlayer(message.player);
       if (message.type === "view") {
+        if (!viewRef.current) preloadSounds(); // primeira view: baixa os sons antes do primeiro toque
         viewRef.current = withLastSight(message.view, viewRef.current?.sightRows);
         reconcile(selfMotion, viewRef.current, performance.now());
         setView(viewRef.current);

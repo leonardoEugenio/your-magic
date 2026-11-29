@@ -1,11 +1,11 @@
 {
   "feature": "be24-sons-equipamentos",
-  "timestamp": "2026-11-29T23:14:57.067Z",
-  "gitRev": "c27516e",
+  "timestamp": "2026-11-29T23:34:46.339Z",
+  "gitRev": "be1d806",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 544,
+  "testsParsed": 494,
   "results": {
     "AC-267": {
       "status": "pass",
@@ -44,7 +44,7 @@
     },
     "AC-270": {
       "status": "pass",
-      "testName": "be24 — sons dos equipamentos @spec:AC-270 nenhum arquivo de áudio em public/ nem referência à biblioteca de sons no jogo @spec:AC-270 nenhum arquivo de áudio em public/ nem referência à biblioteca de sons no jogo",
+      "testName": "be24 — sons dos equipamentos @spec:AC-270 só as variações aprovadas entram em public/sounds e só o catálogo monta caminho de áudio @spec:AC-270 só as variações aprovadas entram em public/sounds e só o catálogo monta caminho de áudio",
       "method": "jest-json"
     }
   },

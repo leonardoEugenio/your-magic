@@ -12,3 +12,25 @@ export type SoundProfile = {
 
 // Não vai 100% para um ouvido só: soa estranho no fone.
 export const DEFAULT_PAN = 0.8;
+
+// be29: sons do mundo — o servidor registra na posição e manda a quem está ao alcance.
+export const WORLD_SOUNDS = ["tiro", "flecha-voo", "flecha-acerta", "bomba", "bloco-quebra", "dash", "clique-mineradora"] as const;
+export type WorldSoundKey = (typeof WORLD_SOUNDS)[number];
+// be29: sons do próprio jogador — o navegador toca a partir da view (contador de acertos e vida).
+export const LOCAL_SOUNDS = ["acerto-jogador", "dano-recebido"] as const;
+export type LocalSoundKey = (typeof LOCAL_SOUNDS)[number];
+export type SoundKey = WorldSoundKey | LocalSoundKey;
+
+// Parâmetros de cada som carregado (app/lib/sound-catalog.ts).
+export type SoundSpec = {
+  files: string[]; // variações aprovadas, arquivos de public/sounds (se alternam a cada toque)
+  rmsDb: number; // volume médio medido dos arquivos, em dB (base do balanceamento)
+  pitch: number; // altura: velocidade de reprodução (1 = original)
+  pitchVariance: number; // a cada toque a altura varia até ± essa fração (0,05 = ±5%)
+  profile: SoundProfile; // volume, alcance, queda e lado
+};
+
+// Som do mundo registrado na caverna (some depois de ir para os jogadores).
+export type SoundEvent = { id: number; key: WorldSoundKey; position: { x: number; y: number } };
+// O que um jogador recebe: o som e onde ele está em relação ao jogador, em células.
+export type HeardSound = { id: number; key: WorldSoundKey; dx: number; dy: number };

@@ -1,5 +1,6 @@
-import type { Position } from "@/app/types/cave";
-import { DEFAULT_PAN, type SoundProfile } from "@/app/types/sound";
+import { SOUND_CATALOG } from "@/app/lib/sound-catalog";
+import type { Cave, Position } from "@/app/types/cave";
+import { DEFAULT_PAN, type HeardSound, type SoundEvent, type SoundProfile, type WorldSoundKey } from "@/app/types/sound";
 
 // Volume (0 a 1) de um som ouvido a `distance` células da fonte.
 // Até `fullVolumeRange` é o volume base; de `range` em diante é 0; no meio cai.
@@ -29,4 +30,29 @@ export function hearingPan(listener: Position, source: Position, profile: SoundP
 // Volume e pan juntos: o que o jogo precisa para tocar o som para quem ouve.
 export function hearingAt(listener: Position, source: Position, profile: SoundProfile): { volume: number; pan: number } {
   return { volume: hearingVolumeAt(listener, source, profile), pan: hearingPan(listener, source, profile) };
+}
+
+// be29: sons do mundo. O motor registra o som na posição em que aconteceu; a sessão esvazia a fila
+// e cada jogador recebe só o que está ao alcance (perfil de audição do catálogo).
+let nextSoundId = 1;
+
+export function emitSound(cave: Cave, key: WorldSoundKey, position: Position): void {
+  (cave.sounds ??= []).push({ id: nextSoundId++, key, position: { x: position.x, y: position.y } });
+}
+
+// Tira da caverna os sons registrados (vão uma vez só para os jogadores).
+export function drainSounds(cave: Cave): SoundEvent[] {
+  return cave.sounds?.splice(0) ?? [];
+}
+
+// O que `listener` ouve: sons a menos que o alcance de cada um, com a posição relativa a ele.
+export function soundsHeardBy(events: SoundEvent[], listener: Position): HeardSound[] {
+  const heard: HeardSound[] = [];
+  for (const { id, key, position } of events) {
+    const dx = position.x - listener.x;
+    const dy = position.y - listener.y;
+    if (Math.hypot(dx, dy) >= SOUND_CATALOG[key].profile.range) continue;
+    heard.push({ id, key, dx: Math.round(dx * 100) / 100, dy: Math.round(dy * 100) / 100 });
+  }
+  return heard;
 }

@@ -18,6 +18,8 @@ import { buildView } from "@/app/game/vision";
 import type { BuyResult, ShopItemId } from "@/app/types/shop";
 import type { Cave, Notice, PlayerView } from "@/app/types/cave";
 import { stepMiner } from "@/app/game/miner";
+import { drainSounds, soundsHeardBy } from "@/app/game/sound";
+import type { HeardSound, SoundEvent } from "@/app/types/sound";
 import type { Team } from "@/app/types/room";
 
 export type CaveSessionOptions = {
@@ -70,6 +72,9 @@ export type CaveSession = {
   teamOf(playerId: string): Team | undefined;
   // Avisos que esperam para ser enviados (a fila fica vazia depois).
   drainNotices(): Notice[];
+  // be29: sons do mundo registrados desde o último envio (a fila esvazia) e o que cada jogador ouve deles.
+  drainSounds(): SoundEvent[];
+  soundsFor(playerId: string, events: SoundEvent[]): HeardSound[];
 };
 
 function seedFromEnvironment(): number | undefined {
@@ -207,6 +212,15 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     teamOf(playerId) {
       return cave.players.get(playerId)?.team;
+    },
+
+    drainSounds() {
+      return drainSounds(cave);
+    },
+
+    soundsFor(playerId, events) {
+      const player = cave.players.get(playerId);
+      return player ? soundsHeardBy(events, player.exact) : [];
     },
 
     drainNotices() {
