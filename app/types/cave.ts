@@ -128,6 +128,12 @@ export type CavePlayer = {
   dashes: number;
   // Direção do último dash em graus (múltiplo de 45°: reta ou diagonal).
   dashAngle?: number;
+  // be22: quantos tiros deste jogador já tiraram vida de um inimigo (a tela toca o som de acerto).
+  hitsLanded?: number;
+  // be22: onde o último dash começou (a tela desenha o raio daqui até o boneco)
+  // e o dash em andamento, se houver (app/game/dash.ts).
+  dashFrom?: Position;
+  dashing?: DashState;
   // Direção do último golpe em graus (be21): o braço vai para lá. Só para o
   // desenho; nenhuma regra lê este campo.
   hitAngle?: number;
@@ -136,6 +142,19 @@ export type CavePlayer = {
   punchBlockAt?: number;
   // Antes disso não dispara: trava depois de recarregar (Pistola, be15).
   reloadReadyAt: number;
+};
+
+// Dash em andamento (be22): passo de 8 direções, células que faltam, ritmo e
+// quem já levou golpe (id → golpes) neste dash.
+export type DashState = {
+  step: Position;
+  weapon: Weapon;
+  cellsLeft: number;
+  stepMs: number;
+  nextStepAt: number;
+  until: number;
+  hits: Record<string, number>;
+  hitSomeone: boolean;
 };
 
 // Projétil de arma de distância voando (be08): anda uma célula a cada
@@ -196,7 +215,8 @@ export type House = { team: Team; x: number; y: number; size: number; door: Posi
 // Projétil que o jogador enxerga, em coordenadas da view.
 // `weapon`: nome da arma que disparou (a tela desenha a bala da Pistola diferente da flecha).
 // `id`: o mesmo projétil entre views (be17): a tela desliza o mesmo desenho.
-export type VisibleProjectile = { id: number; x: number; y: number; direction: Direction; angle?: number; weaponType: WeaponType; weapon?: string };
+// `width`: largura do tiro em células (be22): a tela desenha proporcional a ela.
+export type VisibleProjectile = { id: number; x: number; y: number; direction: Direction; angle?: number; weaponType: WeaponType; weapon?: string; width?: number };
 
 // Explosão que o jogador enxerga, em coordenadas da view (`id` = cada explosão anima uma vez).
 export type VisibleExplosion = { id: number; x: number; y: number; radius: number };
@@ -228,6 +248,8 @@ export type SpriteState = {
   dashes: number;
   // Direção do último dash em graus (o rastro e o corte seguem ela, inclusive na diagonal).
   dashAngle?: number;
+  // be22: célula do mapa onde o último dash começou (o raio vai dela até o boneco).
+  dashFrom?: Position;
   // Direção do último golpe em graus (be21): o braço vai até o bloco atingido.
   hitAngle?: number;
   // Morto: no lugar do boneco aparece uma lápide.
@@ -246,6 +268,8 @@ export type PlayerView = {
   miner?: MinerView;
   // Só aparece enquanto o jogador está morto.
   death?: DeathView;
+  // be22: quantos tiros do jogador já acertaram um inimigo (subiu = som de acerto).
+  hitsLanded?: number;
   // Cheats de teste ligados (a tela mostra o menu e ajusta o que depende deles).
   cheats?: CheatId[];
   // "Ver tudo" ligado: a tela mostra o mapa inteiro, sem sombra nem telhado.

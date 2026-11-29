@@ -7,6 +7,8 @@ import { BaseRing, BuildBar, BuildGhost } from "@/app/components/cave/build-over
 import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { PerfStats } from "@/app/components/cave/perf-stats";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
+import { useHitSound } from "@/app/hooks/use-hit-sound";
+import { shakeClass, useHurtFlash } from "@/app/hooks/use-hurt-flash";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { canBuildAt, cellUnderMouse, useBuildMode } from "@/app/hooks/use-build-mode";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
@@ -15,7 +17,7 @@ import { useExplored } from "@/app/hooks/use-explored";
 import { HOLD_REPEAT_MS } from "@/app/hooks/use-move-keys";
 import type { SelfMotion } from "@/app/lib/self-prediction";
 import type { ClientMessage } from "@/app/lib/room-messages";
-import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type SpriteState } from "@/app/types/cave";
+import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type Position, type SpriteState } from "@/app/types/cave";
 
 export { cellPlacement };
 
@@ -66,7 +68,10 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow: shadow && !view.reveal, username, selfMotion, lookAngle: aimAngle });
   // C4 explodiu perto (be16): o canvas e o quadro tremem juntos.
   const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
-  const shake = shaking ? "screen-shake" : "";
+  useHitSound(view.hitsLanded);
+  // be22: levou dano → a tela treme e os cantos ficam vermelhos.
+  const hurt = useHurtFlash(view.self.health);
+  const shake = shakeClass(hurt, shaking);
   // Modo construção (fase A): o clique constrói em vez de atacar.
   const building = useBuildMode(true);
   const attackHandlers = useHeldMouseAttack(aimAngle, onAim, onAttack);
@@ -75,12 +80,13 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
     <>
       <IndustrialStatus industrial={view.industrial ?? 0} />
       <div ref={host} data-cave-host aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${shake}`} />
+      {hurt.active && <div key={hurt.count} data-hurt aria-hidden="true" className="hurt-vignette pointer-events-none fixed inset-0 z-10" />}
       <PerfStats />
       <div
         ref={frame}
         data-cave-frame
         data-cave-world
-        {...{ "data-aim-angle": aimAngle, "data-shadow": shadow ? "on" : "off", "data-shake": shaking ? "true" : undefined }}
+        {...{ "data-aim-angle": aimAngle, "data-shadow": shadow ? "on" : "off", "data-shake": shaking || hurt.active ? "true" : undefined }}
         onMouseMove={(event) => {
           if (building.active) building.setHover(cellUnderMouse(event, view, selfMotion));
           if (event.movementX === 0 && event.movementY === 0) return;
@@ -107,7 +113,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           {building.active && view.base && <BaseRing {...view.base} />}
           {building.active && building.hover && <BuildGhost {...building.hover} valid={canBuildAt(view, building.item, building.hover, selfMotion)} />}
         </CameraLayer>
-        <SelfSprite sprite={view.self} lookAngle={aimAngle} />
+        <SelfSprite sprite={view.self} lookAngle={aimAngle} at={view.selfAt} />
       </div>
       {building.active && <BuildBar item={building.item} points={view.points} onPick={building.setItem} />}
     </>
@@ -165,10 +171,10 @@ function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, on
 }
 
 // O próprio boneco fica preso ao centro da tela; quem anda é a câmera.
-function SelfSprite({ sprite, lookAngle }: { sprite: SpriteState; lookAngle: number }) {
+function SelfSprite({ sprite, lookAngle, at }: { sprite: SpriteState; lookAngle: number; at?: Position }) {
   return (
     <div data-self-slot className="pointer-events-none absolute" style={cellPlacement(CENTER_X, CENTER_Y)}>
-      <PlayerSprite sprite={sprite} self lookAngle={lookAngle} />
+      <PlayerSprite sprite={sprite} self lookAngle={lookAngle} at={at} />
     </div>
   );
 }

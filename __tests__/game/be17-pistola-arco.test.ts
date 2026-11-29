@@ -39,18 +39,18 @@ describe("be17 — Pistola de rajada e Arco mais lento", () => {
     expect(attack(cave, "p1", 2600, 0)).toBe("shot");
   });
 
-  it("@spec:AC-200 a flecha do Arco volta sozinha só aos 300 ms, cobrando 1 de matéria", () => {
+  it("@spec:AC-200 a flecha do Arco volta sozinha só aos 600 ms, cobrando 1 de matéria", () => {
     const { cave, p1 } = armed("arco", 10 + 1);
     expect(p1.slots[1]?.ammo).toBe(1);
 
     expect(attack(cave, "p1", 1000, 0)).toBe("shot");
     expect(p1.slots[1]?.ammo).toBe(0);
 
-    stepAutoReloads(cave, 1299);
+    stepAutoReloads(cave, 1599);
     expect(p1.slots[1]?.ammo).toBe(0);
     expect(p1.points).toBe(1);
 
-    stepAutoReloads(cave, 1300);
+    stepAutoReloads(cave, 1600);
     expect(p1.slots[1]?.ammo).toBe(1);
     expect(p1.points).toBe(0);
   });

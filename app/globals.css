@@ -96,21 +96,53 @@ body {
   100% { transform: scale(1, 1); filter: drop-shadow(0 0 0 #38bdf8); }
 }
 
-@keyframes dash-trail {
-  0% { opacity: 1; }
+/* Dash (be22): raio reto, mágico e imponente em pixel art (folha efeitos/raio-dash):
+   o corpo do raio afina e some em 300 ms; um relâmpago por célula pisca em zigue-zague;
+   faíscas brilham e sobem; um estouro cresce em cada ponta. */
+@keyframes dash-frames {
+  from { background-position: 0 var(--frame-y); }
+  to { background-position: var(--frame-to) var(--frame-y); }
+}
+@keyframes dash-raio-fade {
+  0%, 60% { opacity: 1; }
   100% { opacity: 0; }
 }
-
-@keyframes dash-slash {
-  0% { opacity: 0; clip-path: inset(0 0 100% 0); }
-  30% { opacity: 1; }
-  70% { opacity: 1; clip-path: inset(0 0 0 0); }
-  100% { opacity: 0; clip-path: inset(0 0 0 0); }
+/* Corpo semitransparente: deixa o chão aparecer por baixo. */
+@keyframes dash-corpo-fade {
+  0%, 60% { opacity: 0.7; }
+  100% { opacity: 0; }
 }
-
-.sprite-dashing .sprite-body { animation: sprite-dash 220ms ease-out; }
-.dash-trail { animation: dash-trail 220ms ease-out forwards; }
-.dash-slash { animation: dash-slash 220ms ease-out forwards; }
+/* Ondulação: cada pedaço sobe e desce; o atraso por pedaço faz a onda correr. */
+@keyframes dash-onda {
+  0%, 100% { transform: translateY(-9%); }
+  50% { transform: translateY(9%); }
+}
+@keyframes dash-faisca-float {
+  0% { opacity: 1; transform: translate(-50%, -50%); }
+  100% { opacity: 0; transform: translate(-50%, calc(-50% - var(--cell) * 0.4)); }
+}
+@keyframes dash-estouro-grow {
+  0% { transform: translate(-50%, -50%) scale(0.6); }
+  100% { transform: translate(-50%, -50%) scale(1.4); }
+}
+.dash-raio,
+.dash-arco,
+.dash-escudo,
+.dash-faisca,
+.dash-estouro {
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+}
+.dash-onda { animation: dash-onda 160ms ease-in-out infinite; }
+.dash-raio { animation: dash-frames 300ms steps(3) forwards, dash-corpo-fade 300ms linear forwards; }
+.dash-arco { animation: dash-frames 150ms steps(4) 2 forwards, dash-raio-fade 300ms linear forwards; }
+/* Semicírculo em volta do boneco: o mesmo relâmpago tremendo e o mesmo sumiço da cauda. */
+.dash-escudo { animation: dash-frames 150ms steps(4) 2 forwards, dash-raio-fade 300ms linear forwards; }
+.dash-faisca {
+  opacity: 0;
+  animation: dash-frames 300ms steps(4) forwards, dash-faisca-float 300ms ease-out forwards;
+}
+.dash-estouro { animation: dash-frames 300ms steps(4) forwards, dash-estouro-grow 300ms ease-out forwards; }
 
 /* Bloco quebrando (be04, be21): a célula treme, pisca, solta poeira e os
    pedaços (da cor do material) voam para fora, giram e caem. ~450 ms.
@@ -170,6 +202,14 @@ body {
   60% { transform: translate(5px, 3px); }
   80% { transform: translate(-2px, -1px); }
 }
+@keyframes screen-shake-again {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-8px, 3px); }
+  30% { transform: translate(7px, -4px); }
+  45% { transform: translate(-6px, -2px); }
+  60% { transform: translate(5px, 3px); }
+  80% { transform: translate(-2px, -1px); }
+}
 
 @keyframes forge-reveal {
   0% { transform: scale(0.3); opacity: 0; }
@@ -178,6 +218,19 @@ body {
 }
 
 .screen-shake { animation: screen-shake 400ms ease-out; }
+/* be22: mesmo tremor com outro nome, para um dano novo recomeçar a animação. */
+.screen-shake-again { animation: screen-shake-again 400ms ease-out; }
+
+/* Levou dano (be22): os cantos da tela ficam vermelhos e somem em 400 ms. */
+@keyframes hurt-vignette {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.hurt-vignette {
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(220, 38, 38, 0.35) 75%, rgba(185, 28, 28, 0.75) 100%);
+  animation: hurt-vignette 400ms ease-out forwards;
+}
 .forge-reveal { animation: forge-reveal 350ms ease-out; }
 
 /* Partículas da arma revelada (be10): saem do centro do cartão e desbotam. */
@@ -216,6 +269,17 @@ body {
 
 /* Projétil (be17): desliza em linha reta entre uma view e a seguinte (TICK_MS = 50). */
 .projectile-slide { transition: left 50ms linear, top 50ms linear; }
+
+/* Projétil em pixel art (be22): 2 quadros da folha efeitos/projeteis a 12 fps, sem suavizar. */
+@keyframes projectile-frames {
+  from { background-position: var(--frame-from) var(--frame-y); }
+  to { background-position: var(--frame-to) var(--frame-y); }
+}
+.projectile-pixel {
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  animation: projectile-frames 166ms steps(2) infinite;
+}
 
 /* Boneco em cima do telhado (fase B): um pouco maior, com sombra no chão. */
 .on-roof { transform-origin: center; scale: 1.12; filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.6)); }

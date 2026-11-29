@@ -34,6 +34,12 @@ export type WeaponSpec = { [K in WeaponFieldName]: FieldValue<(typeof WEAPON_FIE
 // be17 — `dashWidth`: largura (em células) da faixa de dano no fim do dash
 // (sem ele = 1) · `digArea`: área quebrada à frente num golpe (Picareta,
 // `width` × `depth` células) · `matterCap`: pontos de matéria máximos por golpe.
+// be22 — `projectileWidth`: largura do tiro em células (sem ela = 0,35; de 0,2 a 1).
+// Dash com duração (app/game/dash.ts): `dash` é a distância máxima em células,
+// `dashMs` a duração, `dashSpeed` a velocidade em células/s (sem ela =
+// distância ÷ duração), `dashKnockback` quantas células empurra quem é atingido,
+// `dashPierce` quantos inimigos atravessa, `dashHitsPerEnemy` quantos golpes cada
+// inimigo pode levar num dash (sem ele = 1) e `dashEffect` o desenho do rastro.
 export type Weapon = WeaponSpec & {
   price: number;
   plantable?: boolean;
@@ -45,6 +51,13 @@ export type Weapon = WeaponSpec & {
   dashWidth?: number;
   digArea?: { width: number; depth: number };
   matterCap?: number;
+  projectileWidth?: number;
+  dashMs?: number;
+  dashSpeed?: number;
+  dashKnockback?: number;
+  dashPierce?: number;
+  dashHitsPerEnemy?: number;
+  dashEffect?: "raio";
   // Preço em material industrial (a bateria) e "é a bateria": Espaço perto da
   // mineradora a encaixa, e ela some do inventário.
   industrialPrice?: number;

@@ -20,6 +20,7 @@ import { cheatOn, enabledCheats } from "@/app/game/cheats";
 import { deathView } from "@/app/game/health";
 import { minerView } from "@/app/game/miner";
 import { fullMapRows, revealedWindow } from "@/app/game/reveal";
+import { projectileWidthOf } from "@/app/game/projectile";
 
 const HIDDEN = " ";
 const keyOf = ({ x, y }: Position): string => `${x},${y}`;
@@ -55,7 +56,7 @@ function spriteOf(player: CavePlayer): SpriteState {
     steps: player.steps,
     punches: player.punches,
     forges: player.forges,
-    health: player.health, dashes: player.dashes, dashAngle: player.dashAngle,
+    health: player.health, dashes: player.dashes, dashAngle: player.dashAngle, dashFrom: player.dashFrom,
     hitAngle: player.hitAngle,
     dead: player.dead !== undefined,
   };
@@ -144,7 +145,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     // Cada andar tem os seus tiros: do telhado não se vê o que voa no chão, e vice-versa.
     if ((projectile.fromRoof ? 1 : 0) !== me.floor) continue;
     if (!mine && rows[cellY][cellX] === HIDDEN) continue;
-    projectiles.push({ id: projectile.id, x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType, weapon: projectile.weapon.name });
+    projectiles.push({ id: projectile.id, x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType, weapon: projectile.weapon.name, width: projectileWidthOf(projectile.weapon) });
   }
 
   // Paredes rachadas que o jogador enxerga.
@@ -184,7 +185,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), death: deathView(me) },
+    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), death: deathView(me), hitsLanded: me.hitsLanded ?? 0 },
     lit: litInView,
   };
 }

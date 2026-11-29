@@ -172,12 +172,14 @@ mouse, com uma recarga mais lenta, para trocar tiros em rajada.
 Como jogador, quero que a flecha demore um pouco mais para voltar, para o
 Arco não virar metralhadora.
 
-#### AC-200 — A flecha do Arco volta em 300 ms
+#### AC-200 — A flecha do Arco volta em 600 ms
+
+<!-- be22 (AC-260): era 300 ms; o Arco atirava rápido demais. -->
 
 - **Dado** um jogador com o Arco recém-comprado (1 flecha) e pontos de matéria
 - **Quando** ele dispara
-- **Então** a carga fica em 0 e continua em 0 aos 299 ms
-- **E** aos 300 ms volta a 1 sozinha, cobrando 1 ponto de matéria
+- **Então** a carga fica em 0 e continua em 0 aos 599 ms
+- **E** aos 600 ms volta a 1 sozinha, cobrando 1 ponto de matéria
 
 ### US-062 — C4 que empurra, fere quem acionou, ilumina e solta partículas
 

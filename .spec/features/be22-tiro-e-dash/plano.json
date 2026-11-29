@@ -1,0 +1,164 @@
+{
+  "runId": "your-magic-be22-tiro-e-dash-mx1yxyo9",
+  "feature": "be22-tiro-e-dash",
+  "agent": "claude",
+  "modo": "sequencial",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-29 15:03",
+  "branchTrabalho": "spec/be22-tiro-e-dash",
+  "baseDir": ".spec/features/be22-tiro-e-dash",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be22-tiro-e-dash-logs",
+  "ondas": [],
+  "faixas": [],
+  "sequenciais": [
+    {
+      "id": "T-094",
+      "titulo": "Motor: projétil com velocidade e largura",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/game/projectile.ts",
+        "app/types/weapon.ts",
+        "app/types/cave.ts",
+        "app/game/shop.ts",
+        "app/lib/weapon-schema.ts",
+        "app/game/vision.ts",
+        "__tests__/game/be22-tiro.test.ts",
+        "__tests__/game/cave-projectile.test.ts",
+        "__tests__/game/be17-pistola-arco.test.ts",
+        "__tests__/game/shop.test.ts",
+        "__tests__/services/projectile-socket.test.ts"
+      ],
+      "refs": [
+        "US-074",
+        "AC-243",
+        "AC-244",
+        "AC-245",
+        "AC-246"
+      ]
+    },
+    {
+      "id": "T-095",
+      "titulo": "Arte: flecha e bala em pixel art",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        ".claude/skills/pixel-art/arte/efeitos/projeteis.mjs",
+        "public/sprites/efeitos/projeteis.png",
+        "public/sprites/efeitos/projeteis.json",
+        "app/components/cave/projectile-sprite.tsx",
+        "app/globals.css",
+        "__tests__/components/be22-projetil-pixel.test.tsx"
+      ],
+      "refs": [
+        "US-075",
+        "AC-247"
+      ]
+    },
+    {
+      "id": "T-096",
+      "titulo": "Motor: dash com duração que fere o caminho todo",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "high",
+      "arquivos": [
+        "app/game/melee.ts",
+        "app/game/dash.ts",
+        "app/game/slide.ts",
+        "app/game/cave.ts",
+        "app/types/cave.ts",
+        "app/types/weapon.ts",
+        "app/game/shop.ts",
+        "app/services/cave-session.ts",
+        "__tests__/game/be22-dash.test.ts",
+        "__tests__/game/be17-espada-picareta.test.ts"
+      ],
+      "refs": [
+        "US-076",
+        "AC-248",
+        "AC-249",
+        "AC-250",
+        "AC-251",
+        "AC-252",
+        "AC-253",
+        "AC-254"
+      ]
+    },
+    {
+      "id": "T-097",
+      "titulo": "Arte: dash como raio reto com partículas",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        ".claude/skills/pixel-art/arte/efeitos/raio-dash.mjs",
+        "public/sprites/efeitos/raio-dash.png",
+        "public/sprites/efeitos/raio-dash.json",
+        "app/components/cave/dash-effect.tsx",
+        "app/components/cave/player-sprite.tsx",
+        "app/globals.css",
+        "__tests__/components/be22-raio-dash.test.tsx"
+      ],
+      "refs": [
+        "US-077",
+        "AC-255"
+      ]
+    },
+    {
+      "id": "T-098",
+      "titulo": "O próprio tiro por cima da sombra",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/components/cave/camera-layer.tsx",
+        "app/components/cave/cave-view.tsx",
+        "app/tests/be22-tiro-na-sombra.spec.ts"
+      ],
+      "refs": [
+        "US-078",
+        "AC-256"
+      ]
+    },
+    {
+      "id": "T-099",
+      "titulo": "Som de acerto do tiro",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "low",
+      "arquivos": [
+        "app/game/projectile.ts",
+        "app/types/cave.ts",
+        "app/game/vision.ts",
+        "app/lib/alarm-sound.ts",
+        "app/hooks/use-hit-sound.ts",
+        "app/components/cave/cave-view.tsx",
+        "__tests__/game/be22-acerto.test.ts",
+        "__tests__/hooks/be22-som-acerto.test.tsx"
+      ],
+      "refs": [
+        "US-079",
+        "AC-257",
+        "AC-258"
+      ]
+    },
+    {
+      "id": "T-100",
+      "titulo": "Tela tremendo e cantos vermelhos ao levar dano",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "low",
+      "arquivos": [
+        "app/hooks/use-hurt-flash.ts",
+        "app/components/cave/cave-view.tsx",
+        "app/globals.css",
+        "__tests__/components/be22-dano-na-tela.test.tsx"
+      ],
+      "refs": [
+        "US-080",
+        "AC-259"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}
