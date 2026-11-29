@@ -108,7 +108,6 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           {building.active && building.hover && <BuildGhost {...building.hover} valid={canBuildAt(view, building.item, building.hover, selfMotion)} />}
         </CameraLayer>
         <SelfSprite sprite={view.self} lookAngle={aimAngle} />
-        <AimReticle angle={aimAngle} />
       </div>
       {building.active && <BuildBar item={building.item} points={view.points} onPick={building.setItem} />}
     </>
@@ -171,24 +170,5 @@ function SelfSprite({ sprite, lookAngle }: { sprite: SpriteState; lookAngle: num
     <div data-self-slot className="pointer-events-none absolute" style={cellPlacement(CENTER_X, CENTER_Y)}>
       <PlayerSprite sprite={sprite} self lookAngle={lookAngle} />
     </div>
-  );
-}
-
-// A arma na mão já aponta para a mira, então o indicador é só um ponto
-// discreto na direção do mouse. Muda a cada movimento do mouse: fica separado
-// para não redesenhar a caverna.
-function AimReticle({ angle }: { angle: number }) {
-  return (
-    <svg
-      data-aim-reticle
-      aria-hidden="true"
-      className="pointer-events-none absolute left-0 top-0 z-20 overflow-visible"
-      viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
-      style={{ width: "100%", height: "100%" }}
-    >
-      <g transform={`translate(${CENTER_X + 0.5} ${CENTER_Y + 0.5}) rotate(${angle})`}>
-        <circle cx="1.9" cy="0" r={0.1} fill="#ffffff" opacity={0.55} />
-      </g>
-    </svg>
   );
 }
