@@ -138,6 +138,9 @@ export type CavePlayer = {
   // e o dash em andamento, se houver (app/game/dash.ts).
   dashFrom?: Position;
   dashing?: DashState;
+  // be30: empurrão da explosão em andamento (app/game/knockback.ts). Enquanto
+  // houver, o jogador não anda nem ataca.
+  knockback?: KnockbackState;
   // Direção do último golpe em graus (be21): o braço vai para lá. Só para o
   // desenho; nenhuma regra lê este campo.
   hitAngle?: number;
@@ -159,6 +162,17 @@ export type DashState = {
   until: number;
   hits: Record<string, number>;
   hitSomeone: boolean;
+};
+
+// Empurrão da explosão em andamento (be30): como o dash, anda uma célula a
+// cada `stepMs`, mas sem animação e sem ferir ninguém. `order` diz quem anda
+// primeiro no mesmo tique (o mais longe do C4 antes, para não travar ninguém).
+export type KnockbackState = {
+  step: Position;
+  cellsLeft: number;
+  stepMs: number;
+  nextStepAt: number;
+  order: number;
 };
 
 // Projétil de arma de distância voando (be08): anda uma célula a cada
