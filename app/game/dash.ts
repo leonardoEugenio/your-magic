@@ -20,6 +20,16 @@ export function dashSpeedOf(weapon: Weapon): number {
   return ((weapon.dash ?? 0) * 1000) / (weapon.dashMs ?? DEFAULT_DASH_MS);
 }
 
+// Passos do dash na direção `step`: na diagonal cada passo anda √2 células,
+// então são menos passos para cobrir a mesma distância (8 → 6).
+export function dashSteps(weapon: Weapon, step: Position): number {
+  const distance = weapon.dash ?? 0;
+  return step.x !== 0 && step.y !== 0 ? Math.round(distance / Math.SQRT2) : distance;
+}
+
+// Folga para o último passo, que cai exatamente no fim da duração (conta com frações).
+const TIME_EPSILON = 1e-6;
+
 // Começa o dash na direção da mira (8 direções). Quem chama confere o cooldown.
 export function startDash(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number, now: number): void {
   const step = snapStep(angle);
@@ -27,13 +37,15 @@ export function startDash(cave: Cave, player: CavePlayer, weapon: Weapon, angle:
   player.dashAngle = (Math.atan2(step.y, step.x) * 180) / Math.PI;
   player.dashFrom = { ...player.position };
   player.dashes += 1;
-  const speed = Math.max(1, dashSpeedOf(weapon));
+  const cells = dashSteps(weapon, step);
+  // Com `dashSpeed`, ela manda; senão os passos se espalham pela duração (reta ou diagonal).
+  const stepMs = weapon.dashSpeed ? 1000 / weapon.dashSpeed : (weapon.dashMs ?? DEFAULT_DASH_MS) / Math.max(1, cells);
   player.dashing = {
     step,
     weapon,
-    cellsLeft: weapon.dash ?? 0,
-    stepMs: 1000 / speed,
-    nextStepAt: now + 1000 / speed,
+    cellsLeft: cells,
+    stepMs,
+    nextStepAt: now + stepMs,
     until: now + (weapon.dashMs ?? DEFAULT_DASH_MS),
     hits: {},
     hitSomeone: false,
@@ -58,7 +70,7 @@ export function stepDashes(cave: Cave, now: number): boolean {
 }
 
 function advance(cave: Cave, player: CavePlayer, dash: DashState, at: number): void {
-  if (player.dead || at > dash.until) return finish(cave, player, dash);
+  if (player.dead || at > dash.until + TIME_EPSILON) return finish(cave, player, dash);
   if (!canStepTo(cave, player.position, dash.step)) return finish(cave, player, dash);
   slide(cave, player, dash.step, 1);
   dash.cellsLeft -= 1;

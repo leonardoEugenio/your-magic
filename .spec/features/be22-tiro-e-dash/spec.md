@@ -69,7 +69,7 @@ final.
 
 - **Dado** um jogador com a Espada pronta em campo aberto
 - **Quando** ele dá o dash (Espaço ou clique)
-- **Então** o boneco avança célula a célula na direção da mira (8 direções) na velocidade do dash: na metade da duração está no meio do caminho e termina ao completar a distância ou a duração; para antes de parede, rocha, bandeira ou jogador que bloqueie; durante o dash não anda nem ataca
+- **Então** o boneco avança célula a célula na direção da mira (8 direções) na velocidade do dash: na metade da duração está no meio do caminho e termina ao completar a distância ou a duração; na diagonal ele cobre a mesma distância da reta (cada passo vale √2 células: 8 células viram 6 passos), na mesma duração; para antes de parede, rocha, bandeira ou jogador que bloqueie; durante o dash não anda nem ataca
 
 #### AC-249 — Inimigo em qualquer ponto do caminho leva o dano
 
@@ -105,7 +105,7 @@ final.
 
 - **Dado** a Espada da loja
 - **Quando** ela é montada
-- **Então** tem distância 3 células, duração 180 ms (velocidade de 3 / 0,18 ≈ 16,7 células/s), dano em jogador 10, largura 3, empurrão de 1 célula, atravessa até 3 inimigos, cooldown 400 ms e efeito visual `raio`
+- **Então** tem distância 8 células (6 passos na diagonal), duração 180 ms (≈ 44,4 células/s), dano em jogador 10, largura 3, empurrão de 1 célula, atravessa até 3 inimigos, cooldown 400 ms e efeito visual `raio`
 
 ### US-077 — O dash parece um raio reto e mágico
 
@@ -179,6 +179,7 @@ levo dano, para perceber na hora que fui atingido.
 | ASM-148 | O tremor e os cantos vermelhos valem para qualquer perda de vida (tiro, dash, C4, mina), inclusive o golpe que mata, e duram ~400 ms, o mesmo tremor da explosão. | aberta | — |
 | ASM-149 | A arte do tiro e do dash é PNG em pixel art desenhado na camada HTML que já existe (imagem pixelada), não no PixiJS. | aberta | — |
 | ASM-151 | "Mais imponente" (pedido depois dos prints) = raio de 1 célula de altura com halo, um relâmpago por célula do caminho e faíscas maiores, tudo em 300 ms. Depois: a ponta no boneco virou um cone afilado (sem o estouro quadrado), o corpo ficou 70% opaco e o raio ondula pedaço a pedaço. | aberta | — |
+| ASM-153 | "Aumente o dash 8 unidades" = distância de 8 células nos mesmos 180 ms (escolha do usuário entre 3 opções). "Diminua na diagonal" = a diagonal cobre a mesma distância da reta: round(8 / √2) = 6 passos. | confirmada | Usuário escolheu "8 células, mesmos 180 ms" em 2026-11-29. |
 | ASM-152 | "O cooldown do Arco dá para uns 600 ms": o intervalo entre tiros vai a 600 ms e a volta automática da flecha também (antes 300 ms), para a flecha não aparecer na barra antes de poder ser usada. | aberta | — |
 | ASM-150 | "Efeito visual" do dash é um campo da arma (`dashEffect`), por enquanto com um só valor (`raio`). | aberta | — |
 
