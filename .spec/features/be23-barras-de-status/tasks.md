@@ -18,7 +18,7 @@
 - Arquivos: .claude/skills/pixel-art/arte/hud/status.mjs, public/sprites/hud/status.png, public/sprites/hud/status.json
 - Esforço: medio
 
-## T-104 — Tela: barras de vida e munição com a espera na borda [pendente]
+## T-104 — Tela: barras de vida e munição com a espera na borda [concluida]
 - Refs: US-081, US-082, AC-261, AC-262, AC-263, AC-264, AC-266
 - Arquivos: app/components/cave/status-bars.tsx, app/hooks/use-wait-progress.ts, app/components/cave/cave-hud.tsx, app/components/cave/ammo-status.tsx, app/page.tsx, app/globals.css, __tests__/components/be23-barras.test.tsx, __tests__/components/be23-espera-na-borda.test.tsx
 - Esforço: medio
