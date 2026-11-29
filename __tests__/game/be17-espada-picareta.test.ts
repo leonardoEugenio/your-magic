@@ -78,43 +78,42 @@ describe("be17 — Espada com faixa de 3", () => {
 });
 
 describe("be17 — Picareta que cava 4×4", () => {
-  it("@spec:AC-192 quebra de uma vez as 16 paredes das 4 colunas à frente, de 1 acima a 2 abaixo", () => {
+  it("@spec:AC-192 racha de uma vez as 4 paredes das 2 colunas à frente (linha dele e a de baixo) e as quebra no 2º golpe", () => {
     const { cave } = armed("picareta", 6, { x: 6, y: 3 });
     wallsEverywhere(cave, { x: 6, y: 3 });
-
+    const area = square(7, 8, 3, 4);
     attack(cave, "p1", 1000, 0);
-    const area = square(7, 10, 2, 5);
-    expect(area).toHaveLength(16);
+    for (const { x, y } of area) {
+      expect(getCell(cave.map, x, y)).toBe("#");
+      expect(cave.wallDamage.get(y * cave.map.width + x)).toBe(1);
+    }
+    attack(cave, "p1", 2000, 0);
     for (const { x, y } of area) expect(getCell(cave.map, x, y)).toBe(".");
     // Fora da área nada quebra.
-    for (const { x, y } of [{ x: 7, y: 1 }, { x: 7, y: 6 }, { x: 11, y: 3 }, { x: 6, y: 2 }, { x: 6, y: 4 }]) {
-      expect(getCell(cave.map, x, y)).toBe("#");
-    }
+    for (const { x, y } of [{ x: 7, y: 2 }, { x: 7, y: 5 }, { x: 9, y: 3 }, { x: 6, y: 4 }]) expect(getCell(cave.map, x, y)).toBe("#");
   });
 
   it("@spec:AC-192 rocha e bandeira dentro da área não mudam", () => {
     const { cave, p1 } = armed("picareta", 6, { x: 6, y: 3 });
     wallsEverywhere(cave, { x: 6, y: 3 });
-    setCell(cave.map, 8, 2, "X");
-    setCell(cave.map, 9, 4, "b");
+    setCell(cave.map, 8, 3, "X");
+    setCell(cave.map, 8, 4, "b");
 
     attack(cave, "p1", 1000, 0);
-    expect(getCell(cave.map, 8, 2)).toBe("X");
-    expect(getCell(cave.map, 9, 4)).toBe("b");
-    expect(getCell(cave.map, 7, 2)).toBe(".");
-    expect(p1.points).toBe(4);
+    attack(cave, "p1", 2000, 0);
+    expect(getCell(cave.map, 8, 3)).toBe("X");
+    expect(getCell(cave.map, 8, 4)).toBe("b");
+    expect(getCell(cave.map, 7, 3)).toBe(".");
+    expect(p1.points).toBe(2);
   });
 
-  it("@spec:AC-193 na diagonal quebra o quadrado 4×4 do canto, de 1 a 4 células à direita e abaixo", () => {
+  it("@spec:AC-193 na diagonal quebra em 2 golpes o quadrado 2×2 do canto, de 1 a 2 células à direita e abaixo", () => {
     const { cave } = armed("picareta", 6, { x: 6, y: 2 });
     wallsEverywhere(cave, { x: 6, y: 2 });
 
-    attack(cave, "p1", 1000, 45);
-    const area = square(7, 10, 3, 6);
-    for (const { x, y } of area) expect(getCell(cave.map, x, y)).toBe(".");
-    for (const { x, y } of [{ x: 7, y: 2 }, { x: 6, y: 3 }, { x: 11, y: 3 }, { x: 7, y: 7 }]) {
-      expect(getCell(cave.map, x, y)).toBe("#");
-    }
+    [1000, 2000].forEach((now) => attack(cave, "p1", now, 45));
+    for (const { x, y } of square(7, 8, 3, 4)) expect(getCell(cave.map, x, y)).toBe(".");
+    for (const { x, y } of [{ x: 7, y: 2 }, { x: 6, y: 3 }, { x: 9, y: 3 }, { x: 7, y: 5 }]) expect(getCell(cave.map, x, y)).toBe("#");
   });
 
   it("@spec:AC-194 a Picareta não dá dash: o boneco fica na mesma célula", () => {
@@ -135,7 +134,7 @@ describe("be17 — Picareta que cava 4×4", () => {
 
     expect(attack(cave, "p1", 1000, 0)).toBe("swung");
     expect(enemy.health).toBe(85);
-    for (const { x, y } of square(7, 10, 2, 5)) {
+    for (const { x, y } of square(7, 8, 3, 4)) {
       if (x === 7 && y === 3) continue;
       expect(getCell(cave.map, x, y)).toBe("#");
     }
@@ -145,32 +144,34 @@ describe("be17 — Picareta que cava 4×4", () => {
   it("@spec:AC-195 inimigo dentro da área mas não colado à frente não leva dano", () => {
     const { cave } = armed("picareta", 6, { x: 6, y: 3 });
     wallsEverywhere(cave, { x: 6, y: 3 });
-    const enemy = enemyAt(cave, "p2", { x: 9, y: 2 });
-    setCell(cave.map, 9, 2, ".");
+    const enemy = enemyAt(cave, "p2", { x: 8, y: 4 });
+    setCell(cave.map, 8, 4, ".");
 
-    expect(attack(cave, "p1", 1000, 0)).toBe("broke");
+    attack(cave, "p1", 1000, 0);
+    expect(attack(cave, "p1", 2000, 0)).toBe("broke");
     expect(enemy.health).toBe(100);
     expect(getCell(cave.map, 7, 3)).toBe(".");
   });
 
-  it("@spec:AC-196 quebrar 16 paredes de uma vez dá só 4 pontos de matéria", () => {
+  it("@spec:AC-196 quebrar as 4 paredes da área dá 4 pontos de matéria (1 por parede)", () => {
     const { cave, p1 } = armed("picareta", 6, { x: 6, y: 3 });
     wallsEverywhere(cave, { x: 6, y: 3 });
     expect(p1.points).toBe(0);
 
     attack(cave, "p1", 1000, 0);
+    attack(cave, "p1", 2000, 0);
     expect(p1.points).toBe(4);
   });
 
-  it("andar contra a parede (golpe automático) quebra a mesma área 4×4", () => {
+  it("andar contra a parede (golpe automático) quebra a mesma área 2×2", () => {
     const { cave, p1 } = armed("picareta", 6, { x: 6, y: 3 });
     wallsEverywhere(cave, { x: 6, y: 3 });
     p1.facing = "right";
 
-    let result = move(cave, "p1", 1, 0, 1000);
-    for (let now = 1100; result !== "punched" && now < 3000; now += 100) result = move(cave, "p1", 1, 0, now);
-    expect(result).toBe("punched");
-    for (const { x, y } of square(7, 10, 2, 5)) {
+    let hits = 0;
+    for (let now = 1000; hits < 2 && now < 6000; now += 100) if (move(cave, "p1", 1, 0, now) === "punched") hits += 1;
+    expect(hits).toBe(2);
+    for (const { x, y } of square(7, 8, 3, 4)) {
       if (x === Math.round(p1.position.x) && y === p1.position.y) continue;
       expect(getCell(cave.map, x, y)).toBe(".");
     }

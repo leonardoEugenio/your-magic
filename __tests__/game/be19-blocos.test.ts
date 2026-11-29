@@ -26,7 +26,7 @@ describe("be19 — bloco escuro", () => {
     expect(p1.points).toBe(1);
   });
 
-  it("@spec:AC-212 com a Picareta o bloco escuro cai no 2º golpe e a parede roxa no 1º", () => {
+  it("@spec:AC-212 com a Picareta o bloco escuro cai no 5º golpe e a parede roxa no 2º", () => {
     const { cave, p1 } = atBaseEdge();
     p1.points = 6;
     expect(buyItem(cave, "p1", "picareta")).toBe("bought");
@@ -34,10 +34,12 @@ describe("be19 — bloco escuro", () => {
     setCell(cave.map, 8, 4, "#");
 
     attack(cave, "p1", 1000, 0);
+    expect(getCell(cave.map, 8, 4)).toBe("#");
+    attack(cave, "p1", 2000, 0);
     expect(getCell(cave.map, 8, 4)).toBe(".");
     expect(getCell(cave.map, 7, 4)).toBe("D");
 
-    attack(cave, "p1", 2000, 0);
+    for (let hit = 3; hit <= 5; hit++) attack(cave, "p1", hit * 1000, 0);
     expect(getCell(cave.map, 7, 4)).toBe(".");
   });
 });

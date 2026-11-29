@@ -11,13 +11,13 @@ function item(id: ShopItemId, category: ShopCategory, changes: Partial<Weapon>):
 export const SHOP_ITEMS: readonly ShopItem[] = [
   item("picareta", "equipamento", {
     name: "Picareta",
-    description: "Quebra 4×4 paredes à frente num golpe (até 4 de matéria); o bloco escuro cai em 2 golpes; tira 15 de quem ela bate.",
+    description: "Bate em 2×2 paredes à frente de uma vez, com a força do soco; tira 15 de quem ela bate.",
     price: 6,
-    damage: 3,
+    damage: 1,
     max_range: 1,
     cooldown: 500,
     playerDamage: 15,
-    digArea: { width: 4, depth: 4 },
+    digArea: { width: 2, depth: 2 },
     matterCap: 4,
   }),
   item("espada", "arma", {

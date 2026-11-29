@@ -45,14 +45,16 @@ describe("catálogo da loja", () => {
     expect(buyItem(cave, "ninguem", "picareta")).toBe("unknown-player");
   });
 
-  it("@spec:AC-141 Picareta quebra a parede inteira num golpe e dá 1 ponto de matéria", () => {
+  it("@spec:AC-141 Picareta racha a parede no 1º golpe, quebra no 2º e dá 1 ponto por parede da área 2×2", () => {
     const { cave, p1 } = corridor(7);
     p1.points = 6;
     buyItem(cave, "p1", "picareta");
 
-    expect(attack(cave, "p1", 1000)).toBe("broke");
+    expect(attack(cave, "p1", 1000)).toBe("swung");
+    expect(getCell(cave.map, 7, 3)).toBe("#");
+    expect(attack(cave, "p1", 2000)).toBe("broke");
     expect(getCell(cave.map, 7, 3)).toBe(".");
-    expect(p1.points).toBe(1);
+    expect(p1.points).toBe(4);
   });
 
   it("@spec:AC-142 Espada alcança uma parede a 2 células e a racha", () => {
