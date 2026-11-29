@@ -1,5 +1,6 @@
 import { isBreakable } from "@/app/game/blocks";
 import { generateMap } from "@/app/game/map";
+import { inYard } from "@/app/game/scrap-yard";
 import type { CaveMap, Position } from "@/app/types/cave";
 import { MAP_HEIGHT, MAP_WIDTH } from "@/app/types/cave";
 
@@ -96,7 +97,8 @@ describe("geração do mapa", () => {
     const pocketCells = new Set(findPockets(map).flat().map((cell) => cell.y * map.width + cell.x));
     for (let y = 1; y < map.height - 1; y++) {
       for (let x = 1; x < map.width - 1; x++) {
-        if (isInBase(map, x, y) || pocketCells.has(y * map.width + x)) continue;
+        // O ferro-velho da mineradora (fase B) é área aberta com sucata, não parede.
+        if (isInBase(map, x, y) || pocketCells.has(y * map.width + x) || inYard(map.yard!, x, y)) continue;
         const cell = at(map, x, y);
         expect(isBreakable(cell) || cell === "M").toBe(true);
       }
@@ -118,7 +120,8 @@ describe("geração do mapa", () => {
 
   it.each(SEEDS)("@spec:AC-011 buracos formam bolsões de 2 a 6 células longe das bandeiras (semente %d)", (seed) => {
     const map = generateMap(seed);
-    const pockets = findPockets(map);
+    // O ferro-velho da mineradora (e o bolsão que encosta nele) não é bolsão.
+    const pockets = findPockets(map).filter((pocket) => !pocket.some((cell) => inYard(map.yard!, cell.x, cell.y)));
     expect(pockets.length).toBeGreaterThan(20);
     for (const pocket of pockets) {
       // Perto do spawn (be19, AC-213) os bolsões podem ser maiores.

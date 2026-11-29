@@ -1,11 +1,11 @@
 import { act, render } from "@testing-library/react";
 import { useMoveKeys, type CaveControls } from "@/app/hooks/use-move-keys";
-import type { Direction } from "@/app/types/cave";
 
 // Como a página: a cada redesenho, passa funções NOVAS ao hook (onOpenShop é uma arrow inline).
-function Keys({ onMove, tick }: { onMove: (direction: Direction) => void; tick: number }) {
+// Movimento livre (be15): o hook manda a direção em cada eixo (dx, dy).
+function Keys({ onMove, tick }: { onMove: (dx: number, dy: number) => void; tick: number }) {
   const controls: CaveControls = {
-    onMove: (direction) => onMove(direction),
+    onMove: (dx, dy) => onMove(dx, dy),
     onAttack: () => {},
     onSelectSlot: () => {},
     onCycleSlot: () => {},
@@ -35,10 +35,9 @@ describe("useMoveKeys (be15)", () => {
       });
     }
 
-    // O hook reenvia a intenção a cada 50 ms: ~20 pedidos em 1 s, bem acima
-    // dos 10 passos por segundo que o servidor aceita.
-    expect(onMove.mock.calls.length).toBeGreaterThanOrEqual(10);
-    expect(onMove.mock.calls.every(([direction]) => direction === "right")).toBe(true);
+    // O hook reenvia o passo a cada 50 ms: ~20 pedidos em 1 s, o ritmo que o servidor aceita.
+    expect(onMove.mock.calls.length).toBeGreaterThanOrEqual(19);
+    expect(onMove.mock.calls.every(([dx, dy]) => dx === 1 && dy === 0)).toBe(true);
 
     act(() => {
       window.dispatchEvent(new KeyboardEvent("keyup", { key: "d" }));

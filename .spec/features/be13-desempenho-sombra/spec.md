@@ -54,7 +54,7 @@ partida.
 
 - **Dado** um jogador que já explorou uma área grande (mais de 400 células lembradas na tela)
 - **Quando** ele mexe a mira 20 vezes
-- **Então** nenhum bloco da caverna é desenhado de novo — só a mira gira
+- **Então** nenhum bloco da caverna é desenhado de novo — só o ângulo da mira muda (sem indicador desenhado desde o commit 69329b7)
 
 #### AC-130 — Dar um passo só desenha os blocos que entram ou saem da janela
 
@@ -85,7 +85,7 @@ pulos.
 
 - **Dado** um jogador vendo outro jogador
 - **Quando** o outro anda uma célula
-- **Então** o boneco dele continua sendo o mesmo desenho e desliza até a nova célula em 100 ms, em vez de sumir de uma e aparecer na outra
+- **Então** o boneco dele continua sendo o mesmo desenho e desliza até a nova célula em 200 ms (5 células por segundo, movimento livre), em vez de sumir de uma e aparecer na outra
 
 #### AC-151 — Reaparecer longe pula direto, sem atravessar o mapa deslizando
 

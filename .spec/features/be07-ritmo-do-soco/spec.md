@@ -29,20 +29,20 @@ bandeira inimiga seja um esforço e não uma corrida.
 - **Então** a segunda parede continua inteira
 - **E** depois de 200 ms o soco volta a quebrar
 
-#### AC-071 — Encostar quebra no máximo um bloco a cada 400 ms
+#### AC-071 — Encostar quebra no máximo um bloco a cada 1200 ms
 
-<!-- be21-golpe-no-bloco: com o soco, encostar agora espera 600 ms (2 × 300 ms, AC-241). -->
+<!-- be21-golpe-no-bloco: com o soco, encostar agora espera 600 ms (2 × 300 ms, AC-241); a parede leva 2 golpes (be11). -->
 
-- **Dado** um jogador com o soco selecionado que acabou de quebrar uma parede encostando nela
-- **Quando** ele encosta na próxima parede antes de passar 400 ms (o dobro dos 200 ms do soco)
-- **Então** a parede continua inteira
-- **E** depois de 400 ms encostar volta a quebrar
+- **Dado** um jogador com o soco selecionado, segurando a direção contra um corredor de paredes
+- **Quando** ele encosta numa parede e continua andando
+- **Então** cada golpe encostado espera 600 ms do anterior
+- **E** como a parede leva 2 golpes, quebra no máximo um bloco a cada 1200 ms
 
 #### AC-072 — Espaço e andar juntos não cavam mais rápido
 
 - **Dado** um jogador com o soco selecionado diante de um corredor de paredes
 - **Quando** ele segura Espaço e anda contra as paredes por 2 segundos
-- **Então** ele quebra no máximo 10 blocos (um a cada 200 ms), nunca mais que isso
+- **Então** ele quebra no máximo 3 blocos (um a cada 600 ms: 2 golpes com 300 ms entre golpes em bloco, be21), nunca mais que isso
 
 ## Fora de escopo
 

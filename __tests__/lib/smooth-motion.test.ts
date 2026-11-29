@@ -1,7 +1,8 @@
 import { advance, createMover, setTarget } from "@/app/lib/smooth-motion";
 
 // Views do servidor chegando em intervalos irregulares (rede oscilando),
-// uma célula a mais por view; quadros de 16 ms (60 Hz).
+// uma célula a mais por view, no ritmo do servidor (5 células/s: uma a cada
+// ~200 ms, movimento livre); quadros de 16 ms (60 Hz).
 function walkWithJitter(arrivals: number[]) {
   const mover = createMover(0, 0);
   const positions: number[] = [];
@@ -21,7 +22,7 @@ function walkWithJitter(arrivals: number[]) {
 
 describe("movimento liso", () => {
   it("com a rede oscilando, nunca volta nem pula mais que meia célula por quadro", () => {
-    const gaps = [60, 160, 70, 150, 90, 140, 60, 160, 100, 80];
+    const gaps = [120, 280, 140, 260, 180, 220, 120, 280, 200, 160];
     const arrivals = gaps.map((_, i) => gaps.slice(0, i + 1).reduce((a, b) => a + b, 0));
     const { positions, target } = walkWithJitter(arrivals);
     for (let i = 1; i < positions.length; i++) {

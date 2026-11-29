@@ -1,6 +1,6 @@
 import { buildView } from "@/app/game/vision";
 import { VIEW_HEIGHT } from "@/app/types/cave";
-import { makeCave, makePlayer, setCell } from "@/__tests__/helpers/vision-cave";
+import { makeCave, makePlayer, setCell } from "@/test-utils/vision-cave";
 
 describe("visão sem limite", () => {
   it("@spec:AC-208 mantém terreno e jogadores visíveis além do antigo raio", () => {

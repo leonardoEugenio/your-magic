@@ -34,11 +34,11 @@ do personagem, para escolher com precisão para onde meus ataques vão.
      ("a tela avisa X"), não o detalhe técnico ("endpoint retorna 403") —
      o detalhe pode ir entre parênteses. -->
 
-#### AC-125 — A mira acompanha o mouse e exibe círculo e traço de direção
+#### AC-125 — A mira acompanha o mouse
 
 - **Dado** que o jogador está na caverna
 - **Quando** ele move o mouse sobre a área de jogo
-- **Então** um círculo envolve seu personagem e um traço aponta para a posição do mouse
+- **Então** a mira passa a apontar para a posição do mouse (o ângulo vai para o jogo); o círculo e o traço em volta do boneco foram retirados (commit 69329b7, decisão do dono do produto em 2026-11-29)
 
 #### AC-126 — O ataque envia ao servidor o ângulo apontado
 

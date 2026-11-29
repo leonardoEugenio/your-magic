@@ -1,5 +1,6 @@
 import { spawnPlayer } from "@/app/game/cave";
 import { detonate } from "@/app/game/charge";
+import { respawnPlayer } from "@/app/game/health";
 import { normalizeWeapon } from "@/app/game/weapon";
 import { punchValues } from "@/app/lib/weapon-schema";
 import type { Weapon } from "@/app/types/weapon";
@@ -42,13 +43,17 @@ describe("C4 empurra quem sobrevive", () => {
     expect(enemy.position).toEqual({ x: 13, y: 4 });
   });
 
-  it("@spec:AC-201 inimigo que morreu renasce na base e não é empurrado", () => {
+  // Tela de morte (e92d4cc): quem morre fica na lápide onde caiu e renasce na base depois.
+  it("@spec:AC-201 inimigo que morreu fica na lápide sem ser empurrado e depois renasce na base", () => {
     const { cave, p1 } = openCave();
     p1.position = { x: 2, y: 2 };
     const enemy = spawnPlayer(cave, "p2", "outro", "azul");
     enemy.position = { x: 9, y: 4 };
     plantAt(cave, 8, 4);
     detonate(cave, "p1");
+    expect(enemy.dead).toMatchObject({ cause: { how: "c4" } });
+    expect(enemy.position).toEqual({ x: 9, y: 4 });
+    expect(respawnPlayer(cave, enemy, enemy.dead!.until)).toBe(true);
     expect(enemy.health).toBe(100);
     // Renasceu na base azul (em volta de 14,4) e ficou onde renasceu.
     expect(Math.abs(enemy.position.x - 14)).toBeLessThanOrEqual(2);
@@ -71,7 +76,7 @@ describe("C4 empurra quem sobrevive", () => {
     expect(ally.position).toEqual({ x: 8, y: 2 });
   });
 
-  it("@spec:AC-203 dono em cima ou colado no C4 morre, renasce na base com armas e matéria e não é empurrado", () => {
+  it("@spec:AC-203 dono em cima ou colado no C4 morre sem ser empurrado e renasce na base com armas e matéria", () => {
     for (const start of [{ x: 8, y: 2 }, { x: 9, y: 2 }]) {
       const { cave, p1 } = openCave();
       p1.position = { ...start };
@@ -80,6 +85,9 @@ describe("C4 empurra quem sobrevive", () => {
       p1.slots[1] = { weapon: c4(), progress: 1, ammo: 2 };
       plantAt(cave, 8, 2);
       detonate(cave, "p1");
+      expect(p1.dead).toBeDefined();
+      expect(p1.position).toEqual(start);
+      expect(respawnPlayer(cave, p1, p1.dead!.until)).toBe(true);
       expect(p1.health).toBe(100);
       expect(p1.points).toBe(7);
       expect(p1.slots[1]?.weapon.name).toBe("C4");

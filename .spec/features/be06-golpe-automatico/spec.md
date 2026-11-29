@@ -29,16 +29,21 @@ contra ela, para cavar sem precisar apertar Espaço.
 
 #### AC-065 — O golpe automático é mais lento que o Espaço
 
-- **Dado** um jogador com o soco (intervalo de 200 ms, be07) que acabou de quebrar uma parede andando contra ela
-- **Quando** ele anda contra a próxima parede antes de passar 400 ms (o dobro do intervalo da arma)
+<!-- O soco em bloco tem espera própria desde a be21 (AC-241, AC-071); aqui vale uma arma corpo a corpo comum. -->
+
+- **Dado** um jogador com uma arma corpo a corpo de intervalo 100 ms que acabou de quebrar uma parede andando contra ela
+- **Quando** ele anda contra a próxima parede antes de passar 200 ms (o dobro do intervalo da arma)
 - **Então** a parede continua inteira
-- **E** depois de 400 ms o golpe automático volta a funcionar, enquanto o Espaço continua batendo a cada 200 ms
+- **E** depois de 200 ms o golpe automático volta a funcionar, enquanto o Espaço continua batendo a cada 100 ms
 
-#### AC-066 — Rocha, bandeira e espaço vazio continuam bloqueando
+#### AC-066 — Rocha e espaço vazio continuam bloqueando; a bandeira não tem colisão
 
-- **Dado** um jogador com o soco selecionado ao lado da borda de rocha ou de uma bandeira
+<!-- Fase B (7281775): a bandeira deixou de bloquear o corpo. -->
+
+- **Dado** um jogador com o soco selecionado ao lado da borda de rocha (ou com um espaço vazio selecionado, diante de uma parede)
 - **Quando** ele anda contra ela
 - **Então** nada quebra, ele não ganha ponto e não há animação de soco
+- **E** andando contra a bandeira ele passa por cima dela, e ela continua lá
 
 ### US-021 — Andar e bater ao mesmo tempo
 

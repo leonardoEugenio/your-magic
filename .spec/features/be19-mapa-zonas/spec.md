@@ -114,16 +114,18 @@ industrial sozinha, para ter um ponto valioso a disputar com o outro time.
 
 - **Dado** um mapa gerado com qualquer semente
 - **Quando** se procura a mineradora
-- **Então** há exatamente 1 mineradora, nas colunas 61 a 98 (a pelo menos 10 células das bases)
+- **Então** há exatamente 1 mineradora de 2 × 2 células, com o canto nas colunas 61 a 98 (a pelo menos 10 células das bases), no meio de um ferro-velho aberto de 8 × 8 (510de63, 8f59b7f)
 - **E** pelo menos uma célula vizinha a ela é caminho
 
-#### AC-220 — A mineradora junta material com o tempo, até um limite
+#### AC-220 — A mineradora produz com a bateria, até um limite
 
-- **Dado** uma mineradora que ninguém esvaziou há 35 segundos
-- **Quando** um jogador encosta nela
-- **Então** ele recebe 3 de material industrial (1 a cada 10 segundos)
-- **E** a mineradora fica vazia e volta a contar do zero
-- **E** depois de muito tempo parada ela guarda no máximo 5
+<!-- 510de63: a mineradora só liga com a bateria encaixada e entrega a quem está no ferro-velho. -->
+
+- **Dado** uma mineradora com a bateria encaixada
+- **Quando** passa o tempo com um jogador no ferro-velho
+- **Então** ele recebe 1 de material industrial a cada 5 segundos
+- **E** sem bateria ela não produz nada
+- **E** sem ninguém no ferro-velho ela guarda no máximo 5, que vão para o primeiro que entrar
 
 #### AC-221 — A mineradora não quebra nem deixa passar
 
@@ -146,7 +148,7 @@ que cavar até ela seja arriscado.
 
 - **Dado** um mapa gerado com qualquer semente
 - **Quando** se procuram as minas terrestres
-- **Então** há 4 minas, todas no lugar de bloco escuro a até 3 células da mineradora (em x e em y)
+- **Então** há 4 minas, todas no lugar de bloco escuro na faixa de 2 células em volta do ferro-velho (fora dele)
 
 #### AC-224 — A mina parece um bloco escuro para o jogador
 
@@ -159,7 +161,7 @@ que cavar até ela seja arriscado.
 
 - **Dado** um jogador colado numa mina terrestre, com outro jogador (de qualquer time) a 2 células dela e um terceiro a 4 células
 - **Quando** o primeiro quebra a mina
-- **Então** a mina explode: o primeiro e o segundo jogador morrem e renascem na base
+- **Então** a mina explode: o primeiro e o segundo jogador morrem e ficam na lápide onde caíram (tela de morte, e92d4cc)
 - **E** o terceiro não leva dano
 - **E** as paredes quebráveis a até 2 células da mina quebram, sem dar matéria a ninguém
 - **E** a explosão aparece na tela como a do C4

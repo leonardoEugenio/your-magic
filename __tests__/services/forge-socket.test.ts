@@ -8,6 +8,7 @@ import { punchValues } from "@/app/lib/weapon-schema";
 import { createCaveSession } from "@/app/services/cave-session";
 import { attachRoomSocket } from "@/app/services/room-socket";
 import { createGeminiGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
+import { earnPoints } from "@/test-utils/socket-walk";
 import { connectTestClient, sendMessage, type TestClient } from "@/test-utils/ws-client";
 
 let wss: WebSocketServer;
@@ -55,10 +56,8 @@ describe("forja no servidor", () => {
     const ai = aiReturning("Espada de fogo", 1);
     await startServer(ai);
     const merlin = await redPlayer("merlin");
-    // Com a semente 42 o jogador vermelho nasce com parede logo acima: 1 ponto.
-    sendMessage(merlin, { type: "move", direction: "up" });
-    sendMessage(merlin, { type: "attack", angle: -90 });
-    await merlin.viewWhere((view) => view.points === 1);
+    // Sai da casa e quebra a primeira parede depois do quintal: 1 ponto.
+    await earnPoints(merlin, 1);
 
     sendMessage(merlin, { type: "forgeWeapon", prompt: "espada de fogo" });
 
@@ -118,11 +117,8 @@ describe("forja no servidor", () => {
     const ai = aiReturning("Lança", 1);
     await startServer(ai);
     const merlin = await redPlayer("merlin");
-    // Semente 42: 12 paredes seguidas acima do vermelho. Andar contra a parede
-    // bate (golpe automático): dois golpes quebram (vida 2) e o passo seguinte
-    // anda até ela. 24 passos para cima = 8 paredes quebradas (uma a cada 3).
-    for (let i = 0; i < 24; i++) sendMessage(merlin, { type: "move", direction: "up" });
-    await merlin.viewWhere((view) => view.points === 8);
+    // Sai da casa e cava 8 paredes depois do quintal: 8 pontos.
+    await earnPoints(merlin, 8);
     for (let i = 0; i < 8; i++) {
       sendMessage(merlin, { type: "forgeWeapon", prompt: `lança ${i}` });
       expect(await merlin.next("forgeResult")).toMatchObject({ status: "pronta" });

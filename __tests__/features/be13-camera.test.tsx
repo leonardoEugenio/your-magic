@@ -1,6 +1,6 @@
 import { render } from "@testing-library/react";
 import { CaveView } from "@/app/components/cave/cave-view";
-import { advance, createMover, setTarget } from "@/app/lib/smooth-motion";
+import { advance, CELLS_PER_MS, createMover, setTarget } from "@/app/lib/smooth-motion";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type VisiblePlayer } from "@/app/types/cave";
 
 function viewAt(originX: number, originY: number, steps: number, players: VisiblePlayer[] = []): PlayerView {
@@ -45,7 +45,7 @@ function frames(mover: ReturnType<typeof createMover>, count: number) {
 }
 
 describe("be13 — câmera contínua (laço de quadros da be15)", () => {
-  it("@spec:AC-150 outro jogador andando continua o mesmo desenho e desliza até a nova célula em 100 ms", () => {
+  it("@spec:AC-150 outro jogador andando continua o mesmo desenho e desliza até a nova célula em 200 ms", () => {
     const { container, rerender } = render(<CaveView view={viewAt(0, 0, 0, [ana(3)])} username="robin" />);
     const before = container.querySelector<HTMLElement>('[data-sprite-of="ana"]')!;
     rerender(<CaveView view={viewAt(0, 0, 0, [ana(4)])} username="robin" />);
@@ -53,12 +53,13 @@ describe("be13 — câmera contínua (laço de quadros da be15)", () => {
     expect(after).toBe(before);
     expect(after.querySelector('[data-player="other"]')).toBeInTheDocument();
 
-    // O laço de quadros leva o boneco da célula 3 à 4 em 100 ms, sem pular.
+    // O laço de quadros leva o boneco da célula 3 à 4 na velocidade do servidor
+    // (5 células/s, movimento livre): 200 ms, sem pular.
     const mover = createMover(3, 3);
     setTarget(mover, 4, 3);
-    const positions = frames(mover, 7);
-    expect(positions[4]).toBeLessThan(4); // 80 ms: ainda no caminho
-    expect(positions[6]).toBe(4); // 112 ms: chegou
+    const positions = frames(mover, 13);
+    expect(positions[10]).toBeLessThan(4); // 176 ms: ainda no caminho
+    expect(positions[12]).toBe(4); // 208 ms: chegou
   });
 
   it("@spec:AC-151 um passo desliza a câmera; saltar mais de uma célula vai direto, sem deslizar", () => {
@@ -66,7 +67,7 @@ describe("be13 — câmera contínua (laço de quadros da be15)", () => {
     setTarget(camera, 1, 0);
     expect(camera.x).toBe(0); // passo: desliza
     advance(camera, 50);
-    expect(camera.x).toBeCloseTo(0.5);
+    expect(camera.x).toBeCloseTo(50 * CELLS_PER_MS);
 
     setTarget(camera, 40, 25);
     expect(camera).toMatchObject({ x: 40, y: 25 }); // salto: direto

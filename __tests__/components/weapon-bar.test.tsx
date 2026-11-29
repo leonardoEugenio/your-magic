@@ -105,7 +105,8 @@ describe("barra de armas", () => {
     expect(slots[0]).toHaveAttribute("data-selected", "true");
     expect(slots[0]).toHaveClass("border-[#fbbf24]");
     expect(slots[0]).toHaveTextContent("soco");
-    expect(slots[0].querySelector("[data-icon='weapon']")).toBeInTheDocument();
+    // O soco não tem desenho de arma: o espaço mostra o punho.
+    expect(slots[0].querySelector("[data-icon='fist']")).toBeInTheDocument();
     for (const empty of slots.slice(1)) {
       expect(empty.querySelector("[data-icon='plus']")).toBeInTheDocument();
       expect(empty).not.toHaveClass("border-[#fbbf24]");

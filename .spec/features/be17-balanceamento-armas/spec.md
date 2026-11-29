@@ -191,7 +191,7 @@ ilumine onde estoura e solte partículas, para a explosão ter impacto e risco.
 - **Dado** um C4 plantado e um inimigo com 100 de vida a 2 blocos dele, à direita, com caminho livre
 - **Quando** o dono detona (tecla F)
 - **Então** o inimigo fica com 20 de vida e é empurrado 3 células para a direita (fica a 5 blocos do C4)
-- **E** um inimigo que morreu com a explosão renasce na base e não é empurrado
+- **E** um inimigo que morreu com a explosão fica na lápide onde caiu, sem ser empurrado, e depois renasce na base (tela de morte, e92d4cc)
 
 #### AC-202 — Quem acionou o C4 também se fere; aliados são só empurrados
 
@@ -204,8 +204,8 @@ ilumine onde estoura e solte partículas, para a explosão ter impacto e risco.
 
 - **Dado** o dono parado em cima do próprio C4 (ou a 1 bloco dele), com armas e pontos de matéria
 - **Quando** ele detona
-- **Então** ele leva 100 de dano, renasce na base com 100 de vida, mantendo armas e matéria
-- **E** não é empurrado
+- **Então** ele leva 100 de dano e fica na lápide onde caiu, sem ser empurrado
+- **E** depois renasce na base com 100 de vida, mantendo armas e matéria (tela de morte, e92d4cc)
 
 #### AC-204 — A explosão ilumina onde estourou
 

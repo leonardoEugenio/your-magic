@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import { WeaponShop } from "@/app/components/cave/weapon-shop";
+import { SHOP_ITEMS } from "@/app/game/shop";
 
 function renderShop(props: Partial<Parameters<typeof WeaponShop>[0]> = {}) {
   const onBuy = jest.fn();
@@ -48,7 +49,7 @@ describe("loja de armas e equipamentos", () => {
   it("@spec:AC-138 com a barra cheia todos os itens mostram Barra cheia", () => {
     renderShop({ points: 99, slotsFull: true });
     const buttons = screen.getAllByRole("button", { name: "Barra cheia" });
-    expect(buttons).toHaveLength(5);
+    expect(buttons).toHaveLength(SHOP_ITEMS.length);
     buttons.forEach((button) => expect(button).toBeDisabled());
   });
 });

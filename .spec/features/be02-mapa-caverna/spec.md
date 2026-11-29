@@ -65,9 +65,11 @@ caminho e juntar pontos de matéria.
 
 #### AC-012 — Andar para uma célula vazia
 
+<!-- Movimento livre (d5c249f): cada passo anda 1/4 de célula, a 5 células por segundo. -->
+
 - **Dado** um jogador na caverna com uma célula vazia à sua direita
 - **Quando** ele aperta D (ou a seta para a direita)
-- **Então** ele aparece uma célula à direita
+- **Então** ele anda até a célula à direita (4 passos de 1/4 de célula)
 - **E** W/↑, A/← e S/↓ movem para cima, esquerda e baixo do mesmo jeito
 
 #### AC-013 — Espaço soca a parede para onde o boneco está virado
@@ -84,6 +86,7 @@ caminho e juntar pontos de matéria.
 - **Dado** um jogador virado para a borda de rocha ou para uma bandeira, logo ao lado dela
 - **Quando** ele aperta Espaço
 - **Então** nada muda: o jogador fica no lugar, a rocha ou a bandeira continuam lá e ele não ganha ponto
+- **E** a bandeira não tem colisão: dá para andar por cima dela (7281775)
 
 #### AC-015 — Parede quebrada fica quebrada para todos
 

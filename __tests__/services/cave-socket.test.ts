@@ -6,8 +6,9 @@ import { WebSocket, WebSocketServer } from "ws";
 import { createRoom } from "@/app/game/room";
 import { createCaveSession } from "@/app/services/cave-session";
 import { attachRoomSocket } from "@/app/services/room-socket";
-import { VIEW_HEIGHT, VIEW_WIDTH, type Direction } from "@/app/types/cave";
+import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
+import { BEFORE_YARD_WALL, cellIn, digRight, step, walkTo, YARD_WALL } from "@/test-utils/socket-walk";
 import { connectTestClient, sendMessage, type TestClient } from "@/test-utils/ws-client";
 
 type Client = TestClient;
@@ -21,10 +22,7 @@ const CENTER_ROW = Math.floor(VIEW_HEIGHT / 2);
 const CENTER_COL = Math.floor(VIEW_WIDTH / 2);
 
 // Relógio falso: cada leitura avança 1 s, então nenhum intervalo de 100 ms atrapalha o teste.
-function fakeClock() {
-  let time = 0;
-  return () => (time += 1000);
-}
+const fakeClock = (time = 0) => () => (time += 1000);
 
 beforeEach(async () => {
   wss = new WebSocketServer({ port: 0 });
@@ -50,19 +48,10 @@ async function playerOnTeam(username: string, team: Team): Promise<Client> {
   return client;
 }
 
-function walk(client: Client, ...directions: Direction[]) {
-  directions.forEach((direction) => send(client, { type: "move", direction }));
-}
-
-// Vira para cima e cava `count` paredes, andando um passo entre elas. Cada
-// parede leva dois socos (vida 2, be11); o primeiro passo já racha a primeira.
-function digUp(client: Client, count: number) {
-  walk(client, "up");
-  for (let i = 0; i < count; i++) {
-    send(client, { type: "attack", angle: -90 });
-    send(client, { type: "attack", angle: -90 });
-    walk(client, "up");
-  }
+// Soca a parede do quintal à direita (dois socos: vida 2, be11) e espera o ponto.
+async function breakYardWall(client: Client) {
+  [0, 1].forEach(() => send(client, { type: "attack", angle: 0 }));
+  return client.viewWhere((view) => view.points === 1);
 }
 
 // Espera o servidor processar a saída de um jogador (a sala avisa quem ficou).
@@ -98,9 +87,9 @@ describe("sessão da caverna no servidor", () => {
   it("@spec:AC-022 trocar de time leva o jogador para a base azul e mantém os pontos", async () => {
     const merlin = await playerOnTeam("merlin", "vermelho");
     await merlin.viewWhere(() => true);
-    // Soca 3 paredes para cima, andando entre os socos: 3 pontos de construção.
-    digUp(merlin, 3);
-    await merlin.viewWhere((view) => view.points === 3);
+    // Sai da casa pela porta e cava 3 paredes do fim do quintal: 3 pontos de matéria.
+    await walkTo(merlin, BEFORE_YARD_WALL);
+    expect((await digRight(merlin, 3)).points).toBe(3);
 
     send(merlin, { type: "chooseTeam", team: "azul" });
     const view = await merlin.viewWhere((v) => v.team === "azul");
@@ -114,16 +103,15 @@ describe("sessão da caverna no servidor", () => {
   it("@spec:AC-015 parede quebrada por um jogador vira caminho para quem também a enxerga", async () => {
     const merlin = await playerOnTeam("merlin", "vermelho");
     const morgana = await playerOnTeam("morgana", "vermelho");
-    // Morgana nasce uma célula à direita de Merlin: a parede que Merlin vai socar
-    // fica acima e à esquerda dela.
-    const before = await morgana.viewWhere((view) => view.players.length === 1);
-    expect(before.rows[CENTER_ROW - 1][CENTER_COL - 1]).toBe("#");
+    // Os dois saem da casa; Morgana fica no quintal vendo a parede que Merlin vai socar.
+    const before = await walkTo(morgana, { x: 16, y: 32 });
+    expect(cellIn(before, YARD_WALL)).toBe("#");
+    await walkTo(merlin, BEFORE_YARD_WALL);
 
-    walk(merlin, "up");
-    send(merlin, { type: "attack", angle: -90 });
+    await breakYardWall(merlin);
 
-    const after = await morgana.viewWhere((view) => view.rows[CENTER_ROW - 1][CENTER_COL - 1] === ".");
-    expect(after.rows[CENTER_ROW - 1][CENTER_COL - 1]).toBe(".");
+    const after = await step(morgana, 0, 0);
+    expect(cellIn(after, YARD_WALL)).toBe(".");
   });
 
   it("@spec:AC-019 só aparecem os jogadores à vista, e se veem quando um caminho aberto os liga", async () => {
@@ -149,17 +137,18 @@ describe("sessão da caverna no servidor", () => {
     const morgana = await playerOnTeam("morgana", "vermelho");
     await merlin.viewWhere((view) => view.players.length === 1);
 
-    // Merlin cava um túnel reto para cima, deixando Morgana na base, atrás da parede.
-    digUp(merlin, 3);
-    const merlinDeep = await merlin.viewWhere((view) => view.rows[CENTER_ROW + 3]?.[CENTER_COL] === "." && view.players.length === 0);
-    const morganaHidden = await morgana.viewWhere((view) => view.players.length === 0);
+    // Merlin cava um túnel reto a partir do fim do quintal e entra nele; Morgana
+    // fica no quintal, fora da linha do túnel, atrás da parede.
+    await walkTo(merlin, BEFORE_YARD_WALL);
+    await digRight(merlin, 3);
+    const morganaHidden = await walkTo(morgana, { x: 17, y: 32 });
+    const merlinDeep = await step(merlin, 0, 0);
     expect(merlinDeep.players).toEqual([]);
     expect(morganaHidden.players).toEqual([]);
 
     // Morgana entra na linha do túnel: o caminho aberto liga os dois.
-    walk(morgana, "left");
-    const merlinSees = await merlin.viewWhere((view) => view.players.length === 1);
-    const morganaSees = await morgana.viewWhere((view) => view.players.length === 1);
+    const morganaSees = await walkTo(morgana, { x: 17, y: 30 });
+    const merlinSees = await step(merlin, 0, 0);
     expect(merlinSees.players[0].username).toBe("morgana");
     expect(morganaSees.players[0].username).toBe("merlin");
   });
@@ -170,18 +159,16 @@ describe("sessão da caverna no servidor", () => {
     await witness.next("joined");
 
     const merlin = await playerOnTeam("merlin", "vermelho");
-    await merlin.viewWhere(() => true);
-    walk(merlin, "up");
-    send(merlin, { type: "attack", angle: -90 });
-    const broken = await merlin.viewWhere((view) => view.points === 1);
-    expect(broken.rows[CENTER_ROW - 1][CENTER_COL]).toBe(".");
+    await walkTo(merlin, BEFORE_YARD_WALL);
+    const broken = await breakYardWall(merlin);
+    expect(cellIn(broken, YARD_WALL)).toBe(".");
 
     merlin.socket.close();
     await waitUntilGone(witness, "merlin");
 
     const morgana = await playerOnTeam("morgana", "vermelho");
-    const fresh = await morgana.viewWhere(() => true);
-    expect(fresh.rows[CENTER_ROW - 1][CENTER_COL]).toBe("#");
+    const fresh = await walkTo(morgana, BEFORE_YARD_WALL);
+    expect(cellIn(fresh, YARD_WALL)).toBe("#");
     expect(fresh.points).toBe(0);
   });
 
@@ -189,21 +176,23 @@ describe("sessão da caverna no servidor", () => {
     const merlin = await playerOnTeam("merlin", "vermelho");
     const morgana = await playerOnTeam("morgana", "vermelho");
     await merlin.viewWhere((view) => view.players.length === 1);
-    walk(merlin, "up");
-    send(merlin, { type: "attack", angle: -90 });
-    await merlin.viewWhere((view) => view.points === 1);
+    await walkTo(morgana, { x: 16, y: 32 });
+    await walkTo(merlin, BEFORE_YARD_WALL);
+    await breakYardWall(merlin);
 
     merlin.socket.close();
-    // A parede que Merlin quebrou fica acima e à esquerda de Morgana.
-    const view = await morgana.viewWhere((v) => v.players.length === 0);
-    expect(view.rows[CENTER_ROW - 1][CENTER_COL - 1]).toBe(".");
+    await waitUntilGone(morgana, "merlin");
+    // Morgana, no quintal, continua vendo a parede que Merlin quebrou aberta.
+    const view = await step(morgana, 0, 0);
+    expect(view.players).toEqual([]);
+    expect(cellIn(view, YARD_WALL)).toBe(".");
   });
 
   it("não manda view nem aceita move de quem ainda não escolheu time", async () => {
     const client = await connect();
     send(client, { type: "join", username: "merlin" });
     await client.next("joined");
-    walk(client, "up");
+    send(client, { type: "move", dx: 0, dy: -1, seq: 1 });
     send(client, { type: "chooseTeam", team: "azul" });
     const view = await client.viewWhere(() => true);
     expect(view.points).toBe(0);

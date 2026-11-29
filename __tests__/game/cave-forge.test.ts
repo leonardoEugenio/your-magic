@@ -1,10 +1,10 @@
-import { attack, move, selectSlot } from "@/app/game/cave";
+import { attack, selectSlot } from "@/app/game/cave";
 import { addForgedWeapon, hasPendingWeapon } from "@/app/game/forge";
 import { buildView } from "@/app/game/vision";
 import { normalizeWeapon } from "@/app/game/weapon";
 import { punchValues } from "@/app/lib/weapon-schema";
 import type { Weapon } from "@/app/types/weapon";
-import { getCell, setCell, setCrackedWall, setup } from "@/test-utils/cave-fixture";
+import { getCell, place, setCell, setCrackedWall, setup, walkCell } from "@/test-utils/cave-fixture";
 
 function weapon(overrides: Record<string, unknown> = {}): Weapon {
   return { ...normalizeWeapon({ ...punchValues(), name: "Espada de fogo", damage: 2 }), price: 4, ...overrides } as Weapon;
@@ -124,9 +124,8 @@ describe("forja: usar a arma criada", () => {
     expect(getCell(cave.map, 8, 2)).toBe("#");
 
     selectSlot(cave, "p1", 0);
-    move(cave, "p1", "right", 2000);
-    move(cave, "p1", "right", 3000);
-    move(cave, "p1", "right", 4000); // agora em (7,2), parede logo à frente
+    place(p1, 4, 2);
+    for (let cell = 0; cell < 3; cell++) walkCell(cave, "p1", "right", 2000 + cell * 1000); // agora em (7,2), parede logo à frente
     expect(p1.position).toEqual({ x: 7, y: 2 });
     setCell(cave.map, 8, 2, ".");
     setCell(cave.map, 9, 2, "#");
