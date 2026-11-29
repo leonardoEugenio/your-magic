@@ -1,5 +1,6 @@
 import { addForgedWeapon, freeSlot, hasPendingWeapon, type ForgeOutcome } from "@/app/game/forge";
 import { reload, stepAutoReloads, stepProjectiles, type ReloadResult } from "@/app/game/projectile";
+import { stepDashes } from "@/app/game/dash";
 import { normalizeWeapon } from "@/app/game/weapon";
 import type { ForgeErrorCode } from "@/app/lib/room-messages";
 import { defaultWeaponGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
@@ -120,10 +121,11 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     step() {
       const moved = stepProjectiles(cave, now());
+      const dashed = stepDashes(cave, now());
       const cleared = clearOldExplosions(cave, now());
       const reloaded = stepAutoReloads(cave, now());
       const mined = stepMiner(cave, now());
-      return moved || cleared || reloaded || mined;
+      return moved || dashed || cleared || reloaded || mined;
     },
 
     // Devolve true se a seleção mudou.

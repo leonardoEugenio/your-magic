@@ -56,7 +56,7 @@ function spriteOf(player: CavePlayer): SpriteState {
     steps: player.steps,
     punches: player.punches,
     forges: player.forges,
-    health: player.health, dashes: player.dashes, dashAngle: player.dashAngle,
+    health: player.health, dashes: player.dashes, dashAngle: player.dashAngle, dashFrom: player.dashFrom,
     hitAngle: player.hitAngle,
     dead: player.dead !== undefined,
   };

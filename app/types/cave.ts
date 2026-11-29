@@ -128,6 +128,10 @@ export type CavePlayer = {
   dashes: number;
   // Direção do último dash em graus (múltiplo de 45°: reta ou diagonal).
   dashAngle?: number;
+  // be22: onde o último dash começou (a tela desenha o raio daqui até o boneco)
+  // e o dash em andamento, se houver (app/game/dash.ts).
+  dashFrom?: Position;
+  dashing?: DashState;
   // Direção do último golpe em graus (be21): o braço vai para lá. Só para o
   // desenho; nenhuma regra lê este campo.
   hitAngle?: number;
@@ -136,6 +140,19 @@ export type CavePlayer = {
   punchBlockAt?: number;
   // Antes disso não dispara: trava depois de recarregar (Pistola, be15).
   reloadReadyAt: number;
+};
+
+// Dash em andamento (be22): passo de 8 direções, células que faltam, ritmo e
+// quem já levou golpe (id → golpes) neste dash.
+export type DashState = {
+  step: Position;
+  weapon: Weapon;
+  cellsLeft: number;
+  stepMs: number;
+  nextStepAt: number;
+  until: number;
+  hits: Record<string, number>;
+  hitSomeone: boolean;
 };
 
 // Projétil de arma de distância voando (be08): anda uma célula a cada
@@ -229,6 +246,8 @@ export type SpriteState = {
   dashes: number;
   // Direção do último dash em graus (o rastro e o corte seguem ela, inclusive na diagonal).
   dashAngle?: number;
+  // be22: célula do mapa onde o último dash começou (o raio vai dela até o boneco).
+  dashFrom?: Position;
   // Direção do último golpe em graus (be21): o braço vai até o bloco atingido.
   hitAngle?: number;
   // Morto: no lugar do boneco aparece uma lápide.

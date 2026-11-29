@@ -1,5 +1,6 @@
 import { breakArea, damageWalls } from "@/app/game/area";
-import { slide, snapStep } from "@/app/game/slide";
+import { startDash } from "@/app/game/dash";
+import { snapStep } from "@/app/game/slide";
 import { isBreakable, isOpenGround } from "@/app/game/blocks";
 import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
 import { angleForDirection, directionForAngle } from "@/app/game/grid";
@@ -83,9 +84,9 @@ export type StrikeResult = "broke" | "cracked" | "swung";
 // célula que não é caminho. Parede atingida leva o dano com a área do impacto.
 // Rocha, bandeira, borda ou o fim do alcance só disparam a explosão (se houver)
 // na última célula livre.
-export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = angleForDirection(player.facing)): StrikeResult {
+export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = angleForDirection(player.facing), now = 0): StrikeResult {
   if (weapon.digArea) return digStrike(cave, player, weapon, angle);
-  if (weapon.dash) return dashStrike(cave, player, weapon, angle);
+  if (weapon.dash) return dashStrike(cave, player, weapon, angle, now);
   let lastFree = player.position;
   const radians = (angle * Math.PI) / 180;
   const rayDirection = directionForAngle(angle);
@@ -132,33 +133,9 @@ function digStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number
   return damageWalls(cave, player, digCells(player.position, step, area), weapon, weapon.matterCap) > 0 ? "broke" : "swung";
 }
 
-// Dash (Espada, be15): o boneco avança até `weapon.dash` células na direção da
-// mira (8 direções, inclusive diagonal), parando antes de parede, rocha,
-// bandeira ou jogador. Depois golpeia a faixa da frente (`dashWidth` células de
-// largura, a da frente no meio): cada inimigo nela leva o dano em jogador; se
-// não houver inimigo, a parede da frente leva o golpe de sempre.
-function dashStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number): StrikeResult {
-  const step = snapStep(angle);
-  const direction = directionForAngle(angle);
-  player.facing = direction;
-  player.dashAngle = (Math.atan2(step.y, step.x) * 180) / Math.PI;
-  slide(cave, player, step, weapon.dash ?? 0);
-  player.dashes += 1;
-
-  const ahead = { x: player.position.x + step.x, y: player.position.y + step.y };
-  const sideways = { x: -step.y, y: step.x }; // perpendicular à direção do dash
-  const reach = Math.floor((weapon.dashWidth ?? 1) / 2);
-  let hitSomeone = false;
-  for (let side = -reach; side <= reach; side++) {
-    const cell = { x: ahead.x + sideways.x * side, y: ahead.y + sideways.y * side };
-    const enemy = enemyAt(cave, player, cell);
-    if (!enemy) continue;
-    damagePlayer(cave, player, enemy, playerDamageOf(weapon), { how: "weapon", weapon: weapon.name });
-    hitSomeone = true;
-  }
-  if (hitSomeone) return "swung";
-  if (isBreakable(terrainAt(cave, ahead.x, ahead.y))) {
-    return breakArea(cave, player, ahead, direction, weapon, true) > 0 ? "broke" : "cracked";
-  }
+// Dash (Espada): começa o dash com duração (app/game/dash.ts, be22); o golpe
+// acontece ao longo do caminho, nos próximos ticks.
+function dashStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number, now: number): StrikeResult {
+  startDash(cave, player, weapon, angle, now);
   return "swung";
 }

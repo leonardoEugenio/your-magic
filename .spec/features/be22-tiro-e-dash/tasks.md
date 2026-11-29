@@ -21,7 +21,7 @@
 
 ## T-096 — Motor: dash com duração que fere o caminho todo [pendente]
 - Refs: US-076, AC-248, AC-249, AC-250, AC-251, AC-252, AC-253, AC-254
-- Arquivos: app/game/melee.ts, app/game/dash.ts, app/game/slide.ts, app/game/cave.ts, app/types/cave.ts, app/types/weapon.ts, app/game/shop.ts, app/services/cave-session.ts, __tests__/game/be22-dash.test.ts, __tests__/game/be17-espada-picareta.test.ts
+- Arquivos: app/game/melee.ts, app/game/dash.ts, app/game/cave.ts, app/game/vision.ts, app/types/cave.ts, app/types/weapon.ts, app/game/shop.ts, app/services/cave-session.ts, __tests__/game/be22-dash.test.ts
 - Esforço: alto
 
 ## T-097 — Arte: dash como raio reto com partículas [pendente]
