@@ -1,0 +1,17 @@
+{
+  "categoria": "colisoes-blocos",
+  "efeito": "bloco-quebra",
+  "variacao": 1,
+  "prompt": "stone block shattering into rubble, crumbling rocks falling, close mic, dry, no reverb, video game destruction sound effect",
+  "seed": 2001,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "4bda2d41-950e-413f-b12e-dffa78886eae",
+  "duracao_s": 1.2,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "441b059a724f6b7777551740d0bb1f8a0582a14230650f7bb0c5c19af2abf368",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/4bda2d41-950e-413f-b12e-dffa78886eae.wav",
+  "copiado_em": "2026-11-29T22:40:31.939Z"
+}

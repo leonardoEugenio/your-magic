@@ -1,0 +1,200 @@
+{
+  "_leia": "Catálogo dos efeitos de combate. Prompts em inglês (os modelos foram treinados em inglês). duracao_s curta: efeito de jogo bom tem 0,3 a 2 s. Efeito novo: acrescente aqui antes de gerar.",
+  "variacoes": 5,
+  "categorias": {
+    "socos-impactos": {
+      "nome": "Socos e impactos",
+      "efeitos": {
+        "soco-leve": {
+          "duracao_s": 0.6,
+          "prompt": "single quick punch hitting a body, short dry thud, close mic, no reverb, video game sound effect"
+        },
+        "soco-forte": {
+          "duracao_s": 0.8,
+          "prompt": "heavy punch impact, deep body thump with a crunchy low end, close mic, video game hit sound effect"
+        },
+        "golpe-espada": {
+          "duracao_s": 0.8,
+          "prompt": "short sword slash whoosh ending in a metallic hit on armor, crisp, video game combat sound effect"
+        },
+        "golpe-picareta": {
+          "duracao_s": 0.8,
+          "prompt": "iron pickaxe striking hard stone, sharp clank with small rock debris, cave, video game sound effect"
+        },
+        "acerto-jogador": {
+          "duracao_s": 0.5,
+          "ouvinte": "atacante",
+          "prompt": "short crisp hit confirmation, punchy impact tick with a bright snap, close mic, dry, no reverb, video game hit marker sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          }
+        },
+        "dano-recebido": {
+          "duracao_s": 0.5,
+          "ouvinte": "atingido",
+          "prompt": "short high-pitched simple pim blip, single bright clean tone, close mic, dry, no reverb, video game UI sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1,
+            "volume": 1,
+            "falloff": "suave"
+          }
+        }
+      }
+    },
+    "explosoes": {
+      "nome": "Explosões",
+      "efeitos": {
+        "bomba": {
+          "duracao_s": 2.0,
+          "prompt": "small bomb explosion, punchy boom with low rumble and falling pebbles, close mic, dry, no reverb, video game sound effect",
+          "audicao": {
+            "range": 20,
+            "fullVolumeRange": 4,
+            "volume": 1,
+            "falloff": "suave"
+          }
+        },
+        "explosao-magica": {
+          "duracao_s": 1.8,
+          "prompt": "magical energy explosion, bright shimmering burst with a deep whoomp, fantasy video game spell sound effect"
+        },
+        "explosao-pequena": {
+          "duracao_s": 1.0,
+          "prompt": "tiny explosion pop, short crackle and puff of smoke, retro fantasy video game sound effect"
+        }
+      }
+    },
+    "dash-movimento": {
+      "nome": "Dash e movimentação",
+      "efeitos": {
+        "dash": {
+          "duracao_s": 0.6,
+          "prompt": "fast dash whoosh, clean sharp air swoosh with a very faint soft electric hum underneath, energetic, close mic, dry, no reverb, video game movement sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 2,
+            "volume": 0.8,
+            "falloff": "suave"
+          }
+        },
+        "esquiva": {
+          "duracao_s": 0.5,
+          "prompt": "quick light dodge swish of cloth, short, video game movement sound effect"
+        },
+        "passos-pedra": {
+          "duracao_s": 1.5,
+          "prompt": "four light footsteps on a stone cave floor, leather boots, dry, video game footsteps"
+        }
+      }
+    },
+    "disparos-projeteis": {
+      "nome": "Disparos e projéteis",
+      "efeitos": {
+        "tiro-pistola": {
+          "duracao_s": 0.8,
+          "prompt": "fantasy flintlock pistol shot, single punchy crack, close mic, dry, no reverb, video game gunshot sound effect",
+          "audicao": {
+            "range": 14,
+            "fullVolumeRange": 2,
+            "volume": 1,
+            "falloff": "suave"
+          }
+        },
+        "projetil-magico": {
+          "duracao_s": 1.0,
+          "prompt": "magic projectile launched, sparkling zap with a rising whoosh, fantasy video game spell sound effect"
+        },
+        "projetil-acerta": {
+          "duracao_s": 0.6,
+          "prompt": "magic projectile hitting a target, short sizzling impact zap, video game sound effect"
+        },
+        "flecha-voo": {
+          "duracao_s": 0.8,
+          "prompt": "single arrow whooshing through the air, fast airy whiz flying past, close mic, dry, no reverb, video game sound effect",
+          "audicao": {
+            "range": 8,
+            "fullVolumeRange": 2,
+            "volume": 0.9,
+            "falloff": "suave"
+          }
+        },
+        "flecha-acerta": {
+          "duracao_s": 0.5,
+          "prompt": "arrow thudding into wood, short solid wooden thunk with a tiny quiver, close mic, dry, no reverb, video game sound effect",
+          "audicao": {
+            "range": 8,
+            "fullVolumeRange": 2,
+            "volume": 0.9,
+            "falloff": "suave"
+          }
+        }
+      }
+    },
+    "carregamento": {
+      "nome": "Carregamento de habilidades",
+      "efeitos": {
+        "carregar-magia": {
+          "duracao_s": 2.0,
+          "prompt": "magic spell charging up, rising humming energy with sparkles that grows in pitch, fantasy video game sound effect"
+        },
+        "magia-pronta": {
+          "duracao_s": 0.8,
+          "prompt": "short bright chime meaning ability ready, magical sparkle ding, video game UI sound effect"
+        },
+        "cura": {
+          "duracao_s": 1.5,
+          "prompt": "healing spell, soft warm shimmering chimes rising gently, fantasy video game sound effect"
+        }
+      }
+    },
+    "colisoes-blocos": {
+      "nome": "Colisões e destruição de blocos",
+      "efeitos": {
+        "bloco-racha": {
+          "duracao_s": 0.7,
+          "prompt": "stone block cracking, sharp crack with small grit, video game sound effect"
+        },
+        "bloco-quebra": {
+          "duracao_s": 0.4,
+          "prompt": "satisfying short dry knock of a small stone block breaking, single clean tok clack, pleasant, close mic, dry, no reverb, video game sound effect",
+          "audicao": {
+            "range": 10,
+            "fullVolumeRange": 2,
+            "volume": 0.9,
+            "falloff": "suave"
+          }
+        },
+        "construir-bloco": {
+          "duracao_s": 0.7,
+          "prompt": "heavy stone block placed on the ground, solid thunk with a short scrape, video game building sound effect"
+        },
+        "acerta-parede": {
+          "duracao_s": 0.6,
+          "prompt": "small object bouncing off a stone wall, short dull knock, video game collision sound effect"
+        }
+      }
+    },
+    "maquinas": {
+      "nome": "Máquinas",
+      "efeitos": {
+        "clique-mineradora": {
+          "duracao_s": 0.5,
+          "prompt": "single mechanical click of a small mining machine, metal ratchet clack, close mic, dry, no reverb, video game sound effect",
+          "audicao": {
+            "range": 7,
+            "fullVolumeRange": 2,
+            "volume": 0.7,
+            "falloff": "linear"
+          }
+        }
+      }
+    }
+  },
+  "_audicao": "Perfil de audição (app/types/sound.ts, validado por app/lib/sound-schema.ts): range = até onde se ouve (células); fullVolumeRange = até onde sai cheio; volume 0–1; falloff linear|suave. O jogo aplica a distância, por isso os prompts pedem som seco.",
+  "_ouvinte": "Quem ouve (opcional; sem o campo = todos no alcance): atacante = só quem causou (confirmação de acerto); atingido = quem levou, cheio, e os outros pelo perfil de audição."
+}

@@ -1,0 +1,103 @@
+{
+  "runId": "your-magic-be24-sons-equipamentos-mx2budl2",
+  "feature": "be24-sons-equipamentos",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": [
+    "T-108"
+  ],
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-29 21:04",
+  "branchTrabalho": "spec/be24-sons-equipamentos",
+  "baseDir": ".spec/features/be24-sons-equipamentos",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be24-sons-equipamentos-logs",
+  "ondas": [
+    [
+      "faixa-1"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be24-sons-equipamentos-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be24-sons-equipamentos-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-108",
+          "titulo": "Perfil de audição: volume que cai com a distância",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/types/sound.ts",
+            "app/lib/sound-schema.ts",
+            "app/game/sound.ts",
+            "__tests__/game/be24-audicao.test.ts"
+          ],
+          "refs": [
+            "US-084",
+            "AC-271",
+            "AC-272"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [
+    {
+      "id": "T-105",
+      "titulo": "Catálogo e metadados: flecha, clique da mineradora, duração e hash",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        ".claude/skills/gerar-audio/efeitos.json",
+        ".claude/skills/gerar-audio/kit/organizar.mjs",
+        ".claude/skills/gerar-audio/kit/galeria.mjs",
+        ".claude/skills/gerar-audio/SKILL.md"
+      ],
+      "refs": [
+        "US-083",
+        "AC-267",
+        "AC-268",
+        "AC-269",
+        "AC-273"
+      ]
+    },
+    {
+      "id": "T-106",
+      "titulo": "Gerar as 5 variações dos 6 sons e organizar",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        ".claude/skills/gerar-audio/biblioteca"
+      ],
+      "refs": [
+        "US-083",
+        "AC-267",
+        "AC-268",
+        "AC-269"
+      ]
+    },
+    {
+      "id": "T-107",
+      "titulo": "Testes da biblioteca e da não-integração",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "__tests__/features/be24-sons-equipamentos.test.ts"
+      ],
+      "refs": [
+        "US-083",
+        "AC-267",
+        "AC-268",
+        "AC-269",
+        "AC-270",
+        "AC-273"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}

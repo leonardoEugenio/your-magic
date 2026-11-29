@@ -1,0 +1,17 @@
+{
+  "categoria": "colisoes-blocos",
+  "efeito": "bloco-quebra",
+  "variacao": 3,
+  "prompt": "satisfying short dry knock of a small stone block breaking, single clean tok clack, pleasant, close mic, dry, no reverb, video game sound effect",
+  "seed": 2003,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "54c8f3fe-d3ae-49c9-b423-0469601a4eb7",
+  "duracao_s": 0.141,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "e19ffd81d0edff886dd954d97d61da177fbe4580256e6db485f022131cbc8a57",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/54c8f3fe-d3ae-49c9-b423-0469601a4eb7.wav",
+  "copiado_em": "2026-11-29T23:08:16.417Z"
+}

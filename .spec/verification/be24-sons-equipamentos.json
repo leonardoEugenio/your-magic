@@ -1,0 +1,52 @@
+{
+  "feature": "be24-sons-equipamentos",
+  "timestamp": "2026-11-29T23:14:57.067Z",
+  "gitRev": "c27516e",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 544,
+  "results": {
+    "AC-267": {
+      "status": "pass",
+      "testName": "be24 — sons dos equipamentos @spec:AC-267 disparos-projeteis/tiro-pistola tem as variações v1 a v5, com o prompt do catálogo e sementes diferentes @spec:AC-267 disparos-projeteis/tiro-pistola tem as variações v1 a v5, com o prompt do catálogo e sementes diferentes",
+      "method": "jest-json"
+    },
+    "AC-268": {
+      "status": "pass",
+      "testName": "be24 — sons dos equipamentos @spec:AC-268 disparos-projeteis/tiro-pistola: cada variação é WAV a 44,1 kHz com o hash certo, e a aprovada dura de 0,04 s até o catálogo + 0,5 s @spec:AC-268 disparos-projeteis/tiro-pistola: cada variação é WAV a 44,1 kHz com o hash certo, e a aprovada dura de 0,04 s até o catálogo + 0,5 s",
+      "method": "jest-json"
+    },
+    "AC-269": {
+      "status": "pass",
+      "testName": "be24 — sons dos equipamentos @spec:AC-269 disparos-projeteis/tiro-pistola: modelo e licença registrados, com uso comercial permitido @spec:AC-269 disparos-projeteis/tiro-pistola: modelo e licença registrados, com uso comercial permitido",
+      "method": "jest-json"
+    },
+    "AC-271": {
+      "status": "pass",
+      "testName": "be24 — perfil de audição @spec:AC-271 volume cheio até fullVolumeRange e zero de range em diante @spec:AC-271 volume cheio até fullVolumeRange e zero de range em diante",
+      "method": "jest-json"
+    },
+    "AC-274": {
+      "status": "pass",
+      "testName": "be24 — perfil de audição @spec:AC-274 fonte à esquerda sai no fone esquerdo e à direita no direito, na medida do pan @spec:AC-274 fonte à esquerda sai no fone esquerdo e à direita no direito, na medida do pan",
+      "method": "jest-json"
+    },
+    "AC-272": {
+      "status": "pass",
+      "testName": "be24 — perfil de audição @spec:AC-272 aceita um perfil válido @spec:AC-272 aceita um perfil válido",
+      "method": "jest-json"
+    },
+    "AC-273": {
+      "status": "pass",
+      "testName": "be24 — sons dos equipamentos @spec:AC-273 disparos-projeteis/tiro-pistola tem perfil de audição válido e prompt seco @spec:AC-273 disparos-projeteis/tiro-pistola tem perfil de audição válido e prompt seco",
+      "method": "jest-json"
+    },
+    "AC-270": {
+      "status": "pass",
+      "testName": "be24 — sons dos equipamentos @spec:AC-270 nenhum arquivo de áudio em public/ nem referência à biblioteca de sons no jogo @spec:AC-270 nenhum arquivo de áudio em public/ nem referência à biblioteca de sons no jogo",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
