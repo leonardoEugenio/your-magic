@@ -168,7 +168,7 @@
     "y": 0.5
    }
   },
-  "bau": {
+  "c4": {
    "frame": {
     "x": 119,
     "y": 0,
@@ -192,7 +192,7 @@
     "y": 0.5
    }
   },
-  "coracao": {
+  "detonador": {
    "frame": {
     "x": 0,
     "y": 17,
@@ -216,9 +216,57 @@
     "y": 0.5
    }
   },
-  "pocao-vida": {
+  "bau": {
    "frame": {
     "x": 17,
+    "y": 17,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "coracao": {
+   "frame": {
+    "x": 34,
+    "y": 17,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "pocao-vida": {
+   "frame": {
+    "x": 51,
     "y": 17,
     "w": 16,
     "h": 16

@@ -35,5 +35,5 @@ export function ItemIcon({ frame, className = "" }: Props) {
 // soco, sem desenho de arma, usa o punho da arte da espada vazia: nada.
 export function WeaponIcon({ name, type, className }: { name: string | null; type: WeaponType | null; className?: string }) {
   const art = weaponArt(name, type);
-  return art ? <ItemIcon frame={art.frame} className={className} /> : null;
+  return art ? <ItemIcon frame={art.icon ?? art.frame} className={className} /> : null;
 }

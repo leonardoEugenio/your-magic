@@ -75,6 +75,23 @@ const bateria = () => sprite(S, S, (t) => {
   t.r(4, 7, 8, 4, base('tecidoBranco'));              // etiqueta
 }, { depois: (t) => { t.poli([[8, 7], [6, 9], [8, 9], [7, 11], [10, 8], [8, 8]], '#ffc43a'); } });
 
+// C4: tijolo de explosivo com fita vermelha, visor do timer e fios saindo pra uma antena
+const c4 = () => sprite(S, S, (t) => {
+  t.r(2, 6, 12, 7, base('tecidoBranco'));              // bloco
+  t.r(2, 8, 12, 1, base('vermelho')); t.r(2, 11, 12, 1, base('vermelho'));   // fitas
+  t.r(10, 4, 4, 2, base('calca'));                    // visor do timer
+  t.linha(5, 6, 5, 3, base('couro')); t.linha(5, 3, 8, 2, base('couro'));    // fio
+}, { depois: (t) => { t.p(11, 4, tom('verde', 0)); t.p(13, 4, tom('verde', 1)); t.p(8, 2, tom('fogo', 0)); t.p(4, 7, '#ffffff'); } });
+
+// detonador: caixa de metal com o botão vermelho grande e uma antena (é o que o boneco segura com a C4)
+const detonador = () => sprite(S, S, (t) => {
+  t.r(4, 7, 9, 7, base('metal'));                     // caixa
+  t.r(7, 3, 3, 4, base('metal'));                     // topo
+  t.e(8.5, 5, 2, 1.6, base('vermelho'));              // botão
+  t.linha(12, 7, 14, 1, base('metal'));               // antena
+  t.r(5, 11, 3, 2, base('calca'));                    // visor
+}, { depois: (t) => { t.p(8, 4, tom('vermelho', 0)); t.p(14, 0, tom('fogo', 0)); t.p(5, 8, '#ffffff'); } });
+
 // lápide: pedra arredondada com uma cruz e um montinho de terra na frente (fica no lugar de quem morreu)
 const lapide = () => sprite(S, S, (t) => {
   t.e(8, 14, 6.5, 1.6, base('chao'));                       // terra
@@ -89,7 +106,7 @@ const coracao = () => sprite(S, S, (t) => {
 }, { depois: (t) => brilho(t, [[4, 4], [3, 5]]) });
 
 export const ITENS = () => ({
-  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), bateria: bateria(), lapide: lapide(),
+  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), bateria: bateria(), lapide: lapide(), c4: c4(), detonador: detonador(),
   bau: bau(), coracao: coracao(), 'pocao-vida': pocao('vermelho'),
 });
 

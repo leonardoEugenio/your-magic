@@ -9,6 +9,8 @@ export type WeaponMotion = "swing" | "recoil" | "toss";
 
 export type WeaponArt = {
   frame: string;
+  // Ícone na loja e na barra, se for diferente do que o boneco segura (a C4 é o bloco; na mão vai o detonador).
+  icon?: string;
   // Para onde a ponta aponta no desenho, em graus (zero à direita, horário).
   baseAngle: number;
   // Empunhadura no quadro de 16 × 16, em pixels.
@@ -21,10 +23,11 @@ const PICARETA: WeaponArt = { frame: "picareta", baseAngle: -45, grip: { x: 4, y
 const PISTOLA: WeaponArt = { frame: "pistola", baseAngle: 0, grip: { x: 5, y: 9 }, motion: "recoil" };
 const ARCO: WeaponArt = { frame: "arco", baseAngle: 0, grip: { x: 11, y: 8 }, motion: "recoil" };
 const BOMBA: WeaponArt = { frame: "bomba", baseAngle: 0, grip: { x: 8, y: 9 }, motion: "toss" };
+const C4: WeaponArt = { frame: "detonador", icon: "c4", baseAngle: 0, grip: { x: 7, y: 12 }, motion: "recoil" };
 
 const BATERIA: WeaponArt = { frame: "bateria", baseAngle: 0, grip: { x: 8, y: 9 }, motion: "toss" };
 
-const BY_NAME: Record<string, WeaponArt> = { Bateria: BATERIA, Espada: ESPADA, Picareta: PICARETA, Pistola: PISTOLA, Arco: ARCO, C4: BOMBA };
+const BY_NAME: Record<string, WeaponArt> = { Bateria: BATERIA, Espada: ESPADA, Picareta: PICARETA, Pistola: PISTOLA, Arco: ARCO, C4 };
 // Armas criadas pela IA: o desenho vem do tipo.
 const BY_TYPE: Record<WeaponType, WeaponArt> = { corpo_a_corpo: ESPADA, projetil: ARCO, explosiva: BOMBA, raio: PISTOLA, area: BOMBA };
 
