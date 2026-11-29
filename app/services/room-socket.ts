@@ -5,6 +5,7 @@ import {
   AMMO_ERROR_MESSAGES,
   FORGE_ERROR_MESSAGES,
   SHOP_ERROR_MESSAGES,
+  omitUnchangedSight,
   parseClientMessage,
   type ClientMessage,
   type ServerMessage,
@@ -24,11 +25,14 @@ function broadcastRoom(wss: WebSocketServer, room: Room) {
 }
 
 // Cada jogador na caverna recebe a própria visão, já recortada pelo servidor.
-function sendViews(sockets: Map<string, WebSocket>, cave: CaveSession) {
+// A visão do mapa (`sightRows`) só vai quando muda (be20).
+function sendViews(sockets: Map<string, WebSocket>, cave: CaveSession, lastSight: Map<string, string[]>) {
   for (const id of cave.playerIds()) {
     const socket = sockets.get(id);
     const view = cave.viewFor(id);
-    if (socket && view) send(socket, { type: "view", view });
+    if (!socket || !view) continue;
+    send(socket, { type: "view", view: omitUnchangedSight(view, lastSight.get(id)) });
+    if (view.sightRows) lastSight.set(id, view.sightRows);
   }
 }
 
@@ -49,10 +53,11 @@ export function attachRoomSocket(
   cave: CaveSession = createCaveSession(),
 ) {
   const sockets = new Map<string, WebSocket>();
+  const lastSight = new Map<string, string[]>();
 
   // Relógio do jogo (be08): a cada TICK_MS os projéteis andam e quem os vê recebe a view.
   const ticker = setInterval(() => {
-    if (cave.step()) sendViews(sockets, cave);
+    if (cave.step()) sendViews(sockets, cave, lastSight);
   }, TICK_MS);
   ticker.unref?.();
   wss.on("close", () => clearInterval(ticker));
@@ -68,24 +73,24 @@ export function attachRoomSocket(
         return;
       }
       if (message.type === "move") {
-        if (cave.move(playerId, message.dx, message.dy, message.seq)) sendViews(sockets, cave);
+        if (cave.move(playerId, message.dx, message.dy, message.seq)) sendViews(sockets, cave, lastSight);
         return;
       }
       if (message.type === "aim") {
-        if (cave.look(playerId, message.angle)) sendViews(sockets, cave);
+        if (cave.look(playerId, message.angle)) sendViews(sockets, cave, lastSight);
         return;
       }
       if (message.type === "attack") {
-        if (cave.attack(playerId, message.angle)) sendViews(sockets, cave);
+        if (cave.attack(playerId, message.angle)) sendViews(sockets, cave, lastSight);
         return;
       }
       if (message.type === "selectSlot") {
-        if (cave.selectSlot(playerId, message.slot)) sendViews(sockets, cave);
+        if (cave.selectSlot(playerId, message.slot)) sendViews(sockets, cave, lastSight);
         return;
       }
       if (message.type === "reload") {
         const result = cave.reload(playerId);
-        if (result === "reloaded") sendViews(sockets, cave);
+        if (result === "reloaded") sendViews(sockets, cave, lastSight);
         if (result === "no-matter") {
           send(socket, { type: "error", code: "SEM_MATERIA", message: AMMO_ERROR_MESSAGES.SEM_MATERIA });
         }
@@ -93,7 +98,7 @@ export function attachRoomSocket(
       }
       if (message.type === "buyItem") {
         const result = cave.buyItem(playerId, message.item);
-        if (result === "bought") sendViews(sockets, cave);
+        if (result === "bought") sendViews(sockets, cave, lastSight);
         if (result === "no-matter") {
           send(socket, { type: "error", code: "MATERIA_INSUFICIENTE", message: SHOP_ERROR_MESSAGES.MATERIA_INSUFICIENTE });
         }
@@ -103,7 +108,7 @@ export function attachRoomSocket(
         return;
       }
       if (message.type === "detonate") {
-        if (cave.detonate(playerId)) sendViews(sockets, cave);
+        if (cave.detonate(playerId)) sendViews(sockets, cave, lastSight);
         return;
       }
       if (message.type === "forgeWeapon") {
@@ -113,12 +118,12 @@ export function attachRoomSocket(
             return;
           }
           send(socket, { type: "forgeResult", slot: reply.slot, status: reply.status });
-          sendViews(sockets, cave);
+          sendViews(sockets, cave, lastSight);
         });
         return;
       }
       if (message.type === "cycleSlot") {
-        if (cave.cycleSlot(playerId, message.delta)) sendViews(sockets, cave);
+        if (cave.cycleSlot(playerId, message.delta)) sendViews(sockets, cave, lastSight);
         return;
       }
       if (message.type !== "join" && message.type !== "chooseTeam") return;
@@ -130,17 +135,18 @@ export function attachRoomSocket(
       broadcastRoom(wss, room);
       if (result.value.team) {
         cave.enter(playerId, result.value.username, result.value.team);
-        sendViews(sockets, cave);
+        sendViews(sockets, cave, lastSight);
       }
     });
 
     socket.on("close", () => {
       sockets.delete(playerId);
+      lastSight.delete(playerId);
       if (!room.players.has(playerId)) return;
       leaveRoom(room, playerId);
       cave.leave(playerId);
       broadcastRoom(wss, room);
-      sendViews(sockets, cave);
+      sendViews(sockets, cave, lastSight);
     });
   });
 }
