@@ -103,10 +103,15 @@ export function StatusBars({ health, slot, weaponWait }: StatusBarsProps) {
   const capacity = hasAmmo ? (ready?.ammoCapacity ?? 1) : 1;
 
   return (
-    <div data-hud="status-bars" className="flex w-full max-w-xl flex-col gap-1">
-      {/* Avisos da arma em cima das barras. */}
+    <div data-hud="status-bars" className="flex w-full max-w-xl flex-col gap-1" style={{ position: "relative" }}>
+      {/* Avisos da arma em cima das barras. Ficam fora do fluxo (be26): aparecer
+          ou sumir não muda a altura do rodapé, então a caverna não encolhe. */}
       {hasAmmo && ammo === 0 && (
-        <p role="alert" className="text-center text-sm font-semibold text-red-400">
+        <p
+          role="alert"
+          className="pointer-events-none inset-x-0 mb-1 text-center text-sm font-semibold text-red-400 [text-shadow:1px_1px_0_#000]"
+          style={{ position: "absolute", bottom: "100%" }}
+        >
           Sem munição: aperte R
         </p>
       )}

@@ -1,11 +1,11 @@
 {
   "feature": "be23-barras-de-status",
-  "timestamp": "2026-11-29T20:49:16.344Z",
-  "gitRev": "a101044",
+  "timestamp": "2026-11-29T22:53:19.518Z",
+  "gitRev": "39d3a4a",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 500,
+  "testsParsed": 550,
   "results": {
     "AC-261": {
       "status": "pass",

@@ -4,7 +4,7 @@ import { ExplosionBurst } from "@/app/components/cave/explosion-burst";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { WallDebris } from "@/app/components/cave/wall-debris";
-import { breakingKey, type BreakingCell } from "@/app/hooks/use-cave-motion";
+import type { BreakingCell } from "@/app/hooks/use-cave-motion";
 import type { CellChar, PlayerView, VisiblePlayer } from "@/app/types/cave";
 
 const cells = (n: number) => `calc(var(--cell) * ${n})`;
@@ -30,7 +30,8 @@ export function CameraLayer({ layerRef, view, username, breaking, children }: Pr
   return (
     <div ref={layerRef} data-cave-camera className="pointer-events-none absolute left-0 top-0 h-full w-full will-change-transform">
       {breaking.map((cell) => (
-        <Debris key={`debris-${breakingKey(cell)}`} x={origin.x + cell.x} y={origin.y + cell.y} char={cell.char} />
+        // Chave pelo ponto do mapa: andar não recria o elemento nem recomeça a animação (be25).
+        <Debris key={`debris-${origin.x + cell.x}-${origin.y + cell.y}`} x={origin.x + cell.x} y={origin.y + cell.y} char={cell.char} />
       ))}
       {(view.charges ?? []).map((charge) => (
         <div key={`c4-${charge.x},${charge.y}`} data-at={`${origin.x + charge.x},${origin.y + charge.y}`} className="absolute" style={cellPlacement(origin.x + charge.x, origin.y + charge.y)}>
