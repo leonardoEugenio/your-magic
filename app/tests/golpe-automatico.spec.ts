@@ -12,7 +12,7 @@ test.afterEach(async () => {
   await Promise.all(pages.splice(0).map((page) => page.context().close()));
 });
 
-const CENTER = { x: 10, y: 7 };
+const CENTER = { x: 10, y: 9 };
 // O placar muda de nome na be05 ("Pontos de matéria"); o valor é o que importa.
 const points = (value: number) => new RegExp(`Pontos de (construção|matéria): ${value}$`);
 

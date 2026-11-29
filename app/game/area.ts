@@ -1,7 +1,9 @@
 import { gainMatter } from "@/app/game/forge";
+import { explodeMine } from "@/app/game/landmine";
 import { STEP, cellAt } from "@/app/game/grid";
+import { isBreakable, wallHealthAt } from "@/app/game/blocks";
 import { hitStructure, structureAt } from "@/app/game/structures";
-import { type Cave, type CavePlayer, type Direction, type Position, WALL_HEALTH } from "@/app/types/cave";
+import type { Cave, CavePlayer, Direction, Position } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
 
 type Shape = Weapon["explosion_shape"];
@@ -41,9 +43,8 @@ export function structureDamageOf(weapon: Weapon): number {
 // Golpe ou projétil que parou em `hit` tira o dano da arma das paredes
 // atingidas: a parede atingida (se `hitWall`), o quadrado do raio de impacto
 // em volta dela e a área da explosão (se ligada). Cada parede conta uma vez,
-// mesmo coberta por mais de uma área. Rocha, bandeira e caminho não mudam.
-// A parede que chega a WALL_HEALTH de dano quebra e dá 1 ponto de matéria a
-// `owner` (se ele ainda estiver na caverna). Devolve quantas paredes quebraram.
+// mesmo coberta por mais de uma área (ver damageWalls). Devolve quantas
+// paredes quebraram.
 export function breakArea(
   cave: Cave,
   owner: CavePlayer | undefined,
@@ -61,15 +62,32 @@ export function breakArea(
     targets.push(...areaCells(hit, Math.round(weapon.explosion_radius), weapon.explosion_shape, direction));
   }
 
+  return damageWalls(cave, owner, targets, weapon, Infinity, skipStructures);
+}
+
+// Tira o dano da arma das paredes em `cells` (cada parede conta uma vez,
+// mesmo repetida). Rocha, bandeira e caminho não mudam. A parede que chega a
+// vida do bloco (wallHealthAt: 2 na base, 5 no meio, be19) quebra e dá 1 ponto de matéria a `owner` (se ele ainda
+// estiver na caverna), até `matterCap` pontos no golpe (be17, Picareta).
+// Exceções (be19): o minério industrial dá 1 de material industrial em vez de
+// matéria; a mina terrestre não dá nada e explode (ver explodeMine).
+// Devolve quantas paredes quebraram.
+export function damageWalls(
+  cave: Cave,
+  owner: CavePlayer | undefined,
+  cells: Position[],
+  weapon: Weapon,
+  matterCap = Infinity,
+  skipStructures = false,
+): number {
   const damage = wallDamageOf(weapon);
   const hitCells = new Set<number>();
   const hitStructures = new Set<string>();
-  for (const { x, y } of targets) {
+  for (const { x, y } of cells) {
     // Construção na célula: só ela leva o golpe (e só se for do inimigo).
     if (structureAt(cave, x, y)) {
       if (!skipStructures) hitStructures.add(`${x},${y}`);
-    }
-    else if (cellAt(cave.map, x, y) === "#") hitCells.add(y * cave.map.width + x);
+    } else if (isBreakable(cellAt(cave.map, x, y))) hitCells.add(y * cave.map.width + x);
   }
   for (const key of hitStructures) {
     const [x, y] = key.split(",").map(Number);
@@ -78,15 +96,24 @@ export function breakArea(
 
   let broken = 0;
   for (const index of hitCells) {
+    // Uma mina que explodiu neste golpe pode ter levado esta parede junto.
+    if (!isBreakable(cave.map.cells[index])) continue;
     const taken = (cave.wallDamage.get(index) ?? 0) + damage;
-    if (taken < WALL_HEALTH) {
+    if (taken < wallHealthAt(cave.map, index % cave.map.width, Math.floor(index / cave.map.width))) {
       cave.wallDamage.set(index, taken);
       continue;
     }
+    const cell = cave.map.cells[index];
     cave.wallDamage.delete(index);
     cave.map.cells[index] = ".";
     broken += 1;
-    if (owner) gainMatter(owner);
+    if (cell === "m") {
+      explodeMine(cave, { x: index % cave.map.width, y: Math.floor(index / cave.map.width) });
+    } else if (cell === "i") {
+      if (owner) owner.industrial += 1;
+    } else if (owner && broken <= matterCap) {
+      gainMatter(owner);
+    }
   }
   return broken;
 }

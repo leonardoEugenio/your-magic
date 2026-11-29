@@ -19,10 +19,10 @@ separado do dano em jogador (novo).
 
 | Item | Dano em jogador | Outras mudanças |
 |---|---|---|
-| Picareta | 10 | dash de 2 células, como a Espada; intervalo 500 ms; continua quebrando parede num golpe |
+| Picareta | 10 (15 desde a be17) | dash de 2 células, como a Espada (sem dash e cavando 4×4 desde a be17); intervalo 500 ms; continua quebrando parede num golpe |
 | Espada | 10 | dash de 2 células; intervalo 400 ms; continua rachando parede |
-| Arco | 33,4 | intervalo 300 ms; 1 flecha, que volta sozinha 100 ms depois do tiro por 1 de matéria (3 flechas matam) |
-| Pistola | 25 | 6 balas; intervalo 500 ms; a recarga (R) leva 300 ms (4 tiros matam) |
+| Arco | 33,4 | intervalo 300 ms; 1 flecha, que volta sozinha 300 ms (be17; era 100 ms) depois do tiro por 1 de matéria (3 flechas matam) |
+| Pistola | 25 | 6 balas; intervalo 150 ms (be17; era 500 ms); a recarga (R) leva 600 ms (be17; era 300 ms) (4 tiros matam) |
 | C4 | por distância | ≤1 bloco: 100 · 2 blocos: 80 · −20 por bloco até o raio; cada C4 extra na mesma célula: +1 no raio e +20 em cada anel |
 
 ## Histórias
@@ -84,12 +84,12 @@ frente, para alcançar e ferir o inimigo.
 - **Quando** ele aperta Espaço
 - **Então** o boneco para colado no inimigo e o inimigo fica com 90 de vida
 
-#### AC-174 — Picareta faz o mesmo dash e ainda quebra parede num golpe
+#### AC-174 — Picareta fere quem ela bate e quebra parede num golpe
 
-- **Dado** um jogador com a Picareta na mão
-- **Quando** ele aperta Espaço com um inimigo a 2 células na mira, e depois com uma parede inteira a 2 células
-- **Então** no primeiro golpe ele avança e o inimigo perde 10 de vida
-- **E** no segundo ele avança até a parede e ela quebra num golpe só (ganhando 1 ponto de matéria)
+- **Dado** um jogador com a Picareta na mão (sem dash desde a be17, ver AC-194)
+- **Quando** ele aperta Espaço com um inimigo colado na mira, e depois com uma parede inteira colada na mira
+- **Então** no primeiro golpe o inimigo perde 15 de vida (be17, ver AC-195)
+- **E** no segundo a parede quebra num golpe só (ganhando 1 ponto de matéria)
 
 ### US-053 — Acertar inimigos com Arco e Pistola
 
@@ -103,11 +103,11 @@ distância.
 - **Então** a flecha para no inimigo e ele fica com 66,6 de vida (a tela mostra 67)
 - **E** um novo disparo só sai 300 ms depois do anterior, e a terceira flecha que acerta faz o inimigo renascer
 
-#### AC-184 — Arco tem 1 flecha, que volta sozinha em 100 ms
+#### AC-184 — Arco tem 1 flecha, que volta sozinha em 300 ms
 
 - **Dado** um jogador com o Arco recém-comprado (1 flecha) e pontos de matéria
 - **Quando** ele dispara
-- **Então** a carga fica em 0 e, 100 ms depois, volta a 1 sozinha, cobrando 1 ponto de matéria
+- **Então** a carga fica em 0 e, 300 ms depois (era 100 ms; be17, ver AC-200), volta a 1 sozinha, cobrando 1 ponto de matéria
 - **E** sem matéria a flecha não volta, e o Arco não dispara até ele recarregar
 
 #### AC-176 — Pistola: 6 balas de 25 de dano
@@ -117,12 +117,12 @@ distância.
 - **Então** a bala para no inimigo, que fica com 75 de vida
 - **E** a carga começa com 6 balas e cai para 5
 
-#### AC-177 — Recarga da Pistola leva 300 ms
+#### AC-177 — Recarga da Pistola leva 600 ms
 
 - **Dado** um jogador com a Pistola com balas faltando e pontos de matéria para recarregar
 - **Quando** ele recarrega (tecla R) e logo em seguida dispara
 - **Então** a recarga cobra os pontos de matéria e enche a carga
-- **E** o disparo feito antes de 300 ms não sai; depois de 300 ms, sai
+- **E** o disparo feito antes de 600 ms não sai; depois de 600 ms, sai (era 300 ms; be17, ver AC-198)
 
 ### US-054 — C4 que fere por distância
 
@@ -192,7 +192,7 @@ para sentir o golpe.
 | ASM-094 | Dash de Espada e Picareta: até 2 células na mira, para antes de parede/rocha/bandeira/jogador; o primeiro inimigo no caminho leva 10 de dano | confirmada | Usuário escolheu "Avança 2 células" em 2026-11-28 |
 | ASM-095 | Quebrar parede continua como na be14; o dano em jogador é um valor separado | confirmada | Usuário escolheu "Paredes como hoje" em 2026-11-28 |
 | ASM-096 | C4: dano = 100 + 20 × (C4 extras) − 20 × (distância − 1), com distância em blocos (o maior entre Δx e Δy); raio = 2 + C4 extras na mesma célula | confirmada | Usuário escolheu "−20 por bloco, +1 raio" em 2026-11-28; a fórmula de distância (Δx/Δy) é palpite |
-| ASM-097 | Sem fogo amigo: só o time adversário leva dano (o dono do C4 também não) | confirmada | Usuário escolheu "Não machuca aliado" em 2026-11-28 |
+| ASM-097 | Sem fogo amigo: só o time adversário leva dano (o dono do C4 também não — desde a be17 o dono se fere, ver ASM-120) | confirmada | Usuário escolheu "Não machuca aliado" em 2026-11-28 |
 | ASM-098 | Barra de vida no HUD de cima e sobre cada boneco visível | confirmada | Usuário escolheu "HUD + sobre os bonecos" em 2026-11-28 |
 | ASM-099 | Pistola: a recarga segue cobrando matéria e trava o disparo por 200 ms (depois mudou para 300 ms, ver ASM-105) | confirmada | Usuário escolheu "200 ms e custa matéria" em 2026-11-28 |
 | ASM-100 | Soco e armas da IA também ferem inimigos com o próprio `damage` (soco = 1), pelo mesmo golpe/projétil | aberta | — |

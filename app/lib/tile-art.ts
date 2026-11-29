@@ -1,5 +1,7 @@
+import { zoneAt } from "@/app/game/blocks";
 import { blockSeam, cellHash, pebblesAt, wallTone, type Pebble } from "@/app/lib/cave-art";
 import { matArt, structureArt, type StructureLook } from "@/app/lib/structure-art";
+import { MAP_WIDTH } from "@/app/types/cave";
 
 // Arte de uma célula da caverna em pixel art (tile de 16 × 16 unidades), como
 // DADOS: uma árvore de grupos, retângulos e caminhos. A mesma árvore vira o SVG
@@ -7,7 +9,7 @@ import { matArt, structureArt, type StructureLook } from "@/app/lib/structure-ar
 // uma fonte só para a arte. `x`/`y` são a posição ABSOLUTA no mapa: a arte de
 // cada célula é sempre a mesma.
 
-export type TileKind = "floor" | "wall" | "rock";
+export type TileKind = "floor" | "wall" | "rock" | "dark" | "ore" | "miner";
 export type FlagTeam = "vermelho" | "azul";
 
 type Attrs = Record<string, string | number | undefined>;
@@ -54,6 +56,18 @@ const ROCK: StonePalette = {
   frontShade: "#170f1f",
 };
 
+// Bloco escuro da zona do meio (be19): cinza-azulado bem escuro, distinto da
+// parede roxa e da rocha da borda.
+const DARK: StonePalette = {
+  ink: "#05080d",
+  top: ["#1b2430", "#18212c", "#1e2835"],
+  light: "#2f3d4f",
+  front: "#121923",
+  frontShade: "#0b1018",
+};
+const ORE_VEIN = { body: "#e8922e", light: "#ffc46b", shadow: "#8a4a14" };
+const MINER = { body: "#8d99a8", light: "#c3ccd6", shade: "#556070", ink: "#10161d", drill: "#e8b84a", drillShade: "#9a6f1c" };
+
 const FLOOR = "#3b2a4f";
 const FLOOR_LIGHT = "#46335d";
 const FLOOR_DARK = "#322342";
@@ -67,11 +81,53 @@ const group = (attrs: Attrs, children: ArtNode[]): ArtNode => ({ tag: "g", attrs
 
 // Desenho do tile, de baixo para cima (ordem de pintura).
 export function tileArt({ kind, x, y, front = false, rim = false, shadow = false, cracked = false, flag, mat, structure }: TileArtProps): ArtNode[] {
-  const nodes = [kind === "floor" ? floor(x, y, shadow) : stone(x, y, front, rim, kind === "rock" ? ROCK : WALL, kind)];
+  const nodes = [baseArt(kind, x, y, front, rim, shadow)];
+  if (kind === "ore") nodes.push(oreVeins(x, y));
   if (cracked && kind === "wall") nodes.push(cracks());
   if (flag && kind === "floor") nodes.push(flagArt(flag));
   if (mat && kind === "floor") nodes.push(...matArt(mat));
   return structure ? [...nodes, ...structureArt(structure)] : nodes;
+}
+
+function baseArt(kind: TileKind, x: number, y: number, front: boolean, rim: boolean, shadow: boolean): ArtNode {
+  if (kind === "floor") return floor(x, y, shadow);
+  if (kind === "miner") return miner(x, y, shadow);
+  if (kind === "ore") return stone(x, y, front, rim, zoneAt({ width: MAP_WIDTH }, x) === "meio" ? DARK : WALL, kind);
+  return stone(x, y, front, rim, kind === "rock" ? ROCK : kind === "dark" ? DARK : WALL, kind);
+}
+
+// Veios metálicos alaranjados por cima da pedra da zona.
+const VEINS: [number, number, number][] = [[3, 3, 3], [4, 4, 2], [9, 2, 2], [10, 3, 3], [6, 8, 3], [7, 9, 2], [11, 9, 2], [3, 11, 2]];
+
+function oreVeins(x: number, y: number): ArtNode {
+  const dx = cellHash(x, y, 40) % 2;
+  return group(
+    { "data-part": "ore-veins" },
+    VEINS.flatMap(([vx, vy, w]) => [
+      rect({ x: vx + dx, y: vy + 1, width: w, height: 1, fill: ORE_VEIN.shadow }),
+      rect({ x: vx + dx, y: vy, width: w, height: 1, fill: ORE_VEIN.body }),
+      rect({ x: vx + dx, y: vy, width: 1, height: 1, fill: ORE_VEIN.light }),
+    ]),
+  );
+}
+
+// Máquina sobre o chão: corpo metálico com esteira e uma broca na frente.
+function miner(x: number, y: number, shadow: boolean): ArtNode {
+  return group({ "data-part": "miner" }, [
+    floor(x, y, shadow),
+    rect({ x: 2, y: 12, width: 12, height: 3, fill: MINER.ink }),
+    rect({ x: 3, y: 13, width: 10, height: 1, fill: MINER.shade }),
+    rect({ x: 2, y: 3, width: 12, height: 9, fill: MINER.ink }),
+    rect({ x: 3, y: 4, width: 10, height: 7, fill: MINER.body }),
+    rect({ x: 3, y: 4, width: 10, height: 1, fill: MINER.light }),
+    rect({ x: 3, y: 10, width: 10, height: 1, fill: MINER.shade }),
+    rect({ x: 5, y: 6, width: 3, height: 3, fill: MINER.ink }),
+    group({ "data-part": "drill" }, [
+      rect({ x: 7, y: 11, width: 2, height: 1, fill: MINER.drillShade }),
+      rect({ x: 6, y: 12, width: 4, height: 1, fill: MINER.drill }),
+      rect({ x: 7, y: 13, width: 2, height: 2, fill: MINER.drillShade }),
+    ]),
+  ]);
 }
 
 function floor(x: number, y: number, shadow: boolean): ArtNode {

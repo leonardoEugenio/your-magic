@@ -25,5 +25,14 @@ export function rememberView(explored: Explored, view: PlayerView): Explored {
       next.set(key, char as CellChar);
     });
   });
+  view.sightRows?.forEach((row, y) => {
+    Array.from(row).forEach((char, x) => {
+      if (char === " ") return;
+      const key = cellKey(x, y);
+      if (explored.get(key) === char) return;
+      next ??= new Map(explored);
+      next.set(key, char as CellChar);
+    });
+  });
   return next ?? explored;
 }

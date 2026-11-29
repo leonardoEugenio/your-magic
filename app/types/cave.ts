@@ -3,24 +3,31 @@ import type { Team } from "@/app/types/room";
 import type { Structure, VisibleStructure } from "@/app/types/structure";
 import type { SlotView, Weapon, WeaponSlot, WeaponType } from "@/app/types/weapon";
 
-export const MAP_WIDTH = 100;
+// be19: 50 colunas roxas de cada lado + 58 de terra de ninguém no meio.
+export const MAP_WIDTH = 160;
 export const MAP_HEIGHT = 60;
 export const VIEW_WIDTH = 21;
-export const VIEW_HEIGHT = 15;
+export const VIEW_HEIGHT = 19;
 // Passos guardados: pedidos que chegam juntos pela rede (atraso variável)
 // ainda andam, sem deixar ninguém andar mais rápido que o ritmo na média.
 export const MOVE_BURST_STEPS = 4;
 // Até onde o jogador enxerga, em células, do centro dele (distância em linha reta).
-export const VISION_RADIUS = 7;
+export const VISION_RADIUS = 9;
 // Vida de cada parede: cada golpe tira o dano da arma (no mínimo 1). O soco
 // (dano 1) quebra em dois golpes — é isso que dá o ritmo de cavar.
 export const WALL_HEALTH = 2;
+// Vida do bloco escuro da terra de ninguém (be19): 5 socos ou 2 golpes de Picareta.
+export const DARK_WALL_HEALTH = 5;
+// Colunas de cada lado que são da base (parede roxa); o meio é terra de ninguém (be19).
+export const ZONE_COLUMNS = 50;
 // Vida de cada jogador (be15). Chegou a 0, renasce na base com a vida cheia.
 export const MAX_HEALTH = 100;
 
-// Um caractere por célula: "#" parede · "." caminho · "X" rocha da borda ·
-// "r" bandeira vermelha · "b" bandeira azul · " " escondida (só na view).
-export type CellChar = "#" | "." | "X" | "r" | "b";
+// Um caractere por célula: "#" parede roxa · "D" bloco escuro · "i" minério
+// industrial · "M" mineradora · "m" mina terrestre (a view mostra como "D") ·
+// "." caminho · "X" rocha da borda · "r" bandeira vermelha · "b" bandeira
+// azul · " " escondida (só na view).
+export type CellChar = "#" | "D" | "i" | "M" | "m" | "." | "X" | "r" | "b";
 export type ViewChar = CellChar | " ";
 
 export const DIRECTIONS = ["up", "down", "left", "right"] as const;
@@ -42,7 +49,12 @@ export type CaveMap = {
   height: number;
   cells: CellChar[];
   flags: Record<Team, Position>;
+  // Onde está a mineradora da terra de ninguém (be19); ausente = sem mineradora.
+  miner?: Position;
 };
+
+// A mineradora (be19) junta 1 de material industrial a cada intervalo desde `since`.
+export type Miner = { position: Position; since: number };
 
 export type CavePlayer = {
   id: string;
@@ -56,6 +68,8 @@ export type CavePlayer = {
   // Andar: 0 no chão, 1 em cima do telhado da casa (sobe e desce pela escada).
   floor: number;
   points: number;
+  // Saldo de material industrial (be19): fica ao morrer e ao trocar de time.
+  industrial: number;
   facing: Direction;
   // Ângulo atual da mira em graus (zero à direita, sentido horário).
   aimAngle: number;
@@ -82,6 +96,12 @@ export type CavePlayer = {
   dashes: number;
   // Direção do último dash em graus (múltiplo de 45°: reta ou diagonal).
   dashAngle?: number;
+  // Direção do último golpe em graus (be21): o braço vai para lá. Só para o
+  // desenho; nenhuma regra lê este campo.
+  hitAngle?: number;
+  // Quando o soco acertou um bloco pela última vez (be21): o próximo soco
+  // espera PUNCH_BLOCK_COOLDOWN_MS a partir daqui.
+  punchBlockAt?: number;
   // Antes disso não dispara: trava depois de recarregar (Pistola, be15).
   reloadReadyAt: number;
 };
@@ -92,6 +112,8 @@ export type Projectile = {
   id: number;
   ownerId: string;
   position: Position;
+  // Onde o tiro saiu (be17): a luz do rastro não passa daqui para trás.
+  from: Position;
   direction: Direction;
   angle: number;
   remaining: number;
@@ -129,6 +151,8 @@ export type Cave = {
   structures: Map<number, Structure>;
   // Casa inicial de cada time, em volta da bandeira (app/game/house.ts).
   houses: House[];
+  // Mineradora da terra de ninguém (be19), se o mapa tiver uma.
+  miner?: Miner;
 };
 
 // Casa (fase B): quadrado de `size` células com canto em (x, y), paredes na
@@ -137,7 +161,8 @@ export type House = { team: Team; x: number; y: number; size: number; door: Posi
 
 // Projétil que o jogador enxerga, em coordenadas da view.
 // `weapon`: nome da arma que disparou (a tela desenha a bala da Pistola diferente da flecha).
-export type VisibleProjectile = { x: number; y: number; direction: Direction; angle?: number; weaponType: WeaponType; weapon?: string };
+// `id`: o mesmo projétil entre views (be17): a tela desliza o mesmo desenho.
+export type VisibleProjectile = { id: number; x: number; y: number; direction: Direction; angle?: number; weaponType: WeaponType; weapon?: string };
 
 // Explosão que o jogador enxerga, em coordenadas da view (`id` = cada explosão anima uma vez).
 export type VisibleExplosion = { id: number; x: number; y: number; radius: number };
@@ -162,6 +187,8 @@ export type SpriteState = {
   dashes: number;
   // Direção do último dash em graus (o rastro e o corte seguem ela, inclusive na diagonal).
   dashAngle?: number;
+  // Direção do último golpe em graus (be21): o braço vai até o bloco atingido.
+  hitAngle?: number;
 };
 
 // x, y: célula na janela · at: posição contínua no mapa (movimento livre).
@@ -169,6 +196,9 @@ export type VisiblePlayer = SpriteState & { x: number; y: number; at?: { x: numb
 
 export type PlayerView = {
   rows: string[];
+  // Visão em linha reta no mapa inteiro: espaços permanecem ocultos, sem
+  // revelar células atrás de paredes. `rows` continua sendo a janela da tela.
+  sightRows?: string[];
   // Célula do mapa no canto superior esquerdo da janela: com ela a tela sabe
   // a posição absoluta de cada quadrado (arte fixa por célula, área explorada).
   origin: Position;
@@ -184,6 +214,8 @@ export type PlayerView = {
   slotDetails: (SlotView | null)[];
   selectedSlot: number;
   points: number;
+  // Saldo de material industrial do jogador (be19).
+  industrial?: number;
   team: Team;
   arrowAngle: number;
   aimAngle?: number;
@@ -200,4 +232,7 @@ export type PlayerView = {
   charges?: Position[];
   // Explosões recentes em células visíveis (ausente = nenhuma).
   explosions?: VisibleExplosion[];
+  // Células acesas por tiro ou explosão (be17) que o jogador enxerga, em
+  // coordenadas da view (ausente = nenhuma). A tela as desenha claras.
+  lit?: Position[];
 };

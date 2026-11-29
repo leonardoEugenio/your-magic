@@ -5,7 +5,8 @@ import { ExplosionBurst } from "@/app/components/cave/explosion-burst";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { WallDebris } from "@/app/components/cave/wall-debris";
-import type { PlayerView, VisiblePlayer } from "@/app/types/cave";
+import { breakingKey, type BreakingCell } from "@/app/hooks/use-cave-motion";
+import type { CellChar, PlayerView, VisiblePlayer } from "@/app/types/cave";
 
 const cells = (n: number) => `calc(var(--cell) * ${n})`;
 
@@ -17,7 +18,7 @@ type Props = {
   layerRef: RefObject<HTMLDivElement | null>;
   view: PlayerView;
   username: string;
-  breaking: readonly string[];
+  breaking: readonly BreakingCell[];
   // Extras presos ao mapa (prévia da construção, área da base).
   children?: ReactNode;
 };
@@ -30,18 +31,16 @@ export function CameraLayer({ layerRef, view, username, breaking, children }: Pr
   return (
     <div ref={layerRef} data-cave-camera className="pointer-events-none absolute left-0 top-0 h-full w-full will-change-transform">
       <HouseRoofs view={view} />
-      {breaking.map((key) => {
-        // "x-y" na janela; x ou y podem ser negativos (ex.: "-1-1").
-        const [, x, y] = (/^(-?\d+)-(-?\d+)$/.exec(key) ?? []).map(Number);
-        return <Debris key={`debris-${key}`} x={origin.x + x} y={origin.y + y} />;
-      })}
+      {breaking.map((cell) => (
+        <Debris key={`debris-${breakingKey(cell)}`} x={origin.x + cell.x} y={origin.y + cell.y} char={cell.char} />
+      ))}
       {(view.charges ?? []).map((charge) => (
         <div key={`c4-${charge.x},${charge.y}`} data-at={`${origin.x + charge.x},${origin.y + charge.y}`} className="absolute" style={cellPlacement(origin.x + charge.x, origin.y + charge.y)}>
           <C4Sprite />
         </div>
       ))}
       {view.projectiles.map((projectile, index) => (
-        <div key={`shot-${index}`} data-at={`${origin.x + projectile.x},${origin.y + projectile.y}`} className="absolute" style={cellPlacement(origin.x + projectile.x, origin.y + projectile.y)}>
+        <div key={`shot-${projectile.id ?? index}`} data-at={`${origin.x + projectile.x},${origin.y + projectile.y}`} className="projectile-slide absolute"style={cellPlacement(origin.x + projectile.x, origin.y + projectile.y)}>
           <ProjectileSprite projectile={projectile} />
         </div>
       ))}
@@ -57,10 +56,10 @@ export function CameraLayer({ layerRef, view, username, breaking, children }: Pr
   );
 }
 
-function Debris({ x, y }: { x: number; y: number }) {
+function Debris({ x, y, char }: { x: number; y: number; char: CellChar }) {
   return (
     <div data-debris-at={`${x},${y}`} className="cell-breaking absolute" style={cellPlacement(x, y)}>
-      <WallDebris />
+      <WallDebris char={char} />
     </div>
   );
 }

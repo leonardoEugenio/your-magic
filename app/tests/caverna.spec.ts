@@ -12,7 +12,7 @@ test.afterEach(async () => {
   await Promise.all(pages.splice(0).map((page) => page.context().close()));
 });
 
-const CENTER = { x: 10, y: 7 };
+const CENTER = { x: 10, y: 9 };
 
 // O servidor ignora passos com menos de 100 ms entre si (AC-016): entre uma
 // tecla e outra o teste espera um pouco mais que isso, como um jogador real.
@@ -102,9 +102,9 @@ test("@spec:AC-015 parede quebrada fica quebrada para todos", async ({ browser }
 
 test("@spec:AC-017 a tela mostra só a região ao redor do jogador", async ({ browser }) => {
   const page = await enterCave(browser);
-  await expect(page.locator("[data-cell]")).toHaveCount(21 * 15);
+  await expect(page.locator("[data-cell]")).toHaveCount(21 * 19);
   await expect(page.locator('[data-cell][data-y="0"]')).toHaveCount(21);
-  await expect(page.locator('[data-cell][data-x="0"]')).toHaveCount(15);
+  await expect(page.locator('[data-cell][data-x="0"]')).toHaveCount(19);
   await expect(page.locator('[data-player="self"]')).toHaveCount(1);
   await expectSelfOnCell(page, cell(page, CENTER.x, CENTER.y));
 });

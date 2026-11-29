@@ -74,11 +74,14 @@ matéria, para saber exatamente o que vou ganhar e quanto custa.
 Como jogador, quero que cada item cave de um jeito diferente, para escolher o
 melhor para cada situação.
 
-#### AC-141 — Picareta quebra a parede num golpe
+#### AC-141 — Picareta quebra a parede com o dobro da força do soco
+
+<!-- Alterado por be19-mapa-zonas: a Picareta bate com a força do soco (1 de dano) numa área de 2×2; a parede roxa cai no 2º golpe. -->
+<!-- Alterado por be21-golpe-no-bloco: a Picareta quebra um bloco por golpe (o da frente), como o soco, com o dobro do dano (2). -->
 
 - **Dado** um jogador com a Picareta na mão, de frente para uma parede inteira
 - **Quando** ele bate (Espaço ou andando contra a parede)
-- **Então** a parede quebra no primeiro golpe e ele ganha 1 ponto de matéria
+- **Então** a parede da frente quebra no primeiro golpe e ele ganha 1 ponto de matéria
 
 #### AC-142 — Espada alcança duas células
 
@@ -91,14 +94,14 @@ melhor para cada situação.
 - **Dado** um jogador com o Arco recém-comprado
 - **Quando** ele dispara
 - **Então** sai uma flecha (projétil) que voa até 7 células
-- **E** a carga começa com 6 flechas e cai para 5
+- **E** a carga começa com 1 flecha e cai para 0 (números da be16/be17)
 
 #### AC-144 — Pistola dispara balas mais fortes e rápidas
 
 - **Dado** um jogador com a Pistola recém-comprada, mirando uma parede inteira
 - **Quando** ele dispara
 - **Então** a bala anda mais rápido que a flecha e quebra a parede inteira num tiro só
-- **E** a carga começa com 8 balas e cai para 7
+- **E** a carga começa com 6 balas e cai para 5 (números da be16/be17)
 
 #### AC-145 — C4: Espaço planta o explosivo
 

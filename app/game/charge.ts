@@ -1,7 +1,8 @@
 import { areaCells, breakArea } from "@/app/game/area";
 import { damagePlayer } from "@/app/game/health";
+import { slide, snapStep } from "@/app/game/slide";
 import { hitStructure } from "@/app/game/structures";
-import type { Cave, CavePlayer, PlantedCharge } from "@/app/types/cave";
+import type { Cave, CavePlayer, PlantedCharge, Position } from "@/app/types/cave";
 
 // Quanto tempo a explosão fica na caverna para a tela animar (ASM-101).
 export const EXPLOSION_MS = 600;
@@ -9,9 +10,20 @@ export const EXPLOSION_MS = 600;
 // extra na mesma célula soma 20 em cada anel e 1 no raio (ASM-096).
 const C4_DAMAGE = 100;
 const C4_STEP = 20;
+// Quantas células o C4 empurra quem sobrevive (be17, ASM-115).
+const C4_PUSH_CELLS = 3;
+
+// Explosão ainda sem hora (a mina quebrada por golpe não sabe o relógio):
+// clearOldExplosions carimba a hora dela no próximo tique.
+const UNSTAMPED = -Infinity;
 
 let nextChargeId = 1;
 let nextExplosionId = 1;
+
+// Registra uma explosão na caverna para a tela animar (C4 e mina, be19).
+export function addExplosion(cave: Cave, position: Position, radius: number, now = UNSTAMPED): void {
+  cave.explosions.push({ id: nextExplosionId++, position: { ...position }, radius, at: now });
+}
 
 // Espaço com C4 na mão: planta na célula do jogador e gasta 1 carga.
 // Quem chama confere que a arma está pronta, é `plantable` e o intervalo.
@@ -48,8 +60,10 @@ function byCell(charges: PlantedCharge[]): PlantedCharge[][] {
 
 // Tecla F: explode todos os C4 do jogador, que somem da caverna. Não gasta
 // carga. Vários C4 na mesma célula viram uma explosão maior (raio + 1 por C4
-// extra) e mais forte. Inimigos no raio perdem vida pela distância; aliados
-// e o dono, não. Devolve quantas paredes quebraram.
+// extra) e mais forte. Inimigos e o próprio dono (be17: quem aciona também
+// se fere) perdem vida pela distância; aliados, não. Quem sobrevive no raio
+// (inimigo, dono e aliados) é empurrado 3 células para longe do C4.
+// Devolve quantas paredes quebraram.
 export function detonate(cave: Cave, id: string, now = 0): number {
   const owner = cave.players.get(id);
   const mine = cave.charges.filter((charge) => charge.ownerId === id);
@@ -65,13 +79,24 @@ export function detonate(cave: Cave, id: string, now = 0): number {
       const away = Math.max(Math.abs(cell.x - position.x), Math.abs(cell.y - position.y));
       hitStructure(cave, owner, cell.x, cell.y, c4StructureDamageAt(weapon.structureDamage ?? 0, away, group.length));
     }
-    cave.explosions.push({ id: nextExplosionId++, position: { ...position }, radius, at: now });
+    addExplosion(cave, position, radius, now);
 
+    const survivors: { target: CavePlayer; distance: number; step: Position }[] = [];
     for (const target of [...cave.players.values()]) {
-      const distance = Math.max(Math.abs(target.position.x - position.x), Math.abs(target.position.y - position.y));
+      const dx = target.position.x - position.x;
+      const dy = target.position.y - position.y;
+      const distance = Math.max(Math.abs(dx), Math.abs(dy));
       if (distance > radius) continue;
-      damagePlayer(cave, owner, target, c4DamageAt(distance, group.length));
+      // Direção do empurrão: do centro até o jogador; em cima do C4, a mira.
+      const angle = distance === 0 ? target.aimAngle : (Math.atan2(dy, dx) * 180) / Math.PI;
+      // Sem atacante, damagePlayer fere qualquer um: é assim que o dono se fere.
+      const attacker = target === owner ? undefined : owner;
+      const result = damagePlayer(cave, attacker, target, c4DamageAt(distance, group.length));
+      if (result !== "died") survivors.push({ target, distance, step: snapStep(angle) });
     }
+    // Do mais longe para o mais perto, para ninguém bloquear quem vem atrás.
+    survivors.sort((a, b) => b.distance - a.distance);
+    for (const { target, step } of survivors) slide(cave, target, step, C4_PUSH_CELLS);
   }
   return broken;
 }
@@ -79,6 +104,9 @@ export function detonate(cave: Cave, id: string, now = 0): number {
 // Tira da caverna as explosões que já terminaram. Devolve true se tirou alguma.
 export function clearOldExplosions(cave: Cave, now: number): boolean {
   const before = cave.explosions.length;
+  for (const explosion of cave.explosions) {
+    if (explosion.at === UNSTAMPED) explosion.at = now;
+  }
   cave.explosions = cave.explosions.filter((explosion) => now - explosion.at < EXPLOSION_MS);
   return cave.explosions.length !== before;
 }

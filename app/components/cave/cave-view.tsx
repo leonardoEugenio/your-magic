@@ -1,6 +1,7 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
+import { IndustrialStatus } from "@/app/components/cave/ammo-status";
 import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
 import { BaseRing, BuildBar, BuildGhost } from "@/app/components/cave/build-overlay";
 import { CaveGrid } from "@/app/components/cave/cave-grid";
@@ -11,6 +12,7 @@ import { canBuildAt, cellUnderMouse, useBuildMode } from "@/app/hooks/use-build-
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
 import { useCaveRenderer } from "@/app/hooks/use-cave-renderer";
 import { useExplored } from "@/app/hooks/use-explored";
+import { HOLD_REPEAT_MS } from "@/app/hooks/use-move-keys";
 import type { SelfMotion } from "@/app/lib/self-prediction";
 import type { ClientMessage } from "@/app/lib/room-messages";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type SpriteState } from "@/app/types/cave";
@@ -67,9 +69,11 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   const shake = shaking ? "screen-shake" : "";
   // Modo construção (fase A): o clique constrói em vez de atacar.
   const building = useBuildMode(true);
+  const attackHandlers = useHeldMouseAttack(aimAngle, onAim, onAttack);
 
   return (
     <>
+      <IndustrialStatus industrial={view.industrial ?? 0} />
       <div ref={host} data-cave-host aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${shake}`} />
       <PerfStats />
       <div
@@ -88,11 +92,12 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           event.preventDefault();
           onSend({ type: "dismantle", ...cellUnderMouse(event, view, selfMotion) });
         }}
+        onMouseDown={(event) => {
+          if (!building.active) attackHandlers.onMouseDown(event);
+        }}
         onClick={(event) => {
           if (building.active) return onSend({ type: "build", item: building.item, ...cellUnderMouse(event, view, selfMotion) });
-          const angle = angleFromCenter(event) ?? aimAngle;
-          onAim(angle);
-          onAttack(angle);
+          attackHandlers.onClick(event);
         }}
         className={`absolute inset-0 m-auto ${shake}`}
         style={FRAME_STYLE}
@@ -108,6 +113,56 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
       {building.active && <BuildBar item={building.item} points={view.points} onPick={building.setItem} />}
     </>
   );
+}
+
+// Segurar o botão do mouse ataca sem parar (be17): ataca ao apertar e repete
+// no mesmo ritmo do Espaço segurado, sempre com a mira atual; quem decide se
+// o golpe ou o tiro sai é o servidor. Soltar o botão ou sair da janela para.
+function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, onAttack: (angle: number) => void) {
+  const latest = useRef({ aimAngle, onAim, onAttack });
+  useLayoutEffect(() => {
+    latest.current = { aimAngle, onAim, onAttack };
+  });
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pressed = useRef(false);
+
+  const stop = () => {
+    if (timer.current) clearInterval(timer.current);
+    timer.current = null;
+  };
+
+  useEffect(() => {
+    window.addEventListener("mouseup", stop);
+    window.addEventListener("blur", stop);
+    return () => {
+      stop();
+      window.removeEventListener("mouseup", stop);
+      window.removeEventListener("blur", stop);
+    };
+  }, []);
+
+  // Aperta: ataca e começa a repetir. O click que fecha o mousedown não
+  // ataca de novo; um click sem mousedown (teclado, teste) ataca uma vez.
+  return {
+    onMouseDown(event: React.MouseEvent<HTMLElement>) {
+      if (event.button !== 0) return;
+      const angle = angleFromCenter(event) ?? latest.current.aimAngle;
+      stop();
+      pressed.current = true;
+      latest.current.onAim(angle);
+      latest.current.onAttack(angle);
+      timer.current = setInterval(() => latest.current.onAttack(latest.current.aimAngle), HOLD_REPEAT_MS);
+    },
+    onClick(event: React.MouseEvent<HTMLElement>) {
+      if (pressed.current) {
+        pressed.current = false;
+        return;
+      }
+      const angle = angleFromCenter(event) ?? latest.current.aimAngle;
+      latest.current.onAim(angle);
+      latest.current.onAttack(angle);
+    },
+  };
 }
 
 // O próprio boneco fica preso ao centro da tela; quem anda é a câmera.

@@ -1,4 +1,5 @@
 import { memo } from "react";
+import { breakingKey, type BreakingCell } from "@/app/hooks/use-cave-motion";
 import { lightLevel } from "@/app/lib/cave-light";
 import type { Explored } from "@/app/lib/explored";
 import { knowledge, tilePropsAt } from "@/app/lib/tile-knowledge";
@@ -7,7 +8,7 @@ import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
 const CENTER_X = Math.floor(VIEW_WIDTH / 2);
 const CENTER_Y = Math.floor(VIEW_HEIGHT / 2);
 
-type GridProps = { view: PlayerView; explored: Explored; breaking: readonly string[] };
+type GridProps = { view: PlayerView; explored: Explored; breaking: readonly BreakingCell[] };
 
 // Grade da janela, sem desenho (o desenho é do PixiJS): o que cada célula é e o
 // quanto o jogador a vê — para leitores de tela e para os testes.
@@ -16,7 +17,7 @@ export const CaveGrid = memo(function CaveGrid({ view, explored, breaking }: Gri
   const { origin } = view;
   const cracked = new Set(view.cracks.map((crack) => `${crack.x}-${crack.y}`));
   const charges = new Set((view.charges ?? []).map((charge) => `${charge.x}-${charge.y}`));
-  const breakingSet = new Set(breaking);
+  const breakingSet = new Set(breaking.map(breakingKey));
 
   function cellData(char: string, x: number, y: number) {
     const at = { x: origin.x + x, y: origin.y + y };
@@ -30,7 +31,7 @@ export const CaveGrid = memo(function CaveGrid({ view, explored, breaking }: Gri
       "data-map-y": at.y,
       "data-vis": state,
       "data-memory": state === "explorado" ? known(at.x, at.y) : undefined,
-      "data-light": state === "visivel" ? lightLevel(x - CENTER_X, y - CENTER_Y).toFixed(2) : undefined,
+      "data-light": state === "visivel" ? lightLevel(x - CENTER_X, y - CENTER_Y, true).toFixed(2) : undefined,
       "data-tile": tile?.kind,
       "data-cracked": tile?.cracked ? "true" : undefined,
       "data-flag": tile?.flag,

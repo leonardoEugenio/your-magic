@@ -87,14 +87,16 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       return move(cave, playerId, dx, dy, now(), seq) !== "unknown-player";
     },
 
-    // Devolve true se o golpe saiu (no ar, rachando ou quebrando parede, ou disparando): o braço anima para quem vê.
     look(playerId, angle) {
       return look(cave, playerId, angle);
     },
 
+    // Devolve true se o golpe saiu (no ar, rachando ou quebrando parede,
+    // disparando ou plantando o C4): o braço anima para quem vê.
     attack(playerId, angle) {
       const result = attack(cave, playerId, now(), angle);
-      return result === "broke" || result === "cracked" || result === "swung" || result === "shot";
+      // be17: plantar o C4 também muda o que os outros veem (o C4 aparece).
+      return result === "broke" || result === "cracked" || result === "swung" || result === "shot" || result === "planted";
     },
 
     reload(playerId) {

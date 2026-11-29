@@ -24,6 +24,14 @@ export function blocksSightAt(cave: Cave, x: number, y: number): boolean {
   return structure !== undefined && STRUCTURES[structure.type].blocksSight;
 }
 
+// Assinatura das construções que tapam a visão: a visão guardada por jogador
+// (vision.ts) vale só enquanto ela não muda.
+export function sightBlockers(cave: Cave): string {
+  let key = "";
+  for (const [index, structure] of cave.structures) if (STRUCTURES[structure.type].blocksSight) key += `${index},`;
+  return key;
+}
+
 // O corpo de um jogador do time `team` não entra na célula?
 export function blocksBody(cave: Cave, x: number, y: number, team: Team): boolean {
   const structure = structureAt(cave, x, y);

@@ -1,3 +1,4 @@
+import { isBreakable } from "@/app/game/blocks";
 import { breakArea } from "@/app/game/area";
 import { terrainAt } from "@/app/game/structures";
 import { directionForAngle } from "@/app/game/grid";
@@ -35,7 +36,7 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
   const cell = projectile.fromRoof && ground !== undefined && ground !== "X" ? "." : ground;
   projectile.remaining = Math.max(0, projectile.remaining - distance);
 
-  if (cell === "#") {
+  if (isBreakable(cell)) {
     if (!projectile.fromRoof) breakArea(cave, owner, cellPosition, projectile.direction, projectile.weapon, true);
     return false;
   }
@@ -71,6 +72,7 @@ export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
     ownerId: player.id,
     position: { ...player.position },
     fromRoof: player.floor === 1,
+    from: { ...player.position },
     direction: directionForAngle(player.aimAngle),
     angle: player.aimAngle,
     remaining: Math.max(0, slot.weapon.max_range - 1),

@@ -7,32 +7,42 @@ import type { VisibleExplosion } from "@/app/types/cave";
 export const SHAKE_DISTANCE = 5;
 const SHAKE_MS = 400;
 
-const FIRE = ["#fde68a", "#fbbf24", "#f97316", "#ef4444"];
-const SMOKE = ["#6b7280", "#4b5563", "#9ca3af"];
-const FIRE_COUNT = 16;
-const SMOKE_COUNT = 8;
+type Kind = "fire" | "smoke" | "rock";
+type Particle = { key: string; x: number; y: number; size: number; color: string; kind: Kind; delay: number };
 
-type Particle = { key: string; x: number; y: number; size: number; color: string; smoke: boolean; delay: number };
+// Cada tipo: cores, quantidade, giro inicial, alcance relativo e classe CSS.
+const KINDS: Record<Kind, { colors: string[]; count: number; turn: number; reach: number; className: string }> = {
+  fire: { colors: ["#fde68a", "#fbbf24", "#f97316", "#ef4444"], count: 24, turn: 0, reach: 1, className: "explosion-particle rounded-full" },
+  smoke: { colors: ["#6b7280", "#4b5563", "#9ca3af"], count: 12, turn: 0.4, reach: 0.8, className: "explosion-smoke rounded-full" },
+  rock: { colors: ["#78716c", "#57534e", "#a8a29e"], count: 12, turn: 0.2, reach: 1, className: "explosion-rock" },
+};
+
+function sizeOf(kind: Kind, i: number): number {
+  if (kind === "smoke") return 0.7;
+  if (kind === "rock") return 0.25;
+  return 0.35 + (i % 3) * 0.1;
+}
 
 // Espalhamento fixo (sem aleatório): mesmo desenho a cada explosão, ângulos
 // em volta do centro e distâncias entre 55% e 100% do raio.
 function particlesFor(radius: number): Particle[] {
   const particles: Particle[] = [];
-  for (let i = 0; i < FIRE_COUNT + SMOKE_COUNT; i++) {
-    const smoke = i >= FIRE_COUNT;
-    const count = smoke ? SMOKE_COUNT : FIRE_COUNT;
-    const index = smoke ? i - FIRE_COUNT : i;
-    const angle = (index / count) * Math.PI * 2 + (smoke ? 0.4 : 0);
-    const reach = radius * (0.55 + ((i * 37) % 10) / 22) * (smoke ? 0.8 : 1);
-    particles.push({
-      key: `${smoke ? "s" : "f"}${index}`,
-      x: Math.cos(angle) * reach,
-      y: Math.sin(angle) * reach,
-      size: smoke ? 0.7 : 0.35 + (i % 3) * 0.1,
-      color: smoke ? SMOKE[index % SMOKE.length] : FIRE[index % FIRE.length],
-      smoke,
-      delay: smoke ? 80 : (i % 4) * 15,
-    });
+  let i = 0;
+  for (const kind of Object.keys(KINDS) as Kind[]) {
+    const { colors, count, turn, reach } = KINDS[kind];
+    for (let index = 0; index < count; index++, i++) {
+      const angle = (index / count) * Math.PI * 2 + turn;
+      const distance = radius * (0.55 + ((i * 37) % 10) / 22) * reach;
+      particles.push({
+        key: `${kind}${index}`,
+        x: Math.cos(angle) * distance,
+        y: Math.sin(angle) * distance,
+        size: sizeOf(kind, i),
+        color: colors[index % colors.length],
+        kind,
+        delay: kind === "smoke" ? 80 : (i % 4) * 15,
+      });
+    }
   }
   return particles;
 }
@@ -60,8 +70,9 @@ export function ExplosionBurst({ explosion, left, top }: { explosion: VisibleExp
         <span
           key={particle.key}
           data-part="explosion-particle"
-          data-smoke={particle.smoke ? "true" : undefined}
-          className={`absolute left-1/2 top-1/2 rounded-full ${particle.smoke ? "explosion-smoke" : "explosion-particle"}`}
+          data-smoke={particle.kind === "smoke" ? "true" : undefined}
+          data-kind={particle.kind}
+          className={`absolute left-1/2 top-1/2 ${KINDS[particle.kind].className}`}
           style={
             {
               width: cells(particle.size),

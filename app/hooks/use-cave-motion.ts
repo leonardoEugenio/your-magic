@@ -1,11 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { PlayerView } from "@/app/types/cave";
+import { isBreakable } from "@/app/game/blocks";
+import type { CellChar, PlayerView } from "@/app/types/cave";
 
-const DEBRIS_MS = 300;
+// Quanto os destroços ficam na tela (be21: 300 → 450 ms, com poeira).
+export const DEBRIS_MS = 450;
 
-const cellKey = (x: number, y: number) => `${x}-${y}`;
+// Bloco que acabou de quebrar, em coordenadas da janela, e o que ele era
+// (parede roxa, bloco escuro ou minério): os destroços saem da cor dele.
+export type BreakingCell = { x: number; y: number; char: CellChar };
+
+export const breakingKey = (cell: { x: number; y: number }) => `${cell.x}-${cell.y}`;
 
 // Quanto a janela andou entre duas views (movimento livre: pode ser na diagonal).
 function stepBetween(previous: PlayerView, current: PlayerView): [number, number] {
@@ -14,12 +20,14 @@ function stepBetween(previous: PlayerView, current: PlayerView): [number, number
 
 // Células que eram parede na view anterior e viraram caminho nesta,
 // compensando o passo dado (a janela anda junto com o jogador).
-function brokenWalls(previous: PlayerView, current: PlayerView): string[] {
+// Vale para todo bloco quebrável que a tela recebe (be21), não só a parede roxa.
+export function brokenWalls(previous: PlayerView, current: PlayerView): BreakingCell[] {
   const [dx, dy] = stepBetween(previous, current);
-  const broken: string[] = [];
+  const broken: BreakingCell[] = [];
   current.rows.forEach((row, y) => {
     Array.from(row).forEach((char, x) => {
-      if (char === "." && previous.rows[y + dy]?.[x + dx] === "#") broken.push(cellKey(x, y));
+      const before = previous.rows[y + dy]?.[x + dx] as CellChar | undefined;
+      if (char === "." && isBreakable(before)) broken.push({ x, y, char: before! });
     });
   });
   return broken;
@@ -29,7 +37,7 @@ function brokenWalls(previous: PlayerView, current: PlayerView): string[] {
 // O deslize da câmera é do laço de quadros (use-cave-renderer).
 export function useCaveMotion(view: PlayerView) {
   const [previous, setPrevious] = useState(view);
-  const [breaking, setBreaking] = useState<string[]>([]);
+  const [breaking, setBreaking] = useState<BreakingCell[]>([]);
 
   // Padrão "guardar a view anterior no estado": compara ainda na renderização.
   if (view !== previous) {
@@ -40,11 +48,8 @@ export function useCaveMotion(view: PlayerView) {
     // Só mexe na lista quando algo mudou, senão o cronômetro dos destroços
     // recomeçaria a cada view (outros jogadores andando) e eles nunca sumiriam.
     if (newlyBroken.length > 0 || (moved && breaking.length > 0)) {
-      const shifted = breaking.map((key) => {
-        const [x, y] = key.split("-").map(Number);
-        return cellKey(x - dx, y - dy);
-      });
-      setBreaking([...new Set([...shifted, ...newlyBroken])]);
+      const shifted = breaking.map((cell) => ({ ...cell, x: cell.x - dx, y: cell.y - dy }));
+      setBreaking([...shifted, ...newlyBroken]);
     }
   }
 
