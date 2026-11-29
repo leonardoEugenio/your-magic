@@ -1,0 +1,17 @@
+{
+  "categoria": "disparos-projeteis",
+  "efeito": "flecha-acerta",
+  "variacao": 2,
+  "prompt": "arrow thudding into wood, short solid wooden thunk with a tiny quiver, close mic, dry, no reverb, video game sound effect",
+  "seed": 5002,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "54fd48bf-9910-4e1c-82e8-bd72a6d67429",
+  "duracao_s": 0.199,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "a21ab5120d868d96332b3c5fd84f101798b1d7ef821608fe818a835269e04c87",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/54fd48bf-9910-4e1c-82e8-bd72a6d67429.wav",
+  "copiado_em": "2026-11-29T22:23:22.762Z"
+}

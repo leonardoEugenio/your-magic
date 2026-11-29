@@ -1,0 +1,17 @@
+{
+  "categoria": "dash-movimento",
+  "efeito": "dash",
+  "variacao": 3,
+  "prompt": "fast dash whoosh, clean sharp air swoosh with a very faint soft electric hum underneath, energetic, close mic, dry, no reverb, video game movement sound effect",
+  "seed": 1003,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "e4593880-caba-461b-a070-51189bf55d5f",
+  "duracao_s": 0.149,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "f3a06d9071eea2044909881dd0f86f08e9b8d98df4fec043d8fe29270f094bac",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/e4593880-caba-461b-a070-51189bf55d5f.wav",
+  "copiado_em": "2026-11-29T22:44:03.469Z"
+}

@@ -1,0 +1,17 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "dano-recebido",
+  "variacao": 5,
+  "prompt": "short high-pitched simple pim blip, single bright clean tone, close mic, dry, no reverb, video game UI sound effect",
+  "seed": 6005,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "ca06e13b-9064-4d2f-ab4e-328907a54136",
+  "duracao_s": 0.045,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "a5f48448a3e6cbe94028421941fc9133d3e0e4097b14a84074dacbe4b9fc3712",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/ca06e13b-9064-4d2f-ab4e-328907a54136.wav",
+  "copiado_em": "2026-11-29T23:10:29.141Z"
+}

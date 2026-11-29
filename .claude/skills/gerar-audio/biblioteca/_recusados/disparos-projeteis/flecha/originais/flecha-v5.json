@@ -1,0 +1,17 @@
+{
+  "categoria": "disparos-projeteis",
+  "efeito": "flecha",
+  "variacao": 5,
+  "prompt": "wooden bow string twang releasing an arrow, quick arrow whoosh flying away, close mic, dry, no reverb, video game sound effect",
+  "seed": 4005,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "4410d2cc-50fc-4db0-a385-dd22d1324171",
+  "duracao_s": 0.551,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "4de5d2cb7961e9a620fd9ba9f2e09735f0d4b3c9d3eed660b43da0621eef1c59",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/4410d2cc-50fc-4db0-a385-dd22d1324171.wav",
+  "copiado_em": "2026-11-29T21:20:20.564Z"
+}

@@ -1,0 +1,17 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "dano-recebido",
+  "variacao": 5,
+  "prompt": "player taking damage, dull heavy body impact thud with a low muffled crunch, close mic, dry, no reverb, video game hurt sound effect",
+  "seed": 6005,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "b3602d19-42c7-4522-9325-2c72a3b3ddb2",
+  "duracao_s": 0.429,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "8fe343dd63cd111a30594530f9840f0ceb6b86062100257439c278eabc6e0753",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/b3602d19-42c7-4522-9325-2c72a3b3ddb2.wav",
+  "copiado_em": "2026-11-29T22:42:19.566Z"
+}

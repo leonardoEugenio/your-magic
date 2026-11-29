@@ -34,9 +34,9 @@
           }
         },
         "dano-recebido": {
-          "duracao_s": 0.6,
+          "duracao_s": 0.5,
           "ouvinte": "atingido",
-          "prompt": "player taking damage, dull heavy body impact thud with a low muffled crunch, close mic, dry, no reverb, video game hurt sound effect",
+          "prompt": "short high-pitched simple pim blip, single bright clean tone, close mic, dry, no reverb, video game UI sound effect",
           "audicao": {
             "range": 6,
             "fullVolumeRange": 1,
@@ -160,8 +160,8 @@
           "prompt": "stone block cracking, sharp crack with small grit, video game sound effect"
         },
         "bloco-quebra": {
-          "duracao_s": 1.2,
-          "prompt": "stone block shattering into rubble, crumbling rocks falling, close mic, dry, no reverb, video game destruction sound effect",
+          "duracao_s": 0.4,
+          "prompt": "satisfying short dry knock of a small stone block breaking, single clean tok clack, pleasant, close mic, dry, no reverb, video game sound effect",
           "audicao": {
             "range": 10,
             "fullVolumeRange": 2,

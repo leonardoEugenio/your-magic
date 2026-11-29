@@ -1,0 +1,17 @@
+{
+  "categoria": "maquinas",
+  "efeito": "clique-mineradora",
+  "variacao": 4,
+  "prompt": "single mechanical click of a small mining machine, metal ratchet clack, close mic, dry, no reverb, video game sound effect",
+  "seed": 1004,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "4def7b5b-e63b-44f8-8f76-323f0a027097",
+  "duracao_s": 0.237,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "315b55b81183f8749066f7117137134a56e5f97c49b530b703f30e215cfdf3a8",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/4def7b5b-e63b-44f8-8f76-323f0a027097.wav",
+  "copiado_em": "2026-11-29T22:46:19.434Z"
+}

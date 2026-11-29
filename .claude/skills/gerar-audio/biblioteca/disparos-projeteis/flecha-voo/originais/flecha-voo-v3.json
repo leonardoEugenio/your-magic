@@ -1,0 +1,17 @@
+{
+  "categoria": "disparos-projeteis",
+  "efeito": "flecha-voo",
+  "variacao": 3,
+  "prompt": "single arrow whooshing through the air, fast airy whiz flying past, close mic, dry, no reverb, video game sound effect",
+  "seed": 4003,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "f28183ae-1278-4e36-971f-018398a27094",
+  "duracao_s": 0.232,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "d916c1ddfc45bfcfed662b73dccd4384b5abced8e2c2122381775e61a152ed21",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/f28183ae-1278-4e36-971f-018398a27094.wav",
+  "copiado_em": "2026-11-29T21:45:13.077Z"
+}

@@ -1,0 +1,17 @@
+{
+  "categoria": "dash-movimento",
+  "efeito": "dash",
+  "variacao": 3,
+  "prompt": "fast dash whoosh, sharp air swoosh with a faint subtle electric static fizz, energetic, close mic, dry, no reverb, video game movement sound effect",
+  "seed": 1003,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "41c6ab62-977e-46f9-8b92-41e291719191",
+  "duracao_s": 0.6,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "9cb2bed75baf540bb335aee1f8b455295e87b5d07747ee8e2f6072da425ece9b",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/41c6ab62-977e-46f9-8b92-41e291719191.wav",
+  "copiado_em": "2026-11-29T21:48:58.629Z"
+}
