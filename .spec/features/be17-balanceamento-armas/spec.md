@@ -151,11 +151,13 @@ para cavar túneis rápido.
 Como jogador, quero que a Pistola atire rápido e sem parar enquanto seguro o
 mouse, com uma recarga mais lenta, para trocar tiros em rajada.
 
-#### AC-197 — Pistola: 6 balas e 150 ms entre tiros
+#### AC-197 — Pistola: 6 balas e 450 ms entre tiros
+
+<!-- be22: era 150 ms; o usuário pediu 450 ms em 2026-11-29. -->
 
 - **Dado** um jogador com a Pistola recém-comprada
-- **Quando** ele dispara, tenta de novo 100 ms depois e de novo 150 ms depois do primeiro
-- **Então** a carga começa com 6 balas, o tiro de 100 ms não sai e o de 150 ms sai (sobram 4 balas)
+- **Quando** ele dispara, tenta de novo 449 ms depois e de novo 450 ms depois do primeiro
+- **Então** a carga começa com 6 balas, o tiro de 449 ms não sai e o de 450 ms sai (sobram 4 balas)
 
 #### AC-198 — Recarga da Pistola (R) leva 600 ms
 

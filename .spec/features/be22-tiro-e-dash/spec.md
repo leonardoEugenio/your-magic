@@ -160,7 +160,7 @@ levo dano, para perceber na hora que fui atingido.
 ## Fora de escopo
 
 - Som do dash, do golpe corpo a corpo e da explosão.
-- Mudar o dano, o alcance, o preço ou a munição das armas (só velocidade e largura do tiro, os parâmetros do dash e o intervalo do Arco).
+- Mudar o dano, o alcance, o preço ou a munição das armas (só velocidade e largura do tiro, os parâmetros do dash e os intervalos do Arco e da Pistola).
 - Dash em armas geradas pela IA (só a Espada da loja tem dash).
 - Mover o desenho dos projéteis para o PixiJS.
 
@@ -180,6 +180,7 @@ levo dano, para perceber na hora que fui atingido.
 | ASM-149 | A arte do tiro e do dash é PNG em pixel art desenhado na camada HTML que já existe (imagem pixelada), não no PixiJS. | aberta | — |
 | ASM-151 | "Mais imponente" (pedido depois dos prints) = raio de 1 célula de altura com halo, um relâmpago por célula do caminho e faíscas maiores, tudo em 300 ms. Depois: sem o estouro quadrado no boneco, com o semicírculo na frente. A cauda ondulando, transparente e com ponta em cone foi testada e o usuário pediu de volta a cauda lisa e opaca (2026-11-29). | confirmada | Usuário aprovou a animação com o semicírculo e a cauda lisa e opaca. |
 | ASM-153 | "Aumente o dash 8 unidades" = distância de 8 células nos mesmos 180 ms (escolha do usuário entre 3 opções). "Diminua na diagonal" = a diagonal cobre a mesma distância da reta: round(8 / √2) = 6 passos. | confirmada | Usuário escolheu "8 células, mesmos 180 ms" em 2026-11-29. |
+| ASM-161 | Pistola com 450 ms entre balas (antes 150 ms), pedido do usuário; a recarga (R, 600 ms) não muda. | confirmada | Pedido do usuário em 2026-11-29. |
 | ASM-152 | "O cooldown do Arco dá para uns 600 ms": o intervalo entre tiros vai a 600 ms e a volta automática da flecha também (antes 300 ms), para a flecha não aparecer na barra antes de poder ser usada. | aberta | — |
 | ASM-150 | "Efeito visual" do dash é um campo da arma (`dashEffect`), por enquanto com um só valor (`raio`). | aberta | — |
 

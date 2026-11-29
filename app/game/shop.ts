@@ -63,7 +63,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("pistola", "arma", {
     name: "Pistola",
-    description: "6 balas de 25 de dano, uma a cada 150 ms (segure o mouse); recarga (R) de 600 ms.",
+    description: "6 balas de 25 de dano, uma a cada 450 ms (segure o mouse); recarga (R) de 600 ms.",
     price: 14,
     weapon_type: "projetil",
     damage: 2,
@@ -71,7 +71,8 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     // be22: 30 → 14 células/s, com largura de bala.
     projectile_speed: 14,
     projectileWidth: 0.35,
-    cooldown: 150,
+    // be22: 150 → 450 ms entre balas (atirava rápido demais).
+    cooldown: 450,
     ammo_capacity: 6,
     ammo_cost: 2,
     playerDamage: 25,

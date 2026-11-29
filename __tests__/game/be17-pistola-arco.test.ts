@@ -16,13 +16,13 @@ function armed(item: "pistola" | "arco", points: number) {
 }
 
 describe("be17 — Pistola de rajada e Arco mais lento", () => {
-  it("@spec:AC-197 Pistola começa com 6 balas e só dispara de novo 150 ms depois", () => {
+  it("@spec:AC-197 Pistola começa com 6 balas e só dispara de novo 450 ms depois", () => {
     const { cave, p1 } = armed("pistola", 14);
     expect(p1.slots[1]?.ammo).toBe(6);
 
     expect(attack(cave, "p1", 1000, 0)).toBe("shot");
-    expect(attack(cave, "p1", 1100, 0)).toBe("too-soon");
-    expect(attack(cave, "p1", 1150, 0)).toBe("shot");
+    expect(attack(cave, "p1", 1449, 0)).toBe("too-soon");
+    expect(attack(cave, "p1", 1450, 0)).toBe("shot");
     expect(p1.slots[1]?.ammo).toBe(4);
   });
 
