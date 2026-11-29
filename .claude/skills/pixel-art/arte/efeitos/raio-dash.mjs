@@ -1,6 +1,7 @@
 // =====================================================================
 //  RAIO DO DASH (be22): o rastro reto, mágico e imponente que o dash da Espada deixa.
-//  Folha de 4 colunas, quadros de 16 x 16, uma linha por peça (o jogo anda de 17 em 17 px):
+//  Folha de 4 colunas, uma linha por peça; a grade é a do maior quadro (o escudo, 32 x 32),
+//  e as peças de 16 x 16 ficam no canto de cima e da esquerda de cada casa da grade:
 //  - raio-0..2: o corpo do raio, IGUAL em toda a largura (o jogo estica do começo do dash
 //    até o boneco). Halo grosso, brilho e miolo branco; afina e esfria a cada quadro.
 //  - ponta-0..2: a ponta do raio, que nasce fina do boneco (x 0) e engrossa até a altura
@@ -8,6 +9,9 @@
 //    outra ponta.
 //  - arco-0..3: um pedaço de relâmpago em zigue-zague de 1 célula, que NÃO estica: o jogo
 //    põe um por célula do caminho. Entra e sai no meio da altura, então os pedaços emendam.
+//  - escudo-0..3 (32 x 32, 2 células): semicírculo de energia em volta do boneco (centro do
+//    quadro), aberto para a direita (o lado da cauda), com as pontas curvando até as bordas do
+//    raio no x 31. Traço de relâmpago que treme a cada quadro.
 //  - faisca-0..3: estrela de 4 pontas grande que brilha, gira e se apaga.
 //  - estouro-0..3: clarão redondo que vira anel e se espalha (na ponta e no começo do dash).
 //  É luz: sem contorno, tons da rampa `magia` pintados à mão.
@@ -68,6 +72,45 @@ function arco(q) {
   return t;
 }
 
+// Linha de relâmpago grossa: brilho de 3 pixels em volta e miolo branco.
+function traco(t, pontos) {
+  for (let i = 0; i < pontos.length - 1; i++) {
+    const [x0, y0] = pontos[i].map(Math.round);
+    const [x1, y1] = pontos[i + 1].map(Math.round);
+    for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1]]) t.linha(x0 + dx, y0 + dy, x1 + dx, y1 + dy, M(1));
+  }
+  for (let i = 0; i < pontos.length - 1; i++) {
+    const [x0, y0] = pontos[i].map(Math.round);
+    const [x1, y1] = pontos[i + 1].map(Math.round);
+    t.linha(x0, y0, x1, y1, BRANCO);
+  }
+}
+
+function escudo(q) {
+  const E = 32, c = 16, raio = 12;
+  const t = new Tela(E, E);
+  const r = sorte(70 + q);
+  const treme = () => (r() - 0.5) * 2.4;
+  // Semicírculo do lado de baixo (90°) pela frente (180°) até em cima (270°).
+  const arco = [];
+  for (let a = 90; a <= 270; a += 15) {
+    const ang = (a * Math.PI) / 180;
+    const rr = raio + (a === 90 || a === 270 ? 0 : treme());
+    arco.push([c + Math.cos(ang) * rr, c + Math.sin(ang) * rr]);
+  }
+  // As pontas voltam até as bordas do raio (1 célula = 16 px de altura: y 8 e 23) no x 31.
+  const cima = [[c, c - raio], [c + 7, c - raio + 2 + treme()], [E - 1, 8]];
+  const baixo = [[E - 1, 23], [c + 7, c + raio - 2 + treme()], [c, c + raio]];
+  traco(t, [...baixo, ...arco, ...cima.slice(1)]);
+  // Faíscas soltas em volta, diferentes a cada quadro.
+  for (let i = 0; i < 4; i++) {
+    const ang = Math.PI / 2 + r() * Math.PI;
+    const d = raio + 3 + r() * 2;
+    t.p(Math.round(c + Math.cos(ang) * d), Math.round(c + Math.sin(ang) * d), i % 2 ? M(0) : BRANCO);
+  }
+  return t;
+}
+
 // Estrela de 4 pontas: grande e branca, depois menor e girada (x), por fim um ponto.
 function faisca(q) {
   const t = new Tela(S, S);
@@ -123,12 +166,14 @@ export default function () {
   for (let q = 0; q < 3; q++) quadros[`ponta-${q}`] = ponta(q);
   quadros['ponta-vazio'] = new Tela(S, S);
   for (let q = 0; q < 4; q++) quadros[`arco-${q}`] = arco(q);
+  for (let q = 0; q < 4; q++) quadros[`escudo-${q}`] = escudo(q);
   for (let q = 0; q < 4; q++) quadros[`faisca-${q}`] = faisca(q);
   for (let q = 0; q < 4; q++) quadros[`estouro-${q}`] = estouro(q);
   const animacoes = {
     raio: ['raio-0', 'raio-1', 'raio-2'],
     ponta: ['ponta-0', 'ponta-1', 'ponta-2'],
     arco: ['arco-0', 'arco-1', 'arco-2', 'arco-3'],
+    escudo: ['escudo-0', 'escudo-1', 'escudo-2', 'escudo-3'],
     faisca: ['faisca-0', 'faisca-1', 'faisca-2', 'faisca-3'],
     estouro: ['estouro-0', 'estouro-1', 'estouro-2', 'estouro-3'],
   };

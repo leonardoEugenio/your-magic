@@ -6,18 +6,21 @@ import sheet from "@/public/sprites/efeitos/raio-dash.json";
 // montado em pedaços de 1 célula que ondulam um atrás do outro (a onda corre
 // pelo raio): o primeiro é a ponta afilada que nasce do boneco, o último a
 // ponta espelhada, e cada pedaço tem o corpo semitransparente com um relâmpago
-// em zigue-zague por cima. Faíscas espalhadas e um estouro no começo do dash.
+// em zigue-zague por cima. Em volta do boneco, um semicírculo de energia que
+// liga com a cauda e some junto com ela. Faíscas espalhadas e um estouro no
+// começo do dash.
 // Fica dentro da caixa do boneco e aponta para trás (`angle` + 180°).
 export const RAIO_MS = 300;
 
 const SHEET_URL = "/sprites/efeitos/raio-dash.png";
-const TILE = 16;
 const { w: SHEET_W, h: SHEET_H } = sheet.meta.size;
 // Distância entre um quadro e o próximo na folha (a mesma em todas as linhas).
 const FRAME_STEP = sheet.frames["raio-1"].frame.x - sheet.frames["raio-0"].frame.x;
 const BEAM_CELLS_HIGH = 1;
 const SPARK_CELLS = 0.6;
 const TAIL_BURST_CELLS = 1.2;
+// Semicírculo em volta do boneco: 2 células, com o boneco no meio.
+const SHIELD_CELLS = 2;
 // Atraso da onda entre um pedaço e o seguinte.
 const WAVE_STEP_MS = 40;
 
@@ -29,8 +32,8 @@ const cells = (n: number) => `calc(var(--cell) * ${n})`;
 // animado pelos quadros dela (keyframes `dash-frames` em globals.css).
 function art(piece: Piece, width: number, height: number): CSSProperties {
   const first = sheet.frames[`${piece}-0` as keyof typeof sheet.frames].frame;
-  const pxX = width / TILE;
-  const pxY = height / TILE;
+  const pxX = width / first.w;
+  const pxY = height / first.h;
   return {
     backgroundImage: `url(${SHEET_URL})`,
     backgroundSize: `${cells(SHEET_W * pxX)} ${cells(SHEET_H * pxY)}`,
@@ -105,6 +108,17 @@ export function DashEffect({ angle, length }: { angle: number; length: number })
           }}
         />
       ))}
+      <span
+        data-part="dash-semicircle"
+        className="dash-escudo absolute"
+        style={{
+          ...art("escudo", SHIELD_CELLS, SHIELD_CELLS),
+          left: cells(-SHIELD_CELLS / 2),
+          top: `calc(50% - ${cells(SHIELD_CELLS / 2)})`,
+          width: cells(SHIELD_CELLS),
+          height: cells(SHIELD_CELLS),
+        }}
+      />
       <Burst part="dash-burst-tail" left="100%" size={TAIL_BURST_CELLS} />
     </span>
   );

@@ -127,6 +127,7 @@ body {
 }
 .dash-raio,
 .dash-arco,
+.dash-escudo,
 .dash-faisca,
 .dash-estouro {
   image-rendering: pixelated;
@@ -135,6 +136,8 @@ body {
 .dash-onda { animation: dash-onda 160ms ease-in-out infinite; }
 .dash-raio { animation: dash-frames 300ms steps(3) forwards, dash-corpo-fade 300ms linear forwards; }
 .dash-arco { animation: dash-frames 150ms steps(4) 2 forwards, dash-raio-fade 300ms linear forwards; }
+/* Semicírculo em volta do boneco: o mesmo relâmpago tremendo e o mesmo sumiço da cauda. */
+.dash-escudo { animation: dash-frames 150ms steps(4) 2 forwards, dash-raio-fade 300ms linear forwards; }
 .dash-faisca {
   opacity: 0;
   animation: dash-frames 300ms steps(4) forwards, dash-faisca-float 300ms ease-out forwards;

@@ -15,6 +15,7 @@ describe("be22 — o dash parece um raio reto e mágico", () => {
     expect(sheet.animations.arco.length).toBeGreaterThanOrEqual(2);
     expect(sheet.animations.estouro.length).toBeGreaterThanOrEqual(2);
     expect(sheet.animations.ponta.length).toBeGreaterThanOrEqual(2);
+    expect(sheet.animations.escudo.length).toBeGreaterThanOrEqual(2);
 
     const { container, rerender } = render(<PlayerSprite sprite={BASE} at={{ x: 3, y: 3 }} />);
     expect(container.querySelector('[data-part="dash-raio"]')).toBeNull();
@@ -38,6 +39,11 @@ describe("be22 — o dash parece um raio reto e mágico", () => {
     // A onda corre: cada pedaço ondula com um atraso diferente.
     expect(new Set(segments.map((segment) => segment.style.animationDelay)).size).toBe(5);
     segments.forEach((segment) => expect(segment).toHaveClass("dash-onda"));
+    // Semicírculo de 2 células em volta do boneco, com o relâmpago da folha.
+    const shield = container.querySelector('[data-part="dash-semicircle"]') as HTMLElement;
+    expect(shield).toHaveClass("dash-escudo");
+    expect(shield.style.width).toBe("calc(var(--cell) * 2)");
+    expect(shield.style.backgroundImage).toContain("/sprites/efeitos/raio-dash.png");
     // Estouro no começo do dash; nada quadrado no boneco.
     expect(container.querySelector('[data-part="dash-burst-tail"]')).toBeInTheDocument();
     expect(container.querySelector('[data-part="dash-burst-head"]')).toBeNull();
@@ -50,6 +56,10 @@ describe("be22 — o dash parece um raio reto e mágico", () => {
     expect(css).toMatch(/\.dash-faisca\s*{[^}]*animation:[^;]*300ms/);
     expect(css).toMatch(/\.dash-raio,[^{]*{[^}]*image-rendering:\s*pixelated/);
     expect(css).toMatch(/\.dash-estouro\s*{[^}]*animation:[^;]*300ms/);
+    // O semicírculo some junto com a cauda (o mesmo sumiço de 300 ms dos relâmpagos).
+    const fadeOf = (cls: string) => css.match(new RegExp(`\\.${cls}\\s*{[^}]*animation:([^;]*)`))?.[1].split(",")[1]?.trim();
+    expect(fadeOf("dash-escudo")).toBe(fadeOf("dash-arco"));
+    expect(fadeOf("dash-escudo")).toContain("300ms");
     // Ondulação contínua e corpo semitransparente.
     expect(css).toMatch(/\.dash-onda\s*{[^}]*animation:\s*dash-onda[^;]*infinite/);
     expect(css).toMatch(/@keyframes dash-corpo-fade\s*{[^}]*opacity:\s*0\.7/);
