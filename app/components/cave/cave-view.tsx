@@ -174,7 +174,9 @@ function SelfSprite({ sprite, lookAngle }: { sprite: SpriteState; lookAngle: num
   );
 }
 
-// A mira muda a cada movimento do mouse: fica separada para não redesenhar a caverna.
+// A arma na mão já aponta para a mira, então o indicador é só um ponto
+// discreto na direção do mouse. Muda a cada movimento do mouse: fica separado
+// para não redesenhar a caverna.
 function AimReticle({ angle }: { angle: number }) {
   return (
     <svg
@@ -184,9 +186,8 @@ function AimReticle({ angle }: { angle: number }) {
       viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
       style={{ width: "100%", height: "100%" }}
     >
-      <circle cx={CENTER_X + 0.5} cy={CENTER_Y + 0.5} r={1.12} fill="none" stroke="#42b9ff" strokeWidth={0.13} strokeDasharray="0.65 0.2" />
       <g transform={`translate(${CENTER_X + 0.5} ${CENTER_Y + 0.5}) rotate(${angle})`}>
-        <line x1="0.45" y1="0" x2="1.45" y2="0" stroke="#42b9ff" strokeWidth={0.16} strokeLinecap="round" />
+        <circle cx="1.9" cy="0" r={0.1} fill="#ffffff" opacity={0.55} />
       </g>
     </svg>
   );
