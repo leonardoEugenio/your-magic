@@ -17,3 +17,16 @@ export const soundProfileSchema = z
     message: "fullVolumeRange não pode passar do alcance",
     path: ["fullVolumeRange"],
   });
+
+// be29: parâmetros de um som carregado (catálogo do jogo).
+export const PITCH_MIN = 0.5;
+export const PITCH_MAX = 2;
+export const PITCH_VARIANCE_MAX = 0.2;
+
+export const soundSpecSchema = z.object({
+  files: z.array(z.string().regex(/^[a-z0-9-]+$/)).min(1),
+  rmsDb: z.number().max(0),
+  pitch: z.number().min(PITCH_MIN).max(PITCH_MAX),
+  pitchVariance: z.number().min(0).max(PITCH_VARIANCE_MAX),
+  profile: soundProfileSchema,
+});

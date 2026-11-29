@@ -122,15 +122,21 @@ describe("be24 — sons dos equipamentos", () => {
     expect(efeito.prompt).not.toMatch(/\bcave\b/i);
   });
 
-  it("@spec:AC-270 nenhum arquivo de áudio em public/ nem referência à biblioteca de sons no jogo", () => {
+  it("@spec:AC-270 só as variações aprovadas entram em public/sounds e só o catálogo monta caminho de áudio", () => {
+    const variacoes = new Set(Object.values(aprovados).flat());
     const audioPublico = arquivos(path.join(RAIZ, "public")).filter((arquivo) => /\.(wav|ogg|mp3)$/i.test(arquivo));
-    expect(audioPublico).toEqual([]);
+    for (const arquivo of audioPublico) {
+      expect(path.dirname(arquivo)).toBe(path.join(RAIZ, "public/sounds"));
+      expect(variacoes.has(path.basename(arquivo).replace(/\.\w+$/, ""))).toBe(true);
+    }
 
+    const catalogo = path.join(RAIZ, "app/lib/sound-catalog.ts");
     const codigo = arquivos(path.join(RAIZ, "app")).filter((arquivo) => /\.(ts|tsx)$/.test(arquivo));
     const referencias = codigo.filter((arquivo) => {
       const texto = fs.readFileSync(arquivo, "utf8");
-      // Uso de verdade: caminho de arquivo de áudio entre aspas ou a pasta da biblioteca (comentário citando a skill pode).
-      return /["'`][^"'`\n]*\.(wav|ogg|mp3)["'`]|gerar-audio\/(biblioteca|prontos)/i.test(texto);
+      if (/gerar-audio\/(biblioteca|prontos)/i.test(texto)) return true;
+      // Caminho de arquivo de áudio entre aspas: só o catálogo monta.
+      return arquivo !== catalogo && /["'`][^"'`\n]*\.(wav|ogg|mp3)["'`]/i.test(texto);
     });
     expect(referencias).toEqual([]);
   });

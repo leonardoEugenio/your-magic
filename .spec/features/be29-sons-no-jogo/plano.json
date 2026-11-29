@@ -1,0 +1,92 @@
+{
+  "runId": "your-magic-be29-be29-sons-no-jogo-mx2gxtxu",
+  "feature": "be29-sons-no-jogo",
+  "agent": "claude",
+  "modo": "sequencial",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-29 23:26",
+  "branchTrabalho": "spec/be29-sons-no-jogo",
+  "baseDir": ".spec/features/be29-sons-no-jogo",
+  "specDir": ".spec",
+  "repoName": "your-magic-be29",
+  "logsDir": "../onp-worktrees/your-magic-be29-be29-sons-no-jogo-logs",
+  "ondas": [],
+  "faixas": [],
+  "sequenciais": [
+    {
+      "id": "T-120",
+      "titulo": "Catálogo de sons e arquivos em public/sounds",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "public/sounds",
+        "app/lib/sound-catalog.ts",
+        "app/types/sound.ts",
+        "app/lib/sound-schema.ts",
+        "__tests__/lib/be29-catalogo-sons.test.ts",
+        "__tests__/features/be24-sons-equipamentos.test.ts",
+        ".spec/features/be24-sons-equipamentos/spec.md"
+      ],
+      "refs": [
+        "US-092",
+        "AC-295",
+        "AC-296"
+      ]
+    },
+    {
+      "id": "T-121",
+      "titulo": "Servidor: eventos de som e quem ouve",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/game/sound.ts",
+        "app/types/cave.ts",
+        "app/game/cave.ts",
+        "app/game/projectile.ts",
+        "app/game/charge.ts",
+        "app/game/area.ts",
+        "app/game/dash.ts",
+        "app/game/miner.ts",
+        "app/game/health.ts",
+        "app/services/cave-session.ts",
+        "app/services/room-socket.ts",
+        "app/lib/room-messages.ts",
+        "__tests__/game/be29-eventos-som.test.ts"
+      ],
+      "refs": [
+        "US-090",
+        "AC-290",
+        "AC-291"
+      ]
+    },
+    {
+      "id": "T-122",
+      "titulo": "Navegador: tocador com distância, lado, altura e limites",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/lib/sound-player.ts",
+        "app/lib/alarm-sound.ts",
+        "app/hooks/use-hurt-sound.ts",
+        "app/hooks/use-room.ts",
+        "app/components/cave/cave-view.tsx",
+        "__tests__/lib/be29-tocador.test.ts",
+        "__tests__/hooks/be29-som-dano.test.tsx"
+      ],
+      "refs": [
+        "US-090",
+        "US-091",
+        "US-093",
+        "AC-292",
+        "AC-293",
+        "AC-294",
+        "AC-297",
+        "AC-298"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}
