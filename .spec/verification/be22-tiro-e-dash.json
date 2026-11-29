@@ -1,7 +1,7 @@
 {
   "feature": "be22-tiro-e-dash",
-  "timestamp": "2026-11-29T15:25:01.431Z",
-  "gitRev": "5217119",
+  "timestamp": "2026-11-29T19:47:11.067Z",
+  "gitRev": "6fd2115",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
@@ -69,7 +69,7 @@
     },
     "AC-255": {
       "status": "pass",
-      "testName": "be22 — o dash parece um raio reto e mágico @spec:AC-255 raio reto do começo do dash até o boneco, na direção do dash, com 6+ faíscas em pixel art, e some em ~300 ms @spec:AC-255 raio reto do começo do dash até o boneco, na direção do dash, com 6+ faíscas em pixel art, e some em ~300 ms",
+      "testName": "be22 — o dash parece um raio reto e mágico @spec:AC-255 raio reto e imponente do começo do dash até o boneco: relâmpago por célula, 8+ faíscas e estouro nas pontas, e some em ~300 ms @spec:AC-255 raio reto e imponente do começo do dash até o boneco: relâmpago por célula, 8+ faíscas e estouro nas pontas, e some em ~300 ms",
       "method": "jest-json"
     },
     "AC-256": {

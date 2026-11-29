@@ -106,11 +106,11 @@ final.
 Como jogador, quero que o dash deixe um raio mágico reto com partículas, para
 que ele seja bonito e mostre o caminho que cortou.
 
-#### AC-255 — Raio reto com partículas pelo caminho do dash
+#### AC-255 — Raio reto, imponente, com relâmpagos e faíscas pelo caminho do dash
 
 - **Dado** a folha `public/sprites/efeitos/raio-dash.png` + `.json`, gerada pela skill pixel-art, e um boneco que começou um dash
 - **Quando** a tela recebe o dash novo (o contador de dashes muda, com o ponto de partida e a direção na view)
-- **Então** aparece um raio reto do ponto de partida até onde o boneco está, na direção do dash (inclusive na diagonal), com pelo menos 6 partículas em pixel art espalhadas ao longo dele, e tudo some em cerca de 300 ms
+- **Então** aparece um raio reto de 1 célula de altura do ponto de partida até onde o boneco está, na direção do dash (inclusive na diagonal), com um relâmpago em zigue-zague em cada célula do caminho, pelo menos 8 faíscas e um estouro em cada ponta (no boneco e no começo do dash), tudo em pixel art, e tudo some em cerca de 300 ms
 
 ### US-078 — O próprio tiro não some na sombra
 
@@ -172,6 +172,7 @@ levo dano, para perceber na hora que fui atingido.
 | ASM-147 | O som de acerto é só para quem atirou, só para projéteis, feito com Web Audio como os sons de aviso (sem arquivo de áudio). | aberta | — |
 | ASM-148 | O tremor e os cantos vermelhos valem para qualquer perda de vida (tiro, dash, C4, mina), inclusive o golpe que mata, e duram ~400 ms, o mesmo tremor da explosão. | aberta | — |
 | ASM-149 | A arte do tiro e do dash é PNG em pixel art desenhado na camada HTML que já existe (imagem pixelada), não no PixiJS. | aberta | — |
+| ASM-151 | "Mais imponente" (pedido depois dos prints) = raio de 1 célula de altura com halo, um relâmpago por célula do caminho, faíscas maiores e um estouro nas duas pontas, tudo em 300 ms. | aberta | — |
 | ASM-150 | "Efeito visual" do dash é um campo da arma (`dashEffect`), por enquanto com um só valor (`raio`). | aberta | — |
 
 ## Perguntas em aberto

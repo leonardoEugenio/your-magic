@@ -7,11 +7,13 @@ import type { SpriteState } from "@/app/types/cave";
 const BASE: SpriteState = { username: "robin", team: "vermelho", facing: "right", weapon: "Espada", weaponType: "corpo_a_corpo", steps: 0, punches: 0, forges: 0, health: 100, dashes: 0 };
 
 describe("be22 — o dash parece um raio reto e mágico", () => {
-  it("@spec:AC-255 raio reto do começo do dash até o boneco, na direção do dash, com 6+ faíscas em pixel art, e some em ~300 ms", () => {
+  it("@spec:AC-255 raio reto e imponente do começo do dash até o boneco: relâmpago por célula, 8+ faíscas e estouro nas pontas, e some em ~300 ms", () => {
     jest.useFakeTimers();
     expect(readFileSync("public/sprites/efeitos/raio-dash.png").subarray(1, 4).toString()).toBe("PNG");
     expect(sheet.animations.raio.length).toBeGreaterThanOrEqual(2);
     expect(sheet.animations.faisca.length).toBeGreaterThanOrEqual(2);
+    expect(sheet.animations.arco.length).toBeGreaterThanOrEqual(2);
+    expect(sheet.animations.estouro.length).toBeGreaterThanOrEqual(2);
 
     const { container, rerender } = render(<PlayerSprite sprite={BASE} at={{ x: 3, y: 3 }} />);
     expect(container.querySelector('[data-part="dash-raio"]')).toBeNull();
@@ -25,13 +27,22 @@ describe("be22 — o dash parece um raio reto e mágico", () => {
     expect(raio.style.transform).toContain("rotate(225deg)");
     const beam = container.querySelector('[data-part="dash-raio-beam"]') as HTMLElement;
     expect(beam.style.backgroundImage).toContain("/sprites/efeitos/raio-dash.png");
+    // 1 célula de altura.
+    expect(raio.style.height).toBe("calc(var(--cell) * 1)");
+    // Um relâmpago por célula do caminho (≈ 4,24 células → 5).
+    expect(container.querySelectorAll('[data-part="dash-arc"]')).toHaveLength(5);
+    // Estouro no boneco e no começo do dash.
+    expect(container.querySelector('[data-part="dash-burst-head"]')).toBeInTheDocument();
+    expect(container.querySelector('[data-part="dash-burst-tail"]')).toBeInTheDocument();
     const particles = container.querySelectorAll('[data-part="dash-particle"]');
-    expect(particles.length).toBeGreaterThanOrEqual(6);
+    expect(particles.length).toBeGreaterThanOrEqual(8);
     expect((particles[0] as HTMLElement).style.backgroundImage).toContain("/sprites/efeitos/raio-dash.png");
 
     const css = readFileSync("app/globals.css", "utf8");
-    expect(css).toMatch(/\.dash-raio\s*{[^}]*image-rendering:\s*pixelated[^}]*animation:[^;]*300ms/);
+    expect(css).toMatch(/\.dash-raio\s*{[^}]*animation:[^;]*300ms/);
     expect(css).toMatch(/\.dash-faisca\s*{[^}]*animation:[^;]*300ms/);
+    expect(css).toMatch(/\.dash-raio,[^{]*{[^}]*image-rendering:\s*pixelated/);
+    expect(css).toMatch(/\.dash-estouro\s*{[^}]*animation:[^;]*300ms/);
 
     act(() => {
       jest.advanceTimersByTime(300);

@@ -96,8 +96,9 @@ body {
   100% { transform: scale(1, 1); filter: drop-shadow(0 0 0 #38bdf8); }
 }
 
-/* Dash (be22): raio reto em pixel art (folha efeitos/raio-dash) que afina e some
-   em 300 ms, com faíscas que brilham, sobem um pouco e se apagam. */
+/* Dash (be22): raio reto, mágico e imponente em pixel art (folha efeitos/raio-dash):
+   o corpo do raio afina e some em 300 ms; um relâmpago por célula pisca em zigue-zague;
+   faíscas brilham e sobem; um estouro cresce em cada ponta. */
 @keyframes dash-frames {
   from { background-position: 0 var(--frame-y); }
   to { background-position: var(--frame-to) var(--frame-y); }
@@ -108,19 +109,26 @@ body {
 }
 @keyframes dash-faisca-float {
   0% { opacity: 1; transform: translate(-50%, -50%); }
-  100% { opacity: 0; transform: translate(-50%, calc(-50% - var(--cell) * 0.3)); }
+  100% { opacity: 0; transform: translate(-50%, calc(-50% - var(--cell) * 0.4)); }
 }
-.dash-raio {
+@keyframes dash-estouro-grow {
+  0% { transform: translate(-50%, -50%) scale(0.6); }
+  100% { transform: translate(-50%, -50%) scale(1.4); }
+}
+.dash-raio,
+.dash-arco,
+.dash-faisca,
+.dash-estouro {
   image-rendering: pixelated;
   background-repeat: no-repeat;
-  animation: dash-frames 300ms steps(3) forwards, dash-raio-fade 300ms linear forwards;
 }
+.dash-raio { animation: dash-frames 300ms steps(3) forwards, dash-raio-fade 300ms linear forwards; }
+.dash-arco { animation: dash-frames 150ms steps(4) 2 forwards, dash-raio-fade 300ms linear forwards; }
 .dash-faisca {
-  image-rendering: pixelated;
-  background-repeat: no-repeat;
   opacity: 0;
   animation: dash-frames 300ms steps(4) forwards, dash-faisca-float 300ms ease-out forwards;
 }
+.dash-estouro { animation: dash-frames 300ms steps(4) forwards, dash-estouro-grow 300ms ease-out forwards; }
 
 /* Bloco quebrando (be04, be21): a célula treme, pisca, solta poeira e os
    pedaços (da cor do material) voam para fora, giram e caem. ~450 ms.
