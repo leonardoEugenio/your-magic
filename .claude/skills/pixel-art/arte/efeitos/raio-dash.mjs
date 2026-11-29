@@ -3,6 +3,9 @@
 //  Folha de 4 colunas, quadros de 16 x 16, uma linha por peça (o jogo anda de 17 em 17 px):
 //  - raio-0..2: o corpo do raio, IGUAL em toda a largura (o jogo estica do começo do dash
 //    até o boneco). Halo grosso, brilho e miolo branco; afina e esfria a cada quadro.
+//  - ponta-0..2: a ponta do raio, que nasce fina do boneco (x 0) e engrossa até a altura
+//    do raio (x 15), arredondada; os mesmos tons e quadros de raio-0..2. O jogo a espelha na
+//    outra ponta.
 //  - arco-0..3: um pedaço de relâmpago em zigue-zague de 1 célula, que NÃO estica: o jogo
 //    põe um por célula do caminho. Entra e sai no meio da altura, então os pedaços emendam.
 //  - faisca-0..3: estrela de 4 pontas grande que brilha, gira e se apaga.
@@ -26,6 +29,22 @@ const RAIO = [
 function raio(q) {
   const t = new Tela(S, S);
   RAIO[q].forEach((c, y) => { if (c) t.r(0, y, S, 1, c); });
+  return t;
+}
+
+// Ponta: cada linha do raio começa mais para a direita quanto mais longe do meio,
+// numa curva (ponta arredondada que afina até 2 pixels no x 0).
+function ponta(q) {
+  const t = new Tela(S, S);
+  const linhas = RAIO[q].map((c, y) => (c ? y : null)).filter((y) => y !== null);
+  const meio = 7.5;
+  const meiaAltura = Math.max(...linhas.map((y) => Math.abs(y + 0.5 - meio - 0.5))) || 1;
+  RAIO[q].forEach((c, y) => {
+    if (!c) return;
+    const d = Math.abs(y + 0.5 - (meio + 0.5)) / meiaAltura;
+    const inicio = Math.round((S - 1) * d ** 1.1);
+    t.r(inicio, y, S - inicio, 1, c);
+  });
   return t;
 }
 
@@ -101,11 +120,14 @@ export default function () {
   const quadros = {};
   for (let q = 0; q < 3; q++) quadros[`raio-${q}`] = raio(q);
   quadros['raio-vazio'] = new Tela(S, S);        // completa a linha: a folha fica em grade de 4
+  for (let q = 0; q < 3; q++) quadros[`ponta-${q}`] = ponta(q);
+  quadros['ponta-vazio'] = new Tela(S, S);
   for (let q = 0; q < 4; q++) quadros[`arco-${q}`] = arco(q);
   for (let q = 0; q < 4; q++) quadros[`faisca-${q}`] = faisca(q);
   for (let q = 0; q < 4; q++) quadros[`estouro-${q}`] = estouro(q);
   const animacoes = {
     raio: ['raio-0', 'raio-1', 'raio-2'],
+    ponta: ['ponta-0', 'ponta-1', 'ponta-2'],
     arco: ['arco-0', 'arco-1', 'arco-2', 'arco-3'],
     faisca: ['faisca-0', 'faisca-1', 'faisca-2', 'faisca-3'],
     estouro: ['estouro-0', 'estouro-1', 'estouro-2', 'estouro-3'],

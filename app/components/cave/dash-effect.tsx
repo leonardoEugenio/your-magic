@@ -1,11 +1,13 @@
 import type { CSSProperties } from "react";
 import sheet from "@/public/sprites/efeitos/raio-dash.json";
 
-// Dash (be22): um raio reto, mágico e imponente do ponto onde o dash começou até
-// o boneco, em pixel art (folha efeitos/raio-dash, skill pixel-art). Camadas:
-// o corpo do raio (esticado), um relâmpago em zigue-zague por célula do caminho,
-// faíscas espalhadas e um estouro em cada ponta. Fica dentro da caixa do boneco
-// e aponta para trás (`angle` + 180°).
+// Dash (be22): um raio mágico e imponente do ponto onde o dash começou até o
+// boneco, em pixel art (folha efeitos/raio-dash, skill pixel-art). O raio é
+// montado em pedaços de 1 célula que ondulam um atrás do outro (a onda corre
+// pelo raio): o primeiro é a ponta afilada que nasce do boneco, o último a
+// ponta espelhada, e cada pedaço tem o corpo semitransparente com um relâmpago
+// em zigue-zague por cima. Faíscas espalhadas e um estouro no começo do dash.
+// Fica dentro da caixa do boneco e aponta para trás (`angle` + 180°).
 export const RAIO_MS = 300;
 
 const SHEET_URL = "/sprites/efeitos/raio-dash.png";
@@ -15,8 +17,9 @@ const { w: SHEET_W, h: SHEET_H } = sheet.meta.size;
 const FRAME_STEP = sheet.frames["raio-1"].frame.x - sheet.frames["raio-0"].frame.x;
 const BEAM_CELLS_HIGH = 1;
 const SPARK_CELLS = 0.6;
-const HEAD_BURST_CELLS = 1.3;
 const TAIL_BURST_CELLS = 1.2;
+// Atraso da onda entre um pedaço e o seguinte.
+const WAVE_STEP_MS = 40;
 
 type Piece = keyof typeof sheet.animations;
 
@@ -41,11 +44,20 @@ export function sparkCount(length: number): number {
   return Math.max(8, Math.round(length * 4));
 }
 
-// Um relâmpago por célula do caminho (pelo menos 1).
+// Um pedaço do raio (e um relâmpago) por célula do caminho (pelo menos 1).
 export const arcCount = (length: number) => Math.max(1, Math.ceil(length));
+
+// Corpo do pedaço `index` de `count`: a ponta no boneco (0), a ponta espelhada
+// no fim e o corpo no meio. Com um pedaço só, ele é a ponta do boneco.
+function pieceOf(index: number, count: number): { piece: Piece; mirrored: boolean } {
+  if (index === 0) return { piece: "ponta", mirrored: false };
+  if (index === count - 1) return { piece: "ponta", mirrored: true };
+  return { piece: "raio", mirrored: false };
+}
 
 export function DashEffect({ angle, length }: { angle: number; length: number }) {
   const beamLength = Math.max(1, length);
+  // Um pedaço por célula: o último fica com o que sobra do comprimento.
   const container = {
     width: cells(beamLength),
     height: cells(BEAM_CELLS_HIGH),
@@ -57,16 +69,27 @@ export function DashEffect({ angle, length }: { angle: number; length: number })
 
   return (
     <span data-part="dash-raio" data-length={beamLength} aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2" style={container}>
-      <span data-part="dash-raio-beam" className="dash-raio absolute inset-0" style={art("raio", beamLength, BEAM_CELLS_HIGH)} />
-      {Array.from({ length: arcs }, (_, i) => (
-        <span
-          key={`arco-${i}`}
-          data-part="dash-arc"
-          className="dash-arco absolute top-0"
-          // Cada célula começa num quadro diferente do relâmpago: o zigue-zague não se repete.
-          style={{ ...art("arco", 1, BEAM_CELLS_HIGH), left: cells(i), width: cells(1), height: cells(BEAM_CELLS_HIGH), animationDelay: `${-(i % 4) * 37}ms, 0ms` }}
-        />
-      ))}
+      {Array.from({ length: arcs }, (_, i) => {
+        const width = Math.min(1, beamLength - i);
+        const { piece, mirrored } = pieceOf(i, arcs);
+        return (
+          <span
+            key={`pedaco-${i}`}
+            data-part="dash-segment"
+            data-piece={mirrored ? "ponta-fim" : piece}
+            className="dash-onda absolute top-0"
+            style={{ left: cells(i), width: cells(width), height: cells(BEAM_CELLS_HIGH), animationDelay: `${-i * WAVE_STEP_MS}ms` }}
+          >
+            <span
+              data-part="dash-raio-beam"
+              className="dash-raio absolute inset-0"
+              style={{ ...art(piece, width, BEAM_CELLS_HIGH), transform: mirrored ? "scaleX(-1)" : undefined }}
+            />
+            {/* Cada pedaço começa num quadro diferente do relâmpago: o zigue-zague não se repete. */}
+            <span data-part="dash-arc" className="dash-arco absolute inset-0" style={{ ...art("arco", width, BEAM_CELLS_HIGH), animationDelay: `${-(i % 4) * 37}ms, 0ms` }} />
+          </span>
+        );
+      })}
       {Array.from({ length: sparks }, (_, i) => (
         <span
           key={`faisca-${i}`}
@@ -82,13 +105,12 @@ export function DashEffect({ angle, length }: { angle: number; length: number })
           }}
         />
       ))}
-      <Burst part="dash-burst-head" left="0%" size={HEAD_BURST_CELLS} />
       <Burst part="dash-burst-tail" left="100%" size={TAIL_BURST_CELLS} />
     </span>
   );
 }
 
-// Estouro centrado num ponto do raio: na ponta (o boneco) e no começo do dash.
+// Estouro centrado num ponto do raio (no começo do dash).
 function Burst({ part, left, size }: { part: string; left: string; size: number }) {
   return (
     <span

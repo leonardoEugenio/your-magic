@@ -107,6 +107,16 @@ body {
   0%, 60% { opacity: 1; }
   100% { opacity: 0; }
 }
+/* Corpo semitransparente: deixa o chão aparecer por baixo. */
+@keyframes dash-corpo-fade {
+  0%, 60% { opacity: 0.7; }
+  100% { opacity: 0; }
+}
+/* Ondulação: cada pedaço sobe e desce; o atraso por pedaço faz a onda correr. */
+@keyframes dash-onda {
+  0%, 100% { transform: translateY(-9%); }
+  50% { transform: translateY(9%); }
+}
 @keyframes dash-faisca-float {
   0% { opacity: 1; transform: translate(-50%, -50%); }
   100% { opacity: 0; transform: translate(-50%, calc(-50% - var(--cell) * 0.4)); }
@@ -122,7 +132,8 @@ body {
   image-rendering: pixelated;
   background-repeat: no-repeat;
 }
-.dash-raio { animation: dash-frames 300ms steps(3) forwards, dash-raio-fade 300ms linear forwards; }
+.dash-onda { animation: dash-onda 160ms ease-in-out infinite; }
+.dash-raio { animation: dash-frames 300ms steps(3) forwards, dash-corpo-fade 300ms linear forwards; }
 .dash-arco { animation: dash-frames 150ms steps(4) 2 forwards, dash-raio-fade 300ms linear forwards; }
 .dash-faisca {
   opacity: 0;
