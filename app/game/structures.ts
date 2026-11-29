@@ -2,6 +2,7 @@ import { BODY_HALF } from "@/app/game/body";
 import { cheatOn } from "@/app/game/cheats";
 import { gainMatter } from "@/app/game/forge";
 import { cellAt } from "@/app/game/grid";
+import { isOpenGround } from "@/app/game/blocks";
 import type { Cave, CavePlayer, CellChar } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import { BASE_BUILD_RADIUS, BUILD_REACH, passes, STRUCTURES, type BuildableType, type VisibleStructure } from "@/app/types/structure";
@@ -37,7 +38,7 @@ export function sightBlockers(cave: Cave): string {
 export function blocksBody(cave: Cave, x: number, y: number, team: Team): boolean {
   const structure = structureAt(cave, x, y);
   if (structure) return !passes(structure.type, structure.team, team);
-  return cellAt(cave.map, x, y) !== ".";
+  return !isOpenGround(cellAt(cave.map, x, y));
 }
 
 // Um golpe de `attacker` nesta célula machuca a construção (só inimigo).

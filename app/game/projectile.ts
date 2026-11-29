@@ -1,4 +1,4 @@
-import { isBreakable } from "@/app/game/blocks";
+import { isBreakable, isOpenGround } from "@/app/game/blocks";
 import { cheatOn } from "@/app/game/cheats";
 import { breakArea } from "@/app/game/area";
 import { terrainAt } from "@/app/game/structures";
@@ -41,7 +41,7 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
     if (!projectile.fromRoof) breakArea(cave, owner, cellPosition, projectile.direction, projectile.weapon, true);
     return false;
   }
-  if (cell !== ".") {
+  if (!isOpenGround(cell)) {
     if (!projectile.fromRoof) breakArea(cave, owner, projectile.position, projectile.direction, projectile.weapon, false);
     return false;
   }

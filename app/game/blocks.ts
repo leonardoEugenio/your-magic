@@ -10,9 +10,15 @@ export function isBreakable(cell: CellChar | null | undefined): boolean {
   return cell === "#" || cell === "D" || cell === "i" || cell === "m";
 }
 
-// Tudo que não é caminho nem bandeira tapa a visão.
+// Chão livre para andar, atirar e golpear: o caminho e a sucata do ferro-velho
+// ("S"), que é só enfeite e não tem colisão.
+export function isOpenGround(cell: CellChar | null | undefined): boolean {
+  return cell === "." || cell === "S";
+}
+
+// Tudo que não é caminho, enfeite nem bandeira tapa a visão.
 export function blocksSight(cell: CellChar): boolean {
-  return cell !== "." && cell !== "r" && cell !== "b";
+  return !isOpenGround(cell) && cell !== "r" && cell !== "b";
 }
 
 // As ZONE_COLUMNS colunas de cada lado são base; o meio é terra de ninguém.

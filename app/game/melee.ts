@@ -1,6 +1,6 @@
 import { breakArea, damageWalls } from "@/app/game/area";
 import { slide, snapStep } from "@/app/game/slide";
-import { isBreakable } from "@/app/game/blocks";
+import { isBreakable, isOpenGround } from "@/app/game/blocks";
 import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
 import { angleForDirection, directionForAngle } from "@/app/game/grid";
 import { terrainAt } from "@/app/game/structures";
@@ -99,7 +99,7 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
     if (visited.has(key)) continue;
     visited.add(key);
     const cell = terrainAt(cave, position.x, position.y);
-    if (cell === ".") {
+    if (isOpenGround(cell)) {
       // Inimigo no caminho do golpe leva o dano e segura o golpe (ASM-100).
       const enemy = enemyAt(cave, player, position);
       if (enemy) {

@@ -1,5 +1,6 @@
 import { MOVE_STEP_MS, stepBody, TURBO_SPEED, type Solid } from "@/app/game/body";
-import type { PlayerView } from "@/app/types/cave";
+import { isOpenGround } from "@/app/game/blocks";
+import type { CellChar, PlayerView } from "@/app/types/cave";
 import { passes } from "@/app/types/structure";
 
 // Previsão do próprio boneco (be15): ele anda na hora no navegador, com a
@@ -49,7 +50,7 @@ export function viewSolid(view: PlayerView): Solid {
     const structure = built.get(`${x},${y}`);
     // Portão do próprio time deixa passar; o resto das construções bloqueia.
     if (structure) return !passes(structure.type, structure.team, view.team);
-    return view.rows[y - view.origin.y]?.[x - view.origin.x] !== ".";
+    return !isOpenGround(view.rows[y - view.origin.y]?.[x - view.origin.x] as CellChar | undefined);
   };
 }
 
