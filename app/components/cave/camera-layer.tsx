@@ -5,7 +5,7 @@ import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { WallDebris } from "@/app/components/cave/wall-debris";
 import type { BreakingCell } from "@/app/hooks/use-cave-motion";
-import type { CellChar, PlayerView, VisiblePlayer } from "@/app/types/cave";
+import type { CellChar, PlayerView, Position, VisiblePlayer } from "@/app/types/cave";
 
 const cells = (n: number) => `calc(var(--cell) * ${n})`;
 
@@ -33,8 +33,10 @@ export function CameraLayer({ layerRef, view, username, breaking, children }: Pr
         // Chave pelo ponto do mapa: andar não recria o elemento nem recomeça a animação (be25).
         <Debris key={`debris-${origin.x + cell.x}-${origin.y + cell.y}`} x={origin.x + cell.x} y={origin.y + cell.y} char={cell.char} />
       ))}
-      {(view.charges ?? []).map((charge) => (
-        <div key={`c4-${charge.x},${charge.y}`} data-at={`${origin.x + charge.x},${origin.y + charge.y}`} className="absolute" style={cellPlacement(origin.x + charge.x, origin.y + charge.y)}>
+      {chargeCells(view).map(({ x, y }) => (
+        // Chave pela célula do mapa, uma por célula (be31): com chave repetida o
+        // React perdia um C4 empilhado e o desenho ficava piscando para sempre.
+        <div key={`c4-${x},${y}`} data-at={`${x},${y}`} className="absolute" style={cellPlacement(x, y)}>
           <C4Sprite />
         </div>
       ))}
@@ -53,6 +55,16 @@ export function CameraLayer({ layerRef, view, username, breaking, children }: Pr
       {children}
     </div>
   );
+}
+
+// Células do mapa com C4 à vista, sem repetir (vários C4 na mesma célula = um desenho).
+function chargeCells({ origin, charges = [] }: PlayerView): Position[] {
+  const cells = new Map<string, Position>();
+  for (const charge of charges) {
+    const cell = { x: origin.x + charge.x, y: origin.y + charge.y };
+    cells.set(`${cell.x},${cell.y}`, cell);
+  }
+  return [...cells.values()];
 }
 
 function Debris({ x, y, char }: { x: number; y: number; char: CellChar }) {
