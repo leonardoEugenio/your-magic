@@ -1,0 +1,17 @@
+{
+  "categoria": "disparos-projeteis",
+  "efeito": "tiro-pistola",
+  "variacao": 4,
+  "prompt": "fantasy flintlock pistol shot, single punchy crack, close mic, dry, no reverb, video game gunshot sound effect",
+  "seed": 1004,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "6dce2173-a1e9-4d5e-96af-758ca14bfebe",
+  "duracao_s": 0.317,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "3aef53e603f58c49c41bd6ff2bab3d5e2ea456bffbf1a3e3331d2152ce857c1d",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/6dce2173-a1e9-4d5e-96af-758ca14bfebe.wav",
+  "copiado_em": "2026-11-29T21:20:20.557Z"
+}

@@ -31,7 +31,10 @@ const modelo = lista(await json("/api/models"), "models").find((m) => m.id === M
 if (!modelo || !["installed", "loaded"].includes(modelo.status)) throw new Error(`modelo ${MODELO} não está instalado`);
 if (!["yes", "conditional"].includes(modelo.license.commercial)) throw new Error(`modelo ${MODELO} não permite uso comercial`);
 
-const existentes = lista(await json("/api/sounds?limit=1000"), "sounds");
+// O Mirli aceita no máximo 500 por página; erro aqui não pode virar "lista vazia" (geraria tudo de novo).
+const respostaSons = await json("/api/sounds?limit=500");
+if (respostaSons.detail) throw new Error(`Mirli recusou a lista de sons: ${respostaSons.detail}`);
+const existentes = lista(respostaSons, "sounds");
 const caminho = (id) => path.join(os.homedir(), ".mirli/sounds", `${id}.wav`);
 
 const lote = [];

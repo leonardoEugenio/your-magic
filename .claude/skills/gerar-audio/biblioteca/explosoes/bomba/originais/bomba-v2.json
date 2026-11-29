@@ -1,0 +1,17 @@
+{
+  "categoria": "explosoes",
+  "efeito": "bomba",
+  "variacao": 2,
+  "prompt": "small bomb explosion, punchy boom with low rumble and falling pebbles, close mic, dry, no reverb, video game sound effect",
+  "seed": 1002,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "4765908b-f635-4bad-9bd3-cf2f7863f3b0",
+  "duracao_s": 1.199,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "315974738dbcb9de52e525141ac096b072c98a7dcdc4151b30c78785a963db40",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/4765908b-f635-4bad-9bd3-cf2f7863f3b0.wav",
+  "copiado_em": "2026-11-29T21:49:22.690Z"
+}

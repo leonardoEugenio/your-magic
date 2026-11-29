@@ -84,6 +84,7 @@ O resumo do Mirli não é parecer jurídico: avise isso uma vez ao apresentar a 
    - `seed` = `1000 * <posição do efeito na categoria> + N` (N = 1 a 5), para não repetir seed entre efeitos
    - `tags`: `["your-magic", "<categoria>", "<efeito>"]` (deixa achar no app do Mirli)
    - **Elétrico sutil sem chiado**: "static", "fizz" e "crackle" viram ruído; "faint soft electric hum underneath" dá um tom limpo por baixo.
+   - **Som que repete muito tem que ser agradável**: bloco quebrando é um "tok" seco e curto ("satisfying short dry knock... single clean tok clack, pleasant"), não escombros ("shattering", "rubble" e "crumbling" soam ruins de ouvir mil vezes).
    - **Uma ação por efeito.** Prompt que narra uma sequência ("bow releasing an arrow, arrow flying") sai com o fim junto
      (a flecha vinha com o impacto e foi recusada). Separe em efeitos: `flecha-voo` (só o voo) e `flecha-acerta` (só o impacto).
    - Sem `negative_prompt`: o Stable Audio 3.0 SFX não aceita (`supports.negative_prompt: false`). Ponha "no music, no voice" no próprio prompt se precisar.
