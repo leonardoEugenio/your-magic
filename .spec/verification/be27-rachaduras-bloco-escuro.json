@@ -1,0 +1,32 @@
+{
+  "feature": "be27-rachaduras-bloco-escuro",
+  "timestamp": "2026-11-29T23:10:00.044Z",
+  "gitRev": "39d3a4a",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 554,
+  "results": {
+    "AC-279": {
+      "status": "pass",
+      "testName": "be27 — rachaduras do bloco escuro @spec:AC-279 o jogador recebe o estágio da rachadura do bloco escuro a cada golpe @spec:AC-279 o jogador recebe o estágio da rachadura do bloco escuro a cada golpe",
+      "method": "jest-json"
+    },
+    "AC-280": {
+      "status": "pass",
+      "testName": "be27 — rachaduras do bloco escuro @spec:AC-280 a folha tem quatro rachaduras do bloco escuro, cada uma contendo a anterior e maior @spec:AC-280 a folha tem quatro rachaduras do bloco escuro, cada uma contendo a anterior e maior",
+      "method": "jest-json"
+    },
+    "AC-281": {
+      "status": "pass",
+      "testName": "be27 — rachaduras do bloco escuro pintura com os sprites @spec:AC-281 o bloco escuro rachado ganha o quadro do seu estágio; a parede roxa segue com a rachadura única @spec:AC-281 o bloco escuro rachado ganha o quadro do seu estágio; a parede roxa segue com a rachadura única",
+      "method": "jest-json"
+    },
+    "AC-282": {
+      "status": "pass",
+      "testName": "be27 — rachaduras do bloco escuro @spec:AC-282 mudar o estágio da rachadura repinta a célula @spec:AC-282 mudar o estágio da rachadura repinta a célula",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

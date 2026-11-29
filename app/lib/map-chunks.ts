@@ -23,9 +23,9 @@ export type ChunkSurface = { ctx: PaintTarget & Pick<CanvasRenderingContext2D, "
 // Assinatura do que a célula mostra: mudou, repinta.
 function signature(props: TileArtProps | null): string {
   if (!props) return "";
-  const { kind, yard, bare, front, rim, shadow, cracked, flag, mat, structure: s } = props;
+  const { kind, yard, bare, front, rim, shadow, cracked, crackStage, flag, mat, structure: s } = props;
   const built = (s ? `|${s.type}${s.team}${s.damaged ? "d" : ""}` : "") + (mat ? `|tapete${mat}` : "");
-  return `${kind}${yard ? "y" : ""}${bare ? "b" : ""}${front ? "f" : ""}${rim ? "r" : ""}${shadow ? "s" : ""}${cracked ? "c" : ""}${flag ?? ""}${built}`;
+  return `${kind}${yard ? "y" : ""}${bare ? "b" : ""}${front ? "f" : ""}${rim ? "r" : ""}${shadow ? "s" : ""}${cracked ? `c${crackStage ?? ""}` : ""}${flag ?? ""}${built}`;
 }
 
 export const chunkKey = (cx: number, cy: number) => `${cx},${cy}`;
@@ -96,7 +96,7 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
     // confere também toda a memória (ao montar a tela no meio da partida).
     sync(view: PlayerView, explored: Explored, everything = false): Set<string> {
       const { known } = knowledge(view, explored);
-      const cracked = new Set(view.cracks.map((crack) => `${view.origin.x + crack.x},${view.origin.y + crack.y}`));
+      const cracked = new Map(view.cracks.map((crack) => [`${view.origin.x + crack.x},${view.origin.y + crack.y}`, crack.stage]));
       rememberStructures(view);
       rememberMats(view);
       const cells: [number, number][] = [];
@@ -127,7 +127,7 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
         }
       }
       return paintCells(cells, (x, y) => {
-        const props = tilePropsAt(known, x, y, cracked.has(`${x},${y}`));
+        const props = tilePropsAt(known, x, y, cracked.get(`${x},${y}`));
         const structure = structures.get(`${x},${y}`);
         const mat = mats.get(`${x},${y}`);
         const inside = yard !== null && inYard(yard, x, y);

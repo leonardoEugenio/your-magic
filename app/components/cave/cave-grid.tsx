@@ -15,14 +15,14 @@ type GridProps = { view: PlayerView; explored: Explored; breaking: readonly Brea
 export const CaveGrid = memo(function CaveGrid({ view, explored, breaking }: GridProps) {
   const { known, visibility } = knowledge(view, explored);
   const { origin } = view;
-  const cracked = new Set(view.cracks.map((crack) => `${crack.x}-${crack.y}`));
+  const cracked = new Map(view.cracks.map((crack) => [`${crack.x}-${crack.y}`, crack.stage]));
   const charges = new Set((view.charges ?? []).map((charge) => `${charge.x}-${charge.y}`));
   const breakingSet = new Set(breaking.map(breakingKey));
 
   function cellData(char: string, x: number, y: number) {
     const at = { x: origin.x + x, y: origin.y + y };
     const state = visibility(at.x, at.y);
-    const tile = state === "desconhecido" ? null : tilePropsAt(known, at.x, at.y, cracked.has(`${x}-${y}`));
+    const tile = state === "desconhecido" ? null : tilePropsAt(known, at.x, at.y, cracked.get(`${x}-${y}`));
     return {
       "data-cell": char,
       "data-x": x,
@@ -34,6 +34,7 @@ export const CaveGrid = memo(function CaveGrid({ view, explored, breaking }: Gri
       "data-light": state === "visivel" ? lightLevel(x - CENTER_X, y - CENTER_Y, true).toFixed(2) : undefined,
       "data-tile": tile?.kind,
       "data-cracked": tile?.cracked ? "true" : undefined,
+      "data-crack-stage": tile?.crackStage,
       "data-flag": tile?.flag,
       "data-charge": charges.has(`${x}-${y}`) ? "true" : undefined,
       "data-breaking": breakingSet.has(`${x}-${y}`) ? "true" : undefined,

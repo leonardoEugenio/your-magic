@@ -35,6 +35,15 @@ export function wallHealthAt(map: Pick<CaveMap, "width" | "cells">, x: number, y
   return zoneAt(map, x) === "meio" ? DARK_WALL_HEALTH : WALL_HEALTH;
 }
 
+// Estágios de rachadura que o jogador vê num bloco danificado (be27).
+export const CRACK_STAGES = 4;
+
+// Estágio da rachadura: quartos da vida perdida, arredondado para cima (1 a 4).
+// O bloco escuro (5 de vida) passa pelos quatro; a parede roxa (2) salta para o 2.
+export function crackStage(damage: number, health: number): number {
+  return Math.min(CRACK_STAGES, Math.max(1, Math.ceil((damage / health) * CRACK_STAGES)));
+}
+
 // O que o jogador recebe de cada célula: a mina se disfarça de bloco escuro.
 export function viewChar(cell: CellChar): CellChar {
   return cell === "m" ? "D" : cell;

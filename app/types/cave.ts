@@ -37,6 +37,9 @@ export type Direction = (typeof DIRECTIONS)[number];
 
 export type Position = { x: number; y: number };
 
+// Bloco rachado à vista: posição na view e estágio da rachadura (1 a 4).
+export type VisibleCrack = Position & { stage: number };
+
 // O soco: dano 1, alcance 1, intervalo 100 ms, de graça. Toda arma criada parte dele.
 export const STARTING_PUNCH: Weapon = { ...(punchValues() as Omit<Weapon, "price">), price: 0 };
 
@@ -300,8 +303,9 @@ export type PlayerView = {
   arrowAngle: number;
   aimAngle?: number;
   projectiles: VisibleProjectile[];
-  // Paredes visíveis que já levaram golpe e seguem de pé, em coordenadas da view.
-  cracks: Position[];
+  // Paredes visíveis que já levaram golpe e seguem de pé, em coordenadas da view,
+  // com o estágio da rachadura (1 a 4, be27).
+  cracks: VisibleCrack[];
   // Construções à vista (coordenadas da view) e a área onde o time pode construir.
   structures?: VisibleStructure[];
   base?: { x: number; y: number; radius: number };
