@@ -77,11 +77,6 @@ export function yardBounds(house: House): { x0: number; x1: number; y0: number; 
   };
 }
 
-export function inYardOf(house: House, x: number, y: number): boolean {
-  const { x0, x1, y0, y1 } = yardBounds(house);
-  return x >= x0 && x <= x1 && y >= y0 && y <= y1;
-}
-
 // Limpa o quintal e fecha uma moldura de YARD_WALL células de parede em volta
 // dele: nenhum bolsão da caverna encosta no quintal; para sair, só minerando.
 function clearYard(cave: Cave, house: House) {
