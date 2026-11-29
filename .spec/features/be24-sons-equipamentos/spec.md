@@ -45,7 +45,7 @@ originais, para escolher qual entra no jogo antes de qualquer integração.
 
 - **Dado** os metadados de cada variação
 - **Quando** se confere o áudio que foi copiado do Mirli
-- **Então** é WAV a 44,1 kHz, com duração maior que 0,1 s e no máximo a duração do catálogo mais 0,5 s, e o hash SHA-256 registrado bate com o arquivo (quando o WAV está no disco)
+- **Então** é WAV a 44,1 kHz e o hash SHA-256 registrado bate com o arquivo (quando o WAV está no disco); e cada variação **aprovada** (`biblioteca/aprovados.json`) dura mais de 0,04 s e no máximo a duração do catálogo mais 0,5 s
 
 #### AC-269 — A licença do modelo fica registrada e permite uso comercial
 
@@ -105,7 +105,10 @@ para saber de onde vem a ação sem ouvir o mapa inteiro.
 | ASM-171 | O dash leva um elétrico bem sutil, sem estalo de raio e sem chiado (pedido do usuário em 2026-11-29). 1ª tentativa ("electric static fizz") recusada por chiar demais; 2ª: "very faint soft electric hum underneath". As recusadas ficam em `biblioteca/_recusados/dash-movimento/` | confirmada | pedido do usuário |
 | ASM-172 | Acerto e dano (pedido do usuário em 2026-11-29): `acerto-jogador` toca só para quem acertou (`ouvinte: atacante`); `dano-recebido` toca cheio para quem levou e, para os outros, pelo perfil de audição (`ouvinte: atingido`, alcance 6). Sem voz/grito: só impacto | aberta | — |
 | ASM-173 | Estéreo pela posição horizontal (pedido do usuário em 2026-11-29): `pan = pan_do_perfil × dx / distância`; o vertical (em cima/embaixo) não tem como ir para dois canais e fica só no volume. Na integração o WAV aprovado vira mono (arquivo novo) para o pan do jogo não brigar com o estéreo do arquivo; `acerto-jogador` tem `pan` 0 | aberta | — |
-| ASM-174 | O mínimo de duração do AC-268 era 0,2 s (palpite); baixou para 0,1 s em 2026-11-29 porque o usuário aprovou o `acerto-jogador` de ~0,13 s (confirmação de acerto é um "tec" rápido) | confirmada | aprovação do usuário |
+| ASM-174 | O mínimo de duração do AC-268 era 0,2 s (palpite); baixou para 0,1 s em 2026-11-29 porque o usuário aprovou o `acerto-jogador` de ~0,13 s, e depois para 0,04 s porque aprovou o "pim" do `dano-recebido` de ~0,045 s. O mínimo só pega arquivo vazio/quebrado | confirmada | aprovação do usuário |
+| ASM-175 | Bloco quebrando é um "toc" seco, curto e agradável (pedido do usuário em 2026-11-29), não escombros caindo: a 1ª tentativa ("shattering into rubble, crumbling rocks") foi recusada e está em `biblioteca/_recusados/colisoes-blocos/bloco-quebra-escombros` | confirmada | pedido do usuário |
+| ASM-176 | Dano recebido é um "pim" agudo e simples (pedido do usuário em 2026-11-29), não impacto no corpo: a 1ª tentativa ("dull heavy body impact thud") foi recusada e está em `biblioteca/_recusados/` | confirmada | pedido do usuário |
+| ASM-177 | A faixa de duração do AC-268 vale só para as variações aprovadas (as que vão para o jogo); as não escolhidas são opções e podem sair curtas demais (ex.: `clique-mineradora` v3 e v5 com ~0,08 s). Decidido em 2026-11-29 sem objeção do usuário | aberta | — |
 | ASM-166 | O modelo usado é o Stable Audio 3.0 SFX (licença Stability AI Community, uso comercial condicional a receita anual < US$ 1 mi), aceito pelo usuário em 2026-11-29 | confirmada | escolheu "Baixar e gerar teste" sabendo da condição |
 | ASM-168 | Alcances (em células; a visão é 9): explosão 20, tiro 14, bloco quebrando 10, flecha 8, clique da mineradora 7, dash 6. Volume cheio até 2 células; explosão até 4 | aberta | — |
 | ASM-169 | A distância é a euclidiana entre o centro de quem ouve e o da fonte; paredes não abafam o som (por enquanto) | aberta | — |
@@ -116,4 +119,4 @@ para saber de onde vem a ação sem ouvir o mapa inteiro.
 
 | ID | Pergunta | Status | Resposta |
 |---|---|---|---|
-| Q-062 | Qual das 5 variações fica em cada som? | aberta | Parcial (2026-11-29): tiro = v1 e v2 (o jogo sorteia entre as duas); flecha-voo = v3; bomba = v4; acerto-jogador = v1, v3 e v5 (intercaladas). Faltam os outros 5 |
+| Q-062 | Qual das 5 variações fica em cada som? | respondida | Parcial (2026-11-29): tiro = v1 e v2 (o jogo sorteia entre as duas); flecha-voo = v3; bomba = v4; acerto-jogador = v1, v3 e v5 (intercaladas); flecha-acerta = v4; dash = v3 e v5 (intercaladas). clique-mineradora = v4; bloco-quebra = v1, v3 e v5 (intercaladas); dano-recebido = v3 e v5 (intercaladas) |
