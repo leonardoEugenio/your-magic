@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { CaveHud } from "@/app/components/cave/cave-hud";
 import { CaveView } from "@/app/components/cave/cave-view";
+import { CheatMenu } from "@/app/components/cave/cheat-menu";
 import { WeaponBar } from "@/app/components/cave/weapon-bar";
 import { AmmoStatus } from "@/app/components/cave/ammo-status";
 import { WeaponForge } from "@/app/components/cave/weapon-forge";
@@ -56,6 +57,7 @@ export default function Home() {
   const { shadow, toggleShadow } = useShadowSetting();
   const [teamsOpen, setTeamsOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
+  const [cheatsOpen, setCheatsOpen] = useState(false);
   const [joiningTeam, setJoiningTeam] = useState<Team | null>(null);
   const joiningTeamSent = useRef(false);
 
@@ -119,7 +121,7 @@ export default function Home() {
       data-shaking={revealed ? "true" : undefined}
       className={`fixed inset-0 flex h-dvh w-screen flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
     >
-      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} shadow={shadow} onToggleShadow={toggleShadow} onOpenShop={() => setShopOpen(true)} onToggleReveal={() => send({ type: "debugReveal", on: !view.reveal })} />
+      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} shadow={shadow} onToggleShadow={toggleShadow} onOpenShop={() => setShopOpen(true)} onOpenCheats={() => setCheatsOpen((open) => !open)} />
       <div data-game-area className="relative min-h-0 flex-1 [container-type:size]">
         {/* Erro do jogo por cima da escuridão do topo: não empurra nada. */}
         {error && !teamsOpen && (
@@ -129,6 +131,7 @@ export default function Home() {
         )}
         <CaveView view={view} username={player.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} onSend={send} />
         {revealed && <ForgeReveal key={revealed.id} slot={revealed.slot} onClose={dismissReveal} />}
+        {cheatsOpen && <CheatMenu enabled={view.cheats ?? []} onToggle={(id, on) => send({ type: "cheat", id, on })} onClose={() => setCheatsOpen(false)} />}
       </div>
       <footer
         data-hud="bottom"

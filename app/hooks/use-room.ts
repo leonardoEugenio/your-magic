@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { createSelfMotion, predictStep, reconcile, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
+import { createSelfMotion, predictStep, reconcile, speedOf, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
 import { startPinging } from "@/app/lib/net-stats";
 import { createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
 import { withLastSight, type ClientMessage, type ServerMessage } from "@/app/lib/room-messages";
@@ -115,7 +115,7 @@ export function useRoom() {
       aimThrottle.current?.aim(angle);
     }
     if (!viewRef.current) return;
-    send({ type: "move", dx, dy, seq: predictStep(selfMotion, dx, dy, viewSolid(viewRef.current), performance.now()) });
+    send({ type: "move", dx, dy, seq: predictStep(selfMotion, dx, dy, viewSolid(viewRef.current), performance.now(), speedOf(viewRef.current)) });
   }, [send, selfMotion]);
 
   const attack = useCallback((angle = aimAngleRef.current) => {

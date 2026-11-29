@@ -1,4 +1,5 @@
 import { isBreakable } from "@/app/game/blocks";
+import { cheatOn } from "@/app/game/cheats";
 import { breakArea } from "@/app/game/area";
 import { terrainAt } from "@/app/game/structures";
 import { directionForAngle } from "@/app/game/grid";
@@ -61,8 +62,9 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
 export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
   const slot = player.slots[player.selectedSlot];
   if (slot) finishAutoReload(player, slot, now);
-  if (!slot || slot.ammo <= 0) return "no-ammo";
-  slot.ammo -= 1;
+  const unlimited = cheatOn(player, "infiniteAmmo");
+  if (!slot || (slot.ammo <= 0 && !unlimited)) return "no-ammo";
+  if (!unlimited) slot.ammo -= 1;
   // Arco (be15): a carga acabou, a recarga automática começa agora.
   if (slot.ammo === 0 && slot.weapon.autoReload) slot.reloadAt = now + (slot.weapon.reloadMs ?? 0);
 

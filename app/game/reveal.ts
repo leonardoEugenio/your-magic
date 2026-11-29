@@ -4,10 +4,8 @@ import type { Cave } from "@/app/types/cave";
 import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 
 // Modo de teste "ver tudo": o jogador enxerga o mapa inteiro, todas as
-// construções e todos os jogadores, por cima de paredes e sem sombra. Só
-// existe em desenvolvimento; num servidor de produção a mensagem é ignorada.
-
-export const revealAllowed = () => process.env.NODE_ENV !== "production";
+// construções e todos os jogadores, por cima de paredes e sem sombra (um dos
+// cheats de teste, app/game/cheats.ts).
 
 const HIDDEN = " ";
 

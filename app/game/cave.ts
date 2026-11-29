@@ -8,7 +8,8 @@ import {
   punchSlot,
 } from "@/app/types/cave";
 import { angleForDirection, directionForAngle } from "@/app/game/grid";
-import { facingFor, MOVE_STEP_MS, stepBody } from "@/app/game/body";
+import { facingFor, MOVE_STEP_MS, stepBody, TURBO_SPEED } from "@/app/game/body";
+import { cheatOn } from "@/app/game/cheats";
 import { blocksBody, structureAt, terrainAt } from "@/app/game/structures";
 import { blocksOnRoof, buildHouses, roofStrike } from "@/app/game/house";
 import { autoHit, isPunch, punchBlockResting, strike } from "@/app/game/melee";
@@ -120,7 +121,7 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   // No telhado (andar 1) só se anda dentro da área da casa.
   const solid = (x: number, y: number) => (player.floor === 1 ? blocksOnRoof(cave, x, y) : blocksBody(cave, x, y, player.team));
   const before = player.position;
-  const { at, push } = stepBody(player.exact, dx, dy, solid);
+  const { at, push } = stepBody(player.exact, dx, dy, solid, cheatOn(player, "turbo") ? TURBO_SPEED : 1);
   const walked = Math.hypot(at.x - player.exact.x, at.y - player.exact.y);
   player.exact = at;
   player.position = { x: Math.round(at.x), y: Math.round(at.y) };
@@ -153,8 +154,9 @@ export function attack(cave: Cave, id: string, now: number, angle?: number): Att
 
   const slot = player.slots[player.selectedSlot];
   if (!slot || !isReady(slot)) return "no-weapon";
-  if (now - player.lastPunchAt < slot.weapon.cooldown || now < player.reloadReadyAt) return "too-soon";
-  if (punchBlockResting(player, slot.weapon, now)) return "too-soon";
+  const rushed = cheatOn(player, "noCooldown");
+  if (!rushed && (now - player.lastPunchAt < slot.weapon.cooldown || now < player.reloadReadyAt)) return "too-soon";
+  if (!rushed && punchBlockResting(player, slot.weapon, now)) return "too-soon";
   player.aimAngle = angle ?? angleForDirection(player.facing);
   player.facing = directionForAngle(player.aimAngle);
   player.lookAngle = player.aimAngle;

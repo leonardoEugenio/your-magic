@@ -61,9 +61,11 @@ export function canBuildAt(view: PlayerView, item: BuildableType, at: Cell, moti
   const self = motion?.ready ? selfPosition(motion, performance.now()) : view.selfAt;
   const { base } = view;
   if (!self || !base) return false;
-  if (Math.hypot(at.x - base.x, at.y - base.y) > base.radius) return false;
-  if (Math.hypot(at.x - self.x, at.y - self.y) > BUILD_REACH) return false;
+  // Cheat "construir sem limites": só conta o chão livre.
+  const free = view.cheats?.includes("freeBuild") === true;
+  if (!free && Math.hypot(at.x - base.x, at.y - base.y) > base.radius) return false;
+  if (!free && Math.hypot(at.x - self.x, at.y - self.y) > BUILD_REACH) return false;
   if (view.rows[at.y - view.origin.y]?.[at.x - view.origin.x] !== ".") return false;
   if ((view.structures ?? []).some((s) => view.origin.x + s.x === at.x && view.origin.y + s.y === at.y)) return false;
-  return view.points >= STRUCTURES[item].cost;
+  return free || view.points >= STRUCTURES[item].cost;
 }

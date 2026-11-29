@@ -1,4 +1,5 @@
 import { areaCells, breakArea } from "@/app/game/area";
+import { cheatOn } from "@/app/game/cheats";
 import { damagePlayer } from "@/app/game/health";
 import { slide, snapStep } from "@/app/game/slide";
 import { hitStructure } from "@/app/game/structures";
@@ -29,8 +30,9 @@ export function addExplosion(cave: Cave, position: Position, radius: number, now
 // Quem chama confere que a arma está pronta, é `plantable` e o intervalo.
 export function plant(cave: Cave, player: CavePlayer): "planted" | "no-ammo" {
   const slot = player.slots[player.selectedSlot];
-  if (!slot || slot.ammo <= 0) return "no-ammo";
-  slot.ammo -= 1;
+  const unlimited = cheatOn(player, "infiniteAmmo");
+  if (!slot || (slot.ammo <= 0 && !unlimited)) return "no-ammo";
+  if (!unlimited) slot.ammo -= 1;
   cave.charges.push({ id: nextChargeId++, ownerId: player.id, position: { ...player.position }, weapon: slot.weapon });
   return "planted";
 }

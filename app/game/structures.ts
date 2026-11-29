@@ -1,4 +1,5 @@
 import { BODY_HALF } from "@/app/game/body";
+import { cheatOn } from "@/app/game/cheats";
 import { gainMatter } from "@/app/game/forge";
 import { cellAt } from "@/app/game/grid";
 import type { Cave, CavePlayer, CellChar } from "@/app/types/cave";
@@ -45,7 +46,7 @@ export function hitStructure(cave: Cave, attacker: CavePlayer | undefined, x: nu
   const structure = structureAt(cave, x, y);
   if (!structure) return false;
   if (!attacker || attacker.team === structure.team) return true;
-  structure.health -= damage;
+  structure.health -= cheatOn(attacker, "instantBreak") ? Infinity : damage;
   if (structure.health <= 0) {
     cave.structures.delete(indexOf(cave, x, y));
     gainMatter(attacker);
@@ -59,12 +60,14 @@ export function build(cave: Cave, playerId: string, type: BuildableType, x: numb
   const player = cave.players.get(playerId);
   if (!player) return "unknown-player";
   const flag = cave.map.flags[player.team];
-  if (Math.hypot(x - flag.x, y - flag.y) > BASE_BUILD_RADIUS) return "out-of-base";
-  if (Math.hypot(x - player.exact.x, y - player.exact.y) > BUILD_REACH) return "too-far";
+  // Cheat de teste: constrói de graça, em qualquer lugar e a qualquer distância.
+  const free = cheatOn(player, "freeBuild");
+  if (!free && Math.hypot(x - flag.x, y - flag.y) > BASE_BUILD_RADIUS) return "out-of-base";
+  if (!free && Math.hypot(x - player.exact.x, y - player.exact.y) > BUILD_REACH) return "too-far";
   if (cellAt(cave.map, x, y) !== "." || structureAt(cave, x, y) || someoneOn(cave, x, y)) return "occupied";
   const { cost, health } = STRUCTURES[type];
-  if (player.points < cost) return "no-matter";
-  player.points -= cost;
+  if (!free && player.points < cost) return "no-matter";
+  if (!free) player.points -= cost;
   cave.structures.set(indexOf(cave, x, y), { type, team: player.team, health, ownerId: player.id });
   return "built";
 }

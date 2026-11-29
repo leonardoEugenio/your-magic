@@ -11,6 +11,8 @@ import type { Direction, Position } from "@/app/types/cave";
 export const MOVE_STEP_MS = 50;
 // 5 células por segundo (metade do ritmo antigo, de 10).
 export const CELLS_PER_SECOND = 5;
+// Cheat de teste "velocidade dobrada".
+export const TURBO_SPEED = 2;
 export const STEP_DISTANCE = (CELLS_PER_SECOND * MOVE_STEP_MS) / 1000;
 export const BODY_HALF = 0.3;
 // Desalinhamento máximo que o "ajuste de corredor" corrige: encostar de leve
@@ -72,11 +74,12 @@ function moveAxis(at: { x: number; y: number }, axis: "x" | "y", delta: number, 
 }
 
 // Um passo na direção (dx, dy) ∈ {-1, 0, 1}²; na diagonal a velocidade é a mesma.
-export function stepBody(from: { x: number; y: number }, dx: number, dy: number, solid: Solid): BodyStep {
+// `speed` multiplica o passo (cheat de teste: TURBO_SPEED).
+export function stepBody(from: { x: number; y: number }, dx: number, dy: number, solid: Solid, speed = 1): BodyStep {
   const length = Math.hypot(dx, dy) || 1;
   const at = { ...from };
-  const pushX = moveAxis(at, "x", (dx / length) * STEP_DISTANCE, solid);
-  const pushY = moveAxis(at, "y", (dy / length) * STEP_DISTANCE, solid);
+  const pushX = moveAxis(at, "x", (dx / length) * STEP_DISTANCE * speed, solid);
+  const pushY = moveAxis(at, "y", (dy / length) * STEP_DISTANCE * speed, solid);
   // Contra uma quina (os dois eixos travados): vale o lado em que está mais alinhado.
   let push = pushX ?? pushY;
   if (pushX && pushY) push = pushX.offset <= pushY.offset ? pushX : pushY;

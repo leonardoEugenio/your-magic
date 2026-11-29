@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { SLOT_COUNT, type PlayerView } from "@/app/types/cave";
+import { CHEAT_IDS } from "@/app/types/cheats";
 import { SHOP_ITEM_IDS } from "@/app/types/shop";
 import { BUILDABLE_TYPES } from "@/app/types/structure";
 import type { BuildResult } from "@/app/game/structures";
@@ -26,8 +27,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   // Construção (fase A): tipo da peça e a célula do mapa; desmontar só a célula.
   z.object({ type: z.literal("build"), item: z.enum(BUILDABLE_TYPES), x: z.number().int(), y: z.number().int() }),
   z.object({ type: z.literal("dismantle"), x: z.number().int(), y: z.number().int() }),
-  // Modo de teste "ver tudo" (só em desenvolvimento): liga ou desliga.
-  z.object({ type: z.literal("debugReveal"), on: z.boolean() }),
+  // Cheat de teste (só em desenvolvimento): liga ou desliga um deles.
+  z.object({ type: z.literal("cheat"), id: z.enum(CHEAT_IDS), on: z.boolean() }),
   // Medição de ping: o servidor devolve o mesmo `t` na hora.
   z.object({ type: z.literal("ping"), t: z.number().finite() }),
   // Loja (be14): só o id do item vale. Preço e atributos que vierem junto são

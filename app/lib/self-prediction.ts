@@ -1,4 +1,4 @@
-import { MOVE_STEP_MS, stepBody, type Solid } from "@/app/game/body";
+import { MOVE_STEP_MS, stepBody, TURBO_SPEED, type Solid } from "@/app/game/body";
 import type { PlayerView } from "@/app/types/cave";
 import { passes } from "@/app/types/structure";
 
@@ -9,7 +9,7 @@ import { passes } from "@/app/types/structure";
 // servidor discordou, a diferença é absorvida suavemente.
 
 type Point = { x: number; y: number };
-type PendingStep = { seq: number; dx: number; dy: number };
+type PendingStep = { seq: number; dx: number; dy: number; speed: number };
 
 export type SelfMotion = {
   ready: boolean;
@@ -54,12 +54,16 @@ export function viewSolid(view: PlayerView): Solid {
 }
 
 // Um passo previsto. Devolve o número do pedido a mandar ao servidor.
-export function predictStep(motion: SelfMotion, dx: number, dy: number, solid: Solid, now: number): number {
+// Velocidade do passo: dobrada com o cheat de teste "turbo" (o servidor usa a mesma conta).
+export const speedOf = (view: PlayerView) => (view.cheats?.includes("turbo") ? TURBO_SPEED : 1);
+
+// `speed`: 1, ou TURBO_SPEED com o cheat de teste (o servidor usa o mesmo).
+export function predictStep(motion: SelfMotion, dx: number, dy: number, solid: Solid, now: number, speed = 1): number {
   motion.seq += 1;
   if (!motion.ready) return motion.seq;
-  motion.pending.push({ seq: motion.seq, dx, dy });
+  motion.pending.push({ seq: motion.seq, dx, dy, speed });
   motion.from = selfPosition(motion, now);
-  motion.to = stepBody(motion.to, dx, dy, solid).at;
+  motion.to = stepBody(motion.to, dx, dy, solid, speed).at;
   motion.since = now;
   return motion.seq;
 }
@@ -70,7 +74,7 @@ export function reconcile(motion: SelfMotion, view: PlayerView, now: number): vo
   const solid = viewSolid(view);
   motion.pending = motion.pending.filter((step) => step.seq > (view.inputSeq ?? 0));
   let at: Point = { ...view.selfAt };
-  for (const step of motion.pending) at = stepBody(at, step.dx, step.dy, solid).at;
+  for (const step of motion.pending) at = stepBody(at, step.dx, step.dy, solid, step.speed).at;
 
   const shown = selfPosition(motion, now);
   if (!motion.ready || Math.hypot(at.x - shown.x, at.y - shown.y) > SNAP_CELLS) {

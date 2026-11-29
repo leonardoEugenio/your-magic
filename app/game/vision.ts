@@ -16,7 +16,8 @@ import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/w
 import { isBreakable, viewChar } from "@/app/game/blocks";
 import { mapCell, visibleMapRows } from "@/app/game/line-of-sight";
 import { litCells } from "@/app/game/vision-light";
-import { fullMapRows, revealAllowed, revealedWindow } from "@/app/game/reveal";
+import { cheatOn, enabledCheats } from "@/app/game/cheats";
+import { fullMapRows, revealedWindow } from "@/app/game/reveal";
 
 const HIDDEN = " ";
 const keyOf = ({ x, y }: Position): string => `${x},${y}`;
@@ -94,7 +95,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
   const lit = litCells(cave);
   const litInView: Position[] = [];
   // Modo de teste: o mapa inteiro, todos os jogadores e construções (reveal.ts).
-  const reveal = me.debugReveal === true && revealAllowed();
+  const reveal = cheatOn(me, "reveal");
   const sightRows = reveal ? fullMapRows(cave) : sightRowsOf(cave, playerId, me.position);
   const rows: string[] = [];
   for (let row = 0; row < VIEW_HEIGHT; row++) {
@@ -176,7 +177,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal },
+    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal, cheats: enabledCheats(me) },
     lit: litInView,
   };
 }

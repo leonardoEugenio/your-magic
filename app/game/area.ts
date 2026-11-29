@@ -1,3 +1,4 @@
+import { cheatOn } from "@/app/game/cheats";
 import { gainMatter } from "@/app/game/forge";
 import { explodeMine } from "@/app/game/landmine";
 import { STEP, cellAt } from "@/app/game/grid";
@@ -80,7 +81,8 @@ export function damageWalls(
   matterCap = Infinity,
   skipStructures = false,
 ): number {
-  const damage = wallDamageOf(weapon);
+  // Cheat de teste: quebra tudo de uma vez.
+  const damage = cheatOn(owner, "instantBreak") ? Infinity : wallDamageOf(weapon);
   const hitCells = new Set<number>();
   const hitStructures = new Set<string>();
   for (const { x, y } of cells) {

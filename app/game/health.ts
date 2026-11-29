@@ -1,3 +1,4 @@
+import { cheatOn } from "@/app/game/cheats";
 import { findSpawn } from "@/app/game/spawn";
 import { MAX_HEALTH, type Cave, type CavePlayer, type Position } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
@@ -24,6 +25,9 @@ export function enemyAt(cave: Cave, attacker: CavePlayer | undefined, position: 
 // mantendo armas e pontos de matéria.
 export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, target: CavePlayer, amount: number): DamageResult {
   if (attacker && (attacker.id === target.id || attacker.team === target.team)) return "ally";
+  // Cheats de teste: vida infinita de quem é atingido, golpe que mata de quem ataca.
+  if (cheatOn(target, "godMode")) return "hurt";
+  if (cheatOn(attacker, "oneHitKill")) amount = Infinity;
   // Descarta resíduo de ponto flutuante (100 − 33,4 × 3 não fica em 1e-14).
   target.health = Number(Math.max(0, target.health - amount).toFixed(6));
   if (target.health > 0) return "hurt";
