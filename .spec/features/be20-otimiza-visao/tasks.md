@@ -19,8 +19,7 @@
   célula dele ou o conteúdo de `cave.map.cells`; a célula acesa usa
   `sightRows` em vez de refazer a linha de visão.
 
-## T-088 — Rede: mandar a visão do mapa só quando muda [pendente]
-
+## T-088 — Rede: mandar a visão do mapa só quando muda [concluida]
 - Refs: US-069, AC-232, AC-233
 - Arquivos: app/services/room-socket.ts, app/hooks/use-room.ts, app/lib/room-messages.ts, __tests__/lib/be20-visao-rede.test.ts
 - Esforço: baixo
