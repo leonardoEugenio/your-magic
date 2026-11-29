@@ -61,12 +61,14 @@ function stonePrefix(kind: TileKind, x: number): string {
 }
 
 function paintStone(ctx: CanvasRenderingContext2D, props: TileArtProps, left: number, top: number) {
-  const { kind, x, y, front = false, rim = false, cracked } = props;
+  const { kind, x, y, front = false, rim = false, cracked, crackStage = 1 } = props;
   const prefix = stonePrefix(kind, x);
   // A rocha não tem versão com borda clara.
   drawFrame(ctx, SHEETS.tiles, stoneFrame(prefix, front, prefix === "rocha" ? false : rim), left, top);
   if (kind === "ore") drawFrame(ctx, SHEETS.tiles, `veios-minerio-${cellHash(x, y, 40) % 2}`, left, top);
   if (cracked && kind === "wall") drawFrame(ctx, SHEETS.tiles, "parede-rachada", left, top);
+  // Bloco escuro: a rachadura cresce a cada estágio de vida perdida (be27).
+  if (cracked && kind === "dark") drawFrame(ctx, SHEETS.tiles, `escuro-rachado-${crackStage}`, left, top);
 }
 
 // Pinta a célula. Devolve false se a arte em PNG ainda não está pronta (quem

@@ -9,6 +9,7 @@
 //    parede-borda-frente  os dois
 //    rocha, rocha-frente  a rocha escura da borda do mapa
 //    parede-rachada     sobreposição de rachadura (parede que levou golpe)
+//    escuro-rachado-1..4  rachaduras do bloco escuro, uma por estágio de vida perdida (cada uma contém a anterior)
 //  Enfeites (sobrepostos ao chão, fundo transparente): deco-cristal, deco-cogumelo, deco-ossos, deco-pedras
 // =====================================================================
 import { Tela, sprite, sorte, tom, base, PALETA, sombraChao, novaRampa } from '../../kit/pixel.mjs';
@@ -92,6 +93,31 @@ function rachadura() {
   return t;
 }
 
+// Rachaduras do bloco escuro (5 de vida): 4 estágios. Cada estágio soma um trecho ao anterior,
+// então a rachadura cresce a partir do mesmo ponto. Fenda em tinta quase preta e um filete claro
+// logo abaixo/à direita (a borda da pedra que a luz de cima pega).
+const FENDA_ESCURA = [
+  // 1: um corte curto no alto do bloco
+  [[6, 3], [7, 4], [7, 5], [8, 6]],
+  // 2: desce até o meio e abre um galho pra esquerda
+  [[8, 7], [9, 8], [5, 3], [4, 2], [9, 9]],
+  // 3: atravessa o bloco e solta um galho pra direita
+  [[10, 9], [10, 10], [11, 11], [9, 10], [8, 11], [10, 6], [11, 5], [12, 5]],
+  // 4: estilhaçado, fendas chegando quase às bordas
+  [[12, 12], [12, 13], [7, 12], [6, 13], [5, 13], [3, 2], [13, 4], [3, 8], [4, 8], [5, 7], [6, 7], [7, 7], [11, 14]],
+];
+// Borda da pedra que a luz pega, logo à direita de cada pixel da fenda (mais clara que o topo do bloco, pra ler de longe).
+const FENDA_LUZ = '#4f6378';
+
+function rachaduraEscura(estagio) {
+  const t = new Tela(S, S), tinta = '#05080c';
+  const fenda = FENDA_ESCURA.slice(0, estagio).flat();
+  const escuro = new Set(fenda.map(([x, y]) => `${x},${y}`));
+  fenda.forEach(([x, y]) => { if (x + 1 < S && !escuro.has(`${x + 1},${y}`)) t.p(x + 1, y, FENDA_LUZ); });
+  fenda.forEach(([x, y]) => t.p(x, y, tinta));
+  return t;
+}
+
 // ---- enfeites (com contorno, fundo transparente)
 const decoCristal = () => sprite(S, S, (t) => {
   t.poli([[4, 13], [5, 6], [7, 3], [8, 7], [8, 13]], base('cristal'));
@@ -147,6 +173,7 @@ export const TILES = () => ({
   'parede-rachada': rachadura(),
   escuro: parede({ P: 'pedraEscura', semente: 13 }), 'escuro-frente': parede({ P: 'pedraEscura', frente: true, semente: 13 }),
   'escuro-borda': parede({ P: 'pedraEscura', borda: true, semente: 13 }), 'escuro-borda-frente': parede({ P: 'pedraEscura', frente: true, borda: true, semente: 13 }),
+  'escuro-rachado-1': rachaduraEscura(1), 'escuro-rachado-2': rachaduraEscura(2), 'escuro-rachado-3': rachaduraEscura(3), 'escuro-rachado-4': rachaduraEscura(4),
   'veios-minerio-0': veios(0), 'veios-minerio-1': veios(1), minerador: minerador(),
   'deco-cristal': decoCristal(), 'deco-cogumelo': decoCogumelo(), 'deco-ossos': decoOssos(), 'deco-pedras': decoPedras(),
 });

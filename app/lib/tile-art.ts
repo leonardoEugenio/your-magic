@@ -36,6 +36,8 @@ export type TileArtProps = {
   shadow?: boolean;
   // Parede que já levou golpe e segue de pé (be11): rachaduras por cima.
   cracked?: boolean;
+  // Estágio da rachadura (1 a 4): o bloco escuro tem um sprite por estágio (be27).
+  crackStage?: number;
   // Chão da base: bandeira desenhada por cima, na cor do time (be14).
   flag?: FlagTeam;
   // Tapete na frente da porta da casa (fase B): só em célula de chão.
@@ -87,7 +89,7 @@ const group = (attrs: Attrs, children: ArtNode[]): ArtNode => ({ tag: "g", attrs
 export function tileArt({ kind, x, y, front = false, rim = false, shadow = false, cracked = false, flag, mat, structure }: TileArtProps): ArtNode[] {
   const nodes = [baseArt(kind, x, y, front, rim, shadow)];
   if (kind === "ore") nodes.push(oreVeins(x, y));
-  if (cracked && kind === "wall") nodes.push(cracks());
+  if (cracked && (kind === "wall" || kind === "dark")) nodes.push(cracks());
   if (flag && kind === "floor") nodes.push(flagArt(flag));
   if (mat && kind === "floor") nodes.push(...matArt(mat));
   return structure ? [...nodes, ...structureArt(structure)] : nodes;

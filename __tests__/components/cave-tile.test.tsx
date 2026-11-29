@@ -62,7 +62,7 @@ describe("tile da caverna", () => {
 
   it("@spec:AC-119 a caverna desenha a rachadura na célula que a view marca", () => {
     const rows = Array.from({ length: VIEW_HEIGHT }, () => "#".repeat(VIEW_WIDTH));
-    const view = { ...emptyView(), rows, cracks: [{ x: 3, y: 2 }] };
+    const view = { ...emptyView(), rows, cracks: [{ x: 3, y: 2, stage: 2 }] };
     const { container } = render(<CaveView view={view} username="robin" />);
     // A grade diz o que o PixiJS pinta: a mesma tilePropsAt alimenta os dois.
     expect(container.querySelector('[data-x="3"][data-y="2"]')).toHaveAttribute("data-cracked", "true");

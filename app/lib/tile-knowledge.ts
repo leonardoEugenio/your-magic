@@ -29,7 +29,8 @@ export function knowledge(view: PlayerView, explored: Explored) {
 
 // Como desenhar a célula (x, y) do mapa — bordas e sombras dependem dos
 // vizinhos de cima e de baixo. `null`: célula desconhecida (fica preta).
-export function tilePropsAt(known: Known, x: number, y: number, cracked = false): TileArtProps | null {
+// `crackStage`: estágio da rachadura do bloco (0 = inteiro).
+export function tilePropsAt(known: Known, x: number, y: number, crackStage = 0): TileArtProps | null {
   const char = known(x, y);
   const kind = char && TILE_KIND[char];
   if (!char || !kind) return null;
@@ -43,7 +44,8 @@ export function tilePropsAt(known: Known, x: number, y: number, cracked = false)
     front: stone && below !== undefined && !isStone(below),
     rim: stone && above !== undefined && !isStone(above),
     shadow: !stone && isStone(above),
-    cracked,
+    cracked: crackStage > 0,
+    crackStage: crackStage > 0 ? crackStage : undefined,
     flag: FLAG_TEAM[char],
   };
 }

@@ -4,6 +4,7 @@ import type {
   CavePlayer,
   PlayerView,
   Position,
+  VisibleCrack,
   SpriteState,
   VisiblePlayer,
   VisibleProjectile,
@@ -13,7 +14,7 @@ import { sightBlockers, structureView } from "@/app/game/structures";
 import { seenFromRoof, seesPlayer } from "@/app/game/house";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
-import { isBreakable, viewChar } from "@/app/game/blocks";
+import { crackStage, isBreakable, viewChar, wallHealthAt } from "@/app/game/blocks";
 import { mapCell, visibleMapRows } from "@/app/game/line-of-sight";
 import { litCells } from "@/app/game/vision-light";
 import { cheatOn, enabledCheats } from "@/app/game/cheats";
@@ -150,12 +151,13 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
   }
 
   // Paredes rachadas que o jogador enxerga.
-  const cracks: Position[] = [];
-  for (const index of cave.wallDamage.keys()) {
-    const x = (index % cave.map.width) - originX;
-    const y = Math.floor(index / cave.map.width) - originY;
-    const seenChar = sightRows[Math.floor(index / cave.map.width)]?.[index % cave.map.width];
-    if (seenChar !== undefined && isBreakable(seenChar as CellChar)) cracks.push({ x, y });
+  const cracks: VisibleCrack[] = [];
+  for (const [index, damage] of cave.wallDamage) {
+    const mapX = index % cave.map.width;
+    const mapY = Math.floor(index / cave.map.width);
+    const seenChar = sightRows[mapY]?.[mapX];
+    if (seenChar === undefined || !isBreakable(seenChar as CellChar)) continue;
+    cracks.push({ x: mapX - originX, y: mapY - originY, stage: crackStage(damage, wallHealthAt(cave.map, mapX, mapY)) });
   }
 
   const seen = ({ x, y }: Position) => {
