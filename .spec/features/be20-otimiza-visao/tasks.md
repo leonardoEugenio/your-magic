@@ -35,8 +35,7 @@
   (0, 0); fora do mapa, faixas totalmente escuras desenhadas uma vez. A
   ImageData é reaproveitada e escrita byte a byte.
 
-## T-090 — Rede: a mira entra no próximo tick [pendente]
-
+## T-090 — Rede: a mira entra no próximo tick [concluida]
 - Refs: US-069, AC-236
 - Arquivos: app/services/room-socket.ts, __tests__/services/be20-mira-no-tick.test.ts
 - Esforço: baixo
