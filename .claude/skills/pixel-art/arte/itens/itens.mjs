@@ -1,0 +1,69 @@
+// =====================================================================
+//  ITENS: espada, picareta, pistola, bomba, baú, coração (vida), poção de vida.
+//  16 x 16, âncora no centro. Poção de outra cor: pocao('<rampa>'). Contorno escuro, luz de cima/esquerda.
+//  Armas na diagonal (cabo embaixo/esquerda), do jeito que aparecem na barra e no chão.
+// =====================================================================
+import { sprite, base, tom, TINTA } from '../../kit/pixel.mjs';
+
+const S = 16;
+const brilho = (t, pts) => pts.forEach(([x, y]) => t.p(x, y, '#ffffff'));
+
+function pocao(rampa) {
+  return sprite(S, S, (t) => {
+    t.e(8, 10, 5, 4.6, base('tecidoBranco'));         // vidro
+    t.r(6, 3, 4, 4, base('tecidoBranco'));
+    t.e(8, 11, 4, 3.4, base(rampa));                  // líquido
+    t.r(5, 9, 6, 1, tom(rampa, 0));
+    t.r(6, 1, 4, 2, base('madeira'));                 // rolha
+  }, { depois: (t) => brilho(t, [[5, 8], [5, 9], [7, 4]]) });
+}
+
+const bau = () => sprite(S, S, (t) => {
+  t.r(2, 7, 12, 7, base('madeira'));                  // caixa
+  t.e(8, 6.5, 6, 3.5, base('madeira')); t.r(2, 6, 12, 2, base('madeira'));   // tampa curva
+  t.r(2, 8, 12, 1, tom('madeira', 3));                // fresta da tampa
+  t.r(4, 3, 1, 11, base('ouro')); t.r(11, 3, 1, 11, base('ouro'));
+  t.r(7, 8, 2, 3, base('metal')); t.p(7, 9, TINTA);   // fechadura
+});
+
+const espada = () => sprite(S, S, (t) => {
+  for (let i = 0; i < 9; i++) { t.r(5 + i, 9 - i, 2, 1, base('metal')); t.p(6 + i, 9 - i, tom('metal', 0)); }
+  t.p(14, 1, tom('metal', 0));
+  t.linha(3, 9, 7, 13, base('ouro')); t.linha(4, 9, 7, 12, base('ouro'));   // guarda
+  t.linha(2, 13, 4, 11, base('couro')); t.linha(3, 13, 5, 11, base('couro'));  // cabo
+  t.r(1, 14, 2, 1, base('ouro'));
+});
+
+const picareta = () => sprite(S, S, (t) => {
+  t.linha(3, 14, 11, 4, base('madeira')); t.linha(4, 14, 12, 4, base('madeira'));
+  t.poli([[4, 2], [9, 1], [14, 4], [15, 8], [12, 5], [8, 3.5], [4, 4]], base('metal'));
+  t.r(10, 2, 3, 3, tom('metal', 2));
+});
+
+const pistola = () => sprite(S, S, (t) => {
+  t.r(2, 5, 11, 3, base('metal')); t.r(12, 5, 2, 2, base('metal'));
+  t.r(3, 4, 6, 1, tom('metal', 0));
+  t.poli([[4, 8], [8, 8], [7, 13], [3, 13]], base('madeira'));
+  t.r(8, 8, 2, 2, base('calca'));                    // gatilho
+  t.r(13, 6, 1, 1, TINTA);
+});
+
+const bomba = () => sprite(S, S, (t) => {
+  t.e(7.5, 9.5, 5, 5, base('calca'));
+  t.r(9, 3, 3, 3, base('metal'));
+  t.linha(11, 3, 13, 1, base('couro'));
+}, { depois: (t) => { brilho(t, [[5, 7], [6, 6]]); t.p(14, 0, tom('fogo', 0)); t.p(13, 0, tom('fogo', 1)); t.p(14, 1, tom('fogo', 2)); } });
+
+const coracao = () => sprite(S, S, (t) => {
+  t.e(5, 6, 3.6, 3.4, base('vermelho')); t.e(11, 6, 3.6, 3.4, base('vermelho'));
+  t.poli([[1.6, 7], [14.4, 7], [8, 14]], base('vermelho'));
+}, { depois: (t) => brilho(t, [[4, 4], [3, 5]]) });
+
+export const ITENS = () => ({
+  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(),
+  bau: bau(), coracao: coracao(), 'pocao-vida': pocao('vermelho'),
+});
+
+export default function () {
+  return [{ nome: 'itens/itens', quadros: ITENS(), ancora: { x: 0.5, y: 0.5 }, colunas: 8, zoomPrevia: 8 }];
+}
