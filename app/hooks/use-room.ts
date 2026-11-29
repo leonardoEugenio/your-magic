@@ -130,6 +130,7 @@ export function useRoom() {
   const reload = useCallback(() => send({ type: "reload" }), [send]);
   // Loja (be14): o cliente manda só o id do item; o servidor cobra e decide.
   const buyItem = useCallback((item: ShopItemId) => send({ type: "buyItem", item }), [send]);
+  const respawn = useCallback(() => send({ type: "respawn" }), [send]);
   const detonate = useCallback(() => send({ type: "detonate" }), [send]);
 
   const forgeWeapon = useCallback(
@@ -166,6 +167,6 @@ export function useRoom() {
     revealed,
     dismissReveal,
     apiError, dismissApiError, notice, dismissNotice,
-    join, chooseTeam, move, attack, selectSlot, cycleSlot, reload, buyItem, detonate, forgeWeapon,
+    join, chooseTeam, move, attack, selectSlot, cycleSlot, reload, buyItem, detonate, respawn, forgeWeapon,
   };
 }

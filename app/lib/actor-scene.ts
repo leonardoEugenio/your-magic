@@ -42,6 +42,24 @@ function aimOf(actor: Actor, frame: ActorFrame): number {
   return actor.sprite.lookAngle ?? FACING_ANGLE[actor.sprite.facing];
 }
 
+// Morto: no lugar do boneco, uma lápide (sem arma, soco nem brilho).
+function showTomb(actor: Actor, frames: Frames, at: Point): boolean {
+  const { box, body } = actor;
+  const texture = frames(SHEETS.itens, "lapide");
+  const changed = texture !== null && body.texture !== texture;
+  if (texture) body.texture = texture;
+  body.tint = 0xffffff;
+  body.alpha = 1;
+  body.scale.set(1);
+  actor.weapon.visible = false;
+  actor.fist.visible = false;
+  actor.flash.visible = false;
+  box.position.set(Math.round((at.x + 0.5) * TILE_PX), Math.round((at.y + 0.8) * TILE_PX));
+  box.zIndex = actor.floor * 10_000 + box.position.y;
+  actor.roofShadow.visible = false;
+  return changed;
+}
+
 export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
   layer.sortableChildren = true;
   const actors = new Map<string, Actor>();
@@ -98,6 +116,10 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         box.visible = at !== null && at !== undefined;
         if (!at) continue;
 
+        if (sprite.dead) {
+          changed = showTomb(actor, frames, at) || changed;
+          continue;
+        }
         const punching = now - actor.at.punch < PUNCH_MS;
         const u = punching ? (now - actor.at.punch) / PUNCH_MS : null;
         const dashing = now - actor.at.dash < DASH_MS;

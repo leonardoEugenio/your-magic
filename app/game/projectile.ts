@@ -48,7 +48,7 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
   // Inimigo na célula leva o dano e para o projétil; aliado é atravessado.
   const enemy = owner && enemyAt(cave, owner, cellPosition);
   if (enemy) {
-    damagePlayer(cave, owner, enemy, playerDamageOf(projectile.weapon));
+    damagePlayer(cave, owner, enemy, playerDamageOf(projectile.weapon), { how: "weapon", weapon: projectile.weapon.name });
     return false;
   }
   projectile.position = next;

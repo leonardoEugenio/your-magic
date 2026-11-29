@@ -95,6 +95,8 @@ export type CavePlayer = {
   floor: number;
   // Acabou de usar a escada e ainda está na célula dela: só usa de novo depois de sair.
   stairsLocked?: boolean;
+  // Morreu e espera para renascer: fica parado onde caiu (a tela mostra uma lápide).
+  dead?: Death;
   points: number;
   // Saldo de material industrial (be19): fica ao morrer e ao trocar de time.
   industrial: number;
@@ -200,6 +202,13 @@ export type VisibleProjectile = { id: number; x: number; y: number; direction: D
 export type VisibleExplosion = { id: number; x: number; y: number; radius: number };
 
 // O que a tela precisa para desenhar e animar um boneco.
+// Como o jogador morreu: arma (com o nome da arma), bomba C4 ou mina terrestre.
+export type DeathCause = { how: "weapon"; weapon: string } | { how: "c4" } | { how: "mine" };
+// Quem matou (sem nome: foi a própria bomba, mina etc.) e quando pode renascer.
+export type Death = { cause: DeathCause; killer?: string; until: number };
+// O que a tela de morte mostra; o tempo que falta corre na tela a partir de `remainingMs`.
+export type DeathView = DeathCause & { killer?: string; remainingMs: number };
+
 export type SpriteState = {
   username: string;
   team: Team;
@@ -221,6 +230,8 @@ export type SpriteState = {
   dashAngle?: number;
   // Direção do último golpe em graus (be21): o braço vai até o bloco atingido.
   hitAngle?: number;
+  // Morto: no lugar do boneco aparece uma lápide.
+  dead?: boolean;
 };
 
 // x, y: célula na janela · at: posição contínua no mapa (movimento livre).
@@ -233,6 +244,8 @@ export type PlayerView = {
   sightRows?: string[];
   // Mineradora à vista (ou sempre, no cheat "ver tudo").
   miner?: MinerView;
+  // Só aparece enquanto o jogador está morto.
+  death?: DeathView;
   // Cheats de teste ligados (a tela mostra o menu e ajusta o que depende deles).
   cheats?: CheatId[];
   // "Ver tudo" ligado: a tela mostra o mapa inteiro, sem sombra nem telhado.

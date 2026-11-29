@@ -103,7 +103,7 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
       // Inimigo no caminho do golpe leva o dano e segura o golpe (ASM-100).
       const enemy = enemyAt(cave, player, position);
       if (enemy) {
-        damagePlayer(cave, player, enemy, playerDamageOf(weapon));
+        damagePlayer(cave, player, enemy, playerDamageOf(weapon), { how: "weapon", weapon: weapon.name });
         return "swung";
       }
       lastFree = position;
@@ -125,7 +125,7 @@ function digStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number
   const ahead = { x: player.position.x + step.x, y: player.position.y + step.y };
   const enemy = enemyAt(cave, player, ahead);
   if (enemy) {
-    damagePlayer(cave, player, enemy, playerDamageOf(weapon));
+    damagePlayer(cave, player, enemy, playerDamageOf(weapon), { how: "weapon", weapon: weapon.name });
     return "swung";
   }
   const area = weapon.digArea ?? { width: 0, depth: 0 };
@@ -153,7 +153,7 @@ function dashStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: numbe
     const cell = { x: ahead.x + sideways.x * side, y: ahead.y + sideways.y * side };
     const enemy = enemyAt(cave, player, cell);
     if (!enemy) continue;
-    damagePlayer(cave, player, enemy, playerDamageOf(weapon));
+    damagePlayer(cave, player, enemy, playerDamageOf(weapon), { how: "weapon", weapon: weapon.name });
     hitSomeone = true;
   }
   if (hitSomeone) return "swung";

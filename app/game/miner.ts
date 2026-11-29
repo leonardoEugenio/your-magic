@@ -74,7 +74,7 @@ export function stepMiner(cave: Cave, now: number): boolean {
 
   const present = new Set<string>();
   for (const player of cave.players.values()) {
-    if (player.floor !== 0 || !inYard(yard, player.position.x, player.position.y)) continue;
+    if (player.dead || player.floor !== 0 || !inYard(yard, player.position.x, player.position.y)) continue;
     present.add(player.id);
     if (!miner.inside.has(player.id)) miner.inside.set(player.id, now);
   }

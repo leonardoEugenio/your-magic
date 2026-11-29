@@ -78,6 +78,7 @@ export function switchTeam(cave: Cave, id: string, team: Team): CavePlayer | und
   player.exact = { ...player.position };
   player.floor = 0;
   player.stairsLocked = false;
+  player.dead = undefined;
   return player;
 }
 

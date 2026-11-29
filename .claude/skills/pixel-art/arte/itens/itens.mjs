@@ -75,13 +75,21 @@ const bateria = () => sprite(S, S, (t) => {
   t.r(4, 7, 8, 4, base('tecidoBranco'));              // etiqueta
 }, { depois: (t) => { t.poli([[8, 7], [6, 9], [8, 9], [7, 11], [10, 8], [8, 8]], '#ffc43a'); } });
 
+// lápide: pedra arredondada com uma cruz e um montinho de terra na frente (fica no lugar de quem morreu)
+const lapide = () => sprite(S, S, (t) => {
+  t.e(8, 14, 6.5, 1.6, base('chao'));                       // terra
+  t.r(4, 6, 8, 8, base('metal')); t.e(8, 6, 4, 3, base('metal'));   // pedra
+  t.r(7, 5, 2, 6, tom('metal', 3)); t.r(5, 7, 6, 2, tom('metal', 3)); // cruz
+  t.r(3, 13, 10, 1, base('chao')); t.p(5, 12, tom('chao', 0)); t.p(10, 13, tom('chao', 0));
+});
+
 const coracao = () => sprite(S, S, (t) => {
   t.e(5, 6, 3.6, 3.4, base('vermelho')); t.e(11, 6, 3.6, 3.4, base('vermelho'));
   t.poli([[1.6, 7], [14.4, 7], [8, 14]], base('vermelho'));
 }, { depois: (t) => brilho(t, [[4, 4], [3, 5]]) });
 
 export const ITENS = () => ({
-  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), bateria: bateria(),
+  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), bateria: bateria(), lapide: lapide(),
   bau: bau(), coracao: coracao(), 'pocao-vida': pocao('vermelho'),
 });
 

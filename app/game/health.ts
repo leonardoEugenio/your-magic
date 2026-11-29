@@ -1,7 +1,12 @@
 import { cheatOn } from "@/app/game/cheats";
 import { findSpawn } from "@/app/game/spawn";
-import { MAX_HEALTH, type Cave, type CavePlayer, type Position } from "@/app/types/cave";
+import { MAX_HEALTH, type Cave, type CavePlayer, type DeathCause, type DeathView, type Position } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
+
+// Tempo na lápide antes de poder renascer.
+export const RESPAWN_MS = 20_000;
+// O pedido de renascer pode chegar um pouco antes por causa da rede.
+const RESPAWN_GRACE_MS = 300;
 
 export type DamageResult = "hurt" | "died" | "ally";
 
@@ -13,7 +18,7 @@ export function playerDamageOf(weapon: Weapon): number {
 // Jogador do time adversário de `attacker` parado em `position` (se houver).
 export function enemyAt(cave: Cave, attacker: CavePlayer | undefined, position: Position): CavePlayer | undefined {
   for (const player of cave.players.values()) {
-    if (player.position.x !== position.x || player.position.y !== position.y) continue;
+    if (player.dead || player.position.x !== position.x || player.position.y !== position.y) continue;
     if (attacker && (player.id === attacker.id || player.team === attacker.team)) continue;
     return player;
   }
@@ -21,9 +26,10 @@ export function enemyAt(cave: Cave, attacker: CavePlayer | undefined, position: 
 }
 
 // Tira `amount` da vida de `target`. Aliado (e o próprio atacante) não leva
-// dano. Vida zerada: renasce na hora na base do time com a vida cheia,
-// mantendo armas e pontos de matéria.
-export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, target: CavePlayer, amount: number): DamageResult {
+// dano, e quem já está morto não leva mais. Vida zerada: o jogador morre e fica
+// parado onde caiu (lápide) até renascer, com `cause` dizendo como morreu.
+export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, target: CavePlayer, amount: number, cause: DeathCause): DamageResult {
+  if (target.dead) return "died";
   if (attacker && (attacker.id === target.id || attacker.team === target.team)) return "ally";
   // Cheats de teste: vida infinita de quem é atingido, golpe que mata de quem ataca.
   if (cheatOn(target, "godMode")) return "hurt";
@@ -32,10 +38,25 @@ export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, targe
   target.health = Number(Math.max(0, target.health - amount).toFixed(6));
   if (target.health > 0) return "hurt";
 
-  target.health = MAX_HEALTH;
-  target.position = findSpawn(cave, target.team, target.id);
-  target.exact = { ...target.position };
-  target.floor = 0;
-  target.stairsLocked = false;
+  target.dead = { cause, killer: attacker?.username, until: Date.now() + RESPAWN_MS };
   return "died";
+}
+
+// Renasce na base do time com a vida cheia, mantendo armas e pontos de matéria.
+// Só vale depois do tempo na lápide. Devolve true se renasceu.
+export function respawnPlayer(cave: Cave, player: CavePlayer, now = Date.now()): boolean {
+  if (!player.dead || now < player.dead.until - RESPAWN_GRACE_MS) return false;
+  player.dead = undefined;
+  player.health = MAX_HEALTH;
+  player.position = findSpawn(cave, player.team, player.id);
+  player.exact = { ...player.position };
+  player.floor = 0;
+  player.stairsLocked = false;
+  return true;
+}
+
+// O que a tela de morte mostra (só para quem está morto).
+export function deathView(player: CavePlayer, now = Date.now()): DeathView | undefined {
+  const { dead } = player;
+  return dead && { ...dead.cause, killer: dead.killer, remainingMs: Math.max(0, dead.until - now) };
 }

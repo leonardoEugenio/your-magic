@@ -93,7 +93,7 @@ export function detonate(cave: Cave, id: string, now = 0): number {
       const angle = distance === 0 ? target.aimAngle : (Math.atan2(dy, dx) * 180) / Math.PI;
       // Sem atacante, damagePlayer fere qualquer um: é assim que o dono se fere.
       const attacker = target === owner ? undefined : owner;
-      const result = damagePlayer(cave, attacker, target, c4DamageAt(distance, group.length));
+      const result = damagePlayer(cave, attacker, target, c4DamageAt(distance, group.length), { how: "c4" });
       if (result !== "died") survivors.push({ target, distance, step: snapStep(angle) });
     }
     // Do mais longe para o mais perto, para ninguém bloquear quem vem atrás.

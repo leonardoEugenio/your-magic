@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { CaveHud } from "@/app/components/cave/cave-hud";
+import { DeathScreen } from "@/app/components/cave/death-screen";
 import { CaveView } from "@/app/components/cave/cave-view";
 import { CheatMenu } from "@/app/components/cave/cheat-menu";
 import { WeaponBar } from "@/app/components/cave/weapon-bar";
@@ -55,6 +56,7 @@ export default function Home() {
     reload,
     buyItem,
     detonate,
+    respawn,
     forgeWeapon,
   } = useRoom();
   const { shadow, toggleShadow } = useShadowSetting();
@@ -76,7 +78,7 @@ export default function Home() {
   }, [chooseTeam, error, joiningTeam, player]);
 
   // Com a lista de times ou a loja aberta, as teclas do jogo ficam paradas.
-  useMoveKeys(view !== null && !teamsOpen && !shopOpen, {
+  useMoveKeys(view !== null && !view.death && !teamsOpen && !shopOpen, {
     onMove: move,
     onAttack: attack,
     onSelectSlot: selectSlot,
@@ -133,6 +135,7 @@ export default function Home() {
           </p>
         )}
         <CaveView view={view} username={player.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} onSend={send} />
+        {view.death && <DeathScreen key={view.death.remainingMs} death={view.death} onRespawn={respawn} />}
         {revealed && <ForgeReveal key={revealed.id} slot={revealed.slot} onClose={dismissReveal} />}
         {cheatsOpen && <CheatMenu enabled={view.cheats ?? []} onToggle={(id, on) => send({ type: "cheat", id, on })} onClose={() => setCheatsOpen(false)} />}
       </div>

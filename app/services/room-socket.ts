@@ -90,6 +90,13 @@ export function attachRoomSocket(
         send(socket, { type: "error", code: "MENSAGEM_INVALIDA", message: "Mensagem inválida" });
         return;
       }
+      // Na lápide só dá para renascer (quando o tempo acabar), medir o ping e trocar de time.
+      if (message.type === "respawn") {
+        if (cave.respawn(playerId)) sendViews(sockets, cave, lastSight);
+        return;
+      }
+      const lying = cave.isDead(playerId);
+      if (lying && message.type !== "ping" && message.type !== "chooseTeam" && message.type !== "join") return;
       if (message.type === "move") {
         if (cave.move(playerId, message.dx, message.dy, message.seq)) sendViews(sockets, cave, lastSight);
         return;

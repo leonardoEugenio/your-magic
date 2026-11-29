@@ -56,9 +56,11 @@ export function PlayerSprite({ sprite, self = false, lookAngle }: SpriteProps) {
         style={{ marginBottom: "calc(var(--cell) * 0.72)" }}
       >
         <span className="whitespace-nowrap rounded bg-black/60 px-1 text-[10px] leading-tight text-white">{sprite.username}</span>
-        <span className="block w-4/5">
-          <HealthBar health={sprite.health} variant="sprite" />
-        </span>
+        {!sprite.dead && (
+          <span className="block w-4/5">
+            <HealthBar health={sprite.health} variant="sprite" />
+          </span>
+        )}
       </span>
     </span>
   );

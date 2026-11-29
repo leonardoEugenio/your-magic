@@ -37,6 +37,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("buyItem"), item: z.enum(SHOP_ITEM_IDS) }),
   // Tecla F: detona todos os C4 do jogador.
   z.object({ type: z.literal("detonate") }),
+  // Renascer depois do tempo na lápide.
+  z.object({ type: z.literal("respawn") }),
   z.object({
     type: z.literal("forgeWeapon"),
     prompt: z.string().trim().min(PROMPT_MIN_LENGTH).max(PROMPT_MAX_LENGTH),

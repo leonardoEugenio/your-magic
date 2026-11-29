@@ -17,6 +17,7 @@ import { isBreakable, viewChar } from "@/app/game/blocks";
 import { mapCell, visibleMapRows } from "@/app/game/line-of-sight";
 import { litCells } from "@/app/game/vision-light";
 import { cheatOn, enabledCheats } from "@/app/game/cheats";
+import { deathView } from "@/app/game/health";
 import { minerView } from "@/app/game/miner";
 import { fullMapRows, revealedWindow } from "@/app/game/reveal";
 
@@ -56,6 +57,7 @@ function spriteOf(player: CavePlayer): SpriteState {
     forges: player.forges,
     health: player.health, dashes: player.dashes, dashAngle: player.dashAngle,
     hitAngle: player.hitAngle,
+    dead: player.dead !== undefined,
   };
 }
 
@@ -182,7 +184,7 @@ export function buildView(cave: Cave, playerId: string): PlayerView {
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal) },
+    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), death: deathView(me) },
     lit: litInView,
   };
 }

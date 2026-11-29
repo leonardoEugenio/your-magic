@@ -10,6 +10,7 @@ import type { CheatId } from "@/app/types/cheats";
 import { build, dismantle, type BuildResult, type DismantleResult } from "@/app/game/structures";
 import type { BuildableType } from "@/app/types/structure";
 import { attack, createCave, cycleSlot, look, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
+import { respawnPlayer } from "@/app/game/health";
 import { generateMap } from "@/app/game/map";
 import { buildView } from "@/app/game/vision";
 import type { BuyResult, ShopItemId } from "@/app/types/shop";
@@ -52,6 +53,10 @@ export type CaveSession = {
   buyItem(playerId: string, itemId: ShopItemId): BuyResult;
   // Tecla F: explode os C4 do jogador. Devolve true se havia C4 para explodir.
   detonate(playerId: string): boolean;
+  // Está na lápide? Morto não anda, não ataca nem compra.
+  isDead(playerId: string): boolean;
+  // Renasce se o tempo da lápide acabou. Devolve true se renasceu.
+  respawn(playerId: string): boolean;
   // Cheats de teste. `setCheat` devolve true se mudou (em produção nunca muda);
   // `cheatTick` repõe os saldos infinitos antes de cada ação do jogador.
   setCheat(playerId: string, id: CheatId, on: boolean): boolean;
@@ -175,6 +180,15 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     buyItem(playerId, itemId) {
       return buyItem(cave, playerId, itemId);
+    },
+
+    isDead(playerId) {
+      return cave.players.get(playerId)?.dead !== undefined;
+    },
+
+    respawn(playerId) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && respawnPlayer(cave, player, now());
     },
 
     detonate(playerId) {

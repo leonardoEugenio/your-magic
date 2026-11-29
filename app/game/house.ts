@@ -100,7 +100,7 @@ export function roofStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle
   for (let distance = 0.5; distance <= weapon.max_range; distance += 0.5) {
     const at = { x: Math.round(player.position.x + Math.cos(radians) * distance), y: Math.round(player.position.y + Math.sin(radians) * distance) };
     const enemy = enemyAt(cave, player, at);
-    if (enemy) return void damagePlayer(cave, player, enemy, playerDamageOf(weapon));
+    if (enemy) return void damagePlayer(cave, player, enemy, playerDamageOf(weapon), { how: "weapon", weapon: weapon.name });
   }
 }
 
