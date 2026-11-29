@@ -11,6 +11,7 @@ export const soundProfileSchema = z
     fullVolumeRange: z.number().min(0),
     volume: z.number().min(0).max(1),
     falloff: z.enum(FALLOFFS),
+    pan: z.number().min(0).max(1).optional(),
   })
   .refine((profile) => profile.fullVolumeRange <= profile.range, {
     message: "fullVolumeRange não pode passar do alcance",

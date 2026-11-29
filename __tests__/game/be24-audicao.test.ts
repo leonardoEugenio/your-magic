@@ -1,4 +1,4 @@
-import { hearingVolume, hearingVolumeAt } from "@/app/game/sound";
+import { hearingAt, hearingPan, hearingVolume, hearingVolumeAt } from "@/app/game/sound";
 import { soundProfileSchema } from "@/app/lib/sound-schema";
 import type { SoundProfile } from "@/app/types/sound";
 
@@ -54,7 +54,32 @@ describe("be24 — perfil de audição", () => {
       { ...LINEAR, volume: -0.1 },
       { ...LINEAR, volume: 1.1 },
       { ...LINEAR, falloff: "exponencial" },
+      { ...LINEAR, pan: -0.1 },
+      { ...LINEAR, pan: 1.5 },
     ];
     for (const profile of invalid) expect(soundProfileSchema.safeParse(profile).success).toBe(false);
+  });
+
+  it("@spec:AC-274 fonte à esquerda sai no fone esquerdo e à direita no direito, na medida do pan", () => {
+    const quemOuve = { x: 10, y: 10 };
+    expect(hearingPan(quemOuve, { x: 6, y: 10 }, LINEAR)).toBeCloseTo(-0.8); // padrão 0,8, toda à esquerda
+    expect(hearingPan(quemOuve, { x: 14, y: 10 }, LINEAR)).toBeCloseTo(0.8);
+    // Na diagonal (3, 4): dx / distância = 3 / 5.
+    expect(hearingPan(quemOuve, { x: 13, y: 14 }, { ...LINEAR, pan: 1 })).toBeCloseTo(0.6);
+  });
+
+  it("@spec:AC-274 em cima, embaixo, no mesmo lugar ou com pan 0 o som fica no centro", () => {
+    const quemOuve = { x: 10, y: 10 };
+    expect(hearingPan(quemOuve, { x: 10, y: 4 }, LINEAR)).toBeCloseTo(0);
+    expect(hearingPan(quemOuve, { x: 10, y: 16 }, LINEAR)).toBeCloseTo(0);
+    expect(hearingPan(quemOuve, quemOuve, LINEAR)).toBe(0);
+    expect(hearingPan(quemOuve, { x: 2, y: 10 }, { ...LINEAR, pan: 0 })).toBeCloseTo(0);
+  });
+
+  it("@spec:AC-274 volume e pan juntos para quem ouve", () => {
+    expect(hearingAt({ x: 0, y: 0 }, { x: 6, y: 0 }, LINEAR)).toEqual({
+      volume: hearingVolume(6, LINEAR),
+      pan: expect.closeTo(0.8),
+    });
   });
 });

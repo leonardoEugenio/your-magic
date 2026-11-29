@@ -14,16 +14,19 @@ longe. Por isso (1) os sons são gerados **secos** (microfone perto, sem eco), j
 (2) a queda do volume é **parametrizada** num perfil de audição reutilizável (alcance, distância de volume cheio, volume,
 curva), que serve para estes 6 sons e para qualquer outra fonte de som futura (magias, construções...).
 
-Os 6 sons (efeito do catálogo `.claude/skills/gerar-audio/efeitos.json`):
+Os 9 sons (efeito do catálogo `.claude/skills/gerar-audio/efeitos.json`):
 
 | som pedido | categoria/efeito | equipamento no jogo |
 |---|---|---|
 | tiro | `disparos-projeteis/tiro-pistola` | Pistola |
-| flecha | `disparos-projeteis/flecha` | Arco |
+| flecha voando | `disparos-projeteis/flecha-voo` | Arco (só o voo, sem impacto) |
+| flecha acertando | `disparos-projeteis/flecha-acerta` | Arco (toc de madeira ao atingir algo) |
 | dash | `dash-movimento/dash` | dash da Espada |
 | explosão | `explosoes/bomba` | C4 e mina terrestre |
 | bloco quebrando | `colisoes-blocos/bloco-quebra` | Picareta / golpe no bloco |
 | clique da mineradora | `maquinas/clique-mineradora` | mineradora com bateria |
+| acerto em jogador | `socos-impactos/acerto-jogador` | qualquer arma que acerta um jogador (toca para quem acertou) |
+| dano recebido | `socos-impactos/dano-recebido` | qualquer dano (toca para quem levou) |
 
 ## Histórias
 
@@ -32,10 +35,10 @@ Os 6 sons (efeito do catálogo `.claude/skills/gerar-audio/efeitos.json`):
 Como dono do produto, quero ouvir 5 opções de som para cada equipamento, geradas localmente e guardadas com seus
 originais, para escolher qual entra no jogo antes de qualquer integração.
 
-#### AC-267 — Cada um dos 6 sons tem 5 variações diferentes na biblioteca
+#### AC-267 — Cada um dos 9 sons tem 5 variações diferentes na biblioteca
 
 - **Dado** a biblioteca da skill `gerar-audio` depois da geração
-- **Quando** se olha a pasta `originais/` de cada um dos 6 efeitos da tabela
+- **Quando** se olha a pasta `originais/` de cada um dos 9 efeitos da tabela
 - **Então** há as variações `v1` a `v5`, cada uma com seu arquivo de metadados, todas com o prompt do catálogo e sementes (seed) diferentes entre si
 
 #### AC-268 — Cada variação é um WAV curto e válido
@@ -61,16 +64,22 @@ para saber de onde vem a ação sem ouvir o mapa inteiro.
 - **Quando** se calcula o volume de um som a `d` células de quem ouve
 - **Então** até `fullVolumeRange` o volume é `volume`; de `range` em diante é 0; no meio cai sem subir nunca (na `linear`, metade do caminho dá metade do volume; na `suave`, a queda começa e termina devagar)
 
+#### AC-274 — O som vem do lado de onde está a fonte (estéreo)
+
+- **Dado** um perfil de audição com `pan` (0 a 1, padrão 0,8) e uma fonte a `dx` células na horizontal de quem ouve
+- **Quando** se calcula o pan do som (−1 = só fone esquerdo, +1 = só direito)
+- **Então** fonte à esquerda dá pan negativo e à direita positivo, proporcional a `dx` dividido pela distância e multiplicado por `pan`; fonte exatamente em cima, embaixo ou no mesmo lugar dá 0; com `pan` 0 o som fica sempre no centro
+
 #### AC-272 — Perfil de audição inválido é recusado
 
 - **Dado** um perfil de audição vindo de catálogo ou de outra fonte (ex.: magia gerada por IA)
 - **Quando** ele é validado
-- **Então** é recusado se o alcance não estiver entre 1 e 40 células, se o volume cheio passar do alcance, se o volume não estiver entre 0 e 1 ou se a curva for desconhecida
+- **Então** é recusado se o alcance não estiver entre 1 e 40 células, se o volume cheio passar do alcance, se o volume não estiver entre 0 e 1, se a curva for desconhecida ou se o `pan` não estiver entre 0 e 1
 
-#### AC-273 — Cada um dos 6 sons tem perfil de audição e prompt seco
+#### AC-273 — Cada um dos 9 sons tem perfil de audição e prompt seco
 
 - **Dado** o catálogo da skill `gerar-audio`
-- **Quando** se olham os 6 efeitos dos equipamentos
+- **Quando** se olham os 9 efeitos dos equipamentos
 - **Então** cada um tem um perfil de audição válido, e o prompt pede som seco (`close mic` e `dry`), sem ambiente de caverna
 
 #### AC-270 — Nenhum som entra no jogo sem aprovação
@@ -92,7 +101,10 @@ para saber de onde vem a ação sem ouvir o mapa inteiro.
 |---|---|---|---|
 | ASM-163 | "click da mina da mineradora" é o clique mecânico da **mineradora** (a máquina que produz minério com a bateria), não a mina terrestre; ganha uma categoria nova `maquinas` | aberta | — |
 | ASM-164 | "explosão" usa o efeito `bomba` do catálogo, servindo para C4 e mina terrestre; a bomba de teste (gerada com eco de caverna) é descartada da biblioteca e as 5 variações saem com o prompt seco | aberta | — |
-| ASM-165 | "tiro" é o da Pistola e "flecha" é o disparo do Arco (corda + flecha voando) | aberta | — |
+| ASM-165 | "tiro" é o da Pistola e "flecha" é o disparo do Arco (corda + flecha voando) | invalidada | 2026-11-29: o usuário recusou as 5 flechas (vinham com o impacto junto). Virou dois sons: `flecha-voo` (só a flecha viajando) e `flecha-acerta` (toc de madeira ao atingir algo). As recusadas ficam em `biblioteca/_recusados/` |
+| ASM-171 | O dash leva um chiado elétrico sutil ("faint subtle electric static fizz"), sem estalo de raio, pedido do usuário em 2026-11-29; as 5 versões sem o elétrico vão para `biblioteca/_recusados/` | confirmada | pedido do usuário |
+| ASM-172 | Acerto e dano (pedido do usuário em 2026-11-29): `acerto-jogador` toca só para quem acertou (`ouvinte: atacante`); `dano-recebido` toca cheio para quem levou e, para os outros, pelo perfil de audição (`ouvinte: atingido`, alcance 6). Sem voz/grito: só impacto | aberta | — |
+| ASM-173 | Estéreo pela posição horizontal (pedido do usuário em 2026-11-29): `pan = pan_do_perfil × dx / distância`; o vertical (em cima/embaixo) não tem como ir para dois canais e fica só no volume. Na integração o WAV aprovado vira mono (arquivo novo) para o pan do jogo não brigar com o estéreo do arquivo; `acerto-jogador` tem `pan` 0 | aberta | — |
 | ASM-166 | O modelo usado é o Stable Audio 3.0 SFX (licença Stability AI Community, uso comercial condicional a receita anual < US$ 1 mi), aceito pelo usuário em 2026-11-29 | confirmada | escolheu "Baixar e gerar teste" sabendo da condição |
 | ASM-168 | Alcances (em células; a visão é 9): explosão 20, tiro 14, bloco quebrando 10, flecha 8, clique da mineradora 7, dash 6. Volume cheio até 2 células; explosão até 4 | aberta | — |
 | ASM-169 | A distância é a euclidiana entre o centro de quem ouve e o da fonte; paredes não abafam o som (por enquanto) | aberta | — |
@@ -103,4 +115,4 @@ para saber de onde vem a ação sem ouvir o mapa inteiro.
 
 | ID | Pergunta | Status | Resposta |
 |---|---|---|---|
-| Q-062 | Qual das 5 variações fica em cada som? | aberta | — (galeria de aprovação) |
+| Q-062 | Qual das 5 variações fica em cada som? | aberta | Parcial (2026-11-29): tiro = v1 e v2 (o jogo sorteia entre as duas). Faltam os outros 6 |

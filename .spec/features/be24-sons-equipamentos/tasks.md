@@ -31,3 +31,9 @@
 - Arquivos: app/types/sound.ts, app/lib/sound-schema.ts, app/game/sound.ts, __tests__/game/be24-audicao.test.ts
 - Notas: função pura `hearingVolume(distance, profile)` e `hearingVolumeAt(listener, source, profile)`; tipo
   `SoundProfile` em `app/types`; esquema Zod em `app/lib` (o mesmo que validará perfil vindo da IA). Nada toca som.
+
+## T-109 — Estéreo: o som vem do lado da fonte [pendente]
+
+- Refs: US-084, AC-274, AC-272
+- Arquivos: app/types/sound.ts, app/lib/sound-schema.ts, app/game/sound.ts, __tests__/game/be24-audicao.test.ts, .claude/skills/gerar-audio/efeitos.json
+- Notas: campo opcional `pan` no `SoundProfile` (padrão 0,8) e `hearingPan(listener, source, profile)`; `hearingAt` devolve volume e pan juntos.
