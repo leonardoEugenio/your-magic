@@ -26,7 +26,7 @@
 
 ## T-097 — Arte: dash como raio reto com partículas [pendente]
 - Refs: US-077, AC-255
-- Arquivos: .claude/skills/pixel-art/arte/efeitos/raio-dash.mjs, public/sprites/efeitos/raio-dash.png, public/sprites/efeitos/raio-dash.json, app/components/cave/dash-effect.tsx, app/components/cave/player-sprite.tsx, app/globals.css, __tests__/components/be22-raio-dash.test.tsx
+- Arquivos: .claude/skills/pixel-art/arte/efeitos/raio-dash.mjs, public/sprites/efeitos/raio-dash.png, public/sprites/efeitos/raio-dash.json, app/components/cave/dash-effect.tsx, app/components/cave/player-sprite.tsx, app/components/cave/camera-layer.tsx, app/components/cave/cave-view.tsx, app/globals.css, __tests__/components/be22-raio-dash.test.tsx
 - Esforço: medio
 
 ## T-098 — O próprio tiro por cima da sombra [pendente]

@@ -1,11 +1,10 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { DashEffect } from "@/app/components/cave/dash-effect";
+import { DashEffect, RAIO_MS } from "@/app/components/cave/dash-effect";
 import { HealthBar } from "@/app/components/cave/health-bar";
-import { DASH_MS } from "@/app/lib/actor-pose";
 import { lookDirection } from "@/app/lib/look-direction";
-import type { SpriteState } from "@/app/types/cave";
+import type { Position, SpriteState } from "@/app/types/cave";
 
 // O corpo e a arma do boneco são desenhados no PixiJS junto do mapa
 // (app/lib/actor-scene.ts). Aqui ficam o que é texto e interface: nome, barra
@@ -31,11 +30,17 @@ function useFlash(trigger: number, durationMs: number): boolean {
 const FACING_ANGLE = { right: 0, down: 90, left: 180, up: -90 };
 
 // `lookAngle`: mira de quem desenha o próprio boneco (mais rápida que a do servidor).
-type SpriteProps = { sprite: SpriteState; self?: boolean; lookAngle?: number };
+// `at`: posição do boneco no mapa: o raio do dash vai dela até onde o dash começou.
+type SpriteProps = { sprite: SpriteState; self?: boolean; lookAngle?: number; at?: Position };
 
-export function PlayerSprite({ sprite, self = false, lookAngle }: SpriteProps) {
-  const dashing = useFlash(sprite.dashes, DASH_MS);
-  const bandColor = sprite.team === "vermelho" ? "#dc2626" : "#2563eb";
+// Comprimento do raio em células: do começo do dash até o boneco (sem os dados, 1).
+function dashLength(sprite: SpriteState, at?: Position): number {
+  if (!at || !sprite.dashFrom) return 1;
+  return Math.hypot(at.x - sprite.dashFrom.x, at.y - sprite.dashFrom.y);
+}
+
+export function PlayerSprite({ sprite, self = false, lookAngle, at }: SpriteProps) {
+  const dashing = useFlash(sprite.dashes, RAIO_MS);
 
   return (
     <span
@@ -49,7 +54,7 @@ export function PlayerSprite({ sprite, self = false, lookAngle }: SpriteProps) {
       data-punches={sprite.punches}
     >
       {/* key = nº de dashes: cada dash recomeça a animação */}
-      {dashing && <DashEffect key={sprite.dashes} angle={sprite.dashAngle ?? FACING_ANGLE[sprite.facing]} bandColor={bandColor} />}
+      {dashing && <DashEffect key={sprite.dashes} angle={sprite.dashAngle ?? FACING_ANGLE[sprite.facing]} length={dashLength(sprite, at)} />}
       {/* A cabeça do desenho passa meia célula do topo da caixa: o nome fica acima dela. */}
       <span
         className="pointer-events-none absolute bottom-full z-10 flex w-full flex-col items-center gap-px"

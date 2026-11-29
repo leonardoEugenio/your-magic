@@ -96,21 +96,31 @@ body {
   100% { transform: scale(1, 1); filter: drop-shadow(0 0 0 #38bdf8); }
 }
 
-@keyframes dash-trail {
-  0% { opacity: 1; }
+/* Dash (be22): raio reto em pixel art (folha efeitos/raio-dash) que afina e some
+   em 300 ms, com faíscas que brilham, sobem um pouco e se apagam. */
+@keyframes dash-frames {
+  from { background-position: 0 var(--frame-y); }
+  to { background-position: var(--frame-to) var(--frame-y); }
+}
+@keyframes dash-raio-fade {
+  0%, 60% { opacity: 1; }
   100% { opacity: 0; }
 }
-
-@keyframes dash-slash {
-  0% { opacity: 0; clip-path: inset(0 0 100% 0); }
-  30% { opacity: 1; }
-  70% { opacity: 1; clip-path: inset(0 0 0 0); }
-  100% { opacity: 0; clip-path: inset(0 0 0 0); }
+@keyframes dash-faisca-float {
+  0% { opacity: 1; transform: translate(-50%, -50%); }
+  100% { opacity: 0; transform: translate(-50%, calc(-50% - var(--cell) * 0.3)); }
 }
-
-.sprite-dashing .sprite-body { animation: sprite-dash 220ms ease-out; }
-.dash-trail { animation: dash-trail 220ms ease-out forwards; }
-.dash-slash { animation: dash-slash 220ms ease-out forwards; }
+.dash-raio {
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  animation: dash-frames 300ms steps(3) forwards, dash-raio-fade 300ms linear forwards;
+}
+.dash-faisca {
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  opacity: 0;
+  animation: dash-frames 300ms steps(4) forwards, dash-faisca-float 300ms ease-out forwards;
+}
 
 /* Bloco quebrando (be04, be21): a célula treme, pisca, solta poeira e os
    pedaços (da cor do material) voam para fora, giram e caem. ~450 ms.
