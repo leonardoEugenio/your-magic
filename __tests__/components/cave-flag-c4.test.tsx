@@ -38,8 +38,9 @@ describe("bandeira e C4 desenhados", () => {
 
   it("@spec:AC-145 C4 plantado visível aparece desenhado na célula", () => {
     const { container } = render(<CaveView view={viewWith(rows, [{ x: 4, y: 3 }])} username="robin" />);
-    expect(container.querySelectorAll("svg[data-c4]")).toHaveLength(1);
-    expect(container.querySelector('[data-at="4,3"] svg[data-c4]')).toBeInTheDocument();
+    // Pixel art (54a04c4): o bloco de C4 da folha de itens.
+    expect(container.querySelectorAll("[data-c4]")).toHaveLength(1);
+    expect(container.querySelector('[data-at="4,3"] [data-c4] [data-item-icon="c4"]')).toBeInTheDocument();
     expect(container.querySelector('[data-x="4"][data-y="3"]')).toHaveAttribute("data-charge", "true");
   });
 });

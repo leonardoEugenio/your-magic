@@ -21,7 +21,8 @@ function emptyView(): PlayerView {
 }
 
 describe("mira livre", () => {
-  it("@spec:AC-125 a mira circular acompanha o mouse com um traço de direção", () => {
+  // O círculo e o traço da mira foram retirados (69329b7): vale a mira seguir o mouse.
+  it("@spec:AC-125 a mira acompanha o mouse", () => {
     const onAim = jest.fn();
     const onAttack = jest.fn();
     const { container } = render(<CaveView view={emptyView()} username="robin" aimAngle={0} onAim={onAim} onAttack={onAttack} />);
@@ -30,8 +31,7 @@ describe("mira livre", () => {
       value: () => ({ left: 0, top: 0, width: 200, height: 100, right: 200, bottom: 100, x: 0, y: 0, toJSON() {} }),
     });
 
-    expect(container.querySelector("[data-aim-reticle] circle")).toBeInTheDocument();
-    expect(container.querySelector("[data-aim-reticle] line")).toBeInTheDocument();
+    expect(container.querySelector("[data-aim-reticle]")).toBeNull();
     const mouseMove = createEvent.mouseMove(frame, { clientX: 200, clientY: 100 });
     Object.defineProperties(mouseMove, { movementX: { value: 10 }, movementY: { value: 5 } });
     fireEvent(frame, mouseMove);

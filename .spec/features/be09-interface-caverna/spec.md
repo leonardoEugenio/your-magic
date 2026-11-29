@@ -69,7 +69,7 @@ para distinguir com clareza onde posso andar e o que preciso quebrar.
 
 - **Dado** um jogador vendo células de caminho
 - **Quando** a caverna é exibida
-- **Então** o chão aparece roxo escuro com textura discreta e algumas células têm pedrinhas de tamanhos e agrupamentos diferentes (entre 10% e 35% das células de chão)
+- **Então** o chão aparece roxo escuro com textura discreta e algumas células têm pedrinhas de tamanhos e agrupamentos diferentes (entre 5% e 17,5% das células de chão; metade dos enfeites desde 19ba255)
 - **E** a mesma célula do mapa mostra sempre as mesmas pedrinhas, inclusive depois que o jogador anda
 - **E** o chão não tem cristais nem tochas, só pedrinhas
 

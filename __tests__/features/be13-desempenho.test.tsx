@@ -75,7 +75,7 @@ function explore() {
 }
 
 describe("be13 — caverna redesenha só o que mudou (com o PixiJS da be15)", () => {
-  it("@spec:AC-129 mexer a mira 20 vezes não redesenha nenhum bloco, só a mira gira", () => {
+  it("@spec:AC-129 mexer a mira 20 vezes não redesenha nenhum bloco, só o ângulo da mira muda", () => {
     const { paint, explored, last } = explore();
     const { rerender, container } = render(<CaveView view={last} username="robin" aimAngle={0} />);
     const grid = container.querySelector('[role="grid"]')!.innerHTML;
@@ -84,7 +84,8 @@ describe("be13 — caverna redesenha só o que mudou (com o PixiJS da be15)", ()
     paint.chunks.sync(last, explored);
     expect(paint.painted()).toBe(0);
     expect(container.querySelector('[role="grid"]')!.innerHTML).toBe(grid);
-    expect(container.querySelector("[data-aim-reticle] g")).toHaveAttribute("transform", expect.stringContaining("rotate(20)"));
+    // Sem indicador desenhado (69329b7): o quadro só guarda o ângulo novo.
+    expect(container.querySelector("[data-cave-frame]")).toHaveAttribute("data-aim-angle", "20");
   });
 
   it("@spec:AC-130 um passo desenha no máximo 100 blocos, não os que continuam na tela", () => {

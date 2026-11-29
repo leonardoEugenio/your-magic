@@ -24,7 +24,8 @@ describe("revelação da arma criada", () => {
     expect(card).toHaveTextContent("Arma espada 3");
     expect(card).toHaveTextContent("Tipo: corpo a corpo");
     expect(card).toHaveTextContent("custa 3 pontos de matéria");
-    expect(card.querySelector('[data-icon="weapon"] [data-part="weapon-corpo_a_corpo"]')).not.toBeNull();
+    // Pixel art (54a04c4): o ícone é o desenho da arma na folha de itens.
+    expect(card.querySelector("[data-item-icon]")).not.toBeNull();
   });
 
   it("@spec:AC-109 some sozinho depois de 2,5 s", () => {
