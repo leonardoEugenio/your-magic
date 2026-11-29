@@ -1,7 +1,7 @@
 {
   "feature": "be31-c4-fantasma-limite-chao",
-  "timestamp": "2026-11-29T23:52:49.045Z",
-  "gitRev": "1af0751",
+  "timestamp": "2026-11-29T23:57:29.418Z",
+  "gitRev": "aaf21b2",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
