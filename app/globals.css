@@ -180,6 +180,14 @@ body {
   60% { transform: translate(5px, 3px); }
   80% { transform: translate(-2px, -1px); }
 }
+@keyframes screen-shake-again {
+  0%, 100% { transform: translate(0, 0); }
+  15% { transform: translate(-8px, 3px); }
+  30% { transform: translate(7px, -4px); }
+  45% { transform: translate(-6px, -2px); }
+  60% { transform: translate(5px, 3px); }
+  80% { transform: translate(-2px, -1px); }
+}
 
 @keyframes forge-reveal {
   0% { transform: scale(0.3); opacity: 0; }
@@ -188,6 +196,19 @@ body {
 }
 
 .screen-shake { animation: screen-shake 400ms ease-out; }
+/* be22: mesmo tremor com outro nome, para um dano novo recomeçar a animação. */
+.screen-shake-again { animation: screen-shake-again 400ms ease-out; }
+
+/* Levou dano (be22): os cantos da tela ficam vermelhos e somem em 400 ms. */
+@keyframes hurt-vignette {
+  0% { opacity: 0; }
+  15% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.hurt-vignette {
+  background: radial-gradient(ellipse at center, transparent 45%, rgba(220, 38, 38, 0.35) 75%, rgba(185, 28, 28, 0.75) 100%);
+  animation: hurt-vignette 400ms ease-out forwards;
+}
 .forge-reveal { animation: forge-reveal 350ms ease-out; }
 
 /* Partículas da arma revelada (be10): saem do centro do cartão e desbotam. */

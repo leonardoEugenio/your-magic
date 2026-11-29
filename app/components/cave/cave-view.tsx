@@ -8,6 +8,7 @@ import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { PerfStats } from "@/app/components/cave/perf-stats";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
 import { useHitSound } from "@/app/hooks/use-hit-sound";
+import { shakeClass, useHurtFlash } from "@/app/hooks/use-hurt-flash";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { canBuildAt, cellUnderMouse, useBuildMode } from "@/app/hooks/use-build-mode";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
@@ -68,7 +69,9 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   // C4 explodiu perto (be16): o canvas e o quadro tremem juntos.
   const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
   useHitSound(view.hitsLanded);
-  const shake = shaking ? "screen-shake" : "";
+  // be22: levou dano → a tela treme e os cantos ficam vermelhos.
+  const hurt = useHurtFlash(view.self.health);
+  const shake = shakeClass(hurt, shaking);
   // Modo construção (fase A): o clique constrói em vez de atacar.
   const building = useBuildMode(true);
   const attackHandlers = useHeldMouseAttack(aimAngle, onAim, onAttack);
@@ -77,12 +80,13 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
     <>
       <IndustrialStatus industrial={view.industrial ?? 0} />
       <div ref={host} data-cave-host aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${shake}`} />
+      {hurt.active && <div key={hurt.count} data-hurt aria-hidden="true" className="hurt-vignette pointer-events-none fixed inset-0 z-10" />}
       <PerfStats />
       <div
         ref={frame}
         data-cave-frame
         data-cave-world
-        {...{ "data-aim-angle": aimAngle, "data-shadow": shadow ? "on" : "off", "data-shake": shaking ? "true" : undefined }}
+        {...{ "data-aim-angle": aimAngle, "data-shadow": shadow ? "on" : "off", "data-shake": shaking || hurt.active ? "true" : undefined }}
         onMouseMove={(event) => {
           if (building.active) building.setHover(cellUnderMouse(event, view, selfMotion));
           if (event.movementX === 0 && event.movementY === 0) return;
