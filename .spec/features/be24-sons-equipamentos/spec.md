@@ -77,7 +77,7 @@ para saber de onde vem a ação sem ouvir o mapa inteiro.
 
 - **Dado** o código do jogo (`app/`) e os arquivos públicos (`public/`)
 - **Quando** se procura por arquivos de áudio ou referência à biblioteca de sons
-- **Então** não há nenhum `.wav`/`.ogg`/`.mp3` em `public/` nem referência a `gerar-audio` ou a arquivo de áudio no código do jogo
+- **Então** não há nenhum `.wav`/`.ogg`/`.mp3` em `public/`, e o código do jogo não aponta para arquivo de áudio nem para a biblioteca/`prontos` da skill `gerar-audio`
 
 ## Fora de escopo
 
