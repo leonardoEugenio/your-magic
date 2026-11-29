@@ -4,6 +4,7 @@ import { breakArea } from "@/app/game/area";
 import { terrainAt } from "@/app/game/structures";
 import { directionForAngle } from "@/app/game/grid";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
+import { emitSound } from "@/app/game/sound";
 import type { Cave, CavePlayer, Projectile } from "@/app/types/cave";
 import { isRanged, isReady, type Weapon, type WeaponSlot } from "@/app/types/weapon";
 
@@ -43,6 +44,14 @@ function enemyNear(cave: Cave, owner: CavePlayer, point: { x: number; y: number 
   return nearest;
 }
 
+// O Arco solta flecha (o resto, tiro): o mesmo critério da tela para o desenho (ASM-194).
+const isArrow = (projectile: Projectile): boolean => projectile.weapon.name === "Arco";
+
+// A flecha bateu em algo (parede, rocha, borda ou jogador): som de madeira (ASM-195).
+function arrowHit(cave: Cave, projectile: Projectile, at: { x: number; y: number }): void {
+  if (isArrow(projectile)) emitSound(cave, "flecha-acerta", at);
+}
+
 function stepMsFor(speed: number): number {
   const cellsPerSecond = Math.min(PROJECTILE_MAX_SPEED, Math.max(PROJECTILE_MIN_SPEED, speed));
   return Math.max(0.1, 250 / cellsPerSecond);
@@ -66,18 +75,19 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
 
   if (isBreakable(cell)) {
     if (!projectile.fromRoof) breakArea(cave, owner, cellPosition, projectile.direction, projectile.weapon, true);
+    arrowHit(cave, projectile, projectile.position);
     return false;
   }
   if (!isOpenGround(cell)) {
     if (!projectile.fromRoof) breakArea(cave, owner, projectile.position, projectile.direction, projectile.weapon, false);
+    arrowHit(cave, projectile, projectile.position);
     return false;
   }
   // Inimigo ao alcance da largura do tiro leva o dano e para o projétil (o aliado, o tiro atravessa).
   const enemy = owner && enemyNear(cave, owner, next, projectileWidthOf(projectile.weapon));
   if (enemy) {
-    const result = damagePlayer(cave, owner, enemy, playerDamageOf(projectile.weapon), { how: "weapon", weapon: projectile.weapon.name });
-    // be22: acertou quem não é aliado: a tela de quem atirou toca o som de acerto.
-    if (result !== "ally") owner.hitsLanded = (owner.hitsLanded ?? 0) + 1;
+    damagePlayer(cave, owner, enemy, playerDamageOf(projectile.weapon), { how: "weapon", weapon: projectile.weapon.name });
+    arrowHit(cave, projectile, enemy.exact);
     return false;
   }
   projectile.position = next;
@@ -112,6 +122,7 @@ export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
     weaponType: slot.weapon.weapon_type,
     weapon: slot.weapon,
   };
+  emitSound(cave, isArrow(projectile) ? "flecha-voo" : "tiro", player.exact);
   if (advance(cave, projectile, 1)) cave.projectiles.push(projectile);
   return "shot";
 }

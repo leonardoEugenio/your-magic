@@ -3,6 +3,7 @@ import { cheatOn } from "@/app/game/cheats";
 import { damagePlayer } from "@/app/game/health";
 import { slide, snapStep } from "@/app/game/slide";
 import { hitStructure } from "@/app/game/structures";
+import { emitSound } from "@/app/game/sound";
 import type { Cave, CavePlayer, PlantedCharge, Position } from "@/app/types/cave";
 
 // Quanto tempo a explosão fica na caverna para a tela animar (ASM-101).
@@ -24,6 +25,7 @@ let nextExplosionId = 1;
 // Registra uma explosão na caverna para a tela animar (C4 e mina, be19).
 export function addExplosion(cave: Cave, position: Position, radius: number, now = UNSTAMPED): void {
   cave.explosions.push({ id: nextExplosionId++, position: { ...position }, radius, at: now });
+  emitSound(cave, "bomba", position);
 }
 
 // Espaço com C4 na mão: planta na célula do jogador e gasta 1 carga.
