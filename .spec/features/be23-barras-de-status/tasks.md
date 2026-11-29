@@ -8,7 +8,7 @@
   Ordem: T-104 usa a folha de T-103 e a espera que T-102 põe na view.
 -->
 
-## T-102 — Servidor: espera da arma na mão na view [pendente]
+## T-102 — Servidor: espera da arma na mão na view [concluida]
 - Refs: US-082, AC-265
 - Arquivos: app/game/weapon-wait.ts, app/game/vision.ts, app/types/cave.ts, __tests__/game/be23-espera.test.ts
 - Esforço: medio
