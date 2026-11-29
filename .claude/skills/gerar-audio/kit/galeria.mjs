@@ -38,11 +38,12 @@ for (const [categoria, cat] of Object.entries(catalogo.categorias)) {
   for (const [efeito, ef] of Object.entries(cat.efeitos)) {
     const pasta = path.join(BIBLIOTECA, categoria, efeito, "originais");
     const wavs = fs.existsSync(pasta) ? fs.readdirSync(pasta).filter((f) => f.endsWith(".wav")).sort() : [];
-    const escolhido = aprovados[`${categoria}/${efeito}`];
+    // Aprovado: um nome ("tiro-pistola-v1") ou uma lista, quando o jogo sorteia entre variações.
+    const escolhidos = [aprovados[`${categoria}/${efeito}`] ?? []].flat();
     const celulas = wavs.map((wav) => {
       const meta = JSON.parse(fs.readFileSync(path.join(pasta, wav.replace(/\.wav$/, ".json")), "utf8"));
       const rel = path.relative(BIBLIOTECA, path.join(pasta, wav)).split(path.sep).join("/");
-      const ok = escolhido === wav.replace(/\.wav$/, "");
+      const ok = escolhidos.includes(wav.replace(/\.wav$/, ""));
       total++;
       return `<div class="var${ok ? " ok" : ""}"><b>${esc(wav.replace(/\.wav$/, ""))}${ok ? " ✓" : ""}</b>
         <audio controls preload="none" src="${esc(rel)}"></audio>

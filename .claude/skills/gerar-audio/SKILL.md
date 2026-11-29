@@ -18,8 +18,8 @@ O Mirli (era "Soundbox"; o repositório, o comando e as ferramentas MCP ainda se
 | `kit/organizar.mjs` | copia os WAVs do Mirli para a biblioteca, com um `.json` de metadados por variação. Nunca sobrescreve |
 | `kit/galeria.mjs` | monta `biblioteca/galeria.html` para ouvir e comparar as variações |
 | `biblioteca/<categoria>/<efeito>/originais/<efeito>-vN.wav` | as variações geradas, **intocadas** (fora do git, ver abaixo) |
-| `biblioteca/aprovados.json` | `{ "<categoria>/<efeito>": "<efeito>-vN" }`: a escolha da pessoa |
-| `prontos/<categoria>/<efeito>.wav` | cópia da variação aprovada (versionada, como os `prontos/` da skill pixel-art) |
+| `biblioteca/aprovados.json` | `{ "<categoria>/<efeito>": "<efeito>-vN" }` ou uma lista `["<efeito>-v1", "<efeito>-v2"]` quando o jogo sorteia entre variações |
+| `prontos/<categoria>/<efeito>-vN.wav` | cópia de cada variação aprovada (versionada, como os `prontos/` da skill pixel-art) |
 
 Categorias (pastas): `socos-impactos`, `explosoes`, `dash-movimento`, `disparos-projeteis`, `carregamento`, `colisoes-blocos`, `maquinas`.
 
@@ -31,6 +31,11 @@ Um som é ouvido por quem está até um alcance da fonte, mais baixo quanto mais
   `fullVolumeRange` (até onde sai cheio), `volume` (0 a 1) e `falloff` (`linear` ou `suave`). É o mesmo tipo `SoundProfile`
   de `app/types/sound.ts`, validado por `soundProfileSchema` (`app/lib/sound-schema.ts`); o volume a uma distância sai de
   `hearingVolume` (`app/game/sound.ts`). Efeito novo ganha perfil; som alto (explosão) ouve-se longe, som de detalhe (clique) perto.
+- **Estéreo**: o lado (esquerda/direita) vem da posição da fonte, pelo `pan` do perfil (0 a 1, padrão 0,8; som de interface = 0)
+  e `hearingPan`/`hearingAt` em `app/game/sound.ts`. Por isso, ao levar um som aprovado pro jogo, gere uma cópia **mono** ao lado
+  (`ffmpeg -i <efeito>-vN.wav -ac 1 <efeito>-vN-mono.wav`): o estéreo do arquivo brigaria com o pan do jogo.
+- **Ouvinte** (`ouvinte` no efeito, opcional): `atacante` = só quem causou (confirmação de acerto); `atingido` = quem levou, cheio,
+  e os outros pelo perfil. Sem o campo, todos no alcance.
 
 ## 0. Preparar (só na primeira vez)
 
@@ -77,6 +82,8 @@ O resumo do Mirli não é parecer jurídico: avise isso uma vez ao apresentar a 
    - `prompt` e `duration_s` do catálogo; `model` = o modelo aprovado no passo 1
    - `seed` = `1000 * <posição do efeito na categoria> + N` (N = 1 a 5), para não repetir seed entre efeitos
    - `tags`: `["your-magic", "<categoria>", "<efeito>"]` (deixa achar no app do Mirli)
+   - **Uma ação por efeito.** Prompt que narra uma sequência ("bow releasing an arrow, arrow flying") sai com o fim junto
+     (a flecha vinha com o impacto e foi recusada). Separe em efeitos: `flecha-voo` (só o voo) e `flecha-acerta` (só o impacto).
    - Sem `negative_prompt`: o Stable Audio 3.0 SFX não aceita (`supports.negative_prompt: false`). Ponha "no music, no voice" no próprio prompt se precisar.
 3. Cada chamada do MCP devolve o caminho absoluto do WAV. (Pela API HTTP, `POST /api/generate` devolve um job; o som pronto está em
    `GET /api/sounds/<id>` e o arquivo em `~/.mirli/sounds/<id>.wav`.) A duração pode sair menor que a pedida: o Mirli corta o silêncio
@@ -101,12 +108,15 @@ node .claude/skills/gerar-audio/kit/organizar.mjs <scratchpad>/lote-audio.json
 node .claude/skills/gerar-audio/kit/galeria.mjs
 ```
 
+Som recusado ("não gostei"): mude o prompt no catálogo, mova a pasta do efeito para `biblioteca/_recusados/<categoria>/` (os originais
+ficam) e gere de novo. Os metadados das recusadas também são versionados: registram o que não funcionou.
+
 Abra `biblioteca/galeria.html` no navegador (`xdg-open` ou o caminho absoluto em `file://`). Na resposta:
 - tabela por categoria: efeito, quantas variações saíram, modelo e `uso_comercial`
 - o caminho absoluto da galeria e o aviso de licença do passo 1
 - pergunte qual variação fica em cada efeito, ou o que refazer (prompt novo, mais curto, mais grave...)
 
-Quando a pessoa escolher: grave em `biblioteca/aprovados.json`, copie a variação para `prontos/<categoria>/<efeito>.wav`, rode a galeria de
+Quando a pessoa escolher: grave em `biblioteca/aprovados.json`, copie cada variação escolhida para `prontos/<categoria>/<efeito>-vN.wav`, rode a galeria de
 novo (a escolhida fica marcada ✓). **Pare aí.**
 
 ## Não fazer

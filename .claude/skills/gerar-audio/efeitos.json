@@ -20,6 +20,29 @@
         "golpe-picareta": {
           "duracao_s": 0.8,
           "prompt": "iron pickaxe striking hard stone, sharp clank with small rock debris, cave, video game sound effect"
+        },
+        "acerto-jogador": {
+          "duracao_s": 0.5,
+          "ouvinte": "atacante",
+          "prompt": "short crisp hit confirmation, punchy impact tick with a bright snap, close mic, dry, no reverb, video game hit marker sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          }
+        },
+        "dano-recebido": {
+          "duracao_s": 0.6,
+          "ouvinte": "atingido",
+          "prompt": "player taking damage, dull heavy body impact thud with a low muffled crunch, close mic, dry, no reverb, video game hurt sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1,
+            "volume": 1,
+            "falloff": "suave"
+          }
         }
       }
     },
@@ -51,7 +74,7 @@
       "efeitos": {
         "dash": {
           "duracao_s": 0.6,
-          "prompt": "fast dash whoosh, sharp air swoosh passing by, energetic, close mic, dry, no reverb, video game movement sound effect",
+          "prompt": "fast dash whoosh, sharp air swoosh with a faint subtle electric static fizz, energetic, close mic, dry, no reverb, video game movement sound effect",
           "audicao": {
             "range": 6,
             "fullVolumeRange": 2,
@@ -90,9 +113,19 @@
           "duracao_s": 0.6,
           "prompt": "magic projectile hitting a target, short sizzling impact zap, video game sound effect"
         },
-        "flecha": {
+        "flecha-voo": {
           "duracao_s": 0.8,
-          "prompt": "wooden bow string twang releasing an arrow, quick arrow whoosh flying away, close mic, dry, no reverb, video game sound effect",
+          "prompt": "single arrow whooshing through the air, fast airy whiz flying past, close mic, dry, no reverb, video game sound effect",
+          "audicao": {
+            "range": 8,
+            "fullVolumeRange": 2,
+            "volume": 0.9,
+            "falloff": "suave"
+          }
+        },
+        "flecha-acerta": {
+          "duracao_s": 0.5,
+          "prompt": "arrow thudding into wood, short solid wooden thunk with a tiny quiver, close mic, dry, no reverb, video game sound effect",
           "audicao": {
             "range": 8,
             "fullVolumeRange": 2,
@@ -162,5 +195,6 @@
       }
     }
   },
-  "_audicao": "Perfil de audição (app/types/sound.ts, validado por app/lib/sound-schema.ts): range = até onde se ouve (células); fullVolumeRange = até onde sai cheio; volume 0–1; falloff linear|suave. O jogo aplica a distância, por isso os prompts pedem som seco."
+  "_audicao": "Perfil de audição (app/types/sound.ts, validado por app/lib/sound-schema.ts): range = até onde se ouve (células); fullVolumeRange = até onde sai cheio; volume 0–1; falloff linear|suave. O jogo aplica a distância, por isso os prompts pedem som seco.",
+  "_ouvinte": "Quem ouve (opcional; sem o campo = todos no alcance): atacante = só quem causou (confirmação de acerto); atingido = quem levou, cheio, e os outros pelo perfil de audição."
 }
