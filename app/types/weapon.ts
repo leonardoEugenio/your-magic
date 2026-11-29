@@ -34,6 +34,7 @@ export type WeaponSpec = { [K in WeaponFieldName]: FieldValue<(typeof WEAPON_FIE
 // be17 — `dashWidth`: largura (em células) da faixa de dano no fim do dash
 // (sem ele = 1) · `digArea`: área quebrada à frente num golpe (Picareta,
 // `width` × `depth` células) · `matterCap`: pontos de matéria máximos por golpe.
+// be22 — `projectileWidth`: largura do tiro em células (sem ela = 0,35; de 0,2 a 1).
 export type Weapon = WeaponSpec & {
   price: number;
   plantable?: boolean;
@@ -45,6 +46,7 @@ export type Weapon = WeaponSpec & {
   dashWidth?: number;
   digArea?: { width: number; depth: number };
   matterCap?: number;
+  projectileWidth?: number;
   // Preço em material industrial (a bateria) e "é a bateria": Espaço perto da
   // mineradora a encaixa, e ela some do inventário.
   industrialPrice?: number;

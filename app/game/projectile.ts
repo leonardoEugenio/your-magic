@@ -3,18 +3,45 @@ import { cheatOn } from "@/app/game/cheats";
 import { breakArea } from "@/app/game/area";
 import { terrainAt } from "@/app/game/structures";
 import { directionForAngle } from "@/app/game/grid";
-import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
+import { damagePlayer, playerDamageOf } from "@/app/game/health";
 import type { Cave, CavePlayer, Projectile } from "@/app/types/cave";
-import { isRanged, isReady, type WeaponSlot } from "@/app/types/weapon";
+import { isRanged, isReady, type Weapon, type WeaponSlot } from "@/app/types/weapon";
 
-// Velocidade do projétil em células por segundo (ASM-050).
+// Velocidade do projétil em células por segundo (ASM-050; be22: no máximo 16).
 export const PROJECTILE_MIN_SPEED = 4;
-export const PROJECTILE_MAX_SPEED = 30;
+export const PROJECTILE_MAX_SPEED = 16;
+
+// Largura do projétil em células (be22): decide quem ele pega ao passar ao lado.
+export const PROJECTILE_DEFAULT_WIDTH = 0.35;
+export const PROJECTILE_MIN_WIDTH = 0.2;
+export const PROJECTILE_MAX_WIDTH = 1;
+
+export function projectileWidthOf(weapon: Weapon): number {
+  const width = weapon.projectileWidth ?? PROJECTILE_DEFAULT_WIDTH;
+  return Math.min(PROJECTILE_MAX_WIDTH, Math.max(PROJECTILE_MIN_WIDTH, width));
+}
 
 export type FireResult = "shot" | "no-ammo";
 export type ReloadResult = "reloaded" | "full" | "no-matter" | "not-ranged";
 
 let nextProjectileId = 1;
+
+// Inimigo mais perto de `point` cujo centro da célula está a no máximo
+// `largura / 2 + 0,5` célula dele (be22, AC-244). Aliado e o próprio dono, não.
+function enemyNear(cave: Cave, owner: CavePlayer, point: { x: number; y: number }, width: number): CavePlayer | undefined {
+  const reach = width / 2 + 0.5;
+  let nearest: CavePlayer | undefined;
+  let nearestDistance = Infinity;
+  for (const player of cave.players.values()) {
+    if (player.dead || player.id === owner.id || player.team === owner.team) continue;
+    const distance = Math.hypot(player.position.x - point.x, player.position.y - point.y);
+    if (distance <= reach && distance < nearestDistance) {
+      nearest = player;
+      nearestDistance = distance;
+    }
+  }
+  return nearest;
+}
 
 function stepMsFor(speed: number): number {
   const cellsPerSecond = Math.min(PROJECTILE_MAX_SPEED, Math.max(PROJECTILE_MIN_SPEED, speed));
@@ -45,8 +72,8 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
     if (!projectile.fromRoof) breakArea(cave, owner, projectile.position, projectile.direction, projectile.weapon, false);
     return false;
   }
-  // Inimigo na célula leva o dano e para o projétil; aliado é atravessado.
-  const enemy = owner && enemyAt(cave, owner, cellPosition);
+  // Inimigo ao alcance da largura do tiro leva o dano e para o projétil (o aliado, o tiro atravessa).
+  const enemy = owner && enemyNear(cave, owner, next, projectileWidthOf(projectile.weapon));
   if (enemy) {
     damagePlayer(cave, owner, enemy, playerDamageOf(projectile.weapon), { how: "weapon", weapon: projectile.weapon.name });
     return false;

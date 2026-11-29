@@ -44,7 +44,9 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     weapon_type: "projetil",
     damage: 1,
     max_range: 7,
-    projectile_speed: 12,
+    // be22: mais lenta e mais larga, para dar para ver e acertar.
+    projectile_speed: 8,
+    projectileWidth: 0.5,
     cooldown: 300,
     playerDamage: 33.4,
     ammo_capacity: 1,
@@ -59,7 +61,9 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     weapon_type: "projetil",
     damage: 2,
     max_range: 8,
-    projectile_speed: 30,
+    // be22: 30 → 14 células/s, com largura de bala.
+    projectile_speed: 14,
+    projectileWidth: 0.35,
     cooldown: 150,
     ammo_capacity: 6,
     ammo_cost: 2,
