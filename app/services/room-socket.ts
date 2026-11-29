@@ -54,10 +54,15 @@ export function attachRoomSocket(
 ) {
   const sockets = new Map<string, WebSocket>();
   const lastSight = new Map<string, string[]>();
+  // Miras aceitas esperam o próximo tick (be20): várias viram uma view só.
+  let aimPending = false;
 
   // Relógio do jogo (be08): a cada TICK_MS os projéteis andam e quem os vê recebe a view.
   const ticker = setInterval(() => {
-    if (cave.step()) sendViews(sockets, cave, lastSight);
+    const projectilesMoved = cave.step();
+    if (!projectilesMoved && !aimPending) return;
+    aimPending = false;
+    sendViews(sockets, cave, lastSight);
   }, TICK_MS);
   ticker.unref?.();
   wss.on("close", () => clearInterval(ticker));
@@ -77,7 +82,7 @@ export function attachRoomSocket(
         return;
       }
       if (message.type === "aim") {
-        if (cave.look(playerId, message.angle)) sendViews(sockets, cave, lastSight);
+        if (cave.look(playerId, message.angle)) aimPending = true;
         return;
       }
       if (message.type === "attack") {
