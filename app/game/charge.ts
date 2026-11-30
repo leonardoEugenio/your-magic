@@ -64,7 +64,7 @@ export function c4DamageAt(distance: number, stacked: number): number {
 
 // Dano de um C4 numa construção a `distance` blocos: `perCharge` (100) colado,
 // 20 a menos a cada bloco além do primeiro. C4 empilhados na mesma célula
-// somam: 3 juntos = 3 explosões inteiras (derrubam um muro).
+// somam: 2 juntos = 2 explosões inteiras (derrubam um muro, be32).
 export function c4StructureDamageAt(perCharge: number, distance: number, stacked: number): number {
   return stacked * Math.max(0, perCharge - C4_STEP * Math.max(0, distance - 1));
 }
