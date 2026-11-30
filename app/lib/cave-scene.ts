@@ -1,5 +1,6 @@
 import { type ActorFrame, createActors } from "@/app/lib/actor-scene";
 import type { Explored } from "@/app/lib/explored";
+import { createLaser, type LaserAim } from "@/app/lib/aim-laser";
 import { createExplosions } from "@/app/lib/explosion-scene";
 import { createFlags } from "@/app/lib/flag-scene";
 import { createLamps } from "@/app/lib/lamp-scene";
@@ -54,6 +55,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   const effectLayer = new PIXI.Container();
   overlay.addChild(effectLayer);
   const explosions = createExplosions(PIXI, effectLayer);
+  const laser = createLaser(PIXI, effectLayer);
 
   const sources = new Map<string, InstanceType<Pixi["CanvasSource"]>>();
   const chunks = createMapChunks((cx, cy) => {
@@ -126,18 +128,21 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
         towers.sync(input.view);
         actors.sync(input.view, performance.now());
         explosions.sync(input.view, performance.now());
+        laser.sync(input.view);
       }
       shade.visible = input.shadow;
       if (input.shadow && (ground || input.shadow !== painted?.shadow)) paintLight(input);
       painted = input;
     },
     // A cada quadro: animações (bandeira, bonecos). Devolve true se algo mudou na tela.
-    update(now: number, frame: ActorFrame): boolean {
+    // `aim`: a mira com luneta do próprio jogador (o laser), se estiver mirando.
+    update(now: number, frame: ActorFrame, aim?: LaserAim): boolean {
       const flagMoved = flags.update(now);
       const minerMoved = miner.update(now);
       const lampsMoved = lamps.update(now);
       const exploding = explosions.update(now);
-      return actors.update(now, frame, pixel) || flagMoved || minerMoved || lampsMoved || exploding;
+      const lasing = laser.update(frame.self, frame.lookAngle, aim);
+      return actors.update(now, frame, pixel) || flagMoved || minerMoved || lampsMoved || exploding || lasing;
     },
     // Câmera: `cell` px por célula; o canto da janela em (frameLeft, frameTop).
     place(cameraX: number, cameraY: number, cell: number, frameLeft: number, frameTop: number, resolution: number) {

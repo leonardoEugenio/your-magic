@@ -23,6 +23,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("attack"), angle: z.number().finite().min(-180).max(180), special: z.boolean().optional() }),
   // Mira do mouse (be15): só vira o rosto do boneco, para os outros verem.
   z.object({ type: z.literal("aim"), angle: z.number().finite().min(-180).max(180) }),
+  // Botão direito com luneta (sniper, pistola, binóculo): começa ou para de mirar.
+  z.object({ type: z.literal("scope"), on: z.boolean() }),
   z.object({ type: z.literal("selectSlot"), slot: z.number().int().min(0).max(SLOT_COUNT - 1) }),
   z.object({ type: z.literal("cycleSlot"), delta: z.union([z.literal(1), z.literal(-1)]) }),
   z.object({ type: z.literal("reload") }),

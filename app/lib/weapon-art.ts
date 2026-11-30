@@ -25,9 +25,14 @@ const ARCO: WeaponArt = { frame: "arco", baseAngle: 0, grip: { x: 11, y: 8 }, mo
 const BOMBA: WeaponArt = { frame: "bomba", baseAngle: 0, grip: { x: 8, y: 9 }, motion: "toss" };
 const C4: WeaponArt = { frame: "detonador", icon: "c4", baseAngle: 0, grip: { x: 7, y: 12 }, motion: "recoil" };
 
+// Sniper: desenhada apontando para a direita, segurada pelo gatilho. Binóculo: na mão, de frente.
+const MACHADO: WeaponArt = { frame: "machado", baseAngle: -45, grip: { x: 3, y: 13 }, motion: "swing" };
+const SHOTGUN: WeaponArt = { frame: "shotgun", baseAngle: 0, grip: { x: 5, y: 11 }, motion: "recoil" };
+const SNIPER: WeaponArt = { frame: "sniper", baseAngle: 0, grip: { x: 7, y: 11 }, motion: "recoil" };
+const BINOCULO: WeaponArt = { frame: "binoculo", baseAngle: 0, grip: { x: 8, y: 10 }, motion: "toss" };
 const BATERIA: WeaponArt = { frame: "bateria", baseAngle: 0, grip: { x: 8, y: 9 }, motion: "toss" };
 
-const BY_NAME: Record<string, WeaponArt> = { Bateria: BATERIA, Espada: ESPADA, Picareta: PICARETA, Pistola: PISTOLA, Arco: ARCO, C4 };
+const BY_NAME: Record<string, WeaponArt> = { Bateria: BATERIA, Espada: ESPADA, Picareta: PICARETA, Pistola: PISTOLA, Arco: ARCO, C4, Sniper: SNIPER, "Binóculo": BINOCULO, Machado: MACHADO, Shotgun: SHOTGUN };
 // Armas criadas pela IA: o desenho vem do tipo.
 const BY_TYPE: Record<WeaponType, WeaponArt> = { corpo_a_corpo: ESPADA, projetil: ARCO, explosiva: BOMBA, raio: PISTOLA, area: BOMBA };
 

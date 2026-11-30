@@ -11,7 +11,13 @@ export function shopStats(weapon: Weapon): ShopStat[] {
   const add = (label: string, value: string | null) => {
     if (value !== null) stats.push({ label, value });
   };
-  add("Dano em jogador", weapon.playerDamage === undefined ? null : String(weapon.playerDamage));
+  // Shotgun: o dano de todos os chumbos juntos, colado (mirando, entre parênteses).
+  const pellets = weapon.pellets;
+  const damage = weapon.playerDamage === undefined ? null : String(weapon.playerDamage);
+  add("Dano em jogador", pellets ? `até ${pellets.near} (${pellets.aimedNear} mirando)` : damage);
+  add("Chumbos", pellets ? String(pellets.count) : null);
+  add("Giro", weapon.spin ? `${seconds(weapon.spin.ms)}, ${weapon.playerDamage ?? 0} por segundo` : null);
+  add("Espera do giro", weapon.spin ? seconds(weapon.spin.cooldown) : null);
   add("Dano em blocos", weapon.structureDamage === undefined ? null : String(weapon.structureDamage));
   add("Área de escavação", weapon.digArea ? `${weapon.digArea.width}×${weapon.digArea.depth}` : null);
   add("Alcance", weapon.max_range > 0 && !weapon.plantable && !weapon.battery ? blocks(weapon.max_range) : null);

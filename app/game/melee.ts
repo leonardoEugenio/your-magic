@@ -91,12 +91,15 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
       lastFree = position;
       continue;
     }
-    if (isBreakable(cell)) return breakArea(cave, player, position, rayDirection, weapon, true) > 0 ? "broke" : "cracked";
+    // Bloco (parede ou construção) só quebra com o soco; a picareta cava em digStrike e o C4 explode.
+    // A espada e as outras armas de perto param nele sem rachar nada.
+    if (isBreakable(cell) && isPunch(weapon)) return breakArea(cave, player, position, rayDirection, weapon, true) > 0 ? "broke" : "cracked";
     blocked = true;
     break;
   }
   // O inimigo está além da célula ao lado (espada), mas ao alcance e sem parede no meio.
   if (target && !blocked) return hitEnemy(cave, player, target.enemy, weapon);
+  if (!isPunch(weapon)) return "swung";
   return breakArea(cave, player, lastFree, rayDirection, weapon, false) > 0 ? "broke" : "swung";
 }
 

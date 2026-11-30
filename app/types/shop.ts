@@ -2,7 +2,7 @@ import type { Weapon } from "@/app/types/weapon";
 
 // Itens da loja (be14): preço e atributos ficam no catálogo do servidor
 // (app/game/shop.ts) e o cliente só manda o id.
-export const SHOP_ITEM_IDS = ["picareta", "espada", "arco", "pistola", "c4", "bateria"] as const;
+export const SHOP_ITEM_IDS = ["picareta", "binoculo", "espada", "machado", "arco", "pistola", "shotgun", "sniper", "c4", "bateria"] as const;
 export type ShopItemId = (typeof SHOP_ITEM_IDS)[number];
 
 // Categorias da loja, na ordem das abas (a aba "Todos" mostra tudo).

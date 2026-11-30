@@ -1,7 +1,8 @@
-import { isBreakable, isOpenGround } from "@/app/game/blocks";
+import { isOpenGround } from "@/app/game/blocks";
 import { cheatOn } from "@/app/game/cheats";
 import { cornerWall } from "@/app/game/corner";
-import { breakArea } from "@/app/game/area";
+import { pelletAngles, pelletDamage } from "@/app/game/pellets";
+import { aimingScope } from "@/app/game/scope";
 import { terrainAt } from "@/app/game/structures";
 import { directionForAngle } from "@/app/game/grid";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
@@ -13,6 +14,8 @@ import { isRanged, isReady, type Weapon, type WeaponSlot } from "@/app/types/wea
 // Velocidade do projétil em células por segundo (ASM-050; be22: no máximo 16).
 export const PROJECTILE_MIN_SPEED = 4;
 export const PROJECTILE_MAX_SPEED = 16;
+// A sniper (laser longo na luneta) passa desse limite: a bala dela é o dobro da pistola.
+export const SNIPER_MAX_SPEED = 28;
 
 // Largura do projétil em células (be22): decide quem ele pega ao passar ao lado.
 export const PROJECTILE_DEFAULT_WIDTH = 0.35;
@@ -74,7 +77,7 @@ function enemyNear(cave: Cave, projectile: Projectile, owner: CavePlayer, point:
 
 // Dano do tiro em `target`: pela metade quando vem do chão e acerta o telhado.
 function shotDamage(projectile: Projectile, target: CavePlayer): number {
-  const base = playerDamageOf(projectile.weapon);
+  const base = pelletDamage(projectile, playerDamageOf(projectile.weapon));
   return target.floor === 1 && !projectile.fromRoof ? base * ROOF_TARGET_DAMAGE_FACTOR : base;
 }
 
@@ -91,14 +94,14 @@ function arrowHit(cave: Cave, projectile: Projectile, at: { x: number; y: number
   if (isArrow(projectile)) emitSound(cave, "flecha-acerta", at);
 }
 
-function stepMsFor(speed: number): number {
-  const cellsPerSecond = Math.min(PROJECTILE_MAX_SPEED, Math.max(PROJECTILE_MIN_SPEED, speed));
+function stepMsFor(weapon: Weapon): number {
+  const limit = weapon.scope?.laser === "longo" ? SNIPER_MAX_SPEED : PROJECTILE_MAX_SPEED;
+  const cellsPerSecond = Math.min(limit, Math.max(PROJECTILE_MIN_SPEED, weapon.projectile_speed));
   return Math.max(0.1, 250 / cellsPerSecond);
 }
 
-// Avança o projétil em frações de célula. Parede quebra (com a área da arma) e o para.
-// Rocha, bandeira, borda ou o fim do alcance também o param, e aí só a
-// explosão (se houver) quebra paredes em volta. Devolve false quando ele some.
+// Avança o projétil em frações de célula. Parede, rocha, bandeira, borda ou o
+// fim do alcance o param, sem quebrar nada. Devolve false quando ele some.
 function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
   const radians = (projectile.angle * Math.PI) / 180;
   const next = {
@@ -121,13 +124,8 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
     hitWith(cave, projectile, owner, roofEnemy);
     return false;
   }
-  if (isBreakable(cell)) {
-    if (!projectile.fromRoof) breakArea(cave, owner, cellPosition, projectile.direction, projectile.weapon, true);
-    arrowHit(cave, projectile, projectile.position);
-    return false;
-  }
+  // Parede, rocha, construção ou borda param o tiro. Tiro não quebra bloco: isso é do soco, da picareta e do C4.
   if (!isOpenGround(cell)) {
-    if (!projectile.fromRoof) breakArea(cave, owner, projectile.position, projectile.direction, projectile.weapon, false);
     arrowHit(cave, projectile, projectile.position);
     return false;
   }
@@ -138,9 +136,7 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
     return false;
   }
   projectile.position = next;
-  if (projectile.remaining > 0) return true;
-  if (!projectile.fromRoof) breakArea(cave, owner, cellPosition, projectile.direction, projectile.weapon, false);
-  return false;
+  return projectile.remaining > 0;
 }
 
 // O tiro nasce onde o boneco está de verdade (não na célula arredondada) e na altura
@@ -161,23 +157,28 @@ export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
   // Arco (be15): a carga acabou, a recarga automática começa agora.
   if (slot.ammo === 0 && slot.weapon.autoReload) slot.reloadAt = now + (slot.weapon.reloadMs ?? 0);
 
-  const stepMs = stepMsFor(slot.weapon.projectile_speed);
-  const projectile: Projectile = {
-    id: nextProjectileId++,
-    ownerId: player.id,
-    position: muzzleOf(player),
-    fromRoof: player.floor === 1,
-    from: { ...player.position },
-    direction: directionForAngle(player.aimAngle),
-    angle: player.aimAngle,
-    remaining: Math.max(0, slot.weapon.max_range - 1),
-    stepMs,
-    nextStepAt: now + stepMs,
-    weaponType: slot.weapon.weapon_type,
-    weapon: slot.weapon,
-  };
-  emitSound(cave, isArrow(projectile) ? "flecha-voo" : "tiro", player.exact);
-  if (advance(cave, projectile, 1)) cave.projectiles.push(projectile);
+  const stepMs = stepMsFor(slot.weapon);
+  const start = muzzleOf(player);
+  // Shotgun: vários chumbos em leque (pellets.ts); o resto, um tiro só na mira.
+  for (const angle of pelletAngles(slot.weapon, player.aimAngle)) {
+    const projectile: Projectile = {
+      id: nextProjectileId++,
+      ownerId: player.id,
+      position: { ...start },
+      ...{ start, aimed: aimingScope(player) !== undefined },
+      fromRoof: player.floor === 1,
+      from: { ...player.position },
+      direction: directionForAngle(angle),
+      angle,
+      remaining: Math.max(0, slot.weapon.max_range - 1),
+      stepMs,
+      nextStepAt: now + stepMs,
+      weaponType: slot.weapon.weapon_type,
+      weapon: slot.weapon,
+    };
+    if (advance(cave, projectile, 1)) cave.projectiles.push(projectile);
+  }
+  emitSound(cave, slot.weapon.name === "Arco" ? "flecha-voo" : "tiro", player.exact);
   return "shot";
 }
 

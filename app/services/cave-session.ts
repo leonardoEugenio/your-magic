@@ -1,6 +1,7 @@
 import { addForgedWeapon, freeSlot, hasPendingWeapon, type ForgeOutcome } from "@/app/game/forge";
 import { reload, stepAutoReloads, stepProjectiles, type ReloadResult } from "@/app/game/projectile";
 import { stepDashes } from "@/app/game/dash";
+import { stepSpins } from "@/app/game/spin";
 import { stepKnockbacks } from "@/app/game/knockback";
 import { normalizeWeapon } from "@/app/game/weapon";
 import type { ForgeErrorCode } from "@/app/lib/room-messages";
@@ -13,6 +14,7 @@ import { build, dismantle, type BuildResult, type DismantleResult } from "@/app/
 import type { BuildableType, TowerDirection } from "@/app/types/structure";
 import { attack, createCave, cycleSlot, look, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
 import { respawnPlayer } from "@/app/game/health";
+import { setAiming } from "@/app/game/scope";
 import { generateMap } from "@/app/game/map";
 import { buildView } from "@/app/game/vision";
 import type { BuyResult, ShopItemId } from "@/app/types/shop";
@@ -47,6 +49,8 @@ export type CaveSession = {
   attack(playerId: string, angle?: number, special?: boolean): boolean;
   // Vira o rosto para a mira (be15, só aparência). Devolve true se mudou.
   look(playerId: string, angle: number): boolean;
+  // Mira com luneta (botão direito). Devolve true se mudou.
+  scope(playerId: string, on: boolean): boolean;
   reload(playerId: string): ReloadResult;
   // Avança os projéteis, termina recargas automáticas e apaga explosões terminadas.
   // Devolve true se algo mudou.
@@ -114,6 +118,11 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       return look(cave, playerId, angle);
     },
 
+    scope(playerId, on) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && setAiming(player, on);
+    },
+
     // Devolve true se o golpe saiu (no ar, rachando ou quebrando parede,
     // disparando ou plantando o C4): o braço anima para quem vê.
     attack(playerId, angle, special) {
@@ -130,11 +139,12 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     step() {
       const moved = stepProjectiles(cave, now());
       const dashed = stepDashes(cave, now());
+      const spun = stepSpins(cave, now());
       const pushed = stepKnockbacks(cave, now());
       const cleared = clearOldExplosions(cave, now());
       const reloaded = stepAutoReloads(cave, now());
       const mined = stepMiner(cave, now());
-      return moved || dashed || pushed || cleared || reloaded || mined;
+      return moved || dashed || spun || pushed || cleared || reloaded || mined;
     },
 
     // Devolve true se a seleção mudou.

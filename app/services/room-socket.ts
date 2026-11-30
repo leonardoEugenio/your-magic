@@ -81,6 +81,10 @@ export function attachRoomSocket(
         if (cave.move(playerId, message.dx, message.dy, message.seq)) views.soon();
         return;
       }
+      if (message.type === "scope") {
+        if (cave.scope(playerId, message.on)) views.soon();
+        return;
+      }
       if (message.type === "aim") {
         if (cave.look(playerId, message.angle)) aimPending = true;
         return;

@@ -38,6 +38,8 @@ export default function Home() {
     view,
     aimAngle,
     setAimAngle,
+    scoping,
+    scope,
     error,
     forging,
     forgeError,
@@ -134,7 +136,7 @@ export default function Home() {
             {error}
           </p>
         )}
-        <CaveView view={view} username={player.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} onSend={send} />
+        <CaveView view={view} username={player.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} onSend={send} scoping={scoping} onScope={scope} />
         {view.death && <DeathScreen key={view.death.remainingMs} death={view.death} onRespawn={respawn} />}
         {revealed && <ForgeReveal key={revealed.id} slot={revealed.slot} onClose={dismissReveal} />}
         {cheatsOpen && <CheatMenu enabled={view.cheats ?? []} shadow={shadow} onToggleShadow={toggleShadow} onToggle={(id, on) => send({ type: "cheat", id, on })} onClose={() => setCheatsOpen(false)} />}

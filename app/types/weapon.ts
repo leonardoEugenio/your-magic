@@ -40,8 +40,26 @@ export type WeaponSpec = { [K in WeaponFieldName]: FieldValue<(typeof WEAPON_FIE
 // distância ÷ duração), `dashKnockback` quantas células empurra quem é atingido,
 // `dashPierce` quantos inimigos atravessa, `dashHitsPerEnemy` quantos golpes cada
 // inimigo pode levar num dash (sem ele = 1) e `dashEffect` o desenho do rastro.
+// Mira com o botão direito (luneta): `cells` = quanto a tela se afasta, em
+// células a mais de cada lado (negativo aproxima: a shotgun perde visão mirando) · `laser`: o traço amarelo que só quem mira vê
+// ("longo", na sniper, vai até onde o tiro chega; "nenhum" na pistola e no binóculo).
+// `zoomMs`: quanto a tela leva para se afastar (sem ele, o padrão de app/lib/cave-layout.ts).
+export type Scope = { cells: number; laser: "longo" | "nenhum"; zoomMs?: number };
+
+// Giro do machado (botão direito): dura `ms`, fere a cada `everyMs` quem estiver a até
+// `range` células, e só começa de novo `cooldown` ms depois do começo do anterior.
+export type Spin = { ms: number; everyMs: number; range: number; cooldown: number };
+
+// Chumbos da shotgun: `count` tiros de uma vez num leque de `spread` graus. O dano
+// de todos juntos cai com a distância: `near` colado, `far` no fim do alcance, e
+// `aimedNear` colado mirando (botão direito).
+export type Pellets = { count: number; spread: number; near: number; aimedNear: number; far: number };
+
 export type Weapon = WeaponSpec & {
   price: number;
+  scope?: Scope;
+  spin?: Spin;
+  pellets?: Pellets;
   plantable?: boolean;
   playerDamage?: number;
   dash?: number;
@@ -89,6 +107,9 @@ export type SlotView = {
   ammoCost: number | null;
   // Material industrial da recarga (be32); 0 quando a arma não cobra.
   ammoIndustrialCost?: number;
+  // Mira com o botão direito (sniper, pistola, binóculo) e o alcance do tiro, para o laser.
+  scope?: Scope;
+  range?: number;
 };
 
 // Armas de distância soltam projétil e gastam munição; corpo a corpo, não.

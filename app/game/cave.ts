@@ -10,6 +10,8 @@ import {
 import { angleForDirection, directionForAngle } from "@/app/game/grid";
 import { facingFor, MOVE_STEP_MS, stepBody, TURBO_SPEED } from "@/app/game/body";
 import { cheatOn } from "@/app/game/cheats";
+import { AIM_SPEED, aimingScope, setAiming } from "@/app/game/scope";
+import { startSpin } from "@/app/game/spin";
 import { placeBattery } from "@/app/game/miner";
 import { blocksBody } from "@/app/game/structures";
 import { entranceBlocks, towerPairsOf } from "@/app/game/tower";
@@ -126,7 +128,9 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   player.facing = facingFor(dx, dy, player.facing);
   // No telhado (andar 1) só se anda dentro da área da casa.
   const solid = (x: number, y: number) => (player.floor === 1 ? blocksOnRoof(cave, x, y) : blocksBody(cave, x, y, player.team));
-  const { at } = stepBody(player.exact, dx, dy, solid, cheatOn(player, "turbo") ? TURBO_SPEED : 1);
+  // Mirando (botão direito com luneta), anda a 1/3 da velocidade.
+  const speed = (cheatOn(player, "turbo") ? TURBO_SPEED : 1) * (aimingScope(player) ? AIM_SPEED : 1);
+  const { at } = stepBody(player.exact, dx, dy, solid, speed);
   // A escada da torre de vigia é uma parede pelos lados: só se entra de frente.
   if (player.floor === 0 && entranceBlocks(towerPairsOf(cave), at.x, at.y)) return "blocked";
   const walked = Math.hypot(at.x - player.exact.x, at.y - player.exact.y);
@@ -152,7 +156,11 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
 
   const slot = player.slots[player.selectedSlot];
   if (!slot || !isReady(slot)) return "no-weapon";
-  if (player.dashing || player.knockback) return "too-soon";
+  // O binóculo só mira (botão direito): o clique não bate.
+  if (slot.weapon.scope && !isRanged(slot.weapon)) return "no-weapon";
+  // Girando com o machado não se golpeia (o giro já fere em volta).
+  if (player.dashing || player.knockback || player.spinning) return "too-soon";
+  if (special && slot.weapon.spin) return startSpin(cave, player, slot.weapon, now) ? "swung" : "too-soon";
   const rushed = cheatOn(player, "noCooldown");
   if (!rushed && (now - player.lastPunchAt < slot.weapon.cooldown || now < player.reloadReadyAt)) return "too-soon";
   if (!rushed && punchBlockResting(player, slot.weapon, now)) return "too-soon";
@@ -201,6 +209,8 @@ export function selectSlot(cave: Cave, id: string, slot: number): boolean {
   if (!player || !Number.isInteger(slot) || slot < 0 || slot >= SLOT_COUNT) return false;
   const changed = player.selectedSlot !== slot;
   player.selectedSlot = slot;
+  // Trocar de arma solta a mira (a arma nova pode nem ter luneta).
+  if (changed) setAiming(player, false);
   return changed;
 }
 

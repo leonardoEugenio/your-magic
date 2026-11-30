@@ -9,6 +9,8 @@ export const WALK_MS = 250;
 export const PUNCH_MS = 200;
 // O golpe de espada e picareta é mais longo: levanta, desce com força e volta.
 export const SWING_MS = 300;
+// O machado é pesado: o golpe dele demora mais para subir e descer.
+export const AXE_SWING_MS = 420;
 export const DASH_MS = 220;
 export const FORGE_MS = 600;
 export const MUZZLE_MS = 90;
@@ -94,4 +96,14 @@ export function weaponPose(art: WeaponArt, aimDegrees: number, u: number | null)
 // O soco: o punho vai até 11 pixels à frente da mão e volta.
 export function fistReach(u: number): number {
   return 4 + 7 * Math.sin(Math.PI * u);
+}
+
+// Giro do machado: uma volta a cada SPIN_TURN_MS. O corpo vira junto (cada
+// quadro olha para um lado) e a arma vai na ponta do braço, apontando para fora.
+export const SPIN_TURN_MS = 340;
+
+export function spinPose(now: number): { angle: number; look: Direction } {
+  const angle = ((now / SPIN_TURN_MS) * 360) % 360;
+  const looks: Direction[] = ["right", "down", "left", "up"];
+  return { angle, look: looks[Math.round(angle / 90) % 4] };
 }

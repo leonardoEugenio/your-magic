@@ -1,0 +1,167 @@
+import { STARTING_PUNCH } from "@/app/types/cave";
+import type { ShopCategory, ShopItem, ShopItemId } from "@/app/types/shop";
+import type { Weapon } from "@/app/types/weapon";
+
+// Catálogo da loja (be14): o servidor decide preço e atributos; o cliente só manda o id.
+
+// Cada item parte do soco e muda só o que a tabela do Catálogo manda.
+function item(id: ShopItemId, category: ShopCategory, changes: Partial<Weapon>): ShopItem {
+  return { id, category, weapon: { ...STARTING_PUNCH, ...changes } };
+}
+
+export const SHOP_ITEMS: readonly ShopItem[] = [
+  item("picareta", "ferramenta", {
+    name: "Picareta",
+    description: "Quebra a parede da frente num golpe, com o dobro da força do soco; tira 15 de quem ela bate (muros e portões demoram).",
+    price: 6,
+    // be21: o dobro do soco (a parede roxa cai num golpe), no mesmo intervalo dele em bloco.
+    damage: 2,
+    structureDamage: 6,
+    max_range: 1,
+    // be21: 500 → 300 ms; o soco em bloco espera 600 ms.
+    cooldown: 300,
+    playerDamage: 15,
+    // be21: um bloco por golpe, como o soco (antes 2×2).
+    digArea: { width: 1, depth: 1 },
+    matterCap: 1,
+  }),
+  item("binoculo", "ferramenta", {
+    name: "Binóculo",
+    description: "Botão direito: a tela se afasta ainda mais que na luneta da sniper, para ver de longe tudo o que está à vista (a sombra continua: o escuro não aparece). Mirando, anda a 1/3 da velocidade. Não ataca.",
+    price: 6,
+    cooldown: 300,
+    scope: { cells: 9, laser: "nenhum" },
+  }),
+  item("espada", "arma", {
+    name: "Espada",
+    description: "Clique esquerdo: golpe de 10 de vida em quem estiver a até 1,5 bloco. Clique direito: dash de 3 células (espera de 3 s) que tira 10 de vida de quem estiver numa faixa de 3 pelo caminho todo, atravessa até 3 inimigos, empurrando cada um 3 células.",
+    price: 8,
+    damage: 1,
+    // Golpe normal: um bloco e meio (o dash tem o alcance dele).
+    max_range: 1.5,
+    impact_radius: 0,
+    cooldown: 400,
+    playerDamage: 10,
+    // be22: dash com duração que fere o caminho todo.
+    // 3 células na mesma velocidade de antes (5 em 180 ms): 108 ms; espera de 3 s entre dashes.
+    dash: 3,
+    dashMs: 108,
+    dashCooldown: 3000,
+    dashWidth: 3,
+    dashKnockback: 3,
+    dashPierce: 3,
+    dashEffect: "raio",
+  }),
+  item("machado", "arma", {
+    name: "Machado",
+    description: "Clique esquerdo: golpe de 20 de vida (o dobro da espada) a até 1,5 bloco, com metade da velocidade dela. Clique direito: gira por 5 s, tirando 20 de vida por segundo de quem estiver a até 1,5 bloco (espera de 8 s entre giros). Não quebra blocos.",
+    price: 12,
+    damage: 1,
+    max_range: 1.5,
+    impact_radius: 0,
+    // Metade da velocidade da espada (400 ms) e o dobro do dano dela (10).
+    cooldown: 800,
+    playerDamage: 20,
+    spin: { ms: 5000, everyMs: 1000, range: 1.5, cooldown: 8000 },
+  }),
+  item("arco", "arma", {
+    name: "Arco",
+    description: "Uma flecha de 33,4 de dano até 7 células; volta sozinha em 600 ms por 1 de matéria.",
+    price: 10,
+    weapon_type: "projetil",
+    damage: 1,
+    max_range: 7,
+    // be22: mais lenta e mais larga, para dar para ver e acertar.
+    projectile_speed: 8,
+    projectileWidth: 0.5,
+    // be22: atirava rápido demais; 600 ms entre flechas, e ela volta junto.
+    cooldown: 600,
+    playerDamage: 33.4,
+    ammo_capacity: 1,
+    ammo_cost: 1,
+    reloadMs: 600,
+    autoReload: true,
+  }),
+  item("pistola", "arma", {
+    name: "Pistola",
+    description: "6 balas de 25 de dano, uma a cada 450 ms (segure o mouse); recarga (R) de 600 ms.",
+    price: 14,
+    weapon_type: "projetil",
+    damage: 2,
+    max_range: 8,
+    // be22: 30 → 14 células/s, com largura de bala.
+    projectile_speed: 14,
+    projectileWidth: 0.35,
+    // be22: 150 → 450 ms entre balas (atirava rápido demais).
+    cooldown: 450,
+    ammo_capacity: 6,
+    ammo_cost: 2,
+    playerDamage: 25,
+    reloadMs: 600,
+    // Botão direito: a tela se afasta 2 blocos (sem laser: mira-se pelo mouse).
+    scope: { cells: 2, laser: "nenhum" },
+  }),
+  item("shotgun", "arma", {
+    name: "Shotgun",
+    description: "Cano duplo: 5 chumbos em leque até 4 células (metade da pistola). Quanto mais perto, mais dano: colado, todos juntos tiram metade da vida; mirando (botão direito, a tela se aproxima 2 blocos), até 70%. 2 tiros por carga.",
+    price: 16,
+    weapon_type: "projetil",
+    damage: 2,
+    max_range: 4,
+    projectile_speed: 14,
+    projectileWidth: 0.3,
+    cooldown: 900,
+    ammo_capacity: 2,
+    ammo_cost: 2,
+    playerDamage: 10,
+    reloadMs: 1200,
+    pellets: { count: 5, spread: 24, near: 50, aimedNear: 70, far: 10 },
+    scope: { cells: -2, laser: "nenhum" },
+  }),
+  item("sniper", "arma", {
+    name: "Sniper",
+    description: "Rifle de caçador com luneta: bala com o dobro da velocidade e do alcance da pistola (16 células), 50 de dano. Botão direito mira: a tela se afasta até onde o tiro chega e um laser amarelo (só você vê) mostra onde ele vai; mirando, anda a 1/3 da velocidade.",
+    price: 22,
+    weapon_type: "projetil",
+    damage: 2,
+    // O dobro da pistola: alcance 8 → 16 e velocidade 14 → 28 células/s.
+    max_range: 16,
+    projectile_speed: 28,
+    projectileWidth: 0.3,
+    cooldown: 1200,
+    ammo_capacity: 4,
+    ammo_cost: 3,
+    playerDamage: 50,
+    reloadMs: 1500,
+    // A luneta afasta a tela devagar: o dobro do tempo da pistola e do binóculo.
+    scope: { cells: 7, laser: "longo", zoomMs: 600 },
+  }),
+  item("bateria", "mundo", {
+    name: "Bateria",
+    description: "Encaixada na mineradora, liga ela por 5 minutos (1 minério industrial a cada 5 s). Não dá para tirar de volta.",
+    price: 50,
+    industrialPrice: 10,
+    battery: true,
+    ammo_capacity: 1,
+    cooldown: 500,
+  }),
+  item("c4", "explosivo", {
+    name: "C4",
+    description: "Planta com Espaço, detona com F: perto mata, empilhado explode mais, empurra quem sobra; 2 C4 derrubam um muro ou a porta, 3 a parede da casa.",
+    // be32: 20 de matéria + 5 de material industrial, na loja e na recarga.
+    price: 20,
+    industrialPrice: 5,
+    weapon_type: "explosiva",
+    damage: 2,
+    structureDamage: 100,
+    cooldown: 300,
+    explosion_enabled: true,
+    explosion_radius: 2,
+    explosion_damage: 2,
+    explosion_shape: "circulo",
+    ammo_capacity: 3,
+    ammo_cost: 20,
+    ammoIndustrialCost: 5,
+    plantable: true,
+  }),
+];

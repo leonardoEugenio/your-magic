@@ -11,6 +11,7 @@ import type {
 } from "@/app/types/cave";
 import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import { sightBlockers, structureView } from "@/app/game/structures";
+import { aimingScope } from "@/app/game/scope";
 import { elevatedRadius, inRoom, roofSeenFromGround, seenFromRoof, seesPlayer } from "@/app/game/house";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
@@ -43,6 +44,7 @@ function slotView(slot: WeaponSlot): SlotView {
     ammoCapacity: isRanged(slot.weapon) ? slot.weapon.ammo_capacity : null,
     ammoCost: isRanged(slot.weapon) ? slot.weapon.ammo_cost : null,
     ammoIndustrialCost: isRanged(slot.weapon) ? (slot.weapon.ammoIndustrialCost ?? 0) : 0,
+    ...(slot.weapon.scope && { scope: slot.weapon.scope, range: slot.weapon.max_range }),
   };
 }
 
@@ -62,6 +64,7 @@ function spriteOf(player: CavePlayer): SpriteState {
     health: player.health, dashes: player.dashes, dashAngle: player.dashAngle, dashFrom: player.dashFrom,
     hitAngle: player.hitAngle,
     dead: player.dead !== undefined,
+    ...(player.spinning && { spinning: true }),
   };
 }
 
@@ -102,6 +105,8 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
   // Do andar de cima (telhado ou torre) se vê por cima das paredes, até este raio.
   const radius = me.floor === 1 ? elevatedRadius(cave, me) : 0;
   const lit = litCells(cave);
+  // Células a mais de cada lado da janela enquanto mira com luneta (sniper, pistola, binóculo).
+  const zoom = Math.max(0, aimingScope(me)?.cells ?? 0);
   const litInView: Position[] = [];
   // Modo de teste: o mapa inteiro, todos os jogadores e construções (reveal.ts).
   const reveal = cheatOn(me, "reveal");
@@ -149,9 +154,12 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     const y = projectile.position.y - originY;
     const cellX = Math.round(x);
     const cellY = Math.round(y);
-    if (cellX < 0 || cellY < 0 || cellX >= VIEW_WIDTH || cellY >= VIEW_HEIGHT) continue;
+    // Mirando com luneta, a tela se afasta: os tiros dessa área maior também vêm.
+    if (cellX < -zoom || cellY < -zoom || cellX >= VIEW_WIDTH + zoom || cellY >= VIEW_HEIGHT + zoom) continue;
     const mine = projectile.ownerId === playerId;
-    if (!mine && rows[cellY][cellX] === HIDDEN) continue;
+    // Na janela vale o que ela mostra; fora dela (área a mais da mira), a visão do mapa.
+    const shown = rows[cellY]?.[cellX] ?? sightRows[originY + cellY]?.[originX + cellX] ?? HIDDEN;
+    if (!mine && shown === HIDDEN) continue;
     projectiles.push({ id: projectile.id, x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType, weapon: projectile.weapon.name, width: projectileWidthOf(projectile.weapon) });
   }
 
@@ -198,7 +206,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
+    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
     lit: litInView,
   };
 }

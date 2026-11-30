@@ -1,5 +1,5 @@
 // =====================================================================
-//  ITENS: espada, picareta, pistola, bomba, arco, baú, coração (vida), poção de vida.
+//  ITENS: espada, machado, picareta, pistola, shotgun, sniper, binóculo, bomba, arco, baú, coração (vida), poção de vida.
 //  16 x 16, âncora no centro. Poção de outra cor: pocao('<rampa>'). Contorno escuro, luz de cima/esquerda.
 //  Armas na diagonal (cabo embaixo/esquerda), do jeito que aparecem na barra e no chão.
 // =====================================================================
@@ -105,8 +105,52 @@ const coracao = () => sprite(S, S, (t) => {
   t.poli([[1.6, 7], [14.4, 7], [8, 14]], base('vermelho'));
 }, { depois: (t) => brilho(t, [[4, 4], [3, 5]]) });
 
+// sniper (rifle de caçador): coronha de madeira, cano longo de metal até a ponta e a luneta preta em cima, com a lente azul brilhando
+const sniper = () => sprite(S, S, (t) => {
+  t.poli([[0, 9], [5, 9], [5, 11], [2, 13], [0, 13]], base('madeira'));  // coronha
+  t.r(5, 9, 5, 2, base('madeira'));                                     // guarda-mão de madeira
+  t.r(5, 8, 6, 1, base('metal'));                                       // culatra
+  t.r(9, 8, 7, 1, base('metal'));                                       // cano longo e fino
+  t.r(5, 5, 6, 2, base('calca'));                                       // luneta
+  t.r(10, 4, 2, 4, base('calca'));                                      // boca larga da luneta (frente)
+  t.r(7, 11, 1, 2, base('calca'));                                      // gatilho
+}, { depois: (t) => { t.r(11, 5, 1, 2, tom('magia', 1)); t.p(11, 5, '#ffffff'); t.p(15, 8, TINTA); } });
+
+// binóculo: dois tubos escuros lado a lado, ponte no meio, lentes azuis grandes na frente e alça de couro
+const binoculo = () => sprite(S, S, (t) => {
+  t.r(2, 4, 5, 9, base('calca')); t.r(9, 4, 5, 9, base('calca'));      // tubos
+  t.r(2, 3, 5, 2, base('metal')); t.r(9, 3, 5, 2, base('metal'));      // oculares
+  t.r(7, 6, 2, 3, base('metal'));                                       // ponte
+  t.e(4.5, 11.5, 2.2, 1.6, base('magia')); t.e(11.5, 11.5, 2.2, 1.6, base('magia'));   // lentes
+  t.linha(1, 6, 0, 10, base('couro')); t.linha(15, 6, 15, 10, base('couro'));          // alça
+}, { depois: (t) => brilho(t, [[3, 11], [10, 11], [3, 5], [10, 5]]) });
+
+// machado: cabo de madeira longo na diagonal (de baixo/esquerda pra cima/direita) e a lâmina larga em meia-lua no alto,
+// com o fio claro do lado de fora: de longe é a silhueta de machado de lenhador
+const machado = () => sprite(S, S, (t) => {
+  t.linha(2, 14, 11, 5, base('madeira')); t.linha(3, 14, 12, 5, base('madeira'));   // cabo
+  t.r(1, 14, 2, 1, base('couro'));                                                   // ponta do cabo com couro
+  t.poli([[9, 1], [13, 0], [15, 3], [15, 8], [12, 7], [10, 5]], base('metal'));     // lâmina em meia-lua
+  t.r(10, 4, 3, 3, tom('metal', 2));                                                  // olho do machado (onde entra o cabo)
+}, { depois: (t) => { t.linha(13, 0, 15, 3, tom('metal', 0)); t.linha(15, 3, 15, 8, tom('metal', 0)); t.p(14, 2, '#ffffff'); } });
+
+// shotgun: dois canos grossos empilhados, a bomba (pump) de madeira embaixo do cano e a coronha de madeira; aponta pra direita
+const shotgun = () => sprite(S, S, (t) => {
+  t.poli([[0, 8], [4, 8], [4, 11], [1, 13], [0, 13]], base('madeira'));  // coronha
+  t.r(4, 7, 3, 4, base('metal'));                                        // culatra
+  t.r(7, 5, 9, 2, base('metal'));                                        // cano de cima
+  t.r(7, 8, 9, 2, base('metal'));                                        // cano de baixo
+  t.r(9, 10, 5, 2, base('madeira'));                                     // bomba (pump) embaixo
+  t.r(5, 11, 1, 2, base('calca'));                                       // gatilho
+}, { depois: (t) => {
+  t.r(7, 7, 9, 1, TINTA);                                                // fresta entre os dois canos
+  t.r(15, 5, 1, 2, TINTA); t.r(15, 8, 1, 2, TINTA);                      // as duas bocas
+  t.r(8, 5, 6, 1, tom('metal', 0)); t.r(8, 8, 6, 1, tom('metal', 0));
+  t.r(10, 10, 3, 1, tom('madeira', 0));
+} });
+
 export const ITENS = () => ({
-  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), bateria: bateria(), lapide: lapide(), c4: c4(), detonador: detonador(),
+  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), bateria: bateria(), lapide: lapide(), c4: c4(), detonador: detonador(), sniper: sniper(), binoculo: binoculo(), machado: machado(), shotgun: shotgun(),
   bau: bau(), coracao: coracao(), 'pocao-vida': pocao('vermelho'),
 });
 

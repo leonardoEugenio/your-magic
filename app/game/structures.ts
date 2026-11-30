@@ -137,12 +137,14 @@ function someoneOn(cave: Cave, x: number, y: number): boolean {
 
 // O que a view leva das construções: as que estão à vista (coordenadas da
 // view) e a área de construção do time (bandeira e raio, coordenadas do mapa).
-export function structureView(cave: Cave, me: CavePlayer, originX: number, originY: number, rows: string[], all = false) {
+// `sight` (mirando com luneta): construções à vista fora da janela também vão.
+export function structureView(cave: Cave, me: CavePlayer, originX: number, originY: number, rows: string[], all = false, sight: string[] | 0 = 0) {
   const structures: VisibleStructure[] = [];
   for (const [index, structure] of cave.structures) {
     const x = (index % cave.map.width) - originX;
     const y = Math.floor(index / cave.map.width) - originY;
-    if (!all && (rows[y]?.[x] === undefined || rows[y][x] === " ")) continue;
+    const shown = rows[y]?.[x] ?? (sight ? sight[y + originY]?.[x + originX] : undefined);
+    if (!all && (shown === undefined || shown === " ")) continue;
     structures.push({ x, y, type: structure.type, team: structure.team, health: structure.health });
   }
   const flag = cave.map.flags[me.team];

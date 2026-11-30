@@ -9,6 +9,9 @@ const BY_WEAPON: Record<string, (killer: string) => string> = {
   picareta: (killer) => `${killer} te acertou com a Picareta`,
   arco: (killer) => `${killer} te acertou com uma flecha do Arco`,
   pistola: (killer) => `${killer} atirou em você com a Pistola`,
+  machado: (killer) => `${killer} te acertou com o Machado`,
+  shotgun: (killer) => `${killer} te derrubou com a Shotgun`,
+  sniper: (killer) => `${killer} te acertou de longe com a Sniper`,
 };
 
 export function deathReason(death: DeathView): string {

@@ -13,6 +13,7 @@ import { shakeClass, useHurtFlash } from "@/app/hooks/use-hurt-flash";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { buildCells, canBuildAt, cellUnderMouse, useBuildMode } from "@/app/hooks/use-build-mode";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
+import { useScope } from "@/app/hooks/use-scope";
 import { useCaveRenderer } from "@/app/hooks/use-cave-renderer";
 import { useExplored } from "@/app/hooks/use-explored";
 import { HOLD_REPEAT_MS } from "@/app/hooks/use-move-keys";
@@ -34,6 +35,9 @@ type CaveViewProps = {
   selfMotion?: SelfMotion;
   // Mensagens ao servidor (construir e desmontar, no modo construção).
   onSend?: (message: ClientMessage) => void;
+  // Botão direito com luneta na mão (sniper, pistola, binóculo): mirando ou não.
+  scoping?: boolean;
+  onScope?: (on: boolean) => void;
 };
 
 export const CENTER_X = Math.floor(VIEW_WIDTH / 2);
@@ -60,13 +64,14 @@ function angleFromCenter(event: React.MouseEvent<HTMLElement>): number | null {
 // Caverna (be15): terreno e sombra desenhados pelo PixiJS num canvas atrás de
 // tudo (cobrindo a tela, por trás dos HUDs). Por cima: a grade da janela sem
 // desenho, a camada da câmera, o próprio boneco no centro e a mira.
-export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {}, shadow = true, selfMotion, onSend = () => {} }: CaveViewProps) {
+export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {}, shadow = true, selfMotion, onSend = () => {}, scoping = false, onScope = () => {} }: CaveViewProps) {
   const { breaking } = useCaveMotion(view);
   const explored = useExplored(view);
   const host = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const cameraLayer = useRef<HTMLDivElement>(null);
-  useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow: shadow && !view.reveal, username, selfMotion, lookAngle: aimAngle });
+  const scope = useScope(view, scoping, onScope);
+  useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow: shadow && !view.reveal, username, selfMotion, lookAngle: aimAngle, scope: scope.aim });
   // C4 explodiu perto (be16): o canvas e o quadro tremem juntos.
   const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
   usePlayerSounds(view.hitsLanded, view.self.health);
@@ -75,7 +80,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   const shake = shakeClass(hurt, shaking);
   // Modo construção (fase A): o clique constrói em vez de atacar.
   const building = useBuildMode(true);
-  const attackHandlers = useHeldMouseAttack(aimAngle, onAim, onAttack);
+  const attackHandlers = useHeldMouseAttack(aimAngle, onAim, onAttack, scope.start);
 
   return (
     <>
@@ -126,7 +131,8 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
 // Segurar o botão do mouse ataca sem parar (be17): ataca ao apertar e repete
 // no mesmo ritmo do Espaço segurado, sempre com a mira atual; quem decide se
 // o golpe ou o tiro sai é o servidor. Soltar o botão ou sair da janela para.
-function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, onAttack: (angle: number, special?: boolean) => void) {
+// `startScope`: o botão direito começa a mirar (devolve false se a arma não tem luneta).
+function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, onAttack: (angle: number, special?: boolean) => void, startScope: () => boolean) {
   const latest = useRef({ aimAngle, onAim, onAttack });
   useLayoutEffect(() => {
     latest.current = { aimAngle, onAim, onAttack };
@@ -155,6 +161,7 @@ function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, on
     onMouseDown(event: React.MouseEvent<HTMLElement>) {
       // Botão direito: o golpe especial da arma (dash da Espada), uma vez por clique.
       if (event.button === 2) {
+        if (startScope()) return;
         const special = angleFromCenter(event) ?? latest.current.aimAngle;
         latest.current.onAim(special);
         latest.current.onAttack(special, true);

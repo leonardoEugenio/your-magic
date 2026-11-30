@@ -3,6 +3,7 @@
 import { playHeardSounds, preloadSounds } from "@/app/lib/sound-player";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { towerSideVeto } from "@/app/lib/tower-lift";
+import { useScopeState } from "@/app/hooks/use-scope";
 import { createSelfMotion, predictStep, reconcile, speedOf, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
 import { useNotice } from "@/app/hooks/use-notice";
 import { startPinging } from "@/app/lib/net-stats";
@@ -94,6 +95,9 @@ export function useRoom() {
     if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
   }, []);
 
+  // Botão direito segurado com arma de luneta: mirando (a tela se afasta, anda a 1/3).
+  const { scoping, scope, aimSpeed } = useScopeState(send, viewRef);
+
   const join = useCallback((username: string) => {
     setError(null);
     send({ type: "join", username });
@@ -127,9 +131,10 @@ export function useRoom() {
       setAimAngle(angle);
       aimThrottle.current?.aim(angle);
     }
-    if (!viewRef.current) return;
-    send({ type: "move", dx, dy, seq: predictStep(selfMotion, dx, dy, viewSolid(viewRef.current), performance.now(), speedOf(viewRef.current), towerSideVeto(viewRef.current)) });
-  }, [send, selfMotion]);
+    const view = viewRef.current;
+    // Mirando com luneta anda a 1/3 (o servidor faz a mesma conta).
+    if (view) send({ type: "move", dx, dy, seq: predictStep(selfMotion, dx, dy, viewSolid(view), performance.now(), speedOf(view) * aimSpeed(view), towerSideVeto(view)) });
+  }, [send, selfMotion, aimSpeed]);
 
   const attack = useCallback((angle = aimAngleRef.current, special = false) => {
     aimThrottle.current?.sentWith(angle);
@@ -164,13 +169,12 @@ export function useRoom() {
   const dismissApiError = useCallback(() => setApiError(null), []);
 
   return {
-    selfMotion, send,
+    selfMotion, send, scoping, scope,
     connected,
     player,
     room,
     view,
-    aimAngle,
-    setAimAngle: setAim,
+    aimAngle, setAimAngle: setAim,
     error,
     forging,
     forgeError,

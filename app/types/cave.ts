@@ -99,6 +99,8 @@ export type CavePlayer = {
   floor: number;
   // Acabou de usar a escada e ainda está na célula dela: só usa de novo depois de sair.
   stairsLocked?: boolean;
+  // Mirando com o botão direito (arma com luneta na mão): anda a 1/3 e enxerga mais longe.
+  aiming?: boolean;
   // Morreu e espera para renascer: fica parado onde caiu (a tela mostra uma lápide).
   dead?: Death;
   points: number;
@@ -140,6 +142,9 @@ export type CavePlayer = {
   // e o dash em andamento, se houver (app/game/dash.ts).
   dashFrom?: Position;
   dashing?: DashState;
+  // Girando com o machado (app/game/spin.ts) e quando o último giro começou.
+  spinning?: { until: number; nextHitAt: number; weapon: Weapon };
+  lastSpinAt?: number;
   // be30: empurrão da explosão em andamento (app/game/knockback.ts). Enquanto
   // houver, o jogador não anda nem ataca.
   knockback?: KnockbackState;
@@ -163,7 +168,6 @@ export type DashState = {
   nextStepAt: number;
   until: number;
   hits: Record<string, number>;
-  hitSomeone: boolean;
 };
 
 // Empurrão da explosão em andamento (be30): como o dash, anda uma célula a
@@ -181,6 +185,9 @@ export type KnockbackState = {
 // `stepMs` na direção do disparo, até gastar `remaining` células.
 export type Projectile = {
   id: number;
+  // Boca da arma na hora do tiro e se o dono mirava (shotgun: o dano cai com a distância daqui).
+  start?: { x: number; y: number };
+  aimed?: boolean;
   ownerId: string;
   position: Position;
   // Onde o tiro saiu (be17): a luz do rastro não passa daqui para trás.
@@ -276,6 +283,8 @@ export type SpriteState = {
   hitAngle?: number;
   // Morto: no lugar do boneco aparece uma lápide.
   dead?: boolean;
+  // Girando com o machado: a tela faz o boneco rodopiar.
+  spinning?: boolean;
 };
 
 // x, y: célula na janela · at: posição contínua no mapa (movimento livre).

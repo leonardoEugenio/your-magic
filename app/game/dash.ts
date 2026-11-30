@@ -1,12 +1,8 @@
-import { breakArea } from "@/app/game/area";
-import { cornerWall } from "@/app/game/corner";
 import { emitSound } from "@/app/game/sound";
-import { isBreakable } from "@/app/game/blocks";
 import { directionForAngle } from "@/app/game/grid";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
 import { enemiesInBand } from "@/app/game/melee-target";
 import { canStepTo, slide, snapStep } from "@/app/game/slide";
-import { terrainAt } from "@/app/game/structures";
 import type { Cave, CavePlayer, DashState, Position } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
 
@@ -52,11 +48,10 @@ export function startDash(cave: Cave, player: CavePlayer, weapon: Weapon, angle:
     nextStepAt: now + stepMs,
     until: now + (weapon.dashMs ?? DEFAULT_DASH_MS),
     hits: {},
-    hitSomeone: false,
   };
   // A faixa já fere quem está colado no começo do caminho.
   sweep(cave, player, player.dashing);
-  if (player.dashing.cellsLeft <= 0) finish(cave, player, player.dashing);
+  if (player.dashing.cellsLeft <= 0) finish(player, player.dashing);
 }
 
 // Avança os dashes em andamento até `now`. Devolve true se algum boneco mudou.
@@ -74,12 +69,12 @@ export function stepDashes(cave: Cave, now: number): boolean {
 }
 
 function advance(cave: Cave, player: CavePlayer, dash: DashState, at: number): void {
-  if (player.dead || at > dash.until + TIME_EPSILON) return finish(cave, player, dash);
-  if (!canStepTo(cave, player.position, dash.step, true)) return finish(cave, player, dash);
+  if (player.dead || at > dash.until + TIME_EPSILON) return finish(player, dash);
+  if (!canStepTo(cave, player.position, dash.step, true)) return finish(player, dash);
   slide(cave, player, dash.step, 1, true);
   dash.cellsLeft -= 1;
   sweep(cave, player, dash);
-  if (player.dashing === dash && dash.cellsLeft <= 0) finish(cave, player, dash);
+  if (player.dashing === dash && dash.cellsLeft <= 0) finish(player, dash);
 }
 
 // A faixa fere quem está nela (pela posição real, de um pouco atrás do boneco até
@@ -99,18 +94,12 @@ function hit(cave: Cave, player: CavePlayer, dash: DashState, enemy: CavePlayer)
   if (taken >= (dash.weapon.dashHitsPerEnemy ?? 1)) return;
   damagePlayer(cave, player, enemy, playerDamageOf(dash.weapon), { how: "weapon", weapon: dash.weapon.name });
   dash.hits[enemy.id] = taken + 1;
-  dash.hitSomeone = true;
   if (!enemy.dead && dash.weapon.dashKnockback) slide(cave, enemy, dash.step, dash.weapon.dashKnockback);
-  if (Object.keys(dash.hits).length >= (dash.weapon.dashPierce ?? Infinity)) finish(cave, player, dash);
+  if (Object.keys(dash.hits).length >= (dash.weapon.dashPierce ?? Infinity)) finish(player, dash);
 }
 
-// Fim do dash. Sem ninguém atingido, a parede da frente leva o golpe de sempre.
-function finish(cave: Cave, player: CavePlayer, dash: DashState): void {
+// Fim do dash. A parede da frente não leva golpe: bloco só quebra com soco, picareta ou C4.
+function finish(player: CavePlayer, dash: DashState): void {
   if (player.dashing !== dash) return;
   player.dashing = undefined;
-  if (dash.hitSomeone) return;
-  const next = { x: player.position.x + dash.step.x, y: player.position.y + dash.step.y };
-  // Na diagonal, quina fechada: bate na parede de lado, não no bloco escondido atrás dela.
-  const ahead = cornerWall(cave, player.position, next, player.dashAngle ?? 0) ?? next;
-  if (isBreakable(terrainAt(cave, ahead.x, ahead.y))) breakArea(cave, player, ahead, directionForAngle(player.dashAngle ?? 0), dash.weapon, true);
 }

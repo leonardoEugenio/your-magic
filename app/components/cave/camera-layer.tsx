@@ -33,7 +33,7 @@ export function CameraLayer({ layerRef, view, username, breaking, children }: Pr
   const { origin } = view;
   const others = view.players.filter((visible) => visible.username !== username);
   return (
-    <div ref={layerRef} data-cave-camera className="pointer-events-none absolute left-0 top-0 h-full w-full will-change-transform">
+    <div ref={layerRef} data-cave-camera className="pointer-events-none absolute left-0 top-0 h-full w-full origin-top-left will-change-transform">
       {breaking.map((cell) => (
         // Chave pelo ponto do mapa: andar não recria o elemento nem recomeça a animação (be25).
         <Debris key={`debris-${origin.x + cell.x}-${origin.y + cell.y}`} x={origin.x + cell.x} y={origin.y + cell.y} char={cell.char} />

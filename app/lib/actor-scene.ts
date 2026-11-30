@@ -1,4 +1,6 @@
 import { directionForAngle } from "@/app/game/grid";
+import { AXE_SWING_MS, spinPose } from "@/app/lib/actor-pose";
+import { createWhirl, placeWhirl } from "@/app/lib/axe-whirl";
 import { bodyFrame, DASH_MS, FORGE_MS, fistReach, HAND, MUZZLE_MS, PUNCH_MS, slashAlpha, SWING_MS, swingLunge, weaponPose } from "@/app/lib/actor-pose";
 import { lookDirection } from "@/app/lib/look-direction";
 import { TILE_PX } from "@/app/lib/map-chunks";
@@ -30,6 +32,7 @@ type Actor = {
   fist: InstanceType<Pixi["Graphics"]>;
   flash: InstanceType<Pixi["Graphics"]>;
   slash: InstanceType<Pixi["Graphics"]>;
+  whirl: InstanceType<Pixi["Graphics"]>;
   roofShadow: InstanceType<Pixi["Graphics"]>;
   seen: { steps: number; punches: number; dashes: number; forges: number };
   at: { step: number; punch: number; dash: number; forge: number };
@@ -84,12 +87,13 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
       .arc(0, 0, 13, -1.0, 1.0).stroke({ width: 2, color: 0xffffff, alpha: 0.95 });
     slash.visible = false;
     slash.zIndex = 3;
-    box.addChild(roofShadow, body, weapon, fist, flash, slash);
+    const whirl = createWhirl(PIXI);
+    box.addChild(roofShadow, body, weapon, fist, flash, slash, whirl);
     layer.addChild(box);
     const now = performance.now();
     const { steps, punches, dashes, forges } = sprite;
     return {
-      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, flash, slash, roofShadow, animating: false,
+      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, flash, slash, whirl, roofShadow, animating: false,
       seen: { steps, punches, dashes, forges },
       at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS },
     };
@@ -136,15 +140,19 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         }
         const art = weaponArt(sprite.weapon, sprite.weaponType);
         const swinging = art?.motion === "swing";
-        const punchMs = swinging ? SWING_MS : PUNCH_MS;
+        const heavy = art?.frame === "machado";
+        const swingMs = heavy ? AXE_SWING_MS : SWING_MS;
+        const punchMs = swinging ? swingMs : PUNCH_MS;
+        // Girando com o machado: o corpo e a arma rodam juntos (spinPose).
+        const spin = sprite.spinning ? spinPose(now) : null;
         const punching = now - actor.at.punch < punchMs;
         const u = punching ? (now - actor.at.punch) / punchMs : null;
         const dashing = now - actor.at.dash < DASH_MS;
         const forging = now - actor.at.forge < FORGE_MS;
         // Durante o golpe o boneco olha para o bloco atingido; depois, para a mira.
         const hitAngle = punching ? sprite.hitAngle : undefined;
-        const aim = hitAngle ?? aimOf(actor, frame);
-        const look = hitAngle === undefined ? lookDirection(sprite, actor.self ? frame.lookAngle : undefined) : directionForAngle(hitAngle);
+        const aim = spin?.angle ?? hitAngle ?? aimOf(actor, frame);
+        const look = spin?.look ?? (hitAngle === undefined ? lookDirection(sprite, actor.self ? frame.lookAngle : undefined) : directionForAngle(hitAngle));
 
         const texture = frames(heroSheet(sprite.team), bodyFrame(look, now, actor.at.step));
         if (texture && body.texture !== texture) {
@@ -169,7 +177,8 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         weapon.visible = art !== null;
         fist.visible = art === null && u !== null;
         flash.visible = false;
-        const trail = art?.frame === "espada" && u !== null && !dashing ? slashAlpha(u) : 0;
+        const trail = (art?.frame === "espada" || heavy) && u !== null && !dashing && !spin ? slashAlpha(u) : 0;
+        placeWhirl(actor.whirl, spin);
         actor.slash.visible = trail > 0;
         if (trail > 0) {
           actor.slash.position.set(hand.x, hand.y);
@@ -180,15 +189,19 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           const itemTexture = frames(SHEETS.itens, art.frame);
           if (itemTexture) weapon.texture = itemTexture;
           weapon.anchor.set(art.grip.x / 16, art.grip.y / 16);
-          const pose = weaponPose(art, aim, u);
-          weapon.position.set(hand.x + pose.dx, hand.y + pose.dy);
+          const pose = weaponPose(art, aim, spin ? null : u);
+          // No giro o machado vai esticado para fora, na ponta do braço.
+          const reach = spin ? 5 : 0;
+          weapon.position.set(hand.x + pose.dx + Math.cos(lungeRad) * reach, hand.y + pose.dy + Math.sin(lungeRad) * reach);
           weapon.rotation = pose.rotation;
           weapon.scale.set(pose.scale, pose.flipY ? -pose.scale : pose.scale);
           weapon.tint = forging ? 0xd9b8ff : 0xffffff;
           weapon.zIndex = look === "up" ? -1 : 1;
-          if (art.frame === "pistola" && u !== null && u * PUNCH_MS < MUZZLE_MS) {
+          if (["pistola", "sniper", "shotgun"].includes(art.frame) && u !== null && u * PUNCH_MS < MUZZLE_MS) {
             const rad = (aim * Math.PI) / 180;
             flash.position.set(hand.x + Math.cos(rad) * 11, hand.y + Math.sin(rad) * 11);
+            // A shotgun solta um clarão bem maior (são 5 chumbos de uma vez).
+            flash.scale.set(art.frame === "shotgun" ? 2.2 : 1);
             flash.visible = true;
           }
         } else if (u !== null) {
@@ -196,7 +209,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           fist.position.set(hand.x + Math.cos(rad) * fistReach(u), hand.y + Math.sin(rad) * fistReach(u));
           fist.zIndex = 2;
         }
-        const animating = punching || dashing || forging;
+        const animating = punching || dashing || forging || spin !== null;
         changed ||= animating || actor.animating;
         actor.animating = animating;
       }
