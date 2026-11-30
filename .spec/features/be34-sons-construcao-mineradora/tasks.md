@@ -26,7 +26,7 @@
 - Notas: depende de T-136. `minerHumFor(cave, player, now)` devolve `{ dx, dy }` com bateria, 1,1 s após o encaixe e a
   menos de 50 células; a view leva em `minerHum`.
 
-## T-139 — Navegador: zumbido em loop e troca de item [pendente]
+## T-139 — Navegador: zumbido em loop e troca de item [concluida]
 - Refs: US-108, US-110, AC-339, AC-341
 - Arquivos: app/lib/sound-player.ts, app/hooks/use-miner-hum.ts, app/hooks/use-hurt-sound.ts, app/components/cave/cave-view.tsx, __tests__/lib/be34-zumbido-loop.test.ts, __tests__/hooks/be34-troca-item.test.tsx
 - Notas: depende de T-136 e T-138. Tocador de loop: um som por vez, ao terminar emenda a próxima variação; volume e pan
