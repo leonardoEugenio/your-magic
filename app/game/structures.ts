@@ -2,6 +2,7 @@ import { BODY_HALF } from "@/app/game/body";
 import { cheatOn } from "@/app/game/cheats";
 import { gainMatter } from "@/app/game/forge";
 import { cellAt } from "@/app/game/grid";
+import { inRoom } from "@/app/game/house-area";
 import { isOpenGround } from "@/app/game/blocks";
 import type { Cave, CavePlayer, CellChar } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
@@ -56,11 +57,14 @@ export function hitStructure(cave: Cave, attacker: CavePlayer | undefined, x: nu
   return true;
 }
 
-export type BuildResult = "built" | "no-matter" | "out-of-base" | "too-far" | "occupied" | "unknown-player";
+export type BuildResult = "built" | "no-matter" | "out-of-base" | "too-far" | "occupied" | "on-roof" | "in-house" | "unknown-player";
 
 export function build(cave: Cave, playerId: string, type: BuildableType, x: number, y: number): BuildResult {
   const player = cave.players.get(playerId);
   if (!player) return "unknown-player";
+  // Do telhado não se constrói no chão, e dentro da casa (o cômodo) ninguém constrói.
+  if (player.floor === 1) return "on-roof";
+  if (cave.houses.some((house) => inRoom(house, x, y))) return "in-house";
   const flag = cave.map.flags[player.team];
   // Cheat de teste: constrói de graça, em qualquer lugar e a qualquer distância.
   const free = cheatOn(player, "freeBuild");
@@ -74,12 +78,13 @@ export function build(cave: Cave, playerId: string, type: BuildableType, x: numb
   return "built";
 }
 
-export type DismantleResult = "dismantled" | "not-yours" | "indestructible" | "too-far" | "empty" | "unknown-player";
+export type DismantleResult = "dismantled" | "not-yours" | "indestructible" | "too-far" | "empty" | "on-roof" | "unknown-player";
 
 // Desmonta uma construção do próprio time e devolve metade do custo.
 export function dismantle(cave: Cave, playerId: string, x: number, y: number): DismantleResult {
   const player = cave.players.get(playerId);
   if (!player) return "unknown-player";
+  if (player.floor === 1) return "on-roof";
   const structure = structureAt(cave, x, y);
   if (!structure) return "empty";
   if (structure.team !== player.team) return "not-yours";
@@ -94,6 +99,8 @@ export function dismantle(cave: Cave, playerId: string, x: number, y: number): D
 function someoneOn(cave: Cave, x: number, y: number): boolean {
   const reach = 0.5 + BODY_HALF;
   for (const player of cave.players.values()) {
+    // Quem está no telhado não está no chão: não impede de construir embaixo dele.
+    if (player.floor === 1) continue;
     if (Math.abs(player.exact.x - x) < reach && Math.abs(player.exact.y - y) < reach) return true;
   }
   return false;

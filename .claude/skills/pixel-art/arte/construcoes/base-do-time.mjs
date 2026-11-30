@@ -4,7 +4,7 @@
 //    muro, portao, parede-casa, porta (cada um e a versão -rachado/-rachada), escada, tapete, telhado,
 //    bandeira-0..3 (animação "bandeira")
 // =====================================================================
-import { sprite, Tela, base, tom, TINTA, sombraChao, novaRampa } from '../../kit/pixel.mjs';
+import { sprite, Tela, base, tom, TINTA, sombraChao, novaRampa, PALETA } from '../../kit/pixel.mjs';
 
 novaRampa('barro', ['#e0b088', '#b8734f', '#7e4634', '#4a2832']);   // tijolo da casa
 
@@ -50,18 +50,39 @@ function paredeCasa(time, rachado) {
   }, { tintaContorno: '#1c1326' });
 }
 
-// porta: moldura dourada, tábuas escuras, verga do time e lanternas acesas nos cantos (a entrada se acha de longe)
+// porta da casa, vista de dentro (o telhado cobre a casa por fora e só mostra um relevo dela): arco de
+// madeira em duas folhas com tiras de ferro e argolas, moldura dourada, pedra-chave na cor do time e
+// lanternas acesas ao lado, aberta numa parede de tijolo
 function porta(time, rachado) {
-  return sprite(S, S, (t) => {
-    t.r(1, 1, 14, 14, base('ouro'));
-    t.r(3, 3, 10, 12, base('couro'));
-    t.r(3, 3, 10, 2, base(time));
-    t.r(7, 5, 1, 10, tom('couro', 3));
-    t.r(10, 9, 2, 2, base('ouro'));
-  }, { tintaContorno: '#1c1326', depois: (t) => {
-    for (const [x, y] of [[1, 1], [13, 1], [1, 13], [13, 13]]) { t.r(x, y, 2, 2, tom('fogo', 0)); t.p(x, y, '#ffffff'); }
-    if (rachado) RACHA(t, [[5, 6], [6, 7], [6, 9], [7, 10], [7, 12], [9, 7], [9, 8]]);
-  } });
+  const t = new Tela(S, S), T = PALETA[time], ouro = PALETA.ouro, couro = PALETA.couro;
+  // parede de tijolo em volta (a face da parede)
+  t.r(0, 0, S, S, tom('barro', 2));
+  for (let y = 3; y < S; y += 4) { t.r(0, y, S, 1, tom('barro', 3)); for (let x = (y % 8 === 3 ? 3 : 7); x < S; x += 8) t.r(x, y - 3, 1, 3, tom('barro', 3)); }
+  t.r(0, 0, S, 1, tom('barro', 1));
+  // o arco: moldura dourada (degraus nos cantos de cima) e a madeira por dentro
+  const moldura = (c, ins) => { t.r(3 + ins, 5 + ins, 10 - 2 * ins, 11 - ins, c); t.r(4 + ins, 4 + ins, 8 - 2 * ins, 1, c); t.r(5 + ins, 3 + ins, 6 - 2 * ins, 1, c); };
+  const sombraArco = tom('barro', 3);
+  t.r(2, 5, 12, 11, sombraArco); t.r(3, 4, 10, 1, sombraArco); t.r(4, 3, 8, 1, sombraArco); t.r(5, 2, 6, 1, sombraArco);   // sombra do arco na parede
+  moldura(ouro[1], 0);
+  t.r(3, 5, 10, 1, ouro[0]); t.r(4, 4, 8, 1, ouro[0]); t.r(5, 3, 6, 1, ouro[0]);                    // luz no alto da moldura
+  t.r(12, 6, 1, 10, ouro[2]);                                                                       // sombra do lado direito
+  moldura(couro[1], 1);
+  // tábuas das duas folhas e a fresta do meio
+  for (const x of [5, 6]) t.r(x, 5, 1, 11, couro[0]);
+  t.r(7, 4, 2, 12, couro[3]);
+  for (const x of [9, 10]) t.r(x, 5, 1, 11, couro[2]);
+  t.r(4, 6, 1, 10, couro[2]); t.r(11, 6, 1, 10, couro[3]);
+  // tiras de ferro com rebites e as argolas douradas
+  for (const y of [7, 12]) { t.r(4, y, 8, 1, tom('metal', 2)); t.p(5, y, tom('metal', 0)); t.p(10, y, tom('metal', 0)); }
+  t.p(6, 10, ouro[0]); t.p(6, 11, ouro[2]); t.p(9, 10, ouro[0]); t.p(9, 11, ouro[2]);
+  // pedra-chave do arco, na cor do time
+  t.r(6, 0, 4, 4, ouro[2]); t.r(6, 0, 4, 1, ouro[0]); t.r(7, 1, 2, 2, T[1]); t.p(7, 1, T[0]); t.p(8, 2, T[2]);
+  // lanternas acesas nos dois lados do arco
+  for (const lx of [0, 14]) {
+    t.r(lx, 3, 2, 1, tom('metal', 2)); t.r(lx, 4, 2, 2, tom('fogo', 1)); t.p(lx + (lx ? 1 : 0), 4, tom('fogo', 0));
+  }
+  if (rachado) RACHA(t, [[5, 6], [6, 7], [6, 9], [7, 10], [7, 12], [9, 7], [9, 8]]);
+  return t;
 }
 
 // escada de madeira subindo, sobre o chão
@@ -74,12 +95,31 @@ function escada() {
   return t;
 }
 
-// tapete na frente da porta (sobre o chão): borda do time, miolo claro
-const tapete = (time) => sprite(S, S, (t) => {
-  t.r(1, 3, 14, 10, base(time));
-  t.r(3, 5, 10, 6, base('osso'));
-  t.r(6, 6, 4, 4, base(time));
-}, { tintaContorno: '#1c1326', luz: 'cima' });
+// tapete de entrada, na frente da porta (sobre o chão): franjas nas pontas, borda na cor do time, miolo
+// claro e uma seta (chevron) apontando para a porta: bate o olho e se sabe por onde entrar.
+// `lado`: para onde a seta aponta ('esquerda' = a porta fica à esquerda do tapete).
+function tapete(time, lado) {
+  const t = new Tela(S, S), T = PALETA[time], osso = PALETA.osso, ouro = PALETA.ouro;
+  // franjas (fios alternados) em cima e embaixo
+  for (let x = 3; x <= 12; x++) for (const y of [0, 14, 15, 1]) {
+    const fio = (x % 2 === 0) ? osso[1] : osso[2];
+    if (y === 1 || y === 14) t.p(x, y, osso[2]); else t.p(x, y, fio);
+  }
+  t.r(2, 2, 12, 12, TINTA);                                  // contorno do tapete
+  t.r(3, 3, 10, 10, T[1]);                                   // borda do time
+  t.r(3, 3, 10, 1, T[0]); t.r(3, 12, 10, 1, T[2]);            // luz em cima, sombra embaixo
+  t.r(4, 4, 8, 8, osso[1]);                                  // miolo claro
+  t.r(4, 4, 8, 1, osso[0]); t.r(4, 11, 8, 1, osso[2]);
+  t.r(4, 4, 1, 8, osso[1]); t.r(11, 4, 1, 8, osso[2]);
+  for (let y = 5; y <= 10; y++) { t.p(4, y, T[0]); t.p(11, y, T[2]); }   // fio colorido nas laterais do miolo
+  // seta apontando para a porta
+  const pts = [[8, 5], [7, 6], [6, 7], [5, 8], [6, 9], [7, 10], [8, 11]].map(([x, y]) => [lado === 'esquerda' ? x : 15 - x, y]);
+  // ponta em V: dois pixels de espessura
+  for (const [x, y] of pts) { t.p(x, y, T[1]); t.p(x + (lado === 'esquerda' ? 1 : -1), y, T[1]); }
+  // rebite dourado no meio da borda de cima e de baixo
+  t.p(8, 3, ouro[0]); t.p(8, 12, ouro[2]);
+  return t;
+}
 
 // telhas 16 x 16 que emendam dos quatro lados (fiadas de 4 px, desencontradas, na cor do time)
 function telhado(time) {
@@ -115,7 +155,7 @@ export default function () {
     const quadros = {
       muro: muro(time, false), 'muro-rachado': muro(time, true), portao: portao(time, false), 'portao-rachado': portao(time, true),
       'parede-casa': paredeCasa(time, false), 'parede-casa-rachada': paredeCasa(time, true), porta: porta(time, false), 'porta-rachada': porta(time, true),
-      escada: escada(), tapete: tapete(time), telhado: telhado(time),
+      escada: escada(), tapete: tapete(time, time === 'vermelho' ? 'esquerda' : 'direita'), telhado: telhado(time),
     };
     // a bandeira é mais alta: entra numa tela 16x24 junto com as outras pra a folha ficar arrumada
     const ancoras = {};

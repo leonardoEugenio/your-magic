@@ -1,6 +1,8 @@
 import construcoesAzul from "@/public/sprites/construcoes/base-azul.json";
 import construcoesVermelho from "@/public/sprites/construcoes/base-vermelho.json";
 import mineradora from "@/public/sprites/construcoes/mineradora.json";
+import casaAzul from "@/public/sprites/construcoes/casa-azul.json";
+import casaVermelho from "@/public/sprites/construcoes/casa-vermelho.json";
 import itens from "@/public/sprites/itens/itens.json";
 import aventureiroAzul from "@/public/sprites/personagens/aventureiro-azul.json";
 import aventureiroVermelho from "@/public/sprites/personagens/aventureiro-vermelho.json";
@@ -29,6 +31,8 @@ export const SHEETS = {
   sucata: sheet("/sprites/tiles/sucata.png", sucata as RawSheet),
   mineradora: sheet("/sprites/construcoes/mineradora.png", mineradora as RawSheet),
   itens: sheet("/sprites/itens/itens.png", itens as RawSheet),
+  casaVermelho: sheet("/sprites/construcoes/casa-vermelho.png", casaVermelho as RawSheet),
+  casaAzul: sheet("/sprites/construcoes/casa-azul.png", casaAzul as RawSheet),
   vermelho: sheet("/sprites/construcoes/base-vermelho.png", construcoesVermelho as RawSheet),
   azul: sheet("/sprites/construcoes/base-azul.png", construcoesAzul as RawSheet),
   aventureiroVermelho: sheet("/sprites/personagens/aventureiro-vermelho.png", aventureiroVermelho as RawSheet),
@@ -39,6 +43,8 @@ export type SheetName = keyof typeof SHEETS;
 
 // Construções e bandeira de cada time; o aventureiro de cada time.
 export const buildingSheet = (team: Team): Sheet => SHEETS[team];
+// Telhado da casa de cada time (um quadro grande, uma versão para cada lado da porta).
+export const houseSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.casaVermelho : SHEETS.casaAzul);
 export const heroSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.aventureiroVermelho : SHEETS.aventureiroAzul);
 
 let loading: Promise<boolean> | null = null;

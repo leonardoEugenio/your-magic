@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { inRoom } from "@/app/game/house-area";
 import { selfPosition, type SelfMotion } from "@/app/lib/self-prediction";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
 import { BUILD_REACH, BUILDABLE_TYPES, inBuildArea, STRUCTURES, type BuildableType } from "@/app/types/structure";
@@ -61,6 +62,9 @@ export function canBuildAt(view: PlayerView, item: BuildableType, at: Cell, moti
   const self = motion?.ready ? selfPosition(motion, performance.now()) : view.selfAt;
   const { base } = view;
   if (!self || !base) return false;
+  // Do telhado não se constrói, e dentro da casa (o cômodo) ninguém constrói.
+  if (view.selfFloor === 1) return false;
+  if ((view.houses ?? []).some((house) => inRoom(house, at.x, at.y))) return false;
   // Cheat "construir sem limites": só conta o chão livre.
   const free = view.cheats?.includes("freeBuild") === true;
   if (!free && !inBuildArea(base, at.x, at.y, base.radius)) return false;

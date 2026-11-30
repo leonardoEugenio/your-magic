@@ -78,13 +78,15 @@ export const SHOP_ERROR_MESSAGES: Record<ShopErrorCode, string> = {
 };
 
 // Construção recusada (a peça não é colocada nem cobrada).
-export type BuildErrorCode = "MATERIA_INSUFICIENTE" | "FORA_DA_BASE" | "LONGE_DEMAIS" | "CELULA_OCUPADA";
+export type BuildErrorCode = "MATERIA_INSUFICIENTE" | "FORA_DA_BASE" | "LONGE_DEMAIS" | "CELULA_OCUPADA" | "NO_TELHADO" | "DENTRO_DA_CASA";
 
 export const BUILD_ERROR_MESSAGES: Record<BuildErrorCode, string> = {
   MATERIA_INSUFICIENTE: "Matéria insuficiente para construir",
   FORA_DA_BASE: "Só dá para construir na área da sua base",
   LONGE_DEMAIS: "Chegue mais perto para construir",
   CELULA_OCUPADA: "Não dá para construir aí",
+  NO_TELHADO: "Do telhado não dá para construir",
+  DENTRO_DA_CASA: "Não dá para construir dentro da casa",
 };
 
 // Resultado da construção que vira aviso na tela.
@@ -93,6 +95,8 @@ export const BUILD_ERROR_CODE: Partial<Record<BuildResult, BuildErrorCode>> = {
   "out-of-base": "FORA_DA_BASE",
   "too-far": "LONGE_DEMAIS",
   occupied: "CELULA_OCUPADA",
+  "on-roof": "NO_TELHADO",
+  "in-house": "DENTRO_DA_CASA",
 };
 
 export type ServerErrorCode = RoomError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | BuildErrorCode | "MENSAGEM_INVALIDA";

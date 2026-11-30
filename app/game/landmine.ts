@@ -23,6 +23,8 @@ export function explodeMine(cave: Cave, position: Position, now?: number): void 
   addExplosion(cave, position, MINE_RADIUS, now);
 
   for (const target of [...cave.players.values()]) {
+    // A mina explode no chão: quem está no telhado não é atingido.
+    if (target.floor !== 0) continue;
     const distance = Math.max(Math.abs(target.position.x - position.x), Math.abs(target.position.y - position.y));
     // Sem atacante, damagePlayer fere qualquer um.
     if (distance <= MINE_RADIUS) damagePlayer(cave, undefined, target, MINE_DAMAGE, { how: "mine" });

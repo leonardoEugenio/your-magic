@@ -11,7 +11,7 @@ import type {
 } from "@/app/types/cave";
 import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import { sightBlockers, structureView } from "@/app/game/structures";
-import { seenFromRoof, seesPlayer } from "@/app/game/house";
+import { inRoom, roofSeenFromGround, seenFromRoof, seesPlayer } from "@/app/game/house";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
 import { crackStage, isBreakable, viewChar, wallHealthAt } from "@/app/game/blocks";
@@ -130,7 +130,11 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     const x = other.position.x - originX;
     const y = other.position.y - originY;
     // Visão sem limite de janela (be17, AC-208): vale o que se enxerga em linha reta.
-    const cellVisible = me.floor === 1 ? seenFromRoof(me.position, other.position) : (sightRows[other.position.y]?.[other.position.x] ?? HIDDEN) !== HIDDEN;
+    const groundSeen = (cellX: number, cellY: number) => (sightRows[cellY]?.[cellX] ?? HIDDEN) !== HIDDEN;
+    // Do telhado: o raio de visão. Do chão: a célula à vista, ou (quem está no telhado) a casa à vista.
+    let cellVisible = groundSeen(other.position.x, other.position.y);
+    if (me.floor === 1) cellVisible = seenFromRoof(me.position, other.position);
+    else if (other.floor === 1) cellVisible = roofSeenFromGround(cave, other, groundSeen);
     if (!reveal && !seesPlayer(cave, me, other, cellVisible)) continue;
     players.push({ ...spriteOf(other), x, y, at: { ...other.exact }, floor: other.floor });
   }
@@ -145,8 +149,6 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     const cellY = Math.round(y);
     if (cellX < 0 || cellY < 0 || cellX >= VIEW_WIDTH || cellY >= VIEW_HEIGHT) continue;
     const mine = projectile.ownerId === playerId;
-    // Cada andar tem os seus tiros: do telhado não se vê o que voa no chão, e vice-versa.
-    if ((projectile.fromRoof ? 1 : 0) !== me.floor) continue;
     if (!mine && rows[cellY][cellX] === HIDDEN) continue;
     projectiles.push({ id: projectile.id, x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType, weapon: projectile.weapon.name, width: projectileWidthOf(projectile.weapon) });
   }
@@ -167,13 +169,16 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     return sightRows[mapY]?.[mapX] !== undefined && sightRows[mapY][mapX] !== HIDDEN;
   };
   // C4 plantados (uma posição por célula, be31) e explosões recentes em células que o jogador enxerga.
-  // Bombas e explosões acontecem no chão: quem está no telhado não as vê.
-  const onGround = me.floor === 0 || reveal;
+  // Bombas e explosões acontecem no chão. Do telhado se vê o chão em volta (menos
+  // dentro dos cômodos, como com as pessoas); do chão, o que está à vista.
+  const seenFrom = (cell: Position) => {
+    if (me.floor === 0 || reveal) return seen(cell);
+    const at = { x: originX + cell.x, y: originY + cell.y };
+    return seenFromRoof(me.position, at) && !cave.houses.some((house) => inRoom(house, at.x, at.y));
+  };
   const chargeCells = new Map(cave.charges.map(({ position }) => [`${position.x},${position.y}`, { x: position.x - originX, y: position.y - originY }]));
-  const charges = onGround ? [...chargeCells.values()].filter(seen) : [];
-  const explosions = onGround
-    ? cave.explosions.map(({ id, position, radius }) => ({ id, x: position.x - originX, y: position.y - originY, radius })).filter(seen)
-    : [];
+  const charges = [...chargeCells.values()].filter(seenFrom);
+  const explosions = cave.explosions.map(({ id, position, radius }) => ({ id, x: position.x - originX, y: position.y - originY, radius })).filter(seenFrom);
 
   const wait = weaponWait(me, now);
   const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";

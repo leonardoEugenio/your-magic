@@ -158,7 +158,7 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
   player.facing = directionForAngle(player.aimAngle);
   player.lookAngle = player.aimAngle;
   // Bateria na mão: encaixa na mineradora (e some do inventário) se estiver perto do encaixe.
-  if (slot.weapon.battery) {
+  if (slot.weapon.battery && player.floor === 0) {
     player.lastPunchAt = now;
     if (placeBattery(cave, player, now) !== "placed") return "battery-failed";
     player.slots[player.selectedSlot] = null;

@@ -105,6 +105,8 @@ export function detonate(cave: Cave, id: string, now = 0): number {
 
     const survivors: { target: CavePlayer; distance: number; step: Position }[] = [];
     for (const target of [...cave.players.values()]) {
+      // A bomba está no chão: quem está no telhado não leva dano nem empurrão.
+      if (target.floor !== 0) continue;
       const dx = target.position.x - position.x;
       const dy = target.position.y - position.y;
       const distance = Math.max(Math.abs(dx), Math.abs(dy));

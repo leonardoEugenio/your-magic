@@ -4,6 +4,7 @@ import { breakArea } from "@/app/game/area";
 import { terrainAt } from "@/app/game/structures";
 import { directionForAngle } from "@/app/game/grid";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
+import { roomOf } from "@/app/game/house";
 import { emitSound } from "@/app/game/sound";
 import type { Cave, CavePlayer, Projectile } from "@/app/types/cave";
 import { isRanged, isReady, type Weapon, type WeaponSlot } from "@/app/types/weapon";
@@ -27,14 +28,28 @@ export type ReloadResult = "reloaded" | "full" | "no-matter" | "no-industrial" |
 
 let nextProjectileId = 1;
 
+// Do chão se acerta o telhado com metade do dano (ele está acima, mais longe).
+export const ROOF_TARGET_DAMAGE_FACTOR = 0.5;
+
+// Este tiro pode acertar este inimigo? No mesmo andar, sim. Do telhado se acerta o
+// chão, menos quem está dentro de um cômodo (sob o telhado). Do chão se acerta o
+// telhado, menos de dentro de um cômodo: quem atira de baixo da pessoa não a atinge.
+function canHit(cave: Cave, owner: CavePlayer, target: CavePlayer, fromRoof: boolean): boolean {
+  if ((target.floor === 1) === fromRoof) return true;
+  return fromRoof ? roomOf(cave, target) === undefined : roomOf(cave, owner) === undefined;
+}
+
 // Inimigo mais perto de `point` cujo centro (posição real) está a no máximo
 // `largura / 2 + 0,5` célula dele (be22, AC-244). Aliado e o próprio dono, não.
-function enemyNear(cave: Cave, owner: CavePlayer, point: { x: number; y: number }, width: number): CavePlayer | undefined {
-  const reach = width / 2 + 0.5;
+// `floor` limita a um andar (0 chão, 1 telhado); sem ele, vale qualquer um que o tiro alcance.
+function enemyNear(cave: Cave, projectile: Projectile, owner: CavePlayer, point: { x: number; y: number }, floor?: 0 | 1): CavePlayer | undefined {
+  const reach = projectileWidthOf(projectile.weapon) / 2 + 0.5;
   let nearest: CavePlayer | undefined;
   let nearestDistance = Infinity;
   for (const player of cave.players.values()) {
     if (player.dead || player.id === owner.id || player.team === owner.team) continue;
+    if (floor !== undefined && player.floor !== floor) continue;
+    if (!canHit(cave, owner, player, projectile.fromRoof === true)) continue;
     const distance = Math.hypot(player.exact.x - point.x, player.exact.y - point.y);
     if (distance <= reach && distance < nearestDistance) {
       nearest = player;
@@ -42,6 +57,17 @@ function enemyNear(cave: Cave, owner: CavePlayer, point: { x: number; y: number 
     }
   }
   return nearest;
+}
+
+// Dano do tiro em `target`: pela metade quando vem do chão e acerta o telhado.
+function shotDamage(projectile: Projectile, target: CavePlayer): number {
+  const base = playerDamageOf(projectile.weapon);
+  return target.floor === 1 && !projectile.fromRoof ? base * ROOF_TARGET_DAMAGE_FACTOR : base;
+}
+
+function hitWith(cave: Cave, projectile: Projectile, owner: CavePlayer, enemy: CavePlayer): void {
+  damagePlayer(cave, owner, enemy, shotDamage(projectile, enemy), { how: "weapon", weapon: projectile.weapon.name });
+  arrowHit(cave, projectile, enemy.exact);
 }
 
 // O Arco solta flecha (o resto, tiro): o mesmo critério da tela para o desenho (ASM-194).
@@ -73,6 +99,12 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
   const cell = projectile.fromRoof && ground !== undefined && ground !== "X" ? "." : ground;
   projectile.remaining = Math.max(0, projectile.remaining - distance);
 
+  // Do chão, quem está no telhado (por cima das paredes da casa) é atingido antes de a parede parar o tiro.
+  const roofEnemy = owner && !projectile.fromRoof && enemyNear(cave, projectile, owner, next, 1);
+  if (roofEnemy && owner) {
+    hitWith(cave, projectile, owner, roofEnemy);
+    return false;
+  }
   if (isBreakable(cell)) {
     if (!projectile.fromRoof) breakArea(cave, owner, cellPosition, projectile.direction, projectile.weapon, true);
     arrowHit(cave, projectile, projectile.position);
@@ -84,10 +116,9 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
     return false;
   }
   // Inimigo ao alcance da largura do tiro leva o dano e para o projétil (o aliado, o tiro atravessa).
-  const enemy = owner && enemyNear(cave, owner, next, projectileWidthOf(projectile.weapon));
-  if (enemy) {
-    damagePlayer(cave, owner, enemy, playerDamageOf(projectile.weapon), { how: "weapon", weapon: projectile.weapon.name });
-    arrowHit(cave, projectile, enemy.exact);
+  const enemy = owner && enemyNear(cave, projectile, owner, next);
+  if (enemy && owner) {
+    hitWith(cave, projectile, owner, enemy);
     return false;
   }
   projectile.position = next;

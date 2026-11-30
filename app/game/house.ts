@@ -5,6 +5,7 @@ import type { StructureType } from "@/app/types/structure";
 import { STRUCTURES } from "@/app/types/structure";
 import type { Weapon } from "@/app/types/weapon";
 import { overlaps } from "@/app/game/body";
+import { inHouse, inRoom } from "@/app/game/house-area";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
 import { meleeTarget } from "@/app/game/melee-target";
 import { blocksBody, structureAt } from "@/app/game/structures";
@@ -17,13 +18,9 @@ export const HOUSE_SIZE = 7;
 // Do telhado se enxerga mais longe e por cima das paredes.
 export const ROOF_VISION_RADIUS = VISION_RADIUS + 3;
 
-const half = Math.floor(HOUSE_SIZE / 2);
+export { inHouse, inRoom };
 
-export const inHouse = (house: House, x: number, y: number) =>
-  x >= house.x && y >= house.y && x < house.x + house.size && y < house.y + house.size;
-// Dentro do cômodo (sem as paredes).
-export const inRoom = (house: House, x: number, y: number) =>
-  x > house.x && y > house.y && x < house.x + house.size - 1 && y < house.y + house.size - 1;
+const half = Math.floor(HOUSE_SIZE / 2);
 
 export const houseAt = (cave: Cave, x: number, y: number) => cave.houses.find((house) => inHouse(house, x, y));
 
@@ -33,13 +30,18 @@ function place(cave: Cave, team: Team, at: Position, type: StructureType, indest
   cave.structures.set(index, { type, team, health: STRUCTURES[type].health, ownerId: "", ...(indestructible && { indestructible }) });
 }
 
-// Canto da parede da casa (be33: as 4 quinas são indestrutíveis).
-const isCorner = (house: House, x: number, y: number) =>
-  (x === house.x || x === house.x + house.size - 1) && (y === house.y || y === house.y + house.size - 1);
+// Pilares da casa: o canto da parede e os dois blocos vizinhos dele, um "L" de 3
+// blocos em cada ponta. Seguram o telhado, que nunca cai: ninguém os quebra.
+const isPillar = (house: House, x: number, y: number) => {
+  const last = house.size - 1;
+  const dx = Math.min(x - house.x, house.x + last - x);
+  const dy = Math.min(y - house.y, house.y + last - y);
+  return (dx === 0 && dy <= 1) || (dy === 0 && dx <= 1);
+};
 
 // Ergue as duas casas (ao criar a caverna). A porta fica no lado que dá
-// para o meio do mapa; a escada, no canto de baixo do lado oposto. As quinas
-// e a escada nunca quebram (be33).
+// para o meio do mapa; a escada, no canto de baixo do lado oposto. Os pilares
+// (os "L" das pontas) e a escada nunca quebram.
 export function buildHouses(cave: Cave): void {
   cave.houses = (["vermelho", "azul"] as Team[]).map((team) => {
     const flag = cave.map.flags[team];
@@ -54,7 +56,7 @@ export function buildHouses(cave: Cave): void {
     };
     for (let y = house.y; y < house.y + house.size; y++) {
       for (let x = house.x; x < house.x + house.size; x++) {
-        if (!inRoom(house, x, y)) place(cave, team, { x, y }, "parede_casa", isCorner(house, x, y));
+        if (!inRoom(house, x, y)) place(cave, team, { x, y }, "parede_casa", isPillar(house, x, y));
       }
     }
     place(cave, team, house.door, "porta");
@@ -115,14 +117,35 @@ export function blocksOnRoof(cave: Cave, x: number, y: number): boolean {
 export const seenFromRoof = (from: Position, to: Position) =>
   (to.x - from.x) ** 2 + (to.y - from.y) ** 2 <= ROOF_VISION_RADIUS ** 2;
 
-// `me` vê `other`? Cada andar é um mundo à parte: quem está no telhado e quem
-// está no chão não se enxergam. No chão, quem está dentro de um cômodo fica
-// sob o telhado: só quem está no mesmo cômodo o vê.
+// O cômodo (sob o telhado) onde o jogador está, se estiver no chão dentro de uma casa.
+export function roomOf(cave: Cave, player: CavePlayer): House | undefined {
+  return player.floor === 0 ? cave.houses.find((house) => inRoom(house, player.position.x, player.position.y)) : undefined;
+}
+
+// `me` vê `other`? Quem está no chão dentro de um cômodo fica sob o telhado: só
+// quem está no mesmo cômodo o vê. Entre andares se enxerga: do telhado vê-se o chão
+// em volta (menos dentro dos cômodos) e do chão vê-se quem está no telhado (menos
+// de dentro de um cômodo, que fica embaixo dele). `cellVisible` já diz se a posição
+// de `other` está à vista do andar de `me` (para o telhado, a casa inteira à vista).
 export function seesPlayer(cave: Cave, me: CavePlayer, other: CavePlayer, cellVisible: boolean): boolean {
-  if (me.floor !== other.floor) return false;
-  const roofed = other.floor === 0 ? cave.houses.find((house) => inRoom(house, other.position.x, other.position.y)) : undefined;
-  if (roofed) return inRoom(roofed, me.position.x, me.position.y);
-  return cellVisible;
+  const otherRoom = roomOf(cave, other);
+  const myRoom = roomOf(cave, me);
+  if (me.floor === other.floor) return otherRoom ? myRoom === otherRoom : cellVisible;
+  if (me.floor === 0) return cellVisible && !myRoom;
+  return cellVisible && !otherRoom;
+}
+
+// Quem está no telhado é visto do chão se alguma parte da casa está à vista
+// (`seen` diz se uma célula do mapa está à vista de quem olha).
+export function roofSeenFromGround(cave: Cave, other: CavePlayer, seen: (x: number, y: number) => boolean): boolean {
+  const house = houseAt(cave, other.position.x, other.position.y);
+  if (!house) return false;
+  for (let y = house.y; y < house.y + house.size; y++) {
+    for (let x = house.x; x < house.x + house.size; x++) {
+      if (seen(x, y)) return true;
+    }
+  }
+  return false;
 }
 
 // Escada (sobe e desce). Só vale ao entrar na célula dela e fica travada até
