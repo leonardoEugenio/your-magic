@@ -15,15 +15,16 @@ export function BuildGhost({ x, y, valid }: { x: number; y: number; valid: boole
   );
 }
 
-// Área de construção do time: um círculo em volta da bandeira.
+// Área de construção do time: um quadrado em volta da bandeira, com a borda reta
+// exatamente na linha das células (a bandeira ocupa a célula do meio).
 export function BaseRing({ x, y, radius }: { x: number; y: number; radius: number }) {
   const style: CSSProperties = {
-    left: cells(x + 0.5 - radius),
-    top: cells(y + 0.5 - radius),
-    width: cells(2 * radius),
-    height: cells(2 * radius),
+    left: cells(x - radius),
+    top: cells(y - radius),
+    width: cells(2 * radius + 1),
+    height: cells(2 * radius + 1),
   };
-  return <div data-base-ring className="absolute rounded-full border-2 border-dashed border-amber-300/60" style={style} />;
+  return <div data-base-ring className="absolute box-border border-4 border-amber-300/70" style={style} />;
 }
 
 type BarProps = { item: BuildableType; points: number; onPick: (item: BuildableType) => void };

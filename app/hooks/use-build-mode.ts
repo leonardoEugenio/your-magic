@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { selfPosition, type SelfMotion } from "@/app/lib/self-prediction";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
-import { BUILD_REACH, BUILDABLE_TYPES, STRUCTURES, type BuildableType } from "@/app/types/structure";
+import { BUILD_REACH, BUILDABLE_TYPES, inBuildArea, STRUCTURES, type BuildableType } from "@/app/types/structure";
 
 // Modo construção (fase A): C liga e desliga, Esc sai, 1 a N escolhem a peça
 // (sem trocar a arma enquanto o modo está ligado). O mouse aponta a célula.
@@ -63,7 +63,7 @@ export function canBuildAt(view: PlayerView, item: BuildableType, at: Cell, moti
   if (!self || !base) return false;
   // Cheat "construir sem limites": só conta o chão livre.
   const free = view.cheats?.includes("freeBuild") === true;
-  if (!free && Math.hypot(at.x - base.x, at.y - base.y) > base.radius) return false;
+  if (!free && !inBuildArea(base, at.x, at.y, base.radius)) return false;
   if (!free && Math.hypot(at.x - self.x, at.y - self.y) > BUILD_REACH) return false;
   if (view.rows[at.y - view.origin.y]?.[at.x - view.origin.x] !== ".") return false;
   if ((view.structures ?? []).some((s) => view.origin.x + s.x === at.x && view.origin.y + s.y === at.y)) return false;

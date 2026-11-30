@@ -5,7 +5,7 @@ import { cellAt } from "@/app/game/grid";
 import { isOpenGround } from "@/app/game/blocks";
 import type { Cave, CavePlayer, CellChar } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
-import { BASE_BUILD_RADIUS, BUILD_REACH, passes, STRUCTURES, type BuildableType, type VisibleStructure } from "@/app/types/structure";
+import { BASE_BUILD_RADIUS, BUILD_REACH, inBuildArea, passes, STRUCTURES, type BuildableType, type VisibleStructure } from "@/app/types/structure";
 
 // Construções no motor do jogo. Ficam numa camada própria (cave.structures,
 // por índice da célula), em cima do chão. Para golpes, tiros e visão elas
@@ -63,7 +63,7 @@ export function build(cave: Cave, playerId: string, type: BuildableType, x: numb
   const flag = cave.map.flags[player.team];
   // Cheat de teste: constrói de graça, em qualquer lugar e a qualquer distância.
   const free = cheatOn(player, "freeBuild");
-  if (!free && Math.hypot(x - flag.x, y - flag.y) > BASE_BUILD_RADIUS) return "out-of-base";
+  if (!free && !inBuildArea(flag, x, y)) return "out-of-base";
   if (!free && Math.hypot(x - player.exact.x, y - player.exact.y) > BUILD_REACH) return "too-far";
   if (cellAt(cave.map, x, y) !== "." || structureAt(cave, x, y) || someoneOn(cave, x, y)) return "occupied";
   const { cost, health } = STRUCTURES[type];

@@ -35,8 +35,13 @@ export const STRUCTURES: Record<StructureType, StructureInfo> = {
   escada: { name: "Escada", cost: 0, health: 300, passable: "all", blocksSight: false, art: "structure/escada" },
 };
 
-// Raio (em células) em volta da própria bandeira onde o time pode construir.
-export const BASE_BUILD_RADIUS = 12;
+// Meio-lado (em células) do quadrado em volta da própria bandeira onde o time pode construir.
+export const BASE_BUILD_RADIUS = 14;
+
+// A célula está dentro do quadrado de construção da bandeira?
+export function inBuildArea(flag: { x: number; y: number }, x: number, y: number, radius = BASE_BUILD_RADIUS): boolean {
+  return Math.abs(x - flag.x) <= radius && Math.abs(y - flag.y) <= radius;
+}
 // Até onde o jogador alcança para construir ou desmontar, do centro dele.
 export const BUILD_REACH = 4;
 
