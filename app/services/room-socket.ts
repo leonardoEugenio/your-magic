@@ -136,6 +136,9 @@ export function attachRoomSocket(
         if (result === "no-matter") {
           send(socket, { type: "error", code: "SEM_MATERIA", message: AMMO_ERROR_MESSAGES.SEM_MATERIA });
         }
+        if (result === "no-industrial") {
+          send(socket, { type: "error", code: "SEM_INDUSTRIAL", message: AMMO_ERROR_MESSAGES.SEM_INDUSTRIAL });
+        }
         return;
       }
       if (message.type === "buyItem") {

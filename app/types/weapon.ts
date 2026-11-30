@@ -64,6 +64,8 @@ export type Weapon = WeaponSpec & {
   // mineradora a encaixa, e ela some do inventário.
   industrialPrice?: number;
   battery?: boolean;
+  // Material industrial cobrado na recarga, além de `ammo_cost` (C4, be32).
+  ammoIndustrialCost?: number;
 };
 
 // Um espaço ocupado da barra. Fica pronta quando `progress` chega a `weapon.price`.
@@ -85,6 +87,8 @@ export type SlotView = {
   ammo: number | null;
   ammoCapacity: number | null;
   ammoCost: number | null;
+  // Material industrial da recarga (be32); 0 quando a arma não cobra.
+  ammoIndustrialCost?: number;
 };
 
 // Armas de distância soltam projétil e gastam munição; corpo a corpo, não.

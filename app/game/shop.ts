@@ -91,8 +91,10 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("c4", "explosivo", {
     name: "C4",
-    description: "Planta com Espaço, detona com F: perto mata, empilhado explode mais, empurra quem sobra; 3 C4 derrubam um muro.",
+    description: "Planta com Espaço, detona com F: perto mata, empilhado explode mais, empurra quem sobra; 2 C4 derrubam um muro ou a porta, 3 a parede da casa.",
+    // be32: 20 de matéria + 5 de material industrial, na loja e na recarga.
     price: 20,
+    industrialPrice: 5,
     weapon_type: "explosiva",
     damage: 2,
     structureDamage: 100,
@@ -102,7 +104,8 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     explosion_damage: 2,
     explosion_shape: "circulo",
     ammo_capacity: 3,
-    ammo_cost: 3,
+    ammo_cost: 20,
+    ammoIndustrialCost: 5,
     plantable: true,
   }),
 ];

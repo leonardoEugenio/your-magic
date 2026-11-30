@@ -42,6 +42,7 @@ function slotView(slot: WeaponSlot): SlotView {
     ammo: isRanged(slot.weapon) ? slot.ammo : null,
     ammoCapacity: isRanged(slot.weapon) ? slot.weapon.ammo_capacity : null,
     ammoCost: isRanged(slot.weapon) ? slot.weapon.ammo_cost : null,
+    ammoIndustrialCost: isRanged(slot.weapon) ? (slot.weapon.ammoIndustrialCost ?? 0) : 0,
   };
 }
 

@@ -61,10 +61,11 @@ export const FORGE_ERROR_MESSAGES: Record<ForgeErrorCode, string> = {
 };
 
 // Recarga (tecla R) sem pontos de matéria suficientes.
-export type AmmoErrorCode = "SEM_MATERIA";
+export type AmmoErrorCode = "SEM_MATERIA" | "SEM_INDUSTRIAL";
 
 export const AMMO_ERROR_MESSAGES: Record<AmmoErrorCode, string> = {
   SEM_MATERIA: "Sem matéria para munição",
+  SEM_INDUSTRIAL: "Sem material industrial para munição",
 };
 
 // Compra na loja recusada: saldo menor que o preço ou barra cheia.

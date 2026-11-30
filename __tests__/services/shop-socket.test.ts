@@ -120,6 +120,8 @@ describe("loja no servidor", () => {
   it("@spec:AC-146 a tecla F detona os C4 do jogador e dá 1 ponto por parede quebrada", async () => {
     const merlin = await redPlayer("merlin");
     await earnPoints(merlin, 20);
+    // be32: o C4 também cobra 5 de material industrial.
+    sendMessage(merlin, { type: "cheat", id: "infiniteIndustrial", on: true });
     sendMessage(merlin, { type: "buyItem", item: "c4" });
     const bought = await merlin.viewWhere((v) => v.slots[1] === "C4");
     expect(bought.points).toBe(0);

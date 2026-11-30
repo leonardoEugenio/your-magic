@@ -1,0 +1,52 @@
+{
+  "feature": "be32-c4-quebra-casa-recarga",
+  "timestamp": "2026-11-30T00:38:17.592Z",
+  "gitRev": "c0ff0d9",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 599,
+  "results": {
+    "AC-323": {
+      "status": "pass",
+      "testName": "be32 — C4 derruba construções e a casa @spec:AC-323 2 C4 juntos derrubam um muro @spec:AC-323 2 C4 juntos derrubam um muro",
+      "method": "jest-json"
+    },
+    "AC-324": {
+      "status": "pass",
+      "testName": "be32 — C4 derruba construções e a casa @spec:AC-324 2 C4 juntos derrubam a porta da casa @spec:AC-324 2 C4 juntos derrubam a porta da casa",
+      "method": "jest-json"
+    },
+    "AC-325": {
+      "status": "pass",
+      "testName": "be32 — C4 derruba construções e a casa @spec:AC-325 a parede da casa aguenta 2 C4 e cai no terceiro @spec:AC-325 a parede da casa aguenta 2 C4 e cai no terceiro",
+      "method": "jest-json"
+    },
+    "AC-326": {
+      "status": "pass",
+      "testName": "be32 — C4 derruba construções e a casa @spec:AC-326 1 C4 sozinho não derruba muro nem porta @spec:AC-326 1 C4 sozinho não derruba muro nem porta",
+      "method": "jest-json"
+    },
+    "AC-327": {
+      "status": "pass",
+      "testName": "be32 — C4 custa matéria e material industrial @spec:AC-327 a loja vende o C4 por 20 de matéria mais 5 industrial @spec:AC-327 a loja vende o C4 por 20 de matéria mais 5 industrial",
+      "method": "jest-json"
+    },
+    "AC-328": {
+      "status": "pass",
+      "testName": "be32 — C4 custa matéria e material industrial @spec:AC-328 recarregar o C4 custa 20 de matéria mais 5 industrial @spec:AC-328 recarregar o C4 custa 20 de matéria mais 5 industrial",
+      "method": "jest-json"
+    },
+    "AC-329": {
+      "status": "pass",
+      "testName": "be32 — C4 custa matéria e material industrial @spec:AC-329 sem material industrial, a recarga do C4 é recusada @spec:AC-329 sem material industrial, a recarga do C4 é recusada",
+      "method": "jest-json"
+    },
+    "AC-330": {
+      "status": "pass",
+      "testName": "be32 — C4 custa matéria e material industrial @spec:AC-330 a tela mostra o custo da recarga com o material industrial @spec:AC-330 a tela mostra o custo da recarga com o material industrial",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
