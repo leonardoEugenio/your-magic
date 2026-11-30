@@ -43,13 +43,13 @@ describe("be24 — perfil de audição", () => {
   it("@spec:AC-272 aceita um perfil válido", () => {
     expect(soundProfileSchema.safeParse(LINEAR).success).toBe(true);
     expect(soundProfileSchema.safeParse({ ...LINEAR, range: 1, fullVolumeRange: 1 }).success).toBe(true);
-    expect(soundProfileSchema.safeParse({ ...LINEAR, range: 40 }).success).toBe(true);
+    expect(soundProfileSchema.safeParse({ ...LINEAR, range: 50 }).success).toBe(true);
   });
 
-  it("@spec:AC-272 recusa alcance fora de 1 a 40, volume cheio além do alcance, volume fora de 0 a 1 e curva desconhecida", () => {
+  it("@spec:AC-272 recusa alcance fora de 1 a 50, volume cheio além do alcance, volume fora de 0 a 1 e curva desconhecida", () => {
     const invalid = [
       { ...LINEAR, range: 0.5, fullVolumeRange: 0 },
-      { ...LINEAR, range: 41 },
+      { ...LINEAR, range: 51 },
       { ...LINEAR, fullVolumeRange: 11 },
       { ...LINEAR, volume: -0.1 },
       { ...LINEAR, volume: 1.1 },

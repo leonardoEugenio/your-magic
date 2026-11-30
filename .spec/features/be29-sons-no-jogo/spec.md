@@ -69,13 +69,13 @@ sons já venham equilibrados entre si, para ajustar sem mexer em código de jogo
 
 - **Dado** o catálogo de sons do jogo
 - **Quando** ele é validado
-- **Então** cada um dos 9 sons tem pelo menos um arquivo que existe em `public/sounds/`, volume entre 0 e 1, altura entre 0,5 e 2, variação de altura entre 0 e 0,2 e perfil de audição válido; e cada arquivo em `public/sounds/` é uma variação aprovada na be24
+- **Então** cada som do catálogo (os 9 da be29 e os que vierem depois) tem pelo menos um arquivo que existe em `public/sounds/`, volume entre 0 e 1, altura entre 0,5 e 2, variação de altura entre 0 e 0,2 e perfil de audição válido; e cada arquivo em `public/sounds/` é uma variação aprovada na skill gerar-audio
 
 #### AC-296 — Os sons saem equilibrados: a explosão é a mais alta e o clique o mais baixo
 
 - **Dado** o volume médio medido de cada arquivo (em dB) e o volume do catálogo
 - **Quando** se calcula o volume efetivo de cada som (medido + ganho do volume do catálogo)
-- **Então** a explosão é o som mais alto, o clique da mineradora o mais baixo, o tiro fica acima de flecha, dash e bloco, e a diferença entre o mais alto e o mais baixo é de no máximo 15 dB
+- **Então**, entre os 9 sons de combate, a explosão é o som mais alto, o clique da mineradora o mais baixo, o tiro fica acima de flecha, dash e bloco, e a diferença entre o mais alto e o mais baixo é de no máximo 15 dB
 
 ### US-093 — Som sem pesar no jogo
 

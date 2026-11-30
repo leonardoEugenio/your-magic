@@ -1,0 +1,101 @@
+{
+  "runId": "your-magic-be34-sons-construcao-mineradora-mx2nzt28",
+  "feature": "be34-sons-construcao-mineradora",
+  "agent": "claude",
+  "modo": "sequencial",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-30 02:44",
+  "branchTrabalho": "spec/be34-sons-construcao-mineradora",
+  "baseDir": ".spec/features/be34-sons-construcao-mineradora",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be34-sons-construcao-mineradora-logs",
+  "ondas": [],
+  "faixas": [],
+  "sequenciais": [
+    {
+      "id": "T-136",
+      "titulo": "Catálogo com os 7 sons novos e arquivos em public/sounds",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "public/sounds",
+        "app/types/sound.ts",
+        "app/lib/sound-catalog.ts",
+        "__tests__/lib/be29-catalogo-sons.test.ts",
+        ".spec/features/be29-sons-no-jogo/spec.md",
+        "__tests__/lib/be34-catalogo-sons.test.ts"
+      ],
+      "refs": [
+        "US-111",
+        "AC-342",
+        "AC-343"
+      ]
+    },
+    {
+      "id": "T-137",
+      "titulo": "Servidor: construção, porta, partida da mineradora e bip da mina",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/game/structures.ts",
+        "app/game/cave.ts",
+        "app/game/miner.ts",
+        "app/game/sound.ts",
+        "app/game/step-sounds.ts",
+        "app/types/cave.ts",
+        "app/services/cave-session.ts",
+        "__tests__/game/be34-sons-mundo.test.ts"
+      ],
+      "refs": [
+        "US-107",
+        "US-108",
+        "US-109",
+        "AC-335",
+        "AC-336",
+        "AC-337",
+        "AC-340"
+      ]
+    },
+    {
+      "id": "T-138",
+      "titulo": "Servidor: zumbido da mineradora na view",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/game/miner.ts",
+        "app/game/vision.ts",
+        "app/types/cave.ts",
+        "__tests__/game/be34-zumbido-view.test.ts"
+      ],
+      "refs": [
+        "US-108",
+        "AC-338"
+      ]
+    },
+    {
+      "id": "T-139",
+      "titulo": "Navegador: zumbido em loop e troca de item",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/lib/sound-player.ts",
+        "app/hooks/use-miner-hum.ts",
+        "app/hooks/use-hurt-sound.ts",
+        "app/components/cave/cave-view.tsx",
+        "__tests__/lib/be34-zumbido-loop.test.ts",
+        "__tests__/hooks/be34-troca-item.test.tsx"
+      ],
+      "refs": [
+        "US-108",
+        "US-110",
+        "AC-339",
+        "AC-341"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}
