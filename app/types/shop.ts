@@ -5,7 +5,9 @@ import type { Weapon } from "@/app/types/weapon";
 export const SHOP_ITEM_IDS = ["picareta", "espada", "arco", "pistola", "c4", "bateria"] as const;
 export type ShopItemId = (typeof SHOP_ITEM_IDS)[number];
 
-export type ShopCategory = "arma" | "equipamento";
+// Categorias da loja, na ordem das abas (a aba "Todos" mostra tudo).
+export const SHOP_CATEGORIES = ["ferramenta", "arma", "armadura", "explosivo", "mundo"] as const;
+export type ShopCategory = (typeof SHOP_CATEGORIES)[number];
 
 // `weapon.price` é o preço em pontos de matéria.
 export type ShopItem = { id: ShopItemId; category: ShopCategory; weapon: Weapon };

@@ -9,7 +9,7 @@ function item(id: ShopItemId, category: ShopCategory, changes: Partial<Weapon>):
 }
 
 export const SHOP_ITEMS: readonly ShopItem[] = [
-  item("picareta", "equipamento", {
+  item("picareta", "ferramenta", {
     name: "Picareta",
     description: "Quebra a parede da frente num golpe, com o dobro da força do soco; tira 15 de quem ela bate (muros e portões demoram).",
     price: 6,
@@ -80,7 +80,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     playerDamage: 25,
     reloadMs: 600,
   }),
-  item("bateria", "equipamento", {
+  item("bateria", "mundo", {
     name: "Bateria",
     description: "Encaixada na mineradora, liga ela por 5 minutos (1 minério industrial a cada 5 s). Não dá para tirar de volta.",
     price: 50,
@@ -89,7 +89,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     ammo_capacity: 1,
     cooldown: 500,
   }),
-  item("c4", "equipamento", {
+  item("c4", "explosivo", {
     name: "C4",
     description: "Planta com Espaço, detona com F: perto mata, empilhado explode mais, empurra quem sobra; 3 C4 derrubam um muro.",
     price: 20,
