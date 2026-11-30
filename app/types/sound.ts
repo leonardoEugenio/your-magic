@@ -48,6 +48,7 @@ export type SoundSpec = {
 };
 
 // Som do mundo registrado na caverna (some depois de ir para os jogadores).
-export type SoundEvent = { id: number; key: WorldSoundKey; position: { x: number; y: number } };
+// be34: com `listenerId`, só esse jogador recebe (bip da mina, aviso pessoal).
+export type SoundEvent = { id: number; key: WorldSoundKey; position: { x: number; y: number }; listenerId?: string };
 // O que um jogador recebe: o som e onde ele está em relação ao jogador, em células.
 export type HeardSound = { id: number; key: WorldSoundKey; dx: number; dy: number };

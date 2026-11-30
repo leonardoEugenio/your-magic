@@ -36,8 +36,10 @@ export function hearingAt(listener: Position, source: Position, profile: SoundPr
 // e cada jogador recebe só o que está ao alcance (perfil de audição do catálogo).
 let nextSoundId = 1;
 
-export function emitSound(cave: Cave, key: WorldSoundKey, position: Position): void {
-  (cave.sounds ??= []).push({ id: nextSoundId++, key, position: { x: position.x, y: position.y } });
+export function emitSound(cave: Cave, key: WorldSoundKey, position: Position, listenerId?: string): void {
+  const event: SoundEvent = { id: nextSoundId++, key, position: { x: position.x, y: position.y } };
+  if (listenerId) event.listenerId = listenerId;
+  (cave.sounds ??= []).push(event);
 }
 
 // Tira da caverna os sons registrados (vão uma vez só para os jogadores).
@@ -46,9 +48,11 @@ export function drainSounds(cave: Cave): SoundEvent[] {
 }
 
 // O que `listener` ouve: sons a menos que o alcance de cada um, com a posição relativa a ele.
-export function soundsHeardBy(events: SoundEvent[], listener: Position): HeardSound[] {
+// Som pessoal (com `listenerId`) só vai para o jogador `listenerId`.
+export function soundsHeardBy(events: SoundEvent[], listener: Position, listenerId?: string): HeardSound[] {
   const heard: HeardSound[] = [];
-  for (const { id, key, position } of events) {
+  for (const { id, key, position, listenerId: only } of events) {
+    if (only !== undefined && only !== listenerId) continue;
     const dx = position.x - listener.x;
     const dy = position.y - listener.y;
     if (Math.hypot(dx, dy) >= SOUND_CATALOG[key].profile.range) continue;

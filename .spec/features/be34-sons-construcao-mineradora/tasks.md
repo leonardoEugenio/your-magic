@@ -14,7 +14,7 @@
   alvo da ASM-230. Tipos: sons do mundo novos, `troca-item` como som local e `mineradora-ligada` como som em loop.
   O AC-295/296 da be29 passa a falar dos 9 sons de combate (o equilíbrio do catálogo todo é o AC-343).
 
-## T-137 — Servidor: construção, porta, partida da mineradora e bip da mina [pendente]
+## T-137 — Servidor: construção, porta, partida da mineradora e bip da mina [concluida]
 - Refs: US-107, US-108, US-109, AC-335, AC-336, AC-337, AC-340
 - Arquivos: app/types/sound.ts, app/game/structures.ts, app/game/cave.ts, app/game/miner.ts, app/game/sound.ts, app/game/step-sounds.ts, app/types/cave.ts, app/services/cave-session.ts, __tests__/game/be34-sons-mundo.test.ts
 - Notas: depende de T-136. `build` e `placeBattery` registram o som; `move` chama `stepSounds` (porta ao entrar/sair da

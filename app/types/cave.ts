@@ -97,6 +97,8 @@ export type CavePlayer = {
   exact: { x: number; y: number };
   // Andar: 0 no chão, 1 em cima do telhado da casa (sobe e desce pela escada).
   floor: number;
+  // be34: minas (índice da célula) a menos de MINE_BEEP_RANGE dele: o bip já tocou para essas.
+  nearMines?: Set<number>;
   // Acabou de usar a escada e ainda está na célula dela: só usa de novo depois de sair.
   stairsLocked?: boolean;
   // Mirando com o botão direito (arma com luneta na mão): anda a 1/3 e enxerga mais longe.

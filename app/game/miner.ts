@@ -44,6 +44,8 @@ export function placeBattery(cave: Cave, player: CavePlayer, now: number): Place
   miner.battery = { team: player.team, ownerId: player.id, endsAt: now + BATTERY_MS };
   miner.nextAt = now + PRODUCE_MS;
   miner.stored = 0;
+  // be34: a partida com alarme, ouvida até 50 células.
+  emitSound(cave, "mineradora-liga", miner.position);
   cave.notices.push({ code: "MINER_ON_OWN", team: player.team }, { code: "MINER_ON_ENEMY", team: enemyOf(player.team) });
   return "placed";
 }
