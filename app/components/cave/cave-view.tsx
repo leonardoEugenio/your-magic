@@ -99,6 +99,8 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           onSend({ type: "dismantle", ...cellUnderMouse(event, view, selfMotion) });
         }}
         onMouseDown={(event) => {
+          // Sem seleção de texto, arrasto nem rolagem do botão do meio: eles engolem o teclado.
+          event.preventDefault();
           if (!building.active) attackHandlers.onMouseDown(event);
         }}
         onClick={(event) => {

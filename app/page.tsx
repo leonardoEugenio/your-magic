@@ -124,9 +124,9 @@ export default function Home() {
     <main
       data-screen="cave"
       data-shaking={revealed ? "true" : undefined}
-      className={`fixed inset-0 flex h-dvh w-screen flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
+      className={`fixed inset-0 flex h-dvh w-screen select-none flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
     >
-      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} shadow={shadow} onToggleShadow={toggleShadow} onOpenShop={() => setShopOpen(true)} onOpenCheats={() => setCheatsOpen((open) => !open)} />
+      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} onOpenShop={() => setShopOpen(true)} onOpenCheats={() => setCheatsOpen((open) => !open)} />
       <div data-game-area className="relative min-h-0 flex-1 [container-type:size]">
         {/* Erro do jogo por cima da escuridão do topo: não empurra nada. */}
         {error && !teamsOpen && (
@@ -137,7 +137,7 @@ export default function Home() {
         <CaveView view={view} username={player.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} onSend={send} />
         {view.death && <DeathScreen key={view.death.remainingMs} death={view.death} onRespawn={respawn} />}
         {revealed && <ForgeReveal key={revealed.id} slot={revealed.slot} onClose={dismissReveal} />}
-        {cheatsOpen && <CheatMenu enabled={view.cheats ?? []} onToggle={(id, on) => send({ type: "cheat", id, on })} onClose={() => setCheatsOpen(false)} />}
+        {cheatsOpen && <CheatMenu enabled={view.cheats ?? []} shadow={shadow} onToggleShadow={toggleShadow} onToggle={(id, on) => send({ type: "cheat", id, on })} onClose={() => setCheatsOpen(false)} />}
       </div>
       <footer
         data-hud="bottom"

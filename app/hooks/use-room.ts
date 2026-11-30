@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createSelfMotion, predictStep, reconcile, speedOf, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
 import { useNotice } from "@/app/hooks/use-notice";
 import { startPinging } from "@/app/lib/net-stats";
-import { createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
+import { angleDifference, createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
 import { withLastSight, type ClientMessage, type ServerMessage } from "@/app/lib/room-messages";
 import type { PlayerView } from "@/app/types/cave";
 import type { Player, RoomSnapshot, Team } from "@/app/types/room";
@@ -87,7 +87,10 @@ export function useRoom() {
   }, [selfMotion, showNotice]);
 
   const send = useCallback((message: ClientMessage) => {
-    socketRef.current?.send(JSON.stringify(message));
+    // Sem a conexão aberta (ainda abrindo ou já caída) a mensagem é descartada: enviar
+    // assim lançaria um erro dentro do teclado ou do mouse.
+    const socket = socketRef.current;
+    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
   }, []);
 
   const join = useCallback((username: string) => {
@@ -108,7 +111,9 @@ export function useRoom() {
     pointerAimActive.current = true;
     aimDecided.current = true;
     aimAngleRef.current = angle;
-    setAimAngle(angle);
+    // Só redesenha a tela quando a mira mudou de verdade (1 grau): o mouse manda
+    // dezenas de movimentos por segundo e cada um refazia a página inteira.
+    setAimAngle((previous) => (angleDifference(previous, angle) < 1 ? previous : angle));
     aimThrottle.current?.aim(angle);
   }, []);
 

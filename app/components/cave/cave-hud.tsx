@@ -1,14 +1,11 @@
 "use client";
 
 import type { PlayerView } from "@/app/types/cave";
-import { ArrowIcon, MatterIcon, ShadeIcon } from "./hud-icons";
+import { ArrowIcon, MatterIcon } from "./hud-icons";
 
 type CaveHudProps = {
   view: PlayerView;
   onSwitchTeam: () => void;
-  // Sombra da visão ligada ou desligada (be13).
-  shadow?: boolean;
-  onToggleShadow?: () => void;
   // Abre a loja de armas e equipamentos (be14).
   onOpenShop?: () => void;
   // Abre o menu de cheats de teste (só em desenvolvimento).
@@ -16,7 +13,7 @@ type CaveHudProps = {
 };
 
 // Faixa única no topo (máx. 64 px). O recuo respeita a área segura do celular.
-export function CaveHud({ view, onSwitchTeam, shadow = true, onToggleShadow = () => {}, onOpenShop = () => {}, onOpenCheats = () => {} }: CaveHudProps) {
+export function CaveHud({ view, onSwitchTeam, onOpenShop = () => {}, onOpenCheats = () => {} }: CaveHudProps) {
   return (
     <header
       data-hud="top"
@@ -43,22 +40,6 @@ export function CaveHud({ view, onSwitchTeam, shadow = true, onToggleShadow = ()
       >
         <ArrowIcon className="h-7 w-7" />
       </span>
-      <button
-        aria-pressed={shadow}
-        title={shadow ? "Desligar a sombra" : "Ligar a sombra"}
-        onClick={(event) => {
-          // Sem foco no botão, o Espaço do jogo não o aciona de novo.
-          event.currentTarget.blur();
-          onToggleShadow();
-        }}
-        className={`flex shrink-0 items-center gap-1 rounded-lg border-2 px-2 py-1 text-white hover:brightness-125 active:translate-y-0.5 active:brightness-75 ${
-          shadow ? "border-violet-400/70 bg-violet-800/80" : "border-cave-stone/80 bg-cave-panel/80 opacity-80"
-        }`}
-      >
-        <ShadeIcon className="h-5 w-5" />
-        {/* No celular só o ícone aparece; o nome continua para leitores de tela. */}
-        <span className="sr-only sm:not-sr-only">Sombra</span>
-      </button>
       <button
         title="Loja (B)"
         onClick={(event) => {
