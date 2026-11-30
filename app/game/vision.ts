@@ -11,7 +11,7 @@ import type {
 } from "@/app/types/cave";
 import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import { sightBlockers, structureView } from "@/app/game/structures";
-import { inRoom, roofSeenFromGround, seenFromRoof, seesPlayer } from "@/app/game/house";
+import { elevatedRadius, inRoom, roofSeenFromGround, seenFromRoof, seesPlayer } from "@/app/game/house";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
 import { crackStage, isBreakable, viewChar, wallHealthAt } from "@/app/game/blocks";
@@ -99,6 +99,8 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
   const originX = me.position.x - Math.floor(VIEW_WIDTH / 2);
   const originY = me.position.y - Math.floor(VIEW_HEIGHT / 2);
 
+  // Do andar de cima (telhado ou torre) se vê por cima das paredes, até este raio.
+  const radius = me.floor === 1 ? elevatedRadius(cave, me) : 0;
   const lit = litCells(cave);
   const litInView: Position[] = [];
   // Modo de teste: o mapa inteiro, todos os jogadores e construções (reveal.ts).
@@ -112,7 +114,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
       const cell = mapCell(cave, target.x, target.y);
       if (me.floor === 1) {
         // Do telhado, enxerga por cima das paredes (seenFromRoof).
-        line += cell !== null && seenFromRoof(me.position, target) ? viewChar(cell) : HIDDEN;
+        line += cell !== null && seenFromRoof(me.position, target, radius) ? viewChar(cell) : HIDDEN;
         continue;
       }
       // Célula acesa vale mesmo fora do raio de visão, se houver linha de visão (ASM-107).
@@ -133,7 +135,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     const groundSeen = (cellX: number, cellY: number) => (sightRows[cellY]?.[cellX] ?? HIDDEN) !== HIDDEN;
     // Do telhado: o raio de visão. Do chão: a célula à vista, ou (quem está no telhado) a casa à vista.
     let cellVisible = groundSeen(other.position.x, other.position.y);
-    if (me.floor === 1) cellVisible = seenFromRoof(me.position, other.position);
+    if (me.floor === 1) cellVisible = seenFromRoof(me.position, other.position, radius);
     else if (other.floor === 1) cellVisible = roofSeenFromGround(cave, other, groundSeen);
     if (!reveal && !seesPlayer(cave, me, other, cellVisible)) continue;
     players.push({ ...spriteOf(other), x, y, at: { ...other.exact }, floor: other.floor });
@@ -174,7 +176,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
   const seenFrom = (cell: Position) => {
     if (me.floor === 0 || reveal) return seen(cell);
     const at = { x: originX + cell.x, y: originY + cell.y };
-    return seenFromRoof(me.position, at) && !cave.houses.some((house) => inRoom(house, at.x, at.y));
+    return seenFromRoof(me.position, at, radius) && !cave.houses.some((house) => inRoom(house, at.x, at.y));
   };
   const chargeCells = new Map(cave.charges.map(({ position }) => [`${position.x},${position.y}`, { x: position.x - originX, y: position.y - originY }]));
   const charges = [...chargeCells.values()].filter(seenFrom);

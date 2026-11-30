@@ -10,29 +10,103 @@ novaRampa('barro', ['#e0b088', '#b8734f', '#7e4634', '#4a2832']);   // tijolo da
 
 const S = 16;
 
-// muro em 3/4: topo de lajes com a faixa do time, face de tijolo claro embaixo
-function muro(time, rachado) {
-  return sprite(S, S, (t) => {
-    t.r(1, 1, 14, 8, base('metal'));                   // topo
-    t.r(1, 1, 14, 2, base(time));                      // faixa do time
-    t.r(1, 9, 14, 6, tom('metal', 2));                 // face
-    for (let y = 9; y < 15; y += 3) { t.r(1, y, 14, 1, tom('metal', 3)); for (let x = (y % 2 ? 4 : 8); x < 15; x += 7) t.r(x, y, 1, 3, tom('metal', 3)); }
-    t.r(1, 9, 14, 1, tom('metal', 0));
-    t.r(4, 5, 3, 1, tom('metal', 2)); t.r(9, 6, 4, 1, tom('metal', 2));
-    if (rachado) { [[6, 3], [7, 4], [7, 5], [8, 6], [9, 7], [8, 8], [8, 10], [9, 11], [9, 12]].forEach(([x, y]) => t.p(x, y, TINTA)); }
-  }, { tintaContorno: '#1c1326' });
+// ---------------------------------------------------------------------
+//  MURO e PORTÃO (mesma pedra, mesmo jeito de contar a história: topo de lajes com a faixa do time e,
+//  embaixo, a face de tijolos de pedra). A luz vem de cima à esquerda. A pedra é cinza-arroxeada
+//  para combinar com a caverna; a cor do time só aparece nos detalhes (faixa, brasão), pra se ler de longe.
+// ---------------------------------------------------------------------
+novaRampa('muralha', ['#d3cfe8', '#a8a2c4', '#7a7496', '#4c4866']);
+
+// pontinhos fixos: a arte sai sempre igual
+const pontos = (t, lista, c) => lista.forEach(([x, y]) => t.p(x, y, c));
+
+// tijolos de pedra (3 fiadas de 2 px com junta de 1) entre x0 e x1, a partir de y0
+function faceDeTijolos(t, x0, x1, y0, M) {
+  t.r(x0, y0, x1 - x0 + 1, 9, M[3]);                                   // argamassa escura
+  [[y0, 0], [y0 + 3, 1], [y0 + 6, 0]].forEach(([y, impar], r) => {
+    for (let x = x0 - (impar ? 3 : 0); x <= x1; x += 7) {
+      const a = Math.max(x, x0), b = Math.min(x + 5, x1);                  // cada tijolo: 6 de largura, 1 de junta
+      if (b < a) continue;
+      const escuro = (r * 5 + Math.floor(x / 7)) % 5 === 3;
+      t.r(a, y, b - a + 1, 2, escuro ? M[3] : M[2]);
+      t.r(a, y, b - a + 1, 1, escuro ? M[2] : M[1]);                       // fio de luz no alto do tijolo
+    }
+  });
 }
 
+// a lage de cima: lábio escuro na frente, emendas, e uma faixa na cor do time
+function lajeDeCima(t, M, T, faixa) {
+  t.r(0, 0, S, 6, M[1]);
+  t.r(0, 0, S, 1, M[0]);                                               // luz na beirada de trás
+  t.r(0, 5, S, 1, M[2]);                                               // lábio da frente
+  for (const x of [5, 11]) t.r(x, 1, 1, 4, M[2]);                      // emendas das lajes
+  pontos(t, [[2, 1], [8, 2], [13, 1]], M[0]);
+  if (faixa) { t.r(0, 2, S, 2, T[1]); t.r(0, 2, S, 1, T[0]); t.r(0, 3, S, 1, T[2]); }
+}
+
+// contorno escuro do bloco inteiro (embaixo e dos lados), para ele se destacar do chão sem borda clara
+function contorno(t, M) {
+  t.r(S - 1, 1, 1, S - 1, M[3]);
+  t.r(0, 1, 1, S - 1, M[2]);
+  t.r(0, S - 1, S, 1, M[3]);
+}
+
+function muro(time, rachado) {
+  const t = new Tela(S, S), M = PALETA.muralha, T = PALETA[time], g = PALETA.musgo;
+  t.r(0, 6, S, 1, M[3]);                                               // sombra sob a laje
+  lajeDeCima(t, M, T, true);
+  faceDeTijolos(t, 0, S - 1, 7, M);
+  // musgo no pé do muro
+  pontos(t, [[2, 14], [2, 13], [3, 14], [11, 14], [12, 13], [12, 14]], g[2]);
+  pontos(t, [[2, 14], [12, 14]], g[1]);
+  contorno(t, M);
+  if (rachado) {
+    pontos(t, [[7, 2], [8, 3], [8, 4], [9, 5], [8, 6], [7, 7], [8, 8], [8, 9], [9, 10], [9, 11], [8, 12], [9, 13]], TINTA);
+    pontos(t, [[7, 3], [9, 4], [7, 8]], M[3]);
+    t.r(10, 9, 2, 2, M[3]); t.p(10, 9, TINTA);                           // um tijolo que saiu
+  }
+  return t;
+}
+
+// portão: um arco de pedra com duas folhas grandes de madeira, travessas em diagonal, tiras de ferro,
+// rebites e argolas no meio. A faixa do time na verga é a mesma do muro. Tem que ser lido como "portão".
 function portao(time, rachado) {
-  return sprite(S, S, (t) => {
-    t.r(1, 1, 14, 14, base('madeira'));
-    for (const x of [5, 10]) t.r(x, 3, 1, 12, tom('madeira', 3));
-    t.r(1, 1, 14, 2, base(time));
-    t.r(1, 6, 14, 1, tom('metal', 2)); t.r(1, 11, 14, 1, tom('metal', 2));
-    for (const x of [3, 8, 13]) { t.p(x, 6, tom('metal', 0)); t.p(x, 11, tom('metal', 0)); }
-    t.r(11, 8, 2, 2, base('ouro'));
-    if (rachado) { [[4, 4], [5, 5], [5, 7], [6, 8], [6, 9], [7, 10], [7, 12]].forEach(([x, y]) => t.p(x, y, TINTA)); }
-  }, { tintaContorno: '#1c1326' });
+  const t = new Tela(S, S), M = PALETA.muralha, T = PALETA[time], m = PALETA.madeira, c = PALETA.couro, f = PALETA.metal;
+  // verga de pedra (fina, para sobrar altura para as portas) com a faixa do time, e os pilares de tijolo
+  t.r(0, 0, S, 4, M[1]); t.r(0, 0, S, 1, M[0]); t.r(0, 4, S, 1, M[2]); t.r(0, 5, S, 1, M[3]);
+  for (const x of [5, 11]) t.r(x, 1, 1, 3, M[2]);
+  t.r(0, 1, S, 2, T[1]); t.r(0, 1, S, 1, T[0]); t.r(0, 2, S, 1, T[2]);
+  faceDeTijolos(t, 0, 1, 6, M); faceDeTijolos(t, 14, 15, 6, M);
+  t.r(0, 15, 2, 1, M[3]); t.r(14, 15, 2, 1, M[3]);
+  // o vão em arco: x 2..13, com o alto arredondado por pedras do arco
+  t.r(2, 6, 12, 10, c[3]);
+  t.r(2, 5, 12, 1, M[3]);
+  [[2, 6, M[2]], [3, 6, M[1]], [4, 5, M[1]], [5, 5, M[2]], [10, 5, M[1]], [11, 5, M[2]], [12, 6, M[1]], [13, 6, M[2]]].forEach(([x, y, k]) => t.p(x, y, k));
+  t.r(6, 5, 4, 1, M[3]);
+  // duas folhas de madeira (x 2..7 e 8..13): cada tábua de 3 px tem luz, miolo e sombra
+  const tabua = [m[0], m[1], m[2]];
+  for (let i = 0; i < 6; i++) { t.r(2 + i, 6, 1, 9, tabua[i % 3]); t.r(13 - i, 6, 1, 9, tabua[(i + 2) % 3]); }
+  t.r(2, 15, 12, 1, c[3]);                                                // soleira
+  // a travessa em diagonal de cada folha (madeira escura), formando um "V" para o meio
+  t.linha(2, 14, 7, 8, c[2]); t.linha(3, 14, 7, 9, c[2]);
+  t.linha(13, 14, 8, 8, c[2]); t.linha(12, 14, 8, 9, c[2]);
+  // fresta no meio entre as folhas
+  t.r(7, 6, 2, 10, c[3]);
+  // tiras de ferro (finas e escuras) e rebites
+  for (const y of [8, 13]) {
+    t.r(2, y, 5, 1, f[3]); t.r(9, y, 5, 1, f[3]);
+    pontos(t, [[3, y], [6, y], [9, y], [12, y]], f[1]);
+  }
+  // argolas de ferro no meio
+  for (const x of [6, 9]) { t.r(x, 10, 1, 2, f[3]); t.p(x, 10, f[1]); }
+  contorno(t, M);
+  t.r(2, 5, 12, 1, M[3]);
+  if (rachado) {
+    pontos(t, [[3, 7], [4, 8], [4, 9], [5, 10], [4, 11], [5, 12], [5, 14], [10, 7], [10, 8], [11, 9], [11, 11]], TINTA);
+    pontos(t, [[3, 9], [5, 11], [10, 10]], c[3]);
+    t.r(3, 14, 2, 1, c[3]);
+  }
+  return t;
 }
 
 const RACHA = (t, pts) => pts.forEach(([x, y]) => t.p(x, y, TINTA));
@@ -151,7 +225,7 @@ function bandeira(time, f) {
 }
 
 export default function () {
-  return ['vermelho', 'azul'].map((time) => {
+  const saidas = ['vermelho', 'azul'].map((time) => {
     const quadros = {
       muro: muro(time, false), 'muro-rachado': muro(time, true), portao: portao(time, false), 'portao-rachado': portao(time, true),
       'parede-casa': paredeCasa(time, false), 'parede-casa-rachada': paredeCasa(time, true), porta: porta(time, false), 'porta-rachada': porta(time, true),
@@ -162,5 +236,12 @@ export default function () {
     for (let f = 0; f < 4; f++) { quadros[`bandeira-${f}`] = bandeira(time, f); ancoras[`bandeira-${f}`] = { x: 0.3, y: 1 }; }
     return { nome: `construcoes/base-${time}`, quadros, ancora: { x: 0, y: 0 }, ancoras, animacoes: { bandeira: [0, 1, 2, 3].map((f) => `bandeira-${f}`) }, fps: 6, colunas: 8, zoomPrevia: 8 };
   });
+  // prévia solta (não vai pro jogo): uma muralha com o portão no meio, no tamanho em que aparece no jogo
+  const cena = new Tela(16 * 9, 16 * 4);
+  for (let y = 0; y < 4; y++) for (let x = 0; x < 9; x++) cena.r(x * 16, y * 16, 16, 16, tom('chao', (x + y) % 2 ? 1 : 2));
+  const q = saidas[0].quadros;
+  for (let x = 0; x < 9; x++) cena.colar(x === 4 ? q.portao : q.muro, x * 16, 16);
+  for (let y = 0; y < 3; y++) cena.colar(q.muro, 6 * 16 + 0, y === 1 ? 0 : 0);
+  return [...saidas, { previa: 'cena-muralha', tela: cena, zoom: 10 }];
 }
 export { Tela };

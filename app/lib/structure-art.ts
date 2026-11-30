@@ -94,12 +94,32 @@ const stairs: Painter = () => [
   rect(14, 1, 1, 15, "#6e4f30"),
 ];
 
+// Torre de Vigia (desenho de reserva): a entrada é uma escada de madeira e a plataforma, um bloco de toras.
+const towerEntrance: Painter = () => [
+  rect(0, 0, 16, 16, "#6e4f30"),
+  rect(2, 2, 12, 2, "#a77b4f"),
+  rect(2, 6, 12, 2, "#a77b4f"),
+  rect(2, 10, 12, 2, "#a77b4f"),
+  rect(1, 1, 1, 15, "#3b2a4f"),
+  rect(14, 1, 1, 15, "#3b2a4f"),
+];
+const towerPlatform: Painter = (team) => [
+  rect(0, 0, 16, 16, INK),
+  rect(1, 1, 14, 14, "#a77b4f"),
+  rect(1, 1, 14, 3, TEAM_COLOR[team]),
+  rect(3, 6, 2, 8, "#6e4f30"),
+  rect(11, 6, 2, 8, "#6e4f30"),
+  rect(6, 6, 4, 4, "#e8c547"),
+];
+
 const ART: Record<string, Painter> = {
   "structure/muro": wall,
   "structure/portao": gate,
   "structure/parede_casa": houseWall,
   "structure/porta": door,
   "structure/escada": stairs,
+  "structure/torre_entrada": towerEntrance,
+  "structure/torre_plataforma": towerPlatform,
 };
 
 // Rachaduras por cima quando a construção já perdeu metade da vida.

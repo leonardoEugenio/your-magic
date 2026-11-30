@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { inRoom } from "@/app/game/house-area";
 import { selfPosition, type SelfMotion } from "@/app/lib/self-prediction";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
-import { BUILD_REACH, BUILDABLE_TYPES, inBuildArea, STRUCTURES, type BuildableType } from "@/app/types/structure";
+import { BUILD_REACH, BUILDABLE_TYPES, inBuildArea, isWallPiece, STRUCTURES, TOWER_DIRECTIONS, TOWER_STEP, type BuildableType, type TowerDirection } from "@/app/types/structure";
 
 // Modo construção (fase A): C liga e desliga, Esc sai, 1 a N escolhem a peça
 // (sem trocar a arma enquanto o modo está ligado). O mouse aponta a célula.
@@ -20,6 +20,8 @@ export function useBuildMode(enabled: boolean) {
   const [active, setActive] = useState(false);
   const [item, setItem] = useState<BuildableType>("muro");
   const [hover, setHover] = useState<Cell | null>(null);
+  // Para que lado a Torre de Vigia se estende a partir da entrada (R gira).
+  const [turn, setTurn] = useState(0);
 
   useEffect(() => {
     if (!enabled) return;
@@ -29,6 +31,18 @@ export function useBuildMode(enabled: boolean) {
       const key = event.key.toLowerCase();
       if (key === "c" && !event.repeat) setActive((on) => !on);
       else if (key === "escape") setActive(false);
+      else if (key === "r" && !event.repeat) {
+        // Com o modo ligado, R gira a torre (e não recarrega a arma).
+        let consumed = false;
+        setActive((on) => {
+          consumed = on;
+          return on;
+        });
+        if (consumed) {
+          setTurn((current) => (current + 1) % TOWER_DIRECTIONS.length);
+          event.stopImmediatePropagation();
+        }
+      }
       else if (/^[1-9]$/.test(key) && BUILDABLE_TYPES[Number(key) - 1]) {
         let consumed = false;
         setActive((on) => {
@@ -43,7 +57,7 @@ export function useBuildMode(enabled: boolean) {
     return () => window.removeEventListener("keydown", onKey, { capture: true });
   }, [enabled]);
 
-  return { active: active && enabled, item, setItem, hover, setHover };
+  return { active: active && enabled, item, setItem, hover, setHover, direction: TOWER_DIRECTIONS[turn] };
 }
 
 // Célula do mapa sob o mouse. A câmera segue o próprio boneco (no centro).
@@ -57,19 +71,38 @@ export function cellUnderMouse(event: React.MouseEvent<HTMLElement>, view: Playe
   };
 }
 
+// As células que a peça ocupa: uma, ou duas na torre (a entrada e a plataforma).
+export function buildCells(item: BuildableType, at: Cell, direction: TowerDirection): Cell[] {
+  if (item !== "torre") return [at];
+  const step = TOWER_STEP[direction];
+  return [at, { x: at.x + step.x, y: at.y + step.y }];
+}
+
 // Dá para construir aqui? Mesma conta do servidor; quem decide é ele.
-export function canBuildAt(view: PlayerView, item: BuildableType, at: Cell, motion?: SelfMotion): boolean {
+export function canBuildAt(view: PlayerView, item: BuildableType, at: Cell, motion?: SelfMotion, direction: TowerDirection = "right"): boolean {
   const self = motion?.ready ? selfPosition(motion, performance.now()) : view.selfAt;
   const { base } = view;
   if (!self || !base) return false;
-  // Do telhado não se constrói, e dentro da casa (o cômodo) ninguém constrói.
+  // Do telhado não se constrói.
   if (view.selfFloor === 1) return false;
-  if ((view.houses ?? []).some((house) => inRoom(house, at.x, at.y))) return false;
   // Cheat "construir sem limites": só conta o chão livre.
   const free = view.cheats?.includes("freeBuild") === true;
-  if (!free && !inBuildArea(base, at.x, at.y, base.radius)) return false;
-  if (!free && Math.hypot(at.x - self.x, at.y - self.y) > BUILD_REACH) return false;
-  if (view.rows[at.y - view.origin.y]?.[at.x - view.origin.x] !== ".") return false;
-  if ((view.structures ?? []).some((s) => view.origin.x + s.x === at.x && view.origin.y + s.y === at.y)) return false;
-  return free || view.points >= STRUCTURES[item].cost;
+  const cellFree = (cell: Cell) =>
+    view.rows[cell.y - view.origin.y]?.[cell.x - view.origin.x] === "." &&
+    !(view.structures ?? []).some((s) => view.origin.x + s.x === cell.x && view.origin.y + s.y === cell.y);
+  const cellOk = (cell: Cell) => {
+    if ((view.houses ?? []).some((house) => inRoom(house, cell.x, cell.y))) return false;
+    if (!free && !inBuildArea(base, cell.x, cell.y, base.radius)) return false;
+    if (!free && Math.hypot(cell.x - self.x, cell.y - self.y) > BUILD_REACH) return false;
+    return cellFree(cell);
+  };
+  const cells = buildCells(item, at, direction);
+  // A torre fica no lugar de um muro, não atrás dele.
+  if (item === "torre") {
+    const step = TOWER_STEP[direction];
+    const behind = { x: cells[1].x + step.x, y: cells[1].y + step.y };
+    const there = (view.structures ?? []).find((s) => view.origin.x + s.x === behind.x && view.origin.y + s.y === behind.y);
+    if (there && isWallPiece(there.type)) return false;
+  }
+  return cells.every(cellOk) && (free || view.points >= STRUCTURES[item].cost);
 }

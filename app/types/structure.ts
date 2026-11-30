@@ -4,10 +4,10 @@ import type { Team } from "@/app/types/room";
 // base. Cada tipo tem uma chave de arte própria. Hoje o desenho é genérico, e
 // depois cada chave ganha a sua textura, sem mexer nas regras.
 
-export const STRUCTURE_TYPES = ["muro", "portao", "parede_casa", "porta", "escada"] as const;
+export const STRUCTURE_TYPES = ["muro", "portao", "parede_casa", "porta", "escada", "torre", "torre_entrada", "torre_plataforma"] as const;
 export type StructureType = (typeof STRUCTURE_TYPES)[number];
 // O que o jogador pode construir (as peças da casa já vêm prontas).
-export const BUILDABLE_TYPES = ["muro", "portao"] as const satisfies readonly StructureType[];
+export const BUILDABLE_TYPES = ["muro", "portao", "torre"] as const satisfies readonly StructureType[];
 export type BuildableType = (typeof BUILDABLE_TYPES)[number];
 
 // Quem atravessa a peça: ninguém, só o próprio time (portas) ou todos (escada).
@@ -35,6 +35,29 @@ export const STRUCTURES: Record<StructureType, StructureInfo> = {
   parede_casa: { name: "Parede da casa", cost: 0, health: 300, passable: "none", blocksSight: true, art: "structure/parede_casa" },
   porta: { name: "Porta", cost: 0, health: 200, passable: "team", blocksSight: true, art: "structure/porta" },
   escada: { name: "Escada", cost: 0, health: 300, passable: "all", blocksSight: false, art: "structure/escada" },
+  // Torre de Vigia (2 blocos): "torre" é só a peça do menu de construir (preço e vida de
+  // quem a ergue); no mapa ela vira duas células, a entrada e a plataforma.
+  torre: { name: "Torre de Vigia", cost: 8, health: 400, passable: "none", blocksSight: true, art: "structure/torre_plataforma" },
+  // Entrada: só o próprio time passa, e entrar nela sobe para a plataforma. Não tapa a visão.
+  torre_entrada: { name: "Torre de Vigia (entrada)", cost: 0, health: 400, passable: "team", blocksSight: false, art: "structure/torre_entrada" },
+  // Plataforma, junto do muro: de baixo é um bloco sólido; de cima, onde se fica.
+  torre_plataforma: { name: "Torre de Vigia", cost: 0, health: 400, passable: "none", blocksSight: true, art: "structure/torre_plataforma" },
+};
+
+// Peças de parede: a torre de vigia não pode ficar atrás delas (ela fica no lugar de um muro).
+export const isWallPiece = (type: StructureType) => type === "muro" || type === "portao" || type === "parede_casa" || type === "porta";
+
+// As duas células da torre: quem anda no andar de cima pisa nelas.
+export const isTowerCell = (type: StructureType) => type === "torre_entrada" || type === "torre_plataforma";
+
+// Lados para onde a torre se estende a partir da entrada (a tecla R gira).
+export const TOWER_DIRECTIONS = ["right", "down", "left", "up"] as const;
+export type TowerDirection = (typeof TOWER_DIRECTIONS)[number];
+export const TOWER_STEP: Record<TowerDirection, { x: number; y: number }> = {
+  right: { x: 1, y: 0 },
+  down: { x: 0, y: 1 },
+  left: { x: -1, y: 0 },
+  up: { x: 0, y: -1 },
 };
 
 // Meio-lado (em células) do quadrado em volta da própria bandeira onde o time pode construir.
@@ -48,7 +71,8 @@ export function inBuildArea(flag: { x: number; y: number }, x: number, y: number
 export const BUILD_REACH = 4;
 
 // `indestructible` (be33): as quinas e a escada da casa não levam dano nem se desmontam.
-export type Structure = { type: StructureType; team: Team; health: number; ownerId: string; indestructible?: boolean };
+// `mate` (torre): o índice da outra célula da torre; cair uma derruba as duas.
+export type Structure = { type: StructureType; team: Team; health: number; ownerId: string; indestructible?: boolean; mate?: number };
 
 // Quem do time `team` atravessa uma peça do time `owner`.
 export function passes(type: StructureType, owner: Team, team: Team): boolean {

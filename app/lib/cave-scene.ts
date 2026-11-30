@@ -5,6 +5,7 @@ import { createLamps } from "@/app/lib/lamp-scene";
 import { createMiner } from "@/app/lib/miner-scene";
 import { createFrames } from "@/app/lib/pixi-textures";
 import { createRoofs } from "@/app/lib/roof-scene";
+import { createTowers } from "@/app/lib/tower-scene";
 import { createLightPixels, LIGHT_HEIGHT, LIGHT_WIDTH, writeLightAlphas } from "@/app/lib/light-map";
 import { CHUNK_CELLS, createMapChunks, TILE_PX } from "@/app/lib/map-chunks";
 import { knowledge } from "@/app/lib/tile-knowledge";
@@ -44,6 +45,9 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   overlay.addChild(roofLayer, actorLayer);
   const lamps = createLamps(PIXI, lampLayer);
   const roofs = createRoofs(PIXI, roofLayer, frames);
+  const towerMemory = new PIXI.Container();
+  flagLayer.addChild(towerMemory);
+  const towers = createTowers(PIXI, actorLayer, towerMemory, frames);
   const actors = createActors(PIXI, actorLayer, frames);
 
   const sources = new Map<string, InstanceType<Pixi["CanvasSource"]>>();
@@ -99,6 +103,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
         miner.sync(input.view.miner, performance.now());
         lamps.sync(input.view, known, visibility);
         roofs.sync(input.view);
+        towers.sync(input.view);
         actors.sync(input.view, performance.now());
       }
       shade.visible = input.shadow;

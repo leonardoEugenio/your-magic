@@ -23,7 +23,8 @@ function stoneFrame(prefix: string, front: boolean, rim: boolean): string {
 
 const STONE_PREFIX: Partial<Record<TileKind, string>> = { wall: "parede", rock: "rocha", dark: "escuro" };
 
-const STRUCTURE_FRAME: Record<StructureType, [string, string]> = {
+// A Torre de Vigia não vira tile: é um sprite alto, desenhado pela cena da torre (tower-scene.ts).
+const STRUCTURE_FRAME: Partial<Record<StructureType, [string, string]>> = {
   muro: ["muro", "muro-rachado"],
   portao: ["portao", "portao-rachado"],
   parede_casa: ["parede-casa", "parede-casa-rachada"],
@@ -83,9 +84,9 @@ export function paintTileSprites(ctx: CanvasRenderingContext2D, props: TileArtPr
 
   if (mat && props.kind === "floor") drawFrame(ctx, buildingSheet(mat), "tapete", left, top);
   if (structure) {
-    const [whole, cracked]: [string, string] = STRUCTURE_FRAME[structure.type];
+    const frames = STRUCTURE_FRAME[structure.type];
     const source: Sheet = buildingSheet(structure.team);
-    drawFrame(ctx, source, structure.damaged ? cracked : whole, left, top);
+    if (frames) drawFrame(ctx, source, structure.damaged ? frames[1] : frames[0], left, top);
   }
   return true;
 }

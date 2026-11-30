@@ -2,10 +2,11 @@ import type { Cave, CavePlayer, House, Position } from "@/app/types/cave";
 import { VISION_RADIUS } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import type { StructureType } from "@/app/types/structure";
-import { STRUCTURES } from "@/app/types/structure";
+import { isTowerCell, STRUCTURES } from "@/app/types/structure";
 import type { Weapon } from "@/app/types/weapon";
 import { overlaps } from "@/app/game/body";
 import { inHouse, inRoom } from "@/app/game/house-area";
+import { alignToTower } from "@/app/game/tower";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
 import { meleeTarget } from "@/app/game/melee-target";
 import { blocksBody, structureAt } from "@/app/game/structures";
@@ -108,14 +109,24 @@ export function roofStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle
   if (target) damagePlayer(cave, player, target.enemy, playerDamageOf(weapon), { how: "weapon", weapon: weapon.name });
 }
 
-// Andar de cima: só se anda dentro da área da casa (o telhado).
+// Andar de cima: só se anda sobre o telhado da casa ou sobre as células de uma torre de vigia.
 export function blocksOnRoof(cave: Cave, x: number, y: number): boolean {
-  return !houseAt(cave, x, y);
+  if (houseAt(cave, x, y)) return false;
+  const structure = structureAt(cave, x, y);
+  return !(structure && isTowerCell(structure.type));
 }
 
-// Do telhado, enxerga por cima das paredes até ROOF_VISION_RADIUS.
-export const seenFromRoof = (from: Position, to: Position) =>
-  (to.x - from.x) ** 2 + (to.y - from.y) ** 2 <= ROOF_VISION_RADIUS ** 2;
+// Da torre de vigia se enxerga por cima das paredes, um pouco menos longe que do telhado.
+export const TOWER_VISION_RADIUS = VISION_RADIUS + 2;
+
+// Raio de visão de quem está no andar de cima: o do telhado da casa ou o da torre.
+export function elevatedRadius(cave: Cave, player: CavePlayer): number {
+  return houseAt(cave, player.position.x, player.position.y) ? ROOF_VISION_RADIUS : TOWER_VISION_RADIUS;
+}
+
+// De cima, enxerga por cima das paredes até `radius`.
+export const seenFromRoof = (from: Position, to: Position, radius = ROOF_VISION_RADIUS) =>
+  (to.x - from.x) ** 2 + (to.y - from.y) ** 2 <= radius ** 2;
 
 // O cômodo (sob o telhado) onde o jogador está, se estiver no chão dentro de uma casa.
 export function roomOf(cave: Cave, player: CavePlayer): House | undefined {
@@ -139,7 +150,8 @@ export function seesPlayer(cave: Cave, me: CavePlayer, other: CavePlayer, cellVi
 // (`seen` diz se uma célula do mapa está à vista de quem olha).
 export function roofSeenFromGround(cave: Cave, other: CavePlayer, seen: (x: number, y: number) => boolean): boolean {
   const house = houseAt(cave, other.position.x, other.position.y);
-  if (!house) return false;
+  // Na torre: basta a célula dela estar à vista.
+  if (!house) return seen(other.position.x, other.position.y);
   for (let y = house.y; y < house.y + house.size; y++) {
     for (let x = house.x; x < house.x + house.size; x++) {
       if (seen(x, y)) return true;
@@ -152,12 +164,18 @@ export function roofSeenFromGround(cave: Cave, other: CavePlayer, seen: (x: numb
 // o boneco sair dela, para não subir e descer sem parar. Para descer, o corpo
 // precisa caber no chão: senão ele nasceria enfiado numa parede e ficaria preso.
 export function takeStairs(cave: Cave, player: CavePlayer): void {
-  const onStairs = structureAt(cave, player.position.x, player.position.y)?.type === "escada";
+  const here = structureAt(cave, player.position.x, player.position.y)?.type;
+  const onStairs = here === "escada" || here === "torre_entrada";
   if (!onStairs) {
     player.stairsLocked = false;
     return;
   }
   if (player.stairsLocked) return;
+  if (here === "torre_entrada" && player.floor === 0) alignToTower(cave, player.exact, player.position);
+  // Para subir o corpo precisa caber em cima. Na torre só o meio da entrada serve, senão
+  // ele nasceria enfiado no que não existe lá em cima e ficaria preso.
+  const fitsOnRoof = !overlaps(player.exact.x, player.exact.y, (x, y) => blocksOnRoof(cave, x, y));
+  if (player.floor === 0 && !fitsOnRoof) return;
   const fitsOnGround = !overlaps(player.exact.x, player.exact.y, (x, y) => blocksBody(cave, x, y, player.team));
   if (player.floor === 1 && !fitsOnGround) return;
   player.floor = 1 - player.floor;

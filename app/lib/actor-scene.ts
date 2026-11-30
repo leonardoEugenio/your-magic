@@ -5,6 +5,7 @@ import { TILE_PX } from "@/app/lib/map-chunks";
 import type { Frames } from "@/app/lib/pixi-textures";
 import { heroSheet, SHEETS } from "@/app/lib/sprites";
 import { weaponArt } from "@/app/lib/weapon-art";
+import { liftPxAt, towerPairs, type TowerPair } from "@/app/lib/tower-lift";
 import type { PlayerView, SpriteState } from "@/app/types/cave";
 
 // Bonecos no PixiJS (be15): o aventureiro de 16 × 24 com as animações de
@@ -65,6 +66,8 @@ function showTomb(actor: Actor, frames: Frames, at: Point): boolean {
 export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
   layer.sortableChildren = true;
   const actors = new Map<string, Actor>();
+  // Torres à vista na última view: o boneco sobe nelas aos poucos (tower-lift.ts).
+  let pairs: TowerPair[] = [];
 
   function make(sprite: SpriteState, self: boolean): Actor {
     const box = new PIXI.Container();
@@ -102,6 +105,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         actor.box.destroy({ children: true });
         actors.delete(name);
       }
+      pairs = towerPairs(view);
       for (const { sprite, self, floor } of present) {
         const actor = actors.get(sprite.username) ?? make(sprite, self);
         actors.set(sprite.username, actor);
@@ -150,7 +154,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         const lungeRad = (aim * Math.PI) / 180;
         const x = Math.round((at.x + 0.5) * TILE_PX + Math.cos(lungeRad) * lunge);
         const y = Math.round((at.y + 0.8) * TILE_PX + Math.sin(lungeRad) * lunge);
-        box.position.set(x, y);
+        box.position.set(x, y - (actor.floor === 1 ? liftPxAt(pairs, at.x, at.y) : 0));
         box.zIndex = actor.floor * 10_000 + y;
         box.scale.set(actor.floor === 1 ? 1.12 : 1);
         actor.roofShadow.visible = actor.floor === 1;

@@ -2,6 +2,7 @@
 
 import { playHeardSounds, preloadSounds } from "@/app/lib/sound-player";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { towerSideVeto } from "@/app/lib/tower-lift";
 import { createSelfMotion, predictStep, reconcile, speedOf, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
 import { useNotice } from "@/app/hooks/use-notice";
 import { startPinging } from "@/app/lib/net-stats";
@@ -127,7 +128,7 @@ export function useRoom() {
       aimThrottle.current?.aim(angle);
     }
     if (!viewRef.current) return;
-    send({ type: "move", dx, dy, seq: predictStep(selfMotion, dx, dy, viewSolid(viewRef.current), performance.now(), speedOf(viewRef.current)) });
+    send({ type: "move", dx, dy, seq: predictStep(selfMotion, dx, dy, viewSolid(viewRef.current), performance.now(), speedOf(viewRef.current), towerSideVeto(viewRef.current)) });
   }, [send, selfMotion]);
 
   const attack = useCallback((angle = aimAngleRef.current, special = false) => {

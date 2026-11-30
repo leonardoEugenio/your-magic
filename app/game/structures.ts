@@ -6,7 +6,7 @@ import { inRoom } from "@/app/game/house-area";
 import { isOpenGround } from "@/app/game/blocks";
 import type { Cave, CavePlayer, CellChar } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
-import { BASE_BUILD_RADIUS, BUILD_REACH, inBuildArea, passes, STRUCTURES, type BuildableType, type VisibleStructure } from "@/app/types/structure";
+import { BASE_BUILD_RADIUS, BUILD_REACH, inBuildArea, isWallPiece, passes, STRUCTURES, TOWER_STEP, type BuildableType, type TowerDirection, type VisibleStructure } from "@/app/types/structure";
 
 // Construções no motor do jogo. Ficam numa camada própria (cave.structures,
 // por índice da célula), em cima do chão. Para golpes, tiros e visão elas
@@ -51,30 +51,57 @@ export function hitStructure(cave: Cave, attacker: CavePlayer | undefined, x: nu
   if (!attacker || attacker.team === structure.team || structure.indestructible) return true;
   structure.health -= cheatOn(attacker, "instantBreak") ? Infinity : damage;
   if (structure.health <= 0) {
-    cave.structures.delete(indexOf(cave, x, y));
+    removeStructure(cave, indexOf(cave, x, y));
     gainMatter(attacker);
   }
   return true;
 }
 
-export type BuildResult = "built" | "no-matter" | "out-of-base" | "too-far" | "occupied" | "on-roof" | "in-house" | "unknown-player";
+// Tira a construção da célula. A torre cai inteira (as duas células) e quem
+// estava em cima dela volta para o chão.
+export function removeStructure(cave: Cave, index: number): void {
+  const structure = cave.structures.get(index);
+  if (!structure) return;
+  const cells = structure.mate === undefined ? [index] : [index, structure.mate];
+  for (const cell of cells) cave.structures.delete(cell);
+  if (structure.mate === undefined) return;
+  for (const player of cave.players.values()) {
+    if (player.floor === 1 && cells.includes(indexOf(cave, player.position.x, player.position.y))) player.floor = 0;
+  }
+}
 
-export function build(cave: Cave, playerId: string, type: BuildableType, x: number, y: number): BuildResult {
+export type BuildResult = "built" | "no-matter" | "out-of-base" | "too-far" | "occupied" | "on-roof" | "in-house" | "behind-wall" | "unknown-player";
+
+export function build(cave: Cave, playerId: string, type: BuildableType, x: number, y: number, direction: TowerDirection = "right"): BuildResult {
   const player = cave.players.get(playerId);
   if (!player) return "unknown-player";
   // Do telhado não se constrói no chão, e dentro da casa (o cômodo) ninguém constrói.
   if (player.floor === 1) return "on-roof";
-  if (cave.houses.some((house) => inRoom(house, x, y))) return "in-house";
   const flag = cave.map.flags[player.team];
   // Cheat de teste: constrói de graça, em qualquer lugar e a qualquer distância.
   const free = cheatOn(player, "freeBuild");
-  if (!free && !inBuildArea(flag, x, y)) return "out-of-base";
-  if (!free && Math.hypot(x - player.exact.x, y - player.exact.y) > BUILD_REACH) return "too-far";
-  if (cellAt(cave.map, x, y) !== "." || structureAt(cave, x, y) || someoneOn(cave, x, y)) return "occupied";
+  // A torre ocupa a célula clicada (a entrada) e a vizinha no lado escolhido (a plataforma).
+  const step = TOWER_STEP[direction];
+  const cells = type === "torre" ? [{ x, y }, { x: x + step.x, y: y + step.y }] : [{ x, y }];
+  for (const cell of cells) {
+    if (cave.houses.some((house) => inRoom(house, cell.x, cell.y))) return "in-house";
+    if (!free && !inBuildArea(flag, cell.x, cell.y)) return "out-of-base";
+    if (!free && Math.hypot(cell.x - player.exact.x, cell.y - player.exact.y) > BUILD_REACH) return "too-far";
+    if (cellAt(cave.map, cell.x, cell.y) !== "." || structureAt(cave, cell.x, cell.y) || someoneOn(cave, cell.x, cell.y)) return "occupied";
+  }
+  // A torre fica no lugar de um muro, não atrás dele: se atrás da plataforma já há uma parede, não vale.
+  if (type === "torre" && isWallPiece(structureAt(cave, cells[1].x + step.x, cells[1].y + step.y)?.type ?? "torre")) return "behind-wall";
   const { cost, health } = STRUCTURES[type];
   if (!free && player.points < cost) return "no-matter";
   if (!free) player.points -= cost;
-  cave.structures.set(indexOf(cave, x, y), { type, team: player.team, health, ownerId: player.id });
+  const base = { team: player.team, health, ownerId: player.id };
+  if (type !== "torre") {
+    cave.structures.set(indexOf(cave, x, y), { type, ...base });
+    return "built";
+  }
+  const [entrance, platform] = cells.map((cell) => indexOf(cave, cell.x, cell.y));
+  cave.structures.set(entrance, { type: "torre_entrada", ...base, mate: platform });
+  cave.structures.set(platform, { type: "torre_plataforma", ...base, mate: entrance });
   return "built";
 }
 
@@ -90,8 +117,10 @@ export function dismantle(cave: Cave, playerId: string, x: number, y: number): D
   if (structure.team !== player.team) return "not-yours";
   if (structure.indestructible) return "indestructible";
   if (Math.hypot(x - player.exact.x, y - player.exact.y) > BUILD_REACH) return "too-far";
-  cave.structures.delete(indexOf(cave, x, y));
-  player.points += Math.floor(STRUCTURES[structure.type].cost / 2);
+  // A torre sai inteira (as duas células) e devolve metade do preço dela.
+  const price = structure.mate === undefined ? STRUCTURES[structure.type].cost : STRUCTURES.torre.cost;
+  removeStructure(cave, indexOf(cave, x, y));
+  player.points += Math.floor(price / 2);
   return "dismantled";
 }
 

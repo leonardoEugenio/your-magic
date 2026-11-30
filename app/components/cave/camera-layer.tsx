@@ -1,3 +1,4 @@
+import { towerLiftCells } from "@/app/lib/tower-lift";
 import type { CSSProperties, ReactNode, RefObject } from "react";
 import { C4Sprite } from "@/app/components/cave/c4-sprite";
 import { ExplosionBurst } from "@/app/components/cave/explosion-burst";
@@ -46,7 +47,7 @@ export function CameraLayer({ layerRef, view, username, breaking, children }: Pr
         </div>
       ))}
       {others.map((other) => (
-        <OtherPlayer key={other.username} player={other} />
+        <OtherPlayer key={other.username} player={other} lift={towerLiftCells(view, other.floor ?? 0, other.at?.x ?? origin.x + other.x, other.at?.y ?? origin.y + other.y)} />
       ))}
       {/* Explosões de C4 (be16): a chave é o id, então cada uma anima uma vez só. */}
       {(view.explosions ?? []).map((explosion) => (
@@ -76,10 +77,10 @@ function Debris({ x, y, char }: { x: number; y: number; char: CellChar }) {
 }
 
 // Mesmo elemento enquanto o jogador está à vista: ele desliza, não pisca.
-function OtherPlayer({ player }: { player: VisiblePlayer }) {
+function OtherPlayer({ player, lift }: { player: VisiblePlayer; lift: number }) {
   return (
     <div data-sprite-of={player.username} data-floor={player.floor ?? 0} className="absolute left-0 top-0" style={{ width: "var(--cell)", height: "var(--cell)" }}>
-      <PlayerSprite sprite={player} at={player.at} />
+      <PlayerSprite sprite={player} at={player.at} lift={lift} />
     </div>
   );
 }

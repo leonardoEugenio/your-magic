@@ -27,6 +27,17 @@ export function BaseRing({ x, y, radius }: { x: number; y: number; radius: numbe
   return <div data-base-ring className="absolute box-border border-4 border-amber-300/70" style={style} />;
 }
 
+// Prévia de uma peça de várias células (a torre tem duas): todas verdes ou todas vermelhas.
+export function BuildGhosts({ cells: placed, valid }: { cells: { x: number; y: number }[]; valid: boolean }) {
+  return (
+    <>
+      {placed.map(({ x, y }) => (
+        <BuildGhost key={`${x},${y}`} x={x} y={y} valid={valid} />
+      ))}
+    </>
+  );
+}
+
 type BarProps = { item: BuildableType; points: number; onPick: (item: BuildableType) => void };
 
 // Barra do modo construção, embaixo da caverna.
@@ -53,7 +64,7 @@ export function BuildBar({ item, points, onPick }: BarProps) {
           );
         })}
       </div>
-      <p>Clique: construir · Botão direito: desmontar (devolve metade) · C ou Esc: sair</p>
+      <p>Clique: construir · Botão direito: desmontar (devolve metade) · R: girar a torre (ela fica no lugar de um muro) · C ou Esc: sair</p>
     </div>
   );
 }

@@ -60,6 +60,8 @@ export function createRoofs(PIXI: Pixi, layer: InstanceType<Pixi["Container"]>, 
           view.reveal === true ||
           house.team === view.team ||
           view.rows.some((row, y) => [...row].some((char, x) => char !== " " && inHouse(house, view.origin.x + x, view.origin.y + y)));
+        // Em cima desta casa (e não numa torre de vigia, que também é o andar de cima).
+        const onThisRoof = onRoof && me !== undefined && inHouse(house, me.x, me.y);
         const visible = seen && (onRoof || !(me && inHouse(house, me.x, me.y)));
         for (const part of [shade, roof, hatch, hatchBorder]) part.visible = visible;
         if (!visible) continue;
@@ -67,10 +69,10 @@ export function createRoofs(PIXI: Pixi, layer: InstanceType<Pixi["Container"]>, 
         roof.texture = roofTexture(house.team, house.door.x > house.x + house.size / 2);
         roof.position.set(house.x * TILE_PX, house.y * TILE_PX);
         shade.clear().rect(roof.x, roof.y + 4, side, side).fill({ color: 0x000000, alpha: 0.35 });
-        shade.visible = !onRoof;
+        shade.visible = !onThisRoof;
         // Alçapão da escada, marcado no telhado de quem subiu.
         const stairs = frames(SHEETS[house.team], "escada");
-        hatch.visible = hatchBorder.visible = onRoof;
+        hatch.visible = hatchBorder.visible = onThisRoof;
         if (stairs) hatch.texture = stairs;
         hatch.position.set(house.stairs.x * TILE_PX, house.stairs.y * TILE_PX);
         hatchBorder.position.copyFrom(hatch.position);

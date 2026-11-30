@@ -3,14 +3,15 @@
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { IndustrialStatus } from "@/app/components/cave/ammo-status";
 import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
-import { BaseRing, BuildBar, BuildGhost } from "@/app/components/cave/build-overlay";
+import { towerLiftCells } from "@/app/lib/tower-lift";
+import { BaseRing, BuildBar, BuildGhosts } from "@/app/components/cave/build-overlay";
 import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { PerfStats } from "@/app/components/cave/perf-stats";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
 import { usePlayerSounds } from "@/app/hooks/use-hurt-sound";
 import { shakeClass, useHurtFlash } from "@/app/hooks/use-hurt-flash";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
-import { canBuildAt, cellUnderMouse, useBuildMode } from "@/app/hooks/use-build-mode";
+import { buildCells, canBuildAt, cellUnderMouse, useBuildMode } from "@/app/hooks/use-build-mode";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
 import { useCaveRenderer } from "@/app/hooks/use-cave-renderer";
 import { useExplored } from "@/app/hooks/use-explored";
@@ -104,7 +105,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           if (!building.active) attackHandlers.onMouseDown(event);
         }}
         onClick={(event) => {
-          if (building.active) return onSend({ type: "build", item: building.item, ...cellUnderMouse(event, view, selfMotion) });
+          if (building.active) return onSend({ type: "build", item: building.item, ...cellUnderMouse(event, view, selfMotion), ...(building.item === "torre" && { direction: building.direction }) });
           attackHandlers.onClick(event);
         }}
         className={`absolute inset-0 m-auto ${shake}`}
@@ -113,9 +114,9 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
         <CaveGrid view={view} explored={explored} breaking={breaking} />
         <CameraLayer layerRef={cameraLayer} view={view} username={username} breaking={breaking}>
           {building.active && view.base && <BaseRing {...view.base} />}
-          {building.active && building.hover && <BuildGhost {...building.hover} valid={canBuildAt(view, building.item, building.hover, selfMotion)} />}
+          {building.active && building.hover && <BuildGhosts cells={buildCells(building.item, building.hover, building.direction)} valid={canBuildAt(view, building.item, building.hover, selfMotion, building.direction)} />}
         </CameraLayer>
-        <SelfSprite sprite={view.self} lookAngle={aimAngle} at={view.selfAt} />
+        <SelfSprite sprite={view.self} lookAngle={aimAngle} at={view.selfAt} lift={view.selfAt ? towerLiftCells(view, view.selfFloor ?? 0, view.selfAt.x, view.selfAt.y) : 0} />
       </div>
       {building.active && <BuildBar item={building.item} points={view.points} onPick={building.setItem} />}
     </>
@@ -180,10 +181,10 @@ function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, on
 }
 
 // O próprio boneco fica preso ao centro da tela; quem anda é a câmera.
-function SelfSprite({ sprite, lookAngle, at }: { sprite: SpriteState; lookAngle: number; at?: Position }) {
+function SelfSprite({ sprite, lookAngle, at, lift }: { sprite: SpriteState; lookAngle: number; at?: Position; lift: number }) {
   return (
     <div data-self-slot className="pointer-events-none absolute" style={cellPlacement(CENTER_X, CENTER_Y)}>
-      <PlayerSprite sprite={sprite} self lookAngle={lookAngle} at={at} />
+      <PlayerSprite sprite={sprite} self lookAngle={lookAngle} at={at} lift={lift} />
     </div>
   );
 }

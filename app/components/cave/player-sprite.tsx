@@ -31,7 +31,8 @@ const FACING_ANGLE = { right: 0, down: 90, left: 180, up: -90 };
 
 // `lookAngle`: mira de quem desenha o próprio boneco (mais rápida que a do servidor).
 // `at`: posição do boneco no mapa: o raio do dash vai dela até onde o dash começou.
-type SpriteProps = { sprite: SpriteState; self?: boolean; lookAngle?: number; at?: Position };
+// `lift`: quanto o boneco sobe na tela, em células (no alto da torre de vigia).
+type SpriteProps = { sprite: SpriteState; self?: boolean; lookAngle?: number; at?: Position; lift?: number };
 
 // Comprimento do raio em células: do começo do dash até o boneco (sem os dados, 1).
 function dashLength(sprite: SpriteState, at?: Position): number {
@@ -39,7 +40,7 @@ function dashLength(sprite: SpriteState, at?: Position): number {
   return Math.hypot(at.x - sprite.dashFrom.x, at.y - sprite.dashFrom.y);
 }
 
-export function PlayerSprite({ sprite, self = false, lookAngle, at }: SpriteProps) {
+export function PlayerSprite({ sprite, self = false, lookAngle, at, lift = 0 }: SpriteProps) {
   const dashing = useFlash(sprite.dashes, RAIO_MS);
 
   return (
@@ -52,6 +53,7 @@ export function PlayerSprite({ sprite, self = false, lookAngle, at }: SpriteProp
       data-weapon-type={sprite.weaponType ?? ""}
       data-team={sprite.team}
       data-punches={sprite.punches}
+      style={lift ? { top: `calc(var(--cell) * ${-lift})` } : undefined}
     >
       {/* key = nº de dashes: cada dash recomeça a animação */}
       {dashing && <DashEffect key={sprite.dashes} angle={sprite.dashAngle ?? FACING_ANGLE[sprite.facing]} length={dashLength(sprite, at)} />}

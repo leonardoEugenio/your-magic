@@ -161,7 +161,7 @@ export function attachRoomSocket(
       }
       cave.cheatTick(playerId);
       if (message.type === "build") {
-        const result = cave.build(playerId, message.item, message.x, message.y);
+        const result = cave.build(playerId, message.item, message.x, message.y, message.direction);
         if (result === "built") sendViews(sockets, cave, lastSight);
         const code = BUILD_ERROR_CODE[result];
         if (code) send(socket, { type: "error", code, message: BUILD_ERROR_MESSAGES[code] });

@@ -1,7 +1,7 @@
 import { MOVE_STEP_MS, stepBody, TURBO_SPEED, type Solid } from "@/app/game/body";
 import { isOpenGround } from "@/app/game/blocks";
 import type { CellChar, PlayerView } from "@/app/types/cave";
-import { passes } from "@/app/types/structure";
+import { isTowerCell, passes } from "@/app/types/structure";
 
 // Previsão do próprio boneco (be15): ele anda na hora no navegador, com a
 // mesma física do servidor (app/game/body.ts). Cada passo leva um número; a
@@ -43,7 +43,8 @@ export function viewSolid(view: PlayerView): Solid {
   // No telhado (andar 1) só se anda dentro da área de alguma casa.
   if (view.selfFloor === 1) {
     const houses = view.houses ?? [];
-    return (x, y) => !houses.some((h) => x >= h.x && y >= h.y && x < h.x + h.size && y < h.y + h.size);
+    const towers = new Set((view.structures ?? []).filter((s) => isTowerCell(s.type)).map((s) => `${view.origin.x + s.x},${view.origin.y + s.y}`));
+    return (x, y) => !(towers.has(`${x},${y}`) || houses.some((h) => x >= h.x && y >= h.y && x < h.x + h.size && y < h.y + h.size));
   }
   const built = new Map((view.structures ?? []).map((s) => [`${view.origin.x + s.x},${view.origin.y + s.y}`, s]));
   return (x, y) => {
@@ -59,12 +60,14 @@ export function viewSolid(view: PlayerView): Solid {
 export const speedOf = (view: PlayerView) => (view.cheats?.includes("turbo") ? TURBO_SPEED : 1);
 
 // `speed`: 1, ou TURBO_SPEED com o cheat de teste (o servidor usa o mesmo).
-export function predictStep(motion: SelfMotion, dx: number, dy: number, solid: Solid, now: number, speed = 1): number {
+export function predictStep(motion: SelfMotion, dx: number, dy: number, solid: Solid, now: number, speed = 1, vetoed: Solid = () => false): number {
   motion.seq += 1;
   if (!motion.ready) return motion.seq;
   motion.pending.push({ seq: motion.seq, dx, dy, speed });
   motion.from = selfPosition(motion, now);
-  motion.to = stepBody(motion.to, dx, dy, solid, speed).at;
+  const next = stepBody(motion.to, dx, dy, solid, speed).at;
+  // Pelos lados a escada da torre barra (o servidor faz o mesmo): o passo não acontece.
+  motion.to = vetoed(next.x, next.y) ? motion.to : next;
   motion.since = now;
   return motion.seq;
 }

@@ -4,7 +4,7 @@ import { breakArea } from "@/app/game/area";
 import { terrainAt } from "@/app/game/structures";
 import { directionForAngle } from "@/app/game/grid";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
-import { roomOf } from "@/app/game/house";
+import { houseAt, roomOf } from "@/app/game/house";
 import { emitSound } from "@/app/game/sound";
 import type { Cave, CavePlayer, Projectile } from "@/app/types/cave";
 import { isRanged, isReady, type Weapon, type WeaponSlot } from "@/app/types/weapon";
@@ -28,15 +28,27 @@ export type ReloadResult = "reloaded" | "full" | "no-matter" | "no-industrial" |
 
 let nextProjectileId = 1;
 
-// Do chão se acerta o telhado com metade do dano (ele está acima, mais longe).
+// Do chão se acerta quem está na torre de vigia com metade do dano (ele está acima).
 export const ROOF_TARGET_DAMAGE_FACTOR = 0.5;
 
-// Este tiro pode acertar este inimigo? No mesmo andar, sim. Do telhado se acerta o
-// chão, menos quem está dentro de um cômodo (sob o telhado). Do chão se acerta o
-// telhado, menos de dentro de um cômodo: quem atira de baixo da pessoa não a atinge.
-function canHit(cave: Cave, owner: CavePlayer, target: CavePlayer, fromRoof: boolean): boolean {
-  if ((target.floor === 1) === fromRoof) return true;
-  return fromRoof ? roomOf(cave, target) === undefined : roomOf(cave, owner) === undefined;
+// Em que andar o jogador está para efeito de tiro: no chão, sobre o telhado da casa
+// ou sobre uma torre de vigia.
+type Level = "ground" | "roof" | "tower";
+function levelOf(cave: Cave, player: CavePlayer): Level {
+  if (player.floor === 0) return "ground";
+  return houseAt(cave, player.position.x, player.position.y) ? "roof" : "tower";
+}
+
+// Este tiro pode acertar este inimigo? No mesmo andar, sim. O telhado da casa não
+// atira no chão nem leva tiro de lá (e vice-versa): só vale entre quem está nele. Da torre
+// se acerta o chão (menos quem está dentro de um cômodo, sob o telhado) e do chão se
+// acerta quem está na torre.
+function canHit(cave: Cave, owner: CavePlayer, target: CavePlayer): boolean {
+  const from = levelOf(cave, owner);
+  const to = levelOf(cave, target);
+  if (from === to) return true;
+  if (from === "roof" || to === "roof") return false;
+  return from === "tower" ? roomOf(cave, target) === undefined : true;
 }
 
 // Inimigo mais perto de `point` cujo centro (posição real) está a no máximo
@@ -49,7 +61,7 @@ function enemyNear(cave: Cave, projectile: Projectile, owner: CavePlayer, point:
   for (const player of cave.players.values()) {
     if (player.dead || player.id === owner.id || player.team === owner.team) continue;
     if (floor !== undefined && player.floor !== floor) continue;
-    if (!canHit(cave, owner, player, projectile.fromRoof === true)) continue;
+    if (!canHit(cave, owner, player)) continue;
     const distance = Math.hypot(player.exact.x - point.x, player.exact.y - point.y);
     if (distance <= reach && distance < nearestDistance) {
       nearest = player;
