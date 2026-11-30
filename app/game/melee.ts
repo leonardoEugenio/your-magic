@@ -6,11 +6,7 @@ import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
 import { angleForDirection, directionForAngle } from "@/app/game/grid";
 import { terrainAt } from "@/app/game/structures";
 import { STARTING_PUNCH, type Cave, type CavePlayer, type Position } from "@/app/types/cave";
-import { isReady, type Weapon } from "@/app/types/weapon";
-
-// O golpe automático (andar contra a parede) é mais lento que o Espaço:
-// espera o dobro do intervalo da arma desde o último golpe.
-export const AUTO_HIT_COOLDOWN_FACTOR = 2;
+import type { Weapon } from "@/app/types/weapon";
 
 // Soco em bloco (be21): depois de acertar um bloco, o soco espera 300 ms — o
 // mesmo intervalo da Picareta. Os dois quebram um bloco por golpe; a Picareta
@@ -20,35 +16,9 @@ export const PUNCH_BLOCK_COOLDOWN_MS = 300;
 
 export const isPunch = (weapon: Weapon) => weapon.name === STARTING_PUNCH.name;
 
-// Ainda dentro da espera do soco em bloco? `factor` é o do golpe automático.
-export function punchBlockResting(player: CavePlayer, weapon: Weapon, now: number, factor = 1): boolean {
-  return isPunch(weapon) && now - (player.punchBlockAt ?? -Infinity) < PUNCH_BLOCK_COOLDOWN_MS * factor;
-}
-
-export type AutoHitResult = "punched" | "too-soon" | "no-melee";
-
-// Andar contra uma parede com uma arma corpo a corpo pronta bate na parede
-// (e a área do impacto ou da explosão da arma, be08). Espaço vazio, arma em
-// construção ou à distância não fazem nada aqui.
-export function autoHit(cave: Cave, player: CavePlayer, target: Position, now: number): AutoHitResult {
-  const slot = player.slots[player.selectedSlot];
-  if (!slot || !isReady(slot) || slot.weapon.weapon_type !== "corpo_a_corpo") return "no-melee";
-  if (now - player.lastPunchAt < slot.weapon.cooldown * AUTO_HIT_COOLDOWN_FACTOR) return "too-soon";
-  if (punchBlockResting(player, slot.weapon, now, AUTO_HIT_COOLDOWN_FACTOR)) return "too-soon";
-
-  player.lastPunchAt = now;
-  if (isPunch(slot.weapon)) player.punchBlockAt = now;
-  player.punches += 1;
-  // O braço vai até o bloco empurrado, não para a mira (be21).
-  player.hitAngle = angleForDirection(player.facing);
-  if (slot.weapon.digArea) {
-    // Picareta (ASM-111): o golpe automático cava a mesma área do Espaço.
-    const step = snapStep(angleForDirection(player.facing));
-    damageWalls(cave, player, digCells(player.position, step, slot.weapon.digArea), slot.weapon, slot.weapon.matterCap);
-  } else {
-    breakArea(cave, player, target, player.facing, slot.weapon, true);
-  }
-  return "punched";
+// Ainda dentro da espera do soco em bloco?
+export function punchBlockResting(player: CavePlayer, weapon: Weapon, now: number): boolean {
+  return isPunch(weapon) && now - (player.punchBlockAt ?? -Infinity) < PUNCH_BLOCK_COOLDOWN_MS;
 }
 
 // Células que uma arma com `digArea` (Picareta, be17) atinge à frente de
@@ -80,13 +50,14 @@ export function digCells(from: Position, step: Position, area: { width: number; 
 // "swung": golpe no ar (ou só a explosão, sem quebrar nada).
 export type StrikeResult = "broke" | "cracked" | "swung";
 
-// Golpe corpo a corpo na hora (Espaço). Segue até o alcance e para na primeira
+// Golpe corpo a corpo na hora (clique esquerdo ou Espaço). Armas com dash (Espada)
+// só dão o dash no golpe especial (botão direito); sem ele, batem de perto. Segue até o alcance e para na primeira
 // célula que não é caminho. Parede atingida leva o dano com a área do impacto.
 // Rocha, bandeira, borda ou o fim do alcance só disparam a explosão (se houver)
 // na última célula livre.
-export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = angleForDirection(player.facing), now = 0): StrikeResult {
+export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = angleForDirection(player.facing), now = 0, special = false): StrikeResult {
   if (weapon.digArea) return digStrike(cave, player, weapon, angle);
-  if (weapon.dash) return dashStrike(cave, player, weapon, angle, now);
+  if (weapon.dash && special) return dashStrike(cave, player, weapon, angle, now);
   let lastFree = player.position;
   const radians = (angle * Math.PI) / 180;
   const rayDirection = directionForAngle(angle);

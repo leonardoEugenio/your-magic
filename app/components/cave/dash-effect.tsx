@@ -3,8 +3,8 @@ import sheet from "@/public/sprites/efeitos/raio-dash.json";
 
 // Dash (be22): um raio reto, mágico e imponente do ponto onde o dash começou
 // até o boneco, em pixel art (folha efeitos/raio-dash, skill pixel-art): o
-// corpo do raio, liso e opaco, esticado no caminho todo, com um relâmpago em
-// zigue-zague por célula por cima. Em volta do boneco, um semicírculo de energia que
+// corpo do raio, liso e opaco, em ladrilhos quadrados lado a lado no caminho todo,
+// com um relâmpago em zigue-zague por ladrilho por cima. Em volta do boneco, um semicírculo de energia que
 // liga com a cauda e some junto com ela. Faíscas espalhadas e um estouro no
 // começo do dash.
 // Fica dentro da caixa do boneco e aponta para trás (`angle` + 180°).
@@ -14,12 +14,15 @@ const SHEET_URL = "/sprites/efeitos/raio-dash.png";
 const { w: SHEET_W, h: SHEET_H } = sheet.meta.size;
 // Distância entre um quadro e o próximo na folha (a mesma em todas as linhas).
 const FRAME_STEP = sheet.frames["raio-1"].frame.x - sheet.frames["raio-0"].frame.x;
-// Altura da cauda (o raio) em células: as bordas dela batem nas pontas do semicírculo.
-const BEAM_CELLS_HIGH = 1.5;
+// Escala única da folha: cada pixel da arte mede TILE_CELLS / 16 de célula, na largura e na
+// altura. Esticar um quadro só num eixo borrava a textura (pixels achatados).
+// O quadro de 16 px vira um ladrilho quadrado; a cauda é uma fila deles, e o semicírculo
+// (32 px) mede o dobro, com as pontas nas bordas da cauda.
+const TILE_CELLS = 1.25;
 const SPARK_CELLS = 0.6;
 const TAIL_BURST_CELLS = 1.2;
-// Semicírculo em volta do boneco: 2,6 células, com o boneco no meio.
-const SHIELD_CELLS = 2.6;
+// Semicírculo em volta do boneco, com o boneco no meio.
+const SHIELD_CELLS = TILE_CELLS * 2;
 
 type Piece = keyof typeof sheet.animations;
 
@@ -44,14 +47,14 @@ export function sparkCount(length: number): number {
   return Math.max(8, Math.round(length * 4));
 }
 
-// Um relâmpago por célula do caminho (pelo menos 1).
-export const arcCount = (length: number) => Math.max(1, Math.ceil(length));
+// Quantos ladrilhos cabem na cauda (pelo menos 1); o último é cortado na ponta.
+export const arcCount = (length: number) => Math.max(1, Math.ceil(length / TILE_CELLS));
 
 export function DashEffect({ angle, length }: { angle: number; length: number }) {
   const beamLength = Math.max(1, length);
   const container = {
     width: cells(beamLength),
-    height: cells(BEAM_CELLS_HIGH),
+    height: cells(TILE_CELLS),
     transform: `translateY(-50%) rotate(${angle + 180}deg)`,
     transformOrigin: "0 50%",
   } as CSSProperties;
@@ -60,22 +63,31 @@ export function DashEffect({ angle, length }: { angle: number; length: number })
 
   return (
     <span data-part="dash-raio" data-length={beamLength} aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2" style={container}>
-      <span data-part="dash-raio-beam" className="dash-raio absolute inset-0" style={art("raio", beamLength, BEAM_CELLS_HIGH)} />
-      {Array.from({ length: arcs }, (_, i) => (
-        <span
-          key={`arco-${i}`}
-          data-part="dash-arc"
-          className="dash-arco absolute top-0"
-          // Cada célula começa num quadro diferente do relâmpago: o zigue-zague não se repete.
-          style={{
-            ...art("arco", Math.min(1, beamLength - i), BEAM_CELLS_HIGH),
-            left: cells(i),
-            width: cells(Math.min(1, beamLength - i)),
-            height: cells(BEAM_CELLS_HIGH),
-            animationDelay: `${-(i % 4) * 37}ms, 0ms`,
-          }}
-        />
-      ))}
+      <span className="absolute inset-0 overflow-hidden">
+        {Array.from({ length: arcs }, (_, i) => (
+          <span
+            key={`raio-${i}`}
+            data-part="dash-raio-beam"
+            className="dash-raio absolute top-0"
+            style={{ ...art("raio", TILE_CELLS, TILE_CELLS), left: cells(i * TILE_CELLS), width: cells(TILE_CELLS), height: cells(TILE_CELLS) }}
+          />
+        ))}
+        {Array.from({ length: arcs }, (_, i) => (
+          <span
+            key={`arco-${i}`}
+            data-part="dash-arc"
+            className="dash-arco absolute top-0"
+            // Cada ladrilho começa num quadro diferente do relâmpago: o zigue-zague não se repete.
+            style={{
+              ...art("arco", TILE_CELLS, TILE_CELLS),
+              left: cells(i * TILE_CELLS),
+              width: cells(TILE_CELLS),
+              height: cells(TILE_CELLS),
+              animationDelay: `${-(i % 4) * 37}ms, 0ms`,
+            }}
+          />
+        ))}
+      </span>
       {Array.from({ length: sparks }, (_, i) => (
         <span
           key={`faisca-${i}`}

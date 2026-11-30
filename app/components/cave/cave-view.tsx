@@ -26,7 +26,7 @@ type CaveViewProps = {
   username: string;
   aimAngle?: number;
   onAim?: (angle: number) => void;
-  onAttack?: (angle: number) => void;
+  onAttack?: (angle: number, special?: boolean) => void;
   // Sombra da visão ligada (padrão) ou desligada pelo jogador (be13).
   shadow?: boolean;
   // Previsão do próprio boneco (movimento livre): a câmera segue ela.
@@ -94,8 +94,8 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           if (angle !== null) onAim(angle);
         }}
         onContextMenu={(event) => {
-          if (!building.active) return;
           event.preventDefault();
+          if (!building.active) return;
           onSend({ type: "dismantle", ...cellUnderMouse(event, view, selfMotion) });
         }}
         onMouseDown={(event) => {
@@ -123,7 +123,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
 // Segurar o botão do mouse ataca sem parar (be17): ataca ao apertar e repete
 // no mesmo ritmo do Espaço segurado, sempre com a mira atual; quem decide se
 // o golpe ou o tiro sai é o servidor. Soltar o botão ou sair da janela para.
-function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, onAttack: (angle: number) => void) {
+function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, onAttack: (angle: number, special?: boolean) => void) {
   const latest = useRef({ aimAngle, onAim, onAttack });
   useLayoutEffect(() => {
     latest.current = { aimAngle, onAim, onAttack };
@@ -150,6 +150,13 @@ function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, on
   // ataca de novo; um click sem mousedown (teclado, teste) ataca uma vez.
   return {
     onMouseDown(event: React.MouseEvent<HTMLElement>) {
+      // Botão direito: o golpe especial da arma (dash da Espada), uma vez por clique.
+      if (event.button === 2) {
+        const special = angleFromCenter(event) ?? latest.current.aimAngle;
+        latest.current.onAim(special);
+        latest.current.onAttack(special, true);
+        return;
+      }
       if (event.button !== 0) return;
       const angle = angleFromCenter(event) ?? latest.current.aimAngle;
       stop();

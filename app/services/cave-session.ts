@@ -43,7 +43,8 @@ export type CaveSession = {
   enter(playerId: string, username: string, team: Team): void;
   leave(playerId: string): void;
   move(playerId: string, dx: number, dy: number, seq: number): boolean;
-  attack(playerId: string, angle?: number): boolean;
+  // Com o botão direito, vale o golpe especial da arma (o dash da Espada).
+  attack(playerId: string, angle?: number, special?: boolean): boolean;
   // Vira o rosto para a mira (be15, só aparência). Devolve true se mudou.
   look(playerId: string, angle: number): boolean;
   reload(playerId: string): ReloadResult;
@@ -61,8 +62,8 @@ export type CaveSession = {
   isDead(playerId: string): boolean;
   // Renasce se o tempo da lápide acabou. Devolve true se renasceu.
   respawn(playerId: string): boolean;
-  // Cheats de teste. `setCheat` devolve true se mudou (em produção nunca muda);
-  // `cheatTick` repõe os saldos infinitos antes de cada ação do jogador.
+  // Cheats de teste: setCheat devolve true se mudou (em produção nunca muda);
+  // cheatTick repõe os saldos infinitos antes de cada ação do jogador.
   setCheat(playerId: string, id: CheatId, on: boolean): boolean;
   cheatTick(playerId: string): void;
   build(playerId: string, item: BuildableType, x: number, y: number): BuildResult;
@@ -115,8 +116,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     // Devolve true se o golpe saiu (no ar, rachando ou quebrando parede,
     // disparando ou plantando o C4): o braço anima para quem vê.
-    attack(playerId, angle) {
-      const result = attack(cave, playerId, now(), angle);
+    attack(playerId, angle, special) {
+      const result = attack(cave, playerId, now(), angle, special);
       // be17: plantar o C4 também muda o que os outros veem (o C4 aparece).
       // "battery-failed" e "ground-full" (be31) deixam um aviso que precisa ser enviado.
       return ["broke", "cracked", "swung", "shot", "planted", "battery", "battery-failed", "ground-full"].includes(result);

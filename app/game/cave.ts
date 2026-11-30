@@ -11,17 +11,16 @@ import { angleForDirection, directionForAngle } from "@/app/game/grid";
 import { facingFor, MOVE_STEP_MS, stepBody, TURBO_SPEED } from "@/app/game/body";
 import { cheatOn } from "@/app/game/cheats";
 import { placeBattery } from "@/app/game/miner";
-import { blocksBody, structureAt, terrainAt } from "@/app/game/structures";
+import { blocksBody } from "@/app/game/structures";
 import { blocksOnRoof, buildHouses, roofStrike, takeStairs } from "@/app/game/house";
-import { autoHit, isPunch, punchBlockResting, strike } from "@/app/game/melee";
+import { isPunch, punchBlockResting, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
-import { isBreakable } from "@/app/game/blocks";
 import { fire } from "@/app/game/projectile";
 import { findSpawn } from "@/app/game/spawn";
 import { isRanged, isReady } from "@/app/types/weapon";
 import type { Team } from "@/app/types/room";
 
-export type MoveResult = "moved" | "punched" | "blocked" | "too-soon" | "unknown-player";
+export type MoveResult = "moved" | "blocked" | "too-soon" | "unknown-player";
 // "shot": a arma de distância soltou um projétil · "no-ammo": sem munição.
 // "battery": a bateria foi encaixada na mineradora · "battery-failed": não deu (aviso na tela).
 // "ground-full": já há 20 itens no chão, o C4 não foi plantado (aviso na tela, be31).
@@ -105,9 +104,8 @@ export function removePlayer(cave: Cave, id: string): void {
 }
 
 // Um passo de movimento livre (be15), com dx e dy valendo -1, 0 ou 1: anda um
-// quarto de célula, deslizando pelas paredes. Empurrando uma parede com arma
-// corpo a corpo pronta, bate nela (golpe automático). Rocha, bandeira e borda
-// só bloqueiam; quebrar é com o ataque. Os passos vêm a cada 50 ms, e pedidos
+// quarto de célula, deslizando pelas paredes. Encostar numa parede só bloqueia:
+// quebrar é com o ataque (clique ou Espaço). Os passos vêm a cada 50 ms, e pedidos
 // que chegam juntos pela rede usam os passos guardados.
 export function move(cave: Cave, id: string, dx: number, dy: number, now: number, seq = 0): MoveResult {
   const player = cave.players.get(id);
@@ -127,7 +125,7 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   player.facing = facingFor(dx, dy, player.facing);
   // No telhado (andar 1) só se anda dentro da área da casa.
   const solid = (x: number, y: number) => (player.floor === 1 ? blocksOnRoof(cave, x, y) : blocksBody(cave, x, y, player.team));
-  const { at, push } = stepBody(player.exact, dx, dy, solid, cheatOn(player, "turbo") ? TURBO_SPEED : 1);
+  const { at } = stepBody(player.exact, dx, dy, solid, cheatOn(player, "turbo") ? TURBO_SPEED : 1);
   const walked = Math.hypot(at.x - player.exact.x, at.y - player.exact.y);
   player.exact = at;
   player.position = { x: Math.round(at.x), y: Math.round(at.y) };
@@ -139,18 +137,13 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
     player.steps += 1;
   }
 
-  if (push && player.floor === 0 && isBreakable(terrainAt(cave, push.cell.x, push.cell.y)) && structureAt(cave, push.cell.x, push.cell.y)?.team !== player.team) {
-    player.facing = push.direction;
-    const hit = autoHit(cave, player, push.cell, now);
-    if (hit === "punched") return "punched";
-  }
   return walked > 0 ? "moved" : "blocked";
 }
 
 // Bate com a arma pronta do espaço selecionado na direção para onde o boneco
 // olha, com o intervalo dela. Arma de distância solta um projétil e gasta 1
 // tiro. Soco e corpo a corpo batem na hora (ver strike em melee.ts).
-export function attack(cave: Cave, id: string, now: number, angle?: number): AttackResult {
+export function attack(cave: Cave, id: string, now: number, angle?: number, special = false): AttackResult {
   const player = cave.players.get(id);
   if (!player) return "unknown-player";
 
@@ -193,7 +186,7 @@ export function attack(cave: Cave, id: string, now: number, angle?: number): Att
   player.punches += 1;
   player.hitAngle = player.aimAngle;
   if (isRanged(slot.weapon)) return "shot";
-  const result = strike(cave, player, slot.weapon, player.aimAngle, now);
+  const result = strike(cave, player, slot.weapon, player.aimAngle, now, special);
   if (isPunch(slot.weapon) && (result === "broke" || result === "cracked")) player.punchBlockAt = now;
   return result;
 }

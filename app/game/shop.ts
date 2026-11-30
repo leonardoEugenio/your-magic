@@ -26,11 +26,12 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("espada", "arma", {
     name: "Espada",
-    description: "Dash de 5 células que tira 10 de vida de quem estiver numa faixa de 3 pelo caminho todo, empurra 1 célula e atravessa até 3 inimigos.",
+    description: "Clique esquerdo: golpe de 10 de vida em quem estiver colado. Clique direito: dash de 5 células que tira 10 de vida de quem estiver numa faixa de 3 pelo caminho todo, empurra 1 célula e atravessa até 3 inimigos.",
     price: 8,
     damage: 1,
     structureDamage: 2,
-    max_range: 2,
+    // Golpe normal: só quem está colado (o dash tem o alcance dele).
+    max_range: 1,
     impact_radius: 0,
     cooldown: 400,
     playerDamage: 10,

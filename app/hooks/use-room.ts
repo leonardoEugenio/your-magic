@@ -125,9 +125,9 @@ export function useRoom() {
     send({ type: "move", dx, dy, seq: predictStep(selfMotion, dx, dy, viewSolid(viewRef.current), performance.now(), speedOf(viewRef.current)) });
   }, [send, selfMotion]);
 
-  const attack = useCallback((angle = aimAngleRef.current) => {
+  const attack = useCallback((angle = aimAngleRef.current, special = false) => {
     aimThrottle.current?.sentWith(angle);
-    send({ type: "attack", angle });
+    send({ type: "attack", angle, special });
   }, [send]);
   const selectSlot = useCallback((slot: number) => send({ type: "selectSlot", slot }), [send]);
   const cycleSlot = useCallback((delta: 1 | -1) => send({ type: "cycleSlot", delta }), [send]);
