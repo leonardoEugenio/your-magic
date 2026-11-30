@@ -1,0 +1,17 @@
+{
+  "categoria": "interface",
+  "efeito": "troca-item",
+  "variacao": 1,
+  "prompt": "very short dry neutral soft tick, quiet muted small click, subtle and understated, no ring, close mic, dry, no reverb, video game inventory UI sound effect",
+  "seed": 2001,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "382eb1d9-2b83-4aff-a914-25afdc835524",
+  "duracao_s": 0.039,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "9e11b00176b1e0e1e482162a967ff98f6e2910181f20a48f8814237b5c9e0589",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/382eb1d9-2b83-4aff-a914-25afdc835524.wav",
+  "copiado_em": "2026-11-30T02:26:16.536Z"
+}

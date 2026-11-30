@@ -1,0 +1,17 @@
+{
+  "categoria": "maquinas",
+  "efeito": "mineradora-ligada",
+  "variacao": 3,
+  "prompt": "mining machine running continuously, steady rotating mechanical whir with low muffled plastic grinding and a repeating soft alarm beep, constant even loop, close mic, dry, no reverb, no music, video game machine sound effect",
+  "seed": 3003,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "79828202-7ebd-45e3-b58b-0b003c5048a8",
+  "duracao_s": 3.887,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "5150e490f8c16a5201ea15e17dc226ed7307eb80244576e55ddeec233ed239de",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/79828202-7ebd-45e3-b58b-0b003c5048a8.wav",
+  "copiado_em": "2026-11-30T02:05:20.135Z"
+}

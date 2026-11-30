@@ -24,5 +24,15 @@
   "socos-impactos/dano-recebido": [
     "dano-recebido-v3",
     "dano-recebido-v5"
-  ]
+  ],
+  "maquinas/mineradora-liga": "mineradora-liga-v1",
+  "construcoes/construcao-colocada": "construcao-colocada-v4",
+  "maquinas/mineradora-ligada": [
+    "mineradora-ligada-v1",
+    "mineradora-ligada-v2"
+  ],
+  "construcoes/porta-abre": "porta-abre-v3",
+  "construcoes/porta-fecha": "porta-fecha-v5",
+  "explosoes/bip-mina-sintetizado": "bip-mina-sintetizado-v5",
+  "interface/troca-item": "troca-item-v5"
 }

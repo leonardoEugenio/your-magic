@@ -1,0 +1,15 @@
+{
+  "categoria": "construcoes",
+  "efeito": "porta-abre-sintetizado",
+  "variacao": 5,
+  "prompt": "síntese ffmpeg em camadas: trinco duplo (maçaneta) + rangido",
+  "seed": null,
+  "modelo": "ffmpeg (síntese própria)",
+  "licenca": "próprio (gerado no projeto)",
+  "uso_comercial": "yes",
+  "duracao_s": 0.74,
+  "sample_rate": 44100,
+  "canais": 1,
+  "sha256": "deda2a419b4a57ed33429d9bc063cbae151a6118cf270d8f2cb82fa0991abd17",
+  "copiado_em": "2026-11-30T02:25:02.234662+00:00"
+}

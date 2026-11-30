@@ -1,0 +1,17 @@
+{
+  "categoria": "construcoes",
+  "efeito": "porta-abre-b",
+  "variacao": 1,
+  "prompt": "interior wooden house door opening: metal handle latch clicking back, then a short soft hinge creak rising as the door swings open, ending in a faint soft wooden scrape, close mic, dry, no reverb, no music, video game sound effect",
+  "seed": 4001,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "5870b2d0-be80-4ab6-a25c-382f0fe74796",
+  "duracao_s": 1.2,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "5c203550956eb3804d63664551cbe24e20be96da28693fb099e31d60c2a99731",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/5870b2d0-be80-4ab6-a25c-382f0fe74796.wav",
+  "copiado_em": "2026-11-30T02:33:01.153Z"
+}

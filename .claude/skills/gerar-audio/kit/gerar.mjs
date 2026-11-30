@@ -45,7 +45,8 @@ for (const alvo of alvos) {
   if (!ef) throw new Error(`${alvo} não está no efeitos.json`);
   const posicao = efeitos.indexOf(efeito) + 1;
 
-  for (let n = 1; n <= catalogo.variacoes; n++) {
+  // Um efeito pode pedir menos variações (ex.: estilos diferentes, uma de cada).
+  for (let n = 1; n <= (ef.variacoes ?? catalogo.variacoes); n++) {
     const seed = 1000 * posicao + n;
     const pronto = existentes.find(
       (s) => s.model === MODELO && s.prompt === ef.prompt && s.seed === seed && (s.tags ?? []).includes(efeito) && fs.existsSync(caminho(s.id)),
