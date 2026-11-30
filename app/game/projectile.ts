@@ -1,5 +1,6 @@
 import { isBreakable, isOpenGround } from "@/app/game/blocks";
 import { cheatOn } from "@/app/game/cheats";
+import { cornerWall } from "@/app/game/corner";
 import { breakArea } from "@/app/game/area";
 import { terrainAt } from "@/app/game/structures";
 import { directionForAngle } from "@/app/game/grid";
@@ -104,8 +105,11 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
     x: projectile.position.x + Math.cos(radians) * distance,
     y: projectile.position.y + Math.sin(radians) * distance,
   };
-  const cellPosition = { x: Math.round(next.x), y: Math.round(next.y) };
+  const along = { x: Math.round(next.x), y: Math.round(next.y) };
+  const here = { x: Math.round(projectile.position.x), y: Math.round(projectile.position.y) };
+  // Na diagonal, quina fechada: o tiro para na parede de lado (do telhado ele passa por cima de tudo).
   const owner = cave.players.get(projectile.ownerId);
+  const cellPosition = (!projectile.fromRoof && cornerWall(cave, here, along, projectile.angle, owner?.position)) || along;
   // Do telhado o tiro passa por cima das paredes; só a borda do mapa para.
   const ground = terrainAt(cave, cellPosition.x, cellPosition.y);
   const cell = projectile.fromRoof && ground !== undefined && ground !== "X" ? "." : ground;

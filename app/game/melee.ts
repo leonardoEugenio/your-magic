@@ -1,4 +1,5 @@
 import { breakArea, damageWalls } from "@/app/game/area";
+import { cornerWall } from "@/app/game/corner";
 import { startDash } from "@/app/game/dash";
 import { snapStep } from "@/app/game/slide";
 import { isBreakable, isOpenGround } from "@/app/game/blocks";
@@ -76,10 +77,12 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
   let blocked = false;
   for (let distance = 0.25; distance <= wallReach; distance += 0.25) {
     if (target && distance >= target.forward - BODY_HALF) return hitEnemy(cave, player, target.enemy, weapon);
-    const position = {
+    const along = {
       x: Math.round(player.position.x + Math.cos(radians) * distance),
       y: Math.round(player.position.y + Math.sin(radians) * distance),
     };
+    // Na diagonal, quina fechada: o golpe bate na parede de lado, não no bloco escondido atrás.
+    const position = cornerWall(cave, lastFree, along, angle) ?? along;
     const key = `${position.x},${position.y}`;
     if (visited.has(key)) continue;
     visited.add(key);
@@ -113,7 +116,10 @@ function digStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number
   const target = meleeTarget(cave, player, angle, weapon.max_range);
   if (target) return hitEnemy(cave, player, target.enemy, weapon);
   const area = weapon.digArea ?? { width: 0, depth: 0 };
-  return damageWalls(cave, player, digCells(player.position, step, area), weapon, weapon.matterCap) > 0 ? "broke" : "swung";
+  // Na quina fechada a picareta cava reto, para o lado da parede que a mira encosta (não atrás da quina).
+  const corner = cornerWall(cave, player.position, { x: player.position.x + step.x, y: player.position.y + step.y }, angle);
+  const dig = corner ? { x: corner.x - player.position.x, y: corner.y - player.position.y } : step;
+  return damageWalls(cave, player, digCells(player.position, dig, area), weapon, weapon.matterCap) > 0 ? "broke" : "swung";
 }
 
 // Dash (Espada): começa o dash com duração (app/game/dash.ts, be22); o golpe

@@ -42,8 +42,10 @@ export function hasLineOfSight(cave: Cave, from: Position, to: Position): boolea
     if (!isTarget) {
       if (opaque(cave, x, y)) return false;
     }
-    // Uma parede alvo aparece; duas paredes adjacentes vedam a quina atrás delas.
-    if (x !== previousX && y !== previousY && !targetBlocks) {
+    // Uma parede alvo aparece; duas paredes adjacentes vedam a quina atrás delas. A exceção
+    // vale só para o último passo (a própria parede alvo): uma parede mais longe, atrás de
+    // uma quina fechada, continua escondida mesmo com o bloco do meio quebrado.
+    if (x !== previousX && y !== previousY && !(isTarget && targetBlocks)) {
       if (opaque(cave, x, previousY) && opaque(cave, previousX, y)) return false;
     }
   }

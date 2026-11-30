@@ -1,4 +1,5 @@
 import { breakArea } from "@/app/game/area";
+import { cornerWall } from "@/app/game/corner";
 import { emitSound } from "@/app/game/sound";
 import { isBreakable } from "@/app/game/blocks";
 import { directionForAngle } from "@/app/game/grid";
@@ -108,6 +109,8 @@ function finish(cave: Cave, player: CavePlayer, dash: DashState): void {
   if (player.dashing !== dash) return;
   player.dashing = undefined;
   if (dash.hitSomeone) return;
-  const ahead = { x: player.position.x + dash.step.x, y: player.position.y + dash.step.y };
+  const next = { x: player.position.x + dash.step.x, y: player.position.y + dash.step.y };
+  // Na diagonal, quina fechada: bate na parede de lado, não no bloco escondido atrás dela.
+  const ahead = cornerWall(cave, player.position, next, player.dashAngle ?? 0) ?? next;
   if (isBreakable(terrainAt(cave, ahead.x, ahead.y))) breakArea(cave, player, ahead, directionForAngle(player.dashAngle ?? 0), dash.weapon, true);
 }
