@@ -3,7 +3,7 @@ import type { Weapon } from "@/app/types/weapon";
 export type ShopStat = { label: string; value: string };
 
 const seconds = (ms: number) => `${(ms / 1000).toLocaleString("pt-BR")} s`;
-const blocks = (n: number) => `${n} ${n === 1 ? "bloco" : "blocos"}`;
+const blocks = (n: number) => `${n.toLocaleString("pt-BR")} ${n === 1 ? "bloco" : "blocos"}`;
 
 // Características do item para o painel da loja: só o que o item tem.
 export function shopStats(weapon: Weapon): ShopStat[] {

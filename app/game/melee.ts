@@ -2,7 +2,9 @@ import { breakArea, damageWalls } from "@/app/game/area";
 import { startDash } from "@/app/game/dash";
 import { snapStep } from "@/app/game/slide";
 import { isBreakable, isOpenGround } from "@/app/game/blocks";
-import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
+import { damagePlayer, playerDamageOf } from "@/app/game/health";
+import { BODY_HALF } from "@/app/game/body";
+import { meleeTarget } from "@/app/game/melee-target";
 import { angleForDirection, directionForAngle } from "@/app/game/grid";
 import { terrainAt } from "@/app/game/structures";
 import { STARTING_PUNCH, type Cave, type CavePlayer, type Position } from "@/app/types/cave";
@@ -66,8 +68,14 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
   let lastFree = player.position;
   const radians = (angle * Math.PI) / 180;
   const rayDirection = directionForAngle(angle);
+  // Inimigo na frente do golpe (pela posição real): leva o dano se nenhuma parede estiver no meio.
+  const target = meleeTarget(cave, player, angle, weapon.max_range);
+  // A espada alcança mais longe em jogador que em parede: bloco só até a célula ao lado.
+  const wallReach = weapon.dash ? Math.min(weapon.max_range, 1.49) : weapon.max_range;
   const visited = new Set<string>();
-  for (let distance = 0.25; distance <= weapon.max_range; distance += 0.25) {
+  let blocked = false;
+  for (let distance = 0.25; distance <= wallReach; distance += 0.25) {
+    if (target && distance >= target.forward - BODY_HALF) return hitEnemy(cave, player, target.enemy, weapon);
     const position = {
       x: Math.round(player.position.x + Math.cos(radians) * distance),
       y: Math.round(player.position.y + Math.sin(radians) * distance),
@@ -77,19 +85,22 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
     visited.add(key);
     const cell = terrainAt(cave, position.x, position.y);
     if (isOpenGround(cell)) {
-      // Inimigo no caminho do golpe leva o dano e segura o golpe (ASM-100).
-      const enemy = enemyAt(cave, player, position);
-      if (enemy) {
-        damagePlayer(cave, player, enemy, playerDamageOf(weapon), { how: "weapon", weapon: weapon.name });
-        return "swung";
-      }
       lastFree = position;
       continue;
     }
     if (isBreakable(cell)) return breakArea(cave, player, position, rayDirection, weapon, true) > 0 ? "broke" : "cracked";
+    blocked = true;
     break;
   }
+  // O inimigo está além da célula ao lado (espada), mas ao alcance e sem parede no meio.
+  if (target && !blocked) return hitEnemy(cave, player, target.enemy, weapon);
   return breakArea(cave, player, lastFree, rayDirection, weapon, false) > 0 ? "broke" : "swung";
+}
+
+// Dano do golpe no inimigo atingido; o golpe segura aí (não quebra bloco).
+function hitEnemy(cave: Cave, player: CavePlayer, enemy: CavePlayer, weapon: Weapon): StrikeResult {
+  damagePlayer(cave, player, enemy, playerDamageOf(weapon), { how: "weapon", weapon: weapon.name });
+  return "swung";
 }
 
 // Golpe de cavar (Picareta, be17): sem dash. Inimigo colado na mira leva o dano
@@ -99,12 +110,8 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
 function digStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number): StrikeResult {
   const step = snapStep(angle);
   player.facing = directionForAngle(angle);
-  const ahead = { x: player.position.x + step.x, y: player.position.y + step.y };
-  const enemy = enemyAt(cave, player, ahead);
-  if (enemy) {
-    damagePlayer(cave, player, enemy, playerDamageOf(weapon), { how: "weapon", weapon: weapon.name });
-    return "swung";
-  }
+  const target = meleeTarget(cave, player, angle, weapon.max_range);
+  if (target) return hitEnemy(cave, player, target.enemy, weapon);
   const area = weapon.digArea ?? { width: 0, depth: 0 };
   return damageWalls(cave, player, digCells(player.position, step, area), weapon, weapon.matterCap) > 0 ? "broke" : "swung";
 }

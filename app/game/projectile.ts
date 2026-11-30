@@ -27,7 +27,7 @@ export type ReloadResult = "reloaded" | "full" | "no-matter" | "no-industrial" |
 
 let nextProjectileId = 1;
 
-// Inimigo mais perto de `point` cujo centro da célula está a no máximo
+// Inimigo mais perto de `point` cujo centro (posição real) está a no máximo
 // `largura / 2 + 0,5` célula dele (be22, AC-244). Aliado e o próprio dono, não.
 function enemyNear(cave: Cave, owner: CavePlayer, point: { x: number; y: number }, width: number): CavePlayer | undefined {
   const reach = width / 2 + 0.5;
@@ -35,7 +35,7 @@ function enemyNear(cave: Cave, owner: CavePlayer, point: { x: number; y: number 
   let nearestDistance = Infinity;
   for (const player of cave.players.values()) {
     if (player.dead || player.id === owner.id || player.team === owner.team) continue;
-    const distance = Math.hypot(player.position.x - point.x, player.position.y - point.y);
+    const distance = Math.hypot(player.exact.x - point.x, player.exact.y - point.y);
     if (distance <= reach && distance < nearestDistance) {
       nearest = player;
       nearestDistance = distance;
@@ -96,6 +96,13 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
   return false;
 }
 
+// O tiro nasce onde o boneco está de verdade (não na célula arredondada) e na altura
+// da mão, um pouco acima do centro da célula: sai da pistola, não de baixo dela.
+const MUZZLE_LIFT = 0.25;
+function muzzleOf(player: CavePlayer): { x: number; y: number } {
+  return { x: player.exact.x, y: player.exact.y - MUZZLE_LIFT };
+}
+
 // Dispara a arma de distância selecionada: gasta 1 tiro e solta o projétil,
 // que já aparece à frente do boneco. Quem chama confere o intervalo.
 export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
@@ -111,7 +118,7 @@ export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
   const projectile: Projectile = {
     id: nextProjectileId++,
     ownerId: player.id,
-    position: { ...player.position },
+    position: muzzleOf(player),
     fromRoof: player.floor === 1,
     from: { ...player.position },
     direction: directionForAngle(player.aimAngle),

@@ -26,12 +26,12 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("espada", "arma", {
     name: "Espada",
-    description: "Clique esquerdo: golpe de 10 de vida em quem estiver colado. Clique direito: dash de 3 células (espera de 3 s) que tira 10 de vida de quem estiver numa faixa de 3 pelo caminho todo, empurra 1 célula e atravessa até 3 inimigos.",
+    description: "Clique esquerdo: golpe de 10 de vida em quem estiver a até 1,5 bloco. Clique direito: dash de 3 células (espera de 3 s) que tira 10 de vida de quem estiver numa faixa de 3 pelo caminho todo, atravessa até 3 inimigos, empurrando cada um 3 células.",
     price: 8,
     damage: 1,
     structureDamage: 2,
-    // Golpe normal: só quem está colado (o dash tem o alcance dele).
-    max_range: 1,
+    // Golpe normal: um bloco e meio (o dash tem o alcance dele).
+    max_range: 1.5,
     impact_radius: 0,
     cooldown: 400,
     playerDamage: 10,
@@ -41,7 +41,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     dashMs: 108,
     dashCooldown: 3000,
     dashWidth: 3,
-    dashKnockback: 1,
+    dashKnockback: 3,
     dashPierce: 3,
     dashEffect: "raio",
   }),

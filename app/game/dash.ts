@@ -2,7 +2,8 @@ import { breakArea } from "@/app/game/area";
 import { emitSound } from "@/app/game/sound";
 import { isBreakable } from "@/app/game/blocks";
 import { directionForAngle } from "@/app/game/grid";
-import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
+import { damagePlayer, playerDamageOf } from "@/app/game/health";
+import { enemiesInBand } from "@/app/game/melee-target";
 import { canStepTo, slide, snapStep } from "@/app/game/slide";
 import { terrainAt } from "@/app/game/structures";
 import type { Cave, CavePlayer, DashState, Position } from "@/app/types/cave";
@@ -73,38 +74,26 @@ export function stepDashes(cave: Cave, now: number): boolean {
 
 function advance(cave: Cave, player: CavePlayer, dash: DashState, at: number): void {
   if (player.dead || at > dash.until + TIME_EPSILON) return finish(cave, player, dash);
-  if (!canStepTo(cave, player.position, dash.step)) return finish(cave, player, dash);
-  slide(cave, player, dash.step, 1);
+  if (!canStepTo(cave, player.position, dash.step, true)) return finish(cave, player, dash);
+  slide(cave, player, dash.step, 1, true);
   dash.cellsLeft -= 1;
   sweep(cave, player, dash);
   if (player.dashing === dash && dash.cellsLeft <= 0) finish(cave, player, dash);
 }
 
-// Células da faixa: a do boneco e a da frente, com os lados até `dashWidth / 2`.
-function bandCells(position: Position, step: Position, width: number): Position[] {
-  const sideways = { x: -step.y, y: step.x };
-  const reach = Math.floor(width / 2);
-  const cells: Position[] = [];
-  for (const ahead of [0, 1]) {
-    for (let side = -reach; side <= reach; side++) {
-      cells.push({ x: position.x + step.x * ahead + sideways.x * side, y: position.y + step.y * ahead + sideways.y * side });
-    }
-  }
-  return cells;
-}
-
+// A faixa fere quem está nela (pela posição real, de um pouco atrás do boneco até
+// além do próximo passo, com `dashWidth` de largura).
 function sweep(cave: Cave, player: CavePlayer, dash: DashState): void {
-  for (const cell of bandCells(player.position, dash.step, dash.weapon.dashWidth ?? 1)) {
+  for (const enemy of enemiesInBand(cave, player, dash.step, dash.weapon.dashWidth ?? 1)) {
     if (player.dashing !== dash) return;
-    hit(cave, player, dash, cell);
+    hit(cave, player, dash, enemy);
   }
 }
 
-// Fere o inimigo da célula (uma vez por dash, ou até `dashHitsPerEnemy`, um por
-// passo), empurra para a frente do dash e termina o dash ao chegar a `dashPierce`.
-function hit(cave: Cave, player: CavePlayer, dash: DashState, cell: Position): void {
-  const enemy = enemyAt(cave, player, cell);
-  if (!enemy) return;
+// Fere o inimigo (uma vez por dash, ou até `dashHitsPerEnemy`, um por passo),
+// empurra para a frente do dash — o boneco o atravessa — e termina o dash ao
+// chegar a `dashPierce`.
+function hit(cave: Cave, player: CavePlayer, dash: DashState, enemy: CavePlayer): void {
   const taken = dash.hits[enemy.id] ?? 0;
   if (taken >= (dash.weapon.dashHitsPerEnemy ?? 1)) return;
   damagePlayer(cave, player, enemy, playerDamageOf(dash.weapon), { how: "weapon", weapon: dash.weapon.name });

@@ -41,6 +41,8 @@ export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, targe
   if (target.health > 0) return "hurt";
 
   target.dead = { cause, killer: attacker?.username, until: Date.now() + RESPAWN_MS };
+  // Cheat de teste: renasce na hora, sem esperar a lápide.
+  if (cheatOn(target, "autoRespawn")) respawnPlayer(cave, target, Infinity);
   return "died";
 }
 

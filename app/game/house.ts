@@ -5,7 +5,8 @@ import type { StructureType } from "@/app/types/structure";
 import { STRUCTURES } from "@/app/types/structure";
 import type { Weapon } from "@/app/types/weapon";
 import { overlaps } from "@/app/game/body";
-import { damagePlayer, enemyAt, playerDamageOf } from "@/app/game/health";
+import { damagePlayer, playerDamageOf } from "@/app/game/health";
+import { meleeTarget } from "@/app/game/melee-target";
 import { blocksBody, structureAt } from "@/app/game/structures";
 
 // Casa inicial (fase B): um cômodo de HOUSE_SIZE × HOUSE_SIZE com a bandeira
@@ -101,12 +102,8 @@ function clearYard(cave: Cave, house: House) {
 // Golpe dado do telhado: segue a mira até o alcance e só acerta o primeiro
 // inimigo no caminho (por cima das paredes); não quebra bloco nenhum.
 export function roofStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number): void {
-  const radians = (angle * Math.PI) / 180;
-  for (let distance = 0.5; distance <= weapon.max_range; distance += 0.5) {
-    const at = { x: Math.round(player.position.x + Math.cos(radians) * distance), y: Math.round(player.position.y + Math.sin(radians) * distance) };
-    const enemy = enemyAt(cave, player, at);
-    if (enemy) return void damagePlayer(cave, player, enemy, playerDamageOf(weapon), { how: "weapon", weapon: weapon.name });
-  }
+  const target = meleeTarget(cave, player, angle, weapon.max_range);
+  if (target) damagePlayer(cave, player, target.enemy, playerDamageOf(weapon), { how: "weapon", weapon: weapon.name });
 }
 
 // Andar de cima: só se anda dentro da área da casa (o telhado).
