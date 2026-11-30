@@ -23,7 +23,7 @@ import { mapCell, visibleMapRows } from "@/app/game/line-of-sight";
 import { litCells } from "@/app/game/vision-light";
 import { cheatOn, enabledCheats } from "@/app/game/cheats";
 import { deathView } from "@/app/game/health";
-import { minerView } from "@/app/game/miner";
+import { minerHumFor, minerView } from "@/app/game/miner";
 import { fullMapRows, revealedWindow } from "@/app/game/reveal";
 import { weaponWait } from "@/app/game/weapon-wait";
 import { projectileWidthOf } from "@/app/game/projectile";
@@ -99,6 +99,12 @@ function sightRowsOf(cave: Cave, playerId: string, position: Position): string[]
   );
   memories.set(playerId, { x: position.x, y: position.y, cells: [...cells], blockers, sightRows });
   return sightRows;
+}
+
+// be34: o zumbido entra na view só quando há (sem a chave, a view fica igual à de antes).
+function withMinerHum(cave: Cave, me: CavePlayer, now: number) {
+  const minerHum = minerHumFor(cave, me, now);
+  return minerHum ? { minerHum } : {};
 }
 
 export function buildView(cave: Cave, playerId: string, now = Date.now()): PlayerView {
@@ -214,7 +220,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
+    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
     lit: litInView,
     ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),
     allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),

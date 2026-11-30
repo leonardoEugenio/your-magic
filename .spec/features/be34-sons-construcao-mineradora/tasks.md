@@ -20,7 +20,7 @@
 - Notas: depende de T-136. `build` e `placeBattery` registram o som; `move` chama `stepSounds` (porta ao entrar/sair da
   célula, bip ao chegar a < 10 células de uma mina). O bip é um som com `listenerId`: `soundsHeardBy` só o entrega a esse jogador.
 
-## T-138 — Servidor: zumbido da mineradora na view [pendente]
+## T-138 — Servidor: zumbido da mineradora na view [concluida]
 - Refs: US-108, AC-338
 - Arquivos: app/game/miner.ts, app/game/vision.ts, app/types/cave.ts, __tests__/game/be34-zumbido-view.test.ts
 - Notas: depende de T-136. `minerHumFor(cave, player, now)` devolve `{ dx, dy }` com bateria, 1,1 s após o encaixe e a
