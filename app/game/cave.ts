@@ -24,7 +24,8 @@ import type { Team } from "@/app/types/room";
 export type MoveResult = "moved" | "punched" | "blocked" | "too-soon" | "unknown-player";
 // "shot": a arma de distância soltou um projétil · "no-ammo": sem munição.
 // "battery": a bateria foi encaixada na mineradora · "battery-failed": não deu (aviso na tela).
-export type AttackResult = "battery" | "battery-failed" | "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "no-weapon" | "too-soon" | "unknown-player";
+// "ground-full": já há 20 itens no chão, o C4 não foi plantado (aviso na tela, be31).
+export type AttackResult = "battery" | "battery-failed" | "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "ground-full" | "no-weapon" | "too-soon" | "unknown-player";
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
@@ -179,7 +180,8 @@ export function attack(cave: Cave, id: string, now: number, angle?: number): Att
     return "swung";
   }
   if (slot.weapon.plantable) {
-    if (plant(cave, player) === "no-ammo") return "no-ammo";
+    const planted = plant(cave, player);
+    if (planted !== "planted") return planted;
     player.lastPunchAt = now;
     player.punches += 1;
     player.hitAngle = player.aimAngle;

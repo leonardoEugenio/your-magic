@@ -1,4 +1,4 @@
-// Avisos do servidor para os jogadores (mineradora e bateria). O servidor só
+// Avisos do servidor para os jogadores (mineradora, bateria e chão cheio). O servidor só
 // manda o código; o texto e o som ficam na tela (app/lib/notice-info.ts).
 
 export const NOTICE_CODES = [
@@ -8,6 +8,7 @@ export const NOTICE_CODES = [
   "BATTERY_FAR",
   "BATTERY_BUSY",
   "BATTERY_NO_MINER",
+  "GROUND_FULL",
 ] as const;
 
 export type NoticeCode = (typeof NOTICE_CODES)[number];
