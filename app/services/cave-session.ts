@@ -119,8 +119,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     attack(playerId, angle, special) {
       const result = attack(cave, playerId, now(), angle, special);
       // be17: plantar o C4 também muda o que os outros veem (o C4 aparece).
-      // "battery-failed" e "ground-full" (be31) deixam um aviso que precisa ser enviado.
-      return ["broke", "cracked", "swung", "shot", "planted", "battery", "battery-failed", "ground-full"].includes(result);
+      // "battery-failed", "ground-full" e "cell-full" (be31) deixam um aviso que precisa ser enviado.
+      return ["broke", "cracked", "swung", "shot", "planted", "battery", "battery-failed", "ground-full", "cell-full"].includes(result);
     },
 
     reload(playerId) {

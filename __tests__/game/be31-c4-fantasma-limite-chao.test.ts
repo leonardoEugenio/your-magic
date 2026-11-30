@@ -77,3 +77,35 @@ describe("be31 — limite de itens no chão", () => {
     expect(cave.charges).toHaveLength(1);
   });
 });
+
+describe("be31 — no máximo 2 C4 empilhados", () => {
+  it("@spec:AC-321 o terceiro C4 na mesma célula é recusado sem gastar carga e avisa", () => {
+    const { cave, p1 } = withC4();
+    expect(attack(cave, "p1", 1000)).toBe("planted");
+    expect(attack(cave, "p1", 5000)).toBe("planted");
+    expect(attack(cave, "p1", 9000)).toBe("cell-full");
+    expect(cave.charges).toHaveLength(2);
+    expect(p1.slots[1]?.ammo).toBe(1);
+    expect(cave.notices).toContainEqual({ code: "CELL_FULL", playerId: "p1" });
+  });
+
+  it("@spec:AC-321 C4 de outro jogador também conta na pilha", () => {
+    const { cave } = withC4();
+    fillGround(cave, 2, "outro");
+    for (const charge of cave.charges) charge.position = { x: 6, y: 3 };
+    expect(attack(cave, "p1", 1000)).toBe("cell-full");
+  });
+
+  it("@spec:AC-322 depois de explodir os 2, dá para plantar de novo na célula", () => {
+    const { cave, p1 } = withC4();
+    p1.slots[1]!.ammo = 5;
+    expect(attack(cave, "p1", 1000)).toBe("planted");
+    expect(attack(cave, "p1", 5000)).toBe("planted");
+    detonate(cave, "p1", 6000);
+    p1.health = 100;
+    p1.dead = undefined;
+    expect(attack(cave, "p1", 9000)).toBe("planted");
+    expect(attack(cave, "p1", 13000)).toBe("planted");
+    expect(cave.charges).toHaveLength(2);
+  });
+});
