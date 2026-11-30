@@ -232,33 +232,11 @@ body {
 
 .reveal-particle { opacity: 0; animation: reveal-particle 900ms ease-out both; }
 
-/* Explosão do C4 (be15): clarão que cresce até o raio, fagulhas e fumaça. */
-@keyframes explosion-flash {
-  0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.95; }
-  40% { opacity: 0.7; }
-  100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
-}
-
-@keyframes explosion-particle {
-  0% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; }
-  100% { transform: translate(calc(-50% + var(--particle-x)), calc(-50% + var(--particle-y))) scale(0.3); opacity: 0; }
-}
-
-@keyframes explosion-smoke {
-  0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0.8; }
-  100% { transform: translate(calc(-50% + var(--particle-x)), calc(-50% + var(--particle-y))) scale(1.6); opacity: 0; }
-}
-
-.explosion-flash {
-  background: radial-gradient(circle, #fff7d6 0%, #fbbf24 35%, rgba(239, 68, 68, 0.6) 65%, transparent 72%);
-  animation: explosion-flash 450ms ease-out forwards;
-}
-.explosion-particle { opacity: 0; animation: explosion-particle 500ms ease-out both; box-shadow: 0 0 6px #f97316; }
-.explosion-smoke { opacity: 0; animation: explosion-smoke 600ms ease-out both; filter: blur(1px); }
-.explosion-rock { opacity: 0; animation: explosion-particle 700ms ease-out both; }
+/* Gráficos leves (app/lib/quality.ts): sem brilho no boneco forjando. */
+[data-quality="leve"] .sprite-forging svg { animation: none; }
 
 /* Projétil (be17): desliza em linha reta entre uma view e a seguinte (TICK_MS = 50). */
-.projectile-slide { transition: left 50ms linear, top 50ms linear; }
+.projectile-slide { transition: transform 50ms linear; will-change: transform; }
 
 /* Projétil em pixel art (be22): 2 quadros da folha efeitos/projeteis a 12 fps, sem suavizar. */
 @keyframes projectile-frames {
@@ -280,6 +258,12 @@ body {
   70%, 100% { filter: brightness(1.7) saturate(1.4); }
 }
 .c4-blink { animation: c4-blink 500ms steps(1, end) infinite; }
+/* Gráficos leves: o C4 pisca pela opacidade (filtro repinta a cada piscada). */
+@keyframes c4-blink-light {
+  0%, 60% { opacity: 1; }
+  70%, 100% { opacity: 0.55; }
+}
+[data-quality="leve"] .c4-blink { animation-name: c4-blink-light; }
 
 /* Espera da arma (be23): o traço cinza claro completa a volta da barra de munição. */
 @keyframes wait-border {

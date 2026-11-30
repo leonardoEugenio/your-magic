@@ -1,7 +1,6 @@
 import { towerLiftCells } from "@/app/lib/tower-lift";
 import type { CSSProperties, ReactNode, RefObject } from "react";
 import { C4Sprite } from "@/app/components/cave/c4-sprite";
-import { ExplosionBurst } from "@/app/components/cave/explosion-burst";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { WallDebris } from "@/app/components/cave/wall-debris";
@@ -12,6 +11,11 @@ const cells = (n: number) => `calc(var(--cell) * ${n})`;
 
 export function cellPlacement(x: number, y: number): CSSProperties {
   return { left: cells(x), top: cells(y), width: "var(--cell)", height: "var(--cell)" };
+}
+
+// Como cellPlacement, mas pela transformação: o tiro desliza sem refazer o layout da página.
+function slidePlacement(x: number, y: number): CSSProperties {
+  return { left: 0, top: 0, width: "var(--cell)", height: "var(--cell)", transform: `translate3d(${cells(x)}, ${cells(y)}, 0)` };
 }
 
 type Props = {
@@ -42,16 +46,12 @@ export function CameraLayer({ layerRef, view, username, breaking, children }: Pr
         </div>
       ))}
       {view.projectiles.map((projectile, index) => (
-        <div key={`shot-${projectile.id ?? index}`} data-at={`${origin.x + projectile.x},${origin.y + projectile.y}`} className="projectile-slide absolute"style={cellPlacement(origin.x + projectile.x, origin.y + projectile.y)}>
+        <div key={`shot-${projectile.id ?? index}`} data-at={`${origin.x + projectile.x},${origin.y + projectile.y}`} className="projectile-slide absolute" style={slidePlacement(origin.x + projectile.x, origin.y + projectile.y)}>
           <ProjectileSprite projectile={projectile} />
         </div>
       ))}
       {others.map((other) => (
         <OtherPlayer key={other.username} player={other} lift={towerLiftCells(view, other.floor ?? 0, other.at?.x ?? origin.x + other.x, other.at?.y ?? origin.y + other.y)} />
-      ))}
-      {/* Explosões de C4 (be16): a chave é o id, então cada uma anima uma vez só. */}
-      {(view.explosions ?? []).map((explosion) => (
-        <ExplosionBurst key={`boom-${explosion.id}`} explosion={explosion} left={origin.x + explosion.x} top={origin.y + explosion.y} />
       ))}
       {children}
     </div>

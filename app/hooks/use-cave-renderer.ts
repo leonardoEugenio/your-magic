@@ -6,6 +6,8 @@ import type { Explored } from "@/app/lib/explored";
 import { loadSprites } from "@/app/lib/sprites";
 import { selfPosition, type SelfMotion } from "@/app/lib/self-prediction";
 import { advance, createMover, setTarget, type Mover } from "@/app/lib/smooth-motion";
+import { cellSize, measure, placeDom, type Layout } from "@/app/lib/cave-layout";
+import { createQualityWatch } from "@/app/lib/quality";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
 
 const CENTER_X = Math.floor(VIEW_WIDTH / 2);
@@ -53,7 +55,7 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
     }
     // Quem saiu da visão é esquecido; ao voltar, aparece direto no lugar.
     for (const name of others.current.keys()) if (!seen.has(name)) others.current.delete(name);
-    placeDom(frame.current, cameraLayer.current, camera.current, others.current);
+    placeDom(cellSize(frame.current), cameraLayer.current, camera.current, others.current);
     syncScene.current?.();
   });
 
@@ -99,17 +101,38 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
       };
       syncScene.current();
       destroy = () => {
+        stopWatching();
         syncScene.current = null;
         cancelAnimationFrame(frameId);
         app.destroy(true, { children: true, texture: true, textureSource: true });
       };
 
+      let layout: Layout | null = null;
+      const remeasure = () => {
+        layout = null;
+      };
+      const resized = new ResizeObserver(remeasure);
+      for (const element of [hostElement, frame.current, frame.current?.parentElement]) if (element) resized.observe(element);
+      window.addEventListener("resize", remeasure);
+      const stopWatching = () => {
+        resized.disconnect();
+        window.removeEventListener("resize", remeasure);
+      };
+
+      // PC no limite: canvas em resolução 1 (os pixels da arte continuam nítidos).
+      const watchQuality = createQualityWatch(() => {
+        app.canvas.style.imageRendering = "pixelated";
+        if (app.renderer.resolution > 1) app.renderer.resize(app.renderer.screen.width, app.renderer.screen.height, 1);
+        remeasure();
+        dirty = true;
+      });
       let last = performance.now();
       const tick = (now: number) => {
         frameId = requestAnimationFrame(tick);
         // O horário do quadro pode vir antes do último lido: nunca anda para trás.
         const elapsed = Math.max(0, now - last);
         last = Math.max(last, now);
+        watchQuality(elapsed);
         advance(camera.current, elapsed);
         // Movimento livre: a câmera segue a previsão do próprio boneco, que
         // fica no centro da janela.
@@ -124,19 +147,19 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
         const self = selfMotion?.ready ? selfPosition(selfMotion, now) : (view.selfAt ?? null);
         const animated = scene.update(now, { self, others: others.current, lookAngle: aim.current });
         const frameElement = frame.current;
-        const cell = cellSize(frameElement);
-        if (!frameElement || cell === 0) return;
+        if (!frameElement) return;
         // O canvas cobre a tela; a janela fica centralizada na área do jogo.
-        const hostBox = hostElement.getBoundingClientRect();
-        const frameBox = frameElement.getBoundingClientRect();
-        const left = frameBox.left - hostBox.left;
-        const top = frameBox.top - hostBox.top;
-        const where = [camera.current.x, camera.current.y, cell, left, top, hostBox.width, hostBox.height, ...[...others.current.values()].flatMap((m) => [m.x, m.y])].join();
+        // Medida só quando o tamanho muda: medir a cada quadro força o navegador
+        // a refazer o layout da página logo depois de cada view.
+        layout ??= measure(hostElement, frameElement);
+        const { cell, left, top, width, height } = layout;
+        if (cell === 0) return;
+        const where = [camera.current.x, camera.current.y, cell, left, top, width, height, ...[...others.current.values()].flatMap((m) => [m.x, m.y])].join();
         if (where === placed && !dirty && !animated) return;
         placed = where;
         dirty = false;
         scene.place(camera.current.x, camera.current.y, cell, left, top, app.renderer.resolution);
-        placeDom(frameElement, cameraLayer.current, camera.current, others.current);
+        placeDom(cell, cameraLayer.current, camera.current, others.current);
         app.render();
       };
       frameId = requestAnimationFrame(tick);
@@ -149,19 +172,4 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
     // O laço lê tudo por refs: a cena é criada uma vez por montagem.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
-}
-
-// Posição na tela da camada da câmera e de cada outro boneco.
-function placeDom(frame: HTMLElement | null, layer: HTMLElement | null, camera: Mover, others: Map<string, Mover>) {
-  const cell = cellSize(frame);
-  if (!layer || cell === 0) return;
-  layer.style.transform = `translate3d(${-camera.x * cell}px, ${-camera.y * cell}px, 0)`;
-  for (const element of layer.querySelectorAll<HTMLElement>("[data-sprite-of]")) {
-    const mover = others.get(element.dataset.spriteOf ?? "");
-    if (mover) element.style.transform = `translate3d(${mover.x * cell}px, ${mover.y * cell}px, 0)`;
-  }
-}
-
-function cellSize(frame: HTMLElement | null): number {
-  return frame ? frame.clientWidth / VIEW_WIDTH : 0;
 }

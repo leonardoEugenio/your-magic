@@ -10,6 +10,16 @@ const CENTER_Y = Math.floor(VIEW_HEIGHT / 2);
 
 type GridProps = { view: PlayerView; explored: Explored; breaking: readonly BreakingCell[] };
 
+// O que a grade mostra. Views que só trazem outros jogadores e tiros andando
+// deixam a grade como está (são até 30 por segundo, com 399 células cada).
+function gridKey({ view, breaking }: GridProps): string {
+  return [view.origin.x, view.origin.y, view.rows.join(""), JSON.stringify(view.cracks), JSON.stringify(view.charges), JSON.stringify(breaking)].join("|");
+}
+
+function sameGrid(before: GridProps, after: GridProps): boolean {
+  return before.explored === after.explored && before.view.sightRows === after.view.sightRows && gridKey(before) === gridKey(after);
+}
+
 // Grade da janela, sem desenho (o desenho é do PixiJS): o que cada célula é e o
 // quanto o jogador a vê — para leitores de tela e para os testes.
 export const CaveGrid = memo(function CaveGrid({ view, explored, breaking }: GridProps) {
@@ -53,4 +63,4 @@ export const CaveGrid = memo(function CaveGrid({ view, explored, breaking }: Gri
       )}
     </div>
   );
-});
+}, sameGrid);

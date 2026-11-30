@@ -14,7 +14,9 @@ async function main() {
   const handleNextUpgrade = app.getUpgradeHandler();
 
   const server = createServer((req, res) => handleRequest(req, res));
-  const wss = new WebSocketServer({ noServer: true });
+  // Mensagens comprimidas (permessage-deflate): views seguidas são quase iguais e,
+  // com o dicionário mantido entre elas, viram poucos bytes na rede (Hamachi, Wi-Fi).
+  const wss = new WebSocketServer({ noServer: true, perMessageDeflate: { threshold: 256 } });
   attachRoomSocket(wss);
 
   server.on("upgrade", (req, socket, head) => {

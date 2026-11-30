@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { currentPing, subscribePing } from "@/app/lib/net-stats";
+import { currentQuality, subscribeQuality } from "@/app/lib/quality";
 
 // Indicadores de desempenho no canto da tela: quadros por segundo do
 // navegador e ping até o servidor. Atualizam duas vezes por segundo.
@@ -34,6 +35,7 @@ function tone(good: boolean, ok: boolean): string {
 export function PerfStats() {
   const fps = useFps();
   const ping = useSyncExternalStore(subscribePing, currentPing, () => null);
+  const quality = useSyncExternalStore(subscribeQuality, currentQuality, () => "alta");
   return (
     <div
       data-perf-stats
@@ -46,6 +48,7 @@ export function PerfStats() {
       <span>
         Ping <strong className={ping === null ? "" : tone(ping < 80, ping < 150)}>{ping === null ? "–" : `${ping} ms`}</strong>
       </span>
+      {quality === "leve" && <span title="O computador estava no limite: o jogo passou a desenhar menos efeitos">Gráficos leves</span>}
     </div>
   );
 }

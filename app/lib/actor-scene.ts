@@ -45,7 +45,7 @@ function aimOf(actor: Actor, frame: ActorFrame): number {
 }
 
 // Morto: no lugar do boneco, uma lápide (sem arma, soco nem brilho).
-function showTomb(actor: Actor, frames: Frames, at: Point): boolean {
+function showTomb(actor: Actor, frames: Frames, at: Point, snap: (value: number) => number): boolean {
   const { box, body } = actor;
   const texture = frames(SHEETS.itens, "lapide");
   const changed = texture !== null && body.texture !== texture;
@@ -57,7 +57,7 @@ function showTomb(actor: Actor, frames: Frames, at: Point): boolean {
   actor.fist.visible = false;
   actor.flash.visible = false;
   actor.slash.visible = false;
-  box.position.set(Math.round((at.x + 0.5) * TILE_PX), Math.round((at.y + 0.8) * TILE_PX));
+  box.position.set(snap((at.x + 0.5) * TILE_PX), snap((at.y + 0.8) * TILE_PX));
   box.zIndex = actor.floor * 10_000 + box.position.y;
   actor.roofShadow.visible = false;
   return changed;
@@ -120,7 +120,9 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     },
 
     // A cada quadro: quadro do corpo, arma e posição. Devolve true se algo mudou na tela.
-    update(now: number, frame: ActorFrame): boolean {
+    // `pixel`: quanto do mundo (px da arte) vale um pixel da tela.
+    update(now: number, frame: ActorFrame, pixel = 1): boolean {
+      const snap = (value: number) => Math.round(value / pixel) * pixel;
       let changed = false;
       for (const actor of actors.values()) {
         const { sprite, box, body, weapon, fist, flash } = actor;
@@ -129,7 +131,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         if (!at) continue;
 
         if (sprite.dead) {
-          changed = showTomb(actor, frames, at) || changed;
+          changed = showTomb(actor, frames, at, snap) || changed;
           continue;
         }
         const art = weaponArt(sprite.weapon, sprite.weaponType);
@@ -152,8 +154,9 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         // Golpe de espada: o boneco avança um pouco na direção do golpe.
         const lunge = swinging && u !== null && !dashing ? swingLunge(u) : 0;
         const lungeRad = (aim * Math.PI) / 180;
-        const x = Math.round((at.x + 0.5) * TILE_PX + Math.cos(lungeRad) * lunge);
-        const y = Math.round((at.y + 0.8) * TILE_PX + Math.sin(lungeRad) * lunge);
+        // No pixel da TELA, não no da arte (~3 px na tela): anda liso como a câmera, sem tremer na diagonal.
+        const x = snap((at.x + 0.5) * TILE_PX + Math.cos(lungeRad) * lunge);
+        const y = snap((at.y + 0.8) * TILE_PX + Math.sin(lungeRad) * lunge);
         box.position.set(x, y - (actor.floor === 1 ? liftPxAt(pairs, at.x, at.y) : 0));
         box.zIndex = actor.floor * 10_000 + y;
         box.scale.set(actor.floor === 1 ? 1.12 : 1);

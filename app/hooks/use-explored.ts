@@ -10,7 +10,8 @@ export function useExplored(view: PlayerView): Explored {
 
   // Padrão "guardar a view anterior no estado" (como em use-cave-motion).
   if (state.view !== view) {
-    const explored = rememberView(state.explored, view);
+    // A visão do mapa (160 × 60 células) só é relida quando chega uma nova.
+    const explored = rememberView(state.explored, view, view.sightRows === state.view.sightRows);
     setState({ view, explored });
     return explored;
   }

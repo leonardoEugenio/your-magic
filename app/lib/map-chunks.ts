@@ -48,7 +48,9 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
     }
   }
 
-  function rememberStructures(view: PlayerView) {
+  // Guarda as construções desta view e devolve as células cujo desenho mudou.
+  function rememberStructures(view: PlayerView): [number, number][] {
+    const before = new Map(structures);
     view.rows.forEach((row, y) => {
       for (let x = 0; x < row.length; x++) if (row[x] !== " ") structures.delete(`${view.origin.x + x},${view.origin.y + y}`);
     });
@@ -56,6 +58,33 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
       const look = { type, team, damaged: health <= STRUCTURES[type].health / 2 };
       structures.set(`${view.origin.x + x},${view.origin.y + y}`, look);
     }
+    const looks = (look?: StructureLook) => (look ? `${look.type}${look.team}${look.damaged}` : "");
+    const changed: [number, number][] = [];
+    for (const key of new Set([...before.keys(), ...structures.keys()])) {
+      if (looks(before.get(key)) === looks(structures.get(key))) continue;
+      const [x, y] = key.split(",").map(Number);
+      changed.push([x, y - 1], [x, y], [x, y + 1]);
+    }
+    return changed;
+  }
+
+  // Células da visão do mapa que mudaram desde a última (e as de cima e de baixo,
+  // cujas bordas dependem delas). Visão igual: nenhuma. Antes, toda célula à vista
+  // era conferida a cada view (o mapa inteiro, com o "ver tudo" ligado).
+  let lastSight: string[] | undefined;
+  function changedSight(sightRows: string[] | undefined): [number, number][] {
+    const cells: [number, number][] = [];
+    if (sightRows === lastSight) return cells;
+    sightRows?.forEach((row, y) => {
+      const before = lastSight?.[y];
+      if (row === before) return;
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] === before?.[x] || (row[x] === " " && before === undefined)) continue;
+        cells.push([x, y - 1], [x, y], [x, y + 1]);
+      }
+    });
+    lastSight = sightRows;
+    return cells;
   }
 
   function surfaceFor(x: number, y: number) {
@@ -97,22 +126,16 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
     sync(view: PlayerView, explored: Explored, everything = false): Set<string> {
       const { known } = knowledge(view, explored);
       const cracked = new Map(view.cracks.map((crack) => [`${view.origin.x + crack.x},${view.origin.y + crack.y}`, crack.stage]));
-      rememberStructures(view);
+      const cells: [number, number][] = rememberStructures(view);
       rememberMats(view);
-      const cells: [number, number][] = [];
       const height = view.rows.length;
       const width = view.rows[0]?.length ?? 0;
       for (let y = -1; y <= height; y++) {
         for (let x = 0; x < width; x++) cells.push([view.origin.x + x, view.origin.y + y]);
       }
-      view.sightRows?.forEach((row, y) => {
-        for (let x = 0; x < row.length; x++) {
-          if (row[x] === " ") continue;
-          cells.push([x, y - 1], [x, y], [x, y + 1]);
-        }
-      });
-      // Cheat "ver tudo": pinta o mapa inteiro; ao desligar, repinta de novo só o que o jogador conhece.
-      if (view.reveal || wasReveal) {
+      for (const cell of changedSight(view.sightRows)) cells.push(cell);
+      // Cheat "ver tudo": ao ligar, pinta o mapa inteiro; ao desligar, repinta de novo só o que o jogador conhece.
+      if ((view.reveal === true) !== wasReveal) {
         for (let y = 0; y < MAP_HEIGHT; y++) for (let x = 0; x < MAP_WIDTH; x++) cells.push([x, y]);
       }
       wasReveal = view.reveal === true;

@@ -1,5 +1,6 @@
 import { type ActorFrame, createActors } from "@/app/lib/actor-scene";
 import type { Explored } from "@/app/lib/explored";
+import { createExplosions } from "@/app/lib/explosion-scene";
 import { createFlags } from "@/app/lib/flag-scene";
 import { createLamps } from "@/app/lib/lamp-scene";
 import { createMiner } from "@/app/lib/miner-scene";
@@ -49,6 +50,10 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   flagLayer.addChild(towerMemory);
   const towers = createTowers(PIXI, actorLayer, towerMemory, frames);
   const actors = createActors(PIXI, actorLayer, frames);
+  // Explosões de C4 por cima dos bonecos e da sombra.
+  const effectLayer = new PIXI.Container();
+  overlay.addChild(effectLayer);
+  const explosions = createExplosions(PIXI, effectLayer);
 
   const sources = new Map<string, InstanceType<Pixi["CanvasSource"]>>();
   const chunks = createMapChunks((cx, cy) => {
@@ -91,13 +96,28 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   }
 
   let painted: SceneInput | null = null;
+  let paintedGround = "";
+  // Quanto do mundo (px da arte) vale um pixel da tela: os bonecos são arredondados nele.
+  let pixel = 1;
+
+  // O chão e a sombra só mudam com isto (ou com a visão do mapa e a memória novas).
+  // Views que só trazem outros jogadores e tiros andando não repintam nada.
+  function groundChanged(input: SceneInput): boolean {
+    const { view } = input;
+    const ground = [view.origin.x, view.origin.y, view.rows.join(""), JSON.stringify(view.cracks), JSON.stringify(view.structures), JSON.stringify(view.lit), view.reveal, view.miner !== undefined].join("|");
+    const changed = painted === null || ground !== paintedGround || view.sightRows !== painted.view.sightRows || input.explored !== painted.explored;
+    paintedGround = ground;
+    return changed;
+  }
 
   return {
     // Repinta o que mudou desde a última vez (view nova ou sombra liga/desliga).
     sync(input: SceneInput) {
       if (painted && input.view === painted.view && input.shadow === painted.shadow) return;
+      let ground = false;
       if (input.view !== painted?.view) {
-        for (const key of chunks.sync(input.view, input.explored, painted === null)) sources.get(key)?.update();
+        ground = groundChanged(input);
+        if (ground) for (const key of chunks.sync(input.view, input.explored, painted === null)) sources.get(key)?.update();
         const { known, visibility } = knowledge(input.view, input.explored);
         flags.sync(input.view, known);
         miner.sync(input.view.miner, performance.now());
@@ -105,9 +125,10 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
         roofs.sync(input.view);
         towers.sync(input.view);
         actors.sync(input.view, performance.now());
+        explosions.sync(input.view, performance.now());
       }
       shade.visible = input.shadow;
-      if (input.shadow) paintLight(input);
+      if (input.shadow && (ground || input.shadow !== painted?.shadow)) paintLight(input);
       painted = input;
     },
     // A cada quadro: animações (bandeira, bonecos). Devolve true se algo mudou na tela.
@@ -115,12 +136,14 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
       const flagMoved = flags.update(now);
       const minerMoved = miner.update(now);
       const lampsMoved = lamps.update(now);
-      return actors.update(now, frame) || flagMoved || minerMoved || lampsMoved;
+      const exploding = explosions.update(now);
+      return actors.update(now, frame, pixel) || flagMoved || minerMoved || lampsMoved || exploding;
     },
     // Câmera: `cell` px por célula; o canto da janela em (frameLeft, frameTop).
     place(cameraX: number, cameraY: number, cell: number, frameLeft: number, frameTop: number, resolution: number) {
       const snap = (value: number) => Math.round(value * resolution) / resolution;
       world.scale.set(cell / TILE_PX);
+      pixel = TILE_PX / (cell * resolution);
       world.position.set(snap(frameLeft - cameraX * cell), snap(frameTop - cameraY * cell));
     },
   };
