@@ -41,12 +41,13 @@ export function blocksBody(cave: Cave, x: number, y: number, team: Team): boolea
   return !isOpenGround(cellAt(cave.map, x, y));
 }
 
-// Um golpe de `attacker` nesta célula machuca a construção (só inimigo).
+// Um golpe de `attacker` nesta célula machuca a construção (só inimigo; quina
+// e escada da casa nunca, be33).
 // Devolve true se havia construção ali (mesmo sendo do próprio time).
 export function hitStructure(cave: Cave, attacker: CavePlayer | undefined, x: number, y: number, damage: number): boolean {
   const structure = structureAt(cave, x, y);
   if (!structure) return false;
-  if (!attacker || attacker.team === structure.team) return true;
+  if (!attacker || attacker.team === structure.team || structure.indestructible) return true;
   structure.health -= cheatOn(attacker, "instantBreak") ? Infinity : damage;
   if (structure.health <= 0) {
     cave.structures.delete(indexOf(cave, x, y));
@@ -73,7 +74,7 @@ export function build(cave: Cave, playerId: string, type: BuildableType, x: numb
   return "built";
 }
 
-export type DismantleResult = "dismantled" | "not-yours" | "too-far" | "empty" | "unknown-player";
+export type DismantleResult = "dismantled" | "not-yours" | "indestructible" | "too-far" | "empty" | "unknown-player";
 
 // Desmonta uma construção do próprio time e devolve metade do custo.
 export function dismantle(cave: Cave, playerId: string, x: number, y: number): DismantleResult {
@@ -82,6 +83,7 @@ export function dismantle(cave: Cave, playerId: string, x: number, y: number): D
   const structure = structureAt(cave, x, y);
   if (!structure) return "empty";
   if (structure.team !== player.team) return "not-yours";
+  if (structure.indestructible) return "indestructible";
   if (Math.hypot(x - player.exact.x, y - player.exact.y) > BUILD_REACH) return "too-far";
   cave.structures.delete(indexOf(cave, x, y));
   player.points += Math.floor(STRUCTURES[structure.type].cost / 2);

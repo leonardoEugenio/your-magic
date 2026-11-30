@@ -47,7 +47,8 @@ export function inBuildArea(flag: { x: number; y: number }, x: number, y: number
 // Até onde o jogador alcança para construir ou desmontar, do centro dele.
 export const BUILD_REACH = 4;
 
-export type Structure = { type: StructureType; team: Team; health: number; ownerId: string };
+// `indestructible` (be33): as quinas e a escada da casa não levam dano nem se desmontam.
+export type Structure = { type: StructureType; team: Team; health: number; ownerId: string; indestructible?: boolean };
 
 // Quem do time `team` atravessa uma peça do time `owner`.
 export function passes(type: StructureType, owner: Team, team: Team): boolean {

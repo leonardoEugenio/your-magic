@@ -1,0 +1,32 @@
+{
+  "feature": "be33-quinas-escada-indestrutiveis",
+  "timestamp": "2026-11-30T00:48:54.205Z",
+  "gitRev": "9427ac6",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 603,
+  "results": {
+    "AC-331": {
+      "status": "pass",
+      "testName": "be33 — quinas e escada indestrutíveis @spec:AC-331 as quinas da casa não quebram @spec:AC-331 as quinas da casa não quebram",
+      "method": "jest-json"
+    },
+    "AC-332": {
+      "status": "pass",
+      "testName": "be33 — quinas e escada indestrutíveis @spec:AC-332 a escada da casa não quebra @spec:AC-332 a escada da casa não quebra",
+      "method": "jest-json"
+    },
+    "AC-333": {
+      "status": "pass",
+      "testName": "be33 — quinas e escada indestrutíveis @spec:AC-333 o resto da parede da casa continua quebrando @spec:AC-333 o resto da parede da casa continua quebrando",
+      "method": "jest-json"
+    },
+    "AC-334": {
+      "status": "pass",
+      "testName": "be33 — quinas e escada indestrutíveis @spec:AC-334 o próprio time não desmonta quinas nem escada @spec:AC-334 o próprio time não desmonta quinas nem escada",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
