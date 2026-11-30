@@ -23,6 +23,21 @@ export function ArrowIcon({ className }: IconProps) {
   );
 }
 
+// "X" de fechar, em pixel art (cada quadrado é um pixel do viewBox 9 × 9).
+export function CloseIcon({ className }: IconProps) {
+  const diagonal = [0, 1, 2, 3, 4, 5, 6, 7, 8];
+  return (
+    <svg viewBox="0 0 9 9" aria-hidden="true" className={className} style={PIXEL}>
+      {diagonal.map((i) => (
+        <g key={i} fill="#ede9fe">
+          <rect x={i} y={i} width={1} height={1} />
+          <rect x={8 - i} y={i} width={1} height={1} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 // Sinal de "+" (usado pela barra de armas para o espaço vazio).
 export function PlusIcon({ className }: IconProps) {
   return (

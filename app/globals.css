@@ -294,3 +294,12 @@ body {
   animation-timing-function: linear;
   animation-fill-mode: forwards;
 }
+
+/* Barra de rolagem da loja: só uma barrinha roxa e fina que sobe e desce, sem trilho nem setas. */
+.pixel-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.pixel-scroll::-webkit-scrollbar-track { background: transparent; }
+.pixel-scroll::-webkit-scrollbar-thumb { background: #a855f7; border: 1px solid #1c1326; }
+.pixel-scroll::-webkit-scrollbar-button { display: none; height: 0; width: 0; }
+@supports not selector(::-webkit-scrollbar) {
+  .pixel-scroll { scrollbar-width: thin; scrollbar-color: #a855f7 transparent; }
+}

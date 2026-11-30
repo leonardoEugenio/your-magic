@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SHOP_ITEMS } from "@/app/game/shop";
+import { flyToSlot } from "@/app/lib/fly-to-slot";
 import { itemsOfTab, type ShopTab } from "@/app/lib/shop-tabs";
 import type { ShopItem, ShopItemId } from "@/app/types/shop";
 import { ShopDetails } from "./shop-details";
@@ -16,6 +17,8 @@ type WeaponShopProps = {
   industrial?: number;
   // Barra sem espaço livre: nada pode ser comprado.
   slotsFull: boolean;
+  // Primeiro espaço livre da barra (-1 se cheia): para onde o item comprado voa.
+  nextSlot?: number;
   onBuy: (item: ShopItemId) => void;
   onClose: () => void;
 };
@@ -32,7 +35,7 @@ function blockedReason(item: ShopItem, points: number, industrial: number, slots
 // Loja (be14): armas e equipamentos prontos, pagos com pontos de matéria. O visual
 // imita o mapa: moldura de parede e fundo de chão da caverna. Quem decide a compra
 // é o servidor; aqui o botão só evita pedidos inúteis.
-export function WeaponShop({ points, industrial = 0, slotsFull, onBuy, onClose }: WeaponShopProps) {
+export function WeaponShop({ points, industrial = 0, slotsFull, nextSlot = -1, onBuy, onClose }: WeaponShopProps) {
   const [tab, setTab] = useState<ShopTab>("todos");
   const [selectedId, setSelectedId] = useState<ShopItemId | null>(null);
 
@@ -48,6 +51,13 @@ export function WeaponShop({ points, industrial = 0, slotsFull, onBuy, onClose }
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
+  // Compra liberada pelo botão: o ícone voa para a barra enquanto o servidor confirma.
+  function handleBuy(id: ShopItemId) {
+    const icon = document.querySelector<HTMLElement>("[data-shop-icon] [data-item-icon]");
+    if (icon && nextSlot >= 0) flyToSlot(icon, nextSlot + 1);
+    onBuy(id);
+  }
+
   const items = itemsOfTab(SHOP_ITEMS, tab);
   const selected = items.find((item) => item.id === selectedId) ?? null;
 
@@ -56,9 +66,9 @@ export function WeaponShop({ points, industrial = 0, slotsFull, onBuy, onClose }
       <ShopFrame>
         <ShopHeader points={points} industrial={industrial} onClose={onClose} />
         <ShopTabsBar tab={tab} onPick={setTab} />
-        <div className="grid min-h-[26rem] gap-3 md:grid-cols-[1fr_18rem]">
+        <div className="grid gap-3 md:h-[30rem] md:grid-cols-[1fr_18rem]">
           <ShopGrid items={items} selectedId={selected?.id ?? null} onPick={setSelectedId} />
-          <ShopDetails item={selected} reason={selected ? blockedReason(selected, points, industrial, slotsFull) : null} onBuy={onBuy} />
+          <ShopDetails item={selected} reason={selected ? blockedReason(selected, points, industrial, slotsFull) : null} onBuy={handleBuy} />
         </div>
       </ShopFrame>
     </div>

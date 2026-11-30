@@ -5,7 +5,7 @@ type Props = { tab: ShopTab; onPick: (tab: ShopTab) => void };
 // Abas da loja: "Todos" e uma por categoria.
 export function ShopTabsBar({ tab, onPick }: Props) {
   return (
-    <nav role="tablist" aria-label="Categorias" className="flex gap-1 overflow-x-auto">
+    <nav role="tablist" aria-label="Categorias" className="pixel-scroll flex gap-1 overflow-x-auto">
       {SHOP_TABS.map(({ id, label }) => (
         <button
           key={id}

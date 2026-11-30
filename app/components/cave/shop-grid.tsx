@@ -7,7 +7,7 @@ type Props = { items: ShopItem[]; selectedId: ShopItemId | null; onPick: (id: Sh
 // Grade de itens da aba: um quadrado por item, com o ícone, o nome e o preço.
 export function ShopGrid({ items, selectedId, onPick }: Props) {
   return (
-    <ul className="grid min-h-48 grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] content-start gap-2 bg-cave-void/70 p-3">
+    <ul className="grid min-h-48 grid-cols-[repeat(auto-fill,minmax(6rem,1fr))] pixel-scroll content-start gap-2 overflow-y-auto bg-cave-void/70 p-3">
       {items.map((item) => (
         <li key={item.id}>
           <ShopSlot item={item} selected={selectedId === item.id} onPick={onPick} />

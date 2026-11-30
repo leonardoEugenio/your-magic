@@ -167,7 +167,7 @@ export default function Home() {
       )}
 
       {shopOpen && (
-        <WeaponShop points={view.points} industrial={view.industrial ?? 0} slotsFull={view.slots.every((slot) => slot !== null)} onBuy={buyItem} onClose={() => setShopOpen(false)} />
+        <WeaponShop points={view.points} industrial={view.industrial ?? 0} slotsFull={view.slots.every((slot) => slot !== null)} nextSlot={view.slots.findIndex((slot) => slot === null)} onBuy={buyItem} onClose={() => setShopOpen(false)} />
       )}
 
       {teamsOpen && (

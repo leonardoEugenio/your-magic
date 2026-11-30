@@ -1,4 +1,4 @@
-import { MatterIcon } from "./hud-icons";
+import { CloseIcon, MatterIcon } from "./hud-icons";
 
 type Props = { points: number; industrial: number; onClose: () => void };
 
@@ -17,10 +17,11 @@ export function ShopHeader({ points, industrial, onClose }: Props) {
       <button
         type="button"
         aria-label="Fechar a loja"
+        title="Fechar (Esc)"
         onClick={onClose}
-        className="ml-auto border-2 border-cave-stone bg-cave-panel px-3 py-1 font-bold text-white hover:brightness-125 active:translate-y-px"
+        className="ml-auto grid h-10 w-10 place-items-center border-4 border-cave-stone bg-cave-panel shadow-[inset_0_-3px_0_rgba(0,0,0,0.4)] hover:border-red-400 hover:bg-red-900/70 active:translate-y-0.5"
       >
-        Fechar
+        <CloseIcon className="h-4 w-4" />
       </button>
     </header>
   );

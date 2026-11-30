@@ -1,8 +1,22 @@
 import { CATEGORY_LABEL } from "@/app/lib/shop-tabs";
 import { shopStats } from "@/app/lib/shop-stats";
 import type { ShopItem, ShopItemId } from "@/app/types/shop";
+import type { Weapon } from "@/app/types/weapon";
 import { MatterIcon } from "./hud-icons";
 import { WeaponIcon } from "./item-icon";
+
+function StatList({ weapon }: { weapon: Weapon }) {
+  return (
+    <dl className="flex flex-col gap-1 border-t-2 border-cave-stone-dark pt-2 text-sm">
+      {shopStats(weapon).map(({ label, value }) => (
+        <div key={label} className="flex justify-between gap-2">
+          <dt className="text-violet-300">{label}</dt>
+          <dd className="font-bold text-white">{value}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 type Props = { item: ShopItem | null; reason: string | null; onBuy: (item: ShopItemId) => void };
 
@@ -10,16 +24,16 @@ type Props = { item: ShopItem | null; reason: string | null; onBuy: (item: ShopI
 export function ShopDetails({ item, reason, onBuy }: Props) {
   if (!item) {
     return (
-      <aside data-shop-details="empty" className="flex items-center justify-center border-4 border-cave-stone-dark bg-cave-void/80 p-6 text-center text-sm text-violet-300">
+      <aside data-shop-details="empty" className="flex min-h-[26rem] items-center md:min-h-0 justify-center border-4 border-cave-stone-dark bg-cave-void/80 p-6 text-center text-sm text-violet-300">
         Escolha um item para ver as informações dele.
       </aside>
     );
   }
   const { weapon } = item;
   return (
-    <aside data-shop-details={item.id} className="flex flex-col gap-3 border-4 border-cave-stone bg-cave-void/85 p-4 shadow-[inset_0_0_0_2px_#1c1326]">
+    <aside data-shop-details={item.id} className="flex min-h-[26rem] flex-col gap-3 overflow-hidden border-4 border-cave-stone bg-cave-void/85 p-4 shadow-[inset_0_0_0_2px_#1c1326] md:min-h-0">
       <div className="flex items-center gap-3">
-        <span className="grid h-16 w-16 shrink-0 place-items-center border-2 border-cave-stone-dark bg-cave-ink">
+        <span data-shop-icon className="grid h-16 w-16 shrink-0 place-items-center border-2 border-cave-stone-dark bg-cave-ink">
           <WeaponIcon name={weapon.name} type={weapon.weapon_type} className="h-12 w-12" />
         </span>
         <div>
@@ -27,16 +41,11 @@ export function ShopDetails({ item, reason, onBuy }: Props) {
           <p className="text-xs uppercase tracking-widest text-violet-300">{CATEGORY_LABEL[item.category]}</p>
         </div>
       </div>
-      <p className="text-sm leading-snug text-violet-200">{weapon.description}</p>
-      <dl className="flex flex-col gap-1 border-t-2 border-cave-stone-dark pt-2 text-sm">
-        {shopStats(weapon).map(({ label, value }) => (
-          <div key={label} className="flex justify-between gap-2">
-            <dt className="text-violet-300">{label}</dt>
-            <dd className="font-bold text-white">{value}</dd>
-          </div>
-        ))}
-      </dl>
-      <p className="mt-auto flex flex-wrap items-center gap-1 border-t-2 border-cave-stone-dark pt-2 text-sm">
+      <div className="flex pixel-scroll min-h-0 flex-1 flex-col gap-3 overflow-y-auto pr-1">
+        <p className="text-sm leading-snug text-violet-200">{weapon.description}</p>
+        <StatList weapon={weapon} />
+      </div>
+      <p className="flex shrink-0 flex-wrap items-center gap-1 border-t-2 border-cave-stone-dark pt-2 text-sm">
         <MatterIcon className="h-4 w-4" />
         <strong className="text-cave-gold">{weapon.price}</strong> de matéria
         {weapon.industrialPrice ? (
@@ -54,7 +63,7 @@ export function ShopDetails({ item, reason, onBuy }: Props) {
           event.currentTarget.blur();
           onBuy(item.id);
         }}
-        className="border-4 border-amber-300 bg-amber-600 px-3 py-2 text-base font-extrabold uppercase tracking-wide text-white shadow-[inset_0_-4px_0_rgba(0,0,0,0.35)] hover:brightness-110 active:translate-y-0.5 disabled:cursor-not-allowed disabled:border-cave-stone-dark disabled:bg-cave-stone-dark disabled:text-violet-300 disabled:hover:brightness-100"
+        className="h-12 shrink-0 border-4 border-amber-300 bg-amber-600 px-3 text-base font-extrabold uppercase tracking-wide text-white shadow-[inset_0_-4px_0_rgba(0,0,0,0.35)] hover:brightness-110 active:translate-y-0.5 disabled:cursor-not-allowed disabled:border-cave-stone-dark disabled:bg-cave-stone-dark disabled:text-violet-300 disabled:hover:brightness-100"
       >
         {reason ?? "Comprar"}
       </button>
