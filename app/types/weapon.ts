@@ -58,6 +58,8 @@ export type Weapon = WeaponSpec & {
   dashPierce?: number;
   dashHitsPerEnemy?: number;
   dashEffect?: "raio";
+  // Espera (ms) entre um dash e o próximo; o golpe normal não depende dela.
+  dashCooldown?: number;
   // Preço em material industrial (a bateria) e "é a bateria": Espaço perto da
   // mineradora a encaixa, e ela some do inventário.
   industrialPrice?: number;

@@ -16,6 +16,7 @@ export function weaponWait(player: CavePlayer, now: number): WeaponWait | null {
   };
 
   add(player.lastPunchAt + slot.weapon.cooldown, slot.weapon.cooldown);
+  if (slot.weapon.dashCooldown && player.lastDashAt !== undefined) add(player.lastDashAt + slot.weapon.dashCooldown, slot.weapon.dashCooldown);
   const reloadMs = slot.weapon.reloadMs ?? 0;
   add(player.reloadReadyAt, reloadMs);
   if (slot.reloadAt !== undefined) add(slot.reloadAt, reloadMs);

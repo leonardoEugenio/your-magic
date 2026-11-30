@@ -1,5 +1,5 @@
 import { directionForAngle } from "@/app/game/grid";
-import { bodyFrame, DASH_MS, FORGE_MS, fistReach, HAND, MUZZLE_MS, PUNCH_MS, weaponPose } from "@/app/lib/actor-pose";
+import { bodyFrame, DASH_MS, FORGE_MS, fistReach, HAND, MUZZLE_MS, PUNCH_MS, slashAlpha, SWING_MS, swingLunge, weaponPose } from "@/app/lib/actor-pose";
 import { lookDirection } from "@/app/lib/look-direction";
 import { TILE_PX } from "@/app/lib/map-chunks";
 import type { Frames } from "@/app/lib/pixi-textures";
@@ -28,6 +28,7 @@ type Actor = {
   weapon: InstanceType<Pixi["Sprite"]>;
   fist: InstanceType<Pixi["Graphics"]>;
   flash: InstanceType<Pixi["Graphics"]>;
+  slash: InstanceType<Pixi["Graphics"]>;
   roofShadow: InstanceType<Pixi["Graphics"]>;
   seen: { steps: number; punches: number; dashes: number; forges: number };
   at: { step: number; punch: number; dash: number; forge: number };
@@ -54,6 +55,7 @@ function showTomb(actor: Actor, frames: Frames, at: Point): boolean {
   actor.weapon.visible = false;
   actor.fist.visible = false;
   actor.flash.visible = false;
+  actor.slash.visible = false;
   box.position.set(Math.round((at.x + 0.5) * TILE_PX), Math.round((at.y + 0.8) * TILE_PX));
   box.zIndex = actor.floor * 10_000 + box.position.y;
   actor.roofShadow.visible = false;
@@ -73,12 +75,18 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     const weapon = new PIXI.Sprite();
     const fist = new PIXI.Graphics().circle(0, 0, 2.4).fill(0xf2ac7c).stroke({ width: 0.8, color: 0x2a1820 });
     const flash = new PIXI.Graphics().circle(0, 0, 3).fill({ color: 0xffc43a, alpha: 0.7 }).circle(0, 0, 1.5).fill(0xfff6c0);
-    box.addChild(roofShadow, body, weapon, fist, flash);
+    // Rastro do golpe de espada: um arco claro à frente da mão, girado para a mira.
+    const slash = new PIXI.Graphics()
+      .arc(0, 0, 13, -1.15, 1.15).stroke({ width: 4, color: 0x9fd8ff, alpha: 0.55 })
+      .arc(0, 0, 13, -1.0, 1.0).stroke({ width: 2, color: 0xffffff, alpha: 0.95 });
+    slash.visible = false;
+    slash.zIndex = 3;
+    box.addChild(roofShadow, body, weapon, fist, flash, slash);
     layer.addChild(box);
     const now = performance.now();
     const { steps, punches, dashes, forges } = sprite;
     return {
-      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, flash, roofShadow, animating: false,
+      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, flash, slash, roofShadow, animating: false,
       seen: { steps, punches, dashes, forges },
       at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS },
     };
@@ -120,8 +128,11 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           changed = showTomb(actor, frames, at) || changed;
           continue;
         }
-        const punching = now - actor.at.punch < PUNCH_MS;
-        const u = punching ? (now - actor.at.punch) / PUNCH_MS : null;
+        const art = weaponArt(sprite.weapon, sprite.weaponType);
+        const swinging = art?.motion === "swing";
+        const punchMs = swinging ? SWING_MS : PUNCH_MS;
+        const punching = now - actor.at.punch < punchMs;
+        const u = punching ? (now - actor.at.punch) / punchMs : null;
         const dashing = now - actor.at.dash < DASH_MS;
         const forging = now - actor.at.forge < FORGE_MS;
         // Durante o golpe o boneco olha para o bloco atingido; depois, para a mira.
@@ -134,8 +145,11 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           body.texture = texture;
           changed = true;
         }
-        const x = Math.round((at.x + 0.5) * TILE_PX);
-        const y = Math.round((at.y + 0.8) * TILE_PX);
+        // Golpe de espada: o boneco avança um pouco na direção do golpe.
+        const lunge = swinging && u !== null && !dashing ? swingLunge(u) : 0;
+        const lungeRad = (aim * Math.PI) / 180;
+        const x = Math.round((at.x + 0.5) * TILE_PX + Math.cos(lungeRad) * lunge);
+        const y = Math.round((at.y + 0.8) * TILE_PX + Math.sin(lungeRad) * lunge);
         box.position.set(x, y);
         box.zIndex = actor.floor * 10_000 + y;
         box.scale.set(actor.floor === 1 ? 1.12 : 1);
@@ -145,10 +159,16 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         body.scale.x = dashing ? 1.15 : 1;
 
         const hand = HAND[look];
-        const art = weaponArt(sprite.weapon, sprite.weaponType);
         weapon.visible = art !== null;
         fist.visible = art === null && u !== null;
         flash.visible = false;
+        const trail = art?.frame === "espada" && u !== null && !dashing ? slashAlpha(u) : 0;
+        actor.slash.visible = trail > 0;
+        if (trail > 0) {
+          actor.slash.position.set(hand.x, hand.y);
+          actor.slash.rotation = (aim * Math.PI) / 180;
+          actor.slash.alpha = trail;
+        }
         if (art) {
           const itemTexture = frames(SHEETS.itens, art.frame);
           if (itemTexture) weapon.texture = itemTexture;

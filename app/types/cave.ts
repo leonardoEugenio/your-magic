@@ -124,6 +124,8 @@ export type CavePlayer = {
   // Último pedido de passo processado: o navegador corrige a previsão a partir dele.
   inputSeq: number;
   lastPunchAt: number;
+  // Quando deu o último dash (ele tem espera própria, a `dashCooldown` da arma).
+  lastDashAt?: number;
   // Cheats de teste ligados (só em desenvolvimento): app/game/cheats.ts.
   cheats?: Partial<Record<CheatId, boolean>>;
   // Vida atual (0 a MAX_HEALTH; pode ter casas decimais, ex.: 66,6).

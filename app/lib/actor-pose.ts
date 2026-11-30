@@ -7,6 +7,8 @@ import type { Direction } from "@/app/types/cave";
 // Quanto cada pose dura depois do último passo, golpe, dash ou arma pronta.
 export const WALK_MS = 250;
 export const PUNCH_MS = 200;
+// O golpe de espada e picareta é mais longo: levanta, desce com força e volta.
+export const SWING_MS = 300;
 export const DASH_MS = 220;
 export const FORGE_MS = 600;
 export const MUZZLE_MS = 90;
@@ -34,6 +36,37 @@ export type WeaponPose = { rotation: number; dx: number; dy: number; scale: numb
 const radians = (degrees: number) => (degrees * Math.PI) / 180;
 const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
 
+// Golpe em arco em três tempos: levanta a arma para trás (preparo), desce rápido
+// e com força até o fim do arco (impacto) e volta ao repouso. `angle` é o desvio
+// da mira em graus; `push` avança a arma na direção da mira, em pixels.
+const WINDUP_END = 0.28;
+const IMPACT_END = 0.55;
+const easeOut = (t: number) => 1 - (1 - t) ** 2;
+
+export function swingPhase(u: number): { angle: number; push: number } {
+  if (u < WINDUP_END) {
+    const t = u / WINDUP_END;
+    return { angle: lerp(0, -105, easeOut(t)), push: -2 * t };
+  }
+  if (u < IMPACT_END) {
+    const t = (u - WINDUP_END) / (IMPACT_END - WINDUP_END);
+    return { angle: lerp(-105, 60, t * t), push: lerp(-2, 5, t) };
+  }
+  const t = (u - IMPACT_END) / (1 - IMPACT_END);
+  return { angle: lerp(60, 0, easeOut(t)), push: lerp(5, 0, t) };
+}
+
+// Quanto o boneco avança com o golpe (pixels), forte no impacto.
+export function swingLunge(u: number): number {
+  return 3.5 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - WINDUP_END) / (1 - WINDUP_END))));
+}
+
+// Quanto do rastro do golpe aparece (0 a 1): nasce no impacto e some até o fim.
+export function slashAlpha(u: number): number {
+  if (u < WINDUP_END + 0.05) return 0;
+  return u < IMPACT_END ? 1 : Math.max(0, 1 - (u - IMPACT_END) / (1 - IMPACT_END));
+}
+
 // Arma apontando para a mira. `u` (0 a 1) é o andamento do golpe; sem golpe, `null`.
 // Espada e picareta varrem um arco; pistola e arco recuam; a bomba pula.
 export function weaponPose(art: WeaponArt, aimDegrees: number, u: number | null): WeaponPose {
@@ -43,8 +76,10 @@ export function weaponPose(art: WeaponArt, aimDegrees: number, u: number | null)
   let scale = 1;
   if (u !== null) {
     if (art.motion === "swing") {
-      rotation += radians(lerp(-70, 40, 1 - (1 - u) ** 2));
-      push = 3 * Math.sin(Math.PI * u);
+      const swing = swingPhase(u);
+      rotation += radians(swing.angle);
+      push = swing.push;
+      scale = 1 + 0.3 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - WINDUP_END) / 0.4)));
     } else if (art.motion === "recoil") {
       push = -3 * (1 - u);
     } else {

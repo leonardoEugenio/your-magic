@@ -14,6 +14,11 @@ import type { Weapon } from "@/app/types/weapon";
 // No ar ou em jogador o soco segue com os 100 ms dele, base do preço das armas.
 export const PUNCH_BLOCK_COOLDOWN_MS = 300;
 
+// O dash (golpe especial da Espada) ainda está na espera própria dele?
+export function dashResting(player: CavePlayer, weapon: Weapon, now: number): boolean {
+  return now - (player.lastDashAt ?? -Infinity) < (weapon.dashCooldown ?? 0);
+}
+
 export const isPunch = (weapon: Weapon) => weapon.name === STARTING_PUNCH.name;
 
 // Ainda dentro da espera do soco em bloco?
@@ -107,6 +112,7 @@ function digStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number
 // Dash (Espada): começa o dash com duração (app/game/dash.ts, be22); o golpe
 // acontece ao longo do caminho, nos próximos ticks.
 function dashStrike(cave: Cave, player: CavePlayer, weapon: Weapon, angle: number, now: number): StrikeResult {
+  player.lastDashAt = now;
   startDash(cave, player, weapon, angle, now);
   return "swung";
 }

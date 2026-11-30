@@ -23,7 +23,7 @@ export type SelfMotion = {
 };
 
 // Saltos maiores que isso (reapareceu, trocou de time) vão direto. O dash da
-// Espada (be22) anda 5 células em 180 ms: com uma view a cada 50 ms, são uns
+// Espada anda 3 células em 108 ms: com uma view a cada 50 ms, são uns
 // 1,4 células por view (≈ 1,6 na diagonal, com 4 passos de √2): fica abaixo disso e desliza.
 const SNAP_CELLS = 3;
 

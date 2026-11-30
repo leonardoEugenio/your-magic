@@ -13,7 +13,7 @@ import { cheatOn } from "@/app/game/cheats";
 import { placeBattery } from "@/app/game/miner";
 import { blocksBody } from "@/app/game/structures";
 import { blocksOnRoof, buildHouses, roofStrike, takeStairs } from "@/app/game/house";
-import { isPunch, punchBlockResting, strike } from "@/app/game/melee";
+import { dashResting, isPunch, punchBlockResting, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
 import { fire } from "@/app/game/projectile";
 import { findSpawn } from "@/app/game/spawn";
@@ -153,6 +153,7 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
   const rushed = cheatOn(player, "noCooldown");
   if (!rushed && (now - player.lastPunchAt < slot.weapon.cooldown || now < player.reloadReadyAt)) return "too-soon";
   if (!rushed && punchBlockResting(player, slot.weapon, now)) return "too-soon";
+  if (!rushed && special && slot.weapon.dash && dashResting(player, slot.weapon, now)) return "too-soon";
   player.aimAngle = angle ?? angleForDirection(player.facing);
   player.facing = directionForAngle(player.aimAngle);
   player.lookAngle = player.aimAngle;

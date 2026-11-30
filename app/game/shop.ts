@@ -26,7 +26,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("espada", "arma", {
     name: "Espada",
-    description: "Clique esquerdo: golpe de 10 de vida em quem estiver colado. Clique direito: dash de 5 células que tira 10 de vida de quem estiver numa faixa de 3 pelo caminho todo, empurra 1 célula e atravessa até 3 inimigos.",
+    description: "Clique esquerdo: golpe de 10 de vida em quem estiver colado. Clique direito: dash de 3 células (espera de 3 s) que tira 10 de vida de quem estiver numa faixa de 3 pelo caminho todo, empurra 1 célula e atravessa até 3 inimigos.",
     price: 8,
     damage: 1,
     structureDamage: 2,
@@ -36,9 +36,10 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     cooldown: 400,
     playerDamage: 10,
     // be22: dash com duração que fere o caminho todo.
-    // be22: 5 células nos mesmos 180 ms (na diagonal, a mesma distância: 4 passos).
-    dash: 5,
-    dashMs: 180,
+    // 3 células na mesma velocidade de antes (5 em 180 ms): 108 ms; espera de 3 s entre dashes.
+    dash: 3,
+    dashMs: 108,
+    dashCooldown: 3000,
     dashWidth: 3,
     dashKnockback: 1,
     dashPierce: 3,
