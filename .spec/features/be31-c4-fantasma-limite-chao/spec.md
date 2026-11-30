@@ -56,6 +56,23 @@ que o mapa não fique lotado de C4 e o servidor não pese.
 - **Quando** esse jogador explode os C4 dele e alguém tenta plantar
 - **Então** o C4 novo é plantado
 
+### US-103 — No máximo 2 C4 empilhados
+
+Como jogador, quero que só 2 C4 somem a explosão na mesma célula, para que
+ninguém empilhe um monte de C4 num lugar só e faça uma explosão gigante.
+
+#### AC-321 — O terceiro C4 na mesma célula é recusado
+
+- **Dado** uma célula com 2 C4 plantados
+- **Quando** um jogador tenta plantar mais um C4 em cima deles
+- **Então** o C4 não é plantado, a carga dele não é gasta e ele recebe o aviso "Só cabem 2 C4 no mesmo lugar."
+
+#### AC-322 — Depois de explodir os 2, dá para plantar de novo na célula
+
+- **Dado** uma célula com 2 C4 do jogador
+- **Quando** ele explode os dois e planta outro C4 na mesma célula
+- **Então** o C4 novo é plantado, e dá para plantar o segundo por cima também
+
 ## Fora de escopo
 
 - Limite por jogador (o limite é da partida inteira).
@@ -68,6 +85,7 @@ que o mapa não fique lotado de C4 e o servidor não pese.
 |---|---|---|---|
 | ASM-214 | "Itens no chão" são os C4 plantados — o único item que o jogador põe no chão hoje. Minas do mapa e construções não contam. | aberta | — |
 | ASM-215 | O limite de 20 vale para a partida inteira (todos os jogadores somados), não por jogador. | aberta | — |
+| ASM-217 | O limite de 2 C4 por célula conta C4 de qualquer jogador (um inimigo não pode pôr o 3º em cima dos seus). | aberta | — |
 | ASM-216 | Com o chão cheio, plantar é recusado sem gastar carga nem o intervalo da arma, e o jogador recebe um aviso (toast) "Limite de 20 itens no chão". | aberta | — |
 
 ## Perguntas em aberto

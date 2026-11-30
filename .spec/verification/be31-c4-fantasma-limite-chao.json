@@ -1,11 +1,11 @@
 {
   "feature": "be31-c4-fantasma-limite-chao",
-  "timestamp": "2026-11-29T23:57:29.418Z",
-  "gitRev": "aaf21b2",
+  "timestamp": "2026-11-30T00:20:46.632Z",
+  "gitRev": "467d873",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 588,
+  "testsParsed": 591,
   "results": {
     "AC-316": {
       "status": "pass",
@@ -30,6 +30,16 @@
     "AC-320": {
       "status": "pass",
       "testName": "be31 — limite de itens no chão @spec:AC-320 explodir libera espaço no chão @spec:AC-320 explodir libera espaço no chão",
+      "method": "jest-json"
+    },
+    "AC-321": {
+      "status": "pass",
+      "testName": "be31 — no máximo 2 C4 empilhados @spec:AC-321 o terceiro C4 na mesma célula é recusado sem gastar carga e avisa @spec:AC-321 o terceiro C4 na mesma célula é recusado sem gastar carga e avisa",
+      "method": "jest-json"
+    },
+    "AC-322": {
+      "status": "pass",
+      "testName": "be31 — no máximo 2 C4 empilhados @spec:AC-322 depois de explodir os 2, dá para plantar de novo na célula @spec:AC-322 depois de explodir os 2, dá para plantar de novo na célula",
       "method": "jest-json"
     }
   },

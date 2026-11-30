@@ -26,14 +26,19 @@ export const inRoom = (house: House, x: number, y: number) =>
 
 export const houseAt = (cave: Cave, x: number, y: number) => cave.houses.find((house) => inHouse(house, x, y));
 
-function place(cave: Cave, team: Team, at: Position, type: StructureType) {
+function place(cave: Cave, team: Team, at: Position, type: StructureType, indestructible = false) {
   const index = at.y * cave.map.width + at.x;
   cave.map.cells[index] = ".";
-  cave.structures.set(index, { type, team, health: STRUCTURES[type].health, ownerId: "" });
+  cave.structures.set(index, { type, team, health: STRUCTURES[type].health, ownerId: "", ...(indestructible && { indestructible }) });
 }
 
+// Canto da parede da casa (be33: as 4 quinas são indestrutíveis).
+const isCorner = (house: House, x: number, y: number) =>
+  (x === house.x || x === house.x + house.size - 1) && (y === house.y || y === house.y + house.size - 1);
+
 // Ergue as duas casas (ao criar a caverna). A porta fica no lado que dá
-// para o meio do mapa; a escada, no canto de baixo do lado oposto.
+// para o meio do mapa; a escada, no canto de baixo do lado oposto. As quinas
+// e a escada nunca quebram (be33).
 export function buildHouses(cave: Cave): void {
   cave.houses = (["vermelho", "azul"] as Team[]).map((team) => {
     const flag = cave.map.flags[team];
@@ -48,11 +53,11 @@ export function buildHouses(cave: Cave): void {
     };
     for (let y = house.y; y < house.y + house.size; y++) {
       for (let x = house.x; x < house.x + house.size; x++) {
-        if (!inRoom(house, x, y)) place(cave, team, { x, y }, "parede_casa");
+        if (!inRoom(house, x, y)) place(cave, team, { x, y }, "parede_casa", isCorner(house, x, y));
       }
     }
     place(cave, team, house.door, "porta");
-    place(cave, team, house.stairs, "escada");
+    place(cave, team, house.stairs, "escada", true);
     clearYard(cave, house);
     return house;
   });

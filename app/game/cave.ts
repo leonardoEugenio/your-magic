@@ -23,8 +23,8 @@ import type { Team } from "@/app/types/room";
 export type MoveResult = "moved" | "blocked" | "too-soon" | "unknown-player";
 // "shot": a arma de distância soltou um projétil · "no-ammo": sem munição.
 // "battery": a bateria foi encaixada na mineradora · "battery-failed": não deu (aviso na tela).
-// "ground-full": já há 20 itens no chão, o C4 não foi plantado (aviso na tela, be31).
-export type AttackResult = "battery" | "battery-failed" | "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "ground-full" | "no-weapon" | "too-soon" | "unknown-player";
+// "ground-full": já há 20 itens no chão · "cell-full": já há 2 C4 na célula (be31, aviso na tela).
+export type AttackResult = "battery" | "battery-failed" | "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "ground-full" | "cell-full" | "no-weapon" | "too-soon" | "unknown-player";
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {

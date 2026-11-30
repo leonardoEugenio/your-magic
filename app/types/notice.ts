@@ -9,6 +9,7 @@ export const NOTICE_CODES = [
   "BATTERY_BUSY",
   "BATTERY_NO_MINER",
   "GROUND_FULL",
+  "CELL_FULL",
 ] as const;
 
 export type NoticeCode = (typeof NOTICE_CODES)[number];
