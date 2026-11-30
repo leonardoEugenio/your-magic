@@ -1,11 +1,11 @@
 {
   "feature": "be29-sons-no-jogo",
-  "timestamp": "2026-11-29T23:34:02.783Z",
-  "gitRev": "be1d806",
+  "timestamp": "2026-11-30T03:13:08.261Z",
+  "gitRev": "c41fb46",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 494,
+  "testsParsed": 617,
   "results": {
     "AC-290": {
       "status": "pass",
@@ -34,7 +34,7 @@
     },
     "AC-295": {
       "status": "pass",
-      "testName": "be29 — catálogo de sons @spec:AC-295 os 9 sons têm parâmetros válidos e arquivos que existem em public/sounds @spec:AC-295 os 9 sons têm parâmetros válidos e arquivos que existem em public/sounds",
+      "testName": "be29 — catálogo de sons @spec:AC-295 todos os sons têm parâmetros válidos e arquivos que existem em public/sounds @spec:AC-295 todos os sons têm parâmetros válidos e arquivos que existem em public/sounds",
       "method": "jest-json"
     },
     "AC-296": {

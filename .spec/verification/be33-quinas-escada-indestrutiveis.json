@@ -1,11 +1,11 @@
 {
   "feature": "be33-quinas-escada-indestrutiveis",
-  "timestamp": "2026-11-30T00:48:54.205Z",
-  "gitRev": "9427ac6",
+  "timestamp": "2026-11-30T03:28:44.633Z",
+  "gitRev": "c41fb46",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 603,
+  "testsParsed": 617,
   "results": {
     "AC-331": {
       "status": "pass",

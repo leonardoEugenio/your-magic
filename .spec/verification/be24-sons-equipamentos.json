@@ -1,11 +1,11 @@
 {
   "feature": "be24-sons-equipamentos",
-  "timestamp": "2026-11-29T23:34:46.339Z",
-  "gitRev": "be1d806",
+  "timestamp": "2026-11-30T03:02:55.296Z",
+  "gitRev": "c41fb46",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 494,
+  "testsParsed": 617,
   "results": {
     "AC-267": {
       "status": "pass",
