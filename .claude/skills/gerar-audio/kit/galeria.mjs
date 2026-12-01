@@ -37,8 +37,7 @@ for (const [categoria, cat] of Object.entries(catalogo.categorias)) {
   let linhas = "";
   for (const [efeito, ef] of Object.entries(cat.efeitos)) {
     const pasta = path.join(BIBLIOTECA, categoria, efeito, "originais");
-    // Só as variações geradas (com o .json de metadados): cortes e edições ao lado ficam de fora.
-    const wavs = fs.existsSync(pasta) ? fs.readdirSync(pasta).filter((f) => f.endsWith(".wav") && fs.existsSync(path.join(pasta, f.replace(/\.wav$/, ".json")))).sort() : [];
+    const wavs = fs.existsSync(pasta) ? fs.readdirSync(pasta).filter((f) => f.endsWith(".wav")).sort() : [];
     // Aprovado: um nome ("tiro-pistola-v1") ou uma lista, quando o jogo sorteia entre variações.
     const escolhidos = [aprovados[`${categoria}/${efeito}`] ?? []].flat();
     const celulas = wavs.map((wav) => {
