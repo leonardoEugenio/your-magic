@@ -1,7 +1,7 @@
 {
   "feature": "be41-passos-audiveis",
-  "timestamp": "2026-12-01T14:51:28.901Z",
-  "gitRev": "6c5a1c0",
+  "timestamp": "2026-12-01T18:05:12.601Z",
+  "gitRev": "519e5d8",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
@@ -19,7 +19,7 @@
     },
     "AC-419": {
       "status": "pass",
-      "testName": "be41 — passo no catálogo @spec:AC-419 o passo usa variações aprovadas da passos-pedra, em mono, com a altura variando @spec:AC-419 o passo usa variações aprovadas da passos-pedra, em mono, com a altura variando",
+      "testName": "be41 — passo no catálogo @spec:AC-419 o passo usa variações aprovadas da passos-terra, em mono, com a altura variando @spec:AC-419 o passo usa variações aprovadas da passos-terra, em mono, com a altura variando",
       "method": "jest-json"
     }
   },
