@@ -39,11 +39,11 @@ processo ligado.
 - **Quando** o host pede `GET /health`
 - **Então** recebe 200 com `ok`; qualquer outro endereço HTTP recebe 404
 
-#### AC-349 — Um jogador conecta no servidor sozinho e entra no jogo
+#### AC-349 — Um jogador conecta no servidor sozinho e cria uma sala
 
 - **Dado** o servidor do jogo rodando sozinho (sem o Next)
-- **Quando** um jogador conecta em `/ws` e entra com um username válido
-- **Então** ele recebe a confirmação de entrada (`joined`), igual ao `npm run dev`; conexão em outro caminho é recusada
+- **Quando** um jogador conecta em `/ws` e cria uma sala com um username válido
+- **Então** ele recebe o lobby da sala (`lobby`), igual ao `npm run dev`; conexão em outro caminho é recusada (404)
 
 #### AC-350 — Só páginas liberadas conectam no servidor do jogo
 

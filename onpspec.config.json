@@ -17,7 +17,8 @@
     "app/game/**",
     "app/globals.css",
     "app/layout.tsx",
-    "server.ts"
+    "server.ts",
+    "game-server.ts"
   ],
   "ignoreGlobs": [
     "node_modules/**",
