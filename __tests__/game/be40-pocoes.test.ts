@@ -9,7 +9,7 @@ import { itemsOfTab, SHOP_TABS } from "@/app/lib/shop-tabs";
 import { NOTICE_INFO } from "@/app/lib/notice-info";
 import { SOUND_CATALOG } from "@/app/lib/sound-catalog";
 import { clientMessageSchema } from "@/app/lib/room-messages";
-import type { Cave, CaveMap, CavePlayer, CellChar } from "@/app/types/cave";
+import type { Cave, CaveMap, CavePlayer, CellChar, House } from "@/app/types/cave";
 import type { ShopItemId } from "@/app/types/shop";
 import { caveWithoutHouses, place } from "@/test-utils/cave-fixture";
 
@@ -39,11 +39,20 @@ function setup() {
   return { cave, red, ana, blue };
 }
 
+// Compra junto à loja da própria casa: o cenário não tem casas, então a loja do time é posta
+// colada no jogador só durante a compra.
+function buyAtShop(cave: Cave, player: CavePlayer, id: ShopItemId) {
+  cave.houses.push({ team: player.team, shop: { ...player.exact } } as House);
+  const result = buyItem(cave, player.id, id);
+  cave.houses.pop();
+  return result;
+}
+
 // Compra a poção (com saldo exato) e deixa ela na mão.
 function givePotion(cave: Cave, player: CavePlayer, id: ShopItemId) {
   const potion = SHOP_ITEMS.find((item) => item.id === id)!;
   player.points = potion.weapon.price;
-  expect(buyItem(cave, player.id, id)).toBe("bought");
+  expect(buyAtShop(cave, player, id)).toBe("bought");
   return player.slots[player.selectedSlot]!;
 }
 
@@ -67,11 +76,11 @@ describe("poções de vida na loja (be40)", () => {
   it("@spec:AC-406 comprar põe a poção no primeiro espaço livre e cobra os materiais; sem saldo, recusa", () => {
     const { cave, red } = setup();
     red.points = 19;
-    expect(buyItem(cave, "red", "pocao-vida-media")).toBe("no-matter");
+    expect(buyAtShop(cave, red, "pocao-vida-media")).toBe("no-matter");
     expect(red.points).toBe(19);
     expect(red.slots.filter((slot) => slot?.weapon.potion)).toHaveLength(0);
     red.points = 25;
-    expect(buyItem(cave, "red", "pocao-vida-media")).toBe("bought");
+    expect(buyAtShop(cave, red, "pocao-vida-media")).toBe("bought");
     expect(red.points).toBe(5);
     expect(red.slots[red.selectedSlot]?.weapon.name).toBe("Poção de Vida Média");
   });

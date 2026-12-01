@@ -19,6 +19,6 @@
 ## T-166 — Poções na tela: convite do F, bolhas, ícones e som [pendente]
 
 - Refs: US-136, US-137, AC-407, AC-411, AC-412, AC-414, AC-415, AC-416
-- Arquivos: app/lib/f-key.ts, app/components/cave/heal-hint.tsx, app/components/cave/chest-hint.tsx, app/components/cave/turret-reload-hint.tsx, app/components/cave/cave-hud.tsx, app/page.tsx, app/hooks/use-room.ts, app/lib/weapon-art.ts, app/lib/heal-bubbles.ts, app/lib/actor-scene.ts, app/lib/sprites.ts, .claude/skills/gerar-audio, public/sounds, __tests__/lib/be40-pocoes-tela.test.ts
-- Notas: depende de T-164 (tipos e view) e T-165 (folhas). F decide em `app/lib/f-key.ts`: convite de cura → `healAlly`; senão o que já fazia. Bolhas tocam 1 s a cada mudança de `heals` no boneco. O som vem da variação aprovada em `gerar-audio` (mono em public/sounds).
+- Arquivos: app/lib/f-key.ts, app/components/cave/heal-hint.tsx, app/components/cave/cave-view.tsx, app/page.tsx, app/hooks/use-room.ts, app/lib/weapon-art.ts, app/lib/heal-bubbles.ts, app/lib/actor-scene.ts, app/lib/sprites.ts, .claude/skills/gerar-audio/efeitos.json, __tests__/lib/be40-pocoes-tela.test.tsx
+- Notas: depende de T-164 (tipos e view) e T-165 (folhas). F decide em `app/lib/f-key.ts`: convite de cura → `healAlly`; senão o que já fazia. Bolhas tocam 1 s a cada mudança de `heals` no boneco. O som próprio entra quando o usuário aprovar uma variação em `gerar-audio` (ASM-291); até lá, o provisório do catálogo.
 - Esforço: medio

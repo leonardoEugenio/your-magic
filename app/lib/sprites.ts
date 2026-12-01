@@ -20,6 +20,7 @@ import armaduraPesadaAzul from "@/public/sprites/personagens/armadura-pesada-azu
 import armaduraPesadaVermelho from "@/public/sprites/personagens/armadura-pesada-vermelho.json";
 import posesVermelho from "@/public/sprites/personagens/poses-vermelho.json";
 import tiles from "@/public/sprites/tiles/caverna.json";
+import bolhasCura from "@/public/sprites/efeitos/bolhas-cura.json";
 import sucata from "@/public/sprites/tiles/sucata.json";
 import type { ArmorLook } from "@/app/types/weapon";
 
@@ -45,6 +46,8 @@ export const SHEETS = {
   sucata: sheet("/sprites/tiles/sucata.png", sucata as RawSheet),
   mineradora: sheet("/sprites/construcoes/mineradora.png", mineradora as RawSheet),
   itens: sheet("/sprites/itens/itens.png", itens as RawSheet),
+  // be40: bolhas verdes de cura, por cima do boneco (8 quadros, âncora nos pés).
+  bolhasCura: sheet("/sprites/efeitos/bolhas-cura.png", bolhasCura as RawSheet),
   casaVermelho: sheet("/sprites/construcoes/casa-vermelho.png", casaVermelho as RawSheet),
   casaAzul: sheet("/sprites/construcoes/casa-azul.png", casaAzul as RawSheet),
   torreVermelho: sheet("/sprites/construcoes/torre-vermelho.png", torreVermelho as RawSheet),

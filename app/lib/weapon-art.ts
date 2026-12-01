@@ -50,7 +50,14 @@ const MUNICOES: Record<string, WeaponArt> = {
   "Munição pesada": armorIcon("municao-pesada"),
 };
 
-const BY_NAME: Record<string, WeaponArt> = { ...ARMADURAS, ...MUNICOES, "Armazém": armorIcon("armazem"), Bateria: BATERIA, Espada: ESPADA, Picareta: PICARETA, Pistola: PISTOLA, Arco: ARCO, C4, Sniper: SNIPER, "Binóculo": BINOCULO, Machado: MACHADO, Shotgun: SHOTGUN };
+// Poções de vida (be40): o frasco de cada tamanho, na mão e no ícone.
+const POCOES: Record<string, WeaponArt> = {
+  "Poção de Vida Pequena": armorIcon("pocao-vida-pequena"),
+  "Poção de Vida Média": armorIcon("pocao-vida-media"),
+  "Poção de Vida Grande": armorIcon("pocao-vida-grande"),
+};
+
+const BY_NAME: Record<string, WeaponArt> = { ...ARMADURAS, ...MUNICOES, ...POCOES, "Armazém": armorIcon("armazem"), Bateria: BATERIA, Espada: ESPADA, Picareta: PICARETA, Pistola: PISTOLA, Arco: ARCO, C4, Sniper: SNIPER, "Binóculo": BINOCULO, Machado: MACHADO, Shotgun: SHOTGUN };
 // Armas criadas pela IA: o desenho vem do tipo.
 const BY_TYPE: Record<WeaponType, WeaponArt> = { corpo_a_corpo: ESPADA, projetil: ARCO, explosiva: BOMBA, raio: PISTOLA, area: BOMBA };
 

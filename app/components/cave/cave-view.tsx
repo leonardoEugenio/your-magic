@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { InteractHint } from "@/app/components/cave/interact-hint";
+import { HealHint } from "@/app/components/cave/heal-hint";
 import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
 import { towerLiftCells } from "@/app/lib/tower-lift";
 import { BaseRing, BuildBar, BuildGhosts } from "@/app/components/cave/build-overlay";
@@ -110,8 +111,10 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
 
   return (
     <>
-      <TurretReloadHint reload={view.turretReload} />
-      <InteractHint view={view} />
+      {/* be40: o convite de cura (F) vale antes dos da torreta, da loja e do armazém. */}
+      <HealHint hint={view.healHint} />
+      {!view.healHint && <TurretReloadHint reload={view.turretReload} />}
+      {!view.healHint && <InteractHint view={view} />}
       <div ref={host} data-cave-host aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${shake}`} />
       {hurt.active && <div key={hurt.count} data-hurt aria-hidden="true" className="hurt-vignette pointer-events-none fixed inset-0 z-10" />}
       <PerfStats />

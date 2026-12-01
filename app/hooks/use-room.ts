@@ -149,6 +149,8 @@ export function useRoom() {
   const buyItem = useCallback((item: ShopItemId) => send({ type: "buyItem", item }), [send]);
   const respawn = useCallback(() => send({ type: "respawn" }), [send]);
   const detonate = useCallback(() => send({ type: "detonate" }), [send]);
+  // be40: F com o convite de cura: cura o aliado ferido colado.
+  const healAlly = useCallback(() => send({ type: "healAlly" }), [send]);
 
   const forgeWeapon = useCallback(
     (prompt: string) => {
@@ -182,6 +184,6 @@ export function useRoom() {
     revealed,
     dismissReveal,
     apiError, dismissApiError, notice, dismissNotice,
-    move, attack, selectSlot, cycleSlot, reload, buyItem, detonate, respawn, forgeWeapon,
+    move, attack, selectSlot, cycleSlot, reload, buyItem, detonate, healAlly, respawn, forgeWeapon,
   };
 }
