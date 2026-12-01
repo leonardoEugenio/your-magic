@@ -8,7 +8,6 @@ import type { SoundKey, SoundSpec } from "@/app/types/sound";
 //   tiro e dano −24 dB · acerto −25 · flecha, dash e bloco −27 (o bloco repete muito) · clique da mineradora −30.
 // be34 (ASM-230): partida da mineradora −25 · construção −27 · portas −28 · e os discretos, abaixo do clique:
 //   zumbido da mineradora −31 · bip da mina −32 · troca de item −33.
-// be35 (ASM-234): moeda da compra −25 · espada cortando o ar −27.
 // Volume efetivo = rmsDb + 20·log10(volume). Alcance em células (a visão é 9).
 export const SOUND_CATALOG: Record<SoundKey, SoundSpec> = {
   bomba: {
@@ -105,22 +104,6 @@ export const SOUND_CATALOG: Record<SoundKey, SoundSpec> = {
     pitch: 1,
     pitchVariance: 0,
     profile: { range: 50, fullVolumeRange: 2, volume: 0.2, falloff: "suave" },
-  },
-  // be35: ka-ching da compra, só para quem comprou (vai com listenerId, a distância é zero), no centro.
-  "moeda-compra": {
-    files: ["moeda-compra-v1"],
-    rmsDb: -19.6,
-    pitch: 1,
-    pitchVariance: 0,
-    profile: { range: 1, fullVolumeRange: 1, volume: 0.54, falloff: "linear", pan: 0 },
-  },
-  // be35: golpe normal da Espada cortando o ar.
-  "espada-corta-ar": {
-    files: ["espada-corta-ar-b-v5"],
-    rmsDb: -16.7,
-    pitch: 1,
-    pitchVariance: 0.06,
-    profile: { range: 6, fullVolumeRange: 2, volume: 0.3, falloff: "suave" },
   },
   // Sons do próprio jogador: tocam no centro (pan 0) e o alcance não conta (o navegador toca direto).
   "acerto-jogador": {
