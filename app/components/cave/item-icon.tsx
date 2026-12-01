@@ -1,4 +1,4 @@
-import { SHEETS } from "@/app/lib/sprites";
+import { SHEETS, type Sheet } from "@/app/lib/sprites";
 import { weaponArt } from "@/app/lib/weapon-art";
 import type { WeaponType } from "@/app/types/weapon";
 
@@ -6,10 +6,10 @@ import type { WeaponType } from "@/app/types/weapon";
 // caixa em que for colocado. Usa posição e tamanho em porcentagem, então vale
 // para qualquer tamanho; arte nova entra só trocando o PNG.
 
-type Props = { frame: string; className?: string };
+// `sheet`: outra folha (a bandeira de um time, por exemplo); sem ela, a de itens.
+type Props = { frame: string; className?: string; sheet?: Sheet };
 
-export function ItemIcon({ frame, className = "" }: Props) {
-  const sheet = SHEETS.itens;
+export function ItemIcon({ frame, className = "", sheet = SHEETS.itens }: Props) {
   const found = sheet.frames[frame];
   if (!found) return null;
   // Sheet de uma linha só: sem folga na vertical, a posição é 0.

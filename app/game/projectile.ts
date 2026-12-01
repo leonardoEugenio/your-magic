@@ -148,7 +148,8 @@ function muzzleOf(player: CavePlayer): { x: number; y: number } {
 
 // Dispara a arma de distância selecionada: gasta 1 tiro e solta o projétil,
 // que já aparece à frente do boneco. Quem chama confere o intervalo.
-export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
+// `boost` (arco com a corda puxada): multiplica o alcance e a velocidade da flecha.
+export function fire(cave: Cave, player: CavePlayer, now: number, boost?: { range: number; speed: number }): FireResult {
   const slot = player.slots[player.selectedSlot];
   if (slot) finishAutoReload(player, slot, now);
   const unlimited = cheatOn(player, "infiniteAmmo");
@@ -157,7 +158,7 @@ export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
   // Arco (be15): a carga acabou, a recarga automática começa agora.
   if (slot.ammo === 0 && slot.weapon.autoReload) slot.reloadAt = now + (slot.weapon.reloadMs ?? 0);
 
-  const stepMs = stepMsFor(slot.weapon);
+  const stepMs = stepMsFor(slot.weapon) / (boost?.speed ?? 1);
   const start = muzzleOf(player);
   // Shotgun: vários chumbos em leque (pellets.ts); o resto, um tiro só na mira.
   for (const angle of pelletAngles(slot.weapon, player.aimAngle)) {
@@ -170,7 +171,8 @@ export function fire(cave: Cave, player: CavePlayer, now: number): FireResult {
       from: { ...player.position },
       direction: directionForAngle(angle),
       angle,
-      remaining: Math.max(0, slot.weapon.max_range - 1),
+      // O tiro anda `max_range - 1` células; o arco puxado multiplica essa distância.
+      remaining: Math.max(0, (slot.weapon.max_range - 1) * (boost?.range ?? 1)),
       stepMs,
       nextStepAt: now + stepMs,
       weaponType: slot.weapon.weapon_type,
@@ -198,7 +200,7 @@ function finishAutoReload(player: CavePlayer, slot: WeaponSlot, now: number): bo
 export function stepAutoReloads(cave: Cave, now: number): boolean {
   let changed = false;
   for (const player of cave.players.values()) {
-    for (const slot of player.slots) {
+    for (const slot of [...player.slots, ...player.backpack]) {
       if (slot && finishAutoReload(player, slot, now)) changed = true;
     }
   }

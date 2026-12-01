@@ -113,6 +113,11 @@ export type CavePlayer = {
   // só para o desenho. Nenhuma regra lê este campo.
   lookAngle: number;
   slots: (WeaponSlot | null)[];
+  // Carregando a bandeira deste time (inimigo): não usa arma nem item até soltar (G).
+  carrying?: Team;
+  // Mochila do inventário (27 espaços) e o espaço de armadura (app/game/inventory.ts).
+  backpack: (WeaponSlot | null)[];
+  armor: WeaponSlot | null;
   selectedSlot: number;
   steps: number;
   // Quantas armas ficaram prontas (na compra ou ao terminar de construir).
@@ -142,6 +147,8 @@ export type CavePlayer = {
   // e o dash em andamento, se houver (app/game/dash.ts).
   dashFrom?: Position;
   dashing?: DashState;
+  // Puxando a corda do arco desde quando (app/game/draw.ts).
+  drawingSince?: number;
   // Girando com o machado (app/game/spin.ts) e quando o último giro começou.
   spinning?: { until: number; nextHitAt: number; weapon: Weapon };
   lastSpinAt?: number;
@@ -217,8 +224,21 @@ export type PlantedCharge = {
 // Fica na caverna por pouco tempo (`at` = quando explodiu).
 export type Explosion = { id: number; position: Position; radius: number; at: number };
 
+// Bandeira de cada time (pique bandeira, app/game/ctf.ts): na base (dentro da casa),
+// na mão de um inimigo, ou caída no chão (`at`, jogada de `from`) até `returnAt`,
+// quando volta sozinha para a base. Quem soltou só pega de novo depois de `pickableAt`.
+export type FlagState =
+  | { status: "base" }
+  | { status: "carried"; carrierId: string }
+  | { status: "dropped"; at: { x: number; y: number }; from: { x: number; y: number }; returnAt: number; dropperId?: string; pickableAt: number };
+
+// Fim da partida: o time que levou a bandeira inimiga para dentro da própria casa.
+export type MatchEnd = { team: Team; scorer: string; at: number; position: { x: number; y: number } };
+
 export type Cave = {
   map: CaveMap;
+  flagStates: Record<Team, FlagState>;
+  winner?: MatchEnd;
   players: Map<string, CavePlayer>;
   projectiles: Projectile[];
   charges: PlantedCharge[];
@@ -285,6 +305,10 @@ export type SpriteState = {
   dead?: boolean;
   // Girando com o machado: a tela faz o boneco rodopiar.
   spinning?: boolean;
+  // Puxando a corda do arco: a tela mostra o arco envergando.
+  drawing?: boolean;
+  // Carregando a bandeira deste time: a tela desenha a bandeira na mão.
+  carryingFlag?: Team;
 };
 
 // x, y: célula na janela · at: posição contínua no mapa (movimento livre).
@@ -323,6 +347,26 @@ export type PlayerView = {
   slots: (string | null)[];
   // Detalhes de cada espaço: progresso, preço, tipo e descrição.
   slotDetails: (SlotView | null)[];
+  // Mineradora ligada (bateria de algum time): de quem é e quanto falta para desligar.
+  minerTimer?: { team: Team; remainingMs: number; totalMs: number };
+  // Parceiros de time vivos, onde estiverem no mapa (o minimapa e as setas da borda
+  // da tela mostram). Inimigo nunca vem aqui.
+  allies?: { username: string; x: number; y: number }[];
+  // Memória do mapa do time (o que alguém do time já viu; espaço = nunca visto) e a
+  // versão dela. As linhas só vêm quando a versão muda; sem elas, vale a última recebida.
+  teamRows?: string[];
+  teamVersion?: number;
+  // Número da partida (muda a cada mapa novo): a tela esquece o mapa lembrado quando ele muda.
+  round?: number;
+  // Pique bandeira: onde está a bandeira de cada time. Caída só vem se estiver à vista;
+  // `returnMs` é quanto falta para ela voltar para a casa (de `totalMs`).
+  flagStates?: VisibleFlag[];
+  // Fim da partida: quem venceu, quem fez o ponto, onde, os jogadores de cada time e
+  // quanto falta para a próxima partida começar.
+  match?: { winner: Team; scorer: string; at: { x: number; y: number }; players: { username: string; team: Team }[]; restartMs: number };
+  // Inventário (tecla Tab): a mochila (27 espaços) e o espaço de armadura.
+  backpack?: (SlotView | null)[];
+  armor?: SlotView | null;
   selectedSlot: number;
   points: number;
   // Saldo de material industrial do jogador (be19).
@@ -348,3 +392,6 @@ export type PlayerView = {
   // coordenadas da view (ausente = nenhuma). A tela as desenha claras.
   lit?: Position[];
 };
+
+// `angle`: direção (graus) de quem vê até a bandeira fora de casa (na mão de alguém ou caída), para a seta.
+export type VisibleFlag = { team: Team; status: "base" | "carried" | "dropped"; at?: { x: number; y: number }; from?: { x: number; y: number }; returnMs?: number; totalMs?: number; carrier?: string; angle?: number };

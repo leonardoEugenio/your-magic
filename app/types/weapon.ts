@@ -55,8 +55,15 @@ export type Spin = { ms: number; everyMs: number; range: number; cooldown: numbe
 // `aimedNear` colado mirando (botão direito).
 export type Pellets = { count: number; spread: number; near: number; aimedNear: number; far: number };
 
+// Arco: segurar o clique puxa a corda. Cada nível vale a partir de `ms` segurando e
+// multiplica o alcance (`range`) e a velocidade (`speed`) da flecha. O dano não muda.
+export type DrawLevel = { ms: number; range: number; speed: number };
+
 export type Weapon = WeaponSpec & {
   price: number;
+  // É armadura: só ela vai no espaço de armadura do inventário (nenhuma existe ainda).
+  armor?: boolean;
+  draw?: DrawLevel[];
   scope?: Scope;
   spin?: Spin;
   pellets?: Pellets;
@@ -110,6 +117,8 @@ export type SlotView = {
   // Mira com o botão direito (sniper, pistola, binóculo) e o alcance do tiro, para o laser.
   scope?: Scope;
   range?: number;
+  // Arco: segurar o clique puxa a corda (níveis em app/game/draw.ts).
+  draw?: boolean;
 };
 
 // Armas de distância soltam projétil e gastam munição; corpo a corpo, não.

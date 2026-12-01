@@ -1,6 +1,7 @@
 import { type ActorFrame, createActors } from "@/app/lib/actor-scene";
 import type { Explored } from "@/app/lib/explored";
 import { createLaser, type LaserAim } from "@/app/lib/aim-laser";
+import { createCtf } from "@/app/lib/ctf-scene";
 import { createExplosions } from "@/app/lib/explosion-scene";
 import { createFlags } from "@/app/lib/flag-scene";
 import { createLamps } from "@/app/lib/lamp-scene";
@@ -56,6 +57,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   overlay.addChild(effectLayer);
   const explosions = createExplosions(PIXI, effectLayer);
   const laser = createLaser(PIXI, effectLayer);
+  const ctf = createCtf(PIXI, effectLayer, frames);
 
   const sources = new Map<string, InstanceType<Pixi["CanvasSource"]>>();
   const chunks = createMapChunks((cx, cy) => {
@@ -129,6 +131,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
         actors.sync(input.view, performance.now());
         explosions.sync(input.view, performance.now());
         laser.sync(input.view);
+        ctf.sync(input.view, performance.now());
       }
       shade.visible = input.shadow;
       if (input.shadow && (ground || input.shadow !== painted?.shadow)) paintLight(input);
@@ -141,7 +144,8 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
       const minerMoved = miner.update(now);
       const lampsMoved = lamps.update(now);
       const exploding = explosions.update(now);
-      const lasing = laser.update(frame.self, frame.lookAngle, aim);
+      const flagged = ctf.update(now);
+      const lasing = laser.update(frame.self, frame.lookAngle, aim) || flagged;
       return actors.update(now, frame, pixel) || flagMoved || minerMoved || lampsMoved || exploding || lasing;
     },
     // Câmera: `cell` px por célula; o canto da janela em (frameLeft, frameTop).

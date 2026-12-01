@@ -30,9 +30,11 @@ type Options = {
   lookAngle?: number;
   // Mirando com luneta (botão direito): a tela se afasta e, na sniper e na pistola, aparece o laser.
   scope?: LaserAim;
+  // Arco: quando o próprio jogador começou a puxar a corda (a animação é daqui, sem esperar o servidor).
+  drawStart?: RefObject<number | null>;
 };
 
-export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow, username, selfMotion, lookAngle = 0, scope }: Options) {
+export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow, username, selfMotion, lookAngle = 0, scope, drawStart }: Options) {
   const input = useRef<SceneInput>({ view, explored, shadow });
   const camera = useRef<Mover>(createMover(view.origin.x, view.origin.y));
   const others = useRef(new Map<string, Mover>());
@@ -146,7 +148,7 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
         // Bonecos e bandeiras animam (quadro do corpo, arma, bandeira tremulando).
         const view = input.current.view;
         const self = selfMotion?.ready ? selfPosition(selfMotion, now) : (view.selfAt ?? null);
-        const animated = scene.update(now, { self, others: others.current, lookAngle: aim.current }, scoped.current);
+        const animated = scene.update(now, { self, others: others.current, lookAngle: aim.current, selfDrawSince: drawStart?.current }, scoped.current);
         const frameElement = frame.current;
         if (!frameElement) return;
         // O canvas cobre a tela; a janela fica centralizada na área do jogo.

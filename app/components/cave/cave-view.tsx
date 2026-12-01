@@ -14,6 +14,7 @@ import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { buildCells, canBuildAt, cellUnderMouse, useBuildMode } from "@/app/hooks/use-build-mode";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
 import { useScope } from "@/app/hooks/use-scope";
+import { useBowDraw } from "@/app/hooks/use-bow-draw";
 import { useCaveRenderer } from "@/app/hooks/use-cave-renderer";
 import { useExplored } from "@/app/hooks/use-explored";
 import { HOLD_REPEAT_MS } from "@/app/hooks/use-move-keys";
@@ -36,9 +37,11 @@ type CaveViewProps = {
   // Mensagens ao servidor (construir e desmontar, no modo construção).
   onSend?: (message: ClientMessage) => void;
   // Botão direito com luneta na mão (sniper, pistola, binóculo): mirando ou não.
-  scoping?: boolean;
-  onScope?: (on: boolean) => void;
+  // `onDraw`: arco, começou ou parou de puxar a corda (anda a 1/3 puxando).
+  aiming?: { scoping: boolean; onScope: (on: boolean) => void; onDraw: (on: boolean) => void };
 };
+
+const NOT_AIMING = { scoping: false, onScope: () => {}, onDraw: () => {} };
 
 export const CENTER_X = Math.floor(VIEW_WIDTH / 2);
 export const CENTER_Y = Math.floor(VIEW_HEIGHT / 2);
@@ -64,14 +67,16 @@ function angleFromCenter(event: React.MouseEvent<HTMLElement>): number | null {
 // Caverna (be15): terreno e sombra desenhados pelo PixiJS num canvas atrás de
 // tudo (cobrindo a tela, por trás dos HUDs). Por cima: a grade da janela sem
 // desenho, a camada da câmera, o próprio boneco no centro e a mira.
-export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {}, shadow = true, selfMotion, onSend = () => {}, scoping = false, onScope = () => {} }: CaveViewProps) {
+export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {}, shadow = true, selfMotion, onSend = () => {}, aiming = NOT_AIMING }: CaveViewProps) {
+  const { scoping, onScope, onDraw } = aiming;
   const { breaking } = useCaveMotion(view);
   const explored = useExplored(view);
   const host = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const cameraLayer = useRef<HTMLDivElement>(null);
   const scope = useScope(view, scoping, onScope);
-  useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow: shadow && !view.reveal, username, selfMotion, lookAngle: aimAngle, scope: scope.aim });
+  const bow = useBowDraw(view, aimAngle, onDraw, onAttack);
+  useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow: shadow && !view.reveal, username, selfMotion, lookAngle: aimAngle, scope: scope.aim, drawStart: bow.drawStart });
   // C4 explodiu perto (be16): o canvas e o quadro tremem juntos.
   const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
   usePlayerSounds(view.hitsLanded, view.self.health);
@@ -80,7 +85,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   const shake = shakeClass(hurt, shaking);
   // Modo construção (fase A): o clique constrói em vez de atacar.
   const building = useBuildMode(true);
-  const attackHandlers = useHeldMouseAttack(aimAngle, onAim, onAttack, scope.start);
+  const attackHandlers = useHeldMouseAttack(aimAngle, onAim, onAttack, scope.start, bow.begin);
 
   return (
     <>
@@ -132,7 +137,8 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
 // no mesmo ritmo do Espaço segurado, sempre com a mira atual; quem decide se
 // o golpe ou o tiro sai é o servidor. Soltar o botão ou sair da janela para.
 // `startScope`: o botão direito começa a mirar (devolve false se a arma não tem luneta).
-function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, onAttack: (angle: number, special?: boolean) => void, startScope: () => boolean) {
+// `startDraw`: o botão esquerdo começa a puxar o arco (devolve false sem arco na mão).
+function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, onAttack: (angle: number, special?: boolean) => void, startScope: () => boolean, startDraw: () => boolean) {
   const latest = useRef({ aimAngle, onAim, onAttack });
   useLayoutEffect(() => {
     latest.current = { aimAngle, onAim, onAttack };
@@ -172,6 +178,8 @@ function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, on
       stop();
       pressed.current = true;
       latest.current.onAim(angle);
+      // Arco: segurar puxa a corda; a flecha sai ao soltar (use-bow-draw.ts).
+      if (startDraw()) return;
       latest.current.onAttack(angle);
       timer.current = setInterval(() => latest.current.onAttack(latest.current.aimAngle), HOLD_REPEAT_MS);
     },

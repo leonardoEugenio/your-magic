@@ -16,6 +16,8 @@ export type WeaponArt = {
   // Empunhadura no quadro de 16 × 16, em pixels.
   grip: { x: number; y: number };
   motion: WeaponMotion;
+  // Tamanho na mão (1 = o desenho inteiro de 16 × 16). Ícone na loja e na barra não muda.
+  handScale?: number;
 };
 
 const ESPADA: WeaponArt = { frame: "espada", baseAngle: -45, grip: { x: 3, y: 12 }, motion: "swing" };
@@ -29,7 +31,8 @@ const C4: WeaponArt = { frame: "detonador", icon: "c4", baseAngle: 0, grip: { x:
 const MACHADO: WeaponArt = { frame: "machado", baseAngle: -45, grip: { x: 3, y: 13 }, motion: "swing" };
 const SHOTGUN: WeaponArt = { frame: "shotgun", baseAngle: 0, grip: { x: 5, y: 11 }, motion: "recoil" };
 const SNIPER: WeaponArt = { frame: "sniper", baseAngle: 0, grip: { x: 7, y: 11 }, motion: "recoil" };
-const BINOCULO: WeaponArt = { frame: "binoculo", baseAngle: 0, grip: { x: 8, y: 10 }, motion: "toss" };
+// O binóculo é pequeno: na mão ele fica com pouco mais da metade do tamanho, sem esconder o boneco.
+const BINOCULO: WeaponArt = { frame: "binoculo", baseAngle: 0, grip: { x: 8, y: 10 }, motion: "toss", handScale: 0.55 };
 const BATERIA: WeaponArt = { frame: "bateria", baseAngle: 0, grip: { x: 8, y: 9 }, motion: "toss" };
 
 const BY_NAME: Record<string, WeaponArt> = { Bateria: BATERIA, Espada: ESPADA, Picareta: PICARETA, Pistola: PISTOLA, Arco: ARCO, C4, Sniper: SNIPER, "Binóculo": BINOCULO, Machado: MACHADO, Shotgun: SHOTGUN };

@@ -15,7 +15,7 @@ export function heldScope(player: CavePlayer): Scope | undefined {
 
 // Liga ou desliga a mira. Só liga com arma de mira na mão e vivo. Devolve true se mudou.
 export function setAiming(player: CavePlayer, on: boolean): boolean {
-  const aiming = on && heldScope(player) !== undefined && player.dead === undefined;
+  const aiming = on && heldScope(player) !== undefined && player.dead === undefined && !player.carrying;
   const changed = (player.aiming ?? false) !== aiming;
   player.aiming = aiming;
   return changed;

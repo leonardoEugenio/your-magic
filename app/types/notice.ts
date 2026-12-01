@@ -10,6 +10,10 @@ export const NOTICE_CODES = [
   "BATTERY_NO_MINER",
   "GROUND_FULL",
   "CELL_FULL",
+  // Pique bandeira: roubaram a sua, o seu time pegou a inimiga, a sua voltou para casa.
+  "FLAG_STOLEN",
+  "FLAG_TAKEN",
+  "FLAG_RETURNED",
 ] as const;
 
 export type NoticeCode = (typeof NOTICE_CODES)[number];

@@ -72,6 +72,21 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
   // cujas bordas dependem delas). Visão igual: nenhuma. Antes, toda célula à vista
   // era conferida a cada view (o mapa inteiro, com o "ver tudo" ligado).
   let lastSight: string[] | undefined;
+  // Células da memória já conferidas: o que um parceiro explora longe aparece pintado.
+  const remembered = new Set<string>();
+  let lastExplored: Explored | undefined;
+  function newlyExplored(explored: Explored): [number, number][] {
+    const cells: [number, number][] = [];
+    if (explored === lastExplored) return cells;
+    lastExplored = explored;
+    for (const key of explored.keys()) {
+      if (remembered.has(key)) continue;
+      remembered.add(key);
+      const [x, y] = key.split(",").map(Number);
+      cells.push([x, y - 1], [x, y], [x, y + 1]);
+    }
+    return cells;
+  }
   function changedSight(sightRows: string[] | undefined): [number, number][] {
     const cells: [number, number][] = [];
     if (sightRows === lastSight) return cells;
@@ -134,6 +149,7 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
         for (let x = 0; x < width; x++) cells.push([view.origin.x + x, view.origin.y + y]);
       }
       for (const cell of changedSight(view.sightRows)) cells.push(cell);
+      for (const cell of newlyExplored(explored)) cells.push(cell);
       // Cheat "ver tudo": ao ligar, pinta o mapa inteiro; ao desligar, repinta de novo só o que o jogador conhece.
       if ((view.reveal === true) !== wasReveal) {
         for (let y = 0; y < MAP_HEIGHT; y++) for (let x = 0; x < MAP_WIDTH; x++) cells.push([x, y]);

@@ -38,7 +38,9 @@ export function createFlags(PIXI: Pixi, layer: InstanceType<Pixi["Container"]>, 
           show(Math.max(shown, 0));
         }
         const char = known(x, y);
-        sprite.visible = char === "r" || char === "b";
+        // Roubada ou caída no chão, a bandeira não está mais na casa.
+        const home = (view.flagStates ?? []).find((flag) => flag.team === house.team)?.status ?? "base";
+        sprite.visible = (char === "r" || char === "b") && home === "base";
         sprite.position.set(x * TILE_PX + TILE_PX / 2, (y + 1) * TILE_PX - 1);
       }
     },

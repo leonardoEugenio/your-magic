@@ -9,7 +9,8 @@ const nextConfig: NextConfig = {
   // (sem isso o Next bloqueia os assets de dev e a página não hidrata para o
   // colega). Um IP por pessoa que pode hospedar.
   // `*.trycloudflare.com` cobre o túnel do cloudflared (o subdomínio muda a cada execução).
-  allowedDevOrigins: ["25.29.155.232", "25.29.163.21", "*.trycloudflare.com"],
+  // `192.168.*.*` e `10.*.*.*` liberam quem joga na mesma rede de casa (Wi-Fi ou cabo), pelo IP local.
+  allowedDevOrigins: ["25.29.155.232", "25.29.163.21", "*.trycloudflare.com", "192.168.*.*", "10.*.*.*"],
   experimental: {
     agentFeedback: true,
     useTypeScriptCli: false,

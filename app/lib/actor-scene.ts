@@ -1,6 +1,7 @@
 import { directionForAngle } from "@/app/game/grid";
-import { AXE_SWING_MS, spinPose } from "@/app/lib/actor-pose";
+import { AXE_SWING_MS, drawPose, spinPose } from "@/app/lib/actor-pose";
 import { createWhirl, placeWhirl } from "@/app/lib/axe-whirl";
+import { placeBanner } from "@/app/lib/carried-flag";
 import { bodyFrame, DASH_MS, FORGE_MS, fistReach, HAND, MUZZLE_MS, PUNCH_MS, slashAlpha, SWING_MS, swingLunge, weaponPose } from "@/app/lib/actor-pose";
 import { lookDirection } from "@/app/lib/look-direction";
 import { TILE_PX } from "@/app/lib/map-chunks";
@@ -19,7 +20,8 @@ type Container = InstanceType<Pixi["Container"]>;
 
 export type Point = { x: number; y: number };
 // O que muda a cada quadro: onde cada um está e para onde o próprio jogador mira.
-export type ActorFrame = { self: Point | null; others: ReadonlyMap<string, Point>; lookAngle: number };
+// `selfDrawSince`: quando o próprio jogador começou a puxar a corda do arco (relógio daqui).
+export type ActorFrame = { self: Point | null; others: ReadonlyMap<string, Point>; lookAngle: number; selfDrawSince?: number | null };
 
 type Actor = {
   self: boolean;
@@ -33,10 +35,14 @@ type Actor = {
   flash: InstanceType<Pixi["Graphics"]>;
   slash: InstanceType<Pixi["Graphics"]>;
   whirl: InstanceType<Pixi["Graphics"]>;
+  // Bandeira inimiga na mão (pique bandeira).
+  banner: InstanceType<Pixi["Sprite"]>;
   roofShadow: InstanceType<Pixi["Graphics"]>;
   seen: { steps: number; punches: number; dashes: number; forges: number };
   at: { step: number; punch: number; dash: number; forge: number };
   animating: boolean;
+  // Quando a tela viu este boneco começar a puxar a corda (os outros jogadores).
+  drawSeen?: number;
 };
 
 const FACING_ANGLE = { right: 0, down: 90, left: 180, up: -90 };
@@ -88,12 +94,15 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     slash.visible = false;
     slash.zIndex = 3;
     const whirl = createWhirl(PIXI);
-    box.addChild(roofShadow, body, weapon, fist, flash, slash, whirl);
+    const banner = new PIXI.Sprite();
+    banner.anchor.set(0.3, 1);
+    banner.visible = false;
+    box.addChild(roofShadow, body, weapon, fist, flash, slash, whirl, banner);
     layer.addChild(box);
     const now = performance.now();
     const { steps, punches, dashes, forges } = sprite;
     return {
-      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, flash, slash, whirl, roofShadow, animating: false,
+      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, flash, slash, whirl, banner, roofShadow, animating: false,
       seen: { steps, punches, dashes, forges },
       at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS },
     };
@@ -174,7 +183,9 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         body.scale.x = dashing ? 1.15 : 1;
 
         const hand = HAND[look];
-        weapon.visible = art !== null;
+        // Correndo com a bandeira: o mastro na mão, o pano tremulando e inclinado para trás.
+        placeBanner(actor.banner, frames, sprite.carryingFlag, hand, look, now);
+        weapon.visible = art !== null && !sprite.carryingFlag;
         fist.visible = art === null && u !== null;
         flash.visible = false;
         const trail = (art?.frame === "espada" || heavy) && u !== null && !dashing && !spin ? slashAlpha(u) : 0;
@@ -185,14 +196,21 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           actor.slash.rotation = (aim * Math.PI) / 180;
           actor.slash.alpha = trail;
         }
+        // Arco puxando: o quadro da corda, a mão vindo para trás e, no máximo, tremendo.
+        if (!sprite.drawing) actor.drawSeen = undefined;
+        else actor.drawSeen ??= now;
+        const drawSince = actor.self ? frame.selfDrawSince : actor.drawSeen;
+        const bow = art?.frame === "arco" && drawSince !== null && drawSince !== undefined ? drawPose(now - drawSince) : null;
         if (art) {
-          const itemTexture = frames(SHEETS.itens, art.frame);
+          const itemTexture = frames(SHEETS.itens, bow?.frame ?? art.frame);
           if (itemTexture) weapon.texture = itemTexture;
           weapon.anchor.set(art.grip.x / 16, art.grip.y / 16);
           const pose = weaponPose(art, aim, spin ? null : u);
           // No giro o machado vai esticado para fora, na ponta do braço.
           const reach = spin ? 5 : 0;
-          weapon.position.set(hand.x + pose.dx + Math.cos(lungeRad) * reach, hand.y + pose.dy + Math.sin(lungeRad) * reach);
+          // Puxando o arco, o braço estica: o arco vai para a frente do corpo (a corda em "V" fica à mostra).
+          const back = -(bow ? 4 + bow.pull : 0) - reach;
+          weapon.position.set(hand.x + pose.dx - Math.cos(lungeRad) * back + (bow?.shake.x ?? 0), hand.y + pose.dy - Math.sin(lungeRad) * back + (bow?.shake.y ?? 0));
           weapon.rotation = pose.rotation;
           weapon.scale.set(pose.scale, pose.flipY ? -pose.scale : pose.scale);
           weapon.tint = forging ? 0xd9b8ff : 0xffffff;
@@ -209,7 +227,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           fist.position.set(hand.x + Math.cos(rad) * fistReach(u), hand.y + Math.sin(rad) * fistReach(u));
           fist.zIndex = 2;
         }
-        const animating = punching || dashing || forging || spin !== null;
+        const animating = punching || dashing || forging || spin !== null || bow !== null || sprite.carryingFlag !== undefined;
         changed ||= animating || actor.animating;
         actor.animating = animating;
       }

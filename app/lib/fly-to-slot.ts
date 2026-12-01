@@ -5,8 +5,9 @@
 const FLY_MS = 900;
 const HOP_PX = 70;
 
+// `slotNumber` 0: a barra está cheia e o item vai para a mochila (o botão dela ao lado da barra).
 export function flyToSlot(icon: HTMLElement, slotNumber: number): void {
-  const target = document.querySelector<HTMLElement>(`[data-slot="${slotNumber}"]`);
+  const target = document.querySelector<HTMLElement>(slotNumber === 0 ? "[data-backpack-button]" : `[data-slot="${slotNumber}"]`);
   if (!target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
   const from = icon.getBoundingClientRect();

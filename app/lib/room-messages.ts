@@ -1,5 +1,6 @@
 import type { HeardSound } from "@/app/types/sound";
 import { z } from "zod";
+import { BACKPACK_SIZE, ITEM_AREAS } from "@/app/game/inventory";
 import { SLOT_COUNT, type PlayerView } from "@/app/types/cave";
 import { CHEAT_IDS } from "@/app/types/cheats";
 import type { NoticeCode } from "@/app/types/notice";
@@ -8,11 +9,20 @@ import { BUILDABLE_TYPES, TOWER_DIRECTIONS } from "@/app/types/structure";
 import type { BuildResult } from "@/app/game/structures";
 import type { SlotStatus } from "@/app/types/weapon";
 import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "@/app/lib/weapon-schema";
-import { TEAMS, type Player, type RoomError, type RoomSnapshot } from "@/app/types/room";
+import { TEAMS, type RoomError } from "@/app/types/room";
+import { CODE_LENGTH, PASSWORD_MAX, ROOM_NAME_MAX, type LobbyError, type LobbyView, type RoomSummary } from "@/app/game/lobby";
+
+const itemRefSchema = z.object({ area: z.enum(ITEM_AREAS), index: z.number().int().min(0).max(BACKPACK_SIZE - 1) });
 
 export const clientMessageSchema = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("join"), username: z.string() }),
-  z.object({ type: z.literal("chooseTeam"), team: z.enum(TEAMS) }),
+  // Salas: lista das abertas, criar (pública ou privada com senha), entrar pelo código
+  // (ou pela lista), sair, trocar de time no lobby (ou na partida) e o anfitrião começar.
+  z.object({ type: z.literal("listRooms") }),
+  z.object({ type: z.literal("createRoom"), username: z.string(), name: z.string().max(ROOM_NAME_MAX), isPrivate: z.boolean(), password: z.string().max(PASSWORD_MAX).optional() }),
+  z.object({ type: z.literal("joinRoom"), username: z.string(), code: z.string().trim().toUpperCase().length(CODE_LENGTH), password: z.string().max(PASSWORD_MAX).optional() }),
+  z.object({ type: z.literal("leaveRoom") }),
+  z.object({ type: z.literal("lobbyTeam"), team: z.enum(TEAMS) }),
+  z.object({ type: z.literal("startMatch") }),
   // Um passo de movimento livre (be15): direção em cada eixo e o número do pedido.
   z.object({
     type: z.literal("move"),
@@ -25,6 +35,12 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("aim"), angle: z.number().finite().min(-180).max(180) }),
   // Botão direito com luneta (sniper, pistola, binóculo): começa ou para de mirar.
   z.object({ type: z.literal("scope"), on: z.boolean() }),
+  // Inventário (Tab): arrastar um item de um espaço para outro (troca os dois) e o
+  // botão direito, que manda o item da mochila para a barra ou da barra para a mochila.
+  z.object({ type: z.literal("moveItem"), from: itemRefSchema, to: itemRefSchema }),
+  z.object({ type: z.literal("quickMove"), from: itemRefSchema }),
+  // Arco: começa a puxar a corda (o tiro sai no "attack", ao soltar) ou desiste.
+  z.object({ type: z.literal("draw"), on: z.boolean() }),
   z.object({ type: z.literal("selectSlot"), slot: z.number().int().min(0).max(SLOT_COUNT - 1) }),
   z.object({ type: z.literal("cycleSlot"), delta: z.union([z.literal(1), z.literal(-1)]) }),
   z.object({ type: z.literal("reload") }),
@@ -38,6 +54,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   // Loja (be14): só o id do item vale. Preço e atributos que vierem junto são
   // descartados pelo Zod (objeto sem .strict()): o catálogo é do servidor.
   z.object({ type: z.literal("buyItem"), item: z.enum(SHOP_ITEM_IDS) }),
+  // Tecla G: solta a bandeira que está carregando (pique bandeira).
+  z.object({ type: z.literal("dropFlag") }),
   // Tecla F: detona todos os C4 do jogador.
   z.object({ type: z.literal("detonate") }),
   // Renascer depois do tempo na lápide.
@@ -103,11 +121,13 @@ export const BUILD_ERROR_CODE: Partial<Record<BuildResult, BuildErrorCode>> = {
   "behind-wall": "TORRE_ATRAS_DO_MURO",
 };
 
-export type ServerErrorCode = RoomError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | BuildErrorCode | "MENSAGEM_INVALIDA";
+export type ServerErrorCode = RoomError | LobbyError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | BuildErrorCode | "MENSAGEM_INVALIDA";
 
 export type ServerMessage =
-  | { type: "joined"; player: Player }
-  | { type: "room"; room: RoomSnapshot }
+  | { type: "rooms"; rooms: RoomSummary[] }
+  | { type: "lobby"; lobby: LobbyView }
+  // Saiu da sala (pediu, ou a conexão da sala acabou): volta para a tela inicial.
+  | { type: "left" }
   | { type: "view"; view: PlayerView }
   | { type: "pong"; t: number }
   // Aviso da mineradora e da bateria (o texto e o som ficam na tela).
@@ -128,10 +148,10 @@ export function omitUnchangedSight(view: PlayerView, lastSent: string[] | undefi
   return { ...view, sightRows: undefined };
 }
 
-// Tela (be20): view sem a visão do mapa reaproveita a última recebida.
-export function withLastSight(view: PlayerView, lastReceived: string[] | undefined): PlayerView {
-  if (view.sightRows || !lastReceived) return view;
-  return { ...view, sightRows: lastReceived };
+// Tela (be20): view sem a visão do mapa reaproveita a última recebida (e a memória do time também).
+export function withLastSight(view: PlayerView, lastReceived: string[] | undefined, lastTeam?: string[]): PlayerView {
+  const sight = view.sightRows || !lastReceived ? view : { ...view, sightRows: lastReceived };
+  return sight.teamRows || !lastTeam || view.teamVersion === undefined ? sight : { ...sight, teamRows: lastTeam };
 }
 
 export function parseClientMessage(raw: string): ClientMessage | null {

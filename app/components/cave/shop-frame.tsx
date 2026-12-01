@@ -9,14 +9,14 @@ const TILE_SIZE = 48;
 const tileStyle = (url: string | undefined) =>
   url ? { backgroundImage: `url(${url})`, backgroundSize: `${TILE_SIZE}px`, imageRendering: "pixelated" as const } : {};
 
-// Moldura da loja no estilo do mapa: parede de pedra em volta e chão da caverna dentro.
-export function ShopFrame({ children }: { children: ReactNode }) {
+// Moldura da loja (e do inventário) no estilo do mapa: parede de pedra em volta e chão da caverna dentro.
+export function ShopFrame({ children, label = "Loja" }: { children: ReactNode; label?: string }) {
   const wall = useTilePattern(SHEETS.tiles, [["parede-frente"]]);
   const floor = useTilePattern(SHEETS.tiles, [["chao-0", "chao-1"], ["chao-2", "chao-3"]]);
   return (
     <section
       role="dialog"
-      aria-label="Loja"
+      aria-label={label}
       className="w-full max-w-4xl p-3 shadow-[0_0_28px_rgba(168,85,247,0.5)] sm:p-4"
       style={{ backgroundColor: "#4a3563", ...tileStyle(wall) }}
     >

@@ -1,3 +1,4 @@
+import { BOW_DRAW } from "@/app/game/draw";
 import type { WeaponArt } from "@/app/lib/weapon-art";
 import type { Direction } from "@/app/types/cave";
 
@@ -90,7 +91,7 @@ export function weaponPose(art: WeaponArt, aimDegrees: number, u: number | null)
   }
   // Pistola e arco viram de cabeça para baixo ao mirar para a esquerda: espelha na vertical.
   const flipY = art.motion === "recoil" && Math.cos(aim) < 0;
-  return { rotation, dx: Math.cos(aim) * push, dy: Math.sin(aim) * push, scale, flipY };
+  return { rotation, dx: Math.cos(aim) * push, dy: Math.sin(aim) * push, scale: scale * (art.handScale ?? 1), flipY };
 }
 
 // O soco: o punho vai até 11 pixels à frente da mão e volta.
@@ -106,4 +107,20 @@ export function spinPose(now: number): { angle: number; look: Direction } {
   const angle = ((now / SPIN_TURN_MS) * 360) % 360;
   const looks: Direction[] = ["right", "down", "left", "up"];
   return { angle, look: looks[Math.round(angle / 90) % 4] };
+}
+
+// Arco puxado há `heldMs`: o quadro do arco (corda solta, meio puxada ou no máximo,
+// nos mesmos tempos dos níveis do tiro), o quanto o braço estica (cresce aos
+// poucos, sem pular) e, no máximo, o tremor da mão fazendo força.
+export function drawPose(heldMs: number): { frame: string; pull: number; shake: { x: number; y: number } } {
+  const level = BOW_DRAW.filter((step) => heldMs >= step.ms).length - 1;
+  const full = BOW_DRAW[BOW_DRAW.length - 1].ms;
+  const pull = 3 * Math.min(1, heldMs / full);
+  const frames = ["arco", "arco-puxado-1", "arco-puxado-2"];
+  const strain = level === BOW_DRAW.length - 1 ? 0.8 : 0;
+  return {
+    frame: frames[Math.max(0, level)],
+    pull,
+    shake: { x: Math.sin(heldMs * 0.11) * strain, y: Math.cos(heldMs * 0.157) * strain * 0.7 },
+  };
 }

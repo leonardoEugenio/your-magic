@@ -287,3 +287,54 @@ body {
 @supports not selector(::-webkit-scrollbar) {
   .pixel-scroll { scrollbar-width: thin; scrollbar-color: #a855f7 transparent; }
 }
+
+/* Fim da partida (pique bandeira): vitória com raios dourados e confete, derrota com chuva fria. */
+.match-won { background: radial-gradient(circle at 50% 40%, #6b3a1a 0%, #2a1630 55%, #0b0710 100%); }
+.match-lost { background: radial-gradient(circle at 50% 30%, #1e2a44 0%, #10141f 60%, #05060a 100%); }
+.match-result { animation: match-fade 500ms ease-out both; }
+@keyframes match-fade { from { opacity: 0; } to { opacity: 1; } }
+.match-title { text-shadow: 0 4px 0 #1c1326, 0 0 24px currentColor; animation: match-title 700ms cubic-bezier(0.2, 1.6, 0.4, 1) both; }
+@keyframes match-title { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.match-player { animation: match-player 500ms ease-out both; }
+@keyframes match-player { from { transform: translateY(30px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.match-rays { background: repeating-conic-gradient(from 0deg, rgba(253, 230, 138, 0.07) 0deg 10deg, transparent 10deg 20deg); animation: match-rays 18s linear infinite; }
+@keyframes match-rays { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.match-confetti { position: absolute; top: -12px; width: 8px; height: 12px; animation: match-confetti linear infinite; }
+@keyframes match-confetti { from { transform: translateY(0) rotate(0); } to { transform: translateY(110vh) rotate(720deg); } }
+.match-rain { position: absolute; top: -40px; width: 2px; height: 28px; background: linear-gradient(transparent, #8fb4e8); opacity: 0.5; animation: match-rain linear infinite; }
+@keyframes match-rain { from { transform: translateY(0) translateX(0); } to { transform: translateY(110vh) translateX(-40px); } }
+.flag-banner { animation: flag-banner 1.2s ease-in-out infinite; }
+@keyframes flag-banner { 50% { box-shadow: 0 0 22px #fbbf24; } }
+
+/* Aviso grande do jogo (game-alert.tsx): desce quicando, alerta pulsa, a barra esvazia. */
+.game-alert { animation: game-alert-in 520ms cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+@keyframes game-alert-in { from { transform: translateY(-140%) scale(0.9); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+.game-alert-alarm { animation: game-alert-in 520ms cubic-bezier(0.2, 1.5, 0.4, 1) both, game-alert-pulse 900ms ease-in-out 520ms infinite; }
+@keyframes game-alert-pulse { 50% { box-shadow: 0 0 0 4px #0e0914, 0 0 46px var(--alert-glow); } }
+.game-alert-icon { animation: game-alert-icon 900ms ease-in-out infinite; }
+@keyframes game-alert-icon { 50% { transform: translateY(-3px) rotate(-4deg); } }
+.game-alert-timer { width: 100%; animation: game-alert-timer linear both; }
+@keyframes game-alert-timer { to { width: 0; } }
+.flag-arrow { animation: flag-arrow 1s ease-in-out infinite; }
+@keyframes flag-arrow { 50% { transform: scale(1.08); box-shadow: 0 0 28px rgba(239, 68, 68, 0.85); } }
+/* Aviso da mineradora saindo: encolhe e sobe até a faixa do alto, que nasce grande e assenta. */
+.game-alert.game-alert-dock { animation: game-alert-dock 600ms cubic-bezier(0.5, 0, 0.3, 1) both; }
+@keyframes game-alert-dock { to { transform: translateY(-62px) scale(0.42); opacity: 0; } }
+.miner-timer { animation: miner-timer-in 520ms cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+@keyframes miner-timer-in { from { transform: translateY(48px) scale(2.2); opacity: 0; } 60% { opacity: 1; } to { transform: translateY(0) scale(1); opacity: 1; } }
+
+/* Telas de sala (menu e lobby). */
+.game-title { text-shadow: 0 4px 0 #3b2a4f, 0 8px 0 #1c1326, 0 0 30px rgba(192, 132, 252, 0.7); animation: game-title 4s ease-in-out infinite; }
+@keyframes game-title { 50% { transform: translateY(-4px); } }
+.menu-spark { position: absolute; bottom: -10px; width: 4px; height: 4px; background: #c084fc; box-shadow: 0 0 8px #c084fc; opacity: 0; animation: menu-spark linear infinite; }
+@keyframes menu-spark { 10% { opacity: 0.8; } 90% { opacity: 0.6; } to { transform: translateY(-105vh); opacity: 0; } }
+.menu-button { box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.35), 0 0 0 3px #0e0914; transition: transform 120ms, filter 120ms; }
+.menu-button:hover:not(:disabled) { filter: brightness(1.15); transform: translateY(-2px); }
+.menu-button:active:not(:disabled) { transform: translateY(1px); }
+.menu-button:disabled { filter: grayscale(0.7) brightness(0.6); cursor: not-allowed; }
+.menu-start { animation: menu-start 1.4s ease-in-out infinite; }
+@keyframes menu-start { 50% { box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.35), 0 0 0 3px #0e0914, 0 0 26px #fbbf24; } }
+.lobby-dots::after { content: "…"; animation: lobby-dots 1.2s steps(3) infinite; display: inline-block; overflow: hidden; vertical-align: bottom; width: 0; }
+@keyframes lobby-dots { to { width: 1.2em; } }
+.lobby-card { animation: lobby-card 380ms cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+@keyframes lobby-card { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }

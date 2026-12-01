@@ -15,9 +15,10 @@ type WeaponShopProps = {
   points: number;
   // Material industrial (a bateria custa também).
   industrial?: number;
-  // Barra sem espaço livre: nada pode ser comprado.
+  // Barra e mochila sem espaço livre: nada pode ser comprado.
   slotsFull: boolean;
   // Primeiro espaço livre da barra (-1 se cheia): para onde o item comprado voa.
+  // Barra cheia: ele voa para a mochila.
   nextSlot?: number;
   onBuy: (item: ShopItemId) => void;
   onClose: () => void;
@@ -25,7 +26,7 @@ type WeaponShopProps = {
 
 // Por que o item não pode ser comprado agora (null = pode).
 function blockedReason(item: ShopItem, points: number, industrial: number, slotsFull: boolean): string | null {
-  if (slotsFull) return "Barra cheia";
+  if (slotsFull) return "Barra e mochila cheias";
   if (points < item.weapon.price) return `Faltam ${item.weapon.price - points} de matéria`;
   const lacking = item.weapon.industrialPrice ?? 0;
   if (industrial < lacking) return `Faltam ${lacking - industrial} de industrial`;
@@ -54,7 +55,7 @@ export function WeaponShop({ points, industrial = 0, slotsFull, nextSlot = -1, o
   // Compra liberada pelo botão: o ícone voa para a barra enquanto o servidor confirma.
   function handleBuy(id: ShopItemId) {
     const icon = document.querySelector<HTMLElement>("[data-shop-icon] [data-item-icon]");
-    if (icon && nextSlot >= 0) flyToSlot(icon, nextSlot + 1);
+    if (icon && !slotsFull) flyToSlot(icon, nextSlot + 1);
     onBuy(id);
   }
 

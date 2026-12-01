@@ -126,3 +126,11 @@ export function minerView(cave: Cave, sightRows: string[], reveal: boolean): Min
   const remaining = miner.battery ? Math.max(0, miner.battery.endsAt - miner.lastTick) : 0;
   return { x: miner.position.x, y: miner.position.y, area: yard, on: miner.battery !== null, remainingMs: remaining };
 }
+
+// Mineradora ligada: de que time é a bateria e quanto falta para ela desligar. Vai para
+// todo mundo (o aviso no alto da tela mostra a contagem até para o time inimigo).
+export function minerTimer(cave: Cave, now: number): { team: Team; remainingMs: number; totalMs: number } | undefined {
+  const battery = cave.miner?.battery;
+  if (!battery) return undefined;
+  return { team: battery.team, remainingMs: Math.max(0, battery.endsAt - now), totalMs: BATTERY_MS };
+}

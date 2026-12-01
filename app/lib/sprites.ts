@@ -8,6 +8,8 @@ import torreAzul from "@/public/sprites/construcoes/torre-azul.json";
 import torreVermelho from "@/public/sprites/construcoes/torre-vermelho.json";
 import aventureiroAzul from "@/public/sprites/personagens/aventureiro-azul.json";
 import aventureiroVermelho from "@/public/sprites/personagens/aventureiro-vermelho.json";
+import posesAzul from "@/public/sprites/personagens/poses-azul.json";
+import posesVermelho from "@/public/sprites/personagens/poses-vermelho.json";
 import tiles from "@/public/sprites/tiles/caverna.json";
 import sucata from "@/public/sprites/tiles/sucata.json";
 
@@ -41,6 +43,8 @@ export const SHEETS = {
   azul: sheet("/sprites/construcoes/base-azul.png", construcoesAzul as RawSheet),
   aventureiroVermelho: sheet("/sprites/personagens/aventureiro-vermelho.png", aventureiroVermelho as RawSheet),
   aventureiroAzul: sheet("/sprites/personagens/aventureiro-azul.png", aventureiroAzul as RawSheet),
+  posesVermelho: sheet("/sprites/personagens/poses-vermelho.png", posesVermelho as RawSheet),
+  posesAzul: sheet("/sprites/personagens/poses-azul.png", posesAzul as RawSheet),
 };
 
 export type SheetName = keyof typeof SHEETS;
@@ -51,6 +55,8 @@ export const buildingSheet = (team: Team): Sheet => SHEETS[team];
 // Torre de Vigia de cada time (a torre alta e os pés da escada).
 export const towerSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.torreVermelho : SHEETS.torreAzul);
 export const houseSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.casaVermelho : SHEETS.casaAzul);
+// Poses de vitória e derrota (telas do fim da partida).
+export const posesSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.posesVermelho : SHEETS.posesAzul);
 export const heroSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.aventureiroVermelho : SHEETS.aventureiroAzul);
 
 let loading: Promise<boolean> | null = null;

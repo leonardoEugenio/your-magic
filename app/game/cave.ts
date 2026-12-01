@@ -12,6 +12,8 @@ import { facingFor, MOVE_STEP_MS, stepBody, TURBO_SPEED } from "@/app/game/body"
 import { cheatOn } from "@/app/game/cheats";
 import { AIM_SPEED, aimingScope, setAiming } from "@/app/game/scope";
 import { startSpin } from "@/app/game/spin";
+import { BACKPACK_SIZE } from "@/app/game/inventory";
+import { releaseDraw } from "@/app/game/draw";
 import { placeBattery } from "@/app/game/miner";
 import { blocksBody } from "@/app/game/structures";
 import { entranceBlocks, towerPairsOf } from "@/app/game/tower";
@@ -31,7 +33,7 @@ export type AttackResult = "battery" | "battery-failed" | "broke" | "cracked" | 
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
-  const cave: Cave = { map, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), houses: [], notices: [] };
+  const cave: Cave = { map, flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), houses: [], notices: [] };
   buildHouses(cave);
   // A mineradora nasce desligada: só produz com a bateria encaixada.
   if (map.miner) cave.miner = { position: { ...map.miner }, battery: null, stored: 0, nextAt: 0, lastTick: 0, inside: new Map() };
@@ -54,6 +56,8 @@ export function spawnPlayer(cave: Cave, id: string, username: string, team: Team
     aimAngle: team === "vermelho" ? 0 : 180,
     lookAngle: team === "vermelho" ? 0 : 180,
     slots: [punchSlot(), ...Array<null>(SLOT_COUNT - 1).fill(null)],
+    backpack: Array<null>(BACKPACK_SIZE).fill(null),
+    armor: null,
     selectedSlot: 0,
     steps: 0,
     punches: 0,
@@ -115,6 +119,8 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   if (!player) return "unknown-player";
   player.inputSeq = Math.max(player.inputSeq, seq);
   if (dx === 0 && dy === 0) return "blocked";
+  // Partida acabou (alguém fez o ponto): ninguém anda até a próxima começar.
+  if (cave.winner) return "blocked";
   // be22: durante o dash o boneco não anda (é o dash que o leva). be30: nem
   // durante o empurrão da explosão.
   if (player.dashing || player.knockback) return "blocked";
@@ -128,8 +134,9 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   player.facing = facingFor(dx, dy, player.facing);
   // No telhado (andar 1) só se anda dentro da área da casa.
   const solid = (x: number, y: number) => (player.floor === 1 ? blocksOnRoof(cave, x, y) : blocksBody(cave, x, y, player.team));
-  // Mirando (botão direito com luneta), anda a 1/3 da velocidade.
-  const speed = (cheatOn(player, "turbo") ? TURBO_SPEED : 1) * (aimingScope(player) ? AIM_SPEED : 1);
+  // Mirando (botão direito com luneta) ou puxando a corda do arco, anda a 1/3 da velocidade.
+  const slowed = aimingScope(player) !== undefined || player.drawingSince !== undefined;
+  const speed = (cheatOn(player, "turbo") ? TURBO_SPEED : 1) * (slowed ? AIM_SPEED : 1);
   const { at } = stepBody(player.exact, dx, dy, solid, speed);
   // A escada da torre de vigia é uma parede pelos lados: só se entra de frente.
   if (player.floor === 0 && entranceBlocks(towerPairsOf(cave), at.x, at.y)) return "blocked";
@@ -156,11 +163,15 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
 
   const slot = player.slots[player.selectedSlot];
   if (!slot || !isReady(slot)) return "no-weapon";
+  // Com a bandeira na mão não se usa arma nem item (solta com G); com a partida acabada, nada.
+  if (player.carrying || cave.winner) return "no-weapon";
   // O binóculo só mira (botão direito): o clique não bate.
   if (slot.weapon.scope && !isRanged(slot.weapon)) return "no-weapon";
   // Girando com o machado não se golpeia (o giro já fere em volta).
   if (player.dashing || player.knockback || player.spinning) return "too-soon";
   if (special && slot.weapon.spin) return startSpin(cave, player, slot.weapon, now) ? "swung" : "too-soon";
+  // O botão direito não faz nada com o arco (por enquanto).
+  if (special && slot.weapon.draw) return "no-weapon";
   const rushed = cheatOn(player, "noCooldown");
   if (!rushed && (now - player.lastPunchAt < slot.weapon.cooldown || now < player.reloadReadyAt)) return "too-soon";
   if (!rushed && punchBlockResting(player, slot.weapon, now)) return "too-soon";
@@ -192,7 +203,9 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
     player.hitAngle = player.aimAngle;
     return "planted";
   }
-  if (isRanged(slot.weapon) && fire(cave, player, now) === "no-ammo") return "no-ammo";
+  // Arco: o nível da corda puxada decide alcance e velocidade da flecha.
+  const draw = slot.weapon.draw ? releaseDraw(player, slot.weapon, now) : undefined;
+  if (isRanged(slot.weapon) && fire(cave, player, now, draw) === "no-ammo") return "no-ammo";
 
   player.lastPunchAt = now;
   player.punches += 1;
@@ -209,8 +222,9 @@ export function selectSlot(cave: Cave, id: string, slot: number): boolean {
   if (!player || !Number.isInteger(slot) || slot < 0 || slot >= SLOT_COUNT) return false;
   const changed = player.selectedSlot !== slot;
   player.selectedSlot = slot;
-  // Trocar de arma solta a mira (a arma nova pode nem ter luneta).
+  // Trocar de arma solta a mira (a arma nova pode nem ter luneta) e a corda do arco.
   if (changed) setAiming(player, false);
+  if (changed) player.drawingSince = undefined;
   return changed;
 }
 

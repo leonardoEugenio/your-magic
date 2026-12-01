@@ -1,3 +1,4 @@
+import { BOW_DRAW } from "@/app/game/draw";
 import { STARTING_PUNCH } from "@/app/types/cave";
 import type { ShopCategory, ShopItem, ShopItemId } from "@/app/types/shop";
 import type { Weapon } from "@/app/types/weapon";
@@ -66,7 +67,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("arco", "arma", {
     name: "Arco",
-    description: "Uma flecha de 33,4 de dano até 7 células; volta sozinha em 600 ms por 1 de matéria.",
+    description: "Segure o clique para puxar a corda e solte para atirar (33,4 de dano). Clique rápido: metade do alcance. Meio puxado: alcance normal e 25% mais rápida. Puxada no máximo (a mão treme): 50% mais longe e 50% mais rápida. A flecha volta sozinha em 600 ms por 1 de matéria.",
     price: 10,
     weapon_type: "projetil",
     damage: 1,
@@ -81,6 +82,8 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     ammo_cost: 1,
     reloadMs: 600,
     autoReload: true,
+    // Clique rápido, meio puxado e no máximo (app/game/draw.ts).
+    draw: BOW_DRAW,
   }),
   item("pistola", "arma", {
     name: "Pistola",

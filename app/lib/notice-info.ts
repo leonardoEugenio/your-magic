@@ -1,14 +1,22 @@
 import type { NoticeCode } from "@/app/types/notice";
 
-// Texto de cada aviso do servidor (mineradora e bateria). Nenhum diz onde fica
-// a mineradora: o time inimigo só fica sabendo que ela ligou.
-export const NOTICE_INFO: Record<NoticeCode, { title: string; message: string; sound: "alarm" | "chime" | null }> = {
-  MINER_ON_ENEMY: { title: "Alerta!", message: "O time inimigo ligou a mineradora.", sound: "alarm" },
-  MINER_ON_OWN: { title: "Mineradora ligada", message: "Seu time ligou a mineradora por 5 minutos.", sound: "chime" },
-  MINER_OFF_OWN: { title: "Mineradora desligada", message: "A bateria acabou.", sound: null },
-  BATTERY_FAR: { title: "Bateria", message: "Chegue mais perto do encaixe da mineradora.", sound: null },
-  BATTERY_BUSY: { title: "Bateria", message: "A mineradora já está ligada.", sound: null },
-  BATTERY_NO_MINER: { title: "Bateria", message: "Não há mineradora neste mapa.", sound: null },
-  GROUND_FULL: { title: "Chão cheio", message: "Limite de 20 itens no chão. Exploda um C4 para plantar outro.", sound: null },
-  CELL_FULL: { title: "C4", message: "Só cabem 2 C4 no mesmo lugar.", sound: null },
+// Texto de cada aviso do servidor (mineradora, bateria e pique bandeira). Nenhum diz
+// onde fica a mineradora: o time inimigo só fica sabendo que ela ligou.
+// `tone`: alerta (vermelho), boa notícia (dourado) ou só informação (roxo) · `icon`: o
+// desenho do aviso (um quadro da folha de itens, ou a bandeira do próprio time ou do inimigo).
+export type NoticeTone = "alarm" | "good" | "info";
+export type NoticeIcon = { item: string } | { flag: "mine" | "enemy" };
+
+export const NOTICE_INFO: Record<NoticeCode, { title: string; message: string; sound: "alarm" | "chime" | null; tone: NoticeTone; icon: NoticeIcon }> = {
+  MINER_ON_ENEMY: { title: "Alerta!", message: "O time inimigo ligou a mineradora.", sound: "alarm", tone: "alarm", icon: { item: "bateria" } },
+  MINER_ON_OWN: { title: "Mineradora ligada", message: "Seu time ligou a mineradora por 5 minutos.", sound: "chime", tone: "good", icon: { item: "bateria" } },
+  MINER_OFF_OWN: { title: "Mineradora desligada", message: "A bateria acabou.", sound: null, tone: "info", icon: { item: "bateria" } },
+  BATTERY_FAR: { title: "Bateria", message: "Chegue mais perto do encaixe da mineradora.", sound: null, tone: "info", icon: { item: "bateria" } },
+  BATTERY_BUSY: { title: "Bateria", message: "A mineradora já está ligada.", sound: null, tone: "info", icon: { item: "bateria" } },
+  BATTERY_NO_MINER: { title: "Bateria", message: "Não há mineradora neste mapa.", sound: null, tone: "info", icon: { item: "bateria" } },
+  GROUND_FULL: { title: "Chão cheio", message: "Limite de 20 itens no chão. Exploda um C4 para plantar outro.", sound: null, tone: "info", icon: { item: "c4" } },
+  CELL_FULL: { title: "C4", message: "Só cabem 2 C4 no mesmo lugar.", sound: null, tone: "info", icon: { item: "c4" } },
+  FLAG_STOLEN: { title: "Bandeira roubada!", message: "O time inimigo pegou a sua bandeira. Derrube quem está com ela!", sound: "alarm", tone: "alarm", icon: { flag: "mine" } },
+  FLAG_TAKEN: { title: "Bandeira inimiga!", message: "Seu time pegou a bandeira inimiga. Leve ela para dentro da sua casa!", sound: "chime", tone: "good", icon: { flag: "enemy" } },
+  FLAG_RETURNED: { title: "Bandeira de volta", message: "A sua bandeira voltou para a casa.", sound: "chime", tone: "good", icon: { flag: "mine" } },
 };

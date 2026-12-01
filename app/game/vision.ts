@@ -12,6 +12,9 @@ import type {
 import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import { sightBlockers, structureView } from "@/app/game/structures";
 import { aimingScope } from "@/app/game/scope";
+import { flagView } from "@/app/game/ctf";
+import { rememberForTeam } from "@/app/game/team-memory";
+import { minerTimer } from "@/app/game/miner";
 import { elevatedRadius, inRoom, roofSeenFromGround, seenFromRoof, seesPlayer } from "@/app/game/house";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
@@ -45,6 +48,7 @@ function slotView(slot: WeaponSlot): SlotView {
     ammoCost: isRanged(slot.weapon) ? slot.weapon.ammo_cost : null,
     ammoIndustrialCost: isRanged(slot.weapon) ? (slot.weapon.ammoIndustrialCost ?? 0) : 0,
     ...(slot.weapon.scope && { scope: slot.weapon.scope, range: slot.weapon.max_range }),
+    ...(slot.weapon.draw && { draw: true }),
   };
 }
 
@@ -65,6 +69,8 @@ function spriteOf(player: CavePlayer): SpriteState {
     hitAngle: player.hitAngle,
     dead: player.dead !== undefined,
     ...(player.spinning && { spinning: true }),
+    ...(player.drawingSince !== undefined && { drawing: true }),
+    ...(player.carrying && { carryingFlag: player.carrying }),
   };
 }
 
@@ -200,6 +206,8 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     ...{ self: spriteOf(me), selfAt: { ...me.exact }, inputSeq: me.inputSeq },
     slots: me.slots.map((slot) => slot?.weapon.name ?? null),
     slotDetails: me.slots.map((slot) => (slot ? slotView(slot) : null)),
+    backpack: me.backpack.map((slot) => (slot ? slotView(slot) : null)),
+    armor: me.armor ? slotView(me.armor) : null,
     selectedSlot: me.selectedSlot,
     points: me.points,
     industrial: me.industrial,
@@ -208,5 +216,15 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     aimAngle: me.aimAngle,
     ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
     lit: litInView,
+    ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),
+    allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),
+    // Memória do time (o "ver tudo" não conta como explorado).
+    ...(!reveal && teamMemoryView(cave, me.team, playerId, sightRows)),
+    ...flagView(cave, now, (x, y) => reveal || (sightRows[y]?.[x] ?? HIDDEN) !== HIDDEN, me.exact),
   };
+}
+
+function teamMemoryView(cave: Cave, team: Team, playerId: string, sightRows: string[]) {
+  const { rows, version } = rememberForTeam(cave, team, playerId, sightRows);
+  return { teamRows: rows, teamVersion: version };
 }

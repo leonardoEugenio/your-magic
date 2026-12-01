@@ -21,7 +21,13 @@ async function main() {
 
   server.on("upgrade", (req, socket, head) => {
     if (req.url !== ROOM_SOCKET_PATH) return handleNextUpgrade(req, socket, head);
-    wss.handleUpgrade(req, socket, head, (ws) => wss.emit("connection", ws, req));
+    const from = req.socket.remoteAddress;
+    wss.handleUpgrade(req, socket, head, (ws) => {
+      // Uma linha por jogador que conecta ou sai (ajuda a achar quem não consegue entrar).
+      console.log(`[jogo] conectou ${from}`);
+      ws.on("close", () => console.log(`[jogo] saiu ${from}`));
+      wss.emit("connection", ws, req);
+    });
   });
 
   server.listen(port, () => {

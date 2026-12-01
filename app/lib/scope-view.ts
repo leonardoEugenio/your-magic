@@ -15,7 +15,9 @@ export function heldRangeOf(view: PlayerView): number {
   return Math.max(0, (view.slotDetails[view.selectedSlot]?.range ?? 0) - 1);
 }
 
-// Quanto da velocidade normal o passo previsto anda: 1/3 mirando com luneta na mão.
-export function aimSpeed(view: PlayerView, scoping: boolean): number {
-  return scoping && heldScopeOf(view) ? AIM_SPEED : 1;
+// Quanto da velocidade normal o passo previsto anda: 1/3 mirando com luneta na mão
+// ou puxando a corda do arco (o servidor faz a mesma conta em app/game/cave.ts).
+export function aimSpeed(view: PlayerView, scoping: boolean, drawing = false): number {
+  const bow = view.slotDetails[view.selectedSlot]?.draw === true;
+  return (scoping && heldScopeOf(view)) || (drawing && bow) ? AIM_SPEED : 1;
 }

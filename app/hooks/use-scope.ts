@@ -57,7 +57,14 @@ export function useScopeState(send: (message: ClientMessage) => void, viewRef: R
     setScoping(active);
     send({ type: "scope", on: active });
   }, [send, viewRef]);
-  // Quanto da velocidade o passo previsto anda (1/3 mirando com luneta).
-  const speed = useCallback((view: PlayerView) => aimSpeed(view, scopingRef.current), []);
-  return { scoping, scope, aimSpeed: speed };
+  // Arco: puxando a corda (o tiro sai no "attack", ao soltar).
+  const drawingRef = useRef(false);
+  const draw = useCallback((on: boolean) => {
+    if (on === drawingRef.current) return;
+    drawingRef.current = on;
+    send({ type: "draw", on });
+  }, [send]);
+  // Quanto da velocidade o passo previsto anda (1/3 mirando com luneta ou puxando o arco).
+  const speed = useCallback((view: PlayerView) => aimSpeed(view, scopingRef.current, drawingRef.current), []);
+  return { scoping, scope, draw, aimSpeed: speed };
 }
