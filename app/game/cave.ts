@@ -20,7 +20,7 @@ import { releaseDraw } from "@/app/game/draw";
 import { placeBattery } from "@/app/game/miner";
 import { blocksBody } from "@/app/game/structures";
 import { entranceBlocks, towerPairsOf } from "@/app/game/tower";
-import { stepSounds } from "@/app/game/step-sounds";
+import { footstep, stepSounds } from "@/app/game/step-sounds";
 import { blocksOnRoof, buildHouses, roofStrike, takeStairs } from "@/app/game/house";
 import { dashResting, isPunch, punchBlockResting, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
@@ -159,6 +159,7 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   while (player.walked >= 0.5) {
     player.walked -= 0.5;
     player.steps += 1;
+    footstep(cave, player);
   }
 
   return walked > 0 ? "moved" : "blocked";
