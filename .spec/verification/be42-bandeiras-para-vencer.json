@@ -1,0 +1,37 @@
+{
+  "feature": "be42-bandeiras-para-vencer",
+  "timestamp": "2026-12-01T21:05:01.663Z",
+  "gitRev": "29b1e12",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 697,
+  "results": {
+    "AC-420": {
+      "status": "pass",
+      "testName": "be42 — escolher as bandeiras ao criar a sala @spec:AC-420 o cartão oferece 1, 3 e 5 bandeiras, com 3 já marcado @spec:AC-420 o cartão oferece 1, 3 e 5 bandeiras, com 3 já marcado",
+      "method": "jest-json"
+    },
+    "AC-421": {
+      "status": "pass",
+      "testName": "be42 — a sala guarda a meta de bandeiras @spec:AC-421 a meta escolhida fica na sala e aparece no lobby de todos os jogadores @spec:AC-421 a meta escolhida fica na sala e aparece no lobby de todos os jogadores",
+      "method": "jest-json"
+    },
+    "AC-422": {
+      "status": "pass",
+      "testName": "be42 — bandeiras para vencer @spec:AC-422 captura antes da meta vale um ponto, a bandeira volta e a partida segue @spec:AC-422 captura antes da meta vale um ponto, a bandeira volta e a partida segue",
+      "method": "jest-json"
+    },
+    "AC-423": {
+      "status": "pass",
+      "testName": "be42 — bandeiras para vencer @spec:AC-423 a captura que alcança a meta encerra a partida com a vitória do time @spec:AC-423 a captura que alcança a meta encerra a partida com a vitória do time",
+      "method": "jest-json"
+    },
+    "AC-424": {
+      "status": "pass",
+      "testName": "be42 — bandeiras para vencer @spec:AC-424 a visão de cada jogador traz o placar e a meta, começando em 0 × 0 @spec:AC-424 a visão de cada jogador traz o placar e a meta, começando em 0 × 0",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
