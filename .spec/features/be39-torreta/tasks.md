@@ -26,6 +26,6 @@
 ## T-163 — Torreta na tela: base, cano girando, bala e convite de recarga [pendente]
 
 - Refs: US-132, US-133, AC-399, AC-400, AC-402, AC-403
-- Arquivos: app/lib/turret-scene.ts, app/lib/cave-scene.ts, app/lib/structure-art.ts, app/lib/weapon-art.ts, app/components/cave/projectile-sprite.tsx, app/components/cave/status-bars.tsx, app/components/cave/turret-reload-hint.tsx, __tests__/lib/be39-torreta-tela.test.tsx
+- Arquivos: app/lib/turret-scene.ts, app/lib/cave-scene.ts, app/lib/sprites.ts, app/lib/structure-art.ts, app/lib/weapon-art.ts, app/components/cave/projectile-sprite.tsx, app/components/cave/cave-view.tsx, app/components/cave/turret-reload-hint.tsx, app/types/weapon.ts, app/game/vision.ts, __tests__/lib/be39-torreta-tela.test.tsx
 - Notas: depende da T-161 (view) e da T-162 (folhas). Camada própria na cena (como a mineradora): base do time + cano girado no ângulo da view, suavizado entre ticks. "Torreta" usa a `bala` no desenho do projétil. O convite vem da view (`turretReload: { amount, matter, industrial, affordable }`).
 - Esforço: medio
