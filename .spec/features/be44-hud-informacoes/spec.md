@@ -93,6 +93,12 @@ deixar passar que dá para apertar F ali.
 - **Quando** a tela mostra o convite da tecla F
 - **Então** o convite aparece num balão de pixel art (folha `hud/balao`, com a tecla F desenhada) preso ao mapa em cima da loja, do armazém, da torreta ou do aliado; a faixa de texto embaixo do boneco não aparece mais
 
+#### AC-449 — Os textos de ajuda e de evento são grandes e chamam atenção
+
+- **Dado** qualquer texto de ajuda ou de evento na tela (F para abrir a loja ou o armazém, F para recarregar a torreta, F para curar, "Sem munição: aperte R", o aviso de quem está com a sua bandeira e o tempo da mineradora)
+- **Quando** ele aparece
+- **Então** ele aparece no destaque dos avisos da bandeira: letra grande (pelo menos 18 px, em negrito, com sombra), moldura grossa na cor do tipo (dourado para o que dá para fazer, vermelho para o que falta ou é perigo) com brilho, e uma entrada com quique e pulsar leve enquanto está na tela; a tecla (F, R) vem desenhada como uma tecla dourada
+
 #### AC-440 — A view diz onde ficam o armazém e a torreta
 
 - **Dado** um jogador perto do armazém do time e de uma torreta do time
