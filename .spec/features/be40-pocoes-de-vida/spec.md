@@ -88,11 +88,11 @@ Como jogador, quero curar um companheiro de time colado em mim apertando F, para
 - **Quando** o jogador aperta F
 - **Então** depois de 800 ms Ana fica com 55 e a poção some; se Ana se afastar mais de 1 célula ou morrer antes, a cura é cancelada e a poção fica
 
-#### AC-414 — Com o convite de cura, F cura em vez de abrir o baú, recarregar a torreta ou detonar o C4
+#### AC-414 — Com o convite de cura, F cura em vez de abrir a loja ou o armazém, recarregar a torreta ou detonar o C4
 
-- **Dado** o convite de cura na tela e, ao mesmo tempo, o baú, a torreta ou um C4 plantado
+- **Dado** o convite de cura na tela e, ao mesmo tempo, a loja, o armazém, a torreta ou um C4 plantado
 - **Quando** o jogador aperta F
-- **Então** F cura o aliado; os convites do baú e da torreta somem enquanto o de cura aparece; sem convite de cura, F faz o que já fazia
+- **Então** F cura o aliado; os convites da loja, do armazém e da torreta somem enquanto o de cura aparece; sem convite de cura, F faz o que já fazia
 
 ### US-137 — Ver e ouvir a cura
 
@@ -126,7 +126,7 @@ Como jogador, quero ver e ouvir quando alguém é curado, para saber que a poç�
 | ASM-283 | "1 célula" = a célula do aliado é vizinha à do jogador (inclusive na diagonal) ou a mesma, no mesmo andar | aberta | — |
 | ASM-284 | A cura não passa da vida máxima (com armadura de vida extra, o máximo dela). Vida cheia: o clique avisa "Sua vida já está cheia" e o aliado de vida cheia não ganha convite | aberta | — |
 | ASM-285 | Com mais de um aliado ferido perto, o convite e o F valem para o mais perto | aberta | — |
-| ASM-286 | Com o convite de cura, F cura antes de tudo (torreta, baú e C4); sem ele, F continua como antes | aberta | — |
+| ASM-286 | Com o convite de cura, F cura antes de tudo (torreta, loja, armazém e C4); sem ele, F continua como antes | aberta | — |
 | ASM-287 | Ganho de velocidade e de dano ficam no catálogo como 0 e não fazem nada nesta entrega | aberta | — |
 | ASM-288 | A loja ganha a aba "Poções" (categoria `pocao`); nomes "Poção de Vida Pequena/Média/Grande", ids `pocao-vida-pequena`, `pocao-vida-media`, `pocao-vida-grande` | aberta | — |
 | ASM-289 | As bolhas duram 1 s e todos que veem o boneco veem as bolhas; o som `cura-refrigerante` é ouvido até 6 células | aberta | — |

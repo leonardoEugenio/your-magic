@@ -8,6 +8,7 @@ import { TILE_PX } from "@/app/lib/map-chunks";
 import type { Frames } from "@/app/lib/pixi-textures";
 import { heroSheet, SHEETS } from "@/app/lib/sprites";
 import { weaponArt } from "@/app/lib/weapon-art";
+import { healBubbleFrame } from "@/app/lib/heal-bubbles";
 import { liftPxAt, towerPairs, type TowerPair } from "@/app/lib/tower-lift";
 import type { PlayerView, SpriteState } from "@/app/types/cave";
 
@@ -38,8 +39,10 @@ type Actor = {
   // Bandeira inimiga na mão (pique bandeira).
   banner: InstanceType<Pixi["Sprite"]>;
   roofShadow: InstanceType<Pixi["Graphics"]>;
-  seen: { steps: number; punches: number; dashes: number; forges: number };
-  at: { step: number; punch: number; dash: number; forge: number };
+  // be40: bolhas verdes de cura, por cima do boneco.
+  bubbles: InstanceType<Pixi["Sprite"]>;
+  seen: { steps: number; punches: number; dashes: number; forges: number; heals: number };
+  at: { step: number; punch: number; dash: number; forge: number; heal: number };
   animating: boolean;
   // Quando a tela viu este boneco começar a puxar a corda (os outros jogadores).
   drawSeen?: number;
@@ -66,6 +69,7 @@ function showTomb(actor: Actor, frames: Frames, at: Point, snap: (value: number)
   actor.fist.visible = false;
   actor.flash.visible = false;
   actor.slash.visible = false;
+  actor.bubbles.visible = false;
   box.position.set(snap((at.x + 0.5) * TILE_PX), snap((at.y + 0.8) * TILE_PX));
   box.zIndex = actor.floor * 10_000 + box.position.y;
   actor.roofShadow.visible = false;
@@ -97,14 +101,18 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     const banner = new PIXI.Sprite();
     banner.anchor.set(0.3, 1);
     banner.visible = false;
-    box.addChild(roofShadow, body, weapon, fist, flash, slash, whirl, banner);
+    const bubbles = new PIXI.Sprite();
+    bubbles.anchor.set(0.5, 1);
+    bubbles.visible = false;
+    bubbles.zIndex = 4;
+    box.addChild(roofShadow, body, weapon, fist, flash, slash, whirl, banner, bubbles);
     layer.addChild(box);
     const now = performance.now();
     const { steps, punches, dashes, forges } = sprite;
     return {
-      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, flash, slash, whirl, banner, roofShadow, animating: false,
-      seen: { steps, punches, dashes, forges },
-      at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS },
+      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, flash, slash, whirl, banner, roofShadow, bubbles, animating: false,
+      seen: { steps, punches, dashes, forges, heals: sprite.heals ?? 0 },
+      at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS, heal: -Infinity },
     };
   }
 
@@ -127,7 +135,8 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         if (sprite.punches !== seen.punches) at.punch = now;
         if (sprite.dashes !== seen.dashes) at.dash = now;
         if (sprite.forges !== seen.forges) at.forge = now;
-        actor.seen = { steps: sprite.steps, punches: sprite.punches, dashes: sprite.dashes, forges: sprite.forges };
+        if ((sprite.heals ?? 0) !== seen.heals) at.heal = now;
+        actor.seen = { steps: sprite.steps, punches: sprite.punches, dashes: sprite.dashes, forges: sprite.forges, heals: sprite.heals ?? 0 };
         Object.assign(actor, { sprite, floor, self });
       }
     },
@@ -227,7 +236,12 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           fist.position.set(hand.x + Math.cos(rad) * fistReach(u), hand.y + Math.sin(rad) * fistReach(u));
           fist.zIndex = 2;
         }
-        const animating = punching || dashing || forging || spin !== null || bow !== null || sprite.carryingFlag !== undefined;
+        // be40: curado há pouco: as bolhas verdes sobem em volta do boneco.
+        const bubbleFrame = healBubbleFrame(now - actor.at.heal);
+        const bubbleTexture = bubbleFrame ? frames(SHEETS.bolhasCura, bubbleFrame) : null;
+        actor.bubbles.visible = bubbleTexture !== null;
+        if (bubbleTexture) actor.bubbles.texture = bubbleTexture;
+        const animating = punching || dashing || forging || spin !== null || bow !== null || sprite.carryingFlag !== undefined || bubbleFrame !== null;
         changed ||= animating || actor.animating;
         actor.animating = animating;
       }

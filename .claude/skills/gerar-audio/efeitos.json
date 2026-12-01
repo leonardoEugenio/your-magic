@@ -190,6 +190,16 @@
         "cura": {
           "duracao_s": 1.5,
           "prompt": "healing spell, soft warm shimmering chimes rising gently, fantasy video game sound effect"
+        },
+        "cura-refrigerante": {
+          "duracao_s": 1.2,
+          "prompt": "soda can tab pop immediately followed by a long sustained fizzy hiss of carbonated gas escaping, pssssst, continuous, single action, foley, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1.5,
+            "volume": 0.6,
+            "falloff": "suave"
+          }
         }
       }
     },

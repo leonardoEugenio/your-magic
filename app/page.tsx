@@ -1,5 +1,6 @@
 "use client";
 
+import { fKeyAction } from "@/app/lib/f-key";
 import { useEffect, useState } from "react";
 import { CaveHud } from "@/app/components/cave/cave-hud";
 import { DeathScreen } from "@/app/components/cave/death-screen";
@@ -74,6 +75,7 @@ export default function Home() {
     reload,
     buyItem,
     detonate,
+    healAlly,
     respawn,
     forgeWeapon,
   } = useRoom();
@@ -89,14 +91,15 @@ export default function Home() {
   const inventory = useInventory(view === null || view.death !== undefined || teamsOpen || shopOpen);
   // Mapa inteiro (M): aberto, as teclas do jogo também param.
   const worldMap = useMapToggle(view === null || teamsOpen || shopOpen || inventory.open);
-  // Tecla F: perto da torreta recarrega (servidor); senão, perto da loja (a mais próxima) abre a loja; senão,
-  // perto do armazém sem C4 plantado, abre o armazém (o inventário o mostra quando se está perto); senão
-  // detona os C4 (servidor).
+  // Tecla F (app/lib/f-key.ts): com o convite de cura, cura o aliado (be40); senão, perto da torreta
+  // recarrega (servidor), perto da loja abre a loja, perto do armazém sem C4 plantado abre o armazém
+  // (o inventário o mostra quando se está perto); senão detona os C4 (servidor).
   const interact = () => {
-    if (!view || view.turretReload) return detonate();
-    if (view.shopNear) return shop.show();
-    if (view.warehouse?.near && !view.plantedCharges) return inventory.setOpen(true);
-    detonate();
+    const action = fKeyAction(view);
+    if (action === "heal") healAlly();
+    else if (action === "shop") shop.show();
+    else if (action === "warehouse") inventory.setOpen(true);
+    else detonate();
   };
   // Comprar o armazém só libera colocá-lo: a loja fecha e o modo construção liga com ele na mão.
   const buyShopItem = (item: ShopItemId) => {
