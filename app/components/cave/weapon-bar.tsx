@@ -136,7 +136,7 @@ export function WeaponBar({ view, onOpenBackpack = () => {}, onOpenShop = () => 
   const backpackFull = (view.backpack ?? []).every((slot) => slot !== null);
 
   return (
-    <div className="flex max-w-full items-center gap-1">
+    <div data-hud="weapon-row" className="flex max-w-full items-center gap-1">
       <ol aria-label="Barra de armas" className="flex max-w-full gap-1">
         {view.slots.map((weapon, index) => (
           <SlotCell
