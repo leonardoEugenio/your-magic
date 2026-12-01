@@ -43,7 +43,8 @@ export type Position = { x: number; y: number };
 // Bloco rachado à vista: posição na view e estágio da rachadura (1 a 4).
 export type VisibleCrack = Position & { stage: number };
 
-// O soco: dano 1, alcance 1, intervalo 100 ms, de graça. Toda arma criada parte dele.
+// O soco: dano 1, alcance 1, intervalo 100 ms, de graça. Toda arma criada parte dele. Não fica na barra: é o que vale
+// quando o atalho selecionado está vazio (heldSlot em app/game/inventory.ts).
 export const STARTING_PUNCH: Weapon = { ...(punchValues() as Omit<Weapon, "price">), price: 0 };
 
 export function punchSlot(): WeaponSlot {

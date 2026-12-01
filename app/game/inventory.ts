@@ -1,5 +1,5 @@
 import { capHealth } from "@/app/game/armor";
-import { STARTING_PUNCH, type CavePlayer } from "@/app/types/cave";
+import { punchSlot, type CavePlayer } from "@/app/types/cave";
 import type { WeaponSlot } from "@/app/types/weapon";
 
 // Inventário (tecla Tab): a barra de atalhos (1 a 9, o que vai na mão), a mochila
@@ -27,11 +27,15 @@ function write(player: CavePlayer, ref: ItemRef, slot: WeaponSlot | null): void 
   else list(player, ref.area)![ref.index] = slot;
 }
 
-// O item pode ficar neste lugar? O soco não sai da barra; o espaço de armadura só
-// aceita armadura, e a armadura fica nele ou guardada na mochila (nunca na barra).
+// O que o jogador tem na mão: o item do atalho selecionado ou, com o atalho vazio, o soco (como no
+// Minecraft). O soco não é um item: não ocupa atalho, não se larga nem se guarda.
+export function heldSlot(player: CavePlayer): WeaponSlot {
+  return player.slots[player.selectedSlot] ?? punchSlot();
+}
+
+// O item pode ficar neste lugar? O espaço de armadura só aceita armadura, e a armadura fica nele ou guardada na mochila (nunca na barra).
 function fits(slot: WeaponSlot | null, area: ItemArea): boolean {
   if (!slot) return true;
-  if (slot.weapon.name === STARTING_PUNCH.name && area !== "barra") return false;
   if (slot.weapon.armor) return area !== "barra";
   return area !== "armadura";
 }

@@ -26,6 +26,7 @@ import { cheatOn, enabledCheats } from "@/app/game/cheats";
 import { deathView } from "@/app/game/health";
 import { minerHumFor, minerView } from "@/app/game/miner";
 import { fullMapRows, revealedWindow } from "@/app/game/reveal";
+import { heldSlot } from "@/app/game/inventory";
 import { weaponWait } from "@/app/game/weapon-wait";
 import { projectileWidthOf } from "@/app/game/projectile";
 import { turretReloadView } from "@/app/game/turret";
@@ -59,8 +60,8 @@ function slotView(slot: WeaponSlot): SlotView {
 }
 
 function spriteOf(player: CavePlayer): SpriteState {
-  const slot = player.slots[player.selectedSlot];
-  const inHand = slot && isReady(slot) ? slot.weapon : null;
+  const slot = heldSlot(player);
+  const inHand = isReady(slot) ? slot.weapon : null;
   return {
     username: player.username,
     team: player.team,

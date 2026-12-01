@@ -1,3 +1,4 @@
+import { heldSlot } from "@/app/game/inventory";
 import type { CavePlayer, WeaponWait } from "@/app/types/cave";
 import { isReady } from "@/app/types/weapon";
 import { cheatOn } from "@/app/game/cheats";
@@ -7,8 +8,8 @@ import { isPunch, PUNCH_BLOCK_COOLDOWN_MS } from "@/app/game/melee";
 // (R da Pistola, flecha do Arco) e soco que acertou um bloco. Vale a que
 // ainda tem mais a esperar; sem espera nenhuma, devolve null.
 export function weaponWait(player: CavePlayer, now: number): WeaponWait | null {
-  const slot = player.slots[player.selectedSlot];
-  if (!slot || !isReady(slot) || cheatOn(player, "noCooldown")) return null;
+  const slot = heldSlot(player);
+  if (!isReady(slot) || cheatOn(player, "noCooldown")) return null;
 
   const waits: WeaponWait[] = [];
   const add = (readyAt: number, totalMs: number) => {

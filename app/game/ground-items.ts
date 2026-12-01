@@ -1,7 +1,7 @@
 import { isOpenGround } from "@/app/game/blocks";
 import { giveItem } from "@/app/game/inventory";
 import { terrainAt } from "@/app/game/structures";
-import { STARTING_PUNCH, type Cave, type CavePlayer, type GroundItem, type Position } from "@/app/types/cave";
+import { type Cave, type CavePlayer, type GroundItem, type Position } from "@/app/types/cave";
 import type { VisibleGroundItem } from "@/app/types/resources";
 
 // Itens no chão: a tecla G larga o que está na mão (qualquer item, menos o soco) um pouco à
@@ -33,16 +33,14 @@ function dropPlace(cave: Cave, player: CavePlayer): Position {
   return isOpenGround(terrainAt(cave, Math.round(ahead.x), Math.round(ahead.y))) ? ahead : { ...player.exact };
 }
 
-// Tecla G: larga o item da mão. Devolve true se largou (o soco não larga, nem quem está
+// Tecla G: larga o item da mão. Devolve true se largou (mão vazia não larga nada, nem quem está
 // carregando a bandeira, no telhado ou depois do fim da partida).
 export function dropHeldItem(cave: Cave, player: CavePlayer, now: number): boolean {
   const slot = player.slots[player.selectedSlot];
-  if (!slot || slot.weapon.name === STARTING_PUNCH.name) return false;
+  if (!slot) return false;
   if (player.dead || player.carrying || player.floor !== 0 || cave.winner) return false;
   player.slots[player.selectedSlot] = null;
-  // Sem nada na mão, volta para o soco (se ele estiver na barra).
-  const punch = player.slots.findIndex((candidate) => candidate?.weapon.name === STARTING_PUNCH.name);
-  if (punch !== -1) player.selectedSlot = punch;
+  // Sem nada na mão, o atalho fica vazio e vale o soco.
   letGo(player);
   cave.groundItems.push({ id: nextGroundItemId++, slot, at: dropPlace(cave, player), dropperId: player.id, pickableAt: now + GROUND_ITEM_REPICK_MS, expiresAt: now + GROUND_ITEM_LIFE_MS });
   if (cave.groundItems.length > GROUND_ITEM_MAX) cave.groundItems.shift();

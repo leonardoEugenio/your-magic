@@ -6,14 +6,13 @@ import {
   MAX_HEALTH,
   MOVE_BURST_STEPS,
   SLOT_COUNT,
-  punchSlot,
 } from "@/app/types/cave";
 import { angleForDirection, directionForAngle } from "@/app/game/grid";
 import { facingFor, MOVE_STEP_MS, stepBody, TURBO_SPEED } from "@/app/game/body";
 import { cheatOn } from "@/app/game/cheats";
 import { AIM_SPEED, aimingScope, setAiming } from "@/app/game/scope";
 import { startSpin } from "@/app/game/spin";
-import { BACKPACK_SIZE } from "@/app/game/inventory";
+import { BACKPACK_SIZE, heldSlot } from "@/app/game/inventory";
 import { noWarehouses } from "@/app/game/warehouse";
 import { emptyAmmo } from "@/app/types/resources";
 import { releaseDraw } from "@/app/game/draw";
@@ -60,7 +59,7 @@ export function spawnPlayer(cave: Cave, id: string, username: string, team: Team
     facing: team === "vermelho" ? "right" : "left",
     aimAngle: team === "vermelho" ? 0 : 180,
     lookAngle: team === "vermelho" ? 0 : 180,
-    slots: [punchSlot(), ...Array<null>(SLOT_COUNT - 1).fill(null)],
+    slots: Array<null>(SLOT_COUNT).fill(null),
     backpack: Array<null>(BACKPACK_SIZE).fill(null),
     armor: null,
     selectedSlot: 0,
@@ -169,8 +168,9 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
   const player = cave.players.get(id);
   if (!player) return "unknown-player";
 
-  const slot = player.slots[player.selectedSlot];
-  if (!slot || !isReady(slot)) return "no-weapon";
+  // Atalho vazio selecionado = mão vazia = soco.
+  const slot = heldSlot(player);
+  if (!isReady(slot)) return "no-weapon";
   // Com a bandeira na mão não se usa arma nem item (solta com G); com a partida acabada, nada.
   if (player.carrying || cave.winner) return "no-weapon";
   // O binóculo só mira (botão direito): o clique não bate.
