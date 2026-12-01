@@ -126,6 +126,16 @@
             "volume": 0.5,
             "falloff": "suave"
           }
+        },
+        "passos-terra": {
+          "duracao_s": 1,
+          "prompt": "exactly one isolated footstep, a single heavy boot landing once on soft packed cave dirt, deep low-pitched muffled thud with a tiny soft earth crunch, only one impact then silence, no second step, no walking sequence, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 5.5,
+            "fullVolumeRange": 1,
+            "volume": 0.5,
+            "falloff": "suave"
+          }
         }
       }
     },

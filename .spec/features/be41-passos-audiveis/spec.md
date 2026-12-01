@@ -7,7 +7,7 @@
 
 Na escuridão da caverna o inimigo que está fora da visão é invisível e silencioso. O usuário pediu som de passos
 nos jogadores, para que quem está perto consiga ouvir alguém andando no escuro. O passo é ouvido até 5 células
-de distância. O som vem da skill `gerar-audio` (efeito `dash-movimento/passos-pedra`).
+de distância. O som vem da skill `gerar-audio` (efeito `dash-movimento/passos-terra`: um passo só, grave, na terra da caverna).
 
 ## Histórias
 
@@ -48,7 +48,7 @@ chegando no escuro.
 | ASM-293 | Um passo soa a cada célula andada (a cada 2 trocas de perna), não a cada troca: a 5 células/s, 10 sons por segundo viraria um chiado contínuo. | aberta | — |
 | ASM-294 | Todos no alcance ouvem, inclusive o próprio jogador e os aliados: o pedido fala dos inimigos, mas ouvir os próprios passos dá a noção de quanto barulho se faz. | aberta | — |
 | ASM-295 | O passo fica a −31 dB efetivos (como o zumbido da mineradora): é o som que mais se repete no jogo e não pode cansar. | aberta | — |
-| ASM-296 | As variações v3 e v4 do passo (as mais encorpadas das 5 geradas, todas uma batida só de 56 a 143 ms) foram escolhidas por mim por medição, sem ouvir, e se alternam; o usuário pode trocar no `aprovados.json` e no catálogo. | aberta | — |
+| ASM-296 | O passo usa uma variação aprovada pelo usuário na `gerar-audio`. | confirmada | O usuário pediu passo na terra de caverna, um passo só e mais grave, e escolheu a `passos-terra-v5` (cortada no fim do 1º impacto, 0,30 s). O passo de pedra saiu do jogo. |
 
 ## Perguntas em aberto
 
