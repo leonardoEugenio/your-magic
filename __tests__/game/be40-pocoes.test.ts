@@ -9,7 +9,7 @@ import { itemsOfTab, SHOP_TABS } from "@/app/lib/shop-tabs";
 import { NOTICE_INFO } from "@/app/lib/notice-info";
 import { SOUND_CATALOG } from "@/app/lib/sound-catalog";
 import { clientMessageSchema } from "@/app/lib/room-messages";
-import type { Cave, CaveMap, CavePlayer, CellChar, House } from "@/app/types/cave";
+import { SLOT_COUNT, type Cave, type CaveMap, type CavePlayer, type CellChar, type House } from "@/app/types/cave";
 import type { ShopItemId } from "@/app/types/shop";
 import { caveWithoutHouses, place } from "@/test-utils/cave-fixture";
 
@@ -122,7 +122,8 @@ describe("beber a poção com o clique (be40)", () => {
     const potionIndex = red.selectedSlot;
     red.health = 50;
     attack(cave, "red", 1000);
-    selectSlot(cave, "red", 0);
+    // Outro atalho (a barra nasce vazia: a poção comprada pode estar no atalho 0).
+    selectSlot(cave, "red", (potionIndex + 1) % SLOT_COUNT);
     stepPotions(cave, 1900);
     expect(red.health).toBe(50);
     expect(red.slots[potionIndex]).toBe(slot);

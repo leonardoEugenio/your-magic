@@ -1,6 +1,6 @@
 import { maxHealthOf } from "@/app/game/armor";
 import { emitSound } from "@/app/game/sound";
-import { STARTING_PUNCH, type Cave, type CavePlayer, type HealHintView } from "@/app/types/cave";
+import { type Cave, type CavePlayer, type HealHintView } from "@/app/types/cave";
 import type { WeaponSlot } from "@/app/types/weapon";
 
 // Poções de vida (be40): a poção na mão cura quem a bebe (clique) ou o aliado colado (F).
@@ -96,10 +96,8 @@ export function stepPotions(cave: Cave, now: number): boolean {
     const amount = healing.slot.weapon.potion?.health ?? 0;
     target.health = Math.min(maxHealthOf(target), target.health + amount);
     target.heals = (target.heals ?? 0) + 1;
+    // A poção acaba: o atalho fica vazio, e atalho vazio é o soco (heldSlot em inventory.ts).
     healer.slots[healer.selectedSlot] = null;
-    // Sem nada na mão, volta para o soco (como ao soltar um item).
-    const punch = healer.slots.findIndex((slot) => slot?.weapon.name === STARTING_PUNCH.name);
-    if (punch !== -1) healer.selectedSlot = punch;
     emitSound(cave, "cura-refrigerante", target.exact);
     changed = true;
   }
