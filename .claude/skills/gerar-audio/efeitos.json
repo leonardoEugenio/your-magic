@@ -216,6 +216,38 @@
             "volume": 0.6,
             "falloff": "suave"
           }
+        },
+        "cura-plin": {
+          "duracao_s": 0.8,
+          "prompt": "single bright metallic ping, a small steel bell struck once, clean high clear ring that decays quickly and pleasantly, one hit only, close mic, dry, no reverb, no music, no voice, video game healing sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1.5,
+            "volume": 0.6,
+            "falloff": "suave"
+          }
+        },
+        "cura-bolhas": {
+          "duracao_s": 0.8,
+          "referencia": "ref-1",
+          "prompt": "small cluster of air bubbles rising and popping in water, gentle glug, foley, close mic, dry, no reverb, no music, no voice, video game potion drinking sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1.5,
+            "volume": 0.6,
+            "falloff": "suave"
+          }
+        },
+        "cura-bolha-fim": {
+          "duracao_s": 0.2,
+          "referencia": "ref-1",
+          "prompt": "single water bubble plop, one short bloop, foley, close mic, dry, no reverb, no music, no voice, video game healing done sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1.5,
+            "volume": 0.6,
+            "falloff": "suave"
+          }
         }
       }
     },
