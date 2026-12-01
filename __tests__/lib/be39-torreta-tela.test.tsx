@@ -1,14 +1,13 @@
 import { render, screen } from "@testing-library/react";
+import { BuildBar } from "@/app/components/cave/build-overlay";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { TurretReloadHint, turretReloadText } from "@/app/components/cave/turret-reload-hint";
 import { spawnPlayer } from "@/app/game/cave";
-import { buyItem } from "@/app/game/shop";
 import { newTurret } from "@/app/game/turret-catalog";
 import { buildView } from "@/app/game/vision";
 import { SHEETS, turretSheet } from "@/app/lib/sprites";
 import { structureArt } from "@/app/lib/structure-art";
 import { turnStep } from "@/app/lib/turret-scene";
-import { weaponArt } from "@/app/lib/weapon-art";
 import type { Cave } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import { place, setup } from "@/test-utils/cave-fixture";
@@ -66,16 +65,12 @@ describe("torreta na tela (be39)", () => {
     expect(turnStep(10, 12, 5)).toBe(12);
   });
 
-  it("@spec:AC-403 a torreta tem o próprio ícone na loja, na barra e na mão", () => {
-    const art = weaponArt("Torreta", "corpo_a_corpo");
-    expect(art?.frame).toBe("torreta");
+  it("@spec:AC-403 o menu de construção mostra a torreta com o ícone próprio e os dois preços", () => {
     expect(SHEETS.itens.frames.torreta).toBeDefined();
-
-    const { cave, p1 } = setup();
-    p1.points = 100;
-    p1.industrial = 20;
-    buyItem(cave, "p1", "torreta");
-    const slot = buildView(cave, "p1").slotDetails[p1.selectedSlot];
-    expect(slot).toMatchObject({ name: "Torreta", turret: true });
+    render(<BuildBar item="torreta" points={100} industrial={10} onPick={() => {}} />);
+    const button = screen.getByRole("button", { name: /Torreta/ });
+    expect(button.querySelector('[data-item-icon="torreta"]')).not.toBeNull();
+    expect(button).toHaveTextContent("4. Torreta (100)+ 20 industrial");
+    expect(screen.getByText("+ 20 industrial")).toHaveClass("text-red-400");
   });
 });

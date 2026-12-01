@@ -8,11 +8,9 @@ import type { TurretState, VisibleTurret } from "@/app/types/turret";
 export const STRUCTURE_TYPES = ["muro", "portao", "parede_casa", "porta", "escada", "torre", "torre_entrada", "torre_plataforma", "torreta"] as const;
 export type StructureType = (typeof STRUCTURE_TYPES)[number];
 // O que o jogador pode construir (as peças da casa já vêm prontas).
-export const BUILDABLE_TYPES = ["muro", "portao", "torre"] as const satisfies readonly StructureType[];
+// be39: a torreta entrou no menu de construção (antes era item da loja).
+export const BUILDABLE_TYPES = ["muro", "portao", "torre", "torreta"] as const satisfies readonly StructureType[];
 export type BuildableType = (typeof BUILDABLE_TYPES)[number];
-// O que se coloca com o clique (be39): as peças do menu e a torreta, que vem da barra (comprada na loja).
-export const PLACEABLE_TYPES = [...BUILDABLE_TYPES, "torreta"] as const satisfies readonly StructureType[];
-export type PlaceableType = (typeof PLACEABLE_TYPES)[number];
 
 // Quem atravessa a peça: ninguém, só o próprio time (portão) ou todos (escada e a porta da
 // casa, que fica aberta para o time inimigo entrar e pegar a bandeira).
@@ -26,6 +24,8 @@ export type StructureInfo = {
   name: string;
   // Matéria cobrada ao construir; desmontar devolve metade (para baixo).
   cost: number;
+  // Material industrial cobrado ao construir (be39, a torreta); desmontar não devolve.
+  industrialCost?: number;
   health: number;
   passable: Passable;
   // Bloqueia a visão (muros e portas sim; escada não).
@@ -47,9 +47,9 @@ export const STRUCTURES: Record<StructureType, StructureInfo> = {
   torre_entrada: { name: "Torre de Vigia (entrada)", cost: 0, health: 400, passable: "team", blocksSight: false, art: "structure/torre_entrada" },
   // Plataforma, junto do muro: de baixo é um bloco sólido; de cima, onde se fica.
   torre_plataforma: { name: "Torre de Vigia", cost: 0, health: 400, passable: "none", blocksSight: true, art: "structure/torre_plataforma" },
-  // be39: a torreta é paga na loja (100 de matéria + 20 industrial), não ao construir; `cost` só diz
-  // quanto desmontar devolve (metade da matéria, ASM-277). Cai com 2 C4, como o muro. Não tapa a visão (ASM-279).
-  torreta: { name: "Torreta", cost: 100, health: 200, passable: "none", blocksSight: false, art: "structure/torreta" },
+  // be39: a torreta custa 100 de matéria + 20 industrial; desmontar devolve metade da matéria (ASM-277).
+  // Cai com 2 C4, como o muro. Não tapa a visão (ASM-279).
+  torreta: { name: "Torreta", cost: 100, industrialCost: 20, health: 200, passable: "none", blocksSight: false, art: "structure/torreta" },
 };
 
 // Peças de parede: a torre de vigia não pode ficar atrás delas (ela fica no lugar de um muro).

@@ -1,4 +1,6 @@
-import { buyItem, shopItem } from "@/app/game/shop";
+import { SHOP_ITEMS, shopItem } from "@/app/game/shop";
+import { BUILD_ERROR_CODE, BUILD_ERROR_MESSAGES } from "@/app/lib/room-messages";
+import { BUILDABLE_TYPES, STRUCTURES } from "@/app/types/structure";
 import { blocksBody, build, hitStructure, terrainAt } from "@/app/game/structures";
 import { spawnPlayer } from "@/app/game/cave";
 import { stepProjectiles } from "@/app/game/projectile";
@@ -6,7 +8,7 @@ import { TURRETS, newTurret } from "@/app/game/turret-catalog";
 import { chooseTarget, reloadTurret, shotAngle, stepTurrets, turretBullet } from "@/app/game/turret";
 import { deathReason } from "@/app/lib/death-info";
 import { deathView } from "@/app/game/health";
-import type { Cave, CaveMap, CavePlayer, CellChar } from "@/app/types/cave";
+import type { Cave, CaveMap, CellChar } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import { caveWithoutHouses, place, setCell } from "@/test-utils/cave-fixture";
 
@@ -47,55 +49,46 @@ function putTurret(cave: Cave, x: number, y: number, team: Team, angle = 0, owne
 const soundsOf = (cave: Cave, key: string) => (cave.sounds ?? []).filter((sound) => sound.key === key);
 const center = () => 0.5;
 
-function buyTurret(cave: Cave, player: CavePlayer) {
-  player.points += 100;
-  player.industrial += 20;
-  return buyItem(cave, player.id, "torreta");
-}
-
-describe("loja e colocação da torreta (be39)", () => {
-  it("@spec:AC-390 a loja vende a torreta por 100 de matéria + 20 industrial, com os nove parâmetros no catálogo", () => {
-    const { weapon, category } = shopItem("torreta");
-    expect(category).toBe("mundo");
-    expect(weapon.name).toBe("Torreta");
-    expect(weapon.price).toBe(100);
-    expect(weapon.industrialPrice).toBe(20);
+describe("torreta no menu de construção (be39)", () => {
+  it("@spec:AC-390 o menu de construção tem a torreta por 100 de matéria + 20 industrial, com os nove parâmetros; a loja não vende", () => {
+    expect(BUILDABLE_TYPES).toEqual(["muro", "portao", "torre", "torreta"]);
+    expect(STRUCTURES.torreta).toMatchObject({ name: "Torreta", cost: 100, industrialCost: 20, health: 200 });
     expect(TURRETS.torreta).toMatchObject({ range: 8, waitMs: 1000, damage: 8, burst: 4, spread: 8, cadenceMs: 150, hitRate: 0.75, acquireMs: 200, rotationSpeed: 180 });
     expect(TURRETS.torreta.reload).toEqual({ amount: 50, matter: 25, industrial: 5 });
-    for (const text of ["8 células", "8 de dano", "4 tiros", "50 por 25 de matéria + 5 industrial"]) expect(weapon.description).toContain(text);
+    expect(SHOP_ITEMS.some((item) => item.weapon.name === "Torreta")).toBe(false);
   });
 
-  it("@spec:AC-391 comprar põe a torreta na barra e cobra os dois preços; sem saldo, nada muda", () => {
+  it("@spec:AC-391 construir a torreta cobra os dois preços; sem saldo, recusa com o aviso e nada muda", () => {
     const { cave, red } = setupOpen();
     red.points = 99;
     red.industrial = 20;
-    expect(buyItem(cave, "red", "torreta")).toBe("no-matter");
+    expect(build(cave, "red", "torreta", 6, 3)).toBe("no-matter");
     red.points = 100;
     red.industrial = 19;
-    expect(buyItem(cave, "red", "torreta")).toBe("no-industrial");
+    expect(build(cave, "red", "torreta", 6, 3)).toBe("no-industrial");
+    expect(BUILD_ERROR_MESSAGES[BUILD_ERROR_CODE["no-industrial"]!]).toBe("Material industrial insuficiente para construir");
     expect([red.points, red.industrial]).toEqual([100, 19]);
+    expect(cave.structures.size).toBe(0);
     red.industrial = 20;
-    expect(buyItem(cave, "red", "torreta")).toBe("bought");
-    expect(red.slots[red.selectedSlot]?.weapon.turret).toBe("torreta");
+    expect(build(cave, "red", "torreta", 6, 3)).toBe("built");
     expect([red.points, red.industrial]).toEqual([0, 0]);
   });
 
-  it("@spec:AC-392 com a torreta na mão o clique a coloca, com 50 tiros e vida 200; fora da base, longe ou ocupado, não", () => {
+  it("@spec:AC-392 o clique coloca a torreta com 50 tiros e vida 200; fora da base, longe ou ocupado, não e nada é cobrado", () => {
     const { cave, red, blue } = setupOpen();
-    expect(build(cave, "red", "torreta", 6, 3)).toBe("no-item");
-    buyTurret(cave, red);
+    red.points = 100;
+    red.industrial = 20;
     place(red, 18, 7);
     expect(build(cave, "red", "torreta", 21, 7)).toBe("out-of-base");
     place(red, 3, 3);
     expect(build(cave, "red", "torreta", 9, 3)).toBe("too-far");
     place(blue, 5, 3);
     expect(build(cave, "red", "torreta", 5, 3)).toBe("occupied");
-    expect(red.slots.some((slot) => slot?.weapon.turret)).toBe(true);
+    expect([red.points, red.industrial]).toEqual([100, 20]);
 
     expect(build(cave, "red", "torreta", 6, 3)).toBe("built");
     const structure = cave.structures.get(3 * cave.map.width + 6);
     expect(structure).toMatchObject({ type: "torreta", team: "vermelho", health: 200, turret: { ammo: 50 } });
-    expect(red.slots.some((slot) => slot?.weapon.turret)).toBe(false);
     expect(soundsOf(cave, "construcao-colocada")).toHaveLength(1);
   });
 

@@ -3,15 +3,14 @@ import { capHealth } from "@/app/game/armor";
 import { freeBackpackSlot } from "@/app/game/inventory";
 import { emitSound } from "@/app/game/sound";
 import { STONE_ARMORS } from "@/app/game/armor-catalog";
-import { TURRET_ITEMS } from "@/app/game/turret-catalog";
 import { SHOP_ITEMS as WEAPON_ITEMS } from "@/app/game/shop-catalog";
 import type { Cave, CavePlayer } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
 import type { BuyResult, ShopItem, ShopItemId } from "@/app/types/shop";
 
 // O catálogo (preços e atributos de cada item) fica em shop-catalog.ts; as
-// armaduras (be37), em armor-catalog.ts; a torreta (be39), em turret-catalog.ts.
-export const SHOP_ITEMS = [...WEAPON_ITEMS, ...TURRET_ITEMS, ...STONE_ARMORS];
+// armaduras (be37), em armor-catalog.ts.
+export const SHOP_ITEMS = [...WEAPON_ITEMS, ...STONE_ARMORS];
 
 export function shopItem(id: ShopItemId): ShopItem {
   const found = SHOP_ITEMS.find((candidate) => candidate.id === id);

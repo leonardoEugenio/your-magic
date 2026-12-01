@@ -170,8 +170,6 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
   if (!slot || !isReady(slot)) return "no-weapon";
   // Com a bandeira na mão não se usa arma nem item (solta com G); com a partida acabada, nada.
   if (player.carrying || cave.winner) return "no-weapon";
-  // A torreta na mão (be39) só se coloca (mensagem "build"): o clique da arma não faz nada com ela.
-  if (slot.weapon.turret) return "no-weapon";
   // O binóculo só mira (botão direito): o clique não bate.
   if (slot.weapon.scope && !isRanged(slot.weapon)) return "no-weapon";
   // Girando com o machado não se golpeia (o giro já fere em volta).
