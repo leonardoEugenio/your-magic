@@ -1,6 +1,6 @@
 # Servidor do jogo no Fly.io (be36). Guia: docs/deploy.md.
-# Troque `app` pelo nome criado no `fly launch --no-deploy` (precisa ser único no Fly).
-app = "your-magic-jogo"
+# App criado no painel do Fly (2026-11-30). Troque se criar outro.
+app = "your-magic"
 primary_region = "gru"
 
 [build]
