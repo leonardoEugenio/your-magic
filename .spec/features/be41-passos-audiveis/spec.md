@@ -32,7 +32,7 @@ chegando no escuro.
 
 - **Dado** o catálogo de sons do jogo
 - **Quando** se olha o som `passo`
-- **Então** ele usa arquivos aprovados na `gerar-audio`, em mono, com a altura variando a cada toque, e fica abaixo dos sons de ação (mais baixo que o clique da mineradora) sem passar dos 15 dB de diferença do catálogo
+- **Então** ele usa arquivos aprovados na `gerar-audio`, em mono, com a altura variando a cada toque, e fica abaixo dos sons de ação (mais baixo que o clique da mineradora); os outros sons do catálogo não passam de 15 dB de diferença (o passo ficou de fora na be43, a pedido do usuário)
 
 ## Fora de escopo
 

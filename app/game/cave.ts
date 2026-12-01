@@ -27,7 +27,8 @@ import { plant } from "@/app/game/charge";
 import { drinkPotion } from "@/app/game/potion";
 import { fire } from "@/app/game/projectile";
 import { findSpawn } from "@/app/game/spawn";
-import { isRanged, isReady } from "@/app/types/weapon";
+import { isRanged, isReady, type WeaponSlot } from "@/app/types/weapon";
+import { emitSound } from "@/app/game/sound";
 import type { Team } from "@/app/types/room";
 
 export type MoveResult = "moved" | "blocked" | "too-soon" | "unknown-player";
@@ -215,6 +216,7 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
   }
   if (slot.weapon.plantable) {
     const planted = plant(cave, player);
+    if (planted === "no-ammo") return dryFire(cave, player, slot, now);
     if (planted !== "planted") return planted;
     player.lastPunchAt = now;
     player.punches += 1;
@@ -223,7 +225,7 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
   }
   // Arco: o nível da corda puxada decide alcance e velocidade da flecha.
   const draw = slot.weapon.draw ? releaseDraw(player, slot.weapon, now) : undefined;
-  if (isRanged(slot.weapon) && fire(cave, player, now, draw) === "no-ammo") return "no-ammo";
+  if (isRanged(slot.weapon) && fire(cave, player, now, draw) === "no-ammo") return dryFire(cave, player, slot, now);
 
   player.lastPunchAt = now;
   player.punches += 1;
@@ -232,6 +234,16 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
   const result = strike(cave, player, slot.weapon, player.aimAngle, now, special);
   if (isPunch(slot.weapon) && (result === "broke" || result === "cracked")) player.punchBlockAt = now;
   return result;
+}
+
+// be43: tentou atirar (ou plantar) sem munição: "plin" só para quem tentou. O gatilho seco conta o
+// intervalo da arma, para o som não repetir a cada pedido com o botão segurado. O arco voltando a
+// flecha sozinho (recarga automática) não toca: a munição não acabou, está voltando.
+function dryFire(cave: Cave, player: CavePlayer, slot: WeaponSlot, now: number): "no-ammo" {
+  if (slot.reloadAt !== undefined && slot.reloadAt > now) return "no-ammo";
+  player.lastPunchAt = now;
+  emitSound(cave, "sem-municao", player.exact, player.id);
+  return "no-ammo";
 }
 
 // Seleciona o espaço da barra (0 a 8). Devolve true se a seleção mudou.

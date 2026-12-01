@@ -181,8 +181,6 @@ export function fire(cave: Cave, player: CavePlayer, now: number, boost?: { rang
   if (!unlimited) slot.ammo -= 1;
   // Arco (be15): a carga acabou, a recarga automática começa agora.
   if (slot.ammo === 0 && slot.weapon.autoReload) slot.reloadAt = now + (slot.weapon.reloadMs ?? 0);
-  // be43: a munição acabou: "plin" só para quem atirou (o arco recarrega sozinho, não avisa).
-  else if (slot.ammo === 0 && !unlimited) emitSound(cave, "sem-municao", player.exact, player.id);
 
   const stepMs = stepMsFor(slot.weapon) / (boost?.speed ?? 1);
   const start = muzzleOf(player);
