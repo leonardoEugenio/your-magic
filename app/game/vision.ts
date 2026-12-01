@@ -1,4 +1,5 @@
 import { armorSpeedFactor, maxHealthOf, wornArmor } from "@/app/game/armor";
+import { rosterView } from "@/app/game/roster";
 import type {
   Cave,
   CellChar,
@@ -268,6 +269,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     aimAngle: me.aimAngle,
     ...{ projectiles, cracks, charges, explosions, groundItems: groundItemsView(cave, originX, originY, seenFrom), ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), ...withHealHint(cave, me), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
     lit: litInView,
+    roster: rosterView(cave),
     ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),
     allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),
     // Memória do time (o "ver tudo" não conta como explorado).

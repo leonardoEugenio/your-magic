@@ -147,7 +147,10 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWi
         send(socket, { type: "error", code: "MENSAGEM_INVALIDA", message: "Mensagem inválida" });
         return;
       }
-      if (message.type === "ping") return send(socket, { type: "pong", t: message.t });
+      if (message.type === "ping") {
+        if (message.last !== undefined) roomOf.get(playerId)?.game?.cave.reportPing(playerId, message.last);
+        return send(socket, { type: "pong", t: message.t });
+      }
       if (handleRoomMessage(socket, playerId, message)) return;
       const game = roomOf.get(playerId)?.game;
       if (game) handleGameMessage(game, socket, playerId, message);

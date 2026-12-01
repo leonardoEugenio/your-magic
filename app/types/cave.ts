@@ -151,6 +151,11 @@ export type CavePlayer = {
   cheats?: Partial<Record<CheatId, boolean>>;
   // Vida atual (0 a MAX_HEALTH; pode ter casas decimais, ex.: 66,6).
   health: number;
+  // be44: abates, mortes e capturas na partida, e o último ping (ms) que o navegador informou (app/game/roster.ts).
+  kills?: number;
+  deaths?: number;
+  captures?: number;
+  ping?: number;
   // Quantos dashes deu (Espada/Picareta): a tela anima a cada mudança.
   dashes: number;
   // Direção do último dash em graus (múltiplo de 45°: reta ou diagonal).
@@ -361,6 +366,9 @@ export type VisiblePlayer = SpriteState & { x: number; y: number; at?: { x: numb
 // be23: espera da arma na mão — quanto falta e quanto ela dura no total (ms).
 export type WeaponWait = { remainingMs: number; totalMs: number };
 
+// be44: uma linha da tabela de jogadores (ao lado do menu do Esc). Sem `ping`, o navegador ainda não mediu.
+export type RosterEntry = { username: string; team: Team; kills: number; deaths: number; captures: number; ping?: number };
+
 export type PlayerView = {
   // be23: espera da arma na mão; ausente quando não há espera.
   weaponWait?: WeaponWait;
@@ -444,6 +452,8 @@ export type PlayerView = {
   base?: { x: number; y: number; radius: number };
   // be39: perto de uma torreta do próprio time, o convite de recarga (tecla F).
   turretReload?: TurretReloadView;
+  // be44: todos os jogadores da sala com abates, mortes, capturas e ping, montados em app/game/roster.ts
+  roster?: RosterEntry[];
   // be40: poção na mão e aliado ferido colado: "Aperte F para curar {nome}".
   healHint?: HealHintView;
   // Casas (mapa) e o andar do próprio boneco (fase B).
