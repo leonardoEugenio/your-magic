@@ -51,7 +51,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   // Cheat de teste (só em desenvolvimento): liga ou desliga um deles.
   z.object({ type: z.literal("cheat"), id: z.enum(CHEAT_IDS), on: z.boolean() }),
   // Medição de ping: o servidor devolve o mesmo `t` na hora.
-  z.object({ type: z.literal("ping"), t: z.number().finite() }),
+  // be44: `last` = o ping que o navegador já mediu (vai para a tabela de jogadores).
+  z.object({ type: z.literal("ping"), t: z.number().finite(), last: z.number().int().min(0).max(60_000).optional() }),
   // Loja (be14): só o id do item vale. Preço e atributos que vierem junto são
   // descartados pelo Zod (objeto sem .strict()): o catálogo é do servidor.
   z.object({ type: z.literal("buyItem"), item: z.enum(SHOP_ITEM_IDS) }),

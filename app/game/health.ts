@@ -3,6 +3,7 @@ import { cheatOn } from "@/app/game/cheats";
 import { findSpawn } from "@/app/game/spawn";
 import { type Cave, type CavePlayer, type DeathCause, type DeathView, type Position } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
+import { countDeath } from "@/app/game/roster";
 
 // Tempo na lápide antes de poder renascer.
 export const RESPAWN_MS = 20_000;
@@ -50,6 +51,7 @@ export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, targe
   if (target.health > 0) return "hurt";
 
   target.dead = { cause, killer: attacker?.username, until: Date.now() + RESPAWN_MS };
+  countDeath(target, attacker);
   // Cheat de teste: renasce na hora, sem esperar a lápide.
   if (cheatOn(target, "autoRespawn")) respawnPlayer(cave, target, Infinity);
   return "died";

@@ -11,6 +11,7 @@ import { emitSound } from "@/app/game/sound";
 import type { Cave, CavePlayer, Position, Projectile } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type Weapon, type WeaponSlot } from "@/app/types/weapon";
+import { countStat } from "@/app/game/roster";
 
 // Velocidade do projétil em células por segundo (ASM-050; be22: no máximo 16).
 export const PROJECTILE_MIN_SPEED = 4;
@@ -103,7 +104,11 @@ function hitWith(cave: Cave, projectile: Projectile, owner: CavePlayer | undefin
     // é do time dela, ele aparece como quem matou (ASM-278).
     const result = damagePlayer(cave, undefined, enemy, shotDamage(projectile, enemy), cause, "projetil");
     const turretOwner = cave.players.get(projectile.ownerId);
-    if (result === "died" && enemy.dead && turretOwner?.team === projectile.team) enemy.dead.killer = turretOwner.username;
+    if (result === "died" && enemy.dead && turretOwner?.team === projectile.team) {
+      enemy.dead.killer = turretOwner.username;
+      // be44: o abate da torreta conta para o dono (ASM-314).
+      countStat(turretOwner, "kills");
+    }
     return;
   }
   damagePlayer(cave, owner, enemy, shotDamage(projectile, enemy), cause, "projetil");

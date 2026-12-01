@@ -3,6 +3,7 @@ import { inRoom } from "@/app/game/house-area";
 import { terrainAt } from "@/app/game/structures";
 import type { Cave, CavePlayer, VisibleFlag } from "@/app/types/cave";
 import { TEAMS, type Team } from "@/app/types/room";
+import { countStat } from "@/app/game/roster";
 
 // Pique bandeira. A bandeira de cada time fica no meio da casa dele. Um inimigo pega
 // só passando por cima dela; com ela na mão não usa arma nem item. Soltar (G) joga a
@@ -41,6 +42,7 @@ function grab(cave: Cave, player: CavePlayer, team: Team) {
 // Antes da meta, a bandeira volta para a casa do dono e quem a levava fica sem ela.
 function capture(cave: Cave, carrier: CavePlayer, team: Team, now: number) {
   cave.score[carrier.team] += 1;
+  countStat(carrier, "captures");
   if (cave.score[carrier.team] >= cave.capturesToWin) {
     cave.winner = { team: carrier.team, scorer: carrier.username, at: now, position: { ...carrier.exact } };
     return;
