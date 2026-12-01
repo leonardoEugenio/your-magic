@@ -31,6 +31,7 @@ import { stepMiner } from "@/app/game/miner";
 import { drainSounds, soundsHeardBy } from "@/app/game/sound";
 import type { HeardSound, SoundEvent } from "@/app/types/sound";
 import type { Team } from "@/app/types/room";
+import { reportPing } from "@/app/game/roster";
 
 export type CaveSessionOptions = {
   // Semente do mapa. Sem ela, usa MAP_SEED (ambiente) ou uma semente aleatória.
@@ -91,6 +92,8 @@ export type CaveSession = {
   isDead(playerId: string): boolean;
   // Renasce se o tempo da lápide acabou. Devolve true se renasceu.
   respawn(playerId: string): boolean;
+  // be44: guarda o último ping medido pelo navegador do jogador, que vai para a tabela de jogadores
+  reportPing(playerId: string, ms: number): void;
   // Cheats de teste: setCheat devolve true se mudou (em produção nunca muda);
   // cheatTick repõe os saldos infinitos antes de cada ação do jogador.
   setCheat(playerId: string, id: CheatId, on: boolean): boolean;
@@ -266,6 +269,11 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     isDead(playerId) {
       return cave.players.get(playerId)?.dead !== undefined;
+    },
+
+    reportPing(playerId, ms) {
+      const player = cave.players.get(playerId);
+      if (player) reportPing(player, ms);
     },
 
     respawn(playerId) {
