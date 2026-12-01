@@ -19,7 +19,7 @@
 ## T-162 — Arte da torreta: base por time, cano e ícone [pendente]
 
 - Refs: US-133, AC-402, AC-403
-- Arquivos: .claude/skills/pixel-art/arte/construcoes/torreta.mjs, .claude/skills/pixel-art/arte/itens/itens.mjs, public/sprites/construcoes, public/sprites/itens, .claude/skills/pixel-art/prontos
+- Arquivos: .claude/skills/pixel-art/arte/construcoes/torreta.mjs, .claude/skills/pixel-art/arte/itens/itens.mjs, public/sprites/construcoes, public/sprites/itens, .claude/skills/pixel-art/prontos, .claude/skills/pixel-art/previa, __tests__/lib/be39-torreta-arte.test.ts
 - Notas: skill `pixel-art`. Base metálica 16×16 com faixa na cor do time (`construcoes/torreta-vermelho|azul`) e o cano separado, apontando para a direita, girado pela tela (`construcoes/torreta-cano`). Ícone `torreta` na folha de itens. A bala reaproveita a `bala` de `efeitos/projeteis` (nada novo).
 - Esforço: medio
 

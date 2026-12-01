@@ -236,8 +236,17 @@ const espadas = () => sprite(S, S, (t) => {
   t.r(13, 13, 2, 2, base('couro')); t.r(1, 13, 2, 2, base('couro'));
 }, { depois: (t) => { t.p(2, 2, '#ffffff'); t.p(14, 2, '#ffffff'); } });
 
+// torreta (loja e inventário): base de aço com a faixa vermelha, cabeça escura e o cano para a direita
+const torreta = () => sprite(S, S, (t) => {
+  t.r(4, 12, 8, 3, base('metal'));                       // pé
+  t.r(2, 10, 12, 3, base('metal'));                      // plataforma
+  t.r(3, 11, 10, 1, base('vermelho'));                   // faixa do time
+  t.e(7, 7.5, 3.5, 3.5, base('calca'));                  // cabeça redonda
+  t.r(9, 6, 6, 3, base('metal'));                        // cano grosso
+}, { luz: 'cima-esq', depois: (t) => { t.r(2, 10, 12, 1, tom('metal', 0)); t.r(9, 6, 6, 1, tom('metal', 0)); t.r(6, 7, 2, 2, tom('metal', 1)); t.p(14, 7, TINTA); t.p(5, 5, tom('calca', 0)); } });
+
 export const ITENS = () => ({
-  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), 'arco-puxado-1': arco(2), 'arco-puxado-2': arco(4), bateria: bateria(), lapide: lapide(), c4: c4(), detonador: detonador(), sniper: sniper(), binoculo: binoculo(), machado: machado(), shotgun: shotgun(), mochila: mochila(), loja: loja(), coroa: coroa(), cadeado: cadeado(false), 'cadeado-aberto': cadeado(true), chave: chave(), espadas: espadas(), 'armadura-vazia': armaduraVazia(), 'armadura-leve': armaduraPedra(1), 'armadura-media': armaduraPedra(2), 'armadura-pesada': armaduraPedra(3),
+  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), 'arco-puxado-1': arco(2), 'arco-puxado-2': arco(4), bateria: bateria(), lapide: lapide(), c4: c4(), detonador: detonador(), sniper: sniper(), binoculo: binoculo(), machado: machado(), shotgun: shotgun(), mochila: mochila(), loja: loja(), coroa: coroa(), cadeado: cadeado(false), 'cadeado-aberto': cadeado(true), chave: chave(), espadas: espadas(), torreta: torreta(), 'armadura-vazia': armaduraVazia(), 'armadura-leve': armaduraPedra(1), 'armadura-media': armaduraPedra(2), 'armadura-pesada': armaduraPedra(3),
   bau: bau(), coracao: coracao(), 'pocao-vida': pocao('vermelho'),
 });
 
