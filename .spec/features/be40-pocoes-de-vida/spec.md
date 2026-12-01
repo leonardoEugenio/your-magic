@@ -131,7 +131,7 @@ Como jogador, quero ver e ouvir quando alguém é curado, para saber que a poç�
 | ASM-288 | A loja ganha a aba "Poções" (categoria `pocao`); nomes "Poção de Vida Pequena/Média/Grande", ids `pocao-vida-pequena`, `pocao-vida-media`, `pocao-vida-grande` | aberta | — |
 | ASM-289 | As bolhas duram 1 s e todos que veem o boneco veem as bolhas; o som `cura-refrigerante` é ouvido até 6 células | aberta | — |
 | ASM-290 | Ícones das poções em vermelho (a bateria já é verde); o verde fica só nas bolhas | aberta | — |
-| ASM-291 | Até o usuário aprovar uma variação do refrigerante na skill gerar-audio, `cura-refrigerante` toca o som de troca de item (aprovado), mais agudo | aberta | — |
+| ASM-291 | Até o usuário aprovar uma variação do refrigerante na skill gerar-audio, `cura-refrigerante` toca o som de troca de item (aprovado), mais agudo | confirmada | Em 2026-12-01 o usuário aprovou a `cura-refrigerante-v1`, que passou a tocar na cura (be43). |
 
 ## Perguntas em aberto
 
