@@ -1,0 +1,77 @@
+{
+  "feature": "be44-hud-informacoes",
+  "timestamp": "2026-12-01T23:45:49.591Z",
+  "gitRev": "3892435",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 739,
+  "results": {
+    "AC-430": {
+      "status": "pass",
+      "testName": "só a munição da arma da mão (be44) @spec:AC-430 pistola na mão: antes da barra só o ícone da munição leve com quanto ele leva @spec:AC-430 pistola na mão: antes da barra só o ícone da munição leve com quanto ele leva",
+      "method": "jest-json"
+    },
+    "AC-431": {
+      "status": "pass",
+      "testName": "só a munição da arma da mão (be44) @spec:AC-431 soco (mão vazia): antes da barra o punho, sem contador de munição @spec:AC-431 soco (mão vazia): antes da barra o punho, sem contador de munição",
+      "method": "jest-json"
+    },
+    "AC-432": {
+      "status": "fail",
+      "testName": "@spec:AC-432 a faixa de vida e munição começa e termina junto com a fileira de itens (±2 px) @spec:AC-432 a faixa de vida e munição começa e termina junto com a fileira de itens (±2 px)",
+      "method": "jest-json"
+    },
+    "AC-433": {
+      "status": "pass",
+      "testName": "be44 — placar em pixel art @spec:AC-433 desenha o placar com a folha hud/placar e lê o placar pelo leitor de tela @spec:AC-433 desenha o placar com a folha hud/placar e lê o placar pelo leitor de tela",
+      "method": "jest-json"
+    },
+    "AC-434": {
+      "status": "pass",
+      "testName": "be44 — placar em pixel art @spec:AC-434 o lado azul comemora por 1,2 s quando o azul pontua, e o vermelho não @spec:AC-434 o lado azul comemora por 1,2 s quando o azul pontua, e o vermelho não",
+      "method": "jest-json"
+    },
+    "AC-435": {
+      "status": "pass",
+      "testName": "be44 — topo e menu do jogo @spec:AC-435 o topo tem o desempenho à esquerda, os recursos com a seta no meio e o botão de menu com ícone à direita @spec:AC-435 o topo tem o desempenho à esquerda, os recursos com a seta no meio e o botão de menu com ícone à direita",
+      "method": "jest-json"
+    },
+    "AC-436": {
+      "status": "pass",
+      "testName": "be44 — topo e menu do jogo @spec:AC-436 o ícone do topo pede para abrir o menu, que vem na moldura da loja com Cheats, Trocar de time e Sair da sala @spec:AC-436 o ícone do topo pede para abrir o menu, que vem na moldura da loja com Cheats, Trocar de time e Sair da sala",
+      "method": "jest-json"
+    },
+    "AC-437": {
+      "status": "pass",
+      "testName": "be44 — topo e menu do jogo @spec:AC-437 cada botão do menu chama a sua ação: Cheats, Trocar de time e Sair da sala @spec:AC-437 cada botão do menu chama a sua ação: Cheats, Trocar de time e Sair da sala",
+      "method": "jest-json"
+    },
+    "AC-438": {
+      "status": "pass",
+      "testName": "be44 — topo e menu do jogo @spec:AC-438 com outra coisa aberta, Esc fecha o que está aberto e o menu não abre @spec:AC-438 com outra coisa aberta, Esc fecha o que está aberto e o menu não abre",
+      "method": "jest-json"
+    },
+    "AC-439": {
+      "status": "pass",
+      "testName": "be44 — folhas de pixel art do HUD @spec:AC-439 a folha do balão tem o pergaminho em 3 partes, o rabo e a tecla @spec:AC-439 a folha do balão tem o pergaminho em 3 partes, o rabo e a tecla",
+      "method": "jest-json"
+    },
+    "AC-441": {
+      "status": "pass",
+      "testName": "be44 — folhas de pixel art do HUD @spec:AC-441 a roda de construção, as casas das peças e o botão do meio têm arte @spec:AC-441 a roda de construção, as casas das peças e o botão do meio têm arte",
+      "method": "jest-json"
+    },
+    "AC-446": {
+      "status": "pass",
+      "testName": "be44 — tabela de jogadores @spec:AC-446 abate conta para quem abateu, morte para quem morreu; aliado e mina não contam abate @spec:AC-446 abate conta para quem abateu, morte para quem morreu; aliado e mina não contam abate",
+      "method": "jest-json"
+    },
+    "AC-447": {
+      "status": "pass",
+      "testName": "be44 — tabela de jogadores @spec:AC-447 a view traz a tabela da sala: vermelho primeiro, mais capturas e abates em cima, com o ping informado @spec:AC-447 a view traz a tabela da sala: vermelho primeiro, mais capturas e abates em cima, com o ping informado",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
