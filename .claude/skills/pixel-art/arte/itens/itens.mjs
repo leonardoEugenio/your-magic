@@ -3,7 +3,7 @@
 //  16 x 16, âncora no centro. Poção de outra cor: pocao('<rampa>'). Contorno escuro, luz de cima/esquerda.
 //  Armas na diagonal (cabo embaixo/esquerda), do jeito que aparecem na barra e no chão.
 // =====================================================================
-import { sprite, base, tom, TINTA } from '../../kit/pixel.mjs';
+import { sprite, base, tom, TINTA, novaRampa } from '../../kit/pixel.mjs';
 
 const S = 16;
 const brilho = (t, pts) => pts.forEach(([x, y]) => t.p(x, y, '#ffffff'));
@@ -172,6 +172,24 @@ const armaduraVazia = () => sprite(S, S, (t) => {
   t.r(1, 3, 4, 4, base('metal')); t.r(11, 3, 4, 4, base('metal'));               // ombreiras
 }, { depois: (t) => { t.r(8, 5, 1, 8, tom('metal', 2)); t.r(5, 8, 7, 1, tom('metal', 2)); t.r(6, 2, 5, 2, TINTA); t.r(7, 4, 3, 1, TINTA); t.p(4, 5, '#ffffff'); } });
 
+// armaduras de pedra (be37): peitoral de pedra cinza visto de frente, preso por correias de couro.
+// leve = só o peitoral; média = + ombreiras; pesada = ombreiras grandes e a saia de placas.
+// As armaduras mais fortes do futuro trocam a rampa (ferro, ouro) e mantêm a forma.
+novaRampa('pedraArmadura', ['#ece4d4', '#b4aa98', '#7a7068', '#4a4250']);
+const armaduraPedra = (peso) => sprite(S, S, (t) => {
+  if (peso === 3) t.r(4, 12, 8, 3, base('pedraArmadura'));                              // saia de placas
+  t.poli([[4, 3], [6, 2], [10, 2], [12, 3], [12, peso === 3 ? 12 : 11], [4, peso === 3 ? 12 : 11]], base('pedraArmadura'));   // peito
+  if (peso >= 2) { const l = peso === 3 ? 5 : 4; t.r(1, 3, l, peso === 3 ? 5 : 4, base('pedraArmadura')); t.r(15 - l, 3, l, peso === 3 ? 5 : 4, base('pedraArmadura')); }   // ombreiras
+  else { t.r(3, 3, 2, 2, base('couro')); t.r(11, 3, 2, 2, base('couro')); }               // alças de couro da leve
+}, { depois: (t) => {
+  t.r(6, 2, 4, 2, TINTA); t.r(7, 4, 2, 1, TINTA);                                        // vão do pescoço
+  t.r(8, 5, 1, peso === 3 ? 7 : 6, tom('pedraArmadura', 2));                              // junção do meio
+  t.r(4, 8, 8, 1, tom('couro', 1)); t.p(8, 8, tom('ouro', 1));                            // correia com fivela
+  t.p(5, 5, tom('pedraArmadura', 0)); t.p(10, 10, tom('pedraArmadura', 3)); t.p(6, 10, tom('pedraArmadura', 3));   // lascas
+  if (peso === 3) { t.r(4, 13, 8, 1, tom('pedraArmadura', 2)); t.p(6, 12, tom('pedraArmadura', 0)); t.p(10, 14, tom('pedraArmadura', 3)); }
+  if (peso >= 2) { t.p(2, 4, tom('pedraArmadura', 0)); t.p(13, 6, tom('pedraArmadura', 3)); }
+} });
+
 // loja (botão da loja, tecla B): barraquinha de feira com toldo listrado vermelho e branco, balcão de madeira
 // e mercadorias no balcão (uma poção e uma moeda dourada); de longe é a silhueta de uma vendinha
 const loja = () => sprite(S, S, (t) => {
@@ -219,7 +237,7 @@ const espadas = () => sprite(S, S, (t) => {
 }, { depois: (t) => { t.p(2, 2, '#ffffff'); t.p(14, 2, '#ffffff'); } });
 
 export const ITENS = () => ({
-  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), 'arco-puxado-1': arco(2), 'arco-puxado-2': arco(4), bateria: bateria(), lapide: lapide(), c4: c4(), detonador: detonador(), sniper: sniper(), binoculo: binoculo(), machado: machado(), shotgun: shotgun(), mochila: mochila(), loja: loja(), coroa: coroa(), cadeado: cadeado(false), 'cadeado-aberto': cadeado(true), chave: chave(), espadas: espadas(), 'armadura-vazia': armaduraVazia(),
+  espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), 'arco-puxado-1': arco(2), 'arco-puxado-2': arco(4), bateria: bateria(), lapide: lapide(), c4: c4(), detonador: detonador(), sniper: sniper(), binoculo: binoculo(), machado: machado(), shotgun: shotgun(), mochila: mochila(), loja: loja(), coroa: coroa(), cadeado: cadeado(false), 'cadeado-aberto': cadeado(true), chave: chave(), espadas: espadas(), 'armadura-vazia': armaduraVazia(), 'armadura-leve': armaduraPedra(1), 'armadura-media': armaduraPedra(2), 'armadura-pesada': armaduraPedra(3),
   bau: bau(), coracao: coracao(), 'pocao-vida': pocao('vermelho'),
 });
 

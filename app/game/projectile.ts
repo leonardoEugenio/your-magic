@@ -82,7 +82,7 @@ function shotDamage(projectile: Projectile, target: CavePlayer): number {
 }
 
 function hitWith(cave: Cave, projectile: Projectile, owner: CavePlayer, enemy: CavePlayer): void {
-  damagePlayer(cave, owner, enemy, shotDamage(projectile, enemy), { how: "weapon", weapon: projectile.weapon.name });
+  damagePlayer(cave, owner, enemy, shotDamage(projectile, enemy), { how: "weapon", weapon: projectile.weapon.name }, "projetil");
   arrowHit(cave, projectile, enemy.exact);
 }
 

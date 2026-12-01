@@ -1,3 +1,4 @@
+import { capHealth } from "@/app/game/armor";
 import { STARTING_PUNCH, type CavePlayer } from "@/app/types/cave";
 import type { WeaponSlot } from "@/app/types/weapon";
 
@@ -26,12 +27,13 @@ function write(player: CavePlayer, ref: ItemRef, slot: WeaponSlot | null): void 
   else list(player, ref.area)![ref.index] = slot;
 }
 
-// O item pode ficar neste lugar? O soco não sai da barra; a armadura só aceita
-// armadura (ainda não existe nenhuma) e armadura só vai nela.
+// O item pode ficar neste lugar? O soco não sai da barra; o espaço de armadura só
+// aceita armadura, e a armadura fica nele ou guardada na mochila (nunca na barra).
 function fits(slot: WeaponSlot | null, area: ItemArea): boolean {
   if (!slot) return true;
   if (slot.weapon.name === STARTING_PUNCH.name && area !== "barra") return false;
-  return (area === "armadura") === (slot.weapon.armor === true);
+  if (slot.weapon.armor) return area !== "barra";
+  return area !== "armadura";
 }
 
 // A arma da mão mudou: a mira, a corda do arco e o giro do machado acabam.
@@ -52,6 +54,8 @@ export function moveItem(player: CavePlayer, from: ItemRef, to: ItemRef): boolea
   write(player, to, moving);
   write(player, from, target);
   if (player.slots[player.selectedSlot] !== inHand) letGo(player);
+  // Tirou (ou trocou) a armadura: a vida extra que sobrar acima do máximo some (ASM-245).
+  capHealth(player);
   return true;
 }
 
@@ -60,9 +64,11 @@ export function freeBackpackSlot(player: CavePlayer): number {
   return player.backpack.findIndex((slot) => slot === null);
 }
 
-// Botão direito num item: da mochila vai para o primeiro espaço vazio da barra, e da
-// barra (ou da armadura) para o primeiro da mochila. Devolve true se mudou.
+// Botão direito num item: da mochila vai para o primeiro espaço vazio da barra (a
+// armadura, para o espaço de armadura), e da barra (ou da armadura) para o primeiro da mochila. Devolve true se mudou.
 export function quickMove(player: CavePlayer, from: ItemRef): boolean {
+  // Armadura na mochila: veste (troca com a que estiver vestida).
+  if (from.area === "mochila" && read(player, from)?.weapon.armor) return moveItem(player, from, { area: "armadura", index: 0 });
   const toArea: ItemArea = from.area === "mochila" ? "barra" : "mochila";
   const index = (list(player, toArea) ?? []).findIndex((slot) => slot === null);
   return index !== -1 && moveItem(player, from, { area: toArea, index });

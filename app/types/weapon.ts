@@ -59,10 +59,27 @@ export type Pellets = { count: number; spread: number; near: number; aimedNear: 
 // multiplica o alcance (`range`) e a velocidade (`speed`) da flecha. O dano não muda.
 export type DrawLevel = { ms: number; range: number; speed: number };
 
+// Armadura (be37): os parâmetros que valem enquanto ela está no espaço de armadura.
+// Porcentagens de 0 a 100 (`speed` vai de -100 a 100: −5 anda 95% do normal).
+// `durability`: quanto dano ela segura antes de quebrar; sem ela, não quebra.
+// `look`: o corpo do boneco que veste (folha personagens/armadura-<look>-<time>).
+export const ARMOR_LOOKS = ["leve", "media", "pesada"] as const;
+export type ArmorLook = (typeof ARMOR_LOOKS)[number];
+export type ArmorStats = {
+  look: ArmorLook;
+  absorption: number;
+  extraHealth: number;
+  speed: number;
+  knockbackResistance: number;
+  projectileResistance: number;
+  explosionResistance: number;
+  durability?: number;
+};
+
 export type Weapon = WeaponSpec & {
   price: number;
-  // É armadura: só ela vai no espaço de armadura do inventário (nenhuma existe ainda).
-  armor?: boolean;
+  // É armadura: só ela vai no espaço de armadura do inventário (be37).
+  armor?: ArmorStats;
   draw?: DrawLevel[];
   scope?: Scope;
   spin?: Spin;
@@ -96,7 +113,8 @@ export type Weapon = WeaponSpec & {
 // Um espaço ocupado da barra. Fica pronta quando `progress` chega a `weapon.price`.
 // `ammo`: tiros na carga (só armas de distância; corpo a corpo fica em 0).
 // `reloadAt`: quando termina a recarga automática em andamento (Arco, be15).
-export type WeaponSlot = { weapon: Weapon; progress: number; ammo: number; reloadAt?: number };
+// `durability`: o que resta da armadura com durabilidade (be37).
+export type WeaponSlot = { weapon: Weapon; progress: number; ammo: number; reloadAt?: number; durability?: number };
 
 export type SlotStatus = "pronta" | "construindo";
 

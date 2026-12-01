@@ -552,7 +552,7 @@
     "y": 0.5
    }
   },
-  "bau": {
+  "armadura-leve": {
    "frame": {
     "x": 119,
     "y": 34,
@@ -576,7 +576,7 @@
     "y": 0.5
    }
   },
-  "coracao": {
+  "armadura-media": {
    "frame": {
     "x": 0,
     "y": 51,
@@ -600,9 +600,81 @@
     "y": 0.5
    }
   },
-  "pocao-vida": {
+  "armadura-pesada": {
    "frame": {
     "x": 17,
+    "y": 51,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "bau": {
+   "frame": {
+    "x": 34,
+    "y": 51,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "coracao": {
+   "frame": {
+    "x": 51,
+    "y": 51,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "pocao-vida": {
+   "frame": {
+    "x": 68,
     "y": 51,
     "w": 16,
     "h": 16

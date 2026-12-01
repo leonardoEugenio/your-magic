@@ -1,3 +1,4 @@
+import { armorSpeedFactor, maxHealthOf, wornArmor } from "@/app/game/armor";
 import type {
   Cave,
   CellChar,
@@ -9,7 +10,7 @@ import type {
   VisiblePlayer,
   VisibleProjectile,
 } from "@/app/types/cave";
-import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
+import { MAX_HEALTH, VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import { sightBlockers, structureView } from "@/app/game/structures";
 import { aimingScope } from "@/app/game/scope";
 import { flagView } from "@/app/game/ctf";
@@ -71,7 +72,16 @@ function spriteOf(player: CavePlayer): SpriteState {
     ...(player.spinning && { spinning: true }),
     ...(player.drawingSince !== undefined && { drawing: true }),
     ...(player.carrying && { carryingFlag: player.carrying }),
+    ...armorSprite(player),
   };
+}
+
+// be37: o corpo da armadura vestida e, se ela dá vida extra, a vida máxima.
+function armorSprite(player: CavePlayer): Pick<SpriteState, "armor" | "maxHealth"> {
+  const armor = wornArmor(player);
+  if (!armor) return {};
+  const max = maxHealthOf(player);
+  return { armor: armor.look, ...(max !== MAX_HEALTH && { maxHealth: max }) };
 }
 
 // Visão do mapa guardada por jogador: vale até ele mudar de célula ou o mapa mudar (AC-228, AC-230).
@@ -214,6 +224,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     slotDetails: me.slots.map((slot) => (slot ? slotView(slot) : null)),
     backpack: me.backpack.map((slot) => (slot ? slotView(slot) : null)),
     armor: me.armor ? slotView(me.armor) : null,
+    ...(wornArmor(me)?.speed && { armorSpeed: armorSpeedFactor(wornArmor(me)) }),
     selectedSlot: me.selectedSlot,
     points: me.points,
     industrial: me.industrial,

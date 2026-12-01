@@ -4,7 +4,7 @@ import type { CheatId } from "@/app/types/cheats";
 import type { NoticeCode } from "@/app/types/notice";
 import type { Team } from "@/app/types/room";
 import type { Structure, VisibleStructure } from "@/app/types/structure";
-import type { SlotView, Weapon, WeaponSlot, WeaponType } from "@/app/types/weapon";
+import type { ArmorLook, SlotView, Weapon, WeaponSlot, WeaponType } from "@/app/types/weapon";
 
 // be19: 50 colunas roxas de cada lado + 58 de terra de ninguém no meio.
 export const MAP_WIDTH = 160;
@@ -318,6 +318,10 @@ export type SpriteState = {
   drawing?: boolean;
   // Carregando a bandeira deste time: a tela desenha a bandeira na mão.
   carryingFlag?: Team;
+  // be37: armadura vestida (muda o corpo do boneco) e a vida máxima, só quando
+  // a armadura dá vida extra (sem ela, MAX_HEALTH).
+  armor?: ArmorLook;
+  maxHealth?: number;
 };
 
 // x, y: célula na janela · at: posição contínua no mapa (movimento livre).
@@ -378,6 +382,8 @@ export type PlayerView = {
   // Inventário (tecla Tab): a mochila (27 espaços) e o espaço de armadura.
   backpack?: (SlotView | null)[];
   armor?: SlotView | null;
+  // be37: quanto do passo normal o jogador anda com a armadura vestida (a tela prevê igual).
+  armorSpeed?: number;
   selectedSlot: number;
   points: number;
   // Saldo de material industrial do jogador (be19).

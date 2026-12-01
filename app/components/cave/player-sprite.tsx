@@ -53,6 +53,7 @@ export function PlayerSprite({ sprite, self = false, lookAngle, at, lift = 0 }: 
       data-weapon-type={sprite.weaponType ?? ""}
       data-team={sprite.team}
       data-punches={sprite.punches}
+      data-armor={sprite.armor ?? ""}
       style={lift ? { top: `calc(var(--cell) * ${-lift})` } : undefined}
     >
       {/* key = nº de dashes: cada dash recomeça a animação */}
@@ -65,7 +66,7 @@ export function PlayerSprite({ sprite, self = false, lookAngle, at, lift = 0 }: 
         <span className="whitespace-nowrap rounded bg-black/60 px-1 text-[10px] leading-tight text-white">{sprite.username}</span>
         {!sprite.dead && (
           <span className="block w-4/5">
-            <HealthBar health={sprite.health} variant="sprite" />
+            <HealthBar health={sprite.health} max={sprite.maxHealth} variant="sprite" />
           </span>
         )}
       </span>

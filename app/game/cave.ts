@@ -1,3 +1,4 @@
+import { armorSpeedFactor, wornArmor } from "@/app/game/armor";
 import {
   type Cave,
   type CaveMap,
@@ -137,7 +138,8 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   const solid = (x: number, y: number) => (player.floor === 1 ? blocksOnRoof(cave, x, y) : blocksBody(cave, x, y, player.team));
   // Mirando (botão direito com luneta) ou puxando a corda do arco, anda a 1/3 da velocidade.
   const slowed = aimingScope(player) !== undefined || player.drawingSince !== undefined;
-  const speed = (cheatOn(player, "turbo") ? TURBO_SPEED : 1) * (slowed ? AIM_SPEED : 1);
+  // be37: a armadura vestida muda o passo (−5% anda 95%).
+  const speed = (cheatOn(player, "turbo") ? TURBO_SPEED : 1) * (slowed ? AIM_SPEED : 1) * armorSpeedFactor(wornArmor(player));
   const { at } = stepBody(player.exact, dx, dy, solid, speed);
   // A escada da torre de vigia é uma parede pelos lados: só se entra de frente.
   if (player.floor === 0 && entranceBlocks(towerPairsOf(cave), at.x, at.y)) return "blocked";
