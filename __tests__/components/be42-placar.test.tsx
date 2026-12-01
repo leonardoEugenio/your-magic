@@ -11,7 +11,7 @@ describe("be42 — placar na tela", () => {
     // be44: os números viraram pixel art; o texto visível é só a meta.
     expect(board.querySelector('[data-side="vermelho"] [data-item-icon="digito-1"]')).not.toBeNull();
     expect(board.querySelector('[data-side="azul"] [data-item-icon="digito-0"]')).not.toBeNull();
-    expect(board).toHaveTextContent("vence com 3");
+    expect(board).toHaveTextContent("Vence com 3");
   });
 
   it("@spec:AC-424 some na tela de vitória e derrota", () => {

@@ -45,7 +45,7 @@ perceber na hora que alguém capturou uma bandeira.
 
 - **Dado** uma partida com placar Vermelho 1 × Azul 0, vencendo com 3
 - **Quando** o placar aparece no alto da área do jogo
-- **Então** ele é desenhado com a folha de pixel art `hud/placar` (placa de pedra, bandeira vermelha e azul, números em dígitos de pixel art) e ainda diz quantas bandeiras vencem; o leitor de tela lê "Placar: Vermelho 1, Azul 0, vence com 3"
+- **Então** ele é desenhado com a folha de pixel art `hud/placar` (placa de pedra, bandeira vermelha e azul, números em dígitos de pixel art) em tamanho grande (a arte ampliada 3 vezes), e embaixo da placa diz "Vence com 3"; o leitor de tela lê "Placar: Vermelho 1, Azul 0, vence com 3"
 
 #### AC-434 — O placar comemora quando um time pontua
 
