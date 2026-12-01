@@ -1,19 +1,19 @@
 // =====================================================================
 //  PLACAR (be44, segunda versão, pela imagem de referência do usuário).
 //  hud/placar
-//  - placa (176 x 64): a peça inteira, fixa. Barra de pedra roxa com rebites dourados nos cantos,
+//  - placa (176 x 56): a peça inteira, fixa. Barra de pedra roxa com rebites dourados nos cantos,
 //    friso dourado com uma gema (meio vermelha, meio azul) no topo, estandarte vermelho e azul com
 //    torre, as duas caixas dos números (moldura dourada, fundo do time), espadas cruzadas com louros
 //    no meio e a plaquinha pendurada embaixo (onde vai o "Vence com N", em HTML).
 //    Onde o HTML encaixa (px da arte): número vermelho em (42,16) 28x18, azul em (106,16) 28x18,
-//    texto da plaquinha em (54,48) 68x14. Constantes em app/components/cave/score-board.tsx.
+//    texto da plaquinha em (54,43) 68x10. Constantes em app/components/cave/score-board.tsx.
 //  - digito-vermelho-N / digito-azul-N (12 x 17): dígitos claros, puxando para a cor do time.
 //  - digito-N, mais, estrela: o "+1" dourado e o brilho da comemoração.
 // =====================================================================
 import { Tela, base, tom, TINTA } from '../../kit/pixel.mjs';
 
 const W = 176;
-const H = 64;
+const H = 56;
 const OURO = ['#fff2a4', '#f2c24a', '#c0802a', '#7a4a1c'];
 
 const GLIFOS = {
@@ -191,13 +191,13 @@ function louro(t, x, sentido) {
 
 // Plaquinha pendurada por duas correntes douradas.
 function plaquinha(t) {
-  for (const cx of [56, 120]) { t.r(cx - 1, 40, 3, 8, TINTA); t.r(cx, 40, 1, 8, OURO[1]); }
-  molduraOuro(t, 44, 46, 88, 18, base('chao'), { c: 3, espessura: 1 });
-  t.r(48, 49, 80, 1, tom('chao', 3));
+  for (const cx of [56, 120]) { t.r(cx - 1, 40, 3, 3, TINTA); t.r(cx, 40, 1, 3, OURO[1]); }
+  molduraOuro(t, 44, 41, 88, 14, base('chao'), { c: 3, espessura: 1 });
+  t.r(48, 44, 80, 1, tom('chao', 3));
   for (const cx of [50, 126]) {
-    t.poli([[cx - 0.5, 51], [cx + 3, 55], [cx - 0.5, 59], [cx - 4, 55]], TINTA);
-    t.poli([[cx - 0.5, 52], [cx + 2, 55], [cx - 0.5, 58], [cx - 3, 55]], OURO[1]);
-    t.p(cx - 1, 54, tom('magia', 0)); t.p(cx - 1, 55, tom('magia', 1)); t.p(cx, 55, tom('magia', 2));
+    t.poli([[cx - 0.5, 44], [cx + 3, 48], [cx - 0.5, 52], [cx - 4, 48]], TINTA);
+    t.poli([[cx - 0.5, 45], [cx + 2, 48], [cx - 0.5, 51], [cx - 3, 48]], OURO[1]);
+    t.p(cx - 1, 47, tom('magia', 0)); t.p(cx - 1, 48, tom('magia', 1)); t.p(cx, 48, tom('magia', 2));
   }
 }
 
