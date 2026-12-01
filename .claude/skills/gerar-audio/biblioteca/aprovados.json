@@ -35,5 +35,6 @@
   "construcoes/porta-fecha": "porta-fecha-v5",
   "explosoes/bip-mina-sintetizado": "bip-mina-sintetizado-v5",
   "interface/troca-item": "troca-item-v5",
-  "socos-impactos/espada-corta-ar-b": "espada-corta-ar-b-v5"
+  "socos-impactos/espada-corta-ar-b": "espada-corta-ar-b-v5",
+  "interface/moeda-compra": "moeda-compra-v1"
 }
