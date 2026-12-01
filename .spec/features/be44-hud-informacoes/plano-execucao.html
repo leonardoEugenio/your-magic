@@ -38,11 +38,12 @@
 </style>
 <main>
   <h1>Plano de execução — be44-hud-informacoes</h1>
-  <p class="sub">gerado por <code>onp-spec plano</code> em 2026-12-01 22:16 · regenere após mudar tasks.md</p>
+  <p class="sub">gerado por <code>onp-spec plano</code> em 2026-12-01 22:20 · regenere após mudar tasks.md</p>
   <div class="resumo">
-    <div><b>6</b> tarefa(s) em paralelo</div>
-    <div><b>3</b> faixa(s) · <b>1</b> onda(s)</div>
-    <div><b>0</b> sequencial(is)</div>
+    <div><b>2</b> tarefa(s) em paralelo</div>
+    <div><b>2</b> faixa(s) · <b>1</b> onda(s)</div>
+    <div><b>3</b> sequencial(is)</div>
+    <div>seleção do usuário: <b>T-176, T-177</b></div>
     <div>branch <code>spec/be44-hud-informacoes</code></div>
   </div>
   
@@ -58,20 +59,10 @@
   </div>
   
     <section class="onda">
-      <h3>Onda 1 <small>faixa-1 ∥ faixa-2 ∥ faixa-3 — em paralelo, janelas limpas</small></h3>
+      <h3>Onda 1 <small>faixa-1 ∥ faixa-2 — em paralelo, janelas limpas</small></h3>
       <div class="grade">
       <div class="faixa">
         <h4>faixa-1 <small>branch <code>spec/be44-hud-informacoes-faixa-1</code> · worktree <code>../onp-worktrees/your-magic-be44-hud-informacoes-faixa-1</code></small></h4>
-        
-        <div class="tarefa">
-          <span class="tid">T-175</span>
-          <span class="ttitulo">Pixel art: placar, balão de ajuda, roda de construção e ícone de menu</span>
-          <span class="meta"><code>opus</code> · esforço <b>high</b></span>
-          <span class="arquivos"><code>.claude/skills/pixel-art/arte/hud/interface.mjs</code> <code>public/sprites/hud/placar.png</code> <code>public/sprites/hud/placar.json</code> <code>public/sprites/hud/balao.png</code> <code>public/sprites/hud/balao.json</code> <code>public/sprites/hud/construcao.png</code> <code>public/sprites/hud/construcao.json</code> <code>app/lib/hud-sheet.ts</code> <code>__tests__/lib/be44-folhas-hud.test.ts</code></span>
-        </div>
-      </div>
-      <div class="faixa">
-        <h4>faixa-2 <small>branch <code>spec/be44-hud-informacoes-faixa-2</code> · worktree <code>../onp-worktrees/your-magic-be44-hud-informacoes-faixa-2</code></small></h4>
         
         <div class="tarefa">
           <span class="tid">T-176</span>
@@ -79,6 +70,22 @@
           <span class="meta"><code>opus</code> · esforço <b>medium</b></span>
           <span class="arquivos"><code>app/components/cave/status-bars.tsx</code> <code>app/components/cave/weapon-bar.tsx</code> <code>app/page.tsx</code> <code>__tests__/components/be44-municao-da-mao.test.tsx</code> <code>__tests__/components/be23-barras.test.tsx</code> <code>app/tests/be44-hud.spec.ts</code></span>
         </div>
+      </div>
+      <div class="faixa">
+        <h4>faixa-2 <small>branch <code>spec/be44-hud-informacoes-faixa-2</code> · worktree <code>../onp-worktrees/your-magic-be44-hud-informacoes-faixa-2</code></small></h4>
+        
+        <div class="tarefa">
+          <span class="tid">T-177</span>
+          <span class="ttitulo">Placar em pixel art que comemora o ponto</span>
+          <span class="meta"><code>opus</code> · esforço <b>medium</b></span>
+          <span class="arquivos"><code>app/components/cave/score-board.tsx</code> <code>app/globals.css</code> <code>__tests__/components/be44-placar.test.tsx</code> <code>__tests__/components/be42-placar.test.tsx</code></span>
+        </div>
+      </div></div>
+    </section>
+  
+    <section class="onda">
+      <h3>Sequenciais <small>após as ondas, na árvore principal</small></h3>
+      <div class="grade"><div class="faixa">
         <div class="tarefa">
           <span class="tid">T-178</span>
           <span class="ttitulo">Topo novo e menu do jogo (Esc ou ícone)</span>
@@ -96,20 +103,8 @@
           <span class="ttitulo">Roda de construção com C</span>
           <span class="meta"><code>opus</code> · esforço <b>high</b></span>
           <span class="arquivos"><code>app/hooks/use-build-mode.ts</code> <code>app/components/cave/build-overlay.tsx</code> <code>app/components/cave/build-wheel.tsx</code> <code>app/components/cave/cave-view.tsx</code> <code>app/types/sound.ts</code> <code>app/lib/sound-catalog.ts</code> <code>public/sounds/espada-corta-ar-v2.wav</code> <code>public/sounds/clique-mineradora-v1.wav</code> <code>app/page.tsx</code> <code>__tests__/components/be44-roda-construcao.test.tsx</code> <code>__tests__/lib/be44-sons-roda.test.ts</code></span>
-        </div>
-      </div>
-      <div class="faixa">
-        <h4>faixa-3 <small>branch <code>spec/be44-hud-informacoes-faixa-3</code> · worktree <code>../onp-worktrees/your-magic-be44-hud-informacoes-faixa-3</code></small></h4>
-        
-        <div class="tarefa">
-          <span class="tid">T-177</span>
-          <span class="ttitulo">Placar em pixel art que comemora o ponto</span>
-          <span class="meta"><code>opus</code> · esforço <b>medium</b></span>
-          <span class="arquivos"><code>app/components/cave/score-board.tsx</code> <code>app/globals.css</code> <code>__tests__/components/be44-placar.test.tsx</code> <code>__tests__/components/be42-placar.test.tsx</code></span>
-        </div>
-      </div></div>
+        </div></div></div>
     </section>
-  
   <section class="onda">
     <h3>Branches e commits</h3>
     <ol>
