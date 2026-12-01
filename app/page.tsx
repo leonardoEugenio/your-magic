@@ -16,6 +16,7 @@ import { FlagArrow } from "@/app/components/cave/flag-arrow";
 import { GameAlert } from "@/app/components/cave/game-alert";
 import { MinerTimer } from "@/app/components/cave/miner-timer";
 import { Minimap } from "@/app/components/cave/minimap";
+import { ViewportMask } from "@/app/components/cave/viewport-mask";
 import { WorldMap } from "@/app/components/cave/world-map";
 import { AllyMarkers } from "@/app/components/cave/ally-markers";
 import { useMapToggle } from "@/app/hooks/use-map-toggle";
@@ -115,6 +116,7 @@ export default function Home() {
         )}
         {/* Partida nova (mapa novo) ou troca de time: a caverna monta de novo, sem a memória antiga. */}
         <CaveView key={`${view.round ?? 0}-${view.team}`} view={view} username={view.self.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} onSend={send} aiming={{ scoping, onScope: scope, onDraw: draw }} />
+        <ViewportMask />
         <FlagStatus view={view} />
         <Minimap view={view} />
         <AllyMarkers view={view} />
