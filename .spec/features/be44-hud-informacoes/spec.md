@@ -62,7 +62,7 @@ importa e achar as opções da sala num lugar só.
 
 - **Dado** a partida aberta
 - **Quando** o topo aparece
-- **Então** à esquerda ficam o FPS e o ping, no meio os materiais e o material industrial (com a seta para a bandeira inimiga), e à direita um botão de menu com ícone de pixel art; os botões "Cheats" e "Trocar de time" não ficam mais soltos no topo
+- **Então** o topo é uma barra de pedra em pixel art (folha `hud/topo`) que corre a tela toda, com friso dourado e losangos: à esquerda uma pílula de pedra com o FPS e o ping, ao lado uma pílula dourada com os materiais e o material industrial, no meio o placar das bandeiras (pendurado na barra) e à direita o botão dourado de menu; os botões "Cheats" e "Trocar de time" não ficam mais soltos no topo
 
 #### AC-436 — Esc ou o ícone abrem o menu, na moldura da loja
 
@@ -134,6 +134,29 @@ ou com os números, sem uma barra comprida tampando a tela.
 - **Quando** se olha os sons da roda de construção
 - **Então** `roda-fecha` toca `espada-corta-ar-v2` e `roda-escolhe` toca `clique-mineradora-v1`, os dois aprovados na `gerar-audio`, no centro (sem lado), com os arquivos em `public/sounds`
 
+### US-148 — Ver como cada jogador está indo
+
+Como jogador, quero ver ao lado do menu uma tabela com todos os jogadores da sala, para saber quem está
+abatendo, morrendo, capturando e com a conexão ruim.
+
+#### AC-446 — O servidor conta abates, mortes e capturas de cada jogador
+
+- **Dado** uma partida com jogadores dos dois times
+- **Quando** um jogador abate um inimigo (com arma, explosão ou a torreta dele), morre ou captura a bandeira inimiga
+- **Então** o abate conta para quem abateu (o dono, no caso da torreta), a morte conta para quem morreu e a captura conta para quem levou a bandeira; abater um aliado ou a si mesmo não conta abate
+
+#### AC-447 — A view traz a tabela da sala com o ping de cada um
+
+- **Dado** uma partida com jogadores que já mediram o ping
+- **Quando** o servidor monta a view de qualquer jogador
+- **Então** ela traz a tabela de todos os jogadores da sala (nome, time, abates, mortes, capturas e o último ping que o navegador de cada um informou), o time vermelho primeiro e, dentro do time, quem tem mais capturas e depois mais abates em cima
+
+#### AC-448 — A tabela aparece ao lado do menu
+
+- **Dado** o menu do Esc aberto
+- **Quando** o jogador olha a tela
+- **Então** ao lado dos botões do menu aparece a tabela com as colunas Nome | Time | Abates | Mortes | Capturas | Ping, uma linha por jogador, a linha do próprio jogador destacada e o time na cor dele; em tela estreita a tabela vai para baixo dos botões
+
 ## Fora de escopo
 
 - Trocar os botões do mouse no modo construção (ver ASM-306).
@@ -145,12 +168,14 @@ ou com os números, sem uma barra comprida tampando a tela.
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-306 | O pedido diz "Mouse direito para construir, esquerdo para remover", mas hoje o esquerdo constrói e o direito remove. Mantive os botões de hoje e o texto de ajuda diz o que acontece de verdade ("Esquerdo: construir · Direito: remover"). | aberta | — |
-| ASM-307 | A seta para a bandeira inimiga, que não aparece na imagem, continua no topo, dentro da pílula do meio, depois dos recursos. | aberta | — |
+| ASM-307 | A seta para a bandeira inimiga, que não aparece na imagem, continua no topo, dentro da pílula do meio, depois dos recursos. | invalidada | A segunda imagem do usuário (topo em pixel art) não tem a seta: a pílula dourada tem só os recursos. A seta da própria bandeira roubada (FlagArrow) continua na área do jogo. |
 | ASM-308 | Esc primeiro fecha o que estiver aberto (loja, inventário, mapa, times, cheats, modo construção); só abre o menu quando nada está aberto. | aberta | — |
 | ASM-309 | "Sair da sala" sai direto, sem confirmação, como o botão que já existe na lista de times. | aberta | — |
 | ASM-310 | Toque rápido em C = soltar antes de 250 ms. Com o modo desligado, o toque abre a roda e ela fica aberta para escolher com o mouse; C de novo fecha. | aberta | — |
 | ASM-311 | O balão do aliado acompanha a posição do aliado que chega na view (não a prevista quadro a quadro). | aberta | — |
 | ASM-312 | "Cheats" no menu só em desenvolvimento, como hoje; em produção o menu tem só "Trocar de time" e "Sair da sala". | aberta | — |
+| ASM-314 | "kills" = abates de inimigos; a torreta credita o abate ao dono enquanto ele está no time dela (como o nome na lápide, ASM-278). Os números zeram a cada partida nova e ficam ao trocar de time. | aberta | — |
+| ASM-315 | O ping da tabela é o que o navegador de cada jogador mede (o mesmo do topo) e manda junto da próxima medição; quem ainda não mediu aparece com "–". | aberta | — |
 | ASM-313 | No soco, o ícone antes da barra é o punho que já aparece na barra de armas; nas outras armas corpo a corpo, o mesmo desenho da arma da barra. | aberta | — |
 
 ## Perguntas em aberto
