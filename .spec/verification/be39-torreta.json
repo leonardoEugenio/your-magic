@@ -1,0 +1,87 @@
+{
+  "feature": "be39-torreta",
+  "timestamp": "2026-12-01T03:19:51.315Z",
+  "gitRev": "96631eb",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 664,
+  "results": {
+    "AC-390": {
+      "status": "pass",
+      "testName": "loja e colocação da torreta (be39) @spec:AC-390 a loja vende a torreta por 100 de matéria + 20 industrial, com os nove parâmetros no catálogo @spec:AC-390 a loja vende a torreta por 100 de matéria + 20 industrial, com os nove parâmetros no catálogo",
+      "method": "jest-json"
+    },
+    "AC-391": {
+      "status": "pass",
+      "testName": "loja e colocação da torreta (be39) @spec:AC-391 comprar põe a torreta na barra e cobra os dois preços; sem saldo, nada muda @spec:AC-391 comprar põe a torreta na barra e cobra os dois preços; sem saldo, nada muda",
+      "method": "jest-json"
+    },
+    "AC-392": {
+      "status": "pass",
+      "testName": "loja e colocação da torreta (be39) @spec:AC-392 com a torreta na mão o clique a coloca, com 50 tiros e vida 200; fora da base, longe ou ocupado, não @spec:AC-392 com a torreta na mão o clique a coloca, com 50 tiros e vida 200; fora da base, longe ou ocupado, não",
+      "method": "jest-json"
+    },
+    "AC-393": {
+      "status": "pass",
+      "testName": "loja e colocação da torreta (be39) @spec:AC-393 a torreta bloqueia o corpo, para os tiros e só cai com dano inimigo (2 C4) @spec:AC-393 a torreta bloqueia o corpo, para os tiros e só cai com dano inimigo (2 C4)",
+      "method": "jest-json"
+    },
+    "AC-394": {
+      "status": "pass",
+      "testName": "a torreta atira sozinha (be39) @spec:AC-394 o alvo é o inimigo vivo mais perto, no chão, no alcance e à vista @spec:AC-394 o alvo é o inimigo vivo mais perto, no chão, no alcance e à vista",
+      "method": "jest-json"
+    },
+    "AC-395": {
+      "status": "pass",
+      "testName": "a torreta atira sozinha (be39) @spec:AC-395 o cano gira a 180°/s e o primeiro tiro só sai 200 ms depois, apontado; trocar de alvo recomeça @spec:AC-395 o cano gira a 180°/s e o primeiro tiro só sai 200 ms depois, apontado; trocar de alvo recomeça",
+      "method": "jest-json"
+    },
+    "AC-396": {
+      "status": "pass",
+      "testName": "a torreta atira sozinha (be39) @spec:AC-396 rajada de 4 tiros a cada 150 ms, depois 1000 ms; sem alvo a rajada acaba; sem munição não atira @spec:AC-396 rajada de 4 tiros a cada 150 ms, depois 1000 ms; sem alvo a rajada acaba; sem munição não atira",
+      "method": "jest-json"
+    },
+    "AC-397": {
+      "status": "pass",
+      "testName": "a torreta atira sozinha (be39) @spec:AC-397 75% das balas vão no alvo com desvio de até ±4°; as outras passam ao lado do corpo @spec:AC-397 75% das balas vão no alvo com desvio de até ±4°; as outras passam ao lado do corpo",
+      "method": "jest-json"
+    },
+    "AC-398": {
+      "status": "pass",
+      "testName": "a torreta atira sozinha (be39) @spec:AC-398 a bala tira 8 de vida do inimigo (atravessa o aliado) e a morte diz que foi uma torreta @spec:AC-398 a bala tira 8 de vida do inimigo (atravessa o aliado) e a morte diz que foi uma torreta",
+      "method": "jest-json"
+    },
+    "AC-399": {
+      "status": "pass",
+      "testName": "torreta na tela (be39) @spec:AC-399 a bala da torreta é desenhada com a arte da bala da pistola @spec:AC-399 a bala da torreta é desenhada com a arte da bala da pistola",
+      "method": "jest-json"
+    },
+    "AC-400": {
+      "status": "pass",
+      "testName": "torreta na tela (be39) @spec:AC-400 perto da própria torreta a view traz o convite, e a tela mostra o texto ou a falta de materiais @spec:AC-400 perto da própria torreta a view traz o convite, e a tela mostra o texto ou a falta de materiais",
+      "method": "jest-json"
+    },
+    "AC-401": {
+      "status": "pass",
+      "testName": "recarga com F (be39) @spec:AC-401 F perto da própria torreta recarrega 50 tiros por 25 + 5; sem saldo, cheia ou longe, não @spec:AC-401 F perto da própria torreta recarrega 50 tiros por 25 + 5; sem saldo, cheia ou longe, não",
+      "method": "jest-json"
+    },
+    "AC-402": {
+      "status": "pass",
+      "testName": "torreta na tela (be39) @spec:AC-402 a view leva o ângulo da torreta (munição só para o time) e a tela tem a base do time e o cano @spec:AC-402 a view leva o ângulo da torreta (munição só para o time) e a tela tem a base do time e o cano",
+      "method": "jest-json"
+    },
+    "AC-403": {
+      "status": "pass",
+      "testName": "torreta na tela (be39) @spec:AC-403 a torreta tem o próprio ícone na loja, na barra e na mão @spec:AC-403 a torreta tem o próprio ícone na loja, na barra e na mão",
+      "method": "jest-json"
+    },
+    "AC-404": {
+      "status": "pass",
+      "testName": "be39 — sons da torreta no catálogo @spec:AC-404 tiro e recarga existem, com WAV mono em public/sounds, e o tiro é ouvido de mais longe @spec:AC-404 tiro e recarga existem, com WAV mono em public/sounds, e o tiro é ouvido de mais longe",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
