@@ -31,6 +31,40 @@ const armazem = () => sprite(S, S, (t) => {
   t.r(10, 7, 4, 1, tom('metal', 0)); t.r(10, 9, 4, 1, tom('metal', 2)); t.r(10, 12, 4, 1, tom('metal', 2)); t.p(10, 8, '#ffffff');
 } });
 
+// poções de vida (be40): pequena, média e grande. Mesma rampa vermelha do coração (vida); o que muda é o frasco,
+// pra ler o tamanho de relance: pequena = frasquinho baixo e redondo, média = frasco redondo de gargalo curto,
+// grande = garrafão que ocupa o quadro todo, com a etiqueta branca de uma cruz.
+const pocaoVida = (tam) => sprite(S, S, (t) => {
+  const R = 'vermelho';
+  if (tam === 1) {
+    t.e(8, 12, 3.4, 3, base('tecidoBranco'));                         // vidro
+    t.r(7, 7, 2, 3, base('tecidoBranco'));                            // gargalo
+    t.e(8, 12.5, 2.6, 2.3, base(R));                                  // líquido
+    t.r(7, 6, 2, 2, base('madeira'));                                 // rolha
+  } else if (tam === 2) {
+    t.e(8, 10.5, 4.6, 4.4, base('tecidoBranco'));
+    t.r(6, 3, 4, 4, base('tecidoBranco'));
+    t.e(8, 11, 3.8, 3.6, base(R));
+    t.r(6, 2, 4, 2, base('madeira'));
+  } else {
+    t.e(8, 9.5, 6.6, 5.8, base('tecidoBranco'));                      // garrafão
+    t.r(2, 9, 12, 6, base('tecidoBranco'));
+    t.r(5, 1, 6, 4, base('tecidoBranco'));                            // gargalo largo
+    t.r(3, 8, 10, 6, base(R)); t.e(8, 11, 5.4, 3.6, base(R));         // líquido
+    t.r(5, 0, 6, 2, base('madeira'));                                 // rolha grande
+  }
+}, { depois: (t) => {
+  const R = 'vermelho';
+  if (tam === 1) { t.r(6, 11, 4, 1, tom(R, 0)); t.p(6, 11, '#ffffff'); }
+  else if (tam === 2) { t.r(5, 9, 6, 1, tom(R, 0)); brilho(t, [[5, 8], [5, 10], [7, 4]]); }
+  else {
+    t.r(3, 8, 10, 1, tom(R, 0));                                      // superfície do líquido
+    t.r(5, 9, 6, 5, tom('tecidoBranco', 0)); t.r(5, 13, 6, 1, tom('tecidoBranco', 2));   // etiqueta
+    t.r(7, 10, 2, 3, tom(R, 1)); t.r(6, 11, 4, 1, tom(R, 1));                              // cruz de cura
+    brilho(t, [[4, 5], [3, 6], [6, 2]]);
+  }
+} });
+
 const espada = () => sprite(S, S, (t) => {
   for (let i = 0; i < 9; i++) { t.r(5 + i, 9 - i, 2, 1, base('metal')); t.p(6 + i, 9 - i, tom('metal', 0)); }
   t.p(14, 1, tom('metal', 0));
@@ -318,6 +352,7 @@ const municaoPesada = () => sprite(S, S, (t) => {
 export const ITENS = () => ({
   espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), 'arco-puxado-1': arco(2), 'arco-puxado-2': arco(4), bateria: bateria(), lapide: lapide(), c4: c4(), detonador: detonador(), sniper: sniper(), binoculo: binoculo(), machado: machado(), shotgun: shotgun(), mochila: mochila(), loja: loja(), coroa: coroa(), cadeado: cadeado(false), 'cadeado-aberto': cadeado(true), chave: chave(), espadas: espadas(), torreta: torreta(), 'armadura-vazia': armaduraVazia(), 'armadura-leve': armaduraPedra(1), 'armadura-media': armaduraPedra(2), 'armadura-pesada': armaduraPedra(3),
   armazem: armazem(), material: material(), industrial: industrial(), 'municao-leve': municaoLeve(), 'municao-media': municaoMedia(), 'municao-pesada': municaoPesada(), coracao: coracao(), 'pocao-vida': pocao('vermelho'),
+  'pocao-vida-pequena': pocaoVida(1), 'pocao-vida-media': pocaoVida(2), 'pocao-vida-grande': pocaoVida(3),
 });
 
 export default function () {
