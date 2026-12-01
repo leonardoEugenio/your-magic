@@ -118,8 +118,14 @@
           "prompt": "quick light dodge swish of cloth, short, video game movement sound effect"
         },
         "passos-pedra": {
-          "duracao_s": 1.5,
-          "prompt": "four light footsteps on a stone cave floor, leather boots, dry, video game footsteps"
+          "duracao_s": 1,
+          "prompt": "one single soft footstep on a stone floor, a leather boot step, short muted heel tap followed by silence, quiet and pleasant, close mic, dry, no reverb, no music, no voice, video game footstep sound effect",
+          "audicao": {
+            "range": 5,
+            "fullVolumeRange": 1,
+            "volume": 0.5,
+            "falloff": "suave"
+          }
         }
       }
     },

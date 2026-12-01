@@ -1,0 +1,17 @@
+{
+  "categoria": "dash-movimento",
+  "efeito": "passos-pedra",
+  "variacao": 2,
+  "prompt": "one single soft footstep on a stone floor, a leather boot step, short muted heel tap followed by silence, quiet and pleasant, close mic, dry, no reverb, no music, no voice, video game footstep sound effect",
+  "seed": 3002,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "098aa592-d31f-4a68-9e89-696eb4b43921",
+  "duracao_s": 0.075,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "b82edf90c93466bd0ca98ebd4dcf4f53a463e2b4d55c8849c071d644f7473c59",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/098aa592-d31f-4a68-9e89-696eb4b43921.wav",
+  "copiado_em": "2026-12-01T14:35:19.742Z"
+}
