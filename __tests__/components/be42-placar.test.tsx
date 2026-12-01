@@ -8,7 +8,10 @@ describe("be42 — placar na tela", () => {
   it("@spec:AC-424 mostra o placar dos dois times e a meta durante a partida", () => {
     render(<ScoreBoard view={viewWith({ score: { vermelho: 1, azul: 0, target: 3 } })} />);
     const board = screen.getByRole("status", { name: "Placar: Vermelho 1, Azul 0, vence com 3" });
-    expect(board).toHaveTextContent("Vermelho1 × 0Azul· vence com 3");
+    // be44: os números viraram pixel art; o texto visível é só a meta.
+    expect(board.querySelector('[data-side="vermelho"] [data-item-icon="digito-1"]')).not.toBeNull();
+    expect(board.querySelector('[data-side="azul"] [data-item-icon="digito-0"]')).not.toBeNull();
+    expect(board).toHaveTextContent("vence com 3");
   });
 
   it("@spec:AC-424 some na tela de vitória e derrota", () => {
