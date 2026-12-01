@@ -76,17 +76,17 @@ export function faisca(t, cx, cy, grande = false) {
 //  com uma sombrinha escura na pedra ao lado, pra parecer cravada na rocha.
 // ---------------------------------------------------------------------
 const MANCHAS = {
-  a: ['.XXX', 'XXXX', 'XXXX', '.XX.'],
-  b: ['XXX.', 'XXXX', '.XXX', '..X.'],
-  c: ['.XX', 'XXX', 'XX.'],
+  a: ['.XXXX.', 'XXXXXX', 'XXXXXX', '.XXXX.', '..XX..'],
+  b: ['XXXX.', 'XXXXX', '.XXXX', '..XX.'],
+  c: ['.XXX', 'XXXX', 'XXX.'],
   d: ['XX.', 'XXX', '.XX'],
   e: ['XX', 'XX'],
 };
 
-// [mancha, x, y] de cada variação (a posição escolhe qual vale, então os blocos vizinhos não se repetem)
+// [mancha, x, y] de cada variação: dois aglomerados grandes e dois pequenos, em cantos diferentes
 const VEIOS = [
-  [['a', 2, 1], ['c', 10, 2], ['b', 7, 7], ['d', 2, 10], ['e', 12, 11]],
-  [['b', 9, 1], ['d', 2, 3], ['a', 3, 9], ['c', 10, 8], ['e', 7, 12]],
+  [['a', 1, 1], ['b', 8, 6], ['d', 11, 1], ['c', 2, 10]],
+  [['b', 9, 1], ['a', 2, 7], ['e', 2, 2], ['d', 11, 10]],
 ];
 
 function mancha(t, forma, x0, y0) {
@@ -99,6 +99,8 @@ function mancha(t, forma, x0, y0) {
     if (semBaixo && semDir) c = tom('minerio', 3);
     else if (semBaixo || semDir) c = tom('minerio', 2);
     else if (semCima || semEsq) c = tom('minerio', 0);
+    else if ((x + 2 * y) % 5 === 0) c = tom('minerio', 2);   // faceta escura por dentro
+    else if ((x + y) % 4 === 1) c = tom('minerio', 0);       // faceta clara por dentro
     t.p(x0 + x, y0 + y, c);
   }
   // sombra na pedra, logo abaixo e à direita da mancha
@@ -109,17 +111,27 @@ function mancha(t, forma, x0, y0) {
   }
 }
 
-// Sobreposição transparente de um bloco de minério. As sombras vão por último e não cobrem as manchas.
+// Pinta o minério direto na textura de pedra `t` (um bloco inteiro, não uma camada por cima): a pedra em volta
+// das manchas ganha um tom azulado, depois vêm a sombra delas, as manchas e os brilhos.
 export function veiosMinecraft(t, variante) {
   const manchas = VEIOS[variante];
-  const sombra = new Tela(t.w, t.h);
-  for (const [forma, x, y] of manchas) mancha(sombra, forma, x, y);
   const corpo = new Tela(t.w, t.h);
   for (const [forma, x, y] of manchas) { const linhas = MANCHAS[forma]; for (let yy = 0; yy < linhas.length; yy++) for (let xx = 0; xx < linhas[yy].length; xx++) if (linhas[yy][xx] === 'X') corpo.p(x + xx, y + yy, [0, 0, 0, 255]); }
-  // primeiro as sombras (fora das manchas), depois as manchas por cima
-  for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) if (!corpo.cheio(x, y) && sombra.ler(x, y)[3]) t.p(x, y, sombra.ler(x, y));
-  for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) if (corpo.cheio(x, y)) t.p(x, y, sombra.ler(x, y));
+  // tom azulado na pedra perto das manchas: 1 pixel de distância forte, 2 em xadrez
+  for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) {
+    if (corpo.cheio(x, y)) continue;
+    let perto = 9;
+    for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) if (corpo.cheio(x + dx, y + dy)) perto = Math.min(perto, Math.max(Math.abs(dx), Math.abs(dy)));
+    if (perto === 1) t.p(x, y, 'rgba(60,150,230,0.30)');
+    else if (perto === 2 && (x + y) % 2 === 0) t.p(x, y, 'rgba(60,150,230,0.16)');
+  }
+  const sombra = new Tela(t.w, t.h);
+  for (const [forma, x, y] of manchas) mancha(sombra, forma, x, y);
+  for (let y = 0; y < t.h; y++) for (let x = 0; x < t.w; x++) if (sombra.ler(x, y)[3]) {
+    if (!corpo.cheio(x, y)) t.p(x, y, sombra.ler(x, y));
+    else { t.apagar(x, y); t.p(x, y, sombra.ler(x, y)); }
+  }
   // brilhos soltos, como os pontinhos claros do minério do jogo original
-  for (const [x, y] of variante === 0 ? [[3, 2], [11, 3], [8, 8]] : [[10, 2], [4, 10], [11, 9]]) t.p(x, y, '#ffffff');
+  for (const [x, y] of variante === 0 ? [[3, 3], [9, 7], [12, 2]] : [[10, 2], [3, 8], [12, 11]]) t.p(x, y, '#ffffff');
   return t;
 }

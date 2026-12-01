@@ -143,10 +143,21 @@ const decoPedras = () => sprite(S, S, (t) => {
   t.e(5, 10, 3, 2.2, base('pedra')); t.e(10.5, 11, 2.2, 1.6, base('pedra')); t.e(9, 7, 1.6, 1.2, base('pedra'));
 }, { depois: (t) => sombraChao(t, 7.5, 12.5, 6, 1.4) });
 
-// minério industrial por cima da pedra (fundo transparente), estilo Minecraft: manchas azuis cravadas na textura da pedra;
-// 2 variações, escolhidas pela posição do bloco
-function veios(variante) {
-  return veiosMinecraft(new Tela(S, S), variante);
+// minério industrial: um bloco próprio (pedra + manchas azuis na mesma textura), estilo Minecraft. Um quadro para cada caso
+// de borda da pedra (topo, com borda clara, face de tijolo) e para cada pedra (parede roxa e pedra escura do meio).
+function minerio(P, variante, { frente = false, borda = false } = {}) {
+  const semente = P === 'pedra' ? 5 : 13;
+  return veiosMinecraft(parede({ P, frente, borda, semente }), variante);
+}
+function blocosMinerio() {
+  const quadros = {};
+  for (const [nome, P] of [['minerio', 'pedra'], ['minerio-escuro', 'pedraEscura']]) for (const v of [0, 1]) {
+    quadros[`${nome}-${v}`] = minerio(P, v);
+    quadros[`${nome}-${v}-borda`] = minerio(P, v, { borda: true });
+    quadros[`${nome}-${v}-frente`] = minerio(P, v, { frente: true });
+    quadros[`${nome}-${v}-borda-frente`] = minerio(P, v, { frente: true, borda: true });
+  }
+  return quadros;
 }
 
 // minerador: máquina de aço com esteira e broca dourada, em cima do chão
@@ -171,7 +182,7 @@ export const TILES = () => ({
   escuro: parede({ P: 'pedraEscura', semente: 13 }), 'escuro-frente': parede({ P: 'pedraEscura', frente: true, semente: 13 }),
   'escuro-borda': parede({ P: 'pedraEscura', borda: true, semente: 13 }), 'escuro-borda-frente': parede({ P: 'pedraEscura', frente: true, borda: true, semente: 13 }),
   'escuro-rachado-1': rachaduraEscura(1), 'escuro-rachado-2': rachaduraEscura(2), 'escuro-rachado-3': rachaduraEscura(3), 'escuro-rachado-4': rachaduraEscura(4),
-  'veios-minerio-0': veios(0), 'veios-minerio-1': veios(1), minerador: minerador(),
+  ...blocosMinerio(), minerador: minerador(),
   'deco-cristal': decoCristal(), 'deco-cogumelo': decoCogumelo(), 'deco-ossos': decoOssos(), 'deco-pedras': decoPedras(),
 });
 

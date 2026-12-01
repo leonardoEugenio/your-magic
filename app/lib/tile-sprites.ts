@@ -57,18 +57,22 @@ function paintScrapFloor(ctx: CanvasRenderingContext2D, props: TileArtProps, lef
   }
 }
 
-// Minério na zona do meio fica sobre a pedra escura; nas outras, sobre a parede.
-function stonePrefix(kind: TileKind, x: number): string {
-  if (kind !== "ore") return STONE_PREFIX[kind] ?? "parede";
-  return zoneAt({ width: MAP_WIDTH }, x) === "meio" ? "escuro" : "parede";
+function stonePrefix(kind: TileKind): string {
+  return STONE_PREFIX[kind] ?? "parede";
+}
+
+// Quadro do bloco de minério: sobre a pedra escura na zona do meio, sobre a parede nas outras; 2 variações pela posição.
+function orePrefix(x: number, y: number): string {
+  const stone = zoneAt({ width: MAP_WIDTH }, x) === "meio" ? "minerio-escuro" : "minerio";
+  return `${stone}-${cellHash(x, y, 40) % 2}`;
 }
 
 function paintStone(ctx: CanvasRenderingContext2D, props: TileArtProps, left: number, top: number) {
   const { kind, x, y, front = false, rim = false, cracked, crackStage = 1 } = props;
-  const prefix = stonePrefix(kind, x);
+  // Minério é um bloco próprio (pedra e manchas azuis na mesma textura), com 2 variações pela posição.
+  const prefix = kind === "ore" ? orePrefix(x, y) : stonePrefix(kind);
   // A rocha não tem versão com borda clara.
   drawFrame(ctx, SHEETS.tiles, stoneFrame(prefix, front, prefix === "rocha" ? false : rim), left, top);
-  if (kind === "ore") drawFrame(ctx, SHEETS.tiles, `veios-minerio-${cellHash(x, y, 40) % 2}`, left, top);
   if (cracked && kind === "wall") drawFrame(ctx, SHEETS.tiles, "parede-rachada", left, top);
   // Bloco escuro: a rachadura cresce a cada estágio de vida perdida (be27).
   if (cracked && kind === "dark") drawFrame(ctx, SHEETS.tiles, `escuro-rachado-${crackStage}`, left, top);
