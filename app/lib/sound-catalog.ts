@@ -161,6 +161,15 @@ export const SOUND_CATALOG: Record<SoundKey, SoundSpec> = {
     pitchVariance: 0.03,
     profile: { range: 6, fullVolumeRange: 1.5, volume: 0.39, falloff: "suave" },
   },
+  // be40: lata de refrigerante abrindo na cura por poção (−27 dB, como a construção). ASM-291: até o usuário
+  // aprovar uma variação na gerar-audio, toca o som de troca de item mais agudo.
+  "cura-refrigerante": {
+    files: ["troca-item-v5"],
+    rmsDb: -16.2,
+    pitch: 1.3,
+    pitchVariance: 0.05,
+    profile: { range: 6, fullVolumeRange: 1.5, volume: 0.29, falloff: "suave" },
+  },
 };
 
 // Volume geral do jogo (multiplica todos os sons).

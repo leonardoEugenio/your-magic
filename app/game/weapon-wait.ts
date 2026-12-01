@@ -17,6 +17,8 @@ export function weaponWait(player: CavePlayer, now: number): WeaponWait | null {
   };
 
   add(player.lastPunchAt + slot.weapon.cooldown, slot.weapon.cooldown);
+  // be40: aplicando a poção, o anel mostra quanto falta para a cura cair.
+  if (player.healing) add(player.healing.endsAt, slot.weapon.potion?.applyMs ?? 0);
   if (slot.weapon.dashCooldown && player.lastDashAt !== undefined) add(player.lastDashAt + slot.weapon.dashCooldown, slot.weapon.dashCooldown);
   const reloadMs = slot.weapon.reloadMs ?? 0;
   add(player.reloadReadyAt, reloadMs);

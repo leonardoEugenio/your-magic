@@ -17,6 +17,18 @@ function ammoPack(kind: AmmoKind, name: string, price: number, amount: number, d
   return { id: `municao-${kind}`, category: "municao", pack: { kind, amount }, weapon: { ...STARTING_PUNCH, name, price, description } };
 }
 
+// Poção de vida (be40): o clique bebe, F cura o aliado colado. Serve uma vez (ASM-281).
+const POTION_APPLY_MS = 800;
+function healthPotion(id: ShopItemId, name: string, price: number, health: number): ShopItem {
+  return item(id, "pocao", {
+    name,
+    description: `Cura ${health} de vida em ${POTION_APPLY_MS} ms. Clique: bebe e cura você. F perto de um aliado ferido (a até 1 célula): cura ele. Ganho de velocidade 0 e de dano 0. Serve uma vez.`,
+    price,
+    cooldown: POTION_APPLY_MS,
+    potion: { health, applyMs: POTION_APPLY_MS, speedGain: 0, damageGain: 0 },
+  });
+}
+
 export const SHOP_ITEMS: readonly ShopItem[] = [
   item("picareta", "ferramenta", {
     name: "Picareta",
@@ -159,6 +171,9 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     build: "armazem",
     weapon: { ...STARTING_PUNCH, name: "Armazém", price: STRUCTURES.armazem.cost, description: "Guarda os materiais e as munições da base, e a construção gasta os dele. Um por time: coloque-o em qualquer lugar da base (menos na frente da porta). Se um inimigo o quebrar, o time perde tudo o que havia nele; se você o desmontar, perde metade." },
   },
+  healthPotion("pocao-vida-pequena", "Poção de Vida Pequena", 10, 25),
+  healthPotion("pocao-vida-media", "Poção de Vida Média", 20, 50),
+  healthPotion("pocao-vida-grande", "Poção de Vida Grande", 30, 100),
   item("bateria", "mundo", {
     name: "Bateria",
     description: "Encaixada na mineradora, liga ela por 5 minutos (1 minério industrial a cada 5 s). Não dá para tirar de volta.",

@@ -61,6 +61,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("transfer"), resource: z.enum(RESOURCE_IDS), amount: z.enum(TRANSFER_AMOUNTS), direction: z.enum(TRANSFER_DIRECTIONS) }),
   // Tecla F: detona todos os C4 do jogador.
   z.object({ type: z.literal("detonate") }),
+  // be40: tecla F com o convite de cura: cura o aliado ferido colado com a poção da mão.
+  z.object({ type: z.literal("healAlly") }),
   // Renascer depois do tempo na lápide.
   z.object({ type: z.literal("respawn") }),
   z.object({

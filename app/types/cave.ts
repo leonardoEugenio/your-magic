@@ -177,6 +177,10 @@ export type CavePlayer = {
   punchBlockAt?: number;
   // Antes disso não dispara: trava depois de recarregar (Pistola, be15).
   reloadReadyAt: number;
+  // be40: aplicando uma poção (a da mão, `slot`) em si ou num aliado; a cura cai em `endsAt`.
+  healing?: { slot: WeaponSlot; targetId: string; endsAt: number };
+  // be40: quantas vezes foi curado (a tela solta as bolhas verdes a cada mudança).
+  heals?: number;
 };
 
 // Dash em andamento (be22): passo de 8 direções, células que faltam, ritmo e
@@ -341,7 +345,12 @@ export type SpriteState = {
   // a armadura dá vida extra (sem ela, MAX_HEALTH).
   armor?: ArmorLook;
   maxHealth?: number;
+  // be40: quantas vezes foi curado por poção (a tela solta bolhas verdes a cada mudança).
+  heals?: number;
 };
+
+// be40: convite de cura (tecla F) — o aliado ferido colado que a poção da mão cura.
+export type HealHintView = { username: string };
 
 // x, y: célula na janela · at: posição contínua no mapa (movimento livre).
 export type VisiblePlayer = SpriteState & { x: number; y: number; at?: { x: number; y: number }; floor?: number };
@@ -430,6 +439,8 @@ export type PlayerView = {
   base?: { x: number; y: number; radius: number };
   // be39: perto de uma torreta do próprio time, o convite de recarga (tecla F).
   turretReload?: TurretReloadView;
+  // be40: poção na mão e aliado ferido colado: "Aperte F para curar {nome}".
+  healHint?: HealHintView;
   // Casas (mapa) e o andar do próprio boneco (fase B).
   houses?: House[];
   selfFloor?: number;

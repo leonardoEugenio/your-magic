@@ -4,11 +4,11 @@ import type { Weapon } from "@/app/types/weapon";
 
 // Itens da loja (be14): preço e atributos ficam no catálogo do servidor
 // (app/game/shop.ts) e o cliente só manda o id.
-export const SHOP_ITEM_IDS = ["picareta", "binoculo", "espada", "machado", "arco", "pistola", "shotgun", "sniper", "c4", "bateria", "armadura-leve", "armadura-media", "armadura-pesada", "municao-leve", "municao-media", "municao-pesada", "armazem"] as const;
+export const SHOP_ITEM_IDS = ["picareta", "binoculo", "espada", "machado", "arco", "pistola", "shotgun", "sniper", "c4", "bateria", "armadura-leve", "armadura-media", "armadura-pesada", "municao-leve", "municao-media", "municao-pesada", "armazem", "pocao-vida-pequena", "pocao-vida-media", "pocao-vida-grande"] as const;
 export type ShopItemId = (typeof SHOP_ITEM_IDS)[number];
 
 // Categorias da loja, na ordem das abas (a aba "Todos" mostra tudo).
-export const SHOP_CATEGORIES = ["ferramenta", "arma", "municao", "armadura", "explosivo", "mundo"] as const;
+export const SHOP_CATEGORIES = ["ferramenta", "arma", "municao", "armadura", "pocao", "explosivo", "mundo"] as const;
 export type ShopCategory = (typeof SHOP_CATEGORIES)[number];
 
 // `weapon.price` é o preço em materiais. Pacote de munição (`pack`): não ocupa espaço, a munição

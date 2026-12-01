@@ -32,6 +32,7 @@ import { projectileWidthOf } from "@/app/game/projectile";
 import { turretReloadView } from "@/app/game/turret";
 import { warehouseView } from "@/app/game/warehouse";
 import { shopIsNearest } from "@/app/game/shop-counter";
+import { healHintView } from "@/app/game/potion";
 import { groundItemsView } from "@/app/game/ground-items";
 
 const HIDDEN = " ";
@@ -78,6 +79,7 @@ function spriteOf(player: CavePlayer): SpriteState {
     ...(player.spinning && { spinning: true }),
     ...(player.drawingSince !== undefined && { drawing: true }),
     ...(player.carrying && { carryingFlag: player.carrying }),
+    ...(player.heals && { heals: player.heals }),
     ...armorSprite(player),
   };
 }
@@ -138,6 +140,12 @@ function withWarehouse(cave: Cave, me: CavePlayer) {
 // Perto da loja da própria casa (e ela é o mais perto): a tela abre a loja com F e deixa comprar.
 function withShopNear(cave: Cave, me: CavePlayer) {
   return shopIsNearest(cave, me) ? { shopNear: true } : {};
+}
+
+// be40: o convite de cura entra na view só com poção na mão e aliado ferido colado.
+function withHealHint(cave: Cave, me: CavePlayer) {
+  const healHint = healHintView(cave, me);
+  return healHint ? { healHint } : {};
 }
 
 export function buildView(cave: Cave, playerId: string, now = Date.now()): PlayerView {
@@ -258,7 +266,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, groundItems: groundItemsView(cave, originX, originY, seenFrom), ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
+    ...{ projectiles, cracks, charges, explosions, groundItems: groundItemsView(cave, originX, originY, seenFrom), ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), ...withHealHint(cave, me), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
     lit: litInView,
     ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),
     allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),

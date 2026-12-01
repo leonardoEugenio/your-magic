@@ -77,8 +77,15 @@ export type ArmorStats = {
   durability?: number;
 };
 
+// Poção (be40): `health` é a vida que cura (até o máximo), `applyMs` quanto a aplicação
+// demora e `speedGain`/`damageGain` os ganhos de velocidade e de dano (em 0 nas poções de
+// vida; o efeito deles ainda não existe, ASM-287).
+export type PotionStats = { health: number; applyMs: number; speedGain: number; damageGain: number };
+
 export type Weapon = WeaponSpec & {
   price: number;
+  // É poção (be40): o clique bebe, F cura o aliado colado; usada, some do espaço.
+  potion?: PotionStats;
   // É armadura: só ela vai no espaço de armadura do inventário (be37).
   armor?: ArmorStats;
   draw?: DrawLevel[];

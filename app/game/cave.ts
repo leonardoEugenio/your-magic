@@ -23,6 +23,7 @@ import { stepSounds } from "@/app/game/step-sounds";
 import { blocksOnRoof, buildHouses, roofStrike, takeStairs } from "@/app/game/house";
 import { dashResting, isPunch, punchBlockResting, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
+import { drinkPotion } from "@/app/game/potion";
 import { fire } from "@/app/game/projectile";
 import { findSpawn } from "@/app/game/spawn";
 import { isRanged, isReady } from "@/app/types/weapon";
@@ -32,7 +33,8 @@ export type MoveResult = "moved" | "blocked" | "too-soon" | "unknown-player";
 // "shot": a arma de distância soltou um projétil · "no-ammo": sem munição.
 // "battery": a bateria foi encaixada na mineradora · "battery-failed": não deu (aviso na tela).
 // "ground-full": já há 20 itens no chão · "cell-full": já há 2 C4 na célula (be31, aviso na tela).
-export type AttackResult = "battery" | "battery-failed" | "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "ground-full" | "cell-full" | "no-weapon" | "too-soon" | "unknown-player";
+// "healing": começou a beber a poção (be40) · "health-full": vida cheia, nada gasto (aviso na tela).
+export type AttackResult = "healing" | "health-full" | "battery" | "battery-failed" | "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "ground-full" | "cell-full" | "no-weapon" | "too-soon" | "unknown-player";
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
@@ -187,6 +189,12 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
   player.aimAngle = angle ?? angleForDirection(player.facing);
   player.facing = directionForAngle(player.aimAngle);
   player.lookAngle = player.aimAngle;
+  // be40: poção na mão: o clique esquerdo bebe (o direito não faz nada).
+  if (slot.weapon.potion) {
+    if (special) return "no-weapon";
+    const potion = drinkPotion(cave, player, now);
+    return potion === "started" ? "healing" : potion === "full" ? "health-full" : "too-soon";
+  }
   // Bateria na mão: encaixa na mineradora (e some do inventário) se estiver perto do encaixe.
   if (slot.weapon.battery && player.floor === 0) {
     player.lastPunchAt = now;
