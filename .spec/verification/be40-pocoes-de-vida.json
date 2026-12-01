@@ -1,0 +1,72 @@
+{
+  "feature": "be40-pocoes-de-vida",
+  "timestamp": "2026-12-01T11:26:15.906Z",
+  "gitRev": "e95b8eb",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 680,
+  "results": {
+    "AC-405": {
+      "status": "pass",
+      "testName": "poções de vida na loja (be40) @spec:AC-405 a aba Poções vende a Pequena (10, cura 25), a Média (20, 50) e a Grande (30, 100), com 800 ms e ganhos 0 @spec:AC-405 a aba Poções vende a Pequena (10, cura 25), a Média (20, 50) e a Grande (30, 100), com 800 ms e ganhos 0",
+      "method": "jest-json"
+    },
+    "AC-406": {
+      "status": "pass",
+      "testName": "poções de vida na loja (be40) @spec:AC-406 comprar põe a poção no primeiro espaço livre e cobra os materiais; sem saldo, recusa @spec:AC-406 comprar põe a poção no primeiro espaço livre e cobra os materiais; sem saldo, recusa",
+      "method": "jest-json"
+    },
+    "AC-407": {
+      "status": "pass",
+      "testName": "poções de vida na tela (be40) @spec:AC-407 cada poção tem o ícone do seu tamanho na folha de itens @spec:AC-407 cada poção tem o ícone do seu tamanho na folha de itens",
+      "method": "jest-json"
+    },
+    "AC-408": {
+      "status": "pass",
+      "testName": "beber a poção com o clique (be40) @spec:AC-408 o clique cura depois de 800 ms, gasta a poção e não passa do máximo @spec:AC-408 o clique cura depois de 800 ms, gasta a poção e não passa do máximo",
+      "method": "jest-json"
+    },
+    "AC-409": {
+      "status": "pass",
+      "testName": "beber a poção com o clique (be40) @spec:AC-409 com a vida cheia o clique não gasta nada e avisa 'Sua vida já está cheia' @spec:AC-409 com a vida cheia o clique não gasta nada e avisa 'Sua vida já está cheia'",
+      "method": "jest-json"
+    },
+    "AC-410": {
+      "status": "pass",
+      "testName": "beber a poção com o clique (be40) @spec:AC-410 trocar de item, soltar ou morrer antes dos 800 ms cancela a cura @spec:AC-410 trocar de item, soltar ou morrer antes dos 800 ms cancela a cura",
+      "method": "jest-json"
+    },
+    "AC-411": {
+      "status": "pass",
+      "testName": "som e anel da cura (be40) @spec:AC-411 aplicando a poção, a espera da mão mostra os 800 ms indo de cheio a vazio @spec:AC-411 aplicando a poção, a espera da mão mostra os 800 ms indo de cheio a vazio",
+      "method": "jest-json"
+    },
+    "AC-412": {
+      "status": "pass",
+      "testName": "poções de vida na tela (be40) @spec:AC-412 o convite diz 'Aperte F para curar {nome}' e some sem aliado ferido colado @spec:AC-412 o convite diz 'Aperte F para curar {nome}' e some sem aliado ferido colado",
+      "method": "jest-json"
+    },
+    "AC-413": {
+      "status": "pass",
+      "testName": "curar o aliado com F (be40) @spec:AC-413 F cura o aliado depois de 800 ms e gasta a poção; se ele se afastar, cancela @spec:AC-413 F cura o aliado depois de 800 ms e gasta a poção; se ele se afastar, cancela",
+      "method": "jest-json"
+    },
+    "AC-414": {
+      "status": "pass",
+      "testName": "poções de vida na tela (be40) @spec:AC-414 com o convite de cura, F cura antes do baú, da torreta e do C4; sem ele, F faz o que já fazia @spec:AC-414 com o convite de cura, F cura antes do baú, da torreta e do C4; sem ele, F faz o que já fazia",
+      "method": "jest-json"
+    },
+    "AC-415": {
+      "status": "pass",
+      "testName": "poções de vida na tela (be40) @spec:AC-415 as bolhas verdes tocam 8 quadros por 1 segundo depois de cada cura @spec:AC-415 as bolhas verdes tocam 8 quadros por 1 segundo depois de cada cura",
+      "method": "jest-json"
+    },
+    "AC-416": {
+      "status": "pass",
+      "testName": "som e anel da cura (be40) @spec:AC-416 a cura toca a lata de refrigerante na posição de quem foi curado, ouvida até 6 células @spec:AC-416 a cura toca a lata de refrigerante na posição de quem foi curado, ouvida até 6 células",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
