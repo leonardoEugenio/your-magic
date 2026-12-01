@@ -40,5 +40,6 @@
   "dash-movimento/passos-pedra": [
     "passos-pedra-v3",
     "passos-pedra-v4"
-  ]
+  ],
+  "dash-movimento/passos-terra": "passos-terra-v5"
 }

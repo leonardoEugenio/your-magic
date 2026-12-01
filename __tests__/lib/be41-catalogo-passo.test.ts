@@ -11,10 +11,10 @@ const aprovados: Record<string, string | string[]> = JSON.parse(
 );
 
 describe("be41 — passo no catálogo", () => {
-  it("@spec:AC-419 o passo usa variações aprovadas da passos-pedra, em mono, com a altura variando", () => {
+  it("@spec:AC-419 o passo usa variações aprovadas da passos-terra, em mono, com a altura variando", () => {
     const spec = SOUND_CATALOG.passo;
     expect(soundSpecSchema.safeParse(spec).success).toBe(true);
-    const aprovadosPasso = [aprovados["dash-movimento/passos-pedra"]].flat();
+    const aprovadosPasso = [aprovados["dash-movimento/passos-terra"]].flat();
     expect(spec.files.length).toBeGreaterThan(0);
     for (const file of spec.files) {
       expect(aprovadosPasso).toContain(file);
