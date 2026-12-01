@@ -4,7 +4,7 @@ import { SHEETS } from "@/app/lib/sprites";
 describe("be44 — folhas de pixel art do HUD", () => {
   test("@spec:AC-433 a folha do placar tem a placa inteira, os dígitos de 0 a 9 de cada time e o +1 da comemoração", () => {
     const frames = Object.keys(SHEETS.hudPlacar.frames);
-    expect(SHEETS.hudPlacar.frames.placa).toMatchObject({ w: 176, h: 64 });
+    expect(SHEETS.hudPlacar.frames.placa).toMatchObject({ w: 176, h: 56 });
     expect(frames).toEqual(expect.arrayContaining(["mais", "digito-1", "estrela"]));
     for (let n = 0; n <= 9; n++) expect(frames).toEqual(expect.arrayContaining([`digito-vermelho-${n}`, `digito-azul-${n}`]));
     expect(SHEETS.hudPlacar.url).toBe("/sprites/hud/placar.png");

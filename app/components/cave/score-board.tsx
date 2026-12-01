@@ -16,12 +16,12 @@ const CELEBRATE_MS = 1200;
 // dígito de pixel art por algarismo, claro na cor do time) e o "Vence com N" na plaquinha.
 
 // Tamanho da arte e onde o HTML encaixa nela, em pixels da arte (ver o cabeçalho do placar.mjs).
-const ART = { w: 176, h: 64 };
+const ART = { w: 176, h: 56 };
 const BOXES: Record<Side, { x: number; y: number; w: number; h: number }> = {
   vermelho: { x: 42, y: 16, w: 28, h: 18 },
   azul: { x: 106, y: 16, w: 28, h: 18 },
 };
-const LABEL = { x: 54, y: 48, w: 68, h: 14 };
+const LABEL = { x: 54, y: 43, w: 68, h: 10 };
 
 // Um pixel da arte vale 2 px de tela (3 px em tela grande).
 const px = (n: number) => `calc(var(--px) * ${n})`;
@@ -43,7 +43,7 @@ export function ScoreBoard({ view }: { view: PlayerView }) {
       <ScoreSide side="azul" value={score.azul} scored={scored.includes("azul")} />
       <span
         className="absolute flex items-center justify-center whitespace-nowrap font-bold leading-none text-[#f3e8ff] [text-shadow:2px_2px_0_#0e0914]"
-        style={{ ...area(LABEL), fontSize: px(8) }}
+        style={{ ...area(LABEL), fontSize: px(7) }}
       >
         Vence com&nbsp;<span className="text-cave-gold">{score.target}</span>
       </span>
