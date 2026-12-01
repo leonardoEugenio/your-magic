@@ -16,10 +16,10 @@ describe("be44 — placar em pixel art", () => {
     render(<ScoreBoard view={viewWith(1, 0)} />);
     const board = screen.getByRole("status", { name: "Placar: Vermelho 1, Azul 0, vence com 3" });
 
-    // Placa de pedra em 3 partes, bandeiras e dígitos, tudo da folha hud/placar.
-    expect(icons(board)).toEqual(expect.arrayContaining(["placa-esq", "placa-meio", "placa-dir", "vezes"]));
-    expect(icons(board.querySelector('[data-side="vermelho"]'))).toEqual(["bandeira-vermelho", "digito-1"]);
-    expect(icons(board.querySelector('[data-side="azul"]'))).toEqual(["digito-0", "bandeira-azul"]);
+    // A placa inteira (estandartes, caixas, espadas e plaquinha) e os dígitos na cor de cada time, tudo da folha hud/placar.
+    expect(icons(board)[0]).toBe("placa");
+    expect(icons(board.querySelector('[data-side="vermelho"]'))).toEqual(["digito-vermelho-1"]);
+    expect(icons(board.querySelector('[data-side="azul"]'))).toEqual(["digito-azul-0"]);
     board.querySelectorAll<HTMLElement>("[data-item-icon]").forEach((el) => {
       expect(el.style.backgroundImage.replaceAll('"', "")).toBe(`url(${SHEETS.hudPlacar.url})`);
     });
@@ -29,7 +29,7 @@ describe("be44 — placar em pixel art", () => {
   it("@spec:AC-433 placar de dois dígitos usa um dígito de pixel art por algarismo", () => {
     render(<ScoreBoard view={viewWith(12, 3, 15)} />);
     const board = screen.getByRole("status", { name: "Placar: Vermelho 12, Azul 3, vence com 15" });
-    expect(icons(board.querySelector('[data-side="vermelho"]'))).toEqual(["bandeira-vermelho", "digito-1", "digito-2"]);
+    expect(icons(board.querySelector('[data-side="vermelho"]'))).toEqual(["digito-vermelho-1", "digito-vermelho-2"]);
   });
 
   it("@spec:AC-434 o lado azul comemora por 1,2 s quando o azul pontua, e o vermelho não", () => {

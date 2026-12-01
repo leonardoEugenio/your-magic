@@ -9,8 +9,8 @@ describe("be42 — placar na tela", () => {
     render(<ScoreBoard view={viewWith({ score: { vermelho: 1, azul: 0, target: 3 } })} />);
     const board = screen.getByRole("status", { name: "Placar: Vermelho 1, Azul 0, vence com 3" });
     // be44: os números viraram pixel art; o texto visível é só a meta.
-    expect(board.querySelector('[data-side="vermelho"] [data-item-icon="digito-1"]')).not.toBeNull();
-    expect(board.querySelector('[data-side="azul"] [data-item-icon="digito-0"]')).not.toBeNull();
+    expect(board.querySelector('[data-side="vermelho"] [data-item-icon="digito-vermelho-1"]')).not.toBeNull();
+    expect(board.querySelector('[data-side="azul"] [data-item-icon="digito-azul-0"]')).not.toBeNull();
     expect(board).toHaveTextContent("Vence com 3");
   });
 

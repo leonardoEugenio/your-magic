@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ItemIcon } from "@/app/components/cave/item-icon";
 import { SHEETS } from "@/app/lib/sprites";
 import type { PlayerView } from "@/app/types/cave";
@@ -10,66 +10,57 @@ type Side = "vermelho" | "azul";
 // Quanto tempo o lado que pontuou fica comemorando (AC-434).
 const CELEBRATE_MS = 1200;
 
-// be42/be44: placar do pique bandeira no alto da área do jogo, em pixel art
-// (folha hud/placar): placa de pedra, bandeira de cada time e os números em
-// dígitos de pixel art. Embaixo, quantas bandeiras vencem a partida.
+// be42/be44: placar do pique bandeira no alto da área do jogo, em pixel art (folha hud/placar,
+// arte/hud/placar.mjs, desenhada pela imagem de referência do usuário). A peça inteira (`placa`) é fixa:
+// estandartes, caixas dos números, espadas e a plaquinha pendurada. Por cima, em HTML: os números (um
+// dígito de pixel art por algarismo, claro na cor do time) e o "Vence com N" na plaquinha.
+
+// Tamanho da arte e onde o HTML encaixa nela, em pixels da arte (ver o cabeçalho do placar.mjs).
+const ART = { w: 176, h: 64 };
+const BOXES: Record<Side, { x: number; y: number; w: number; h: number }> = {
+  vermelho: { x: 42, y: 16, w: 28, h: 18 },
+  azul: { x: 106, y: 16, w: 28, h: 18 },
+};
+const LABEL = { x: 54, y: 48, w: 68, h: 14 };
+
+// Um pixel da arte vale 2 px de tela (3 px em tela grande).
+const px = (n: number) => `calc(var(--px) * ${n})`;
+const area = ({ x, y, w, h }: { x: number; y: number; w: number; h: number }): CSSProperties => ({ left: px(x), top: px(y), width: px(w), height: px(h) });
+
 export function ScoreBoard({ view }: { view: PlayerView }) {
   const score = view.score;
   const scored = useScoredSides(score ? { vermelho: score.vermelho, azul: score.azul } : null);
   if (!score || view.match) return null;
-  // be44: placa grande (arte × 3) e, embaixo dela, quantas bandeiras vencem (pedido do usuário).
   return (
     <div
       role="status"
       aria-label={`Placar: Vermelho ${score.vermelho}, Azul ${score.azul}, vence com ${score.target}`}
-      className="flex flex-col items-center gap-1 text-white"
+      className="relative shrink-0 [--px:2px] 2xl:[--px:3px]"
+      style={{ width: px(ART.w), height: px(ART.h) }}
     >
-      <p className="relative flex h-[66px] items-center gap-2 px-5">
-        <PlateBackground />
-        <ScoreSide side="vermelho" value={score.vermelho} scored={scored.includes("vermelho")} />
-        <ItemIcon sheet={SHEETS.hudPlacar} frame="vezes" className="relative h-[51px] w-9" />
-        <ScoreSide side="azul" value={score.azul} scored={scored.includes("azul")} />
-      </p>
-      <span className="border-2 border-[#33243f] bg-[#1c1326]/85 px-2 py-0.5 text-sm font-bold text-violet-200 [text-shadow:1px_1px_0_#000]">
-        Vence com {score.target}
+      <ItemIcon sheet={SHEETS.hudPlacar} frame="placa" className="absolute inset-0 h-full w-full" />
+      <ScoreSide side="vermelho" value={score.vermelho} scored={scored.includes("vermelho")} />
+      <ScoreSide side="azul" value={score.azul} scored={scored.includes("azul")} />
+      <span
+        className="absolute flex items-center justify-center whitespace-nowrap font-bold leading-none text-[#f3e8ff] [text-shadow:2px_2px_0_#0e0914]"
+        style={{ ...area(LABEL), fontSize: px(8) }}
+      >
+        Vence com&nbsp;<span className="text-cave-gold">{score.target}</span>
       </span>
     </div>
   );
 }
 
-// Placa de pedra em 3 partes: pontas de 6 px da arte e o meio esticado (× 3 na tela).
-function PlateBackground() {
-  return (
-    <span aria-hidden="true" className="absolute inset-0 flex">
-      <ItemIcon sheet={SHEETS.hudPlacar} frame="placa-esq" className="h-[66px] w-[18px] shrink-0" />
-      <ItemIcon sheet={SHEETS.hudPlacar} frame="placa-meio" className="h-[66px] flex-1" />
-      <ItemIcon sheet={SHEETS.hudPlacar} frame="placa-dir" className="h-[66px] w-[18px] shrink-0" />
-    </span>
-  );
-}
-
-// Um lado do placar: bandeira do time e o número. O vermelho fica à esquerda
-// (bandeira, número) e o azul à direita (número, bandeira).
+// O número de um time, centrado na caixa dele.
 function ScoreSide({ side, value, scored }: { side: Side; value: number; scored: boolean }) {
-  const flag = <ItemIcon sheet={SHEETS.hudPlacar} frame={`bandeira-${side}`} className="h-12 w-[42px]" />;
   return (
-    <span data-side={side} data-scored={scored ? side : undefined} className={`relative flex items-center gap-2 ${scored ? "score-pop" : ""}`}>
-      {side === "vermelho" && flag}
-      <Digits value={value} />
-      {side === "azul" && flag}
-      {scored && <Celebration />}
-    </span>
-  );
-}
-
-function Digits({ value }: { value: number }) {
-  return (
-    <span className="flex">
+    <span data-side={side} data-scored={scored ? side : undefined} className={`absolute flex items-center justify-center ${scored ? "score-pop" : ""}`} style={area(BOXES[side])}>
       {String(value)
         .split("")
         .map((digit, index) => (
-          <ItemIcon key={index} sheet={SHEETS.hudPlacar} frame={`digito-${digit}`} className="h-[51px] w-9" />
+          <ItemIcon key={index} sheet={SHEETS.hudPlacar} frame={`digito-${side}-${digit}`} className="shrink-0" style={{ width: px(12), height: px(17) }} />
         ))}
+      {scored && <Celebration />}
     </span>
   );
 }
@@ -78,12 +69,12 @@ function Digits({ value }: { value: number }) {
 function Celebration() {
   return (
     <>
-      <span data-score-plus className="score-plus pointer-events-none absolute -top-6 left-1/2 flex -translate-x-1/2">
-        <ItemIcon sheet={SHEETS.hudPlacar} frame="mais" className="h-[17px] w-3" />
-        <ItemIcon sheet={SHEETS.hudPlacar} frame="digito-1" className="h-[17px] w-3" />
+      <span data-score-plus className="score-plus pointer-events-none absolute left-1/2 flex -translate-x-1/2" style={{ top: px(-14) }}>
+        <ItemIcon sheet={SHEETS.hudPlacar} frame="mais" style={{ width: px(12), height: px(17) }} />
+        <ItemIcon sheet={SHEETS.hudPlacar} frame="digito-1" style={{ width: px(12), height: px(17) }} />
       </span>
-      <ItemIcon sheet={SHEETS.hudPlacar} frame="estrela" className="score-star pointer-events-none absolute -left-2 -top-2 h-[22px] w-[22px]" />
-      <ItemIcon sheet={SHEETS.hudPlacar} frame="estrela" className="score-star pointer-events-none absolute -bottom-2 -right-2 h-[22px] w-[22px]" />
+      <ItemIcon sheet={SHEETS.hudPlacar} frame="estrela" className="score-star pointer-events-none absolute" style={{ left: px(-6), top: px(-6), width: px(11), height: px(11) }} />
+      <ItemIcon sheet={SHEETS.hudPlacar} frame="estrela" className="score-star pointer-events-none absolute" style={{ right: px(-6), bottom: px(-6), width: px(11), height: px(11) }} />
     </>
   );
 }

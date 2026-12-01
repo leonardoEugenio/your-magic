@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { SHEETS, type Sheet } from "@/app/lib/sprites";
 import { weaponArt } from "@/app/lib/weapon-art";
 import type { WeaponType } from "@/app/types/weapon";
@@ -7,9 +8,10 @@ import type { WeaponType } from "@/app/types/weapon";
 // para qualquer tamanho; arte nova entra só trocando o PNG.
 
 // `sheet`: outra folha (a bandeira de um time, por exemplo); sem ela, a de itens.
-type Props = { frame: string; className?: string; sheet?: Sheet };
+// `style`: tamanho e posição em CSS, quando a classe não basta (o placar mede em pixels da arte).
+type Props = { frame: string; className?: string; sheet?: Sheet; style?: CSSProperties };
 
-export function ItemIcon({ frame, className = "", sheet = SHEETS.itens }: Props) {
+export function ItemIcon({ frame, className = "", sheet = SHEETS.itens, style }: Props) {
   const found = sheet.frames[frame];
   if (!found) return null;
   // Sheet de uma linha só: sem folga na vertical, a posição é 0.
@@ -26,6 +28,7 @@ export function ItemIcon({ frame, className = "", sheet = SHEETS.itens }: Props)
         backgroundSize: `${(sheet.width / found.w) * 100}% ${(sheet.height / found.h) * 100}%`,
         backgroundPosition: `${slackX ? (found.x / slackX) * 100 : 0}% ${slackY ? (found.y / slackY) * 100 : 0}%`,
         imageRendering: "pixelated",
+        ...style,
       }}
     />
   );
