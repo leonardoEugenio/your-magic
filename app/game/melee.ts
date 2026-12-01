@@ -2,6 +2,7 @@ import { breakArea, damageWalls } from "@/app/game/area";
 import { cornerWall } from "@/app/game/corner";
 import { startDash } from "@/app/game/dash";
 import { snapStep } from "@/app/game/slide";
+import { emitSound } from "@/app/game/sound";
 import { isBreakable, isOpenGround } from "@/app/game/blocks";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
 import { BODY_HALF } from "@/app/game/body";
@@ -66,6 +67,7 @@ export type StrikeResult = "broke" | "cracked" | "swung";
 export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = angleForDirection(player.facing), now = 0, special = false): StrikeResult {
   if (weapon.digArea) return digStrike(cave, player, weapon, angle);
   if (weapon.dash && special) return dashStrike(cave, player, weapon, angle, now);
+  if (weapon.dash) emitSound(cave, "espada-corta-ar", player.exact); // be35: o golpe normal da Espada corta o ar
   let lastFree = player.position;
   const radians = (angle * Math.PI) / 180;
   const rayDirection = directionForAngle(angle);
