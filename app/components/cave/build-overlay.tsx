@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { ItemIcon } from "@/app/components/cave/item-icon";
 import { BUILDABLE_TYPES, STRUCTURES, type BuildableType } from "@/app/types/structure";
 
 const cells = (n: number) => `calc(var(--cell) * ${n})`;
@@ -38,10 +39,13 @@ export function BuildGhosts({ cells: placed, valid }: { cells: { x: number; y: n
   );
 }
 
-type BarProps = { item: BuildableType; points: number; onPick: (item: BuildableType) => void };
+type BarProps = { item: BuildableType; points: number; industrial?: number; onPick: (item: BuildableType) => void };
+
+// Ícone da peça no menu (be39: a torreta tem o dela; as outras, só o nome).
+const ICONS: Partial<Record<BuildableType, string>> = { torreta: "torreta" };
 
 // Barra do modo construção, embaixo da caverna.
-export function BuildBar({ item, points, onPick }: BarProps) {
+export function BuildBar({ item, points, industrial = 0, onPick }: BarProps) {
   return (
     <div
       data-build-bar
@@ -49,7 +53,8 @@ export function BuildBar({ item, points, onPick }: BarProps) {
     >
       <div className="flex gap-2">
         {BUILDABLE_TYPES.map((type, index) => {
-          const { name, cost } = STRUCTURES[type];
+          const { name, cost, industrialCost = 0 } = STRUCTURES[type];
+          const icon = ICONS[type];
           return (
             <button
               key={type}
@@ -57,9 +62,11 @@ export function BuildBar({ item, points, onPick }: BarProps) {
               aria-pressed={item === type}
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => onPick(type)}
-              className={`rounded border-2 px-2 py-1 ${item === type ? "border-amber-300 bg-cave-panel" : "border-cave-stone bg-cave-panel/60"}`}
+              className={`flex items-center gap-1 rounded border-2 px-2 py-1 ${item === type ? "border-amber-300 bg-cave-panel" : "border-cave-stone bg-cave-panel/60"}`}
             >
+              {icon && <ItemIcon frame={icon} className="size-5" />}
               {index + 1}. {name} <span className={points >= cost ? "text-cave-gold" : "text-red-400"}>({cost})</span>
+              {industrialCost > 0 && <span className={industrial >= industrialCost ? "text-cave-gold" : "text-red-400"}>+ {industrialCost} industrial</span>}
             </button>
           );
         })}

@@ -11,7 +11,7 @@ import { buyItem } from "@/app/game/shop";
 import { setCheat, topUp } from "@/app/game/cheats";
 import type { CheatId } from "@/app/types/cheats";
 import { build, dismantle, type BuildResult, type DismantleResult } from "@/app/game/structures";
-import type { PlaceableType, TowerDirection } from "@/app/types/structure";
+import type { BuildableType, TowerDirection } from "@/app/types/structure";
 import { reloadTurret, stepTurrets, type TurretReloadResult } from "@/app/game/turret";
 import { attack, createCave, cycleSlot, look, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
 import { respawnPlayer } from "@/app/game/health";
@@ -85,7 +85,7 @@ export type CaveSession = {
   // cheatTick repõe os saldos infinitos antes de cada ação do jogador.
   setCheat(playerId: string, id: CheatId, on: boolean): boolean;
   cheatTick(playerId: string): void;
-  build(playerId: string, item: PlaceableType, x: number, y: number, direction?: TowerDirection): BuildResult;
+  build(playerId: string, item: BuildableType, x: number, y: number, direction?: TowerDirection): BuildResult;
   dismantle(playerId: string, x: number, y: number): DismantleResult;
   viewFor(playerId: string): PlayerView | undefined;
   playerIds(): string[];

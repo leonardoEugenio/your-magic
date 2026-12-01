@@ -121,8 +121,6 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
         }}
         onClick={(event) => {
           if (building.active) return onSend({ type: "build", item: building.item, ...cellUnderMouse(event, view, selfMotion), ...(building.item === "torre" && { direction: building.direction }) });
-          // be39: com a torreta na mão, o clique a coloca na célula (o servidor confere o lugar).
-          if (view.slotDetails[view.selectedSlot]?.turret) return onSend({ type: "build", item: "torreta", ...cellUnderMouse(event, view, selfMotion) });
           attackHandlers.onClick(event);
         }}
         className={`absolute inset-0 m-auto ${shake}`}
@@ -135,7 +133,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
         </CameraLayer>
         <SelfSprite sprite={view.self} lookAngle={aimAngle} at={view.selfAt} lift={view.selfAt ? towerLiftCells(view, view.selfFloor ?? 0, view.selfAt.x, view.selfAt.y) : 0} />
       </div>
-      {building.active && <BuildBar item={building.item} points={view.points} onPick={building.setItem} />}
+      {building.active && <BuildBar item={building.item} points={view.points} industrial={view.industrial ?? 0} onPick={building.setItem} />}
     </>
   );
 }

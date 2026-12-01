@@ -34,8 +34,6 @@ const SNIPER: WeaponArt = { frame: "sniper", baseAngle: 0, grip: { x: 7, y: 11 }
 // O binóculo é pequeno: na mão ele fica com pouco mais da metade do tamanho, sem esconder o boneco.
 const BINOCULO: WeaponArt = { frame: "binoculo", baseAngle: 0, grip: { x: 8, y: 10 }, motion: "toss", handScale: 0.55 };
 const BATERIA: WeaponArt = { frame: "bateria", baseAngle: 0, grip: { x: 8, y: 9 }, motion: "toss" };
-// be39: a torreta na mão vai como a bateria (só o ícone, colocada com o clique).
-const TORRETA: WeaponArt = { frame: "torreta", baseAngle: 0, grip: { x: 8, y: 12 }, motion: "toss", handScale: 0.7 };
 
 // Armaduras de pedra (be37): só o ícone (não vão para a mão).
 const armorIcon = (frame: string): WeaponArt => ({ frame, baseAngle: 0, grip: { x: 8, y: 8 }, motion: "toss" });
@@ -45,7 +43,7 @@ const ARMADURAS: Record<string, WeaponArt> = {
   "Armadura de Pedra Pesada": armorIcon("armadura-pesada"),
 };
 
-const BY_NAME: Record<string, WeaponArt> = { ...ARMADURAS, Bateria: BATERIA, Torreta: TORRETA, Espada: ESPADA, Picareta: PICARETA, Pistola: PISTOLA, Arco: ARCO, C4, Sniper: SNIPER, "Binóculo": BINOCULO, Machado: MACHADO, Shotgun: SHOTGUN };
+const BY_NAME: Record<string, WeaponArt> = { ...ARMADURAS, Bateria: BATERIA, Espada: ESPADA, Picareta: PICARETA, Pistola: PISTOLA, Arco: ARCO, C4, Sniper: SNIPER, "Binóculo": BINOCULO, Machado: MACHADO, Shotgun: SHOTGUN };
 // Armas criadas pela IA: o desenho vem do tipo.
 const BY_TYPE: Record<WeaponType, WeaponArt> = { corpo_a_corpo: ESPADA, projetil: ARCO, explosiva: BOMBA, raio: PISTOLA, area: BOMBA };
 

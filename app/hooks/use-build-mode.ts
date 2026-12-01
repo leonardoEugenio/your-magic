@@ -104,5 +104,6 @@ export function canBuildAt(view: PlayerView, item: BuildableType, at: Cell, moti
     const there = (view.structures ?? []).find((s) => view.origin.x + s.x === behind.x && view.origin.y + s.y === behind.y);
     if (there && isWallPiece(there.type)) return false;
   }
-  return cells.every(cellOk) && (free || view.points >= STRUCTURES[item].cost);
+  const { cost, industrialCost = 0 } = STRUCTURES[item];
+  return cells.every(cellOk) && (free || (view.points >= cost && (view.industrial ?? 0) >= industrialCost));
 }

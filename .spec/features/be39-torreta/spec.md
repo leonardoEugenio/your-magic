@@ -26,32 +26,35 @@ mudem só números no catálogo:
 Perto da torreta do próprio time aparece "F para recarregar 50 por 25 materiais + 5 industriais"; sem saldo, a
 mensagem é "Materiais insuficientes". O tiro usa a arte da bala da pistola. Sons novos (skill `gerar-audio`): o
 tiro único de metralhadora e a recarga. Arte nova (skill `pixel-art`): a torreta no mapa (por time, com o cano que
-gira) e o ícone do inventário.
+gira) e o ícone do menu de construção.
+
+A torreta é uma peça do **menu de construção** (tecla C), ao lado do muro, do portão e da torre de vigia: ela não é
+vendida na loja (decisão do usuário, depois de testar a primeira versão, em que ela era item da loja).
 
 ## Histórias
 
-### US-130 — Comprar e pôr uma torreta na base
+### US-130 — Construir uma torreta na base
 
-Como jogador, quero comprar uma torreta na loja e colocá-la na base do meu time, para defender a bandeira mesmo
-quando ninguém está lá.
+Como jogador, quero construir uma torreta pelo menu de construção e colocá-la na base do meu time, para defender a
+bandeira mesmo quando ninguém está lá.
 
-#### AC-390 — A loja vende a torreta com o preço e os números da tabela
+#### AC-390 — O menu de construção tem a torreta com o preço e os números da tabela
 
-- **Dado** o catálogo da loja
-- **Quando** se olha a categoria "mundo"
-- **Então** está lá a "Torreta" por 100 de matéria + 20 de material industrial, com os nove parâmetros da tabela no catálogo e uma descrição que diz alcance, dano, rajada e o preço da recarga
+- **Dado** o menu de construção (tecla C)
+- **Quando** se olha as peças
+- **Então** está lá a "Torreta", depois da torre de vigia, por 100 de matéria + 20 de material industrial (o menu mostra os dois), com os nove parâmetros da tabela no catálogo das torretas; a loja não vende torreta
 
-#### AC-391 — Comprar a torreta põe ela na barra; sem saldo, nada é cobrado
+#### AC-391 — Construir a torreta cobra os dois preços; sem saldo, nada é cobrado
 
-- **Dado** um jogador com espaço livre na barra
-- **Quando** ele compra a torreta com 100 de matéria e 20 de material industrial (ou com menos de um deles)
-- **Então** a torreta vai para a barra e os dois preços saem do saldo; faltando matéria a compra é recusada como "sem matéria", faltando industrial como "sem industrial", e o saldo não muda
+- **Dado** um jogador no modo construção com a torreta escolhida
+- **Quando** ele constrói com 100 de matéria e 20 de material industrial (ou com menos de um deles)
+- **Então** os dois preços saem do saldo; faltando matéria a construção é recusada com "Matéria insuficiente para construir", faltando industrial com "Material industrial insuficiente para construir", e o saldo não muda; a prévia da célula fica vermelha sem saldo
 
-#### AC-392 — Clicar com a torreta na mão a coloca na célula, com 50 tiros
+#### AC-392 — Clicar com a torreta escolhida a coloca na célula, com 50 tiros
 
-- **Dado** um jogador com a torreta selecionada na barra
+- **Dado** um jogador no modo construção com a torreta escolhida
 - **Quando** ele clica numa célula de chão livre dentro da área de construção da própria base e ao alcance de construir
-- **Então** a torreta aparece naquela célula, do time dele, com 50 tiros e vida de 200, o item sai da barra e toca o som de construção colocada; fora da base, longe, em célula ocupada ou dentro da casa, a torreta não é colocada, continua na barra e aparece o aviso do motivo (os mesmos da construção)
+- **Então** a torreta aparece naquela célula, do time dele, com 50 tiros e vida de 200, e toca o som de construção colocada; fora da base, longe, em célula ocupada ou dentro da casa, a torreta não é colocada, nada é cobrado e aparece o aviso do motivo (os mesmos da construção)
 
 #### AC-393 — A torreta é uma construção: bloqueia o corpo e cai com dano inimigo
 
@@ -118,7 +121,7 @@ Como jogador, quero recarregar a torreta do meu time apertando F perto dela, par
 
 ### US-133 — Ver e ouvir a torreta
 
-Como jogador, quero ver a torreta no mapa com o cano virando para o alvo e ouvir os tiros e a recarga, para saber
+Como jogador, quero ver a torreta no mapa (e no menu de construção) com o cano virando para o alvo e ouvir os tiros e a recarga, para saber
 de longe que há uma defesa ali e onde ela mira.
 
 #### AC-402 — A torreta aparece no mapa, por time, com o cano no ângulo do servidor
@@ -127,11 +130,11 @@ de longe que há uma defesa ali e onde ela mira.
 - **Quando** a view chega à tela
 - **Então** a view leva a posição, o time, a vida e o ângulo do cano dela (a munição só vai para o próprio time), e a tela desenha a base da torreta na cor do time com o cano girado nesse ângulo, com as texturas `construcoes/torreta-<time>` e `construcoes/torreta-cano`
 
-#### AC-403 — A torreta tem ícone próprio na loja e no inventário
+#### AC-403 — A torreta tem ícone próprio no menu de construção
 
 - **Dado** a folha de itens
-- **Quando** a loja ou o inventário mostram a torreta
-- **Então** aparece o ícone `torreta`, diferente do ícone genérico
+- **Quando** o menu de construção mostra a torreta
+- **Então** aparece o ícone `torreta` ao lado do nome, diferente do ícone genérico
 
 #### AC-404 — Os sons de tiro e de recarga existem no catálogo de sons
 
@@ -144,14 +147,14 @@ de longe que há uma defesa ali e onde ela mira.
 - Outras torretas (só existe uma, mas os nove parâmetros já ficam no catálogo).
 - Torreta gerada pela IA, upgrades de torreta e trocar os números durante a partida.
 - Torreta atirando em construções, em quem está no telhado ou em quem está dentro da torre de vigia por cima do muro.
-- Recarregar a torreta do time inimigo, pegar a torreta de volta para a barra ou movê-la.
+- Recarregar a torreta do time inimigo, vender a torreta na loja ou movê-la depois de construída.
 - Mostrar o cone de alcance da torreta na tela.
 
 ## Suposições
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-270 | A torreta é comprada na loja (categoria "mundo", como a bateria), vai para a barra e se coloca com o clique, com as mesmas regras de lugar da construção (área da base, alcance de construir, chão livre, fora da casa) | aberta | — |
+| ASM-270 | A torreta é uma peça do menu de construção e segue as mesmas regras de lugar das outras (área da base, alcance de construir, chão livre, fora da casa) | confirmada | O usuário testou a versão da loja e pediu: "mova ela para o menu de construções ao invés de deixar na loja" |
 | ASM-271 | A torreta nasce com 50 tiros (uma recarga) e guarda no máximo 200; recarregar cheia não cobra | aberta | — |
 | ASM-272 | Taxa de acerto: cada tiro sorteia; acertou (75%) → mira no alvo com desvio de até ±metade da dispersão; errou (25%) → desvio para fora do corpo do alvo (ângulo que passa a mais de meia largura de bala + meio corpo do centro dele). Velocidade e largura da bala iguais às da pistola | aberta | — |
 | ASM-273 | Alvo: o inimigo vivo mais perto, no chão (andar 0), no alcance e à vista; a torreta é tratada como um atirador no chão | aberta | — |
