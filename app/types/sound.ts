@@ -28,6 +28,9 @@ export const WORLD_SOUNDS = [
   "porta-fecha",
   "mineradora-liga",
   "bip-mina",
+  // be35: moeda na compra (só para quem comprou) e a espada cortando o ar.
+  "moeda-compra",
+  "espada-corta-ar",
 ] as const;
 export type WorldSoundKey = (typeof WORLD_SOUNDS)[number];
 // be29: sons do próprio jogador — o navegador toca a partir da view (contador de acertos e vida).
