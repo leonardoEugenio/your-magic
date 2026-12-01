@@ -17,6 +17,8 @@ type WeaponShopProps = {
   industrial?: number;
   // O time já tem armazém: só se compra um (o do time).
   warehouseBuilt?: boolean;
+  // Perto da loja da própria casa: só aí o catálogo compra; longe, é só consulta.
+  canBuy: boolean;
   // Barra e mochila sem espaço livre: nada pode ser comprado.
   slotsFull: boolean;
   // Primeiro espaço livre da barra (-1 se cheia): para onde o item comprado voa.
@@ -27,20 +29,21 @@ type WeaponShopProps = {
 };
 
 // Por que o item não pode ser comprado agora (null = pode).
-function blockedReason(item: ShopItem, points: number, industrial: number, slotsFull: boolean, warehouseBuilt: boolean): string | null {
+function blockedReason(item: ShopItem, points: number, industrial: number, slotsFull: boolean, warehouseBuilt: boolean, canBuy: boolean): string | null {
   if (item.build && warehouseBuilt) return "Seu time já tem um armazém";
   // Munição e o armazém não ocupam espaço: só precisam de materiais.
   if (slotsFull && !item.pack && !item.build) return "Barra e mochila cheias";
   if (points < item.weapon.price) return `Faltam ${item.weapon.price - points} de materiais`;
   const lacking = item.weapon.industrialPrice ?? 0;
   if (industrial < lacking) return `Faltam ${lacking - industrial} de industrial`;
-  return null;
+  // Por último: longe da loja o catálogo mostra antes o que falta, que é o que se quer saber de longe.
+  return canBuy ? null : "Compre perto da loja";
 }
 
 // Loja (be14): armas e equipamentos prontos, pagos com materiais. O visual
 // imita o mapa: moldura de parede e fundo de chão da caverna. Quem decide a compra
 // é o servidor; aqui o botão só evita pedidos inúteis.
-export function WeaponShop({ points, industrial = 0, warehouseBuilt = false, slotsFull, nextSlot = -1, onBuy, onClose }: WeaponShopProps) {
+export function WeaponShop({ points, industrial = 0, warehouseBuilt = false, canBuy, slotsFull, nextSlot = -1, onBuy, onClose }: WeaponShopProps) {
   const [tab, setTab] = useState<ShopTab>("todos");
   const [selectedId, setSelectedId] = useState<ShopItemId | null>(null);
 
@@ -72,11 +75,11 @@ export function WeaponShop({ points, industrial = 0, warehouseBuilt = false, slo
   return (
     <div className="fixed inset-0 z-30 flex items-center justify-center overflow-auto bg-cave-void/90 p-3 sm:p-6">
       <ShopFrame>
-        <ShopHeader points={points} industrial={industrial} onClose={onClose} />
+        <ShopHeader points={points} industrial={industrial} canBuy={canBuy} onClose={onClose} />
         <ShopTabsBar tab={tab} onPick={setTab} />
         <div className="grid gap-3 md:h-[30rem] md:grid-cols-[1fr_18rem]">
           <ShopGrid items={items} selectedId={selected?.id ?? null} onPick={setSelectedId} />
-          <ShopDetails item={selected} reason={selected ? blockedReason(selected, points, industrial, slotsFull, warehouseBuilt) : null} onBuy={handleBuy} />
+          <ShopDetails item={selected} reason={selected ? blockedReason(selected, points, industrial, slotsFull, warehouseBuilt, canBuy) : null} onBuy={handleBuy} />
         </div>
       </ShopFrame>
     </div>

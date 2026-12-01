@@ -79,7 +79,7 @@ export default function Home() {
   } = useRoom();
   const { shadow, toggleShadow } = useShadowSetting();
   const [teamsOpen, setTeamsOpen] = useState(false);
-  // A loja só abre com F perto dela, na casa (use-shop.ts); o modo construção vive aqui porque comprar o armazém o liga.
+  // O catálogo da loja abre de qualquer lugar (L ou botão), mas só compra perto dela (use-shop.ts); o modo construção vive aqui porque comprar o armazém o liga.
   const shop = useShop(view);
   const shopOpen = shop.open;
   const building = useBuildMode(true);
@@ -112,6 +112,7 @@ export default function Home() {
     onCycleSlot: cycleSlot,
     onReload: reload,
     onDetonate: interact,
+    onCatalog: shop.show,
     onDrop: () => send({ type: "drop" }),
   });
 
@@ -131,7 +132,7 @@ export default function Home() {
       data-shaking={revealed ? "true" : undefined}
       className={`fixed inset-0 flex h-dvh w-screen select-none flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
     >
-      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} onOpenCheats={() => setCheatsOpen((open) => !open)} />
+      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} onOpenCheats={() => setCheatsOpen((open) => !open)} onOpenCatalog={shop.show} />
       <div data-game-area className="relative min-h-0 flex-1">
         {/* Erro do jogo por cima da escuridão do topo: não empurra nada. */}
         {error && !teamsOpen && (
@@ -189,7 +190,7 @@ export default function Home() {
       )}
 
       {shopOpen && (
-        <WeaponShop points={view.points} industrial={view.industrial ?? 0} slotsFull={[...view.slots, ...(view.backpack ?? [])].every((slot) => slot !== null)} nextSlot={view.slots.findIndex((slot) => slot === null)} warehouseBuilt={view.warehouse !== undefined} onBuy={buyShopItem} onClose={shop.hide} />
+        <WeaponShop points={view.points} industrial={view.industrial ?? 0} slotsFull={[...view.slots, ...(view.backpack ?? [])].every((slot) => slot !== null)} nextSlot={view.slots.findIndex((slot) => slot === null)} warehouseBuilt={view.warehouse !== undefined} canBuy={shop.canBuy} onBuy={buyShopItem} onClose={shop.hide} />
       )}
 
       {teamsOpen && (
