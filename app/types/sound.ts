@@ -34,8 +34,9 @@ export const WORLD_SOUNDS = [
   // be39: tiro único da torreta e a recarga dela (tecla F).
   "tiro-metralhadora",
   "recarga-torreta",
-  // be40: lata de refrigerante abrindo quando alguém é curado por poção.
-  "cura-refrigerante",
+  // be43: bolhas na água enquanto a poção é aplicada e uma bolha só quando a cura acontece.
+  "cura-bolhas",
+  "cura-bolha-fim",
   // be41: passo de quem anda, ouvido até 5 células (dá para ouvir o inimigo no escuro).
   "passo",
   // be43: "plin" metálico quando a munição da arma acaba (só para quem ficou sem).

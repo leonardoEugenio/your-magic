@@ -1,0 +1,28 @@
+{
+  "categoria": "carregamento",
+  "efeito": "cura-refrigerante",
+  "variacao": "m4",
+  "origem": "mutacao",
+  "seed": 104,
+  "receita": {
+    "tom": 1.119,
+    "tempo": 1.074,
+    "eq_hz": 2409,
+    "eq_db": -2.705,
+    "passa_alta_hz": 69,
+    "passa_baixa_hz": 9285,
+    "ganho_db": 1.437
+  },
+  "modelo": "ffmpeg (mutação da referência)",
+  "referencia": "ref-1",
+  "referencia_fonte": "arquivo do usuário (Pixabay, envio de freesound_community, id 101409, pelo nome do arquivo)",
+  "referencia_pagina": null,
+  "referencia_autor": "freesound_community",
+  "licenca": "Pixabay Content License (presumida pela origem; não conferida)",
+  "uso_comercial": "yes",
+  "duracao_s": 0.649501,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "e1c6860534e1c7fa8525a44d5981ed91138818d9ce500f1e4aaed31b892c384c",
+  "gerado_em": "2026-12-01T21:15:23.108Z"
+}

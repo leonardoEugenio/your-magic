@@ -19,14 +19,20 @@ describe("be43 — sons da cura, da munição e do passo", () => {
     expect(Math.max(...todos) - Math.min(...todos)).toBeLessThanOrEqual(15);
   });
 
-  it("@spec:AC-426 a cura toca a cura-refrigerante-v1 aprovada, em mono, na altura original, a −27 dB", () => {
-    const spec = SOUND_CATALOG["cura-refrigerante"];
-    expect(soundSpecSchema.safeParse(spec).success).toBe(true);
-    expect(spec.files).toEqual(["cura-refrigerante-v1"]);
-    expect(aprovados["carregamento/cura-refrigerante"]).toBe("cura-refrigerante-v1");
-    expect(canais("cura-refrigerante-v1")).toBe(1);
-    expect(spec.pitch).toBe(1);
-    expect(db("cura-refrigerante")).toBeCloseTo(-27, 0);
+  it("@spec:AC-429 as bolhas e a bolha do fim são os cortes aprovados, em mono, até 6 células, a −27 dB", () => {
+    for (const [key, file, efeito] of [
+      ["cura-bolhas", "cura-bolhas-c1", "carregamento/cura-bolhas"],
+      ["cura-bolha-fim", "cura-bolha-fim-c1", "carregamento/cura-bolha-fim"],
+    ] as const) {
+      const spec = SOUND_CATALOG[key];
+      expect(soundSpecSchema.safeParse(spec).success).toBe(true);
+      expect(spec.files).toEqual([file]);
+      expect(aprovados[efeito]).toBe(file);
+      expect(canais(file)).toBe(1);
+      expect(spec.profile.range).toBe(6);
+      expect(db(key)).toBeCloseTo(-27, 0);
+    }
+    expect(fs.existsSync(path.join(RAIZ, "public/sounds/cura-refrigerante-v1.wav"))).toBe(false);
   });
 
   it("@spec:AC-428 o plin da munição é a cura-plin-v5 aprovada, em mono, no centro, a −25 dB", () => {

@@ -37,10 +37,12 @@ export function allyToHeal(cave: Cave, healer: CavePlayer): CavePlayer | undefin
 }
 
 // Começa a aplicar a poção da mão em `target` (o próprio jogador ou um aliado).
-function startHealing(healer: CavePlayer, target: CavePlayer, slot: WeaponSlot, now: number): PotionResult {
+// be43: as bolhas soam em quem está sendo curado enquanto a poção é aplicada.
+function startHealing(cave: Cave, healer: CavePlayer, target: CavePlayer, slot: WeaponSlot, now: number): PotionResult {
   if (healer.healing) return "busy";
   healer.healing = { slot, targetId: target.id, endsAt: now + (slot.weapon.potion?.applyMs ?? 0) };
   healer.lastPunchAt = now;
+  emitSound(cave, "cura-bolhas", target.exact);
   return "started";
 }
 
@@ -52,7 +54,7 @@ export function drinkPotion(cave: Cave, player: CavePlayer, now: number): Potion
     cave.notices.push({ code: "HEALTH_FULL", playerId: player.id });
     return "full";
   }
-  return startHealing(player, player, slot, now);
+  return startHealing(cave, player, player, slot, now);
 }
 
 // Tecla F com a poção na mão: cura o aliado ferido mais perto, se houver um colado.
@@ -62,7 +64,7 @@ export function healAlly(cave: Cave, player: CavePlayer, now: number): PotionRes
   if (player.dead || player.carrying || cave.winner) return "no-ally";
   const ally = allyToHeal(cave, player);
   if (!ally) return "no-ally";
-  return startHealing(player, ally, slot, now);
+  return startHealing(cave, player, ally, slot, now);
 }
 
 // Convite "Aperte F para curar {nome}": poção na mão e aliado ferido colado.
@@ -98,7 +100,7 @@ export function stepPotions(cave: Cave, now: number): boolean {
     target.heals = (target.heals ?? 0) + 1;
     // A poção acaba: o atalho fica vazio, e atalho vazio é o soco (heldSlot em inventory.ts).
     healer.slots[healer.selectedSlot] = null;
-    emitSound(cave, "cura-refrigerante", target.exact);
+    emitSound(cave, "cura-bolha-fim", target.exact);
     changed = true;
   }
   return changed;
