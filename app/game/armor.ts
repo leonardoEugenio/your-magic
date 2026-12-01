@@ -28,7 +28,7 @@ export function armorSpeedFactor(armor: ArmorStats | undefined): number {
 // Dano depois da armadura: tira a resistência do tipo e depois a absorção (ASM-242).
 export function armoredDamage(amount: number, kind: HitKind, armor: ArmorStats | undefined): number {
   if (!armor || !Number.isFinite(amount)) return amount;
-  const resistance = kind === "projetil" ? armor.projectileResistance : kind === "explosao" ? armor.explosionResistance : 0;
+  const resistance = { golpe: 0, projetil: armor.projectileResistance, explosao: armor.explosionResistance }[kind];
   return amount * (1 - fraction(resistance)) * (1 - fraction(armor.absorption));
 }
 

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { HAND, weaponPose } from "@/app/lib/actor-pose";
 import { heroSheet, loadSprites, SHEETS, type Team } from "@/app/lib/sprites";
 import { weaponArt } from "@/app/lib/weapon-art";
-import type { WeaponType } from "@/app/types/weapon";
+import type { ArmorLook, WeaponType } from "@/app/types/weapon";
 
 // O próprio boneco no inventário, de frente para a tela, respirando (os 2 quadros
 // de "parado") e com a arma da mão do jeito que ele segura no jogo.
@@ -20,7 +20,8 @@ const BREATH_MS = 500;
 // Para onde a arma aponta no retrato: golpes em arco para o alto, o resto quase de lado.
 const pose = (motion: string) => (motion === "swing" ? -60 : 15);
 
-export function InventoryHero({ team, weapon, weaponType }: { team: Team; weapon: string | null; weaponType: WeaponType | null }) {
+// `armor`: a armadura vestida muda o corpo, como no jogo (be37).
+export function InventoryHero({ team, weapon, weaponType, armor }: { team: Team; weapon: string | null; weaponType: WeaponType | null; armor?: ArmorLook }) {
   const canvas = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -28,7 +29,7 @@ export function InventoryHero({ team, weapon, weaponType }: { team: Team; weapon
     let timer = 0;
     const draw = () => {
       const ctx = canvas.current?.getContext("2d");
-      const body = heroSheet(team);
+      const body = heroSheet(team, armor);
       const bodyFrame = body.frames[`baixo-parado-${frame}`];
       if (!ctx || !body.image || !bodyFrame) return;
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -49,7 +50,7 @@ export function InventoryHero({ team, weapon, weaponType }: { team: Team; weapon
       draw();
     }, BREATH_MS);
     return () => window.clearInterval(timer);
-  }, [team, weapon, weaponType]);
+  }, [team, weapon, weaponType, armor]);
 
   return (
     <canvas

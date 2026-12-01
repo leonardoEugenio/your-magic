@@ -87,15 +87,17 @@ function Bar({ label, icon, fill, fraction, now, max, text, wait, dataAttr }: Ba
 
 type StatusBarsProps = {
   health: number;
+  // Vida máxima (be37: a armadura pode dar vida extra).
+  maxHealth?: number;
   // Arma na mão (null quando não há).
   slot: SlotView | null;
   weaponWait?: WeaponWait;
 };
 
 // Faixa logo acima da barra de armas: vida com 2/3 da largura e munição com 1/3 (be23).
-export function StatusBars({ health, slot, weaponWait }: StatusBarsProps) {
+export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait }: StatusBarsProps) {
   // A vida pode ter casas decimais; a tela mostra arredondado para cima.
-  const shownHealth = Math.ceil(Math.max(0, Math.min(MAX_HEALTH, health)));
+  const shownHealth = Math.ceil(Math.max(0, Math.min(maxHealth, health)));
   // Arma sem munição (soco e corpo a corpo): barra cheia, com "∞".
   const ready = slot?.status === "pronta" ? slot : null;
   const hasAmmo = ready?.ammo != null && ready.ammoCapacity != null;
@@ -117,7 +119,7 @@ export function StatusBars({ health, slot, weaponWait }: StatusBarsProps) {
       )}
       <div className="flex w-full gap-3">
         <div className="min-w-0 basis-2/3">
-          <Bar label="Vida" icon="coracao" fill="vida" fraction={shownHealth / MAX_HEALTH} now={shownHealth} max={MAX_HEALTH} text={String(shownHealth)} dataAttr="health" />
+          <Bar label="Vida" icon="coracao" fill="vida" fraction={shownHealth / maxHealth} now={shownHealth} max={maxHealth} text={String(shownHealth)} dataAttr="health" />
         </div>
         <div className="min-w-0 basis-1/3">
           <Bar

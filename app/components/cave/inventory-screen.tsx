@@ -90,7 +90,7 @@ function CharacterPanel({ view, slotProps }: { view: PlayerView; slotProps: Slot
   const held = view.slotDetails[view.selectedSlot];
   return (
     <aside aria-label="Personagem" className="flex flex-row items-center justify-center gap-4 bg-black/30 p-3 md:w-48 md:flex-col">
-      <InventoryHero team={view.team} weapon={view.self.weapon} weaponType={view.self.weaponType} />
+      <InventoryHero team={view.team} weapon={view.self.weapon} weaponType={view.self.weaponType} armor={view.self.armor} />
       <p className="text-center text-xs text-violet-200">{held ? `Na mão: ${held.name}` : "Mãos vazias"}</p>
       <span className="text-[11px] font-bold uppercase tracking-widest text-violet-300">Armadura</span>
       <ol aria-label="Armadura" className="w-14">

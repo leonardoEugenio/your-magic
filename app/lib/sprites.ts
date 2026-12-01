@@ -9,9 +9,16 @@ import torreVermelho from "@/public/sprites/construcoes/torre-vermelho.json";
 import aventureiroAzul from "@/public/sprites/personagens/aventureiro-azul.json";
 import aventureiroVermelho from "@/public/sprites/personagens/aventureiro-vermelho.json";
 import posesAzul from "@/public/sprites/personagens/poses-azul.json";
+import armaduraLeveAzul from "@/public/sprites/personagens/armadura-leve-azul.json";
+import armaduraLeveVermelho from "@/public/sprites/personagens/armadura-leve-vermelho.json";
+import armaduraMediaAzul from "@/public/sprites/personagens/armadura-media-azul.json";
+import armaduraMediaVermelho from "@/public/sprites/personagens/armadura-media-vermelho.json";
+import armaduraPesadaAzul from "@/public/sprites/personagens/armadura-pesada-azul.json";
+import armaduraPesadaVermelho from "@/public/sprites/personagens/armadura-pesada-vermelho.json";
 import posesVermelho from "@/public/sprites/personagens/poses-vermelho.json";
 import tiles from "@/public/sprites/tiles/caverna.json";
 import sucata from "@/public/sprites/tiles/sucata.json";
+import type { ArmorLook } from "@/app/types/weapon";
 
 // Arte pronta em PNG (spritesheets gerados pela skill pixel-art, em
 // public/sprites). Os JSONs entram no pacote (os quadros são conhecidos na
@@ -45,6 +52,13 @@ export const SHEETS = {
   aventureiroAzul: sheet("/sprites/personagens/aventureiro-azul.png", aventureiroAzul as RawSheet),
   posesVermelho: sheet("/sprites/personagens/poses-vermelho.png", posesVermelho as RawSheet),
   posesAzul: sheet("/sprites/personagens/poses-azul.png", posesAzul as RawSheet),
+  // be37: o aventureiro vestindo a armadura de pedra de cada peso, por time.
+  armaduraLeveVermelho: sheet("/sprites/personagens/armadura-leve-vermelho.png", armaduraLeveVermelho as RawSheet),
+  armaduraLeveAzul: sheet("/sprites/personagens/armadura-leve-azul.png", armaduraLeveAzul as RawSheet),
+  armaduraMediaVermelho: sheet("/sprites/personagens/armadura-media-vermelho.png", armaduraMediaVermelho as RawSheet),
+  armaduraMediaAzul: sheet("/sprites/personagens/armadura-media-azul.png", armaduraMediaAzul as RawSheet),
+  armaduraPesadaVermelho: sheet("/sprites/personagens/armadura-pesada-vermelho.png", armaduraPesadaVermelho as RawSheet),
+  armaduraPesadaAzul: sheet("/sprites/personagens/armadura-pesada-azul.png", armaduraPesadaAzul as RawSheet),
 };
 
 export type SheetName = keyof typeof SHEETS;
@@ -57,7 +71,16 @@ export const towerSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.t
 export const houseSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.casaVermelho : SHEETS.casaAzul);
 // Poses de vitória e derrota (telas do fim da partida).
 export const posesSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.posesVermelho : SHEETS.posesAzul);
-export const heroSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.aventureiroVermelho : SHEETS.aventureiroAzul);
+// O corpo do boneco: o aventureiro, ou ele vestindo a armadura de pedra (be37).
+const ARMOR_SHEETS: Record<ArmorLook, Record<Team, Sheet>> = {
+  leve: { vermelho: SHEETS.armaduraLeveVermelho, azul: SHEETS.armaduraLeveAzul },
+  media: { vermelho: SHEETS.armaduraMediaVermelho, azul: SHEETS.armaduraMediaAzul },
+  pesada: { vermelho: SHEETS.armaduraPesadaVermelho, azul: SHEETS.armaduraPesadaAzul },
+};
+export const heroSheet = (team: Team, armor?: ArmorLook): Sheet => {
+  if (armor) return ARMOR_SHEETS[armor][team];
+  return team === "vermelho" ? SHEETS.aventureiroVermelho : SHEETS.aventureiroAzul;
+};
 
 let loading: Promise<boolean> | null = null;
 
