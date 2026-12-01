@@ -1,0 +1,17 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "espada-corta-ar",
+  "variacao": 4,
+  "prompt": "thin sharp sword blade whistling through the air, high pitched airy whistle swish, light and fast, no impact, no thud, close mic, dry, no reverb, video game combat sound effect",
+  "seed": 7004,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "cedae824-ea3b-4f5d-9562-2f17dc7c880b",
+  "duracao_s": 0.288,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "19835def26d03754b5261875cba375f1662bed5c63fd0d037046cdeadfda2a1e",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/cedae824-ea3b-4f5d-9562-2f17dc7c880b.wav",
+  "copiado_em": "2026-11-30T02:52:40.503Z"
+}

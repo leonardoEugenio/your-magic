@@ -1,0 +1,17 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "espada-corta-ar-b",
+  "variacao": 5,
+  "prompt": "real recording of a light steel sword swung fast through the air, sharp clean high swoosh with a thin airy whistle and a faint metallic shimmer at the peak of the swing, no impact, no hit, foley, close mic, dry, no reverb, no music, video game combat sound effect",
+  "seed": 8005,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "af76183c-4bc4-4250-b677-0ad22137cd37",
+  "duracao_s": 0.13,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "d638584bc4b5661ddcf21f24a68b5750dcf5c92818b1b81f57279fa2f981bdce",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/af76183c-4bc4-4250-b677-0ad22137cd37.wav",
+  "copiado_em": "2026-11-30T02:56:30.777Z"
+}
