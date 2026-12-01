@@ -11,7 +11,7 @@ import type { BuildResult } from "@/app/game/structures";
 import type { SlotStatus } from "@/app/types/weapon";
 import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "@/app/lib/weapon-schema";
 import { TEAMS, type RoomError } from "@/app/types/room";
-import { CODE_LENGTH, PASSWORD_MAX, ROOM_NAME_MAX, type LobbyError, type LobbyView, type RoomSummary } from "@/app/game/lobby";
+import { CAPTURE_GOALS, CODE_LENGTH, PASSWORD_MAX, ROOM_NAME_MAX, type LobbyError, type LobbyView, type RoomSummary } from "@/app/game/lobby";
 
 const itemRefSchema = z.object({ area: z.enum(ITEM_AREAS), index: z.number().int().min(0).max(BACKPACK_SIZE - 1) });
 
@@ -19,7 +19,7 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   // Salas: lista das abertas, criar (pública ou privada com senha), entrar pelo código
   // (ou pela lista), sair, trocar de time no lobby (ou na partida) e o anfitrião começar.
   z.object({ type: z.literal("listRooms") }),
-  z.object({ type: z.literal("createRoom"), username: z.string(), name: z.string().max(ROOM_NAME_MAX), isPrivate: z.boolean(), password: z.string().max(PASSWORD_MAX).optional() }),
+  z.object({ type: z.literal("createRoom"), username: z.string(), name: z.string().max(ROOM_NAME_MAX), isPrivate: z.boolean(), password: z.string().max(PASSWORD_MAX).optional(), capturesToWin: z.union(CAPTURE_GOALS.map((goal) => z.literal(goal)) as [z.ZodLiteral<1>, z.ZodLiteral<3>, z.ZodLiteral<5>]).optional() }),
   z.object({ type: z.literal("joinRoom"), username: z.string(), code: z.string().trim().toUpperCase().length(CODE_LENGTH), password: z.string().max(PASSWORD_MAX).optional() }),
   z.object({ type: z.literal("leaveRoom") }),
   z.object({ type: z.literal("lobbyTeam"), team: z.enum(TEAMS) }),

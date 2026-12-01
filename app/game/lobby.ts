@@ -13,6 +13,10 @@ export const PASSWORD_MAX = 20;
 // Sem letras que se confundem (O e 0, I e 1).
 const CODE_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
 export const CODE_LENGTH = 5;
+// be42: quantas bandeiras um time captura para vencer. O anfitrião escolhe ao criar a sala.
+export const CAPTURE_GOALS = [1, 3, 5] as const;
+export type CaptureGoal = (typeof CAPTURE_GOALS)[number];
+export const DEFAULT_CAPTURE_GOAL: CaptureGoal = 3;
 
 export type LobbyPlayer = { id: string; username: string; team: Team };
 export type Lobby = {
@@ -21,6 +25,7 @@ export type Lobby = {
   hostId: string;
   isPrivate: boolean;
   password?: string;
+  capturesToWin: CaptureGoal;
   players: Map<string, LobbyPlayer>;
   phase: "lobby" | "playing";
 };
@@ -51,12 +56,12 @@ const lighterTeam = (lobby: Lobby): Team => (count(lobby, "azul") < count(lobby,
 
 type Result<T> = { ok: true; value: T } | { ok: false; error: LobbyError };
 
-export function createLobby(code: string, host: { id: string; username: string }, options: { name: string; isPrivate: boolean; password?: string }): Result<Lobby> {
+export function createLobby(code: string, host: { id: string; username: string }, options: { name: string; isPrivate: boolean; password?: string; capturesToWin?: CaptureGoal }): Result<Lobby> {
   if (!usernameSchema.safeParse(host.username).success) return { ok: false, error: "USERNAME_INVALIDO" };
   const password = options.password?.trim();
   if (options.isPrivate && !password) return { ok: false, error: "SENHA_OBRIGATORIA" };
   const name = options.name.trim().slice(0, ROOM_NAME_MAX) || `Sala de ${host.username}`;
-  const lobby: Lobby = { code, name, hostId: host.id, isPrivate: options.isPrivate, ...(options.isPrivate && { password }), players: new Map(), phase: "lobby" };
+  const lobby: Lobby = { code, name, hostId: host.id, isPrivate: options.isPrivate, ...(options.isPrivate && { password }), capturesToWin: options.capturesToWin ?? DEFAULT_CAPTURE_GOAL, players: new Map(), phase: "lobby" };
   lobby.players.set(host.id, { ...host, team: "vermelho" });
   return { ok: true, value: lobby };
 }
@@ -100,6 +105,7 @@ export function lobbyView(lobby: Lobby, you: string) {
     code: lobby.code,
     name: lobby.name,
     isPrivate: lobby.isPrivate,
+    capturesToWin: lobby.capturesToWin,
     phase: lobby.phase,
     you,
     hostId: lobby.hostId,

@@ -14,7 +14,8 @@ export const TICK_MS = 50;
 
 type Room = { lobby: Lobby; sockets: Map<string, WebSocket>; game?: Game };
 
-export function attachRoomSocket(wss: WebSocketServer, newSession: () => CaveSession = createCaveSession) {
+// `newSession` recebe a meta de bandeiras da sala (be42).
+export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWin: number) => CaveSession = (capturesToWin) => createCaveSession({ capturesToWin })) {
   const rooms = new Map<string, Room>();
   const roomOf = new Map<string, Room>();
 
@@ -23,7 +24,7 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: () => CaveSes
   const broadcastLobby = (room: Room) => room.sockets.forEach((socket, id) => send(socket, { type: "lobby", lobby: lobbyView(room.lobby, id) }));
 
   function startGame(room: Room) {
-    const cave = newSession();
+    const cave = newSession(room.lobby.capturesToWin);
     room.game = { cave, views: createViewSender(room.sockets, cave), aimPending: false };
     room.lobby.phase = "playing";
     for (const player of room.lobby.players.values()) cave.enter(player.id, player.username, player.team);
@@ -72,7 +73,7 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: () => CaveSes
     if (message.type === "createRoom") {
       leave(playerId);
       const code = newCode((candidate) => rooms.has(candidate));
-      const result = createLobby(code, { id: playerId, username: message.username.trim() }, { name: message.name, isPrivate: message.isPrivate, password: message.password });
+      const result = createLobby(code, { id: playerId, username: message.username.trim() }, { name: message.name, isPrivate: message.isPrivate, password: message.password, capturesToWin: message.capturesToWin });
       if (!result.ok) return fail(socket, result.error), true;
       const room: Room = { lobby: result.value, sockets: new Map() };
       rooms.set(code, room);

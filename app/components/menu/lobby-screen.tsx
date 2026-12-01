@@ -56,6 +56,9 @@ function LobbyHeader({ lobby }: { lobby: LobbyView }) {
         <span className="font-mono text-4xl font-black tracking-[0.35em] text-[#fde68a]">{lobby.code}</span>
         <span className="text-xs font-bold uppercase text-violet-300">{copied ? "Copiado!" : "Copiar"}</span>
       </button>
+      <p className="border-2 border-[#fbbf24]/70 bg-[#1c1326]/90 px-3 py-1 text-sm font-bold text-[#fde68a]">
+        Vence quem capturar {lobby.capturesToWin} {lobby.capturesToWin === 1 ? "bandeira" : "bandeiras"}
+      </p>
     </header>
   );
 }
