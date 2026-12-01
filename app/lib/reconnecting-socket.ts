@@ -41,8 +41,14 @@ export function connectSocket(url: string, handlers: Handlers): () => void {
   };
 }
 
-// Endereço do servidor de jogo no mesmo host da página (ws, ou wss com https).
-export function socketUrl(): string {
-  const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-  return `${protocol}//${window.location.host}/ws`;
+// Endereço do servidor de jogo. Com a página na Vercel o jogo roda em outro host
+// (be36), apontado por NEXT_PUBLIC_GAME_SOCKET_URL (embutida no build). Sem ela,
+// o mesmo host da página em /ws (ws, ou wss com https), como no `npm run dev`.
+export function socketUrl(
+  location: Pick<Location, "protocol" | "host"> = window.location,
+  configured: string | undefined = process.env.NEXT_PUBLIC_GAME_SOCKET_URL,
+): string {
+  if (configured?.trim()) return configured.trim();
+  const protocol = location.protocol === "https:" ? "wss:" : "ws:";
+  return `${protocol}//${location.host}/ws`;
 }

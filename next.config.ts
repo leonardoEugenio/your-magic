@@ -15,6 +15,9 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
     useTypeScriptCli: false,
   },
+  // O build (Vercel) checa só o código da aplicação: os testes ficam de fora
+  // (tsconfig.build.json), senão um tipo velho num teste derruba o deploy.
+  typescript: { tsconfigPath: "tsconfig.build.json" },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

@@ -63,3 +63,6 @@ next-env.d.ts
 # Claude: worktrees de execução paralela e config local
 /.claude/worktrees/
 /.claude/settings.local.json
+
+# servidor do jogo empacotado (npm run build:game, be36)
+/dist/

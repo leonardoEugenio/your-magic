@@ -49,6 +49,15 @@ describe("be35 — espada cortando o ar", () => {
     expect(keys(cave)).not.toContain("espada-corta-ar");
   });
 
+  it("@spec:AC-345 o golpe normal do Machado também toca o corte", () => {
+    const { cave, p1 } = corredor();
+    p1.points = 12;
+    buyItem(cave, "p1", "machado");
+    drainSounds(cave);
+    attack(cave, "p1", 10_000);
+    expect(drainSounds(cave)).toEqual([expect.objectContaining({ key: "espada-corta-ar", position: p1.exact })]);
+  });
+
   it("@spec:AC-345 o soco e a Picareta não tocam o corte", () => {
     const { cave, p1 } = corredor();
     attack(cave, "p1", 10_000); // soco (espaço 0)

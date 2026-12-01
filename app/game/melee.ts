@@ -67,7 +67,8 @@ export type StrikeResult = "broke" | "cracked" | "swung";
 export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = angleForDirection(player.facing), now = 0, special = false): StrikeResult {
   if (weapon.digArea) return digStrike(cave, player, weapon, angle);
   if (weapon.dash && special) return dashStrike(cave, player, weapon, angle, now);
-  if (weapon.dash) emitSound(cave, "espada-corta-ar", player.exact); // be35: o golpe normal da Espada corta o ar
+  // be35: o golpe normal da Espada (arma com dash) e do Machado (arma com giro) corta o ar, acertando ou não.
+  if (weapon.dash || weapon.spin) emitSound(cave, "espada-corta-ar", player.exact);
   let lastFree = player.position;
   const radians = (angle * Math.PI) / 180;
   const rayDirection = directionForAngle(angle);
