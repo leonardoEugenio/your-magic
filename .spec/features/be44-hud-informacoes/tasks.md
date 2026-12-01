@@ -9,16 +9,16 @@
 - Esforço: alto
 - Notas: gerado com a skill pixel-art (cópia em .claude/skills/pixel-art/prontos/hud). As folhas entram no SHEETS de app/lib/sprites.ts; o ItemIcon (com `sheet`) estica qualquer quadro para caber na caixa, então as molduras em 3 partes usam ele.
 
-## T-176 — Só a munição da arma da mão, e vida/munição na largura da barra de itens [pendente]
+## T-176 — Só a munição da arma da mão, e vida/munição na largura da barra de itens [concluida]
 - Refs: US-143, AC-430, AC-431, AC-432
 - Arquivos: app/components/cave/status-bars.tsx, app/components/cave/weapon-bar.tsx, app/page.tsx, __tests__/components/be44-municao-da-mao.test.tsx, __tests__/components/be23-barras.test.tsx, app/tests/be44-hud.spec.ts
 - Modelo: opus
 - Esforço: medio
 - Notas: no StatusBars, troque o AmmoStock (três contadores) por um único item antes da barra de munição: arma de distância → `ItemIcon frame="municao-<tipo>"` + quantidade que leva (`reserve`), com `data-reserve=<tipo>`; corpo a corpo/soco → o mesmo ícone da barra de armas (exporte/reuse `SlotIcon` de weapon-bar.tsx; soco = punho), com `data-hand-weapon=<nome>`. O ícone genérico `municao-icone` da barra sai. Para a largura (AC-432): no rodapé do page.tsx, envolva StatusBars + WeaponBar num contêiner `w-fit max-w-full flex-col` e tire o `max-w-xl` do StatusBars (ele fica `w-full`), assim a faixa estica até a largura da fileira de itens. O E2E (app/tests/be44-hud.spec.ts) compara os boundingBox de `[data-hud=status-bars]` e da fileira da WeaponBar (dê a ela `data-hud="weapon-row"`), ±2 px nas duas pontas. Ajuste o be23-barras.test.tsx que esperava os três contadores. Na faixa (worktree com node_modules em symlink) rode só o Jest: o Playwright/Turbopack não sobe lá; o E2E roda no gate final, na pasta principal.
 
-## T-177 — Placar em pixel art que comemora o ponto [pendente]
+## T-177 — Placar em pixel art que comemora o ponto [concluida]
 - Refs: US-144, AC-433, AC-434
-- Arquivos: app/components/cave/score-board.tsx, app/globals.css, __tests__/components/be44-placar.test.tsx, __tests__/components/be42-placar.test.tsx
+- Arquivos: app/components/cave/score-board.tsx, app/components/cave/item-icon.tsx, .claude/skills/pixel-art/arte/hud/placar.mjs, app/globals.css, __tests__/components/be44-placar.test.tsx, __tests__/components/be42-placar.test.tsx
 - Modelo: opus
 - Esforço: medio
 - Notas: depende da T-175 (já concluída: `SHEETS.hudPlacar` em app/lib/sprites.ts). Monte o placar com `ItemIcon` + `sheet={SHEETS.hudPlacar}`: fundo em 3 partes (`placa-esq` 6 px, `placa-meio` esticado, `placa-dir` 6 px; altura 22 px da arte × 2 = 44 px de tela), bandeira-vermelho, dígitos (`digito-N`, 12×17 × 2), `vezes`, dígitos, bandeira-azul, e "vence com N" pequeno ao lado (texto HTML). Cada lado tem `data-side=<time>`. Animação (AC-434): guarde o placar anterior (useRef); quando o número de um time sobe, marque `data-scored=<time>` nesse lado por 1200 ms (setTimeout) e mostre um `+1` (`mais` + `digito-1`) subindo e as `estrela` piscando; keyframes `score-pop` e `score-plus` em app/globals.css (respeite prefers-reduced-motion). Não anima na primeira renderização. Teste com jest fake timers. Ajuste o be42-placar.test.tsx se ele esperava o texto antigo (o aria-label continua igual).
