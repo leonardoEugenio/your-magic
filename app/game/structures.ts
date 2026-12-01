@@ -7,7 +7,9 @@ import { isOpenGround } from "@/app/game/blocks";
 import { emitSound } from "@/app/game/sound";
 import type { Cave, CavePlayer, CellChar } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
-import { BASE_BUILD_RADIUS, BUILD_REACH, inBuildArea, isWallPiece, passes, STRUCTURES, TOWER_STEP, type BuildableType, type TowerDirection, type VisibleStructure } from "@/app/types/structure";
+import { BASE_BUILD_RADIUS, BUILD_REACH, inBuildArea, isWallPiece, passes, STRUCTURES, TOWER_STEP, type PlaceableType, type TowerDirection, type VisibleStructure } from "@/app/types/structure";
+import { newTurret } from "@/app/game/turret-catalog";
+import { isReady, type WeaponSlot } from "@/app/types/weapon";
 
 // Construções no motor do jogo. Ficam numa camada própria (cave.structures,
 // por índice da célula), em cima do chão. Para golpes, tiros e visão elas
@@ -71,13 +73,24 @@ export function removeStructure(cave: Cave, index: number): void {
   }
 }
 
-export type BuildResult = "built" | "no-matter" | "out-of-base" | "too-far" | "occupied" | "on-roof" | "in-house" | "behind-wall" | "unknown-player";
+// "no-item" (be39): a torreta não está na mão do jogador.
+export type BuildResult = "built" | "no-matter" | "out-of-base" | "too-far" | "occupied" | "on-roof" | "in-house" | "behind-wall" | "no-item" | "unknown-player";
 
-export function build(cave: Cave, playerId: string, type: BuildableType, x: number, y: number, direction: TowerDirection = "right"): BuildResult {
+// A torreta pronta que o jogador tem na mão (o espaço selecionado), se houver.
+function turretInHand(player: CavePlayer): WeaponSlot | undefined {
+  const slot = player.slots[player.selectedSlot];
+  return slot && isReady(slot) && slot.weapon.turret ? slot : undefined;
+}
+
+// Coloca a peça na célula (x, y). A torreta (be39) não custa aqui: já foi paga na loja, e sai
+// da barra ao ser colocada; as demais custam matéria.
+export function build(cave: Cave, playerId: string, type: PlaceableType, x: number, y: number, direction: TowerDirection = "right"): BuildResult {
   const player = cave.players.get(playerId);
   if (!player) return "unknown-player";
   // Do telhado não se constrói no chão, e dentro da casa (o cômodo) ninguém constrói.
   if (player.floor === 1) return "on-roof";
+  const turretSlot = type === "torreta" ? turretInHand(player) : undefined;
+  if (type === "torreta" && !turretSlot) return "no-item";
   const flag = cave.map.flags[player.team];
   // Cheat de teste: constrói de graça, em qualquer lugar e a qualquer distância.
   const free = cheatOn(player, "freeBuild");
@@ -93,10 +106,17 @@ export function build(cave: Cave, playerId: string, type: BuildableType, x: numb
   // A torre fica no lugar de um muro, não atrás dele: se atrás da plataforma já há uma parede, não vale.
   if (type === "torre" && isWallPiece(structureAt(cave, cells[1].x + step.x, cells[1].y + step.y)?.type ?? "torre")) return "behind-wall";
   const { cost, health } = STRUCTURES[type];
-  if (!free && player.points < cost) return "no-matter";
-  if (!free) player.points -= cost;
+  const price = turretSlot ? 0 : cost;
+  if (!free && player.points < price) return "no-matter";
+  if (!free) player.points -= price;
   const base = { team: player.team, health, ownerId: player.id };
   emitSound(cave, "construcao-colocada", { x, y });
+  if (turretSlot?.weapon.turret) {
+    cave.structures.set(indexOf(cave, x, y), { type, ...base, turret: newTurret(turretSlot.weapon.turret, player.team) });
+    player.slots[player.selectedSlot] = null;
+    player.selectedSlot = 0;
+    return "built";
+  }
   if (type !== "torre") {
     cave.structures.set(indexOf(cave, x, y), { type, ...base });
     return "built";
@@ -120,9 +140,9 @@ export function dismantle(cave: Cave, playerId: string, x: number, y: number): D
   if (structure.indestructible) return "indestructible";
   if (Math.hypot(x - player.exact.x, y - player.exact.y) > BUILD_REACH) return "too-far";
   // A torre sai inteira (as duas células) e devolve metade do preço dela.
-  const price = structure.mate === undefined ? STRUCTURES[structure.type].cost : STRUCTURES.torre.cost;
+  const refund = structure.mate === undefined ? STRUCTURES[structure.type].cost : STRUCTURES.torre.cost;
   removeStructure(cave, indexOf(cave, x, y));
-  player.points += Math.floor(price / 2);
+  player.points += Math.floor(refund / 2);
   return "dismantled";
 }
 
@@ -147,7 +167,9 @@ export function structureView(cave: Cave, me: CavePlayer, originX: number, origi
     const y = Math.floor(index / cave.map.width) - originY;
     const shown = rows[y]?.[x] ?? (sight ? sight[y + originY]?.[x + originX] : undefined);
     if (!all && (shown === undefined || shown === " ")) continue;
-    structures.push({ x, y, type: structure.type, team: structure.team, health: structure.health });
+    // Torreta (be39): o ângulo do cano para todos; a munição, só para o próprio time.
+    const turret = structure.turret && { angle: Math.round(structure.turret.angle * 10) / 10, ...(structure.team === me.team && { ammo: structure.turret.ammo }) };
+    structures.push({ x, y, type: structure.type, team: structure.team, health: structure.health, ...(turret && { turret }) });
   }
   const flag = cave.map.flags[me.team];
   return { structures, base: { x: flag.x, y: flag.y, radius: BASE_BUILD_RADIUS }, houses: cave.houses, selfFloor: me.floor };

@@ -1,3 +1,4 @@
+import type { TurretType } from "@/app/types/turret";
 import type {
   BooleanField,
   Effect,
@@ -106,6 +107,8 @@ export type Weapon = WeaponSpec & {
   // mineradora a encaixa, e ela some do inventário.
   industrialPrice?: number;
   battery?: boolean;
+  // be39: é uma torreta: o clique a coloca no mapa (e ela sai da barra).
+  turret?: TurretType;
   // Material industrial cobrado na recarga, além de `ammo_cost` (C4, be32).
   ammoIndustrialCost?: number;
 };

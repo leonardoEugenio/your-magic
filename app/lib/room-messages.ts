@@ -5,7 +5,7 @@ import { SLOT_COUNT, type PlayerView } from "@/app/types/cave";
 import { CHEAT_IDS } from "@/app/types/cheats";
 import type { NoticeCode } from "@/app/types/notice";
 import { SHOP_ITEM_IDS } from "@/app/types/shop";
-import { BUILDABLE_TYPES, TOWER_DIRECTIONS } from "@/app/types/structure";
+import { PLACEABLE_TYPES, TOWER_DIRECTIONS } from "@/app/types/structure";
 import type { BuildResult } from "@/app/game/structures";
 import type { SlotStatus } from "@/app/types/weapon";
 import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "@/app/lib/weapon-schema";
@@ -45,7 +45,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("cycleSlot"), delta: z.union([z.literal(1), z.literal(-1)]) }),
   z.object({ type: z.literal("reload") }),
   // Construção (fase A): tipo da peça e a célula do mapa; desmontar só a célula.
-  z.object({ type: z.literal("build"), item: z.enum(BUILDABLE_TYPES), x: z.number().int(), y: z.number().int(), direction: z.enum(TOWER_DIRECTIONS).optional() }),
+  // be39: "torreta" também vem aqui (o clique com ela na mão); o servidor confere que ela está na mão.
+  z.object({ type: z.literal("build"), item: z.enum(PLACEABLE_TYPES), x: z.number().int(), y: z.number().int(), direction: z.enum(TOWER_DIRECTIONS).optional() }),
   z.object({ type: z.literal("dismantle"), x: z.number().int(), y: z.number().int() }),
   // Cheat de teste (só em desenvolvimento): liga ou desliga um deles.
   z.object({ type: z.literal("cheat"), id: z.enum(CHEAT_IDS), on: z.boolean() }),
@@ -81,11 +82,13 @@ export const FORGE_ERROR_MESSAGES: Record<ForgeErrorCode, string> = {
 };
 
 // Recarga (tecla R) sem pontos de matéria suficientes.
-export type AmmoErrorCode = "SEM_MATERIA" | "SEM_INDUSTRIAL";
+// be39: MATERIAIS_INSUFICIENTES é a recarga da torreta (tecla F), que cobra os dois materiais.
+export type AmmoErrorCode = "SEM_MATERIA" | "SEM_INDUSTRIAL" | "MATERIAIS_INSUFICIENTES";
 
 export const AMMO_ERROR_MESSAGES: Record<AmmoErrorCode, string> = {
   SEM_MATERIA: "Sem matéria para munição",
   SEM_INDUSTRIAL: "Sem material industrial para munição",
+  MATERIAIS_INSUFICIENTES: "Materiais insuficientes",
 };
 
 // Compra na loja recusada: saldo menor que o preço ou barra cheia.

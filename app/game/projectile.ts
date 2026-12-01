@@ -8,7 +8,8 @@ import { directionForAngle } from "@/app/game/grid";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
 import { houseAt, roomOf } from "@/app/game/house";
 import { emitSound } from "@/app/game/sound";
-import type { Cave, CavePlayer, Projectile } from "@/app/types/cave";
+import type { Cave, CavePlayer, Position, Projectile } from "@/app/types/cave";
+import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type Weapon, type WeaponSlot } from "@/app/types/weapon";
 
 // Velocidade do projétil em células por segundo (ASM-050; be22: no máximo 16).
@@ -47,23 +48,36 @@ function levelOf(cave: Cave, player: CavePlayer): Level {
 // atira no chão nem leva tiro de lá (e vice-versa): só vale entre quem está nele. Da torre
 // se acerta o chão (menos quem está dentro de um cômodo, sob o telhado) e do chão se
 // acerta quem está na torre.
-function canHit(cave: Cave, owner: CavePlayer, target: CavePlayer): boolean {
-  const from = levelOf(cave, owner);
+function canHit(cave: Cave, owner: CavePlayer | undefined, target: CavePlayer): boolean {
+  // Torreta (be39): atira do chão, e o dono dela pode nem estar na partida.
+  const from = owner ? levelOf(cave, owner) : "ground";
   const to = levelOf(cave, target);
   if (from === to) return true;
   if (from === "roof" || to === "roof") return false;
   return from === "tower" ? roomOf(cave, target) === undefined : true;
 }
 
+// Quem atirou: o jogador dono e o time dele. O tiro de torreta (be39) vale pelo time dela,
+// com o dono ou sem ele (`owner` fica vazio).
+function shooterOf(cave: Cave, projectile: Projectile): { owner?: CavePlayer; team?: Team } {
+  if (projectile.team) return { team: projectile.team };
+  const owner = cave.players.get(projectile.ownerId);
+  return { owner, team: owner?.team };
+}
+
+// O quanto do centro de um jogador o tiro precisa chegar para acertá-lo.
+export const projectileReach = (weapon: Weapon): number => projectileWidthOf(weapon) / 2 + 0.5;
+
 // Inimigo mais perto de `point` cujo centro (posição real) está a no máximo
 // `largura / 2 + 0,5` célula dele (be22, AC-244). Aliado e o próprio dono, não.
 // `floor` limita a um andar (0 chão, 1 telhado); sem ele, vale qualquer um que o tiro alcance.
-function enemyNear(cave: Cave, projectile: Projectile, owner: CavePlayer, point: { x: number; y: number }, floor?: 0 | 1): CavePlayer | undefined {
-  const reach = projectileWidthOf(projectile.weapon) / 2 + 0.5;
+function enemyNear(cave: Cave, projectile: Projectile, shooter: { owner?: CavePlayer; team: Team }, point: { x: number; y: number }, floor?: 0 | 1): CavePlayer | undefined {
+  const reach = projectileReach(projectile.weapon);
+  const { owner, team } = shooter;
   let nearest: CavePlayer | undefined;
   let nearestDistance = Infinity;
   for (const player of cave.players.values()) {
-    if (player.dead || player.id === owner.id || player.team === owner.team) continue;
+    if (player.dead || player.team === team) continue;
     if (floor !== undefined && player.floor !== floor) continue;
     if (!canHit(cave, owner, player)) continue;
     const distance = Math.hypot(player.exact.x - point.x, player.exact.y - point.y);
@@ -81,8 +95,17 @@ function shotDamage(projectile: Projectile, target: CavePlayer): number {
   return target.floor === 1 && !projectile.fromRoof ? base * ROOF_TARGET_DAMAGE_FACTOR : base;
 }
 
-function hitWith(cave: Cave, projectile: Projectile, owner: CavePlayer, enemy: CavePlayer): void {
-  damagePlayer(cave, owner, enemy, shotDamage(projectile, enemy), { how: "weapon", weapon: projectile.weapon.name }, "projetil");
+function hitWith(cave: Cave, projectile: Projectile, owner: CavePlayer | undefined, enemy: CavePlayer): void {
+  const cause = { how: "weapon", weapon: projectile.weapon.name } as const;
+  if (projectile.team) {
+    // Torreta (be39): não há atacante (não conta acerto para o dono); se o dono ainda
+    // é do time dela, ele aparece como quem matou (ASM-278).
+    const result = damagePlayer(cave, undefined, enemy, shotDamage(projectile, enemy), cause, "projetil");
+    const turretOwner = cave.players.get(projectile.ownerId);
+    if (result === "died" && enemy.dead && turretOwner?.team === projectile.team) enemy.dead.killer = turretOwner.username;
+    return;
+  }
+  damagePlayer(cave, owner, enemy, shotDamage(projectile, enemy), cause, "projetil");
   arrowHit(cave, projectile, enemy.exact);
 }
 
@@ -111,7 +134,7 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
   const along = { x: Math.round(next.x), y: Math.round(next.y) };
   const here = { x: Math.round(projectile.position.x), y: Math.round(projectile.position.y) };
   // Na diagonal, quina fechada: o tiro para na parede de lado (do telhado ele passa por cima de tudo).
-  const owner = cave.players.get(projectile.ownerId);
+  const { owner, team } = shooterOf(cave, projectile);
   const cellPosition = (!projectile.fromRoof && cornerWall(cave, here, along, projectile.angle, owner?.position)) || along;
   // Do telhado o tiro passa por cima das paredes; só a borda do mapa para.
   const ground = terrainAt(cave, cellPosition.x, cellPosition.y);
@@ -119,8 +142,8 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
   projectile.remaining = Math.max(0, projectile.remaining - distance);
 
   // Do chão, quem está no telhado (por cima das paredes da casa) é atingido antes de a parede parar o tiro.
-  const roofEnemy = owner && !projectile.fromRoof && enemyNear(cave, projectile, owner, next, 1);
-  if (roofEnemy && owner) {
+  const roofEnemy = team && !projectile.fromRoof && enemyNear(cave, projectile, { owner, team }, next, 1);
+  if (roofEnemy) {
     hitWith(cave, projectile, owner, roofEnemy);
     return false;
   }
@@ -130,8 +153,8 @@ function advance(cave: Cave, projectile: Projectile, distance = 0.25): boolean {
     return false;
   }
   // Inimigo ao alcance da largura do tiro leva o dano e para o projétil (o aliado, o tiro atravessa).
-  const enemy = owner && enemyNear(cave, projectile, owner, next);
-  if (enemy && owner) {
+  const enemy = team && enemyNear(cave, projectile, { owner, team }, next);
+  if (enemy) {
     hitWith(cave, projectile, owner, enemy);
     return false;
   }
@@ -182,6 +205,28 @@ export function fire(cave: Cave, player: CavePlayer, now: number, boost?: { rang
   }
   emitSound(cave, slot.weapon.name === "Arco" ? "flecha-voo" : "tiro", player.exact);
   return "shot";
+}
+
+// be39: a torreta solta uma bala (a da pistola: velocidade e largura dela) de `at`, na direção
+// `angle`, valendo pelo `team` dela. A bala anda até `weapon.max_range` células.
+export function fireFromTurret(cave: Cave, turret: { ownerId: string; team: Team; at: Position }, weapon: Weapon, angle: number, now: number): void {
+  const stepMs = stepMsFor(weapon);
+  const projectile: Projectile = {
+    id: nextProjectileId++,
+    ownerId: turret.ownerId,
+    team: turret.team,
+    position: { ...turret.at },
+    start: { ...turret.at },
+    from: { ...turret.at },
+    direction: directionForAngle(angle),
+    angle,
+    remaining: weapon.max_range,
+    stepMs,
+    nextStepAt: now + stepMs,
+    weaponType: weapon.weapon_type,
+    weapon,
+  };
+  if (advance(cave, projectile, 1)) cave.projectiles.push(projectile);
 }
 
 // Recarga automática (Arco, be15): chegou a hora, paga `ammo_cost` e enche a
