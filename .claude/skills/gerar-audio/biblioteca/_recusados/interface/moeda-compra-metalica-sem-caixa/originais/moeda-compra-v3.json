@@ -1,0 +1,17 @@
+{
+  "categoria": "interface",
+  "efeito": "moeda-compra",
+  "variacao": 3,
+  "prompt": "bright high-pitched metallic coin purchase sound, small thin metal coins clinking and jingling together, crisp shiny ring, sparkling high treble metal ting with a short bright bell ding, light and airy, no low end, no bass, no thud, close mic, dry, no reverb, no music, no voice, video game shop purchase sound effect",
+  "seed": 1003,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "6e7d859e-db92-4caa-9e61-9d88df48cad7",
+  "duracao_s": 1.2,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "05750f65d8bf984bebe7d99b139ce03a4a717ea670f8b296a7fd4970227c0161",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/6e7d859e-db92-4caa-9e61-9d88df48cad7.wav",
+  "copiado_em": "2026-12-01T00:15:50.207Z"
+}

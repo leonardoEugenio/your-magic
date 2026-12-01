@@ -2,16 +2,16 @@
   "categoria": "interface",
   "efeito": "moeda-compra",
   "variacao": 1,
-  "prompt": "bright high-pitched metallic coin purchase sound, small thin metal coins clinking and jingling together, crisp shiny ring, sparkling high treble metal ting with a short bright bell ding, light and airy, no low end, no bass, no thud, close mic, dry, no reverb, no music, no voice, video game shop purchase sound effect",
+  "prompt": "ka-ching cash register sound: one short crisp bright metallic clack, a tiny pause, then a single clear high-pitched bell ring that decays smoothly in under a second, very bright treble, no bass, no drawer rumble, no music, close mic, dry, no reverb, no voice, video game shop purchase sound effect",
   "seed": 1001,
   "modelo": "audiocpp-stable-audio-3-sfx",
   "licenca": "Stability AI Community License",
   "uso_comercial": "conditional",
-  "id_mirli": "e01c527b-06e3-4880-ba7a-250012b91796",
-  "duracao_s": 1.2,
+  "id_mirli": "7227f6d8-dac2-4977-a535-a7347701aea7",
+  "duracao_s": 1.1,
   "sample_rate": 44100,
   "canais": 2,
-  "sha256": "7aaa43d08e5a459ff60c65fc4b660773ca85cff0f390fd2418c128670e3acb25",
-  "arquivo_mirli": "/home/jubz/.mirli/sounds/e01c527b-06e3-4880-ba7a-250012b91796.wav",
-  "copiado_em": "2026-12-01T00:15:50.202Z"
+  "sha256": "96007c6a07bc810ce4e46619fd6a3da2f24677d6502d2c27b500b58dafa6e018",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/7227f6d8-dac2-4977-a535-a7347701aea7.wav",
+  "copiado_em": "2026-12-01T00:30:36.567Z"
 }

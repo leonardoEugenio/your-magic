@@ -1,0 +1,18 @@
+{
+  "categoria": "interface",
+  "efeito": "moeda-compra-agudo",
+  "variacao": 1,
+  "prompt": "ka-ching cash register sound: one short crisp bright metallic clack, a tiny pause, then a single clear high-pitched bell ring that decays smoothly in under a second, very bright treble, no bass, no drawer rumble, no music, close mic, dry, no reverb, no voice, video game shop purchase sound effect",
+  "seed": 1001,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "7227f6d8-dac2-4977-a535-a7347701aea7",
+  "duracao_s": 1.1,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "017a38ed260c7e5db31a447935c75073b2649847c4a79ecab071ced8293e67b2",
+  "copiado_em": "2026-12-01T00:31:02.927Z",
+  "origem": "moeda-compra-v1",
+  "edicao": "ffmpeg highpass 1400 Hz x2, +6 dB em 4,2 kHz, normalizado (tira o grave, como na referência do usuário)"
+}

@@ -251,9 +251,9 @@
       "nome": "Interface",
       "efeitos": {
         "moeda-compra": {
-          "duracao_s": 1.2,
+          "duracao_s": 1.1,
           "ouvinte": "atacante",
-          "prompt": "bright high-pitched metallic coin purchase sound, small thin metal coins clinking and jingling together, crisp shiny ring, sparkling high treble metal ting with a short bright bell ding, light and airy, no low end, no bass, no thud, close mic, dry, no reverb, no music, no voice, video game shop purchase sound effect",
+          "prompt": "ka-ching cash register sound: one short crisp bright metallic clack, a tiny pause, then a single clear high-pitched bell ring that decays smoothly in under a second, very bright treble, no bass, no drawer rumble, no music, close mic, dry, no reverb, no voice, video game shop purchase sound effect",
           "audicao": {
             "range": 1,
             "fullVolumeRange": 1,
@@ -261,6 +261,19 @@
             "falloff": "linear",
             "pan": 0
           }
+        },
+        "moeda-compra-agudo": {
+          "duracao_s": 1.1,
+          "ouvinte": "atacante",
+          "prompt": "ka-ching cash register sound: one short crisp bright metallic clack, a tiny pause, then a single clear high-pitched bell ring that decays smoothly in under a second, very bright treble, no bass, no drawer rumble, no music, close mic, dry, no reverb, no voice, video game shop purchase sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          },
+          "_uso": "derivado: moeda-compra vN sem grave (ffmpeg), no estilo do ka-ching de referência; não gerar pelo Mirli"
         },
         "troca-item": {
           "duracao_s": 0.2,
