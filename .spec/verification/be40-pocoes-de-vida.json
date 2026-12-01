@@ -1,7 +1,7 @@
 {
   "feature": "be40-pocoes-de-vida",
-  "timestamp": "2026-12-01T11:26:15.906Z",
-  "gitRev": "e95b8eb",
+  "timestamp": "2026-12-01T14:22:36.185Z",
+  "gitRev": "f4743b4",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
@@ -44,7 +44,7 @@
     },
     "AC-412": {
       "status": "pass",
-      "testName": "poções de vida na tela (be40) @spec:AC-412 o convite diz 'Aperte F para curar {nome}' e some sem aliado ferido colado @spec:AC-412 o convite diz 'Aperte F para curar {nome}' e some sem aliado ferido colado",
+      "testName": "curar o aliado com F (be40) @spec:AC-412 o convite aparece com poção na mão e aliado ferido colado; some longe, de vida cheia, morto, inimigo ou sem poção @spec:AC-412 o convite aparece com poção na mão e aliado ferido colado; some longe, de vida cheia, morto, inimigo ou sem poção",
       "method": "jest-json"
     },
     "AC-413": {
@@ -54,7 +54,7 @@
     },
     "AC-414": {
       "status": "pass",
-      "testName": "poções de vida na tela (be40) @spec:AC-414 com o convite de cura, F cura antes do baú, da torreta e do C4; sem ele, F faz o que já fazia @spec:AC-414 com o convite de cura, F cura antes do baú, da torreta e do C4; sem ele, F faz o que já fazia",
+      "testName": "poções de vida na tela (be40) @spec:AC-414 com o convite de cura, F cura antes da loja, do armazém, da torreta e do C4; sem ele, F faz o que já fazia @spec:AC-414 com o convite de cura, F cura antes da loja, do armazém, da torreta e do C4; sem ele, F faz o que já fazia",
       "method": "jest-json"
     },
     "AC-415": {
