@@ -24,10 +24,11 @@ describe("be41 — passo no catálogo", () => {
     expect(spec.pitchVariance).toBeGreaterThan(0);
   });
 
-  it("@spec:AC-419 o passo é mais baixo que o clique da mineradora e o catálogo cabe em 15 dB", () => {
+  it("@spec:AC-419 o passo é mais baixo que o clique da mineradora e o resto do catálogo cabe em 15 dB", () => {
     const db = (key: SoundKey) => effectiveDb(SOUND_CATALOG[key]);
     expect(db("passo")).toBeLessThan(db("clique-mineradora"));
-    const todos = (Object.keys(SOUND_CATALOG) as SoundKey[]).map(db);
+    // be43: o usuário pediu o passo a −46 dB, fora dos 15 dB (AC-425).
+    const todos = (Object.keys(SOUND_CATALOG) as SoundKey[]).filter((key) => key !== "passo").map(db);
     expect(Math.max(...todos) - Math.min(...todos)).toBeLessThanOrEqual(15);
   });
 

@@ -7,7 +7,8 @@
 
 Três ajustes de som pedidos pelo usuário: o passo (be41) está alto demais; a cura (be40) ainda toca o som
 provisório e passa a tocar a lata de refrigerante aprovada (`cura-refrigerante-v1`); e quando a munição de uma
-arma acaba, o próprio jogador ouve um "plin" metálico (`cura-plin-v5`, gerado na skill `gerar-audio`).
+arma acabou e ele tenta atirar, o próprio jogador ouve um "plin" metálico (`cura-plin-v5`, gerado na skill
+`gerar-audio`) — antes, o gatilho seco era mudo.
 
 ## Histórias
 
@@ -20,7 +21,7 @@ canse e a cura soe como uma lata de refrigerante abrindo.
 
 - **Dado** o catálogo de sons do jogo
 - **Quando** se olha o som `passo`
-- **Então** ele fica a cerca de −37 dB efetivos (6 dB abaixo dos −31 de antes) e o catálogo continua cabendo em 15 dB de diferença
+- **Então** ele fica a cerca de −46 dB efetivos (15 dB abaixo dos −31 de antes), o único som fora dos 15 dB de diferença do catálogo; os outros continuam cabendo neles
 
 #### AC-426 — A cura toca a lata de refrigerante aprovada
 
@@ -30,14 +31,14 @@ canse e a cura soe como uma lata de refrigerante abrindo.
 
 ### US-142 — Saber que a munição acabou
 
-Como jogador, quero ouvir um aviso quando a munição da minha arma acaba, para recarregar ou trocar de arma
-sem precisar olhar a barra.
+Como jogador, quero ouvir um aviso quando tento atirar com a arma sem munição, para recarregar ou trocar de
+arma sem precisar olhar a barra.
 
-#### AC-427 — O tiro que zera a munição toca o "plin" só para quem atirou
+#### AC-427 — Tentar atirar sem munição toca o "plin" só para quem tentou
 
-- **Dado** um jogador com uma arma de distância com 1 tiro (ou um C4 com 1 carga)
-- **Quando** ele dispara (ou planta) e a munição chega a 0
-- **Então** o jogo registra o som `sem-municao` na posição dele, que só ele recebe; os tiros que não zeram a munição não tocam o som
+- **Dado** um jogador com uma arma de distância (ou C4) sem munição
+- **Quando** ele tenta atirar (ou plantar)
+- **Então** o jogo registra o som `sem-municao` na posição dele, que só ele recebe; com o botão segurado o som repete no ritmo da arma, não a cada pedido; o tiro com munição (inclusive o último) não toca o som, nem o arco enquanto a flecha volta sozinha
 
 #### AC-428 — O "plin" é a variação aprovada, em mono, sem lado
 
@@ -48,14 +49,14 @@ sem precisar olhar a barra.
 ## Fora de escopo
 
 - Munição da torreta (não é arma do jogador).
-- Som ao clicar com a arma já sem munição.
+- Som no tiro que esvazia a arma.
 
 ## Suposições
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-300 | "Passo mais baixo" = 6 dB a menos (de −31 para −37 dB), o máximo que cabe nos 15 dB de diferença do catálogo. | aberta | — |
-| ASM-301 | "A munição acabar" = o tiro (ou C4 plantado) que deixa a arma com 0 de munição. Armas que recarregam sozinhas (o arco, carga de 1 flecha) não tocam o som, senão ele soaria a cada flecha. | aberta | — |
+| ASM-300 | "Passo mais baixo" = 6 dB a menos (de −31 para −37 dB), o máximo que cabe nos 15 dB de diferença do catálogo. | invalidada | O usuário pediu 15 dB a menos (−46 dB); o passo fica fora da regra dos 15 dB do catálogo. |
+| ASM-301 | "A munição acabar" = o tiro (ou C4 plantado) que deixa a arma com 0 de munição. | invalidada | O usuário testou: o gatilho seco ficava mudo. O som passou para a tentativa de atirar sem munição. |
 | ASM-302 | O "plin" é um som pessoal: só quem ficou sem munição ouve, na própria posição, como a moeda da compra. | aberta | — |
 | ASM-303 | O volume da cura fica como o do som provisório (−27 dB, como a construção). | aberta | — |
 

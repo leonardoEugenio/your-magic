@@ -13,9 +13,9 @@ const db = (key: SoundKey) => effectiveDb(SOUND_CATALOG[key]);
 const canais = (file: string) => fs.readFileSync(path.join(RAIZ, "public/sounds", `${file}.wav`)).readUInt16LE(22);
 
 describe("be43 — sons da cura, da munição e do passo", () => {
-  it("@spec:AC-425 o passo fica a cerca de −37 dB e o catálogo cabe em 15 dB", () => {
-    expect(db("passo")).toBeCloseTo(-37, 0);
-    const todos = (Object.keys(SOUND_CATALOG) as SoundKey[]).map(db);
+  it("@spec:AC-425 o passo fica a cerca de −46 dB, o único fora dos 15 dB do catálogo", () => {
+    expect(db("passo")).toBeCloseTo(-46, 0);
+    const todos = (Object.keys(SOUND_CATALOG) as SoundKey[]).filter((key) => key !== "passo").map(db);
     expect(Math.max(...todos) - Math.min(...todos)).toBeLessThanOrEqual(15);
   });
 
