@@ -2,16 +2,11 @@
   "categoria": "interface",
   "efeito": "moeda-compra",
   "variacao": 4,
-  "prompt": "ka-ching cash register sound: one short crisp bright metallic clack, a tiny pause, then a single clear high-pitched bell ring that decays smoothly in under a second, very bright treble, no bass, no drawer rumble, no music, close mic, dry, no reverb, no voice, video game shop purchase sound effect",
-  "seed": 1004,
-  "modelo": "audiocpp-stable-audio-3-sfx",
-  "licenca": "Stability AI Community License",
-  "uso_comercial": "conditional",
-  "id_mirli": "15990c79-d965-4020-b93d-2eff6f553cf6",
-  "duracao_s": 1.1,
-  "sample_rate": 44100,
-  "canais": 2,
-  "sha256": "ec18af335d68b43434986d47538219a8cdc3308e7b6f4999c163000b1628029b",
-  "arquivo_mirli": "/home/jubz/.mirli/sounds/15990c79-d965-4020-b93d-2eff6f553cf6.wav",
-  "copiado_em": "2026-12-01T00:30:36.574Z"
+  "origem": "arquivo de referência do usuário: dragon-studio-cash-register-kaching-376867.mp3",
+  "edicao": "ffmpeg: mais curto: corta o fim do sino em 0,75 s",
+  "modelo": null,
+  "licenca": "a confirmar (nome sugere Pixabay Content License)",
+  "uso_comercial": "a confirmar",
+  "sha256": "f4f621a25c85334f8a3f85b8b215db2d82842e2b17b843459e30141509669b32",
+  "copiado_em": "2026-12-01T00:37:45.264Z"
 }

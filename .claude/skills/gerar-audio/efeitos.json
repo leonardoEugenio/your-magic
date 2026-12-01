@@ -260,20 +260,8 @@
             "volume": 0.8,
             "falloff": "linear",
             "pan": 0
-          }
-        },
-        "moeda-compra-agudo": {
-          "duracao_s": 1.1,
-          "ouvinte": "atacante",
-          "prompt": "ka-ching cash register sound: one short crisp bright metallic clack, a tiny pause, then a single clear high-pitched bell ring that decays smoothly in under a second, very bright treble, no bass, no drawer rumble, no music, close mic, dry, no reverb, no voice, video game shop purchase sound effect",
-          "audicao": {
-            "range": 1,
-            "fullVolumeRange": 1,
-            "volume": 0.8,
-            "falloff": "linear",
-            "pan": 0
           },
-          "_uso": "derivado: moeda-compra vN sem grave (ffmpeg), no estilo do ka-ching de referência; não gerar pelo Mirli"
+          "_uso": "derivado do arquivo de referência do usuário (dragon-studio-cash-register-kaching-376867.mp3) com ffmpeg; não gerar pelo Mirli (o modelo sempre punha grave)"
         },
         "troca-item": {
           "duracao_s": 0.2,
