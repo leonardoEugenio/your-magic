@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
-import type { LobbyView, RoomSummary } from "@/app/game/lobby";
+import type { CaptureGoal, LobbyView, RoomSummary } from "@/app/game/lobby";
 import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
 import type { Team } from "@/app/types/room";
 
@@ -25,7 +25,7 @@ export function useLobby(send: (message: ClientMessage) => void) {
     rooms,
     handle,
     listRooms: useCallback(() => send({ type: "listRooms" }), [send]),
-    createRoom: useCallback((username: string, name: string, isPrivate: boolean, password?: string) => send({ type: "createRoom", username, name, isPrivate, password }), [send]),
+    createRoom: useCallback((username: string, name: string, isPrivate: boolean, password: string | undefined, capturesToWin: CaptureGoal) => send({ type: "createRoom", username, name, isPrivate, password, capturesToWin }), [send]),
     joinRoom: useCallback((username: string, code: string, password?: string) => send({ type: "joinRoom", username, code, password }), [send]),
     leaveRoom: useCallback(() => send({ type: "leaveRoom" }), [send]),
     setTeam: useCallback((team: Team) => send({ type: "lobbyTeam", team }), [send]),
