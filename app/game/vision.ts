@@ -166,7 +166,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     // Na janela vale o que ela mostra; fora dela (área a mais da mira), a visão do mapa.
     const shown = rows[cellY]?.[cellX] ?? sightRows[originY + cellY]?.[originX + cellX] ?? HIDDEN;
     if (!mine && shown === HIDDEN) continue;
-    projectiles.push({ id: projectile.id, x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType, weapon: projectile.weapon.name, width: projectileWidthOf(projectile.weapon) });
+    projectiles.push({ id: projectile.id, x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType, weapon: projectile.weapon.name, width: projectileWidthOf(projectile.weapon), ...(projectile.fromRoof && projectile.start && { start: { x: projectile.start.x - originX, y: projectile.start.y - originY } }) });
   }
 
   // Paredes rachadas que o jogador enxerga.

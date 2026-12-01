@@ -1,11 +1,11 @@
-import { towerLiftCells } from "@/app/lib/tower-lift";
+import { shotLiftCells, towerLiftCells } from "@/app/lib/tower-lift";
 import type { CSSProperties, ReactNode, RefObject } from "react";
 import { C4Sprite } from "@/app/components/cave/c4-sprite";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { WallDebris } from "@/app/components/cave/wall-debris";
 import type { BreakingCell } from "@/app/hooks/use-cave-motion";
-import type { CellChar, PlayerView, Position, VisiblePlayer } from "@/app/types/cave";
+import type { CellChar, PlayerView, Position, VisiblePlayer, VisibleProjectile } from "@/app/types/cave";
 
 const cells = (n: number) => `calc(var(--cell) * ${n})`;
 
@@ -16,6 +16,14 @@ export function cellPlacement(x: number, y: number): CSSProperties {
 // Como cellPlacement, mas pela transformação: o tiro desliza sem refazer o layout da página.
 function slidePlacement(x: number, y: number): CSSProperties {
   return { left: 0, top: 0, width: "var(--cell)", height: "var(--cell)", transform: `translate3d(${cells(x)}, ${cells(y)}, 0)` };
+}
+
+// Posição do tiro na tela: o de cima da torre sai da altura da arma e desce até o chão.
+function shotPlacement(view: PlayerView, projectile: VisibleProjectile): CSSProperties {
+  const { origin } = view;
+  const at = { x: origin.x + projectile.x, y: origin.y + projectile.y };
+  const start = projectile.start && { x: origin.x + projectile.start.x, y: origin.y + projectile.start.y };
+  return slidePlacement(at.x, at.y - shotLiftCells(view, start, at));
 }
 
 type Props = {
@@ -46,7 +54,7 @@ export function CameraLayer({ layerRef, view, username, breaking, children }: Pr
         </div>
       ))}
       {view.projectiles.map((projectile, index) => (
-        <div key={`shot-${projectile.id ?? index}`} data-at={`${origin.x + projectile.x},${origin.y + projectile.y}`} className="projectile-slide absolute" style={slidePlacement(origin.x + projectile.x, origin.y + projectile.y)}>
+        <div key={`shot-${projectile.id ?? index}`} data-at={`${origin.x + projectile.x},${origin.y + projectile.y}`} className="projectile-slide absolute" style={shotPlacement(view, projectile)}>
           <ProjectileSprite projectile={projectile} />
         </div>
       ))}

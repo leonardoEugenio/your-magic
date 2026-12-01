@@ -265,7 +265,9 @@ export type House = { team: Team; x: number; y: number; size: number; door: Posi
 // `weapon`: nome da arma que disparou (a tela desenha a bala da Pistola diferente da flecha).
 // `id`: o mesmo projétil entre views (be17): a tela desliza o mesmo desenho.
 // `width`: largura do tiro em células (be22): a tela desenha proporcional a ela.
-export type VisibleProjectile = { id: number; x: number; y: number; direction: Direction; angle?: number; weaponType: WeaponType; weapon?: string; width?: number };
+// `start`: de onde saiu (coordenadas da view), só para tiro vindo do andar de cima (torre de vigia):
+// a tela faz a bala sair da altura da arma e descer até o chão.
+export type VisibleProjectile = { id: number; x: number; y: number; direction: Direction; angle?: number; weaponType: WeaponType; weapon?: string; width?: number; start?: { x: number; y: number } };
 
 // Explosão que o jogador enxerga, em coordenadas da view (`id` = cada explosão anima uma vez).
 export type VisibleExplosion = { id: number; x: number; y: number; radius: number };
