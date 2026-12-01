@@ -322,6 +322,27 @@ body {
 @keyframes match-confetti { from { transform: translateY(0) rotate(0); } to { transform: translateY(110vh) rotate(720deg); } }
 .match-rain { position: absolute; top: -40px; width: 2px; height: 28px; background: linear-gradient(transparent, #8fb4e8); opacity: 0.5; animation: match-rain linear infinite; }
 @keyframes match-rain { from { transform: translateY(0) translateX(0); } to { transform: translateY(110vh) translateX(-40px); } }
+/* Placar (be44): o lado que pontua pula e brilha, o "+1" sobe e as estrelas piscam por 1,2 s. */
+.score-pop { animation: score-pop 1.2s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+@keyframes score-pop {
+  0% { transform: translateY(0) scale(1); filter: none; }
+  20% { transform: translateY(-6px) scale(1.15); filter: brightness(1.6) drop-shadow(0 0 6px #fde68a); }
+  45% { transform: translateY(0) scale(1); filter: brightness(1.3) drop-shadow(0 0 4px #fde68a); }
+  100% { transform: translateY(0) scale(1); filter: none; }
+}
+.score-plus { animation: score-plus 1.2s ease-out both; }
+@keyframes score-plus {
+  from { transform: translate(-50%, 6px); opacity: 0; }
+  20% { opacity: 1; }
+  to { transform: translate(-50%, -18px); opacity: 0; }
+}
+.score-star { animation: score-star 300ms steps(2) 4; }
+@keyframes score-star { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .score-pop { animation: none; filter: brightness(1.3); }
+  .score-plus { animation: none; }
+  .score-star { animation: none; }
+}
 .flag-banner { animation: flag-banner 1.2s ease-in-out infinite; }
 @keyframes flag-banner { 50% { box-shadow: 0 0 22px #fbbf24; } }
 
