@@ -1,0 +1,17 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "espada-corta-ar",
+  "variacao": 1,
+  "prompt": "single fast sword swing cutting through the air, sharp clean metallic blade whoosh, no impact, close mic, dry, no reverb, video game combat sound effect",
+  "seed": 7001,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "b8b0c6b6-2209-42d1-aa10-1fca634c14b8",
+  "duracao_s": 0.168,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "be7e8b97759dd23a032974fab882f13d404b6067de474f96c4e3c33d15a21ec3",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/b8b0c6b6-2209-42d1-aa10-1fca634c14b8.wav",
+  "copiado_em": "2026-11-30T01:13:49.326Z"
+}

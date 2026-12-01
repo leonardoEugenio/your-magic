@@ -1,0 +1,17 @@
+{
+  "categoria": "explosoes",
+  "efeito": "bip-mina",
+  "variacao": 4,
+  "prompt": "single very soft quiet tiny electronic tick beep, faint gentle muted high tone, subtle and barely noticeable, close mic, dry, no reverb, no music, video game hidden mine proximity sound effect",
+  "seed": 4004,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "6fa52d7a-adbe-4982-93e6-9f9be808e528",
+  "duracao_s": 0.073,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "4670a6591e000693555242a90bac2e7be2dd1fe670a64f835c54b91cd34aec6d",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/6fa52d7a-adbe-4982-93e6-9f9be808e528.wav",
+  "copiado_em": "2026-11-30T02:02:05.122Z"
+}

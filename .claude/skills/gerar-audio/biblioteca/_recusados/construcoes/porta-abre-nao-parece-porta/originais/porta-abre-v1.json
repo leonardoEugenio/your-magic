@@ -1,0 +1,17 @@
+{
+  "categoria": "construcoes",
+  "efeito": "porta-abre",
+  "variacao": 1,
+  "prompt": "wooden door opening, short creak of iron hinges and a light wooden swing, close mic, dry, no reverb, video game sound effect",
+  "seed": 1001,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "01f077cd-a0cb-44ab-adda-79d6575b3d07",
+  "duracao_s": 0.636,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "ce3c208de7142226e8390895ee335e7e12535a03e7e06287072c19e733eca36c",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/01f077cd-a0cb-44ab-adda-79d6575b3d07.wav",
+  "copiado_em": "2026-11-30T01:13:49.321Z"
+}

@@ -1,5 +1,6 @@
 import { freeSlot } from "@/app/game/forge";
 import { freeBackpackSlot } from "@/app/game/inventory";
+import { emitSound } from "@/app/game/sound";
 import { SHOP_ITEMS } from "@/app/game/shop-catalog";
 import type { Cave } from "@/app/types/cave";
 import type { BuyResult, ShopItem, ShopItemId } from "@/app/types/shop";
@@ -29,6 +30,7 @@ export function buyItem(cave: Cave, playerId: string, itemId: ShopItemId): BuyRe
 
   player.points -= weapon.price;
   player.industrial -= weapon.industrialPrice ?? 0;
+  emitSound(cave, "moeda-compra", player.exact, player.id); // be35: ka-ching só para quem comprou (mão ou mochila)
   const bought = { weapon, progress: weapon.price, ammo: weapon.ammo_capacity };
   if (bag !== -1) {
     player.backpack[bag] = bought;

@@ -1,0 +1,17 @@
+{
+  "categoria": "construcoes",
+  "efeito": "construcao-colocada",
+  "variacao": 2,
+  "prompt": "satisfying solid placement thunk of a building piece set on the ground, short wooden and stone knock with a tiny settle, pleasant, close mic, dry, no reverb, video game building sound effect",
+  "seed": 3002,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "91707ba6-0115-484a-9422-0f8df0143842",
+  "duracao_s": 0.119,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "4db2f73416d1656b08b9c9cd19c28958e36334ee62b82853c4030d3f713a1b45",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/91707ba6-0115-484a-9422-0f8df0143842.wav",
+  "copiado_em": "2026-11-30T01:56:08.109Z"
+}

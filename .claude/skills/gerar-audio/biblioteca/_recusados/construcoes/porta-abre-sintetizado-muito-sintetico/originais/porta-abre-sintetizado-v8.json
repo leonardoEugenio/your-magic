@@ -1,0 +1,15 @@
+{
+  "categoria": "construcoes",
+  "efeito": "porta-abre-sintetizado",
+  "variacao": 8,
+  "prompt": "síntese ffmpeg em camadas: natural: porta leve, rangido curto",
+  "seed": null,
+  "modelo": "ffmpeg (síntese própria)",
+  "licenca": "próprio (gerado no projeto)",
+  "uso_comercial": "yes",
+  "duracao_s": 0.09,
+  "sample_rate": 44100,
+  "canais": 1,
+  "sha256": "86fae2beca8c576d5f88a7cb02bb3539da8cc3f7a1d8dcbca3cb5557fe1a3b44",
+  "copiado_em": "2026-11-30T02:31:03.660190+00:00"
+}

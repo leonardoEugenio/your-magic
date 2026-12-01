@@ -4,6 +4,7 @@ import { gainMatter } from "@/app/game/forge";
 import { cellAt } from "@/app/game/grid";
 import { inRoom } from "@/app/game/house-area";
 import { isOpenGround } from "@/app/game/blocks";
+import { emitSound } from "@/app/game/sound";
 import type { Cave, CavePlayer, CellChar } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import { BASE_BUILD_RADIUS, BUILD_REACH, inBuildArea, isWallPiece, passes, STRUCTURES, TOWER_STEP, type BuildableType, type TowerDirection, type VisibleStructure } from "@/app/types/structure";
@@ -95,6 +96,7 @@ export function build(cave: Cave, playerId: string, type: BuildableType, x: numb
   if (!free && player.points < cost) return "no-matter";
   if (!free) player.points -= cost;
   const base = { team: player.team, health, ownerId: player.id };
+  emitSound(cave, "construcao-colocada", { x, y });
   if (type !== "torre") {
     cave.structures.set(indexOf(cave, x, y), { type, ...base });
     return "built";

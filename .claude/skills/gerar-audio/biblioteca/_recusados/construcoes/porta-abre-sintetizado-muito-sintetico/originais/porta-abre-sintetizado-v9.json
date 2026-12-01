@@ -1,0 +1,15 @@
+{
+  "categoria": "construcoes",
+  "efeito": "porta-abre-sintetizado",
+  "variacao": 9,
+  "prompt": "síntese ffmpeg em camadas: natural: só dobradiça, bem suave",
+  "seed": null,
+  "modelo": "ffmpeg (síntese própria)",
+  "licenca": "próprio (gerado no projeto)",
+  "uso_comercial": "yes",
+  "duracao_s": 1.06,
+  "sample_rate": 44100,
+  "canais": 1,
+  "sha256": "5df5c670386a5bd830ffea3853456157a509323e63bb2c33fac869a152a6c595",
+  "copiado_em": "2026-11-30T02:31:03.912143+00:00"
+}

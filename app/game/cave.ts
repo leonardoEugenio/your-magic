@@ -17,6 +17,7 @@ import { releaseDraw } from "@/app/game/draw";
 import { placeBattery } from "@/app/game/miner";
 import { blocksBody } from "@/app/game/structures";
 import { entranceBlocks, towerPairsOf } from "@/app/game/tower";
+import { stepSounds } from "@/app/game/step-sounds";
 import { blocksOnRoof, buildHouses, roofStrike, takeStairs } from "@/app/game/house";
 import { dashResting, isPunch, punchBlockResting, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
@@ -141,8 +142,10 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   // A escada da torre de vigia é uma parede pelos lados: só se entra de frente.
   if (player.floor === 0 && entranceBlocks(towerPairsOf(cave), at.x, at.y)) return "blocked";
   const walked = Math.hypot(at.x - player.exact.x, at.y - player.exact.y);
+  const from = player.position;
   player.exact = at;
   player.position = { x: Math.round(at.x), y: Math.round(at.y) };
+  stepSounds(cave, player, from);
   takeStairs(cave, player);
   player.walked += walked;
   // As pernas trocam a cada meia célula andada.

@@ -1,0 +1,15 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "espada-corta-ar-sintetizado",
+  "variacao": 1,
+  "prompt": "síntese ffmpeg em camadas: lâmina leve: swoosh agudo e limpo + assovio",
+  "seed": null,
+  "modelo": "ffmpeg (síntese própria)",
+  "licenca": "próprio (gerado no projeto)",
+  "uso_comercial": "yes",
+  "duracao_s": 0.32,
+  "sample_rate": 44100,
+  "canais": 1,
+  "sha256": "4777fa7da4a07fe7c7584889def019c0f57edd3763c34d60cdeb933379430083",
+  "copiado_em": "2026-11-30T02:29:32.578465+00:00"
+}

@@ -78,7 +78,12 @@ export type Miner = {
   lastTick: number;
   // Quem está na área e desde quando (para decidir quem recebe).
   inside: Map<string, number>;
+  // be34: o zumbido já começou nesta bateria (a view precisa ir uma vez quando ele começa).
+  humming?: boolean;
 };
+
+// be34: onde está o zumbido da mineradora em relação ao jogador, em células.
+export type MinerHum = { dx: number; dy: number };
 
 // O que a tela recebe da mineradora (só quando alguma célula da área está à vista).
 export type MinerView = { x: number; y: number; area: Yard; on: boolean; remainingMs: number };
@@ -97,6 +102,8 @@ export type CavePlayer = {
   exact: { x: number; y: number };
   // Andar: 0 no chão, 1 em cima do telhado da casa (sobe e desce pela escada).
   floor: number;
+  // be34: minas (índice da célula) a menos de MINE_BEEP_RANGE dele: o bip já tocou para essas.
+  nearMines?: Set<number>;
   // Acabou de usar a escada e ainda está na célula dela: só usa de novo depois de sair.
   stairsLocked?: boolean;
   // Mirando com o botão direito (arma com luneta na mão): anda a 1/3 e enxerga mais longe.
@@ -328,6 +335,8 @@ export type PlayerView = {
   sightRows?: string[];
   // Mineradora à vista (ou sempre, no cheat "ver tudo").
   miner?: MinerView;
+  // be34: zumbido da mineradora ligada, para quem está ao alcance (mesmo sem ver).
+  minerHum?: MinerHum;
   // Só aparece enquanto o jogador está morto.
   death?: DeathView;
   // be22: quantos tiros do jogador já acertaram um inimigo (subiu = som de acerto).

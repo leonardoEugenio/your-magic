@@ -1,6 +1,6 @@
 import { hearingAt } from "@/app/game/sound";
 import { MASTER_VOLUME, SOUND_CATALOG, soundUrl } from "@/app/lib/sound-catalog";
-import type { HeardSound, LocalSoundKey, SoundKey, SoundSpec } from "@/app/types/sound";
+import type { HeardSound, LocalSoundKey, LoopSoundKey, SoundKey, SoundSpec } from "@/app/types/sound";
 
 // be29: tocador de sons do jogo (Web Audio), pensado para não pesar. Cada arquivo é baixado e
 // decodificado uma vez só (cache de AudioBuffer). Tocam no máximo MAX_VOICES sons ao mesmo tempo
@@ -104,8 +104,61 @@ export function playLocalSound(key: LocalSoundKey): void {
   playSound(key, { volume: SOUND_CATALOG[key].profile.volume * MASTER_VOLUME, pan: 0 });
 }
 
+// be34: sons em loop (zumbido da mineradora). Um por chave: toca uma variação, ao terminar emenda
+// a próxima, e o volume e o lado mudam no ganho e no panner, sem recomeçar o som. Não contam no
+// limite de MAX_VOICES (são poucos e ficam tocando).
+type Loop = { gain: GainNode; panner: StereoPannerNode; source?: AudioBufferSourceNode; active: boolean };
+const loops = new Map<LoopSoundKey, Loop>();
+
+function playNextInLoop(audio: AudioContext, key: LoopSoundKey, loop: Loop): void {
+  void loadBuffer(audio, nextFile(key)).then((buffer) => {
+    if (!loop.active || !buffer) return;
+    const source = audio.createBufferSource();
+    source.buffer = buffer;
+    source.connect(loop.gain);
+    source.onended = () => {
+      source.disconnect();
+      if (loop.active) playNextInLoop(audio, key, loop);
+    };
+    loop.source = source;
+    source.start();
+  });
+}
+
+// Liga, ajusta ou desliga o loop: com `at` (posição relativa, em células) toca ou ajusta; sem, para.
+export function updateLoopSound(key: LoopSoundKey, at: { dx: number; dy: number } | undefined): void {
+  const current = loops.get(key);
+  if (!at) {
+    if (!current) return;
+    current.active = false;
+    current.source?.stop();
+    current.gain.disconnect();
+    loops.delete(key);
+    return;
+  }
+  const { volume, pan } = playbackOf(key, at.dx, at.dy);
+  if (current) {
+    current.gain.gain.value = volume;
+    current.panner.pan.value = pan;
+    return;
+  }
+  const audio = audioContext();
+  if (!audio) return;
+  if (audio.state === "suspended") void audio.resume().catch(() => {});
+  const gain = audio.createGain();
+  gain.gain.value = volume;
+  const panner = audio.createStereoPanner();
+  panner.pan.value = pan;
+  gain.connect(panner).connect(audio.destination);
+  const loop: Loop = { gain, panner, active: true };
+  loops.set(key, loop);
+  playNextInLoop(audio, key, loop);
+}
+
 // Só para testes: começa do zero (contexto, cache e contadores).
 export function resetSoundPlayer(): void {
+  for (const loop of loops.values()) loop.active = false;
+  loops.clear();
   context = null;
   buffers.clear();
   lastPlayedAt.clear();

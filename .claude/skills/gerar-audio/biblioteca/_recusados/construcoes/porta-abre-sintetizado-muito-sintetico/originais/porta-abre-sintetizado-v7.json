@@ -1,0 +1,15 @@
+{
+  "categoria": "construcoes",
+  "efeito": "porta-abre-sintetizado",
+  "variacao": 7,
+  "prompt": "síntese ffmpeg em camadas: natural: rangido grave e lento de porta velha",
+  "seed": null,
+  "modelo": "ffmpeg (síntese própria)",
+  "licenca": "próprio (gerado no projeto)",
+  "uso_comercial": "yes",
+  "duracao_s": 1.075,
+  "sample_rate": 44100,
+  "canais": 1,
+  "sha256": "c917ed4f6bc172ac18722f4fd06e9a9b22f06fb74df1b4813d366b6304dc4a67",
+  "copiado_em": "2026-11-30T02:31:03.422612+00:00"
+}

@@ -1,0 +1,17 @@
+{
+  "categoria": "construcoes",
+  "efeito": "porta-abre",
+  "variacao": 4,
+  "prompt": "old wooden door slowly opening, quiet soft creak of door hinges, gentle wooden swing, clearly a door, close mic, dry, no reverb, video game sound effect",
+  "seed": 1004,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "4600fe0d-1a6a-454e-a321-03c838b1b33b",
+  "duracao_s": 0.666,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "ea880c36ac622daf0ba20cffebd57df216007be5ed5390ea236fbaf5c230e452",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/4600fe0d-1a6a-454e-a321-03c838b1b33b.wav",
+  "copiado_em": "2026-11-30T02:05:19.987Z"
+}

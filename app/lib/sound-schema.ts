@@ -2,7 +2,8 @@ import { z } from "zod";
 import { FALLOFFS } from "@/app/types/sound";
 
 export const RANGE_MIN = 1;
-export const RANGE_MAX = 40;
+// be34: 50 (a mineradora é ouvida até 50 células, pedido do usuário).
+export const RANGE_MAX = 50;
 
 // Valida o perfil de audição vindo de catálogo ou de IA.
 export const soundProfileSchema = z

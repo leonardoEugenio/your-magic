@@ -281,7 +281,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     soundsFor(playerId, events) {
       const player = cave.players.get(playerId);
-      return player ? soundsHeardBy(events, player.exact) : [];
+      return player ? soundsHeardBy(events, player.exact, playerId) : [];
     },
 
     drainNotices() {

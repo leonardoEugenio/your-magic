@@ -1,0 +1,17 @@
+{
+  "categoria": "construcoes",
+  "efeito": "porta-fecha",
+  "variacao": 5,
+  "prompt": "soft gentle wooden door closing, quiet cozy muffled wooden thump with a soft latch click, warm and pleasant, close mic, dry, no reverb, video game sound effect",
+  "seed": 2005,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "89fdbcfd-3c19-412d-97ec-43a273b9036a",
+  "duracao_s": 0.356,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "8d1af8946fc23b8b8d5240addf2dbf2f24c7614e44c03561452deafeb04d9b9e",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/89fdbcfd-3c19-412d-97ec-43a273b9036a.wav",
+  "copiado_em": "2026-11-30T02:05:20.035Z"
+}

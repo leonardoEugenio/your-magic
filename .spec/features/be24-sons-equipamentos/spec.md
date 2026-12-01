@@ -74,7 +74,7 @@ para saber de onde vem a ação sem ouvir o mapa inteiro.
 
 - **Dado** um perfil de audição vindo de catálogo ou de outra fonte (ex.: magia gerada por IA)
 - **Quando** ele é validado
-- **Então** é recusado se o alcance não estiver entre 1 e 40 células, se o volume cheio passar do alcance, se o volume não estiver entre 0 e 1, se a curva for desconhecida ou se o `pan` não estiver entre 0 e 1
+- **Então** é recusado se o alcance não estiver entre 1 e 50 células (era 40; a be34 subiu para a mineradora), se o volume cheio passar do alcance, se o volume não estiver entre 0 e 1, se a curva for desconhecida ou se o `pan` não estiver entre 0 e 1
 
 #### AC-273 — Cada um dos 9 sons tem perfil de audição e prompt seco
 

@@ -1,7 +1,8 @@
 import { addExplosion } from "@/app/game/charge";
 import { dockPoint, inYard } from "@/app/game/scrap-yard";
 import { emitSound } from "@/app/game/sound";
-import type { Cave, CavePlayer, MinerView } from "@/app/types/cave";
+import { SOUND_CATALOG } from "@/app/lib/sound-catalog";
+import type { Cave, CavePlayer, MinerHum, MinerView } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import type { NoticeCode } from "@/app/types/notice";
 
@@ -44,6 +45,9 @@ export function placeBattery(cave: Cave, player: CavePlayer, now: number): Place
   miner.battery = { team: player.team, ownerId: player.id, endsAt: now + BATTERY_MS };
   miner.nextAt = now + PRODUCE_MS;
   miner.stored = 0;
+  miner.humming = false;
+  // be34: a partida com alarme, ouvida até 50 células.
+  emitSound(cave, "mineradora-liga", miner.position);
   cave.notices.push({ code: "MINER_ON_OWN", team: player.team }, { code: "MINER_ON_ENEMY", team: enemyOf(player.team) });
   return "placed";
 }
@@ -92,6 +96,9 @@ export function stepMiner(cave: Cave, now: number): boolean {
     cave.notices.push({ code: "MINER_OFF_OWN", team: battery.team });
     return true;
   }
+  // be34: o zumbido começa agora: as views precisam levá-lo.
+  const humStarts = !miner.humming && now >= battery.endsAt - BATTERY_MS + MINER_HUM_DELAY_MS;
+  if (humStarts) miner.humming = true;
   let produced = false;
   while (now >= miner.nextAt) {
     miner.nextAt += PRODUCE_MS;
@@ -101,10 +108,25 @@ export function stepMiner(cave: Cave, now: number): boolean {
   // be29: o clique da máquina a cada minério (um só, mesmo se o servidor atrasou).
   if (produced) emitSound(cave, "clique-mineradora", miner.position);
   const recipient = recipientOf(cave);
-  if (!recipient || miner.stored === 0) return false;
+  if (!recipient || miner.stored === 0) return humStarts;
   recipient.industrial += miner.stored;
   miner.stored = 0;
   return true;
+}
+
+// be34: o zumbido começa quando termina o som de partida (mineradora-liga, ~1,1 s).
+export const MINER_HUM_DELAY_MS = 1100;
+
+// Onde está o zumbido da mineradora ligada para `player` (posição relativa, em células), ou nada:
+// sem bateria, antes do fim do som de partida ou além do alcance do som.
+export function minerHumFor(cave: Cave, player: CavePlayer, now: number): MinerHum | undefined {
+  const battery = cave.miner?.battery;
+  if (!cave.miner || !battery || now >= battery.endsAt) return undefined;
+  if (now < battery.endsAt - BATTERY_MS + MINER_HUM_DELAY_MS) return undefined;
+  const dx = cave.miner.position.x - player.exact.x;
+  const dy = cave.miner.position.y - player.exact.y;
+  if (Math.hypot(dx, dy) >= SOUND_CATALOG["mineradora-ligada"].profile.range) return undefined;
+  return { dx: Math.round(dx * 100) / 100, dy: Math.round(dy * 100) / 100 };
 }
 
 // O que a tela recebe: a posição e a área, se alguma célula da área está à
