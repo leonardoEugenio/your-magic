@@ -2,26 +2,27 @@
 
 import type { CSSProperties } from "react";
 import { ArrowIcon } from "@/app/components/cave/hud-icons";
-import { useViewBox } from "@/app/hooks/use-view-box";
+import { VIEW_BOX_STYLE, VISIBLE_HEIGHT_CELLS, VISIBLE_WIDTH_CELLS } from "@/app/lib/view-box";
 import type { PlayerView } from "@/app/types/cave";
 
 // Setas dos parceiros: quem do seu time saiu da área que você enxerga (a caixa 16:9 igual
 // para todos, view-box.ts) aparece na borda dela, na direção dele, com o nome e a
 // distância. Quando ele entra na área, a seta some e fica só o nome em cima do boneco.
+// `zoom`: a mira com luneta afasta ou aproxima a tela, e a área visível cresce ou encolhe junto.
 
-// Até onde, do meio até a borda da caixa, as setas vão (em fração dela).
-const EDGE = { x: 0.44, y: 0.4 };
+// Até onde, do meio até a borda da caixa, as setas vão (em fração dela). A de baixo fica
+// mais perto do meio para não esconder atrás da barra de armas.
+const EDGE = { x: 0.44, y: 0.34 };
 
-export function AllyMarkers({ view }: { view: PlayerView }) {
-  const { ref, box } = useViewBox();
+export function AllyMarkers({ view, zoom = 1 }: { view: PlayerView; zoom?: number }) {
   const self = view.selfAt;
   if (!self || view.match) return null;
-  const halfW = box.widthCells / 2;
-  const halfH = box.heightCells / 2;
-  const away = box.cell > 0 ? (view.allies ?? []).filter((ally) => Math.abs(ally.x - self.x) > halfW || Math.abs(ally.y - self.y) > halfH) : [];
+  const halfW = (VISIBLE_WIDTH_CELLS * zoom) / 2;
+  const halfH = (VISIBLE_HEIGHT_CELLS * zoom) / 2;
+  const away = (view.allies ?? []).filter((ally) => Math.abs(ally.x - self.x) > halfW || Math.abs(ally.y - self.y) > halfH);
   return (
-    <div ref={ref} aria-label="Parceiros fora da tela" className="pointer-events-none absolute inset-0 z-10 grid place-items-center">
-      <div className="relative" style={{ width: box.widthCells * box.cell, height: box.heightCells * box.cell }}>
+    <div aria-label="Parceiros fora da tela" className="pointer-events-none fixed inset-0 z-10 grid place-items-center">
+      <div className="relative" style={VIEW_BOX_STYLE}>
         {away.map((ally) => <AllyArrow key={ally.username} ally={ally} self={self} />)}
       </div>
     </div>

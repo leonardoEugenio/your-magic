@@ -16,12 +16,14 @@ import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { buildCells, canBuildAt, cellUnderMouse, useBuildMode } from "@/app/hooks/use-build-mode";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
 import { useScope } from "@/app/hooks/use-scope";
+import { usePointerAim } from "@/app/hooks/use-pointer-aim";
 import { useBowDraw } from "@/app/hooks/use-bow-draw";
 import { useCaveRenderer } from "@/app/hooks/use-cave-renderer";
 import { useExplored } from "@/app/hooks/use-explored";
 import { HOLD_REPEAT_MS } from "@/app/hooks/use-move-keys";
 import type { SelfMotion } from "@/app/lib/self-prediction";
 import type { ClientMessage } from "@/app/lib/room-messages";
+import { VIEW_CELL_CSS } from "@/app/lib/view-box";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type Position, type SpriteState } from "@/app/types/cave";
 
 export { cellPlacement };
@@ -51,10 +53,12 @@ export const CENTER_Y = Math.floor(VIEW_HEIGHT / 2);
 const NO_EXPLOSIONS: NonNullable<PlayerView["explosions"]> = [];
 const SELF_CELL = { x: CENTER_X, y: CENTER_Y };
 
+// O quadro lógico (VIEW_WIDTH × VIEW_HEIGHT células) no centro da tela, com a célula do tamanho
+// que a tela inteira pede (view-box.ts): 40 células de largura na tela toda.
 const FRAME_STYLE = {
-  width: `min(100cqw, 100cqh * ${VIEW_WIDTH} / ${VIEW_HEIGHT})`,
-  aspectRatio: `${VIEW_WIDTH} / ${VIEW_HEIGHT}`,
-  "--cell": `calc(min(100cqw, 100cqh * ${VIEW_WIDTH} / ${VIEW_HEIGHT}) / ${VIEW_WIDTH})`,
+  width: `calc(var(--cell) * ${VIEW_WIDTH})`,
+  height: `calc(var(--cell) * ${VIEW_HEIGHT})`,
+  "--cell": VIEW_CELL_CSS,
 } as CSSProperties;
 
 // Ângulo do centro da janela até o ponteiro; perto demais do centro não conta.
@@ -90,6 +94,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   // Modo construção (fase A): o clique constrói em vez de atacar.
   const building = useBuildMode(true);
   const attackHandlers = useHeldMouseAttack(aimAngle, onAim, onAttack, scope.start, bow.begin);
+  usePointerAim({ frame, building, view, selfMotion, onAim });
 
   return (
     <>
@@ -98,21 +103,14 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
       <div ref={host} data-cave-host aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${shake}`} />
       {hurt.active && <div key={hurt.count} data-hurt aria-hidden="true" className="hurt-vignette pointer-events-none fixed inset-0 z-10" />}
       <PerfStats />
+      {/* O mouse vale na tela inteira (mirar, atacar, construir), mesmo longe do quadro: o centro
+          desta camada é o centro do quadro, então o ângulo da mira sai igual de qualquer lugar. */}
       <div
-        ref={frame}
-        data-cave-frame
-        data-cave-world
-        {...{ "data-aim-angle": aimAngle, "data-shadow": shadow ? "on" : "off", "data-shake": shaking || hurt.active ? "true" : undefined }}
-        onMouseMove={(event) => {
-          if (building.active) building.setHover(cellUnderMouse(event, view, selfMotion));
-          if (event.movementX === 0 && event.movementY === 0) return;
-          const angle = angleFromCenter(event);
-          if (angle !== null) onAim(angle);
-        }}
+        data-cave-pointer
         onContextMenu={(event) => {
           event.preventDefault();
           if (!building.active) return;
-          onSend({ type: "dismantle", ...cellUnderMouse(event, view, selfMotion) });
+          onSend({ type: "dismantle", ...cellUnderMouse(event, view, selfMotion, frame.current) });
         }}
         onMouseDown={(event) => {
           // Sem seleção de texto, arrasto nem rolagem do botão do meio: eles engolem o teclado.
@@ -120,10 +118,17 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           if (!building.active) attackHandlers.onMouseDown(event);
         }}
         onClick={(event) => {
-          if (building.active) return onSend({ type: "build", item: building.item, ...cellUnderMouse(event, view, selfMotion), ...(building.item === "torre" && { direction: building.direction }) });
+          if (building.active) return onSend({ type: "build", item: building.item, ...cellUnderMouse(event, view, selfMotion, frame.current), ...(building.item === "torre" && { direction: building.direction }) });
           attackHandlers.onClick(event);
         }}
-        className={`absolute inset-0 m-auto ${shake}`}
+        className="fixed inset-0"
+      >
+      <div
+        ref={frame}
+        data-cave-frame
+        data-cave-world
+        {...{ "data-aim-angle": aimAngle, "data-shadow": shadow ? "on" : "off", "data-shake": shaking || hurt.active ? "true" : undefined }}
+        className={`pointer-events-none absolute inset-0 m-auto ${shake}`}
         style={FRAME_STYLE}
       >
         <CaveGrid view={view} explored={explored} breaking={breaking} />

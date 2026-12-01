@@ -15,7 +15,8 @@ const isDoor = (cave: Cave, { x, y }: Position) => {
 
 // Depois de um passo que levou o jogador da célula `from` para a atual.
 export function stepSounds(cave: Cave, player: CavePlayer, from: Position): void {
-  doorSounds(cave, from, player.position);
+  // Porta é coisa do chão: quem anda por cima do telhado (ou da torre) não abre nem fecha nada.
+  if (player.floor === 0) doorSounds(cave, from, player.position);
   mineBeeps(cave, player);
 }
 
