@@ -8,7 +8,8 @@ import { TEAMS, type Team } from "@/app/types/room";
 // só passando por cima dela; com ela na mão não usa arma nem item. Soltar (G) joga a
 // bandeira meio bloco à frente; morrer derruba ela onde caiu. Caída, ela fica 10 s no
 // chão (qualquer inimigo pode pegar de novo) e depois volta sozinha para a casa. Quem
-// leva a bandeira inimiga para dentro da própria casa faz o ponto: a partida acaba.
+// leva a bandeira inimiga para dentro da própria casa faz o ponto e ela volta para a
+// casa do dono (be42); o time que chega à meta da sala (`capturesToWin`) vence.
 
 export const FLAG_DROP_MS = 10_000;
 // Tempo da tela de vitória e derrota antes da próxima partida (mapa novo, mesmos times).
@@ -21,7 +22,7 @@ const DROP_DISTANCE = 0.5;
 
 const houseOf = (cave: Cave, team: Team) => cave.houses.find((house) => house.team === team);
 
-function notify(cave: Cave, code: "FLAG_STOLEN" | "FLAG_TAKEN" | "FLAG_RETURNED", team: Team) {
+function notify(cave: Cave, code: "FLAG_STOLEN" | "FLAG_TAKEN" | "FLAG_RETURNED" | "FLAG_SCORED" | "FLAG_CAPTURED", team: Team) {
   cave.notices.push({ code, team });
 }
 
@@ -34,6 +35,20 @@ function grab(cave: Cave, player: CavePlayer, team: Team) {
   player.spinning = undefined;
   notify(cave, "FLAG_STOLEN", team);
   notify(cave, "FLAG_TAKEN", player.team);
+}
+
+// be42: a bandeira de `team` entrou na casa de quem a levava. Ponto; na meta, a partida acaba.
+// Antes da meta, a bandeira volta para a casa do dono e quem a levava fica sem ela.
+function capture(cave: Cave, carrier: CavePlayer, team: Team, now: number) {
+  cave.score[carrier.team] += 1;
+  if (cave.score[carrier.team] >= cave.capturesToWin) {
+    cave.winner = { team: carrier.team, scorer: carrier.username, at: now, position: { ...carrier.exact } };
+    return;
+  }
+  cave.flagStates[team] = { status: "base" };
+  carrier.carrying = undefined;
+  notify(cave, "FLAG_SCORED", carrier.team);
+  notify(cave, "FLAG_CAPTURED", team);
 }
 
 // Bandeira caída onde o boneco está (ou meio bloco à frente, se ali for chão livre).
@@ -81,8 +96,9 @@ export function stepFlags(cave: Cave, now: number): boolean {
         drop(cave, carrier, team, now, false);
         changed = true;
       } else if (carrier.floor === 0 && houseOf(cave, carrier.team) && inRoom(houseOf(cave, carrier.team)!, carrier.position.x, carrier.position.y)) {
-        cave.winner = { team: carrier.team, scorer: carrier.username, at: now, position: { ...carrier.exact } };
-        return true;
+        capture(cave, carrier, team, now);
+        if (cave.winner) return true;
+        changed = true;
       }
       continue;
     }
@@ -126,5 +142,6 @@ export function flagView(cave: Cave, now: number, seen: (x: number, y: number) =
     players: [...cave.players.values()].map(({ username, team }) => ({ username, team })),
     restartMs: Math.max(0, end.at + MATCH_RESTART_MS - now),
   };
-  return { flagStates, ...(match && { match }) };
+  const score = { ...cave.score, target: cave.capturesToWin };
+  return { flagStates, score, ...(match && { match }) };
 }

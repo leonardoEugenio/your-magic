@@ -37,8 +37,9 @@ export type MoveResult = "moved" | "blocked" | "too-soon" | "unknown-player";
 export type AttackResult = "healing" | "health-full" | "battery" | "battery-failed" | "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "ground-full" | "cell-full" | "no-weapon" | "too-soon" | "unknown-player";
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
-export function createCave(map: CaveMap): Cave {
-  const cave: Cave = { map, flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), warehouses: noWarehouses(), groundItems: [], houses: [], notices: [] };
+// `capturesToWin` (be42): quantas bandeiras um time captura para vencer (a sala escolhe).
+export function createCave(map: CaveMap, capturesToWin = 1): Cave {
+  const cave: Cave = { map, flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, score: { vermelho: 0, azul: 0 }, capturesToWin, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), warehouses: noWarehouses(), groundItems: [], houses: [], notices: [] };
   buildHouses(cave);
   // A mineradora nasce desligada: só produz com a bateria encaixada.
   if (map.miner) cave.miner = { position: { ...map.miner }, battery: null, stored: 0, nextAt: 0, lastTick: 0, inside: new Map() };

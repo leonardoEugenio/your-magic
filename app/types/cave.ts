@@ -258,6 +258,9 @@ export type MatchEnd = { team: Team; scorer: string; at: number; position: { x: 
 export type Cave = {
   map: CaveMap;
   flagStates: Record<Team, FlagState>;
+  // be42: bandeiras capturadas por cada time e quantas vencem a partida.
+  score: Record<Team, number>;
+  capturesToWin: number;
   winner?: MatchEnd;
   players: Map<string, CavePlayer>;
   projectiles: Projectile[];
@@ -404,6 +407,8 @@ export type PlayerView = {
   // Pique bandeira: onde está a bandeira de cada time. Caída só vem se estiver à vista;
   // `returnMs` é quanto falta para ela voltar para a casa (de `totalMs`).
   flagStates?: VisibleFlag[];
+  // be42: placar (bandeiras capturadas por time) e a meta para vencer.
+  score?: { vermelho: number; azul: number; target: number };
   // Fim da partida: quem venceu, quem fez o ponto, onde, os jogadores de cada time e
   // quanto falta para a próxima partida começar.
   match?: { winner: Team; scorer: string; at: { x: number; y: number }; players: { username: string; team: Team }[]; restartMs: number };

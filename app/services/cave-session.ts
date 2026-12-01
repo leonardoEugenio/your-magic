@@ -39,6 +39,8 @@ export type CaveSessionOptions = {
   now?: () => number;
   // IA que cria as armas. Sem ela, usa o Gemini (ou a IA falsa com WEAPON_AI=fake).
   generateWeapon?: WeaponGenerator;
+  // be42: bandeiras que um time captura para vencer (a sala escolhe; sem ela, a primeira vence).
+  capturesToWin?: number;
 };
 
 // `detail`: o erro da API da IA, para o toast do jogador (sem a chave).
@@ -114,7 +116,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
   const fixedSeed = options.seed ?? seedFromEnvironment();
   const now = options.now ?? Date.now;
   const newMap = () => generateMap(fixedSeed ?? Math.floor(Math.random() * 2 ** 32));
-  let cave: Cave = createCave(newMap());
+  let cave: Cave = createCave(newMap(), options.capturesToWin);
   // Número da partida: muda a cada mapa novo (a tela esquece o mapa antigo quando ele muda).
   let round = 1;
   let over = false;
@@ -133,7 +135,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       if (!cave.players.has(playerId)) return;
       removePlayer(cave, playerId);
       if (cave.players.size === 0) {
-        cave = createCave(newMap());
+        cave = createCave(newMap(), options.capturesToWin);
         round += 1;
       }
     },
