@@ -1,25 +1,48 @@
-# Servidor do jogo sozinho (be36): só o WebSocket das salas, sem o Next.
-# As páginas ficam na Vercel; este container roda no Fly.io (fly.toml) ou em
-# qualquer host que mantenha o processo ligado. Guia: docs/deploy.md.
+# syntax = docker/dockerfile:1
 
-# 1) Empacota game-server.ts e tudo o que ele importa (motor, serviços, ws, zod e
-#    os JSONs das sprites) num único arquivo JS.
-FROM node:22-alpine AS build
-WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --ignore-scripts
-COPY tsconfig.json game-server.ts ./
-COPY app ./app
-COPY public/sprites ./public/sprites
-RUN npm run build:game
+# Adjust NODE_VERSION as desired
+ARG NODE_VERSION=22.21.1
+FROM node:${NODE_VERSION}-slim AS base
 
-# 2) Imagem final: só o Node e o arquivo empacotado (sem node_modules).
-FROM node:22-alpine
+LABEL fly_launch_runtime="Next.js"
+
+# Next.js app lives here
 WORKDIR /app
-COPY package.json ./
-COPY --from=build /app/dist ./dist
-ENV NODE_ENV=production
-ENV PORT=8080
-EXPOSE 8080
-USER node
-CMD ["npm", "run", "start:game"]
+
+# Set production environment
+ENV NODE_ENV="production"
+
+
+# Throw-away build stage to reduce size of final image
+FROM base AS build
+
+# Install packages needed to build node modules
+RUN apt-get update -qq && \
+    apt-get install --no-install-recommends -y build-essential node-gyp pkg-config python-is-python3
+
+# Install node modules
+COPY package-lock.json package.json ./
+RUN npm ci --include=dev
+
+# Copy application code
+COPY . .
+
+# Build application
+RUN npx next build --experimental-build-mode compile
+
+# Remove development dependencies
+RUN npm prune --omit=dev
+
+
+# Final stage for app image
+FROM base
+
+# Copy built application
+COPY --from=build /app /app
+
+# Entrypoint sets up the container.
+ENTRYPOINT [ "/app/docker-entrypoint.js" ]
+
+# Start the server by default, this can be overwritten at runtime
+EXPOSE 3000
+CMD [ "npm", "run", "start" ]

@@ -1,16 +1,65 @@
-node_modules
-.next
-.next-e2e
-.git
-.claude
-.spec
-.env
-.env.*
-playwright-report
-test-results
-coverage
-__tests__
-test-utils
-app/tests
-docs
-dist
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/.next-e2e/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# logs locais
+/logs
+
+# jscpd
+/.reports
+
+# onp-spec: dump bruto do último verify — regenerado a cada execução.
+/.spec/verification/raw.json
+/.spec/verification/raw-jest.json
+/.spec/verification/raw-playwright.json
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/
+
+# Claude: worktrees de execução paralela e config local
+/.claude/worktrees/
+/.claude/settings.local.json
