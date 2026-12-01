@@ -15,8 +15,7 @@
 - Notas: `game-socket.ts` cria o WebSocketServer (deflate + salas), filtra caminho `/ws` e origem, e responde `/health`.
   `server.ts` (dev, com Next) e `game-server.ts` (só jogo) usam a mesma entrada — sem duplicar regra.
 
-## T-143 — Empacotar para o Fly, destravar o build da Vercel e documentar [em-andamento]
-
+## T-143 — Empacotar para o Fly, destravar o build da Vercel e documentar [concluida]
 - Refs: US-117, AC-351, AC-352
 - Arquivos: Dockerfile, .dockerignore, fly.toml, package.json, package-lock.json, .gitignore, .env.example, next.config.ts, tsconfig.build.json, docs/deploy.md, __tests__/services/game-server-package.test.ts
 - Notas: `build:game` empacota com esbuild (imagem de 240 MB, antes 1,4 GB com node_modules); `start:game` roda o pacote.

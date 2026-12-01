@@ -1,0 +1,42 @@
+{
+  "feature": "be36-servidor-jogo-separado",
+  "timestamp": "2026-12-01T01:32:04.984Z",
+  "gitRev": "62d3d96",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 629,
+  "results": {
+    "AC-347": {
+      "status": "pass",
+      "testName": "endereço do servidor do jogo @spec:AC-347 usa o servidor configurado e, sem configuração, o próprio endereço da página em /ws @spec:AC-347 usa o servidor configurado e, sem configuração, o próprio endereço da página em /ws",
+      "method": "jest-json"
+    },
+    "AC-348": {
+      "status": "pass",
+      "testName": "servidor do jogo sozinho @spec:AC-348 responde ok em /health e 404 no resto @spec:AC-348 responde ok em /health e 404 no resto",
+      "method": "jest-json"
+    },
+    "AC-349": {
+      "status": "pass",
+      "testName": "servidor do jogo sozinho @spec:AC-349 jogador conecta em /ws e cria uma sala; outro caminho é recusado @spec:AC-349 jogador conecta em /ws e cria uma sala; outro caminho é recusado",
+      "method": "jest-json"
+    },
+    "AC-350": {
+      "status": "pass",
+      "testName": "servidor do jogo sozinho @spec:AC-350 só páginas liberadas conectam; lista vazia libera todas @spec:AC-350 só páginas liberadas conectam; lista vazia libera todas",
+      "method": "jest-json"
+    },
+    "AC-351": {
+      "status": "pass",
+      "testName": "publicação do servidor do jogo @spec:AC-351 a imagem empacota e roda só o servidor do jogo, na porta do Fly com checagem em /health @spec:AC-351 a imagem empacota e roda só o servidor do jogo, na porta do Fly com checagem em /health",
+      "method": "jest-json"
+    },
+    "AC-352": {
+      "status": "pass",
+      "testName": "publicação do servidor do jogo @spec:AC-352 o build da Vercel checa os tipos só do código da aplicação, sem os testes @spec:AC-352 o build da Vercel checa os tipos só do código da aplicação, sem os testes",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
