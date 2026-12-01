@@ -17,7 +17,7 @@ type Props = {
   view: PlayerView;
   onMove: (from: ItemRef, to: ItemRef) => void;
   onQuick: (from: ItemRef) => void;
-  // Baú da base: passa um recurso (um, metade ou tudo) do jogador para o baú ou de volta.
+  // Armazém: passa um recurso (um, metade ou tudo) do jogador para o armazém ou de volta.
   onTransfer: (resource: ResourceId, amount: TransferAmount, direction: TransferDirection) => void;
   // Clique num atalho da barra: ele vai para a mão (o boneco do lado mostra na hora).
   onSelect: (slot: number) => void;
@@ -62,7 +62,7 @@ export function InventoryScreen({ view, onMove, onQuick, onTransfer, onSelect, o
   );
 }
 
-// A mochila e a barra de atalhos, e embaixo os recursos (com o baú da base, quando se está perto dele).
+// A mochila e a barra de atalhos, e embaixo os recursos (com o armazém, quando se está perto dele).
 function LeftColumn({ view, slotProps, onTransfer }: { view: PlayerView; slotProps: SlotProps; onTransfer: Props["onTransfer"] }) {
   return (
     <div className="flex w-full flex-col gap-3 md:w-[40rem]">

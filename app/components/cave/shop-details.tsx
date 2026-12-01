@@ -29,6 +29,12 @@ function PackInfo({ amount }: { amount: number }) {
   );
 }
 
+// O que o item mostra além da descrição: balas do pacote, nada para o armazém (só descrição) ou as características da arma.
+function ItemInfo({ item }: { item: ShopItem }) {
+  if (item.pack) return <PackInfo amount={item.pack.amount} />;
+  return item.build ? null : <StatList weapon={item.weapon} />;
+}
+
 type Props = { item: ShopItem | null; reason: string | null; onBuy: (item: ShopItemId) => void };
 
 // Telinha do lado da loja: características do item escolhido e o botão de comprar.
@@ -54,7 +60,7 @@ export function ShopDetails({ item, reason, onBuy }: Props) {
       </div>
       <div className="flex pixel-scroll min-h-0 flex-1 flex-col gap-3 overflow-y-auto pr-1">
         <p className="text-sm leading-snug text-violet-200">{weapon.description}</p>
-        {item.pack ? <PackInfo amount={item.pack.amount} /> : <StatList weapon={weapon} />}
+        <ItemInfo item={item} />
       </div>
       <p className="flex shrink-0 flex-wrap items-center gap-1 border-t-2 border-cave-stone-dark pt-2 text-sm">
         <ItemIcon frame="material" className="h-4 w-4" />
@@ -77,7 +83,7 @@ export function ShopDetails({ item, reason, onBuy }: Props) {
         }}
         className="h-12 shrink-0 border-4 border-amber-300 bg-amber-600 px-3 text-base font-extrabold uppercase tracking-wide text-white shadow-[inset_0_-4px_0_rgba(0,0,0,0.35)] hover:brightness-110 active:translate-y-0.5 disabled:cursor-not-allowed disabled:border-cave-stone-dark disabled:bg-cave-stone-dark disabled:text-violet-300 disabled:hover:brightness-100"
       >
-        {reason ?? "Comprar"}
+        {reason ?? (item.build ? "Comprar e colocar" : "Comprar")}
       </button>
     </aside>
   );

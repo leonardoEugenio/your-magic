@@ -10,7 +10,6 @@ type WeaponBarProps = {
   view: PlayerView;
   // Abre o inventário (a mochila ao lado da barra) e a loja (a vendinha ao lado dela).
   onOpenBackpack?: () => void;
-  onOpenShop?: () => void;
 };
 
 export const WEAPON_TYPE_LABEL: Record<WeaponType, string> = {
@@ -131,7 +130,7 @@ function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps
   );
 }
 
-export function WeaponBar({ view, onOpenBackpack = () => {}, onOpenShop = () => {} }: WeaponBarProps) {
+export function WeaponBar({ view, onOpenBackpack = () => {} }: WeaponBarProps) {
   const [openSlot, setOpenSlot] = useState<number | null>(null);
   const backpackFull = (view.backpack ?? []).every((slot) => slot !== null);
 
@@ -152,7 +151,6 @@ export function WeaponBar({ view, onOpenBackpack = () => {}, onOpenShop = () => 
       </ol>
       <span className="flex shrink-0 items-center gap-2 pl-2 sm:gap-3 sm:pl-3">
         <HudShortcut frame="mochila" label="Mochila" hotkey="TAB" onOpen={onOpenBackpack} data={{ "data-backpack-button": "" }} warn={backpackFull} />
-        <HudShortcut frame="loja" label="Loja" hotkey="B" onOpen={onOpenShop} />
       </span>
     </div>
   );

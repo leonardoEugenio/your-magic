@@ -28,7 +28,7 @@ export type TurretStats = {
   cost: { matter: number; industrial: number };
   startAmmo: number;
   maxAmmo: number;
-  // Recarga (tecla F, perto dela): até `amount` tiros por vez, tirados da munição média do baú do time.
+  // Recarga (tecla F, perto dela): até `amount` tiros por vez, tirados da munição média do armazém do time.
   reload: { amount: number };
 };
 
@@ -53,6 +53,6 @@ export type TurretState = {
 // O que a view leva de cada torreta: o ângulo do cano e, só para o próprio time, a munição.
 export type VisibleTurret = { angle: number; ammo?: number };
 
-// O convite de recarga da tela (tecla F): quantas balas entram agora (o que cabe e o que o baú tem)
-// e quanta munição média o baú guarda; sem nenhuma, F não recarrega (`affordable` falso).
+// O convite de recarga da tela (tecla F): quantas balas entram agora (o que cabe e o que o armazém tem)
+// e quanta munição média o armazém guarda; sem nenhuma, F não recarrega (`affordable` falso).
 export type TurretReloadView = { amount: number; stock: number; affordable: boolean };

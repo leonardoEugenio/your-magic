@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 import { ItemIcon } from "@/app/components/cave/item-icon";
-import { BUILDABLE_TYPES, STRUCTURES, type BuildableType } from "@/app/types/structure";
+import { MENU_BUILD_TYPES, STRUCTURES, type BuildableType } from "@/app/types/structure";
 
 const cells = (n: number) => `calc(var(--cell) * ${n})`;
 
@@ -39,21 +39,24 @@ export function BuildGhosts({ cells: placed, valid }: { cells: { x: number; y: n
   );
 }
 
-// `points` e `industrial` são os materiais do baú da base: são eles que pagam a construção.
-type BarProps = { item: BuildableType; points: number; industrial?: number; onPick: (item: BuildableType) => void };
+// O armazém do time (os materiais dele pagam a construção; sem ele não se constrói) e os materiais do jogador
+// (pagam o armazém ao colocá-lo).
+type BarProps = { item: BuildableType; warehouse?: { points: number; industrial: number }; points: number; onPick: (item: BuildableType) => void };
 
 // Ícone da peça no menu (be39: a torreta tem o dela; as outras, só o nome).
 const ICONS: Partial<Record<BuildableType, string>> = { torreta: "torreta" };
 
+const BAR_CLASS = "absolute inset-x-0 bottom-2 z-20 mx-auto flex w-fit flex-col items-center gap-1 rounded bg-black/70 px-3 py-2 text-xs text-violet-100";
+
 // Barra do modo construção, embaixo da caverna.
-export function BuildBar({ item, points, industrial = 0, onPick }: BarProps) {
+export function BuildBar({ item, warehouse, points, onPick }: BarProps) {
+  if (item === "armazem") return <PlacingBar points={points} />;
+  const stock = warehouse?.points ?? 0;
+  const industrial = warehouse?.industrial ?? 0;
   return (
-    <div
-      data-build-bar
-      className="absolute inset-x-0 bottom-2 z-20 mx-auto flex w-fit flex-col items-center gap-1 rounded bg-black/70 px-3 py-2 text-xs text-violet-100"
-    >
+    <div data-build-bar className={BAR_CLASS}>
       <div className="flex gap-2">
-        {BUILDABLE_TYPES.map((type, index) => {
+        {MENU_BUILD_TYPES.map((type, index) => {
           const { name, cost, industrialCost = 0 } = STRUCTURES[type];
           const icon = ICONS[type];
           return (
@@ -67,14 +70,32 @@ export function BuildBar({ item, points, industrial = 0, onPick }: BarProps) {
             >
               {icon && <ItemIcon frame={icon} className="size-5" />}
               {index + 1}. {name}
-              <span className={`flex items-center gap-0.5 ${points >= cost ? "text-cave-gold" : "text-red-400"}`}><ItemIcon frame="material" className="size-4" />{cost}</span>
+              <span className={`flex items-center gap-0.5 ${stock >= cost ? "text-cave-gold" : "text-red-400"}`}><ItemIcon frame="material" className="size-4" />{cost}</span>
               {industrialCost > 0 && <span className={`flex items-center gap-0.5 ${industrial >= industrialCost ? "text-cave-gold" : "text-red-400"}`}><ItemIcon frame="industrial" className="size-4" />{industrialCost}</span>}
             </button>
           );
         })}
       </div>
-      <p className="flex items-center gap-2 text-cyan-200">Baú da base: <ItemIcon frame="material" className="size-4" />{points} <ItemIcon frame="industrial" className="size-4" />{industrial}</p>
-      <p>Clique: construir · Botão direito: desmontar (devolve metade ao baú) · R: girar a torre (ela fica no lugar de um muro) · C ou Esc: sair</p>
+      {warehouse ? (
+        <p className="flex items-center gap-2 text-cyan-200">Armazém: <ItemIcon frame="material" className="size-4" />{stock} <ItemIcon frame="industrial" className="size-4" />{industrial}</p>
+      ) : (
+        <p className="text-red-300">Sem armazém não dá para construir: compre um na loja da sua casa (F perto dela)</p>
+      )}
+      <p>Clique: construir · Botão direito: desmontar (devolve metade ao armazém) · R: girar a torre (ela fica no lugar de um muro) · C ou Esc: sair</p>
+    </div>
+  );
+}
+
+// Colocando o armazém comprado na loja: o preço sai dos materiais do jogador ao colocar.
+function PlacingBar({ points }: { points: number }) {
+  const { cost } = STRUCTURES.armazem;
+  return (
+    <div data-build-bar="armazem" className={BAR_CLASS}>
+      <p className="flex items-center gap-2 text-sm font-bold text-cave-gold">
+        Coloque o armazém <ItemIcon frame="material" className="size-4" />
+        <span className={points >= cost ? "" : "text-red-400"}>{cost}</span>
+      </p>
+      <p>Clique numa célula livre da base (menos na frente da porta, nem na bandeira) · Esc: cancelar</p>
     </div>
   );
 }

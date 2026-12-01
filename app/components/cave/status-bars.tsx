@@ -143,7 +143,7 @@ export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait, r
           className="pointer-events-none inset-x-0 mb-1 text-center text-sm font-semibold text-red-400 [text-shadow:1px_1px_0_#000]"
           style={{ position: "absolute", bottom: "100%" }}
         >
-          {reserve?.amount === 0 ? "Sem munição: compre na loja (B) ou pegue no baú" : "Sem munição: aperte R"}
+          {reserve?.amount === 0 ? "Sem munição: compre na loja da casa (F) ou pegue no armazém" : "Sem munição: aperte R"}
         </p>
       )}
       <div className="flex w-full gap-3">

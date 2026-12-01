@@ -23,6 +23,9 @@ import { heldScopeOf } from "@/app/lib/scope-view";
 import { VIEW_WIDTH } from "@/app/types/cave";
 import { useMapToggle } from "@/app/hooks/use-map-toggle";
 import { useInventory } from "@/app/hooks/use-inventory";
+import { useBuildMode } from "@/app/hooks/use-build-mode";
+import { useShop } from "@/app/hooks/use-shop";
+import type { ShopItemId } from "@/app/types/shop";
 import { BaseStock } from "@/app/components/cave/base-stock";
 import { StatusBars } from "@/app/components/cave/status-bars";
 import { WeaponForge } from "@/app/components/cave/weapon-forge";
@@ -76,19 +79,31 @@ export default function Home() {
   } = useRoom();
   const { shadow, toggleShadow } = useShadowSetting();
   const [teamsOpen, setTeamsOpen] = useState(false);
-  const [shopOpen, setShopOpen] = useState(false);
+  // A loja só abre com F perto dela, na casa (use-shop.ts); o modo construção vive aqui porque comprar o armazém o liga.
+  const shop = useShop(view);
+  const shopOpen = shop.open;
+  const building = useBuildMode(true);
   const [cheatsOpen, setCheatsOpen] = useState(false);
   // Com a lista de times ou a loja aberta, as teclas do jogo ficam paradas.
   // Inventário (Tab): com ele aberto, as teclas do jogo também ficam paradas.
   const inventory = useInventory(view === null || view.death !== undefined || teamsOpen || shopOpen);
   // Mapa inteiro (M): aberto, as teclas do jogo também param.
   const worldMap = useMapToggle(view === null || teamsOpen || shopOpen || inventory.open);
-  // Tecla F: perto da torreta recarrega (servidor); senão, perto do baú sem C4 plantado, abre o baú
-  // (o inventário mostra o baú quando se está perto); senão detona os C4 (servidor).
+  // Tecla F: perto da torreta recarrega (servidor); senão, perto da loja (a mais próxima) abre a loja; senão,
+  // perto do armazém sem C4 plantado, abre o armazém (o inventário o mostra quando se está perto); senão
+  // detona os C4 (servidor).
   const interact = () => {
-    const openChest = view?.chest?.near && !view.turretReload && !view.plantedCharges;
-    if (openChest) inventory.setOpen(true);
-    else detonate();
+    if (!view || view.turretReload) return detonate();
+    if (view.shopNear) return shop.show();
+    if (view.warehouse?.near && !view.plantedCharges) return inventory.setOpen(true);
+    detonate();
+  };
+  // Comprar o armazém só libera colocá-lo: a loja fecha e o modo construção liga com ele na mão.
+  const buyShopItem = (item: ShopItemId) => {
+    buyItem(item);
+    if (item !== "armazem") return;
+    shop.hide();
+    building.placeWarehouse();
   };
   useMoveKeys(view !== null && !view.death && !teamsOpen && !shopOpen && !inventory.open && !worldMap.open, {
     onMove: move,
@@ -96,7 +111,6 @@ export default function Home() {
     onSelectSlot: selectSlot,
     onCycleSlot: cycleSlot,
     onReload: reload,
-    onOpenShop: () => setShopOpen(true),
     onDetonate: interact,
     onDrop: () => send({ type: "drop" }),
   });
@@ -117,7 +131,7 @@ export default function Home() {
       data-shaking={revealed ? "true" : undefined}
       className={`fixed inset-0 flex h-dvh w-screen select-none flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
     >
-      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} onOpenShop={() => setShopOpen(true)} onOpenCheats={() => setCheatsOpen((open) => !open)} />
+      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} onOpenCheats={() => setCheatsOpen((open) => !open)} />
       <div data-game-area className="relative min-h-0 flex-1">
         {/* Erro do jogo por cima da escuridão do topo: não empurra nada. */}
         {error && !teamsOpen && (
@@ -126,7 +140,7 @@ export default function Home() {
           </p>
         )}
         {/* Partida nova (mapa novo) ou troca de time: a caverna monta de novo, sem a memória antiga. */}
-        <CaveView key={`${view.round ?? 0}-${view.team}`} view={view} username={view.self.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} onSend={send} aiming={{ scoping, onScope: scope, onDraw: draw }} />
+        <CaveView key={`${view.round ?? 0}-${view.team}`} view={view} username={view.self.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} onSend={send} modes={{ aiming: { scoping, onScope: scope, onDraw: draw }, building }} />
         <ViewportMask />
         <FlagStatus view={view} />
         <BaseStock view={view} />
@@ -152,7 +166,7 @@ export default function Home() {
         }}
       >
         <StatusBars health={view.self.health} maxHealth={view.self.maxHealth} slot={view.slotDetails[view.selectedSlot]} weaponWait={view.weaponWait} reserve={reserveOf(view)} stock={view.ammoStock} />
-        <WeaponBar view={view} onOpenBackpack={() => inventory.setOpen(true)} onOpenShop={() => setShopOpen(true)} />
+        <WeaponBar view={view} onOpenBackpack={() => inventory.setOpen(true)} />
         {FORGE_ENABLED && (
           <WeaponForge
             forging={forging}
@@ -175,7 +189,7 @@ export default function Home() {
       )}
 
       {shopOpen && (
-        <WeaponShop points={view.points} industrial={view.industrial ?? 0} slotsFull={[...view.slots, ...(view.backpack ?? [])].every((slot) => slot !== null)} nextSlot={view.slots.findIndex((slot) => slot === null)} onBuy={buyItem} onClose={() => setShopOpen(false)} />
+        <WeaponShop points={view.points} industrial={view.industrial ?? 0} slotsFull={[...view.slots, ...(view.backpack ?? [])].every((slot) => slot !== null)} nextSlot={view.slots.findIndex((slot) => slot === null)} warehouseBuilt={view.warehouse !== undefined} onBuy={buyShopItem} onClose={shop.hide} />
       )}
 
       {teamsOpen && (

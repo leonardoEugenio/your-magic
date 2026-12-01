@@ -3,7 +3,7 @@ import {
   AMMO_ERROR_MESSAGES,
   BUILD_ERROR_CODE,
   BUILD_ERROR_MESSAGES,
-  CHEST_ERROR_MESSAGES,
+  WAREHOUSE_ERROR_MESSAGES,
   FORGE_ERROR_MESSAGES,
   SHOP_ERROR_MESSAGES,
   type ClientMessage,
@@ -83,6 +83,12 @@ export function handleGameMessage(game: Game, socket: WebSocket, playerId: strin
     if (result === "no-slot") {
       send(socket, { type: "error", code: "SEM_ESPACO", message: SHOP_ERROR_MESSAGES.SEM_ESPACO });
     }
+    if (result === "far") {
+      send(socket, { type: "error", code: "LOJA_LONGE", message: SHOP_ERROR_MESSAGES.LOJA_LONGE });
+    }
+    if (result === "has-warehouse") {
+      send(socket, { type: "error", code: "JA_TEM_ARMAZEM", message: SHOP_ERROR_MESSAGES.JA_TEM_ARMAZEM });
+    }
     return;
   }
   if (message.type === "cheat") {
@@ -108,15 +114,15 @@ export function handleGameMessage(game: Game, socket: WebSocket, playerId: strin
   if (message.type === "transfer") {
     const result = cave.transfer(playerId, message.resource, message.amount, message.direction);
     if (result === "moved") views.now();
-    if (result === "far") send(socket, { type: "error", code: "BAU_LONGE", message: CHEST_ERROR_MESSAGES.BAU_LONGE });
-    if (result === "nothing") send(socket, { type: "error", code: "BAU_SEM_RECURSO", message: CHEST_ERROR_MESSAGES.BAU_SEM_RECURSO });
+    if (result === "far") send(socket, { type: "error", code: "ARMAZEM_LONGE", message: WAREHOUSE_ERROR_MESSAGES.ARMAZEM_LONGE });
+    if (result === "nothing") send(socket, { type: "error", code: "ARMAZEM_SEM_RECURSO", message: WAREHOUSE_ERROR_MESSAGES.ARMAZEM_SEM_RECURSO });
     return;
   }
   if (message.type === "detonate") {
     // be39: perto da própria torreta, F recarrega ela em vez de detonar o C4.
     const turret = cave.reloadTurret(playerId);
     if (turret === "reloaded") views.now();
-    if (turret === "no-ammo") send(socket, { type: "error", code: "SEM_MUNICAO_NO_BAU", message: AMMO_ERROR_MESSAGES.SEM_MUNICAO_NO_BAU });
+    if (turret === "no-ammo") send(socket, { type: "error", code: "SEM_MUNICAO_NO_ARMAZEM", message: AMMO_ERROR_MESSAGES.SEM_MUNICAO_NO_ARMAZEM });
     if (turret === "far" && cave.detonate(playerId)) views.now();
     return;
   }

@@ -2,6 +2,7 @@ import { BOW_DRAW } from "@/app/game/draw";
 import { STARTING_PUNCH } from "@/app/types/cave";
 import type { AmmoKind } from "@/app/types/resources";
 import type { ShopCategory, ShopItem, ShopItemId } from "@/app/types/shop";
+import { STRUCTURES } from "@/app/types/structure";
 import type { Weapon } from "@/app/types/weapon";
 
 // Catálogo da loja (be14): o servidor decide preço e atributos; o cliente só manda o id.
@@ -149,8 +150,15 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     scope: { cells: 7, laser: "longo", zoomMs: 600 },
   }),
   ammoPack("leve", "Munição leve", 4, 12, "12 balas leves, para a pistola. Recarregar (R) gasta uma por tiro que falta."),
-  ammoPack("media", "Munição média", 5, 10, "10 balas médias, para as armas de munição média (a shotgun, a torreta do baú e as que vierem). Recarregar (R) gasta uma por tiro que falta."),
+  ammoPack("media", "Munição média", 5, 10, "10 balas médias, para as armas de munição média (a shotgun, a torreta do armazém e as que vierem). Recarregar (R) gasta uma por tiro que falta."),
   ammoPack("pesada", "Munição pesada", 8, 8, "8 balas pesadas, para a sniper. Recarregar (R) gasta uma por tiro que falta."),
+  // Armazém: não ocupa espaço; ao "comprar", a loja fecha e o jogador o coloca na área da base.
+  {
+    id: "armazem",
+    category: "mundo",
+    build: "armazem",
+    weapon: { ...STARTING_PUNCH, name: "Armazém", price: STRUCTURES.armazem.cost, description: "Guarda os materiais e as munições da base, e a construção gasta os dele. Um por time: coloque-o em qualquer lugar da base (menos na frente da porta). Se um inimigo o quebrar, o time perde tudo o que havia nele; se você o desmontar, perde metade." },
+  },
   item("bateria", "mundo", {
     name: "Bateria",
     description: "Encaixada na mineradora, liga ela por 5 minutos (1 minério industrial a cada 5 s). Não dá para tirar de volta.",

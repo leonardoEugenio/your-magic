@@ -211,20 +211,44 @@ function telhado(time) {
 }
 
 
-// baú da base (um por time, dentro da casa): caixa de madeira com tampa curva, cintas douradas, fechadura e a faixa do time.
-// Visto em 3/4 sobre o chão (o resto do tile fica transparente).
-function bauDaBase(time) {
+// armazém (um por time, o jogador o coloca no mapa): uma pilha de caixotes e um barril de metal, com a
+// faixa do time na caixa grande. Visto em 3/4 sobre o chão (o resto do tile fica transparente).
+function armazemDoTime(time) {
   return sprite(S, S, (t) => {
-    t.r(2, 7, 12, 8, base('madeira'));                      // caixa
-    t.e(8, 6.5, 6, 3.5, base('madeira')); t.r(2, 6, 12, 2, base('madeira'));   // tampa curva
-    t.r(2, 9, 12, 2, base(time));                           // faixa do time na frente
-    t.r(4, 3, 2, 12, base('ouro')); t.r(10, 3, 2, 12, base('ouro'));   // cintas
-    t.r(7, 8, 2, 4, base('ouro'));                          // fechadura
+    t.r(1, 7, 9, 8, base('madeira'));                       // caixote grande
+    t.r(2, 2, 6, 5, base('madeira'));                       // caixote pequeno em cima
+    t.e(12, 10.5, 3, 4.5, base('metal'));                   // barril
+    t.r(1, 10, 9, 2, base(time));                           // faixa do time no caixote grande
   }, { tintaContorno: '#1c1326', depois: (t) => {
-    t.r(2, 7, 12, 1, tom('madeira', 0)); t.r(2, 14, 12, 1, tom('madeira', 3));
-    t.r(2, 9, 12, 1, tom(time, 0)); t.r(2, 10, 12, 1, tom(time, 2));
-    t.p(8, 10, TINTA); t.p(7, 8, tom('ouro', 0));
-    sombraChao(t, 8, 15.2, 6, 1);
+    t.r(1, 7, 9, 1, tom('madeira', 0)); t.r(2, 2, 6, 1, tom('madeira', 0));            // topo claro dos caixotes
+    t.r(1, 14, 9, 1, tom('madeira', 3)); t.r(2, 6, 6, 1, tom('madeira', 2));          // base e junta escuras
+    t.linha(2, 8, 9, 13, tom('madeira', 2)); t.linha(9, 8, 2, 13, tom('madeira', 2)); // travessas em X no caixote grande
+    t.r(1, 10, 9, 1, tom(time, 0)); t.r(1, 11, 9, 1, tom(time, 2));                    // luz e sombra da faixa
+    t.r(4, 3, 1, 3, tom('madeira', 2));                                                  // tábua do caixote pequeno
+    t.r(10, 7, 4, 1, tom('metal', 0)); t.r(10, 9, 4, 1, tom('metal', 2)); t.r(10, 12, 4, 1, tom('metal', 2));   // aros do barril
+    t.p(10, 8, '#ffffff');
+    sombraChao(t, 8, 15.2, 7, 1);
+  } });
+}
+
+// loja da casa (uma por time, já nasce pronta no cômodo): um balcão de madeira com toldo listrado nas cores do
+// time, uma moeda de ouro e uma poção em cima. Visto em 3/4 (o resto do tile fica transparente).
+function lojaDaCasa(time) {
+  return sprite(S, S, (t) => {
+    t.r(1, 1, 14, 5, base('tecidoBranco'));                 // toldo
+    for (let x = 1; x < 15; x += 4) t.r(x, 1, 2, 5, base(time));   // listras do time
+    t.r(2, 6, 2, 8, base('madeira')); t.r(12, 6, 2, 8, base('madeira'));   // postes
+    t.r(1, 9, 14, 6, base('madeira'));                      // balcão
+    t.r(1, 12, 14, 2, base('couro'));                       // faixa da frente
+  }, { tintaContorno: '#1c1326', depois: (t) => {
+    t.r(1, 1, 14, 1, tom('tecidoBranco', 0)); t.r(1, 5, 14, 1, tom('tecidoBranco', 2));   // luz e beiral do toldo
+    for (let x = 1; x < 15; x += 4) { t.r(x, 1, 2, 1, tom(time, 0)); t.r(x, 5, 2, 1, tom(time, 2)); }
+    for (let x = 3; x < 15; x += 4) t.p(x, 6, tom(time, 3));        // dentes do beiral
+    t.r(1, 9, 14, 1, tom('madeira', 0)); t.r(1, 14, 14, 1, tom('madeira', 3));
+    t.r(1, 12, 14, 1, tom('couro', 0)); t.p(7, 13, base('ouro')); t.p(8, 13, base('ouro'));
+    t.e(5, 8, 1.6, 1.2, base('ouro')); t.p(4, 7, tom('ouro', 0));   // moeda em cima do balcão
+    t.r(10, 7, 3, 2, base('vermelho')); t.p(10, 7, tom('vermelho', 0)); t.p(12, 8, tom('vermelho', 2)); t.p(11, 6, base('tecidoBranco'));   // poção
+    sombraChao(t, 8, 15.2, 7, 1);
   } });
 }
 
@@ -247,7 +271,7 @@ export default function () {
     const quadros = {
       muro: muro(time, false), 'muro-rachado': muro(time, true), portao: portao(time, false), 'portao-rachado': portao(time, true),
       'parede-casa': paredeCasa(time, false), 'parede-casa-rachada': paredeCasa(time, true), porta: porta(time, false), 'porta-rachada': porta(time, true),
-      escada: escada(), bau: bauDaBase(time), tapete: tapete(time, time === 'vermelho' ? 'esquerda' : 'direita'), telhado: telhado(time),
+      escada: escada(), armazem: armazemDoTime(time), loja: lojaDaCasa(time), tapete: tapete(time, time === 'vermelho' ? 'esquerda' : 'direita'), telhado: telhado(time),
     };
     // a bandeira é mais alta: entra numa tela 16x24 junto com as outras pra a folha ficar arrumada
     const ancoras = {};

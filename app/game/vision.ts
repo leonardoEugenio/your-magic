@@ -29,7 +29,8 @@ import { fullMapRows, revealedWindow } from "@/app/game/reveal";
 import { weaponWait } from "@/app/game/weapon-wait";
 import { projectileWidthOf } from "@/app/game/projectile";
 import { turretReloadView } from "@/app/game/turret";
-import { chestView } from "@/app/game/chest";
+import { warehouseView } from "@/app/game/warehouse";
+import { shopIsNearest } from "@/app/game/shop-counter";
 import { groundItemsView } from "@/app/game/ground-items";
 
 const HIDDEN = " ";
@@ -127,10 +128,15 @@ function withTurretReload(cave: Cave, me: CavePlayer) {
   return turretReload ? { turretReload } : {};
 }
 
-// O baú do time entra na view só para quem está na área da base (a chave some fora dela).
-function withChest(cave: Cave, me: CavePlayer) {
-  const chest = chestView(cave, me);
-  return chest ? { chest } : {};
+// O armazém do time entra na view só para quem está na área da base (a chave some fora dela).
+function withWarehouse(cave: Cave, me: CavePlayer) {
+  const warehouse = warehouseView(cave, me);
+  return warehouse ? { warehouse } : {};
+}
+
+// Perto da loja da própria casa (e ela é o mais perto): a tela abre a loja com F e deixa comprar.
+function withShopNear(cave: Cave, me: CavePlayer) {
+  return shopIsNearest(cave, me) ? { shopNear: true } : {};
 }
 
 export function buildView(cave: Cave, playerId: string, now = Date.now()): PlayerView {
@@ -245,7 +251,8 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     points: me.points,
     industrial: me.industrial,
     ammoStock: { ...me.ammoStock },
-    ...withChest(cave, me),
+    ...withWarehouse(cave, me),
+    ...withShopNear(cave, me),
     plantedCharges: cave.charges.filter((charge) => charge.ownerId === playerId).length,
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),

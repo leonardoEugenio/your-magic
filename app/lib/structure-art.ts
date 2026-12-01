@@ -121,20 +121,28 @@ const turret: Painter = (team) => [
   rect(10, 8, 5, 2, "#c9cfdb"),
 ];
 
-// Baú da base (reserva até a arte carregar): caixa de madeira com cintas douradas e a faixa do time.
-const chest: Painter = (team) => [
-  rect(1, 3, 14, 12, INK),
-  rect(2, 4, 12, 10, "#a46c3a"),
-  rect(2, 4, 12, 3, "#d89e5e"),
-  rect(2, 7, 12, 1, INK),
-  rect(2, 8, 12, 2, TEAM_COLOR[team]),
-  rect(3, 4, 2, 10, "#f2c24a"),
-  rect(11, 4, 2, 10, "#f2c24a"),
-  rect(7, 7, 2, 3, "#f2c24a"),
+// Armazém (reserva até a arte carregar): caixote de madeira com a faixa do time e um barril de metal ao lado.
+const warehouse: Painter = (team) => [
+  rect(1, 6, 10, 9, INK),
+  rect(2, 7, 8, 7, "#a46c3a"),
+  rect(2, 7, 8, 2, "#d89e5e"),
+  rect(2, 10, 8, 2, TEAM_COLOR[team]),
+  rect(11, 6, 4, 9, INK),
+  rect(12, 7, 2, 7, "#b8c4d8"),
+];
+
+// Loja da casa (reserva até a arte carregar): balcão de madeira com o toldo na cor do time.
+const shop: Painter = (team) => [
+  rect(1, 1, 14, 14, INK),
+  rect(2, 2, 12, 4, TEAM_COLOR[team]),
+  rect(2, 8, 12, 6, "#a46c3a"),
+  rect(2, 8, 12, 1, "#d89e5e"),
+  rect(7, 6, 2, 2, "#f2c24a"),
 ];
 
 const ART: Record<string, Painter> = {
-  "structure/bau": chest,
+  "structure/armazem": warehouse,
+  "structure/loja": shop,
   "structure/muro": wall,
   "structure/portao": gate,
   "structure/parede_casa": houseWall,

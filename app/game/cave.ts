@@ -14,7 +14,7 @@ import { cheatOn } from "@/app/game/cheats";
 import { AIM_SPEED, aimingScope, setAiming } from "@/app/game/scope";
 import { startSpin } from "@/app/game/spin";
 import { BACKPACK_SIZE } from "@/app/game/inventory";
-import { newChests } from "@/app/game/chest";
+import { noWarehouses } from "@/app/game/warehouse";
 import { emptyAmmo } from "@/app/types/resources";
 import { releaseDraw } from "@/app/game/draw";
 import { placeBattery } from "@/app/game/miner";
@@ -37,7 +37,7 @@ export type AttackResult = "battery" | "battery-failed" | "broke" | "cracked" | 
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 export function createCave(map: CaveMap): Cave {
-  const cave: Cave = { map, flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), chests: newChests(), groundItems: [], houses: [], notices: [] };
+  const cave: Cave = { map, flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), warehouses: noWarehouses(), groundItems: [], houses: [], notices: [] };
   buildHouses(cave);
   // A mineradora nasce desligada: só produz com a bateria encaixada.
   if (map.miner) cave.miner = { position: { ...map.miner }, battery: null, stored: 0, nextAt: 0, lastTick: 0, inside: new Map() };

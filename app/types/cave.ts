@@ -2,7 +2,7 @@ import type { SoundEvent } from "@/app/types/sound";
 import { punchValues } from "@/app/lib/weapon-schema";
 import type { CheatId } from "@/app/types/cheats";
 import type { NoticeCode } from "@/app/types/notice";
-import type { Chest, ChestView, AmmoKind, VisibleGroundItem } from "@/app/types/resources";
+import type { Warehouse, WarehouseView, AmmoKind, VisibleGroundItem } from "@/app/types/resources";
 import type { Team } from "@/app/types/room";
 import type { Structure, VisibleStructure } from "@/app/types/structure";
 import type { TurretReloadView } from "@/app/types/turret";
@@ -115,6 +115,8 @@ export type CavePlayer = {
   points: number;
   // Saldo de material industrial (be19): fica ao morrer e ao trocar de time.
   industrial: number;
+  // Comprou o armazém na loja e ainda não o colocou no mapa: só com isso o servidor aceita colocá-lo.
+  warehousePermit?: boolean;
   // Munição que o jogador leva (leve, média e pesada): a recarga (R) gasta dela.
   ammoStock: Record<AmmoKind, number>;
   facing: Direction;
@@ -260,8 +262,9 @@ export type Cave = {
   explosions: Explosion[];
   // Construções, por índice da célula (app/game/structures.ts).
   structures: Map<number, Structure>;
-  // Baú de cada time, dentro da casa dele (app/game/chest.ts): os materiais e as munições da base.
-  chests: Record<Team, Chest>;
+  // Armazém de cada time (app/game/warehouse.ts): os materiais e as munições da base. Nulo até o time
+  // comprar e colocar um, e de novo se ele for quebrado ou desmontado.
+  warehouses: Record<Team, Warehouse | null>;
   // Itens largados no chão com a tecla G (app/game/ground-items.ts).
   groundItems: GroundItem[];
   // Casa inicial de cada time, em volta da bandeira (app/game/house.ts).
@@ -280,7 +283,8 @@ export type GroundItem = { id: number; slot: WeaponSlot; at: Position; dropperId
 
 // Casa (fase B): quadrado de `size` células com canto em (x, y), paredes na
 // borda, porta e escada para o andar de cima (o telhado).
-export type House = { team: Team; x: number; y: number; size: number; door: Position; stairs: Position };
+// `shop`: a célula da loja da casa (F perto dela abre a loja).
+export type House = { team: Team; x: number; y: number; size: number; door: Position; stairs: Position; shop: Position };
 
 // Projétil que o jogador enxerga, em coordenadas da view.
 // `weapon`: nome da arma que disparou (a tela desenha a bala da Pistola diferente da flecha).
@@ -404,11 +408,13 @@ export type PlayerView = {
   industrial?: number;
   // Munição que o jogador leva.
   ammoStock?: Record<AmmoKind, number>;
-  // Baú do próprio time: o estoque da base e se o jogador está perto para abrir (tecla F). Só vem
-  // com o jogador dentro da área de construção da base.
-  chest?: ChestView;
-  // Quantos C4 do próprio jogador estão plantados (F detona; sem nenhum, F perto do baú abre o baú).
+  // Armazém do próprio time: o estoque da base e se o jogador está perto para abrir (Tab ou F). Só vem
+  // com o jogador dentro da área de construção da base e com o time tendo um armazém.
+  warehouse?: WarehouseView;
+  // Quantos C4 do próprio jogador estão plantados (F detona; sem nenhum, F perto do armazém abre o armazém).
   plantedCharges?: number;
+  // Perto da loja da própria casa (e ela é o que está mais perto: F abre a loja). Só então a loja compra.
+  shopNear?: boolean;
   // Itens no chão em células visíveis (coordenadas da view).
   groundItems?: VisibleGroundItem[];
   team: Team;

@@ -57,7 +57,7 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("buyItem"), item: z.enum(SHOP_ITEM_IDS) }),
   // Tecla G: solta a bandeira que está carregando (pique bandeira) ou, sem ela, o item da mão.
   z.object({ type: z.literal("drop") }),
-  // Baú da base (perto dele): passa um recurso (um, metade ou tudo) do jogador para o baú ou de volta.
+  // Armazém (perto dele): passa um recurso (um, metade ou tudo) do jogador para o armazém ou de volta.
   z.object({ type: z.literal("transfer"), resource: z.enum(RESOURCE_IDS), amount: z.enum(TRANSFER_AMOUNTS), direction: z.enum(TRANSFER_DIRECTIONS) }),
   // Tecla F: detona todos os C4 do jogador.
   z.object({ type: z.literal("detonate") }),
@@ -84,45 +84,51 @@ export const FORGE_ERROR_MESSAGES: Record<ForgeErrorCode, string> = {
 };
 
 // Recarga (tecla R) sem o que ela gasta: munição (pistola, shotgun e sniper) ou materiais (arco e C4).
-// be39: SEM_MUNICAO_NO_BAU é a recarga da torreta (tecla F), que tira a munição média do baú do time.
-export type AmmoErrorCode = "SEM_MATERIA" | "SEM_INDUSTRIAL" | "SEM_MUNICAO" | "SEM_MUNICAO_NO_BAU";
+// be39: SEM_MUNICAO_NO_ARMAZEM é a recarga da torreta (tecla F), que tira a munição média do armazém do time.
+export type AmmoErrorCode = "SEM_MATERIA" | "SEM_INDUSTRIAL" | "SEM_MUNICAO" | "SEM_MUNICAO_NO_ARMAZEM";
 
 export const AMMO_ERROR_MESSAGES: Record<AmmoErrorCode, string> = {
   SEM_MATERIA: "Sem materiais para a recarga",
   SEM_INDUSTRIAL: "Sem material industrial para a recarga",
   SEM_MUNICAO: "Sem munição para recarregar",
-  SEM_MUNICAO_NO_BAU: "Sem munição média no baú",
+  SEM_MUNICAO_NO_ARMAZEM: "Sem munição média no armazém",
 };
 
-// Baú da base: longe demais para mexer nele, ou nada do recurso para passar.
-export type ChestErrorCode = "BAU_LONGE" | "BAU_SEM_RECURSO";
+// Armazém: longe demais para mexer nele, ou nada do recurso para passar.
+export type WarehouseErrorCode = "ARMAZEM_LONGE" | "ARMAZEM_SEM_RECURSO";
 
-export const CHEST_ERROR_MESSAGES: Record<ChestErrorCode, string> = {
-  BAU_LONGE: "Chegue perto do baú da base",
-  BAU_SEM_RECURSO: "Não há nada disso para passar",
+export const WAREHOUSE_ERROR_MESSAGES: Record<WarehouseErrorCode, string> = {
+  ARMAZEM_LONGE: "Chegue perto do armazém",
+  ARMAZEM_SEM_RECURSO: "Não há nada disso para passar",
 };
 
 // Compra na loja recusada: saldo menor que o preço ou barra cheia.
-export type ShopErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "SEM_ESPACO";
+export type ShopErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "SEM_ESPACO" | "LOJA_LONGE" | "JA_TEM_ARMAZEM";
 
 export const SHOP_ERROR_MESSAGES: Record<ShopErrorCode, string> = {
   MATERIA_INSUFICIENTE: "Materiais insuficientes para comprar",
   INDUSTRIAL_INSUFICIENTE: "Material industrial insuficiente para comprar",
   SEM_ESPACO: FORGE_ERROR_MESSAGES.SEM_ESPACO,
+  LOJA_LONGE: "Só dá para comprar na loja da sua casa (aperte F perto dela)",
+  JA_TEM_ARMAZEM: "Seu time já tem um armazém",
 };
 
 // Construção recusada (a peça não é colocada nem cobrada).
-export type BuildErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "FORA_DA_BASE" | "LONGE_DEMAIS" | "CELULA_OCUPADA" | "NO_TELHADO" | "DENTRO_DA_CASA" | "TORRE_ATRAS_DO_MURO";
+export type BuildErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "FORA_DA_BASE" | "LONGE_DEMAIS" | "CELULA_OCUPADA" | "NO_TELHADO" | "DENTRO_DA_CASA" | "TORRE_ATRAS_DO_MURO" | "SEM_ARMAZEM" | "JA_TEM_ARMAZEM" | "PORTA_BLOQUEADA" | "COMPRE_ARMAZEM";
 
 export const BUILD_ERROR_MESSAGES: Record<BuildErrorCode, string> = {
-  MATERIA_INSUFICIENTE: "Faltam materiais no baú da base para construir",
-  INDUSTRIAL_INSUFICIENTE: "Falta material industrial no baú da base para construir",
+  MATERIA_INSUFICIENTE: "Faltam materiais no armazém para construir",
+  INDUSTRIAL_INSUFICIENTE: "Falta material industrial no armazém para construir",
   FORA_DA_BASE: "Só dá para construir na área da sua base",
   LONGE_DEMAIS: "Chegue mais perto para construir",
   CELULA_OCUPADA: "Não dá para construir aí",
   NO_TELHADO: "Do telhado não dá para construir",
   DENTRO_DA_CASA: "Não dá para construir dentro da casa",
   TORRE_ATRAS_DO_MURO: "A torre de vigia fica no lugar de um muro, não atrás dele",
+  SEM_ARMAZEM: "Sem armazém não dá para construir: compre um na loja da sua casa",
+  JA_TEM_ARMAZEM: "Seu time já tem um armazém",
+  PORTA_BLOQUEADA: "O armazém não pode tapar a porta nem a bandeira",
+  COMPRE_ARMAZEM: "Compre o armazém na loja da sua casa (F perto dela)",
 };
 
 // Resultado da construção que vira aviso na tela.
@@ -135,9 +141,13 @@ export const BUILD_ERROR_CODE: Partial<Record<BuildResult, BuildErrorCode>> = {
   "on-roof": "NO_TELHADO",
   "in-house": "DENTRO_DA_CASA",
   "behind-wall": "TORRE_ATRAS_DO_MURO",
+  "no-warehouse": "SEM_ARMAZEM",
+  "has-warehouse": "JA_TEM_ARMAZEM",
+  "door-blocked": "PORTA_BLOQUEADA",
+  "no-permit": "COMPRE_ARMAZEM",
 };
 
-export type ServerErrorCode = RoomError | LobbyError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | BuildErrorCode | ChestErrorCode | "MENSAGEM_INVALIDA";
+export type ServerErrorCode = RoomError | LobbyError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | BuildErrorCode | WarehouseErrorCode | "MENSAGEM_INVALIDA";
 
 export type ServerMessage =
   | { type: "rooms"; rooms: RoomSummary[] }

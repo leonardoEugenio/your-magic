@@ -1,5 +1,5 @@
 // =====================================================================
-//  ITENS: espada, machado, picareta, pistola, shotgun, sniper, binóculo, bomba, arco, baú, coração (vida), poção de vida.
+//  ITENS: espada, machado, picareta, pistola, shotgun, sniper, binóculo, bomba, arco, armazém, coração (vida), poção de vida.
 //  16 x 16, âncora no centro. Poção de outra cor: pocao('<rampa>'). Contorno escuro, luz de cima/esquerda.
 //  Armas na diagonal (cabo embaixo/esquerda), do jeito que aparecem na barra e no chão.
 // =====================================================================
@@ -18,13 +18,17 @@ function pocao(rampa) {
   }, { depois: (t) => brilho(t, [[5, 8], [5, 9], [7, 4]]) });
 }
 
-const bau = () => sprite(S, S, (t) => {
-  t.r(2, 7, 12, 7, base('madeira'));                  // caixa
-  t.e(8, 6.5, 6, 3.5, base('madeira')); t.r(2, 6, 12, 2, base('madeira'));   // tampa curva
-  t.r(2, 8, 12, 1, tom('madeira', 3));                // fresta da tampa
-  t.r(4, 3, 1, 11, base('ouro')); t.r(11, 3, 1, 11, base('ouro'));
-  t.r(7, 8, 2, 3, base('metal')); t.p(7, 9, TINTA);   // fechadura
-});
+// armazém (ícone da loja e do quadro do armazém): caixote com um barril ao lado, sem a cor do time.
+const armazem = () => sprite(S, S, (t) => {
+  t.r(1, 7, 9, 8, base('madeira'));                   // caixote grande
+  t.r(2, 2, 6, 5, base('madeira'));                   // caixote pequeno em cima
+  t.e(12, 10.5, 3, 4.5, base('metal'));               // barril
+}, { depois: (t) => {
+  t.r(1, 7, 9, 1, tom('madeira', 0)); t.r(2, 2, 6, 1, tom('madeira', 0)); t.r(1, 14, 9, 1, tom('madeira', 3)); t.r(2, 6, 6, 1, tom('madeira', 2));
+  t.linha(2, 8, 9, 13, tom('madeira', 2)); t.linha(9, 8, 2, 13, tom('madeira', 2));
+  t.r(1, 10, 9, 2, base('ouro')); t.r(1, 10, 9, 1, tom('ouro', 0)); t.r(1, 11, 9, 1, tom('ouro', 2));   // cinta dourada
+  t.r(10, 7, 4, 1, tom('metal', 0)); t.r(10, 9, 4, 1, tom('metal', 2)); t.r(10, 12, 4, 1, tom('metal', 2)); t.p(10, 8, '#ffffff');
+} });
 
 const espada = () => sprite(S, S, (t) => {
   for (let i = 0; i < 9; i++) { t.r(5 + i, 9 - i, 2, 1, base('metal')); t.p(6 + i, 9 - i, tom('metal', 0)); }
@@ -307,7 +311,7 @@ const municaoPesada = () => sprite(S, S, (t) => {
 
 export const ITENS = () => ({
   espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), 'arco-puxado-1': arco(2), 'arco-puxado-2': arco(4), bateria: bateria(), lapide: lapide(), c4: c4(), detonador: detonador(), sniper: sniper(), binoculo: binoculo(), machado: machado(), shotgun: shotgun(), mochila: mochila(), loja: loja(), coroa: coroa(), cadeado: cadeado(false), 'cadeado-aberto': cadeado(true), chave: chave(), espadas: espadas(), torreta: torreta(), 'armadura-vazia': armaduraVazia(), 'armadura-leve': armaduraPedra(1), 'armadura-media': armaduraPedra(2), 'armadura-pesada': armaduraPedra(3),
-  bau: bau(), material: material(), industrial: industrial(), 'municao-leve': municaoLeve(), 'municao-media': municaoMedia(), 'municao-pesada': municaoPesada(), coracao: coracao(), 'pocao-vida': pocao('vermelho'),
+  armazem: armazem(), material: material(), industrial: industrial(), 'municao-leve': municaoLeve(), 'municao-media': municaoMedia(), 'municao-pesada': municaoPesada(), coracao: coracao(), 'pocao-vida': pocao('vermelho'),
 });
 
 export default function () {

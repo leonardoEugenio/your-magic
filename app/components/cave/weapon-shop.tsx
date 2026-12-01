@@ -15,6 +15,8 @@ type WeaponShopProps = {
   points: number;
   // Material industrial (a bateria custa também).
   industrial?: number;
+  // O time já tem armazém: só se compra um (o do time).
+  warehouseBuilt?: boolean;
   // Barra e mochila sem espaço livre: nada pode ser comprado.
   slotsFull: boolean;
   // Primeiro espaço livre da barra (-1 se cheia): para onde o item comprado voa.
@@ -25,9 +27,10 @@ type WeaponShopProps = {
 };
 
 // Por que o item não pode ser comprado agora (null = pode).
-function blockedReason(item: ShopItem, points: number, industrial: number, slotsFull: boolean): string | null {
-  // Munição não ocupa espaço: só precisa de materiais.
-  if (slotsFull && !item.pack) return "Barra e mochila cheias";
+function blockedReason(item: ShopItem, points: number, industrial: number, slotsFull: boolean, warehouseBuilt: boolean): string | null {
+  if (item.build && warehouseBuilt) return "Seu time já tem um armazém";
+  // Munição e o armazém não ocupam espaço: só precisam de materiais.
+  if (slotsFull && !item.pack && !item.build) return "Barra e mochila cheias";
   if (points < item.weapon.price) return `Faltam ${item.weapon.price - points} de materiais`;
   const lacking = item.weapon.industrialPrice ?? 0;
   if (industrial < lacking) return `Faltam ${lacking - industrial} de industrial`;
@@ -37,14 +40,14 @@ function blockedReason(item: ShopItem, points: number, industrial: number, slots
 // Loja (be14): armas e equipamentos prontos, pagos com materiais. O visual
 // imita o mapa: moldura de parede e fundo de chão da caverna. Quem decide a compra
 // é o servidor; aqui o botão só evita pedidos inúteis.
-export function WeaponShop({ points, industrial = 0, slotsFull, nextSlot = -1, onBuy, onClose }: WeaponShopProps) {
+export function WeaponShop({ points, industrial = 0, warehouseBuilt = false, slotsFull, nextSlot = -1, onBuy, onClose }: WeaponShopProps) {
   const [tab, setTab] = useState<ShopTab>("todos");
   const [selectedId, setSelectedId] = useState<ShopItemId | null>(null);
 
-  // Esc ou B fecham a loja (com ela aberta, as teclas do jogo ficam paradas).
+  // Esc fecha a loja (com ela aberta, as teclas do jogo ficam paradas).
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape" || event.key.toLowerCase() === "b") {
+      if (event.key === "Escape") {
         event.preventDefault();
         onClose();
       }
@@ -57,9 +60,9 @@ export function WeaponShop({ points, industrial = 0, slotsFull, nextSlot = -1, o
   // (a barra de armas, ou o contador de munição do tipo comprado).
   function handleBuy(id: ShopItemId) {
     const icon = document.querySelector<HTMLElement>("[data-shop-icon] [data-item-icon]");
-    const pack = SHOP_ITEMS.find((item) => item.id === id)?.pack;
-    if (icon && pack) flyToAmmo(icon, pack.kind, pack.amount);
-    else if (icon && !slotsFull) flyToSlot(icon, nextSlot + 1);
+    const bought = SHOP_ITEMS.find((item) => item.id === id);
+    if (icon && bought?.pack) flyToAmmo(icon, bought.pack.kind, bought.pack.amount);
+    else if (icon && !slotsFull && !bought?.build) flyToSlot(icon, nextSlot + 1);
     onBuy(id);
   }
 
@@ -73,7 +76,7 @@ export function WeaponShop({ points, industrial = 0, slotsFull, nextSlot = -1, o
         <ShopTabsBar tab={tab} onPick={setTab} />
         <div className="grid gap-3 md:h-[30rem] md:grid-cols-[1fr_18rem]">
           <ShopGrid items={items} selectedId={selected?.id ?? null} onPick={setSelectedId} />
-          <ShopDetails item={selected} reason={selected ? blockedReason(selected, points, industrial, slotsFull) : null} onBuy={handleBuy} />
+          <ShopDetails item={selected} reason={selected ? blockedReason(selected, points, industrial, slotsFull, warehouseBuilt) : null} onBuy={handleBuy} />
         </div>
       </ShopFrame>
     </div>

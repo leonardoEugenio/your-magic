@@ -19,7 +19,7 @@ import { setAiming } from "@/app/game/scope";
 import { setDrawing } from "@/app/game/draw";
 import { dropFlag, MATCH_RESTART_MS, stepFlags } from "@/app/game/ctf";
 import { dropHeldItem, stepGroundItems } from "@/app/game/ground-items";
-import { transfer, type TransferResult } from "@/app/game/chest";
+import { transfer, type TransferResult } from "@/app/game/warehouse";
 import type { ResourceId, TransferAmount, TransferDirection } from "@/app/types/resources";
 import { moveItem, quickMove, type ItemRef } from "@/app/game/inventory";
 import { generateMap } from "@/app/game/map";
@@ -76,7 +76,7 @@ export type CaveSession = {
   finished(): boolean;
   // Tecla G: solta a bandeira, se estiver com ela, ou o item da mão. Devolve true se largou algo.
   drop(playerId: string): boolean;
-  // Baú da base: passa um recurso do jogador para o baú (ou de volta), se estiver perto dele.
+  // Armazém: passa um recurso do jogador para o armazém (ou de volta), se estiver perto dele.
   transfer(playerId: string, resource: ResourceId, amount: TransferAmount, direction: TransferDirection): TransferResult;
   // Tecla F: explode os C4 do jogador. Devolve true se havia C4 para explodir.
   detonate(playerId: string): boolean;

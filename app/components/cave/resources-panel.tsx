@@ -1,7 +1,7 @@
 "use client";
 
 import { ItemIcon } from "@/app/components/cave/item-icon";
-import { chestStockOf, playerStockOf } from "@/app/lib/resource-view";
+import { warehouseStockOf, playerStockOf } from "@/app/lib/resource-view";
 import type { PlayerView } from "@/app/types/cave";
 import { RESOURCE_LABEL, type ResourceId, type TransferAmount, type TransferDirection } from "@/app/types/resources";
 
@@ -30,7 +30,7 @@ const AMOUNT_BUTTONS: { amount: TransferAmount; label: string; title: string }[]
 
 type ButtonsProps = { resource: ResourceId; have: number; direction: TransferDirection; onTransfer: Transfer };
 
-// Os três botões (um, metade, tudo) de um lado do baú; sem nada para passar ficam apagados.
+// Os três botões (um, metade, tudo) de um lado do armazém; sem nada para passar ficam apagados.
 function TransferButtons({ resource, have, direction, onTransfer }: ButtonsProps) {
   const ordered = direction === "deposit" ? AMOUNT_BUTTONS : [...AMOUNT_BUTTONS].reverse();
   return (
@@ -40,7 +40,7 @@ function TransferButtons({ resource, have, direction, onTransfer }: ButtonsProps
           key={amount}
           type="button"
           disabled={have <= 0}
-          title={`${title}: ${direction === "deposit" ? "para o baú" : "para você"}`}
+          title={`${title}: ${direction === "deposit" ? "para o armazém" : "para você"}`}
           data-transfer={`${direction}-${resource}-${amount}`}
           onClick={(event) => {
             // Sem foco no botão, o Espaço do jogo não o aciona de novo.
@@ -56,18 +56,18 @@ function TransferButtons({ resource, have, direction, onTransfer }: ButtonsProps
   );
 }
 
-type RowProps = { view: PlayerView; resource: ResourceId; chest: boolean; onTransfer: Transfer };
+type RowProps = { view: PlayerView; resource: ResourceId; warehouse: boolean; onTransfer: Transfer };
 
-// Uma linha: ícone, nome, o que você tem e, perto do baú, os botões de passar e o que o baú guarda.
-function ResourceRow({ view, resource, chest, onTransfer }: RowProps) {
+// Uma linha: ícone, nome, o que você tem e, perto do armazém, os botões de passar e o que o armazém guarda.
+function ResourceRow({ view, resource, warehouse, onTransfer }: RowProps) {
   const own = playerStockOf(view, resource);
-  const stored = chestStockOf(view, resource);
+  const stored = warehouseStockOf(view, resource);
   return (
     <li data-resource={resource} className="flex items-center gap-2 bg-[#1c1326] px-2 py-1">
       <ItemIcon frame={ICON[resource]} className="h-7 w-7 shrink-0" />
       <span className="min-w-0 flex-1 truncate text-xs text-violet-100">{RESOURCE_LABEL[resource]}</span>
       <strong data-own={own} className="w-9 text-right text-sm text-cave-gold">{own}</strong>
-      {chest && (
+      {warehouse && (
         <>
           <TransferButtons resource={resource} have={own} direction="deposit" onTransfer={onTransfer} />
           <span aria-hidden="true" className="text-violet-400">⇄</span>
@@ -79,27 +79,27 @@ function ResourceRow({ view, resource, chest, onTransfer }: RowProps) {
   );
 }
 
-// Recursos do jogador, em dois grupos (materiais e munições). Perto do baú da base (dentro da casa),
-// cada linha mostra também o estoque dele e os botões para passar um, a metade ou tudo para o baú e de
+// Recursos do jogador, em dois grupos (materiais e munições). Perto do armazém (dentro da casa),
+// cada linha mostra também o estoque dele e os botões para passar um, a metade ou tudo para o armazém e de
 // volta; longe dele, só os seus saldos.
 export function ResourcesPanel({ view, onTransfer }: { view: PlayerView; onTransfer: Transfer }) {
-  const chest = view.chest?.near === true;
+  const warehouse = view.warehouse?.near === true;
   return (
-    <section aria-label={chest ? "Baú da base" : "Recursos"} data-resources={chest ? "chest" : "own"} className="flex flex-col gap-2 bg-black/30 p-2">
+    <section aria-label={warehouse ? "Armazém" : "Recursos"} data-resources={warehouse ? "warehouse" : "own"} className="flex flex-col gap-2 bg-black/30 p-2">
       <header className="flex items-center gap-2 px-1 text-[11px] font-bold uppercase tracking-widest text-violet-300">
-        <ItemIcon frame={chest ? "bau" : "mochila"} className="h-5 w-5" />
-        <span>{chest ? "Você" : "Seus recursos"}</span>
-        {chest && <span className="ml-auto text-cave-gold">Baú da base</span>}
+        <ItemIcon frame={warehouse ? "armazem" : "mochila"} className="h-5 w-5" />
+        <span>{warehouse ? "Você" : "Seus recursos"}</span>
+        {warehouse && <span className="ml-auto text-cave-gold">Armazém</span>}
       </header>
       {GROUPS.map(({ title, ids }) => (
         <div key={title} data-group={title} className="flex flex-col gap-1">
           <h3 className="px-1 text-[10px] font-bold uppercase tracking-widest text-violet-400">{title}</h3>
           <ul className="flex flex-col gap-1">
-            {ids.map((resource) => <ResourceRow key={resource} view={view} resource={resource} chest={chest} onTransfer={onTransfer} />)}
+            {ids.map((resource) => <ResourceRow key={resource} view={view} resource={resource} warehouse={warehouse} onTransfer={onTransfer} />)}
           </ul>
         </div>
       ))}
-      {!chest && <p className="px-1 text-[11px] text-violet-300">Chegue perto do baú, dentro da sua casa, para guardar recursos (F ou Tab).</p>}
+      {!warehouse && <p className="px-1 text-[11px] text-violet-300">Chegue perto do armazém, dentro da sua casa, para guardar recursos (F ou Tab).</p>}
     </section>
   );
 }

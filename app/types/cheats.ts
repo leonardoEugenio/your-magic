@@ -28,5 +28,5 @@ export const CHEAT_INFO: Record<CheatId, { label: string; hint: string }> = {
   infiniteAmmo: { label: "Munição infinita", hint: "Tiros e C4 não acabam e a recarga não gasta munição" },
   noCooldown: { label: "Sem espera entre golpes", hint: "Ataca na velocidade máxima, sem intervalo" },
   turbo: { label: "Velocidade dobrada", hint: "O boneco anda duas vezes mais rápido" },
-  freeBuild: { label: "Construir sem limites", hint: "Sem gastar o baú, em qualquer lugar e a qualquer distância" },
+  freeBuild: { label: "Construir sem limites", hint: "Sem gastar o armazém, em qualquer lugar e a qualquer distância" },
 };

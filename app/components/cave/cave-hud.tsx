@@ -7,14 +7,12 @@ import { ArrowIcon } from "./hud-icons";
 type CaveHudProps = {
   view: PlayerView;
   onSwitchTeam: () => void;
-  // Abre a loja de armas e equipamentos (be14).
-  onOpenShop?: () => void;
   // Abre o menu de cheats de teste (só em desenvolvimento).
   onOpenCheats?: () => void;
 };
 
 // Faixa única no topo (máx. 64 px). O recuo respeita a área segura do celular.
-export function CaveHud({ view, onSwitchTeam, onOpenShop = () => {}, onOpenCheats = () => {} }: CaveHudProps) {
+export function CaveHud({ view, onSwitchTeam, onOpenCheats = () => {} }: CaveHudProps) {
   return (
     <header
       data-hud="top"
@@ -26,7 +24,7 @@ export function CaveHud({ view, onSwitchTeam, onOpenShop = () => {}, onOpenCheat
         height: "calc(3.5rem + env(safe-area-inset-top))",
       }}
     >
-      {/* Os seus recursos, juntos. O que o baú da base guarda aparece no quadro à esquerda (BaseStock). */}
+      {/* Os seus recursos, juntos. O que o armazém guarda aparece no quadro à esquerda (BaseStock). */}
       <div data-hud="own-resources" className="flex min-w-0 items-center gap-3 rounded-full border-2 border-cave-stone/80 bg-cave-panel/80 px-3 py-1 shadow-[0_0_10px_rgba(168,85,247,0.35)]">
         <ResourceAmount icon="material" label="Materiais" amount={view.points} />
         <ResourceAmount icon="industrial" label="Material industrial" amount={view.industrial ?? 0} />
@@ -40,17 +38,6 @@ export function CaveHud({ view, onSwitchTeam, onOpenShop = () => {}, onOpenCheat
       >
         <ArrowIcon className="h-7 w-7" />
       </span>
-      <button
-        title="Loja (B)"
-        onClick={(event) => {
-          // Sem foco no botão, o Espaço do jogo não o aciona de novo.
-          event.currentTarget.blur();
-          onOpenShop();
-        }}
-        className="shrink-0 rounded-lg border-2 border-amber-400/70 bg-amber-700/80 px-3 py-1 font-semibold text-white shadow-[0_0_10px_rgba(251,191,36,0.4)] hover:brightness-125 active:translate-y-0.5 active:brightness-75"
-      >
-        Loja
-      </button>
       {process.env.NODE_ENV !== "production" && (
         <button
           aria-pressed={(view.cheats?.length ?? 0) > 0}

@@ -5,11 +5,13 @@ import type { TurretState, VisibleTurret } from "@/app/types/turret";
 // base. Cada tipo tem uma chave de arte própria. Hoje o desenho é genérico, e
 // depois cada chave ganha a sua textura, sem mexer nas regras.
 
-export const STRUCTURE_TYPES = ["muro", "portao", "parede_casa", "porta", "escada", "torre", "torre_entrada", "torre_plataforma", "torreta", "bau"] as const;
+export const STRUCTURE_TYPES = ["muro", "portao", "parede_casa", "porta", "escada", "torre", "torre_entrada", "torre_plataforma", "torreta", "armazem", "loja"] as const;
 export type StructureType = (typeof STRUCTURE_TYPES)[number];
 // O que o jogador pode construir (as peças da casa já vêm prontas).
 // be39: a torreta entrou no menu de construção (antes era item da loja).
-export const BUILDABLE_TYPES = ["muro", "portao", "torre", "torreta"] as const satisfies readonly StructureType[];
+// O armazém não está no menu (C): compra-se na loja da casa e coloca-se no mapa (um por time).
+export const MENU_BUILD_TYPES = ["muro", "portao", "torre", "torreta"] as const satisfies readonly StructureType[];
+export const BUILDABLE_TYPES = [...MENU_BUILD_TYPES, "armazem"] as const satisfies readonly StructureType[];
 export type BuildableType = (typeof BUILDABLE_TYPES)[number];
 
 // Quem atravessa a peça: ninguém, só o próprio time (portão) ou todos (escada e a porta da
@@ -22,7 +24,7 @@ export type Passable = "none" | "team" | "all";
 // O soco tira 0,5 por golpe e a picareta 6.
 export type StructureInfo = {
   name: string;
-  // Materiais cobrados ao construir (saem do baú do time); desmontar devolve metade (para baixo) ao baú.
+  // Materiais cobrados ao construir (saem do armazém do time; o armazém em si sai dos materiais do jogador); desmontar devolve metade (para baixo) ao armazém.
   cost: number;
   // Material industrial cobrado ao construir (be39, a torreta); desmontar não devolve.
   industrialCost?: number;
@@ -47,10 +49,14 @@ export const STRUCTURES: Record<StructureType, StructureInfo> = {
   torre_entrada: { name: "Torre de Vigia (entrada)", cost: 0, health: 400, passable: "team", blocksSight: false, art: "structure/torre_entrada" },
   // Plataforma, junto do muro: de baixo é um bloco sólido; de cima, onde se fica.
   torre_plataforma: { name: "Torre de Vigia", cost: 0, health: 400, passable: "none", blocksSight: true, art: "structure/torre_plataforma" },
-  // be39: a torreta custa 100 de materiais + 20 industrial (do baú); desmontar devolve metade dos materiais (ASM-277).
+  // be39: a torreta custa 100 de materiais + 20 industrial (do armazém); desmontar devolve metade dos materiais (ASM-277).
   // Cai com 2 C4, como o muro. Não tapa a visão (ASM-279).
-  // Baú da base (um por time, dentro da casa): já nasce pronto, ninguém o constrói nem o quebra.
-  bau: { name: "Baú", cost: 0, health: 300, passable: "none", blocksSight: false, art: "structure/bau" },
+  // Armazém (um por time): guarda os materiais e as munições da base. Compra-se na loja, paga com os
+  // materiais do jogador, e coloca-se em qualquer célula livre da área da base (também dentro da casa).
+  // Quebrado por inimigo, o time perde tudo o que havia nele; desmontado, perde metade.
+  armazem: { name: "Armazém", cost: 20, health: 300, passable: "none", blocksSight: false, art: "structure/armazem" },
+  // Loja da casa: já nasce pronta no cômodo, ninguém a constrói nem a quebra. F perto dela abre a loja.
+  loja: { name: "Loja", cost: 0, health: 300, passable: "none", blocksSight: false, art: "structure/loja" },
   torreta: { name: "Torreta", cost: 100, industrialCost: 20, health: 200, passable: "none", blocksSight: false, art: "structure/torreta" },
 };
 
