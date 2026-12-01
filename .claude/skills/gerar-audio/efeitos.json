@@ -163,6 +163,16 @@
             "volume": 0.9,
             "falloff": "suave"
           }
+        },
+        "tiro-metralhadora": {
+          "duracao_s": 0.4,
+          "prompt": "single machine gun shot, one short sharp mechanical bang, metallic snap, tight and dry, close mic, no reverb, no music, no voice, video game turret gunshot sound effect",
+          "audicao": {
+            "range": 14,
+            "fullVolumeRange": 2,
+            "volume": 1,
+            "falloff": "suave"
+          }
         }
       }
     },
@@ -244,6 +254,16 @@
             "falloff": "suave"
           },
           "_uso": "Enquanto a mineradora minera: tocar v1 e v2 em sequência, alternando, até o tempo de mineração acabar. Mais baixo que os outros sons da máquina."
+        },
+        "recarga-torreta": {
+          "duracao_s": 1.2,
+          "prompt": "ammunition belt being loaded into a metal turret, rattling bullet links sliding in, then a heavy mechanical latch click locking, dry, close mic, no music, no voice, video game reload sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1.5,
+            "volume": 1,
+            "falloff": "suave"
+          }
         }
       }
     },

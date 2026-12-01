@@ -145,6 +145,22 @@ export const SOUND_CATALOG: Record<SoundKey, SoundSpec> = {
     pitchVariance: 0.03,
     profile: { range: 1, fullVolumeRange: 1, volume: 0.14, falloff: "linear", pan: 0 },
   },
+  // be39 (provisório até sair o áudio próprio da skill gerar-audio): tiro da pistola mais agudo e curto,
+  // e a recarga com o som de construção.
+  "tiro-metralhadora": {
+    files: ["tiro-pistola-v1", "tiro-pistola-v2"],
+    rmsDb: -18.1,
+    pitch: 1.35,
+    pitchVariance: 0.05,
+    profile: { range: 14, fullVolumeRange: 2, volume: 0.4, falloff: "suave" },
+  },
+  "recarga-torreta": {
+    files: ["construcao-colocada-v4"],
+    rmsDb: -18.8,
+    pitch: 0.85,
+    pitchVariance: 0.03,
+    profile: { range: 6, fullVolumeRange: 1.5, volume: 0.39, falloff: "suave" },
+  },
 };
 
 // Volume geral do jogo (multiplica todos os sons).

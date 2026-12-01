@@ -5,7 +5,7 @@
 ## T-160 — Sons da torreta: tiro único de metralhadora e recarga [pendente]
 
 - Refs: US-133, AC-404
-- Arquivos: public/sounds, app/lib/sound-catalog.ts, app/types/sound.ts, __tests__/lib/be38-sons-torreta.test.ts
+- Arquivos: public/sounds, app/lib/sound-catalog.ts, app/types/sound.ts, .claude/skills/gerar-audio/efeitos.json, .claude/skills/gerar-audio/biblioteca, .claude/skills/gerar-audio/prontos, __tests__/lib/be39-sons-torreta.test.ts
 - Notas: skill `gerar-audio` (Mirli): `tiro-metralhadora` (um disparo seco e curto, mais agudo que a pistola) e `recarga-torreta` (fita de munição entrando + trava). Escolher a melhor variação de cada (5 por efeito), medir o `rmsDb` e balancear como a be29 (tiro −24 dB, recarga −27 dB). Alcance: tiro 14, recarga 6. Vem antes da T-161, que emite estes sons.
 - Esforço: medio
 
