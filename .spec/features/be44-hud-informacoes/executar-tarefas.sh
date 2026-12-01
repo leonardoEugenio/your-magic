@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# executar-tarefas.sh — gerado por `onp-spec plano be44-hud-informacoes` em 2026-12-01 22:16
+# executar-tarefas.sh — gerado por `onp-spec plano be44-hud-informacoes` em 2026-12-01 22:20
 # NÃO edite à mão: mudou tasks.md ou a config, regenere o plano.
 #
 # uso:
@@ -14,7 +14,7 @@
 set -u
 set -o pipefail
 
-RUN_ID='your-magic-be44-hud-informacoes-mx59bf84'
+RUN_ID='your-magic-be44-hud-informacoes-mx59g67c'
 FEATURE='be44-hud-informacoes'
 BASE_BRANCH='spec/be44-hud-informacoes'
 ENGINE='.claude/skills/onp-spec-driven/scripts/onp-spec.mjs'
@@ -188,7 +188,7 @@ iniciar_resumos() {
   trap 'parar_resumos; node "$ENGINE" resumo "$FEATURE" --gravar >/dev/null 2>&1 || true' EXIT
 }
 
-# ── faixa-1: T-175 ──
+# ── faixa-1: T-176 ──
 executar_faixa_1() {
   local WT="$WT_BASE-faixa-1"
   preparar_worktree 'faixa-1' 'spec/be44-hud-informacoes-faixa-1' "$WT" || return 1
@@ -196,37 +196,7 @@ executar_faixa_1() {
   : > "$LOG_DIR/faixa-1.log"
   (
     cd "$WT" || exit 9
-    rodar_tarefa 'faixa-1' 'T-175' 'Você executa UMA tarefa da feature "be44-hud-informacoes" (fluxo onp-spec, spec-anchored).
-Leia primeiro: .spec/features/be44-hud-informacoes/spec.md, .spec/features/be44-hud-informacoes/tasks.md e .spec/constituicao.md.
-
-Sua tarefa (somente ela):
-T-175 — "Pixel art: placar, balão de ajuda, roda de construção e ícone de menu"
-  critérios/refs: AC-433 (Placar em pixel art), AC-439 (A ajuda aparece num balão em cima do que se vai usar), AC-441 (C abre a roda com todas as peças)
-  arquivos permitidos (e seus testes): .claude/skills/pixel-art/arte/hud/interface.mjs, public/sprites/hud/placar.png, public/sprites/hud/placar.json, public/sprites/hud/balao.png, public/sprites/hud/balao.json, public/sprites/hud/construcao.png, public/sprites/hud/construcao.json, app/lib/hud-sheet.ts, __tests__/lib/be44-folhas-hud.test.ts
-  mensagem de commit: "T-175 be44-hud-informacoes: Pixel art: placar, balão de ajuda, roda de construção e ícone de menu"
-
-Regras inegociáveis:
-- Todo critério de aceite referenciado vira teste com @spec:AC-xxx no título.
-- NUNCA enfraqueça, pule (skip/todo) ou apague um teste para passar — teste pulado não é prova e o audit acusa.
-- Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
-- NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
-- Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'opus' high
-  ) >> "$LOG_DIR/faixa-1.log" 2>&1
-  local st=$?
-  mesclar_faixa 'faixa-1' 'spec/be44-hud-informacoes-faixa-1' "$WT" "$st" || return 1
-  marcar_concluidas T-175
-  return 0
-}
-
-# ── faixa-2: T-176 T-178 T-179 T-180 ──
-executar_faixa_2() {
-  local WT="$WT_BASE-faixa-2"
-  preparar_worktree 'faixa-2' 'spec/be44-hud-informacoes-faixa-2' "$WT" || return 1
-  evento --tipo faixa --faixa 'faixa-2' --estado executando --tentativa "$(tentativa 'faixa-2')"
-  : > "$LOG_DIR/faixa-2.log"
-  (
-    cd "$WT" || exit 9
-    rodar_tarefa 'faixa-2' 'T-176' 'Você executa UMA tarefa da feature "be44-hud-informacoes" (fluxo onp-spec, spec-anchored).
+    rodar_tarefa 'faixa-1' 'T-176' 'Você executa UMA tarefa da feature "be44-hud-informacoes" (fluxo onp-spec, spec-anchored).
 Leia primeiro: .spec/features/be44-hud-informacoes/spec.md, .spec/features/be44-hud-informacoes/tasks.md e .spec/constituicao.md.
 
 Sua tarefa (somente ela):
@@ -240,68 +210,23 @@ Regras inegociáveis:
 - NUNCA enfraqueça, pule (skip/todo) ou apague um teste para passar — teste pulado não é prova e o audit acusa.
 - Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
 - NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
-- Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'opus' medium &&
-    rodar_tarefa 'faixa-2' 'T-178' 'Você executa UMA tarefa da feature "be44-hud-informacoes" (fluxo onp-spec, spec-anchored).
-Leia primeiro: .spec/features/be44-hud-informacoes/spec.md, .spec/features/be44-hud-informacoes/tasks.md e .spec/constituicao.md.
-
-Sua tarefa (somente ela):
-T-178 — "Topo novo e menu do jogo (Esc ou ícone)"
-  critérios/refs: AC-435 (O topo tem desempenho, recursos e o botão de menu), AC-436 (Esc ou o ícone abrem o menu, na moldura da loja), AC-437 (Os botões do menu fazem o que dizem), AC-438 (Esc fecha o que está aberto antes de abrir o menu)
-  arquivos permitidos (e seus testes): app/components/cave/cave-hud.tsx, app/components/cave/perf-stats.tsx, app/components/cave/game-menu.tsx, app/hooks/use-game-menu.ts, app/components/cave/cave-view.tsx, app/page.tsx, __tests__/components/be44-topo-menu.test.tsx, app/tests/interface-hud.spec.ts, app/tests/sala.spec.ts, app/tests/controles.spec.ts, app/tests/be22-tiro-na-sombra.spec.ts
-  mensagem de commit: "T-178 be44-hud-informacoes: Topo novo e menu do jogo (Esc ou ícone)"
-
-Regras inegociáveis:
-- Todo critério de aceite referenciado vira teste com @spec:AC-xxx no título.
-- NUNCA enfraqueça, pule (skip/todo) ou apague um teste para passar — teste pulado não é prova e o audit acusa.
-- Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
-- NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
-- Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'opus' high &&
-    rodar_tarefa 'faixa-2' 'T-179' 'Você executa UMA tarefa da feature "be44-hud-informacoes" (fluxo onp-spec, spec-anchored).
-Leia primeiro: .spec/features/be44-hud-informacoes/spec.md, .spec/features/be44-hud-informacoes/tasks.md e .spec/constituicao.md.
-
-Sua tarefa (somente ela):
-T-179 — "Balões de ajuda em cima do que se vai usar"
-  critérios/refs: AC-439 (A ajuda aparece num balão em cima do que se vai usar), AC-440 (A view diz onde ficam o armazém e a torreta)
-  arquivos permitidos (e seus testes): app/game/warehouse.ts, app/game/turret.ts, app/types/resources.ts, app/types/turret.ts, app/components/cave/help-balloon.tsx, app/components/cave/interact-hint.tsx, app/components/cave/heal-hint.tsx, app/components/cave/turret-reload-hint.tsx, app/components/cave/cave-view.tsx, __tests__/game/be44-posicao-convites.test.ts, __tests__/components/be44-balao-ajuda.test.tsx, __tests__/lib/be40-pocoes-tela.test.tsx
-  mensagem de commit: "T-179 be44-hud-informacoes: Balões de ajuda em cima do que se vai usar"
-
-Regras inegociáveis:
-- Todo critério de aceite referenciado vira teste com @spec:AC-xxx no título.
-- NUNCA enfraqueça, pule (skip/todo) ou apague um teste para passar — teste pulado não é prova e o audit acusa.
-- Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
-- NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
-- Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'opus' high &&
-    rodar_tarefa 'faixa-2' 'T-180' 'Você executa UMA tarefa da feature "be44-hud-informacoes" (fluxo onp-spec, spec-anchored).
-Leia primeiro: .spec/features/be44-hud-informacoes/spec.md, .spec/features/be44-hud-informacoes/tasks.md e .spec/constituicao.md.
-
-Sua tarefa (somente ela):
-T-180 — "Roda de construção com C"
-  critérios/refs: AC-441 (C abre a roda com todas as peças), AC-442 (Escolher uma peça liga o modo com ela), AC-443 (C troca ou sai; o X do centro sai), AC-444 (Número de um item do inventário sai do modo construção), AC-445 (Os sons da roda estão no catálogo)
-  arquivos permitidos (e seus testes): app/hooks/use-build-mode.ts, app/components/cave/build-overlay.tsx, app/components/cave/build-wheel.tsx, app/components/cave/cave-view.tsx, app/types/sound.ts, app/lib/sound-catalog.ts, public/sounds/espada-corta-ar-v2.wav, public/sounds/clique-mineradora-v1.wav, app/page.tsx, __tests__/components/be44-roda-construcao.test.tsx, __tests__/lib/be44-sons-roda.test.ts
-  mensagem de commit: "T-180 be44-hud-informacoes: Roda de construção com C"
-
-Regras inegociáveis:
-- Todo critério de aceite referenciado vira teste com @spec:AC-xxx no título.
-- NUNCA enfraqueça, pule (skip/todo) ou apague um teste para passar — teste pulado não é prova e o audit acusa.
-- Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
-- NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
-- Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'opus' high
-  ) >> "$LOG_DIR/faixa-2.log" 2>&1
+- Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'opus' medium
+  ) >> "$LOG_DIR/faixa-1.log" 2>&1
   local st=$?
-  mesclar_faixa 'faixa-2' 'spec/be44-hud-informacoes-faixa-2' "$WT" "$st" || return 1
-  marcar_concluidas T-176 T-178 T-179 T-180
+  mesclar_faixa 'faixa-1' 'spec/be44-hud-informacoes-faixa-1' "$WT" "$st" || return 1
+  marcar_concluidas T-176
   return 0
 }
 
-# ── faixa-3: T-177 ──
-executar_faixa_3() {
-  local WT="$WT_BASE-faixa-3"
-  preparar_worktree 'faixa-3' 'spec/be44-hud-informacoes-faixa-3' "$WT" || return 1
-  evento --tipo faixa --faixa 'faixa-3' --estado executando --tentativa "$(tentativa 'faixa-3')"
-  : > "$LOG_DIR/faixa-3.log"
+# ── faixa-2: T-177 ──
+executar_faixa_2() {
+  local WT="$WT_BASE-faixa-2"
+  preparar_worktree 'faixa-2' 'spec/be44-hud-informacoes-faixa-2' "$WT" || return 1
+  evento --tipo faixa --faixa 'faixa-2' --estado executando --tentativa "$(tentativa 'faixa-2')"
+  : > "$LOG_DIR/faixa-2.log"
   (
     cd "$WT" || exit 9
-    rodar_tarefa 'faixa-3' 'T-177' 'Você executa UMA tarefa da feature "be44-hud-informacoes" (fluxo onp-spec, spec-anchored).
+    rodar_tarefa 'faixa-2' 'T-177' 'Você executa UMA tarefa da feature "be44-hud-informacoes" (fluxo onp-spec, spec-anchored).
 Leia primeiro: .spec/features/be44-hud-informacoes/spec.md, .spec/features/be44-hud-informacoes/tasks.md e .spec/constituicao.md.
 
 Sua tarefa (somente ela):
@@ -316,11 +241,107 @@ Regras inegociáveis:
 - Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
 - NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
 - Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'opus' medium
-  ) >> "$LOG_DIR/faixa-3.log" 2>&1
+  ) >> "$LOG_DIR/faixa-2.log" 2>&1
   local st=$?
-  mesclar_faixa 'faixa-3' 'spec/be44-hud-informacoes-faixa-3' "$WT" "$st" || return 1
+  mesclar_faixa 'faixa-2' 'spec/be44-hud-informacoes-faixa-2' "$WT" "$st" || return 1
   marcar_concluidas T-177
   return 0
+}
+
+# ── sequencial T-178 (fora da seleção do usuário) ──
+executar_seq_T_178() {
+  info 'sequencial T-178 — Topo novo e menu do jogo (Esc ou ícone)'
+  if rodar_tarefa seq 'T-178' 'Você executa UMA tarefa da feature "be44-hud-informacoes" (fluxo onp-spec, spec-anchored).
+Leia primeiro: .spec/features/be44-hud-informacoes/spec.md, .spec/features/be44-hud-informacoes/tasks.md e .spec/constituicao.md.
+
+Sua tarefa (somente ela):
+T-178 — "Topo novo e menu do jogo (Esc ou ícone)"
+  critérios/refs: AC-435 (O topo tem desempenho, recursos e o botão de menu), AC-436 (Esc ou o ícone abrem o menu, na moldura da loja), AC-437 (Os botões do menu fazem o que dizem), AC-438 (Esc fecha o que está aberto antes de abrir o menu)
+  arquivos permitidos (e seus testes): app/components/cave/cave-hud.tsx, app/components/cave/perf-stats.tsx, app/components/cave/game-menu.tsx, app/hooks/use-game-menu.ts, app/components/cave/cave-view.tsx, app/page.tsx, __tests__/components/be44-topo-menu.test.tsx, app/tests/interface-hud.spec.ts, app/tests/sala.spec.ts, app/tests/controles.spec.ts, app/tests/be22-tiro-na-sombra.spec.ts
+  mensagem de commit: "T-178 be44-hud-informacoes: Topo novo e menu do jogo (Esc ou ícone)"
+
+Regras inegociáveis:
+- Todo critério de aceite referenciado vira teste com @spec:AC-xxx no título.
+- NUNCA enfraqueça, pule (skip/todo) ou apague um teste para passar — teste pulado não é prova e o audit acusa.
+- Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
+- NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
+- Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'opus' high >> "$LOG_DIR/seq.log" 2>&1; then
+    # commit de segurança se o agente esqueceu (rastreabilidade > perfeição)
+    if [ -n "$(git status --porcelain)" ]; then
+      git add -A && git commit -q -m 'T-178 be44-hud-informacoes: Topo novo e menu do jogo (Esc ou ícone) (auto-commit do plano)'
+    fi
+    marcar_concluidas T-178
+    verde "✔ T-178 concluída"
+    return 0
+  fi
+  vermelho "✘ T-178 falhou (log: $LOG_DIR/seq.log)"
+  amarelo "  reexecute só ela: bash .spec/features/be44-hud-informacoes/executar-tarefas.sh --seq T-178"
+  FALHAS="$FALHAS T-178"
+  return 1
+}
+
+# ── sequencial T-179 (fora da seleção do usuário) ──
+executar_seq_T_179() {
+  info 'sequencial T-179 — Balões de ajuda em cima do que se vai usar'
+  if rodar_tarefa seq 'T-179' 'Você executa UMA tarefa da feature "be44-hud-informacoes" (fluxo onp-spec, spec-anchored).
+Leia primeiro: .spec/features/be44-hud-informacoes/spec.md, .spec/features/be44-hud-informacoes/tasks.md e .spec/constituicao.md.
+
+Sua tarefa (somente ela):
+T-179 — "Balões de ajuda em cima do que se vai usar"
+  critérios/refs: AC-439 (A ajuda aparece num balão em cima do que se vai usar), AC-440 (A view diz onde ficam o armazém e a torreta)
+  arquivos permitidos (e seus testes): app/game/warehouse.ts, app/game/turret.ts, app/types/resources.ts, app/types/turret.ts, app/components/cave/help-balloon.tsx, app/components/cave/interact-hint.tsx, app/components/cave/heal-hint.tsx, app/components/cave/turret-reload-hint.tsx, app/components/cave/cave-view.tsx, __tests__/game/be44-posicao-convites.test.ts, __tests__/components/be44-balao-ajuda.test.tsx, __tests__/lib/be40-pocoes-tela.test.tsx
+  mensagem de commit: "T-179 be44-hud-informacoes: Balões de ajuda em cima do que se vai usar"
+
+Regras inegociáveis:
+- Todo critério de aceite referenciado vira teste com @spec:AC-xxx no título.
+- NUNCA enfraqueça, pule (skip/todo) ou apague um teste para passar — teste pulado não é prova e o audit acusa.
+- Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
+- NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
+- Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'opus' high >> "$LOG_DIR/seq.log" 2>&1; then
+    # commit de segurança se o agente esqueceu (rastreabilidade > perfeição)
+    if [ -n "$(git status --porcelain)" ]; then
+      git add -A && git commit -q -m 'T-179 be44-hud-informacoes: Balões de ajuda em cima do que se vai usar (auto-commit do plano)'
+    fi
+    marcar_concluidas T-179
+    verde "✔ T-179 concluída"
+    return 0
+  fi
+  vermelho "✘ T-179 falhou (log: $LOG_DIR/seq.log)"
+  amarelo "  reexecute só ela: bash .spec/features/be44-hud-informacoes/executar-tarefas.sh --seq T-179"
+  FALHAS="$FALHAS T-179"
+  return 1
+}
+
+# ── sequencial T-180 (fora da seleção do usuário) ──
+executar_seq_T_180() {
+  info 'sequencial T-180 — Roda de construção com C'
+  if rodar_tarefa seq 'T-180' 'Você executa UMA tarefa da feature "be44-hud-informacoes" (fluxo onp-spec, spec-anchored).
+Leia primeiro: .spec/features/be44-hud-informacoes/spec.md, .spec/features/be44-hud-informacoes/tasks.md e .spec/constituicao.md.
+
+Sua tarefa (somente ela):
+T-180 — "Roda de construção com C"
+  critérios/refs: AC-441 (C abre a roda com todas as peças), AC-442 (Escolher uma peça liga o modo com ela), AC-443 (C troca ou sai; o X do centro sai), AC-444 (Número de um item do inventário sai do modo construção), AC-445 (Os sons da roda estão no catálogo)
+  arquivos permitidos (e seus testes): app/hooks/use-build-mode.ts, app/components/cave/build-overlay.tsx, app/components/cave/build-wheel.tsx, app/components/cave/cave-view.tsx, app/types/sound.ts, app/lib/sound-catalog.ts, public/sounds/espada-corta-ar-v2.wav, public/sounds/clique-mineradora-v1.wav, app/page.tsx, __tests__/components/be44-roda-construcao.test.tsx, __tests__/lib/be44-sons-roda.test.ts
+  mensagem de commit: "T-180 be44-hud-informacoes: Roda de construção com C"
+
+Regras inegociáveis:
+- Todo critério de aceite referenciado vira teste com @spec:AC-xxx no título.
+- NUNCA enfraqueça, pule (skip/todo) ou apague um teste para passar — teste pulado não é prova e o audit acusa.
+- Rode os testes localmente com `node scripts/verify-tests.mjs` até passarem.
+- NÃO edite tasks.md, NÃO rode onp-spec verify/audit e NÃO toque em outras tarefas — o orquestrador cuida disso.
+- Ao final de CADA tarefa: `git add` só no que você tocou e um commit próprio.' 'opus' high >> "$LOG_DIR/seq.log" 2>&1; then
+    # commit de segurança se o agente esqueceu (rastreabilidade > perfeição)
+    if [ -n "$(git status --porcelain)" ]; then
+      git add -A && git commit -q -m 'T-180 be44-hud-informacoes: Roda de construção com C (auto-commit do plano)'
+    fi
+    marcar_concluidas T-180
+    verde "✔ T-180 concluída"
+    return 0
+  fi
+  vermelho "✘ T-180 falhou (log: $LOG_DIR/seq.log)"
+  amarelo "  reexecute só ela: bash .spec/features/be44-hud-informacoes/executar-tarefas.sh --seq T-180"
+  FALHAS="$FALHAS T-180"
+  return 1
 }
 
 # ── gate: quem decide é a máquina ────────────────────────────────────
@@ -376,22 +397,25 @@ executar_tudo() {
   iniciar_resumos
   info "logs em: $LOG_DIR"
   info "resumo geral de andamento: a cada 1 min aqui no terminal (e via: onp-spec resumo)"
-  # onda 1: faixa-1 ∥ faixa-2 ∥ faixa-3
-  info "onda 1: faixa-1 ∥ faixa-2 ∥ faixa-3 — janelas limpas em paralelo"
+  # onda 1: faixa-1 ∥ faixa-2
+  info "onda 1: faixa-1 ∥ faixa-2 — janelas limpas em paralelo"
   executar_faixa_1 & PID_FAIXA_1=$!
   executar_faixa_2 & PID_FAIXA_2=$!
-  executar_faixa_3 & PID_FAIXA_3=$!
   wait "$PID_FAIXA_1" || true
   wait "$PID_FAIXA_2" || true
-  wait "$PID_FAIXA_3" || true
+  executar_seq_T_178 || true
+  executar_seq_T_179 || true
+  executar_seq_T_180 || true
   encerrar tudo
 }
 
 listar() {
   echo "execução: $RUN_ID (feature $FEATURE, branch $BASE_BRANCH)"
-  echo "  faixa-1  onda 1  T-175"
-  echo "  faixa-2  onda 1  T-176, T-178, T-179, T-180"
-  echo "  faixa-3  onda 1  T-177"
+  echo "  faixa-1  onda 1  T-176"
+  echo "  faixa-2  onda 1  T-177"
+  echo "  seq       T-178 (sequencial)"
+  echo "  seq       T-179 (sequencial)"
+  echo "  seq       T-180 (sequencial)"
   echo
   echo "reexecutar uma faixa:    --faixa <id>"
   echo "reexecutar sequencial:   --seq <T-xxx>"
@@ -424,11 +448,13 @@ case "$MODO" in
     case "$ALVO" in
       faixa-1) evento --tipo inicio --escopo "faixa:faixa-1"; iniciar_resumos; executar_faixa_1 || true; encerrar "faixa:faixa-1" ;;
       faixa-2) evento --tipo inicio --escopo "faixa:faixa-2"; iniciar_resumos; executar_faixa_2 || true; encerrar "faixa:faixa-2" ;;
-      faixa-3) evento --tipo inicio --escopo "faixa:faixa-3"; iniciar_resumos; executar_faixa_3 || true; encerrar "faixa:faixa-3" ;;
       *) falhar "faixa desconhecida: '$ALVO' — veja as disponíveis com --listar" ;;
     esac ;;
   seq)
     case "$ALVO" in
+      T-178) evento --tipo inicio --escopo "seq:T-178"; iniciar_resumos; executar_seq_T_178 || true; encerrar "seq:T-178" ;;
+      T-179) evento --tipo inicio --escopo "seq:T-179"; iniciar_resumos; executar_seq_T_179 || true; encerrar "seq:T-179" ;;
+      T-180) evento --tipo inicio --escopo "seq:T-180"; iniciar_resumos; executar_seq_T_180 || true; encerrar "seq:T-180" ;;
       *) falhar "tarefa sequencial desconhecida: '$ALVO' — veja as disponíveis com --listar" ;;
     esac ;;
 esac
