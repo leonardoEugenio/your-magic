@@ -1,0 +1,39 @@
+{
+ "frames": {
+  "roda": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 120
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 120,
+    "h": 120
+   },
+   "sourceSize": {
+    "w": 120,
+    "h": 120
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  }
+ },
+ "animations": {},
+ "meta": {
+  "app": "your-magic pixel-art",
+  "image": "roda.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 120,
+   "h": 120
+  },
+  "scale": "1"
+ }
+}

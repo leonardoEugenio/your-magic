@@ -23,6 +23,11 @@ import posesVermelho from "@/public/sprites/personagens/poses-vermelho.json";
 import tiles from "@/public/sprites/tiles/caverna.json";
 import bolhasCura from "@/public/sprites/efeitos/bolhas-cura.json";
 import sucata from "@/public/sprites/tiles/sucata.json";
+import hudPlacar from "@/public/sprites/hud/placar.json";
+import hudBalao from "@/public/sprites/hud/balao.json";
+import hudRoda from "@/public/sprites/hud/roda.json";
+import hudConstrucao from "@/public/sprites/hud/construcao.json";
+import hudTopo from "@/public/sprites/hud/topo.json";
 import type { ArmorLook } from "@/app/types/weapon";
 
 // Arte pronta em PNG (spritesheets gerados pela skill pixel-art, em
@@ -72,6 +77,12 @@ export const SHEETS = {
   armaduraMediaAzul: sheet("/sprites/personagens/armadura-media-azul.png", armaduraMediaAzul as RawSheet),
   armaduraPesadaVermelho: sheet("/sprites/personagens/armadura-pesada-vermelho.png", armaduraPesadaVermelho as RawSheet),
   armaduraPesadaAzul: sheet("/sprites/personagens/armadura-pesada-azul.png", armaduraPesadaAzul as RawSheet),
+  // be44: placar das bandeiras, balão de ajuda, roda de construção e ícones do topo.
+  hudPlacar: sheet("/sprites/hud/placar.png", hudPlacar as RawSheet),
+  hudBalao: sheet("/sprites/hud/balao.png", hudBalao as RawSheet),
+  hudRoda: sheet("/sprites/hud/roda.png", hudRoda as RawSheet),
+  hudConstrucao: sheet("/sprites/hud/construcao.png", hudConstrucao as RawSheet),
+  hudTopo: sheet("/sprites/hud/topo.png", hudTopo as RawSheet),
 };
 
 export type SheetName = keyof typeof SHEETS;
