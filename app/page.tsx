@@ -151,7 +151,7 @@ export default function Home() {
           paddingRight: "max(0.75rem, env(safe-area-inset-right))",
         }}
       >
-        <StatusBars health={view.self.health} maxHealth={view.self.maxHealth} slot={view.slotDetails[view.selectedSlot]} weaponWait={view.weaponWait} reserve={reserveOf(view)} />
+        <StatusBars health={view.self.health} maxHealth={view.self.maxHealth} slot={view.slotDetails[view.selectedSlot]} weaponWait={view.weaponWait} reserve={reserveOf(view)} stock={view.ammoStock} />
         <WeaponBar view={view} onOpenBackpack={() => inventory.setOpen(true)} onOpenShop={() => setShopOpen(true)} />
         {FORGE_ENABLED && (
           <WeaponForge

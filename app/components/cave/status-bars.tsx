@@ -6,7 +6,7 @@ import { WaitBorder } from "@/app/components/cave/wait-border";
 import { useWaitProgress } from "@/app/hooks/use-wait-progress";
 import { ItemIcon } from "@/app/components/cave/item-icon";
 import { MAX_HEALTH, type WeaponWait } from "@/app/types/cave";
-import type { AmmoKind } from "@/app/types/resources";
+import { AMMO_KINDS, AMMO_LABEL, emptyAmmo, type AmmoKind } from "@/app/types/resources";
 import type { SlotView } from "@/app/types/weapon";
 
 // Pixel art da skill pixel-art (be23): moldura em 3 partes, preenchimentos e ícones.
@@ -98,10 +98,33 @@ type StatusBarsProps = {
   weaponWait?: WeaponWait;
   // Munição que o jogador leva do tipo que a arma na mão gasta (sem ela, null).
   reserve?: { kind: AmmoKind; amount: number } | null;
+  // Munição que o jogador leva de cada tipo (os três contadores).
+  stock?: Record<AmmoKind, number>;
 };
 
-// Faixa logo acima da barra de armas: vida com 2/3 da largura e munição com 1/3 (be23).
-export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait, reserve = null }: StatusBarsProps) {
+// Os três contadores de munição que o jogador leva. O do tipo que a arma da mão gasta fica
+// em destaque; os vazios ficam apagados.
+function AmmoStock({ stock, active }: { stock: Record<AmmoKind, number>; active: AmmoKind | null }) {
+  return (
+    <div data-hud="ammo-stock" className="flex shrink-0 items-center gap-1">
+      {AMMO_KINDS.map((kind) => (
+        <span
+          key={kind}
+          title={`${AMMO_LABEL[kind]} que você leva`}
+          data-reserve={kind}
+          data-active={kind === active ? "true" : undefined}
+          className={`flex items-center border-2 px-0.5 text-[11px] font-bold text-white [text-shadow:1px_1px_0_#000] ${kind === active ? "border-cave-gold bg-cave-ink" : "border-transparent"} ${stock[kind] === 0 ? "opacity-50" : ""}`}
+        >
+          <ItemIcon frame={`municao-${kind}`} className="h-5 w-5" />
+          {stock[kind]}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+// Faixa logo acima da barra de armas: vida com metade da largura; na outra metade, os três contadores de munição e a barra da arma (be23).
+export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait, reserve = null, stock = emptyAmmo() }: StatusBarsProps) {
   // A vida pode ter casas decimais; a tela mostra arredondado para cima.
   const shownHealth = Math.ceil(Math.max(0, Math.min(maxHealth, health)));
   // Arma sem munição (soco e corpo a corpo): barra cheia, com "∞".
@@ -124,16 +147,11 @@ export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait, r
         </p>
       )}
       <div className="flex w-full gap-3">
-        <div className="min-w-0 basis-2/3">
+        <div className="min-w-0 basis-1/2">
           <Bar label="Vida" icon="coracao" fill="vida" fraction={shownHealth / maxHealth} now={shownHealth} max={maxHealth} text={String(shownHealth)} dataAttr="health" />
         </div>
-        <div className="flex min-w-0 basis-1/3 items-center gap-1">
-          {reserve && (
-            <span title={`Munição ${reserve.kind} que você leva`} data-reserve={reserve.kind} className="flex shrink-0 items-center text-[11px] font-bold text-white [text-shadow:1px_1px_0_#000]">
-              <ItemIcon frame={`municao-${reserve.kind}`} className="h-5 w-5" />
-              {reserve.amount}
-            </span>
-          )}
+        <div className="flex min-w-0 basis-1/2 items-center gap-1">
+          <AmmoStock stock={stock} active={reserve?.kind ?? null} />
           <Bar
             grow
             label="Munição"

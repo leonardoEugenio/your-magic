@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { SHOP_ITEMS } from "@/app/game/shop";
-import { flyToSlot } from "@/app/lib/fly-to-slot";
+import { flyToAmmo, flyToSlot } from "@/app/lib/fly-to-slot";
 import { itemsOfTab, type ShopTab } from "@/app/lib/shop-tabs";
 import type { ShopItem, ShopItemId } from "@/app/types/shop";
 import { ShopDetails } from "./shop-details";
@@ -53,11 +53,13 @@ export function WeaponShop({ points, industrial = 0, slotsFull, nextSlot = -1, o
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
-  // Compra liberada pelo botão: o ícone voa para a barra enquanto o servidor confirma.
+  // Compra liberada pelo botão: o ícone voa para onde vai parar enquanto o servidor confirma
+  // (a barra de armas, ou o contador de munição do tipo comprado).
   function handleBuy(id: ShopItemId) {
     const icon = document.querySelector<HTMLElement>("[data-shop-icon] [data-item-icon]");
-    // Só o que vai para a barra voa até ela: a munição vai para o estoque.
-    if (icon && !slotsFull && !SHOP_ITEMS.find((item) => item.id === id)?.pack) flyToSlot(icon, nextSlot + 1);
+    const pack = SHOP_ITEMS.find((item) => item.id === id)?.pack;
+    if (icon && pack) flyToAmmo(icon, pack.kind, pack.amount);
+    else if (icon && !slotsFull) flyToSlot(icon, nextSlot + 1);
     onBuy(id);
   }
 
