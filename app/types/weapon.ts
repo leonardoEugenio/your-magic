@@ -7,6 +7,7 @@ import type {
   WEAPON_TYPES,
   WeaponFieldName,
 } from "@/app/lib/weapon-schema";
+import type { AmmoKind } from "@/app/types/resources";
 
 export type WeaponType = (typeof WEAPON_TYPES)[number];
 
@@ -108,6 +109,9 @@ export type Weapon = WeaponSpec & {
   battery?: boolean;
   // Material industrial cobrado na recarga, além de `ammo_cost` (C4, be32).
   ammoIndustrialCost?: number;
+  // Munição que a recarga (R) gasta, uma por tiro: leve (pistola), média (shotgun) ou pesada (sniper).
+  // Sem ela (arco, C4), a recarga continua custando `ammo_cost` de materiais.
+  ammoType?: AmmoKind;
 };
 
 // Um espaço ocupado da barra. Fica pronta quando `progress` chega a `weapon.price`.
@@ -130,6 +134,8 @@ export type SlotView = {
   ammo: number | null;
   ammoCapacity: number | null;
   ammoCost: number | null;
+  // Munição que a recarga gasta (sem ela, a recarga custa materiais: arco e C4).
+  ammoType?: AmmoKind;
   // Material industrial da recarga (be32); 0 quando a arma não cobra.
   ammoIndustrialCost?: number;
   // Mira com o botão direito (sniper, pistola, binóculo) e o alcance do tiro, para o laser.

@@ -1,5 +1,6 @@
 import { BOW_DRAW } from "@/app/game/draw";
 import { STARTING_PUNCH } from "@/app/types/cave";
+import type { AmmoKind } from "@/app/types/resources";
 import type { ShopCategory, ShopItem, ShopItemId } from "@/app/types/shop";
 import type { Weapon } from "@/app/types/weapon";
 
@@ -8,6 +9,11 @@ import type { Weapon } from "@/app/types/weapon";
 // Cada item parte do soco e muda só o que a tabela do Catálogo manda.
 function item(id: ShopItemId, category: ShopCategory, changes: Partial<Weapon>): ShopItem {
   return { id, category, weapon: { ...STARTING_PUNCH, ...changes } };
+}
+
+// Pacote de munição: o jogador paga materiais e recebe `amount` tiros do tipo no estoque dele.
+function ammoPack(kind: AmmoKind, name: string, price: number, amount: number, description: string): ShopItem {
+  return { id: `municao-${kind}`, category: "municao", pack: { kind, amount }, weapon: { ...STARTING_PUNCH, name, price, description } };
 }
 
 export const SHOP_ITEMS: readonly ShopItem[] = [
@@ -87,7 +93,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("pistola", "arma", {
     name: "Pistola",
-    description: "6 balas de 25 de dano, uma a cada 450 ms (segure o mouse); recarga (R) de 600 ms.",
+    description: "6 balas de 25 de dano, uma a cada 450 ms (segure o mouse); recarga (R) de 600 ms, gastando munição leve.",
     price: 14,
     weapon_type: "projetil",
     damage: 2,
@@ -99,6 +105,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     cooldown: 450,
     ammo_capacity: 6,
     ammo_cost: 2,
+    ammoType: "leve",
     playerDamage: 25,
     reloadMs: 600,
     // Botão direito: a tela se afasta 2 blocos (sem laser: mira-se pelo mouse).
@@ -106,7 +113,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("shotgun", "arma", {
     name: "Shotgun",
-    description: "Cano duplo: 5 chumbos em leque até 4 células (metade da pistola). Quanto mais perto, mais dano: colado, todos juntos tiram metade da vida; mirando (botão direito, a tela se aproxima 2 blocos), até 70%. 2 tiros por carga.",
+    description: "Cano duplo: 5 chumbos em leque até 4 células (metade da pistola). Quanto mais perto, mais dano: colado, todos juntos tiram metade da vida; mirando (botão direito, a tela se aproxima 2 blocos), até 70%. 2 tiros por carga (recarga com munição média).",
     price: 16,
     weapon_type: "projetil",
     damage: 2,
@@ -116,6 +123,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     cooldown: 900,
     ammo_capacity: 2,
     ammo_cost: 2,
+    ammoType: "media",
     playerDamage: 10,
     reloadMs: 1200,
     pellets: { count: 5, spread: 24, near: 50, aimedNear: 70, far: 10 },
@@ -123,7 +131,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("sniper", "arma", {
     name: "Sniper",
-    description: "Rifle de caçador com luneta: bala com o dobro da velocidade e do alcance da pistola (16 células), 50 de dano. Botão direito mira: a tela se afasta até onde o tiro chega e um laser amarelo (só você vê) mostra onde ele vai; mirando, anda a 1/3 da velocidade.",
+    description: "Rifle de caçador com luneta: bala com o dobro da velocidade e do alcance da pistola (16 células), 50 de dano. Botão direito mira: a tela se afasta até onde o tiro chega e um laser amarelo (só você vê) mostra onde ele vai; mirando, anda a 1/3 da velocidade. Recarrega com munição pesada.",
     price: 22,
     weapon_type: "projetil",
     damage: 2,
@@ -134,11 +142,15 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     cooldown: 1200,
     ammo_capacity: 4,
     ammo_cost: 3,
+    ammoType: "pesada",
     playerDamage: 50,
     reloadMs: 1500,
     // A luneta afasta a tela devagar: o dobro do tempo da pistola e do binóculo.
     scope: { cells: 7, laser: "longo", zoomMs: 600 },
   }),
+  ammoPack("leve", "Munição leve", 4, 12, "12 balas leves, para a pistola. Recarregar (R) gasta uma por tiro que falta."),
+  ammoPack("media", "Munição média", 5, 10, "10 balas médias, para as armas de munição média (a shotgun, a torreta do baú e as que vierem). Recarregar (R) gasta uma por tiro que falta."),
+  ammoPack("pesada", "Munição pesada", 8, 8, "8 balas pesadas, para a sniper. Recarregar (R) gasta uma por tiro que falta."),
   item("bateria", "mundo", {
     name: "Bateria",
     description: "Encaixada na mineradora, liga ela por 5 minutos (1 minério industrial a cada 5 s). Não dá para tirar de volta.",

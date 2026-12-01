@@ -2,12 +2,14 @@
 
 import { InventoryHero } from "@/app/components/cave/inventory-hero";
 import { InventorySlot } from "@/app/components/cave/inventory-slot";
+import { ResourcesPanel } from "@/app/components/cave/resources-panel";
 import { ItemIcon } from "@/app/components/cave/item-icon";
 import { CloseIcon } from "@/app/components/cave/hud-icons";
 import { ShopFrame } from "@/app/components/cave/shop-frame";
 import { SlotIcon } from "@/app/components/cave/weapon-bar";
 import { useItemDrag } from "@/app/hooks/use-item-drag";
 import type { ItemArea, ItemRef } from "@/app/game/inventory";
+import type { ResourceId, TransferAmount, TransferDirection } from "@/app/types/resources";
 import type { PlayerView } from "@/app/types/cave";
 import type { SlotView } from "@/app/types/weapon";
 
@@ -15,6 +17,8 @@ type Props = {
   view: PlayerView;
   onMove: (from: ItemRef, to: ItemRef) => void;
   onQuick: (from: ItemRef) => void;
+  // Baú da base: passa um recurso (um, metade ou tudo) do jogador para o baú ou de volta.
+  onTransfer: (resource: ResourceId, amount: TransferAmount, direction: TransferDirection) => void;
   // Clique num atalho da barra: ele vai para a mão (o boneco do lado mostra na hora).
   onSelect: (slot: number) => void;
   onClose: () => void;
@@ -31,7 +35,7 @@ function itemAt(view: PlayerView, at: ItemRef): SlotView | null {
 // espaço da armadura. Arrastar troca de lugar; botão direito manda para o outro lado.
 type SlotProps = (area: ItemArea, index: number) => React.ComponentProps<typeof InventorySlot>;
 
-export function InventoryScreen({ view, onMove, onQuick, onSelect, onClose }: Props) {
+export function InventoryScreen({ view, onMove, onQuick, onTransfer, onSelect, onClose }: Props) {
   const { dragging, begin } = useItemDrag(onMove, (at) => at.area === "barra" && onSelect(at.index));
   const lifted = (at: ItemRef) => dragging?.from.area === at.area && dragging.from.index === at.index;
   const slotProps: SlotProps = (area, index) => {
@@ -45,7 +49,7 @@ export function InventoryScreen({ view, onMove, onQuick, onSelect, onClose }: Pr
       <ShopFrame label="Inventário">
         <InventoryHeader onClose={onClose} />
         <div className="flex flex-col-reverse gap-4 md:flex-row md:items-stretch">
-          <ItemGrids view={view} slotProps={slotProps} />
+          <LeftColumn view={view} slotProps={slotProps} onTransfer={onTransfer} />
           <CharacterPanel view={view} slotProps={slotProps} />
         </div>
       </ShopFrame>
@@ -54,6 +58,16 @@ export function InventoryScreen({ view, onMove, onQuick, onSelect, onClose }: Pr
           <SlotIcon slot={ghost} weapon={ghost.name} />
         </span>
       )}
+    </div>
+  );
+}
+
+// A mochila e a barra de atalhos, e embaixo os recursos (com o baú da base, quando se está perto dele).
+function LeftColumn({ view, slotProps, onTransfer }: { view: PlayerView; slotProps: SlotProps; onTransfer: Props["onTransfer"] }) {
+  return (
+    <div className="flex w-full flex-col gap-3 md:w-[40rem]">
+      <ItemGrids view={view} slotProps={slotProps} />
+      <ResourcesPanel view={view} onTransfer={onTransfer} />
     </div>
   );
 }
@@ -74,7 +88,7 @@ function InventoryHeader({ onClose }: { onClose: () => void }) {
 // A mochila (3 × 9) em cima e a barra de atalhos (1 a 9) embaixo, separada por uma faixa escura.
 function ItemGrids({ view, slotProps }: { view: PlayerView; slotProps: SlotProps }) {
   return (
-    <div className="flex w-full flex-col justify-between gap-3 md:w-[34rem]">
+    <div className="flex w-full flex-col justify-between gap-3">
       <ol aria-label="Mochila" className="grid grid-cols-9 gap-1 bg-black/30 p-1.5">
         {Array.from({ length: view.backpack?.length ?? 0 }, (_, index) => <InventorySlot key={index} {...slotProps("mochila", index)} />)}
       </ol>

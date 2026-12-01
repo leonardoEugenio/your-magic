@@ -26,14 +26,15 @@ type WeaponShopProps = {
 
 // Por que o item não pode ser comprado agora (null = pode).
 function blockedReason(item: ShopItem, points: number, industrial: number, slotsFull: boolean): string | null {
-  if (slotsFull) return "Barra e mochila cheias";
-  if (points < item.weapon.price) return `Faltam ${item.weapon.price - points} de matéria`;
+  // Munição não ocupa espaço: só precisa de materiais.
+  if (slotsFull && !item.pack) return "Barra e mochila cheias";
+  if (points < item.weapon.price) return `Faltam ${item.weapon.price - points} de materiais`;
   const lacking = item.weapon.industrialPrice ?? 0;
   if (industrial < lacking) return `Faltam ${lacking - industrial} de industrial`;
   return null;
 }
 
-// Loja (be14): armas e equipamentos prontos, pagos com pontos de matéria. O visual
+// Loja (be14): armas e equipamentos prontos, pagos com materiais. O visual
 // imita o mapa: moldura de parede e fundo de chão da caverna. Quem decide a compra
 // é o servidor; aqui o botão só evita pedidos inúteis.
 export function WeaponShop({ points, industrial = 0, slotsFull, nextSlot = -1, onBuy, onClose }: WeaponShopProps) {
@@ -55,7 +56,8 @@ export function WeaponShop({ points, industrial = 0, slotsFull, nextSlot = -1, o
   // Compra liberada pelo botão: o ícone voa para a barra enquanto o servidor confirma.
   function handleBuy(id: ShopItemId) {
     const icon = document.querySelector<HTMLElement>("[data-shop-icon] [data-item-icon]");
-    if (icon && !slotsFull) flyToSlot(icon, nextSlot + 1);
+    // Só o que vai para a barra voa até ela: a munição vai para o estoque.
+    if (icon && !slotsFull && !SHOP_ITEMS.find((item) => item.id === id)?.pack) flyToSlot(icon, nextSlot + 1);
     onBuy(id);
   }
 

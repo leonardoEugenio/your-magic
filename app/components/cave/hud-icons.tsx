@@ -4,16 +4,6 @@ type IconProps = { className?: string };
 
 const PIXEL = { shapeRendering: "crispEdges" } as const;
 
-// Cristal de matéria: losango violeta com brilho.
-export function MatterIcon({ className }: IconProps) {
-  return (
-    <svg viewBox="0 0 16 16" aria-hidden="true" className={className} style={PIXEL}>
-      <path d="M8 1 L14 8 L8 15 L2 8 Z" fill="#a855f7" stroke="#1c1326" strokeWidth="1" />
-      <path d="M8 3 L11 8 L8 8 Z" fill="#d8b4fe" />
-    </svg>
-  );
-}
-
 // Seta apontando para a direita; quem usa gira com `transform`.
 export function ArrowIcon({ className }: IconProps) {
   return (

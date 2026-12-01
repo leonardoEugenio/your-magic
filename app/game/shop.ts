@@ -5,6 +5,7 @@ import { emitSound } from "@/app/game/sound";
 import { STONE_ARMORS } from "@/app/game/armor-catalog";
 import { SHOP_ITEMS as WEAPON_ITEMS } from "@/app/game/shop-catalog";
 import type { Cave, CavePlayer } from "@/app/types/cave";
+import type { AmmoKind } from "@/app/types/resources";
 import type { Weapon } from "@/app/types/weapon";
 import type { BuyResult, ShopItem, ShopItemId } from "@/app/types/shop";
 
@@ -24,8 +25,10 @@ export function buyItem(cave: Cave, playerId: string, itemId: ShopItemId): BuyRe
   const player = cave.players.get(playerId);
   if (!player) return "unknown-player";
 
-  const { weapon } = shopItem(itemId);
+  const found = shopItem(itemId);
+  const { weapon } = found;
   if (player.points < weapon.price) return "no-matter";
+  if (found.pack) return buyAmmoPack(cave, player, found.pack, weapon.price);
   if (player.industrial < (weapon.industrialPrice ?? 0)) return "no-industrial";
   if (weapon.armor) return buyArmor(cave, player, weapon);
   // Barra cheia: o item entra na mochila (primeiro espaço vazio), sem ir para a mão.
@@ -44,6 +47,14 @@ export function buyItem(cave: Cave, playerId: string, itemId: ShopItemId): BuyRe
   player.slots[slot] = bought;
   player.selectedSlot = slot;
   player.forges += 1;
+  return "bought";
+}
+
+// Munição: paga os materiais e a munição vai direto para o estoque (não ocupa espaço no inventário).
+function buyAmmoPack(cave: Cave, player: CavePlayer, pack: { kind: AmmoKind; amount: number }, price: number): BuyResult {
+  player.points -= price;
+  player.ammoStock[pack.kind] += pack.amount;
+  emitSound(cave, "moeda-compra", player.exact, player.id);
   return "bought";
 }
 

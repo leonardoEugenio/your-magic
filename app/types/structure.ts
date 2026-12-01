@@ -5,7 +5,7 @@ import type { TurretState, VisibleTurret } from "@/app/types/turret";
 // base. Cada tipo tem uma chave de arte própria. Hoje o desenho é genérico, e
 // depois cada chave ganha a sua textura, sem mexer nas regras.
 
-export const STRUCTURE_TYPES = ["muro", "portao", "parede_casa", "porta", "escada", "torre", "torre_entrada", "torre_plataforma", "torreta"] as const;
+export const STRUCTURE_TYPES = ["muro", "portao", "parede_casa", "porta", "escada", "torre", "torre_entrada", "torre_plataforma", "torreta", "bau"] as const;
 export type StructureType = (typeof STRUCTURE_TYPES)[number];
 // O que o jogador pode construir (as peças da casa já vêm prontas).
 // be39: a torreta entrou no menu de construção (antes era item da loja).
@@ -22,7 +22,7 @@ export type Passable = "none" | "team" | "all";
 // O soco tira 0,5 por golpe e a picareta 6.
 export type StructureInfo = {
   name: string;
-  // Matéria cobrada ao construir; desmontar devolve metade (para baixo).
+  // Materiais cobrados ao construir (saem do baú do time); desmontar devolve metade (para baixo) ao baú.
   cost: number;
   // Material industrial cobrado ao construir (be39, a torreta); desmontar não devolve.
   industrialCost?: number;
@@ -47,8 +47,10 @@ export const STRUCTURES: Record<StructureType, StructureInfo> = {
   torre_entrada: { name: "Torre de Vigia (entrada)", cost: 0, health: 400, passable: "team", blocksSight: false, art: "structure/torre_entrada" },
   // Plataforma, junto do muro: de baixo é um bloco sólido; de cima, onde se fica.
   torre_plataforma: { name: "Torre de Vigia", cost: 0, health: 400, passable: "none", blocksSight: true, art: "structure/torre_plataforma" },
-  // be39: a torreta custa 100 de matéria + 20 industrial; desmontar devolve metade da matéria (ASM-277).
+  // be39: a torreta custa 100 de materiais + 20 industrial (do baú); desmontar devolve metade dos materiais (ASM-277).
   // Cai com 2 C4, como o muro. Não tapa a visão (ASM-279).
+  // Baú da base (um por time, dentro da casa): já nasce pronto, ninguém o constrói nem o quebra.
+  bau: { name: "Baú", cost: 0, health: 300, passable: "none", blocksSight: false, art: "structure/bau" },
   torreta: { name: "Torreta", cost: 100, industrialCost: 20, health: 200, passable: "none", blocksSight: false, art: "structure/torreta" },
 };
 

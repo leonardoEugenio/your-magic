@@ -94,12 +94,14 @@ export function build(cave: Cave, playerId: string, type: BuildableType, x: numb
   }
   // A torre fica no lugar de um muro, não atrás dele: se atrás da plataforma já há uma parede, não vale.
   if (type === "torre" && isWallPiece(structureAt(cave, cells[1].x + step.x, cells[1].y + step.y)?.type ?? "torre")) return "behind-wall";
+  // Construir gasta os materiais do baú do time, nunca os do jogador.
   const { cost, industrialCost = 0, health } = STRUCTURES[type];
-  if (!free && player.points < cost) return "no-matter";
-  if (!free && player.industrial < industrialCost) return "no-industrial";
+  const chest = cave.chests[player.team];
+  if (!free && chest.points < cost) return "no-matter";
+  if (!free && chest.industrial < industrialCost) return "no-industrial";
   if (!free) {
-    player.points -= cost;
-    player.industrial -= industrialCost;
+    chest.points -= cost;
+    chest.industrial -= industrialCost;
   }
   const base = { team: player.team, health, ownerId: player.id };
   emitSound(cave, "construcao-colocada", { x, y });
@@ -119,7 +121,7 @@ export function build(cave: Cave, playerId: string, type: BuildableType, x: numb
 
 export type DismantleResult = "dismantled" | "not-yours" | "indestructible" | "too-far" | "empty" | "on-roof" | "unknown-player";
 
-// Desmonta uma construção do próprio time e devolve metade do custo.
+// Desmonta uma construção do próprio time e devolve metade do custo ao baú.
 export function dismantle(cave: Cave, playerId: string, x: number, y: number): DismantleResult {
   const player = cave.players.get(playerId);
   if (!player) return "unknown-player";
@@ -132,7 +134,8 @@ export function dismantle(cave: Cave, playerId: string, x: number, y: number): D
   // A torre sai inteira (as duas células) e devolve metade do preço dela.
   const refund = structure.mate === undefined ? STRUCTURES[structure.type].cost : STRUCTURES.torre.cost;
   removeStructure(cave, indexOf(cave, x, y));
-  player.points += Math.floor(refund / 2);
+  // A metade do preço volta para o baú do time (de onde saiu).
+  cave.chests[player.team].points += Math.floor(refund / 2);
   return "dismantled";
 }
 

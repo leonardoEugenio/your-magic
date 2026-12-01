@@ -5,6 +5,7 @@ import { SLOT_COUNT, type PlayerView } from "@/app/types/cave";
 import { CHEAT_IDS } from "@/app/types/cheats";
 import type { NoticeCode } from "@/app/types/notice";
 import { SHOP_ITEM_IDS } from "@/app/types/shop";
+import { RESOURCE_IDS, TRANSFER_AMOUNTS, TRANSFER_DIRECTIONS } from "@/app/types/resources";
 import { BUILDABLE_TYPES, TOWER_DIRECTIONS } from "@/app/types/structure";
 import type { BuildResult } from "@/app/game/structures";
 import type { SlotStatus } from "@/app/types/weapon";
@@ -54,8 +55,10 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   // Loja (be14): só o id do item vale. Preço e atributos que vierem junto são
   // descartados pelo Zod (objeto sem .strict()): o catálogo é do servidor.
   z.object({ type: z.literal("buyItem"), item: z.enum(SHOP_ITEM_IDS) }),
-  // Tecla G: solta a bandeira que está carregando (pique bandeira).
-  z.object({ type: z.literal("dropFlag") }),
+  // Tecla G: solta a bandeira que está carregando (pique bandeira) ou, sem ela, o item da mão.
+  z.object({ type: z.literal("drop") }),
+  // Baú da base (perto dele): passa um recurso (um, metade ou tudo) do jogador para o baú ou de volta.
+  z.object({ type: z.literal("transfer"), resource: z.enum(RESOURCE_IDS), amount: z.enum(TRANSFER_AMOUNTS), direction: z.enum(TRANSFER_DIRECTIONS) }),
   // Tecla F: detona todos os C4 do jogador.
   z.object({ type: z.literal("detonate") }),
   // Renascer depois do tempo na lápide.
@@ -80,21 +83,30 @@ export const FORGE_ERROR_MESSAGES: Record<ForgeErrorCode, string> = {
   CONSTRUCAO_EM_ANDAMENTO: "Termine a arma em construção primeiro",
 };
 
-// Recarga (tecla R) sem pontos de matéria suficientes.
-// be39: MATERIAIS_INSUFICIENTES é a recarga da torreta (tecla F), que cobra os dois materiais.
-export type AmmoErrorCode = "SEM_MATERIA" | "SEM_INDUSTRIAL" | "MATERIAIS_INSUFICIENTES";
+// Recarga (tecla R) sem o que ela gasta: munição (pistola, shotgun e sniper) ou materiais (arco e C4).
+// be39: SEM_MUNICAO_NO_BAU é a recarga da torreta (tecla F), que tira a munição média do baú do time.
+export type AmmoErrorCode = "SEM_MATERIA" | "SEM_INDUSTRIAL" | "SEM_MUNICAO" | "SEM_MUNICAO_NO_BAU";
 
 export const AMMO_ERROR_MESSAGES: Record<AmmoErrorCode, string> = {
-  SEM_MATERIA: "Sem matéria para munição",
-  SEM_INDUSTRIAL: "Sem material industrial para munição",
-  MATERIAIS_INSUFICIENTES: "Materiais insuficientes",
+  SEM_MATERIA: "Sem materiais para a recarga",
+  SEM_INDUSTRIAL: "Sem material industrial para a recarga",
+  SEM_MUNICAO: "Sem munição para recarregar",
+  SEM_MUNICAO_NO_BAU: "Sem munição média no baú",
+};
+
+// Baú da base: longe demais para mexer nele, ou nada do recurso para passar.
+export type ChestErrorCode = "BAU_LONGE" | "BAU_SEM_RECURSO";
+
+export const CHEST_ERROR_MESSAGES: Record<ChestErrorCode, string> = {
+  BAU_LONGE: "Chegue perto do baú da base",
+  BAU_SEM_RECURSO: "Não há nada disso para passar",
 };
 
 // Compra na loja recusada: saldo menor que o preço ou barra cheia.
 export type ShopErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "SEM_ESPACO";
 
 export const SHOP_ERROR_MESSAGES: Record<ShopErrorCode, string> = {
-  MATERIA_INSUFICIENTE: "Matéria insuficiente para comprar",
+  MATERIA_INSUFICIENTE: "Materiais insuficientes para comprar",
   INDUSTRIAL_INSUFICIENTE: "Material industrial insuficiente para comprar",
   SEM_ESPACO: FORGE_ERROR_MESSAGES.SEM_ESPACO,
 };
@@ -103,8 +115,8 @@ export const SHOP_ERROR_MESSAGES: Record<ShopErrorCode, string> = {
 export type BuildErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "FORA_DA_BASE" | "LONGE_DEMAIS" | "CELULA_OCUPADA" | "NO_TELHADO" | "DENTRO_DA_CASA" | "TORRE_ATRAS_DO_MURO";
 
 export const BUILD_ERROR_MESSAGES: Record<BuildErrorCode, string> = {
-  MATERIA_INSUFICIENTE: "Matéria insuficiente para construir",
-  INDUSTRIAL_INSUFICIENTE: "Material industrial insuficiente para construir",
+  MATERIA_INSUFICIENTE: "Faltam materiais no baú da base para construir",
+  INDUSTRIAL_INSUFICIENTE: "Falta material industrial no baú da base para construir",
   FORA_DA_BASE: "Só dá para construir na área da sua base",
   LONGE_DEMAIS: "Chegue mais perto para construir",
   CELULA_OCUPADA: "Não dá para construir aí",
@@ -125,7 +137,7 @@ export const BUILD_ERROR_CODE: Partial<Record<BuildResult, BuildErrorCode>> = {
   "behind-wall": "TORRE_ATRAS_DO_MURO",
 };
 
-export type ServerErrorCode = RoomError | LobbyError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | BuildErrorCode | "MENSAGEM_INVALIDA";
+export type ServerErrorCode = RoomError | LobbyError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | BuildErrorCode | ChestErrorCode | "MENSAGEM_INVALIDA";
 
 export type ServerMessage =
   | { type: "rooms"; rooms: RoomSummary[] }

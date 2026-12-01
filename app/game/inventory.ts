@@ -73,3 +73,17 @@ export function quickMove(player: CavePlayer, from: ItemRef): boolean {
   const index = (list(player, toArea) ?? []).findIndex((slot) => slot === null);
   return index !== -1 && moveItem(player, from, { area: toArea, index });
 }
+
+// Entrega um item que o jogador pegou do chão: primeiro um atalho vazio da barra (1 a 9) e, com a
+// barra cheia, a mochila. A armadura só vai para a mochila. Devolve false se não há lugar (nada muda).
+export function giveItem(player: CavePlayer, slot: WeaponSlot): boolean {
+  const bar = slot.weapon.armor ? -1 : player.slots.findIndex((candidate) => candidate === null);
+  if (bar !== -1) {
+    player.slots[bar] = slot;
+    return true;
+  }
+  const bag = freeBackpackSlot(player);
+  if (bag === -1) return false;
+  player.backpack[bag] = slot;
+  return true;
+}

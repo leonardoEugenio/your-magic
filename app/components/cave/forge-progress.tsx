@@ -3,7 +3,7 @@ import type { SlotView } from "@/app/types/weapon";
 type ForgeProgressProps = {
   // Prompt que a IA está transformando em arma (enquanto ela não responde).
   creating?: string;
-  // Arma em construção, esperando pontos de matéria.
+  // Arma em construção, esperando materiais.
   pending?: SlotView;
 };
 

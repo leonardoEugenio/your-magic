@@ -29,6 +29,8 @@ import { fullMapRows, revealedWindow } from "@/app/game/reveal";
 import { weaponWait } from "@/app/game/weapon-wait";
 import { projectileWidthOf } from "@/app/game/projectile";
 import { turretReloadView } from "@/app/game/turret";
+import { chestView } from "@/app/game/chest";
+import { groundItemsView } from "@/app/game/ground-items";
 
 const HIDDEN = " ";
 const keyOf = ({ x, y }: Position): string => `${x},${y}`;
@@ -48,6 +50,7 @@ function slotView(slot: WeaponSlot): SlotView {
     ammo: isRanged(slot.weapon) ? slot.ammo : null,
     ammoCapacity: isRanged(slot.weapon) ? slot.weapon.ammo_capacity : null,
     ammoCost: isRanged(slot.weapon) ? slot.weapon.ammo_cost : null,
+    ...(slot.weapon.ammoType && { ammoType: slot.weapon.ammoType }),
     ammoIndustrialCost: isRanged(slot.weapon) ? (slot.weapon.ammoIndustrialCost ?? 0) : 0,
     ...(slot.weapon.scope && { scope: slot.weapon.scope, range: slot.weapon.max_range }),
     ...(slot.weapon.draw && { draw: true }),
@@ -122,6 +125,12 @@ function withMinerHum(cave: Cave, me: CavePlayer, now: number) {
 function withTurretReload(cave: Cave, me: CavePlayer) {
   const turretReload = turretReloadView(cave, me);
   return turretReload ? { turretReload } : {};
+}
+
+// O baú do time entra na view só para quem está na área da base (a chave some fora dela).
+function withChest(cave: Cave, me: CavePlayer) {
+  const chest = chestView(cave, me);
+  return chest ? { chest } : {};
 }
 
 export function buildView(cave: Cave, playerId: string, now = Date.now()): PlayerView {
@@ -235,10 +244,13 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     selectedSlot: me.selectedSlot,
     points: me.points,
     industrial: me.industrial,
+    ammoStock: { ...me.ammoStock },
+    ...withChest(cave, me),
+    plantedCharges: cave.charges.filter((charge) => charge.ownerId === playerId).length,
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
+    ...{ projectiles, cracks, charges, explosions, groundItems: groundItemsView(cave, originX, originY, seenFrom), ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
     lit: litInView,
     ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),
     allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),

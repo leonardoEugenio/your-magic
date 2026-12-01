@@ -109,5 +109,7 @@ export function canBuildAt(view: PlayerView, item: BuildableType, at: Cell, moti
     if (there && isWallPiece(there.type)) return false;
   }
   const { cost, industrialCost = 0 } = STRUCTURES[item];
-  return cells.every(cellOk) && (free || (view.points >= cost && (view.industrial ?? 0) >= industrialCost));
+  // Construir gasta os materiais do baú da base (nunca os do jogador).
+  const stock = view.chest;
+  return cells.every(cellOk) && (free || (stock !== undefined && stock.points >= cost && stock.industrial >= industrialCost));
 }

@@ -29,7 +29,8 @@ export function projectileWidthOf(weapon: Weapon): number {
 }
 
 export type FireResult = "shot" | "no-ammo";
-export type ReloadResult = "reloaded" | "full" | "no-matter" | "no-industrial" | "not-ranged";
+// "no-ammo": a arma gasta munição (leve, média ou pesada) e o jogador não tem nenhuma dela.
+export type ReloadResult = "reloaded" | "full" | "no-matter" | "no-industrial" | "no-ammo" | "not-ranged";
 
 let nextProjectileId = 1;
 
@@ -230,8 +231,8 @@ export function fireFromTurret(cave: Cave, turret: { ownerId: string; team: Team
 }
 
 // Recarga automática (Arco, be15): chegou a hora, paga `ammo_cost` e enche a
-// carga. Sem matéria, a recarga é cancelada e a arma fica vazia (R tenta de
-// novo). Devolve true se a carga ou a matéria mudaram.
+// carga. Sem materiais, a recarga é cancelada e a arma fica vazia (R tenta de
+// novo). Devolve true se a carga ou os materiais mudaram.
 function finishAutoReload(player: CavePlayer, slot: WeaponSlot, now: number): boolean {
   if (slot.reloadAt === undefined || now < slot.reloadAt) return false;
   slot.reloadAt = undefined;
@@ -267,22 +268,38 @@ export function stepProjectiles(cave: Cave, now: number): boolean {
   return changed;
 }
 
-// Tecla R: paga `ammo_cost` pontos de matéria (e `ammoIndustrialCost` de
-// material industrial, no C4, be32) e enche a carga da arma de
-// distância selecionada. Carga cheia não cobra. Arma com `reloadMs` (Pistola)
-// fica esse tempo sem disparar depois de recarregar.
+// Tecla R: enche a carga da arma de distância selecionada. Pistola, shotgun e sniper gastam
+// munição (uma por tiro que falta, da leve, média e pesada): com menos munição do que falta, a
+// carga enche só até onde dá; sem nenhuma, não recarrega. Arco e C4 pagam `ammo_cost` materiais
+// (o C4, também `ammoIndustrialCost` de material industrial, be32). Carga cheia não cobra. Arma
+// com `reloadMs` (Pistola) fica esse tempo sem disparar depois de recarregar.
 export function reload(cave: Cave, id: string, now = 0): ReloadResult {
   const player = cave.players.get(id);
   const slot = player?.slots[player.selectedSlot];
   if (!player || !slot || !isReady(slot) || !isRanged(slot.weapon)) return "not-ranged";
   if (slot.ammo >= slot.weapon.ammo_capacity) return "full";
+  const paid = payReload(player, slot);
+  if (paid !== "ok") return paid;
+  if (slot.weapon.reloadMs) player.reloadReadyAt = now + slot.weapon.reloadMs;
+  return "reloaded";
+}
+
+// Cobra a recarga e põe os tiros na arma; devolve o motivo se não deu.
+function payReload(player: CavePlayer, slot: WeaponSlot): "ok" | "no-matter" | "no-industrial" | "no-ammo" {
+  const { ammoType, ammo_capacity: capacity } = slot.weapon;
+  if (ammoType) {
+    const missing = capacity - slot.ammo;
+    const loaded = cheatOn(player, "infiniteAmmo") ? missing : Math.min(missing, player.ammoStock[ammoType]);
+    if (loaded <= 0) return "no-ammo";
+    if (!cheatOn(player, "infiniteAmmo")) player.ammoStock[ammoType] -= loaded;
+    slot.ammo += loaded;
+    return "ok";
+  }
   const industrialCost = slot.weapon.ammoIndustrialCost ?? 0;
   if (player.points < slot.weapon.ammo_cost) return "no-matter";
   if (player.industrial < industrialCost) return "no-industrial";
-
   player.points -= slot.weapon.ammo_cost;
   player.industrial -= industrialCost;
-  slot.ammo = slot.weapon.ammo_capacity;
-  if (slot.weapon.reloadMs) player.reloadReadyAt = now + slot.weapon.reloadMs;
-  return "reloaded";
+  slot.ammo = capacity;
+  return "ok";
 }

@@ -245,9 +245,69 @@ const torreta = () => sprite(S, S, (t) => {
   t.r(9, 6, 6, 3, base('metal'));                        // cano grosso
 }, { luz: 'cima-esq', depois: (t) => { t.r(2, 10, 12, 1, tom('metal', 0)); t.r(9, 6, 6, 1, tom('metal', 0)); t.r(6, 7, 2, 2, tom('metal', 1)); t.p(14, 7, TINTA); t.p(5, 5, tom('calca', 0)); } });
 
+
+// ---- recursos (inventário, baú e loja) ----
+// materiais (o recurso de construção): uma pilha com os três materiais de um canteiro, pedra, tábuas de madeira
+// e uma barra de metal em cima. Nada de joia: o nome é "materiais" e o desenho é de coisa de obra.
+const material = () => sprite(S, S, (t) => {
+  t.r(1, 9, 7, 6, base('pedra'));                                         // bloco de pedra
+  t.r(8, 10, 7, 5, base('madeira'));                                      // pilha de tábuas
+  t.poli([[4, 3], [11, 3], [12, 9], [3, 9]], base('metal'));              // barra de metal por cima
+}, { depois: (t) => {
+  t.r(4, 3, 7, 1, tom('metal', 0)); t.p(5, 5, '#ffffff'); t.r(4, 7, 8, 1, tom('metal', 2));   // brilho e sombra da barra
+  t.r(2, 10, 5, 1, tom('pedra', 0)); t.linha(5, 11, 3, 14, tom('pedra', 3)); t.p(6, 13, tom('pedra', 2));   // topo claro e uma rachadura em diagonal
+  t.r(9, 12, 5, 1, tom('madeira', 3)); t.r(9, 14, 5, 1, tom('madeira', 3)); t.r(9, 10, 5, 1, tom('madeira', 0));   // fendas entre as tábuas
+} });
+
+// material industrial: pedaço de rocha escura com veios de minério azul-ciano
+const industrial = () => sprite(S, S, (t) => {
+  t.poli([[2, 10], [4, 4], [9, 2], [14, 5], [14, 12], [8, 14], [3, 13]], base('pedra'));
+}, { depois: (t) => {
+  t.linha(5, 6, 8, 9, tom('magia', 1)); t.linha(8, 9, 12, 7, tom('magia', 1)); t.linha(8, 9, 7, 12, tom('magia', 1));
+  t.p(5, 6, tom('magia', 0)); t.p(12, 7, tom('magia', 0)); t.p(7, 12, tom('magia', 2));
+  t.r(5, 3, 3, 1, tom('pedra', 0)); t.p(4, 5, tom('pedra', 0));
+} });
+
+// munição leve: três balas pequenas de latão (a da pistola)
+const municaoLeve = () => sprite(S, S, (t) => {
+  for (const x of [1, 6, 11]) {
+    t.r(x, 7, 4, 7, base('ouro'));                                   // estojo
+    t.r(x, 4, 4, 3, base('couro'));                                  // ponta de cobre
+  }
+}, { contorno: true, depois: (t) => {
+  for (const x of [1, 6, 11]) { t.r(x, 7, 1, 6, tom('ouro', 0)); t.r(x, 12, 4, 1, tom('ouro', 2)); t.p(x, 4, tom('couro', 0)); }
+} });
+
+// munição média: dois cartuchos de calibre médio, genéricos (serve para qualquer arma de munição média):
+// ponta de aço arredondada, estojo de latão com a ranhura do meio. Entre a leve (pequena, ponta de cobre)
+// e a pesada (um só, grande, com a faixa vermelha).
+const municaoMedia = () => sprite(S, S, (t) => {
+  for (const x of [2, 9]) {
+    t.poli([[x + 2.5, 1], [x + 5, 4], [x + 5, 6], [x, 6], [x, 4]], base('metal'));   // ponta de aço
+    t.r(x, 6, 5, 9, base('ouro'));                                                  // estojo de latão
+  }
+}, { depois: (t) => {
+  for (const x of [2, 9]) {
+    t.r(x, 6, 5, 1, tom('metal', 3));                                               // base da ponta
+    t.r(x, 10, 5, 1, tom('ouro', 2));                                               // ranhura
+    t.r(x, 6, 1, 9, tom('ouro', 0)); t.r(x, 14, 5, 1, tom('ouro', 2));
+    t.r(x, 3, 1, 3, tom('metal', 0));
+  }
+} });
+
+// munição pesada: um projétil grande de fuzil (ponta de aço, estojo de latão com uma ranhura)
+const municaoPesada = () => sprite(S, S, (t) => {
+  t.poli([[7, 0], [11, 5], [11, 7], [5, 7], [5, 5]], base('metal'));  // ponta
+  t.r(5, 7, 6, 8, base('ouro'));                                      // estojo
+}, { depois: (t) => {
+  t.r(5, 7, 6, 1, tom('metal', 3)); t.r(5, 11, 6, 1, tom('ouro', 3)); t.r(5, 7, 1, 8, tom('ouro', 0)); t.r(5, 2, 1, 5, tom('metal', 0));
+  t.r(5, 14, 6, 1, tom('ouro', 2));
+  t.r(5, 8, 6, 1, tom('vermelho', 1));                                       // faixa vermelha: é a mais pesada
+} });
+
 export const ITENS = () => ({
   espada: espada(), picareta: picareta(), pistola: pistola(), bomba: bomba(), arco: arco(), 'arco-puxado-1': arco(2), 'arco-puxado-2': arco(4), bateria: bateria(), lapide: lapide(), c4: c4(), detonador: detonador(), sniper: sniper(), binoculo: binoculo(), machado: machado(), shotgun: shotgun(), mochila: mochila(), loja: loja(), coroa: coroa(), cadeado: cadeado(false), 'cadeado-aberto': cadeado(true), chave: chave(), espadas: espadas(), torreta: torreta(), 'armadura-vazia': armaduraVazia(), 'armadura-leve': armaduraPedra(1), 'armadura-media': armaduraPedra(2), 'armadura-pesada': armaduraPedra(3),
-  bau: bau(), coracao: coracao(), 'pocao-vida': pocao('vermelho'),
+  bau: bau(), material: material(), industrial: industrial(), 'municao-leve': municaoLeve(), 'municao-media': municaoMedia(), 'municao-pesada': municaoPesada(), coracao: coracao(), 'pocao-vida': pocao('vermelho'),
 });
 
 export default function () {

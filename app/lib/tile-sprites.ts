@@ -30,6 +30,7 @@ const STRUCTURE_FRAME: Partial<Record<StructureType, [string, string]>> = {
   parede_casa: ["parede-casa", "parede-casa-rachada"],
   porta: ["porta", "porta-rachada"],
   escada: ["escada", "escada"],
+  bau: ["bau", "bau"],
 };
 
 function paintFloor(ctx: CanvasRenderingContext2D, props: TileArtProps, left: number, top: number) {

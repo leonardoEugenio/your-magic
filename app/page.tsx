@@ -23,6 +23,7 @@ import { heldScopeOf } from "@/app/lib/scope-view";
 import { VIEW_WIDTH } from "@/app/types/cave";
 import { useMapToggle } from "@/app/hooks/use-map-toggle";
 import { useInventory } from "@/app/hooks/use-inventory";
+import { BaseStock } from "@/app/components/cave/base-stock";
 import { StatusBars } from "@/app/components/cave/status-bars";
 import { WeaponForge } from "@/app/components/cave/weapon-forge";
 import { WeaponShop } from "@/app/components/cave/weapon-shop";
@@ -32,6 +33,7 @@ import { useMoveKeys } from "@/app/hooks/use-move-keys";
 import { useRoom } from "@/app/hooks/use-room";
 import { useShadowSetting } from "@/app/hooks/use-shadow-setting";
 import { isForgeEnabled } from "@/app/lib/forge-flag";
+import { reserveOf } from "@/app/lib/resource-view";
 
 // Forja por IA desligada por padrão (be14); ver app/lib/forge-flag.ts.
 const FORGE_ENABLED = isForgeEnabled(process.env.NEXT_PUBLIC_WEAPON_FORGE);
@@ -81,6 +83,13 @@ export default function Home() {
   const inventory = useInventory(view === null || view.death !== undefined || teamsOpen || shopOpen);
   // Mapa inteiro (M): aberto, as teclas do jogo também param.
   const worldMap = useMapToggle(view === null || teamsOpen || shopOpen || inventory.open);
+  // Tecla F: perto da torreta recarrega (servidor); senão, perto do baú sem C4 plantado, abre o baú
+  // (o inventário mostra o baú quando se está perto); senão detona os C4 (servidor).
+  const interact = () => {
+    const openChest = view?.chest?.near && !view.turretReload && !view.plantedCharges;
+    if (openChest) inventory.setOpen(true);
+    else detonate();
+  };
   useMoveKeys(view !== null && !view.death && !teamsOpen && !shopOpen && !inventory.open && !worldMap.open, {
     onMove: move,
     onAttack: attack,
@@ -88,8 +97,8 @@ export default function Home() {
     onCycleSlot: cycleSlot,
     onReload: reload,
     onOpenShop: () => setShopOpen(true),
-    onDetonate: detonate,
-    onDropFlag: () => send({ type: "dropFlag" }),
+    onDetonate: interact,
+    onDrop: () => send({ type: "drop" }),
   });
 
   // Fora de sala: tela inicial (criar, código, salas abertas). Na sala sem partida: lobby.
@@ -120,6 +129,7 @@ export default function Home() {
         <CaveView key={`${view.round ?? 0}-${view.team}`} view={view} username={view.self.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} onSend={send} aiming={{ scoping, onScope: scope, onDraw: draw }} />
         <ViewportMask />
         <FlagStatus view={view} />
+        <BaseStock view={view} />
         <Minimap view={view} />
         <AllyMarkers view={view} zoom={scoping && heldScopeOf(view) ? (VIEW_WIDTH + 2 * heldScopeOf(view)!.cells) / VIEW_WIDTH : 1} />
         {/* Avisos fixos do alto, um embaixo do outro (nunca um por cima do outro). */}
@@ -141,7 +151,7 @@ export default function Home() {
           paddingRight: "max(0.75rem, env(safe-area-inset-right))",
         }}
       >
-        <StatusBars health={view.self.health} maxHealth={view.self.maxHealth} slot={view.slotDetails[view.selectedSlot]} weaponWait={view.weaponWait} />
+        <StatusBars health={view.self.health} maxHealth={view.self.maxHealth} slot={view.slotDetails[view.selectedSlot]} weaponWait={view.weaponWait} reserve={reserveOf(view)} />
         <WeaponBar view={view} onOpenBackpack={() => inventory.setOpen(true)} onOpenShop={() => setShopOpen(true)} />
         {FORGE_ENABLED && (
           <WeaponForge
@@ -161,7 +171,7 @@ export default function Home() {
 
       {worldMap.open && <WorldMap view={view} onClose={() => worldMap.setOpen(false)} />}
       {inventory.open && (
-        <InventoryScreen view={view} onMove={(from, to) => send({ type: "moveItem", from, to })} onQuick={(from) => send({ type: "quickMove", from })} onSelect={selectSlot} onClose={() => inventory.setOpen(false)} />
+        <InventoryScreen view={view} onMove={(from, to) => send({ type: "moveItem", from, to })} onQuick={(from) => send({ type: "quickMove", from })} onTransfer={(resource, amount, direction) => send({ type: "transfer", resource, amount, direction })} onSelect={selectSlot} onClose={() => inventory.setOpen(false)} />
       )}
 
       {shopOpen && (

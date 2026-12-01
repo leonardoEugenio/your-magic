@@ -145,23 +145,28 @@ function nearestOwnTurret(cave: Cave, player: CavePlayer): { turret: TurretState
   return found;
 }
 
-// "reloaded": ganhou tiros e pagou · "full": já está cheia, nada é cobrado · "no-materials":
-// faltou matéria ou material industrial · "far": não há torreta do time por perto (F detona o C4).
-export type TurretReloadResult = "reloaded" | "full" | "no-materials" | "far";
+// "reloaded": ganhou tiros (a munição saiu do baú) · "full": já está cheia · "no-ammo": o baú do
+// time não tem munição média · "far": não há torreta do time por perto (F detona o C4).
+export type TurretReloadResult = "reloaded" | "full" | "no-ammo" | "far";
 
-// Tecla F perto da própria torreta (ASM-275): +amount tiros (até o máximo) por matéria e industrial.
+// Quantas balas entram agora: o que cabe, até `reload.amount`, e só o que o baú tem de munição média.
+function reloadAmount(cave: Cave, team: Team, turret: TurretState): number {
+  const stats = TURRETS[turret.kind];
+  return Math.max(0, Math.min(stats.maxAmmo - turret.ammo, stats.reload.amount, cave.chests[team].ammoStock.media));
+}
+
+// Tecla F perto da própria torreta (ASM-275): põe até `amount` tiros nela, tirados da munição média
+// do baú do time. Com menos munição no baú do que `amount`, ela recebe só o que há.
 export function reloadTurret(cave: Cave, playerId: string): TurretReloadResult {
   const player = cave.players.get(playerId);
   const near = player && nearestOwnTurret(cave, player);
   if (!player || !near) return "far";
   const { turret, at } = near;
-  const stats = TURRETS[turret.kind];
-  if (turret.ammo >= stats.maxAmmo) return "full";
-  const { amount, matter, industrial } = stats.reload;
-  if (player.points < matter || player.industrial < industrial) return "no-materials";
-  player.points -= matter;
-  player.industrial -= industrial;
-  turret.ammo = Math.min(stats.maxAmmo, turret.ammo + amount);
+  if (turret.ammo >= TURRETS[turret.kind].maxAmmo) return "full";
+  const loaded = reloadAmount(cave, player.team, turret);
+  if (loaded <= 0) return "no-ammo";
+  cave.chests[player.team].ammoStock.media -= loaded;
+  turret.ammo += loaded;
   emitSound(cave, "recarga-torreta", at);
   return "reloaded";
 }
@@ -170,6 +175,6 @@ export function reloadTurret(cave: Cave, playerId: string): TurretReloadResult {
 export function turretReloadView(cave: Cave, player: CavePlayer): TurretReloadView | undefined {
   const turret = nearestOwnTurret(cave, player)?.turret;
   if (!turret) return undefined;
-  const { amount, matter, industrial } = TURRETS[turret.kind].reload;
-  return { amount, matter, industrial, affordable: player.points >= matter && player.industrial >= industrial };
+  const amount = reloadAmount(cave, player.team, turret);
+  return { amount, stock: cave.chests[player.team].ammoStock.media, affordable: amount > 0 };
 }

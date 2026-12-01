@@ -7,6 +7,7 @@ import type { Weapon } from "@/app/types/weapon";
 import { overlaps } from "@/app/game/body";
 import { inHouse, inRoom } from "@/app/game/house-area";
 import { alignToTower } from "@/app/game/tower";
+import { newChest } from "@/app/game/chest";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
 import { meleeTarget } from "@/app/game/melee-target";
 import { blocksBody, structureAt } from "@/app/game/structures";
@@ -62,6 +63,10 @@ export function buildHouses(cave: Cave): void {
     }
     place(cave, team, house.door, "porta");
     place(cave, team, house.stairs, "escada", true);
+    // O baú da base fica no canto de dentro de cima, longe da porta (a escada está no de baixo).
+    const chestCell = { x: flag.x - toCenter * (half - 1), y: flag.y - (half - 1) };
+    place(cave, team, chestCell, "bau", true);
+    cave.chests[team] = newChest(chestCell);
     clearYard(cave, house);
     return house;
   });

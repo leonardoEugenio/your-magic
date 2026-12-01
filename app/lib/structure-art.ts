@@ -121,7 +121,20 @@ const turret: Painter = (team) => [
   rect(10, 8, 5, 2, "#c9cfdb"),
 ];
 
+// Baú da base (reserva até a arte carregar): caixa de madeira com cintas douradas e a faixa do time.
+const chest: Painter = (team) => [
+  rect(1, 3, 14, 12, INK),
+  rect(2, 4, 12, 10, "#a46c3a"),
+  rect(2, 4, 12, 3, "#d89e5e"),
+  rect(2, 7, 12, 1, INK),
+  rect(2, 8, 12, 2, TEAM_COLOR[team]),
+  rect(3, 4, 2, 10, "#f2c24a"),
+  rect(11, 4, 2, 10, "#f2c24a"),
+  rect(7, 7, 2, 3, "#f2c24a"),
+];
+
 const ART: Record<string, Painter> = {
+  "structure/bau": chest,
   "structure/muro": wall,
   "structure/portao": gate,
   "structure/parede_casa": houseWall,

@@ -2,6 +2,7 @@ import type { SoundEvent } from "@/app/types/sound";
 import { punchValues } from "@/app/lib/weapon-schema";
 import type { CheatId } from "@/app/types/cheats";
 import type { NoticeCode } from "@/app/types/notice";
+import type { Chest, ChestView, AmmoKind, VisibleGroundItem } from "@/app/types/resources";
 import type { Team } from "@/app/types/room";
 import type { Structure, VisibleStructure } from "@/app/types/structure";
 import type { TurretReloadView } from "@/app/types/turret";
@@ -114,6 +115,8 @@ export type CavePlayer = {
   points: number;
   // Saldo de material industrial (be19): fica ao morrer e ao trocar de time.
   industrial: number;
+  // Munição que o jogador leva (leve, média e pesada): a recarga (R) gasta dela.
+  ammoStock: Record<AmmoKind, number>;
   facing: Direction;
   // Ângulo atual da mira em graus (zero à direita, sentido horário).
   aimAngle: number;
@@ -257,6 +260,10 @@ export type Cave = {
   explosions: Explosion[];
   // Construções, por índice da célula (app/game/structures.ts).
   structures: Map<number, Structure>;
+  // Baú de cada time, dentro da casa dele (app/game/chest.ts): os materiais e as munições da base.
+  chests: Record<Team, Chest>;
+  // Itens largados no chão com a tecla G (app/game/ground-items.ts).
+  groundItems: GroundItem[];
   // Casa inicial de cada time, em volta da bandeira (app/game/house.ts).
   houses: House[];
   // Mineradora da terra de ninguém (be19), se o mapa tiver uma.
@@ -266,6 +273,10 @@ export type Cave = {
   // be29: sons do mundo esperando para irem aos jogadores (app/game/sound.ts).
   sounds?: SoundEvent[];
 };
+
+// Item solto no chão: a arma (ou o que for) como estava no espaço, onde caiu, quem soltou
+// (só ele espera um instante para pegar de novo) e quando some sozinho.
+export type GroundItem = { id: number; slot: WeaponSlot; at: Position; dropperId: string; pickableAt: number; expiresAt: number };
 
 // Casa (fase B): quadrado de `size` células com canto em (x, y), paredes na
 // borda, porta e escada para o andar de cima (o telhado).
@@ -391,6 +402,15 @@ export type PlayerView = {
   points: number;
   // Saldo de material industrial do jogador (be19).
   industrial?: number;
+  // Munição que o jogador leva.
+  ammoStock?: Record<AmmoKind, number>;
+  // Baú do próprio time: o estoque da base e se o jogador está perto para abrir (tecla F). Só vem
+  // com o jogador dentro da área de construção da base.
+  chest?: ChestView;
+  // Quantos C4 do próprio jogador estão plantados (F detona; sem nenhum, F perto do baú abre o baú).
+  plantedCharges?: number;
+  // Itens no chão em células visíveis (coordenadas da view).
+  groundItems?: VisibleGroundItem[];
   team: Team;
   arrowAngle: number;
   aimAngle?: number;

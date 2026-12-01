@@ -1,7 +1,8 @@
 "use client";
 
 import type { PlayerView } from "@/app/types/cave";
-import { ArrowIcon, MatterIcon } from "./hud-icons";
+import { ResourceAmount } from "@/app/components/cave/resource-amount";
+import { ArrowIcon } from "./hud-icons";
 
 type CaveHudProps = {
   view: PlayerView;
@@ -25,11 +26,10 @@ export function CaveHud({ view, onSwitchTeam, onOpenShop = () => {}, onOpenCheat
         height: "calc(3.5rem + env(safe-area-inset-top))",
       }}
     >
-      <div className="flex min-w-0 items-center gap-2 rounded-full border-2 border-cave-stone/80 bg-cave-panel/80 px-3 py-1 shadow-[0_0_10px_rgba(168,85,247,0.35)]">
-        <MatterIcon className="h-6 w-6 shrink-0" />
-        <p className="truncate">
-          Pontos de matéria: <strong className="font-bold text-cave-gold">{view.points}</strong>
-        </p>
+      {/* Os seus recursos, juntos. O que o baú da base guarda aparece no quadro à esquerda (BaseStock). */}
+      <div data-hud="own-resources" className="flex min-w-0 items-center gap-3 rounded-full border-2 border-cave-stone/80 bg-cave-panel/80 px-3 py-1 shadow-[0_0_10px_rgba(168,85,247,0.35)]">
+        <ResourceAmount icon="material" label="Materiais" amount={view.points} />
+        <ResourceAmount icon="industrial" label="Material industrial" amount={view.industrial ?? 0} />
       </div>
       <span
         role="img"

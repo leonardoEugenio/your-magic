@@ -1,8 +1,8 @@
 import type { TurretReloadView } from "@/app/types/turret";
 
-// Texto do convite de recarga da torreta (be39, ASM-276): com saldo, o que F faz; sem, o aviso.
-export function turretReloadText({ amount, matter, industrial, affordable }: TurretReloadView): string {
-  return affordable ? `F para recarregar ${amount} por ${matter} materiais + ${industrial} industriais` : "Materiais insuficientes";
+// Texto do convite de recarga da torreta (be39, ASM-276): com munição no baú, o que F faz; sem, o aviso.
+export function turretReloadText({ amount, affordable }: TurretReloadView): string {
+  return affordable ? `F para recarregar ${amount} balas (munição média do baú)` : "Sem munição média no baú";
 }
 
 // Perto de uma torreta do próprio time, o convite aparece embaixo do boneco (a view só o traz aí).

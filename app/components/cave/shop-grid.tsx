@@ -1,6 +1,5 @@
 import type { ShopItem, ShopItemId } from "@/app/types/shop";
-import { MatterIcon } from "./hud-icons";
-import { WeaponIcon } from "./item-icon";
+import { ItemIcon, WeaponIcon } from "./item-icon";
 
 type Props = { items: ShopItem[]; selectedId: ShopItemId | null; onPick: (id: ShopItemId) => void };
 
@@ -34,7 +33,7 @@ function ShopSlot({ item, selected, onPick }: { item: ShopItem; selected: boolea
       <WeaponIcon name={item.weapon.name} type={item.weapon.weapon_type} className="h-12 w-12" />
       <span className="text-xs font-bold text-white">{item.weapon.name}</span>
       <span className="flex items-center gap-1 text-xs text-cave-gold">
-        <MatterIcon className="h-3 w-3" />
+        <ItemIcon frame="material" className="h-3 w-3" />
         {item.weapon.price}
       </span>
     </button>

@@ -18,6 +18,9 @@ import { respawnPlayer } from "@/app/game/health";
 import { setAiming } from "@/app/game/scope";
 import { setDrawing } from "@/app/game/draw";
 import { dropFlag, MATCH_RESTART_MS, stepFlags } from "@/app/game/ctf";
+import { dropHeldItem, stepGroundItems } from "@/app/game/ground-items";
+import { transfer, type TransferResult } from "@/app/game/chest";
+import type { ResourceId, TransferAmount, TransferDirection } from "@/app/types/resources";
 import { moveItem, quickMove, type ItemRef } from "@/app/game/inventory";
 import { generateMap } from "@/app/game/map";
 import { buildView } from "@/app/game/vision";
@@ -71,8 +74,10 @@ export type CaveSession = {
   buyItem(playerId: string, itemId: ShopItemId): BuyResult;
   // A partida acabou e a tela de resultado já passou: a sala volta para o lobby.
   finished(): boolean;
-  // Tecla G: solta a bandeira. Devolve true se estava com ela.
-  dropFlag(playerId: string): boolean;
+  // Tecla G: solta a bandeira, se estiver com ela, ou o item da mão. Devolve true se largou algo.
+  drop(playerId: string): boolean;
+  // Baú da base: passa um recurso do jogador para o baú (ou de volta), se estiver perto dele.
+  transfer(playerId: string, resource: ResourceId, amount: TransferAmount, direction: TransferDirection): TransferResult;
   // Tecla F: explode os C4 do jogador. Devolve true se havia C4 para explodir.
   detonate(playerId: string): boolean;
   // Tecla F perto da torreta do próprio time (be39): recarrega. "far" = não há torreta por perto (aí F detona o C4).
@@ -188,7 +193,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       const reloaded = stepAutoReloads(cave, now());
       const mined = stepMiner(cave, now());
       const turrets = stepTurrets(cave, now());
-      return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined || turrets;
+      const grounded = stepGroundItems(cave, now());
+      return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined || turrets || grounded;
     },
 
     // Devolve true se a seleção mudou.
@@ -260,9 +266,13 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       return over;
     },
 
-    dropFlag(playerId) {
+    drop(playerId) {
       const player = cave.players.get(playerId);
-      return player !== undefined && dropFlag(cave, player, now());
+      return player !== undefined && (dropFlag(cave, player, now()) || dropHeldItem(cave, player, now()));
+    },
+
+    transfer(playerId, resource, amount, direction) {
+      return transfer(cave, playerId, resource, amount, direction);
     },
 
     detonate(playerId) {

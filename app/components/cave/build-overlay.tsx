@@ -39,6 +39,7 @@ export function BuildGhosts({ cells: placed, valid }: { cells: { x: number; y: n
   );
 }
 
+// `points` e `industrial` são os materiais do baú da base: são eles que pagam a construção.
 type BarProps = { item: BuildableType; points: number; industrial?: number; onPick: (item: BuildableType) => void };
 
 // Ícone da peça no menu (be39: a torreta tem o dela; as outras, só o nome).
@@ -65,13 +66,15 @@ export function BuildBar({ item, points, industrial = 0, onPick }: BarProps) {
               className={`flex items-center gap-1 rounded border-2 px-2 py-1 ${item === type ? "border-amber-300 bg-cave-panel" : "border-cave-stone bg-cave-panel/60"}`}
             >
               {icon && <ItemIcon frame={icon} className="size-5" />}
-              {index + 1}. {name} <span className={points >= cost ? "text-cave-gold" : "text-red-400"}>({cost})</span>
-              {industrialCost > 0 && <span className={industrial >= industrialCost ? "text-cave-gold" : "text-red-400"}>+ {industrialCost} industrial</span>}
+              {index + 1}. {name}
+              <span className={`flex items-center gap-0.5 ${points >= cost ? "text-cave-gold" : "text-red-400"}`}><ItemIcon frame="material" className="size-4" />{cost}</span>
+              {industrialCost > 0 && <span className={`flex items-center gap-0.5 ${industrial >= industrialCost ? "text-cave-gold" : "text-red-400"}`}><ItemIcon frame="industrial" className="size-4" />{industrialCost}</span>}
             </button>
           );
         })}
       </div>
-      <p>Clique: construir · Botão direito: desmontar (devolve metade) · R: girar a torre (ela fica no lugar de um muro) · C ou Esc: sair</p>
+      <p className="flex items-center gap-2 text-cyan-200">Baú da base: <ItemIcon frame="material" className="size-4" />{points} <ItemIcon frame="industrial" className="size-4" />{industrial}</p>
+      <p>Clique: construir · Botão direito: desmontar (devolve metade ao baú) · R: girar a torre (ela fica no lugar de um muro) · C ou Esc: sair</p>
     </div>
   );
 }

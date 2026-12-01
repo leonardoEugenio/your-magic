@@ -21,7 +21,7 @@ export const WEAPON_TYPE_LABEL: Record<WeaponType, string> = {
   area: "área",
 };
 
-// Barra de progresso da arma em construção: pontos de matéria já postos / preço.
+// Barra de progresso da arma em construção: materiais já postos / preço.
 function SlotProgress({ slot }: { slot: SlotView }) {
   const percent = Math.round((slot.progress / slot.price) * 100);
   return (
@@ -51,7 +51,7 @@ function SlotDetails({ slot, id }: { slot: SlotView; id: string }) {
       <strong className="block">{slot.name}</strong>
       {slot.description && <span className="block">{slot.description}</span>}
       <span className="block">Tipo: {WEAPON_TYPE_LABEL[slot.weaponType]}</span>
-      <span className="block">Preço: {slot.price} pontos de matéria</span>
+      <span className="block">Preço: {slot.price} materiais</span>
     </span>
   );
 }

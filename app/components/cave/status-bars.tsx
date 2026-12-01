@@ -4,7 +4,9 @@ import type { CSSProperties } from "react";
 import sheet from "@/public/sprites/hud/status.json";
 import { WaitBorder } from "@/app/components/cave/wait-border";
 import { useWaitProgress } from "@/app/hooks/use-wait-progress";
+import { ItemIcon } from "@/app/components/cave/item-icon";
 import { MAX_HEALTH, type WeaponWait } from "@/app/types/cave";
+import type { AmmoKind } from "@/app/types/resources";
 import type { SlotView } from "@/app/types/weapon";
 
 // Pixel art da skill pixel-art (be23): moldura em 3 partes, preenchimentos e ícones.
@@ -46,12 +48,14 @@ type BarProps = {
   text: string;
   wait?: WeaponWait;
   dataAttr: string;
+  // Ocupa o espaço que sobra ao lado de outro item (a reserva de munição).
+  grow?: boolean;
 };
 
-function Bar({ label, icon, fill, fraction, now, max, text, wait, dataAttr }: BarProps) {
+function Bar({ label, icon, fill, fraction, now, max, text, wait, dataAttr, grow = false }: BarProps) {
   const progress = useWaitProgress(wait);
   return (
-    <div className="flex min-w-0 items-center gap-1" data-bar={dataAttr}>
+    <div className={`flex min-w-0 items-center gap-1 ${grow ? "flex-1" : ""}`} data-bar={dataAttr}>
       <span aria-hidden="true" className="shrink-0" style={{ width: BAR_PX, height: BAR_PX, ...frameStyle(icon) }} />
       <div
         role="progressbar"
@@ -92,10 +96,12 @@ type StatusBarsProps = {
   // Arma na mão (null quando não há).
   slot: SlotView | null;
   weaponWait?: WeaponWait;
+  // Munição que o jogador leva do tipo que a arma na mão gasta (sem ela, null).
+  reserve?: { kind: AmmoKind; amount: number } | null;
 };
 
 // Faixa logo acima da barra de armas: vida com 2/3 da largura e munição com 1/3 (be23).
-export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait }: StatusBarsProps) {
+export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait, reserve = null }: StatusBarsProps) {
   // A vida pode ter casas decimais; a tela mostra arredondado para cima.
   const shownHealth = Math.ceil(Math.max(0, Math.min(maxHealth, health)));
   // Arma sem munição (soco e corpo a corpo): barra cheia, com "∞".
@@ -114,15 +120,22 @@ export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait }:
           className="pointer-events-none inset-x-0 mb-1 text-center text-sm font-semibold text-red-400 [text-shadow:1px_1px_0_#000]"
           style={{ position: "absolute", bottom: "100%" }}
         >
-          Sem munição: aperte R
+          {reserve?.amount === 0 ? "Sem munição: compre na loja (B) ou pegue no baú" : "Sem munição: aperte R"}
         </p>
       )}
       <div className="flex w-full gap-3">
         <div className="min-w-0 basis-2/3">
           <Bar label="Vida" icon="coracao" fill="vida" fraction={shownHealth / maxHealth} now={shownHealth} max={maxHealth} text={String(shownHealth)} dataAttr="health" />
         </div>
-        <div className="min-w-0 basis-1/3">
+        <div className="flex min-w-0 basis-1/3 items-center gap-1">
+          {reserve && (
+            <span title={`Munição ${reserve.kind} que você leva`} data-reserve={reserve.kind} className="flex shrink-0 items-center text-[11px] font-bold text-white [text-shadow:1px_1px_0_#000]">
+              <ItemIcon frame={`municao-${reserve.kind}`} className="h-5 w-5" />
+              {reserve.amount}
+            </span>
+          )}
           <Bar
+            grow
             label="Munição"
             icon="municao-icone"
             fill="municao"

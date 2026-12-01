@@ -210,6 +210,24 @@ function telhado(time) {
   return t;
 }
 
+
+// baú da base (um por time, dentro da casa): caixa de madeira com tampa curva, cintas douradas, fechadura e a faixa do time.
+// Visto em 3/4 sobre o chão (o resto do tile fica transparente).
+function bauDaBase(time) {
+  return sprite(S, S, (t) => {
+    t.r(2, 7, 12, 8, base('madeira'));                      // caixa
+    t.e(8, 6.5, 6, 3.5, base('madeira')); t.r(2, 6, 12, 2, base('madeira'));   // tampa curva
+    t.r(2, 9, 12, 2, base(time));                           // faixa do time na frente
+    t.r(4, 3, 2, 12, base('ouro')); t.r(10, 3, 2, 12, base('ouro'));   // cintas
+    t.r(7, 8, 2, 4, base('ouro'));                          // fechadura
+  }, { tintaContorno: '#1c1326', depois: (t) => {
+    t.r(2, 7, 12, 1, tom('madeira', 0)); t.r(2, 14, 12, 1, tom('madeira', 3));
+    t.r(2, 9, 12, 1, tom(time, 0)); t.r(2, 10, 12, 1, tom(time, 2));
+    t.p(8, 10, TINTA); t.p(7, 8, tom('ouro', 0));
+    sombraChao(t, 8, 15.2, 6, 1);
+  } });
+}
+
 // bandeira 16 x 24 tremulando: o pano ondula em 4 quadros
 function bandeira(time, f) {
   return sprite(S, 24, (t) => {
@@ -229,7 +247,7 @@ export default function () {
     const quadros = {
       muro: muro(time, false), 'muro-rachado': muro(time, true), portao: portao(time, false), 'portao-rachado': portao(time, true),
       'parede-casa': paredeCasa(time, false), 'parede-casa-rachada': paredeCasa(time, true), porta: porta(time, false), 'porta-rachada': porta(time, true),
-      escada: escada(), tapete: tapete(time, time === 'vermelho' ? 'esquerda' : 'direita'), telhado: telhado(time),
+      escada: escada(), bau: bauDaBase(time), tapete: tapete(time, time === 'vermelho' ? 'esquerda' : 'direita'), telhado: telhado(time),
     };
     // a bandeira é mais alta: entra numa tela 16x24 junto com as outras pra a folha ficar arrumada
     const ancoras = {};

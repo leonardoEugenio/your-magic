@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
-import { IndustrialStatus } from "@/app/components/cave/ammo-status";
+import { ChestHint } from "@/app/components/cave/chest-hint";
 import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
 import { towerLiftCells } from "@/app/lib/tower-lift";
 import { BaseRing, BuildBar, BuildGhosts } from "@/app/components/cave/build-overlay";
@@ -98,8 +98,8 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
 
   return (
     <>
-      <IndustrialStatus industrial={view.industrial ?? 0} />
       <TurretReloadHint reload={view.turretReload} />
+      <ChestHint view={view} />
       <div ref={host} data-cave-host aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${shake}`} />
       {hurt.active && <div key={hurt.count} data-hurt aria-hidden="true" className="hurt-vignette pointer-events-none fixed inset-0 z-10" />}
       <PerfStats />
@@ -139,7 +139,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
         <SelfSprite sprite={view.self} lookAngle={aimAngle} at={view.selfAt} lift={view.selfAt ? towerLiftCells(view, view.selfFloor ?? 0, view.selfAt.x, view.selfAt.y) : 0} />
       </div>
       </div>
-      {building.active && <BuildBar item={building.item} points={view.points} industrial={view.industrial ?? 0} onPick={building.setItem} />}
+      {building.active && <BuildBar item={building.item} points={view.chest?.points ?? 0} industrial={view.chest?.industrial ?? 0} onPick={building.setItem} />}
     </>
   );
 }

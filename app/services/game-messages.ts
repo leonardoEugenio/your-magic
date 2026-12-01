@@ -3,6 +3,7 @@ import {
   AMMO_ERROR_MESSAGES,
   BUILD_ERROR_CODE,
   BUILD_ERROR_MESSAGES,
+  CHEST_ERROR_MESSAGES,
   FORGE_ERROR_MESSAGES,
   SHOP_ERROR_MESSAGES,
   type ClientMessage,
@@ -65,6 +66,9 @@ export function handleGameMessage(game: Game, socket: WebSocket, playerId: strin
     if (result === "no-industrial") {
       send(socket, { type: "error", code: "SEM_INDUSTRIAL", message: AMMO_ERROR_MESSAGES.SEM_INDUSTRIAL });
     }
+    if (result === "no-ammo") {
+      send(socket, { type: "error", code: "SEM_MUNICAO", message: AMMO_ERROR_MESSAGES.SEM_MUNICAO });
+    }
     return;
   }
   if (message.type === "buyItem") {
@@ -97,15 +101,22 @@ export function handleGameMessage(game: Game, socket: WebSocket, playerId: strin
     if (cave.dismantle(playerId, message.x, message.y) === "dismantled") views.now();
     return;
   }
-  if (message.type === "dropFlag") {
-    if (cave.dropFlag(playerId)) views.now();
+  if (message.type === "drop") {
+    if (cave.drop(playerId)) views.now();
+    return;
+  }
+  if (message.type === "transfer") {
+    const result = cave.transfer(playerId, message.resource, message.amount, message.direction);
+    if (result === "moved") views.now();
+    if (result === "far") send(socket, { type: "error", code: "BAU_LONGE", message: CHEST_ERROR_MESSAGES.BAU_LONGE });
+    if (result === "nothing") send(socket, { type: "error", code: "BAU_SEM_RECURSO", message: CHEST_ERROR_MESSAGES.BAU_SEM_RECURSO });
     return;
   }
   if (message.type === "detonate") {
     // be39: perto da própria torreta, F recarrega ela em vez de detonar o C4.
     const turret = cave.reloadTurret(playerId);
     if (turret === "reloaded") views.now();
-    if (turret === "no-materials") send(socket, { type: "error", code: "MATERIAIS_INSUFICIENTES", message: AMMO_ERROR_MESSAGES.MATERIAIS_INSUFICIENTES });
+    if (turret === "no-ammo") send(socket, { type: "error", code: "SEM_MUNICAO_NO_BAU", message: AMMO_ERROR_MESSAGES.SEM_MUNICAO_NO_BAU });
     if (turret === "far" && cave.detonate(playerId)) views.now();
     return;
   }

@@ -35,8 +35,8 @@ export type CaveControls = {
   // Tecla B: abre a loja · tecla F: detona os C4 plantados (be14).
   onOpenShop?: () => void;
   onDetonate?: () => void;
-  // Tecla G: solta a bandeira (pique bandeira).
-  onDropFlag?: () => void;
+  // Tecla G: solta a bandeira (pique bandeira) ou o item da mão.
+  onDrop?: () => void;
 };
 
 // A tecla física (a mesma no keydown e no keyup, com ou sem Shift); sem `code`, o caractere.
@@ -112,11 +112,11 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
         return direction ? moveHeld() : onAttack();
       }
 
-      const { onReload, onOpenShop, onDetonate, onDropFlag } = controlsRef.current;
+      const { onReload, onOpenShop, onDetonate, onDrop } = controlsRef.current;
 
-      if (event.key.toLowerCase() === "g" && onDropFlag) {
+      if (event.key.toLowerCase() === "g" && onDrop) {
         event.preventDefault();
-        if (!event.repeat) onDropFlag();
+        if (!event.repeat) onDrop();
         return;
       }
 

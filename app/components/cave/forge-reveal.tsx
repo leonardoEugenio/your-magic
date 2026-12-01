@@ -64,7 +64,7 @@ export function ForgeReveal({ slot, onClose }: ForgeRevealProps) {
         <WeaponIcon name={slot.name} type={slot.weaponType} className="h-16 w-16" />
         <strong className="text-lg leading-tight">{slot.name}</strong>
         <span className="text-xs">Tipo: {WEAPON_TYPE_LABEL[slot.weaponType]}</span>
-        <span className="text-sm font-semibold text-cave-gold">custa {slot.price} pontos de matéria</span>
+        <span className="text-sm font-semibold text-cave-gold">custa {slot.price} materiais</span>
       </button>
       <span aria-hidden="true" data-testid="reveal-particles" className="absolute left-1/2 top-1/2">
         {PARTICLES.map((particle, index) => (
