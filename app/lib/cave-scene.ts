@@ -9,6 +9,7 @@ import { createMiner } from "@/app/lib/miner-scene";
 import { createFrames } from "@/app/lib/pixi-textures";
 import { createRoofs } from "@/app/lib/roof-scene";
 import { createTowers } from "@/app/lib/tower-scene";
+import { createTurrets } from "@/app/lib/turret-scene";
 import { createLightPixels, LIGHT_HEIGHT, LIGHT_WIDTH, writeLightAlphas } from "@/app/lib/light-map";
 import { CHUNK_CELLS, createMapChunks, TILE_PX } from "@/app/lib/map-chunks";
 import { knowledge } from "@/app/lib/tile-knowledge";
@@ -25,6 +26,9 @@ const VOID = 0x0b0710;
 const FAR = 4 * Math.max(MAP_WIDTH, MAP_HEIGHT);
 
 export type SceneInput = { view: PlayerView; explored: Explored; shadow: boolean };
+
+// As construções que o chão desenha, sem o ângulo da torreta (be39): o cano girando não repinta o chão.
+const structuresKey = (view: PlayerView) => JSON.stringify((view.structures ?? []).map(({ x, y, type, team, health }) => [x, y, type, team, health]));
 
 export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"]>) {
   const world = new PIXI.Container();
@@ -43,6 +47,10 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   const lampLayer = new PIXI.Container();
   flagLayer.addChild(minerLayer, lampLayer);
   const miner = createMiner(PIXI, minerLayer, frames);
+  // be39: torretas (base e cano girando), junto da mineradora, embaixo da sombra.
+  const turretLayer = new PIXI.Container();
+  flagLayer.addChild(turretLayer);
+  const turrets = createTurrets(PIXI, turretLayer, frames);
   const roofLayer = new PIXI.Container();
   const actorLayer = new PIXI.Container();
   overlay.addChild(roofLayer, actorLayer);
@@ -108,7 +116,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   // Views que só trazem outros jogadores e tiros andando não repintam nada.
   function groundChanged(input: SceneInput): boolean {
     const { view } = input;
-    const ground = [view.origin.x, view.origin.y, view.rows.join(""), JSON.stringify(view.cracks), JSON.stringify(view.structures), JSON.stringify(view.lit), view.reveal, view.miner !== undefined].join("|");
+    const ground = [view.origin.x, view.origin.y, view.rows.join(""), JSON.stringify(view.cracks), structuresKey(view), JSON.stringify(view.lit), view.reveal, view.miner !== undefined].join("|");
     const changed = painted === null || ground !== paintedGround || view.sightRows !== painted.view.sightRows || input.explored !== painted.explored;
     paintedGround = ground;
     return changed;
@@ -128,6 +136,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
         lamps.sync(input.view, known, visibility);
         roofs.sync(input.view);
         towers.sync(input.view);
+        turrets.sync(input.view);
         actors.sync(input.view, performance.now());
         explosions.sync(input.view, performance.now());
         laser.sync(input.view);
@@ -141,7 +150,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
     // `aim`: a mira com luneta do próprio jogador (o laser), se estiver mirando.
     update(now: number, frame: ActorFrame, aim?: LaserAim): boolean {
       const flagMoved = flags.update(now);
-      const minerMoved = miner.update(now);
+      const minerMoved = miner.update(now) || turrets.update(now);
       const lampsMoved = lamps.update(now);
       const exploding = explosions.update(now);
       const flagged = ctf.update(now);

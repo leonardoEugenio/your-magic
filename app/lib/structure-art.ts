@@ -112,6 +112,15 @@ const towerPlatform: Painter = (team) => [
   rect(6, 6, 4, 4, "#e8c547"),
 ];
 
+// be39: a torreta (reserva até a arte carregar; por cima vai o sprite de turret-scene.ts).
+const turret: Painter = (team) => [
+  rect(1, 2, 14, 13, INK),
+  rect(2, 3, 12, 11, "#8b93a7"),
+  rect(2, 5, 12, 2, TEAM_COLOR[team]),
+  rect(6, 7, 4, 4, "#3f3a52"),
+  rect(10, 8, 5, 2, "#c9cfdb"),
+];
+
 const ART: Record<string, Painter> = {
   "structure/muro": wall,
   "structure/portao": gate,
@@ -120,6 +129,7 @@ const ART: Record<string, Painter> = {
   "structure/escada": stairs,
   "structure/torre_entrada": towerEntrance,
   "structure/torre_plataforma": towerPlatform,
+  "structure/torreta": turret,
 };
 
 // Rachaduras por cima quando a construção já perdeu metade da vida.
