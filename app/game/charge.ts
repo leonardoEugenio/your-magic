@@ -52,6 +52,8 @@ export function plant(cave: Cave, player: CavePlayer): "planted" | "no-ammo" | "
     return "cell-full";
   }
   if (!unlimited) slot.ammo -= 1;
+  // be43: plantou o último C4: "plin" só para quem plantou.
+  if (slot.ammo === 0 && !unlimited) emitSound(cave, "sem-municao", player.exact, player.id);
   cave.charges.push({ id: nextChargeId++, ownerId: player.id, position: { ...player.position }, weapon: slot.weapon });
   return "planted";
 }
