@@ -1,3 +1,4 @@
+import { resistedPushCells, wornArmor } from "@/app/game/armor";
 import { emitSound } from "@/app/game/sound";
 import { directionForAngle } from "@/app/game/grid";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
@@ -94,7 +95,9 @@ function hit(cave: Cave, player: CavePlayer, dash: DashState, enemy: CavePlayer)
   if (taken >= (dash.weapon.dashHitsPerEnemy ?? 1)) return;
   damagePlayer(cave, player, enemy, playerDamageOf(dash.weapon), { how: "weapon", weapon: dash.weapon.name });
   dash.hits[enemy.id] = taken + 1;
-  if (!enemy.dead && dash.weapon.dashKnockback) slide(cave, enemy, dash.step, dash.weapon.dashKnockback);
+  // be37: a resistência a empurrão da armadura encurta o empurrão.
+  const push = resistedPushCells(dash.weapon.dashKnockback ?? 0, wornArmor(enemy));
+  if (!enemy.dead && push > 0) slide(cave, enemy, dash.step, push);
   if (Object.keys(dash.hits).length >= (dash.weapon.dashPierce ?? Infinity)) finish(player, dash);
 }
 

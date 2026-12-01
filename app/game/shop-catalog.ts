@@ -1,13 +1,25 @@
 import { BOW_DRAW } from "@/app/game/draw";
 import { STARTING_PUNCH } from "@/app/types/cave";
 import type { ShopCategory, ShopItem, ShopItemId } from "@/app/types/shop";
-import type { Weapon } from "@/app/types/weapon";
+import type { ArmorStats, Weapon } from "@/app/types/weapon";
 
 // Catálogo da loja (be14): o servidor decide preço e atributos; o cliente só manda o id.
 
 // Cada item parte do soco e muda só o que a tabela do Catálogo manda.
 function item(id: ShopItemId, category: ShopCategory, changes: Partial<Weapon>): ShopItem {
   return { id, category, weapon: { ...STARTING_PUNCH, ...changes } };
+}
+
+// Armadura de pedra (be37): só a absorção e a velocidade mudam; o resto fica em 0
+// e ela não tem durabilidade (não quebra, ASM-244).
+function stoneArmor(id: ShopItemId, name: string, price: number, stats: Pick<ArmorStats, "look" | "absorption" | "speed">): ShopItem {
+  const slow = stats.speed ? ` e anda ${-stats.speed}% mais devagar` : ", sem perder velocidade";
+  return item(id, "armadura", {
+    name,
+    description: `Vai no espaço de armadura (Tab): absorve ${stats.absorption}% de todo dano${slow}. Pedra simples: não quebra.`,
+    price,
+    armor: { ...stats, extraHealth: 0, knockbackResistance: 0, projectileResistance: 0, explosionResistance: 0 },
+  });
 }
 
 export const SHOP_ITEMS: readonly ShopItem[] = [
@@ -148,6 +160,9 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     ammo_capacity: 1,
     cooldown: 500,
   }),
+  stoneArmor("armadura-leve", "Armadura de Pedra Leve", 10, { look: "leve", absorption: 5, speed: 0 }),
+  stoneArmor("armadura-media", "Armadura de Pedra Média", 20, { look: "media", absorption: 10, speed: -2 }),
+  stoneArmor("armadura-pesada", "Armadura de Pedra Pesada", 30, { look: "pesada", absorption: 20, speed: -5 }),
   item("c4", "explosivo", {
     name: "C4",
     description: "Planta com Espaço, detona com F: perto mata, empilhado explode mais, empurra quem sobra; 2 C4 derrubam um muro ou a porta, 3 a parede da casa.",

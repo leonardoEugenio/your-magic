@@ -1,8 +1,10 @@
 import { freeSlot } from "@/app/game/forge";
+import { capHealth } from "@/app/game/armor";
 import { freeBackpackSlot } from "@/app/game/inventory";
 import { emitSound } from "@/app/game/sound";
 import { SHOP_ITEMS } from "@/app/game/shop-catalog";
-import type { Cave } from "@/app/types/cave";
+import type { Cave, CavePlayer } from "@/app/types/cave";
+import type { Weapon } from "@/app/types/weapon";
 import type { BuyResult, ShopItem, ShopItemId } from "@/app/types/shop";
 
 // O catálogo (preços e atributos de cada item) fica em shop-catalog.ts.
@@ -23,6 +25,7 @@ export function buyItem(cave: Cave, playerId: string, itemId: ShopItemId): BuyRe
   const { weapon } = shopItem(itemId);
   if (player.points < weapon.price) return "no-matter";
   if (player.industrial < (weapon.industrialPrice ?? 0)) return "no-industrial";
+  if (weapon.armor) return buyArmor(cave, player, weapon);
   // Barra cheia: o item entra na mochila (primeiro espaço vazio), sem ir para a mão.
   const slot = freeSlot(player);
   const bag = slot === -1 ? freeBackpackSlot(player) : -1;
@@ -39,5 +42,18 @@ export function buyItem(cave: Cave, playerId: string, itemId: ShopItemId): BuyRe
   player.slots[slot] = bought;
   player.selectedSlot = slot;
   player.forges += 1;
+  return "bought";
+}
+
+// Armadura (be37): vai direto para o espaço de armadura. Já vestindo outra, a
+// antiga vai para a mochila; sem lugar na mochila, a compra é recusada (ASM-243).
+function buyArmor(cave: Cave, player: CavePlayer, weapon: Weapon): BuyResult {
+  const bag = player.armor ? freeBackpackSlot(player) : -1;
+  if (player.armor && bag === -1) return "no-slot";
+  player.points -= weapon.price;
+  emitSound(cave, "moeda-compra", player.exact, player.id);
+  if (player.armor) player.backpack[bag] = player.armor;
+  player.armor = { weapon, progress: weapon.price, ammo: 0, durability: weapon.armor?.durability };
+  capHealth(player);
   return "bought";
 }
