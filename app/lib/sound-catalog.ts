@@ -170,6 +170,15 @@ export const SOUND_CATALOG: Record<SoundKey, SoundSpec> = {
     pitchVariance: 0.05,
     profile: { range: 6, fullVolumeRange: 1.5, volume: 0.29, falloff: "suave" },
   },
+  // be41: passo de quem anda, a cada célula (ASM-293). Ouvido a até 5 células, paredes não abafam: é como se
+  // percebe o inimigo no escuro (ASM-292). O som que mais se repete: −31 dB, abaixo do clique (ASM-295).
+  passo: {
+    files: ["passos-pedra-v3", "passos-pedra-v4"],
+    rmsDb: -18.1,
+    pitch: 1,
+    pitchVariance: 0.08,
+    profile: { range: 5.5, fullVolumeRange: 1, volume: 0.23, falloff: "suave" },
+  },
 };
 
 // Volume geral do jogo (multiplica todos os sons).

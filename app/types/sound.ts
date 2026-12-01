@@ -36,6 +36,8 @@ export const WORLD_SOUNDS = [
   "recarga-torreta",
   // be40: lata de refrigerante abrindo quando alguém é curado por poção.
   "cura-refrigerante",
+  // be41: passo de quem anda, ouvido até 5 células (dá para ouvir o inimigo no escuro).
+  "passo",
 ] as const;
 export type WorldSoundKey = (typeof WORLD_SOUNDS)[number];
 // be29: sons do próprio jogador — o navegador toca a partir da view (contador de acertos e vida).
