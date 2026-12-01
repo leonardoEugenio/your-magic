@@ -14,6 +14,7 @@ import { HomeScreen } from "@/app/components/menu/home-screen";
 import { LobbyScreen } from "@/app/components/menu/lobby-screen";
 import { TeamSwitch } from "@/app/components/menu/team-switch";
 import { FlagArrow } from "@/app/components/cave/flag-arrow";
+import { ScoreBoard } from "@/app/components/cave/score-board";
 import { GameAlert } from "@/app/components/cave/game-alert";
 import { MinerTimer } from "@/app/components/cave/miner-timer";
 import { Minimap } from "@/app/components/cave/minimap";
@@ -151,6 +152,7 @@ export default function Home() {
         <AllyMarkers view={view} zoom={scoping && heldScopeOf(view) ? (VIEW_WIDTH + 2 * heldScopeOf(view)!.cells) / VIEW_WIDTH : 1} />
         {/* Avisos fixos do alto, um embaixo do outro (nunca um por cima do outro). */}
         <div className="pointer-events-none absolute inset-x-0 top-2 z-20 flex flex-col items-center gap-2">
+          <ScoreBoard view={view} />
           <MinerTimer view={view} hidden={notice?.code === "MINER_ON_ENEMY" || notice?.code === "MINER_ON_OWN"} />
           <FlagArrow view={view} hidden={notice !== null} />
         </div>

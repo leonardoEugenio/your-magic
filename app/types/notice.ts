@@ -14,6 +14,9 @@ export const NOTICE_CODES = [
   "FLAG_STOLEN",
   "FLAG_TAKEN",
   "FLAG_RETURNED",
+  // be42: o seu time capturou uma bandeira (ponto) ou o inimigo capturou a sua, sem acabar a partida.
+  "FLAG_SCORED",
+  "FLAG_CAPTURED",
   // be40: clicou com a poção na mão e a vida já está cheia (nada é gasto).
   "HEALTH_FULL",
 ] as const;
