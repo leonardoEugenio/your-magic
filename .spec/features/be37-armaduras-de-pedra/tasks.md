@@ -5,7 +5,7 @@
 ## T-144 — Regras das armaduras no motor e na loja [pendente]
 
 - Refs: US-118, US-119, AC-353, AC-354, AC-355, AC-356, AC-357, AC-358, AC-359, AC-360, AC-361
-- Arquivos: app/game/armor.ts, app/types/weapon.ts, app/types/shop.ts, app/game/shop-catalog.ts, app/game/shop.ts, app/game/inventory.ts, app/game/health.ts, app/game/projectile.ts, app/game/knockback.ts, app/game/dash.ts, app/game/cave.ts, __tests__/game/be37-armaduras.test.ts
+- Arquivos: app/game/armor.ts, app/game/armor-catalog.ts, app/types/weapon.ts, app/types/shop.ts, app/game/shop-catalog.ts, app/game/shop.ts, app/game/inventory.ts, app/game/health.ts, app/game/projectile.ts, app/game/knockback.ts, app/game/dash.ts, app/game/cave.ts, __tests__/game/be37-armaduras.test.ts
 - Notas: `armor` da arma vira os parâmetros (`ArmorStats`); as contas puras ficam em `app/game/armor.ts` (dano, velocidade, vida máxima, empurrão, durabilidade). O tipo do dano sai da causa (C4/mina = explosão) e o tiro avisa que é projétil.
 - Esforço: alto
 
