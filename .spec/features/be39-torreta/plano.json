@@ -1,5 +1,5 @@
 {
-  "runId": "your-magic-be39-torreta-be39-torreta-mx42vhfk",
+  "runId": "your-magic-be39-torreta-be39-torreta-mx43baff",
   "feature": "be39-torreta",
   "agent": "claude",
   "modo": "paralelo",
@@ -9,7 +9,7 @@
   ],
   "modeloForcado": null,
   "esforcoForcado": null,
-  "geradoEm": "2026-12-01 02:28",
+  "geradoEm": "2026-12-01 02:40",
   "branchTrabalho": "spec/be39-torreta",
   "baseDir": ".spec/features/be39-torreta",
   "specDir": ".spec",
@@ -36,7 +36,10 @@
             "public/sounds",
             "app/lib/sound-catalog.ts",
             "app/types/sound.ts",
-            "__tests__/lib/be38-sons-torreta.test.ts"
+            ".claude/skills/gerar-audio/efeitos.json",
+            ".claude/skills/gerar-audio/biblioteca",
+            ".claude/skills/gerar-audio/prontos",
+            "__tests__/lib/be39-sons-torreta.test.ts"
           ],
           "refs": [
             "US-133",
@@ -60,7 +63,9 @@
             ".claude/skills/pixel-art/arte/itens/itens.mjs",
             "public/sprites/construcoes",
             "public/sprites/itens",
-            ".claude/skills/pixel-art/prontos"
+            ".claude/skills/pixel-art/prontos",
+            ".claude/skills/pixel-art/previa",
+            "__tests__/lib/be39-torreta-arte.test.ts"
           ],
           "refs": [
             "US-133",
