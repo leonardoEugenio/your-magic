@@ -5,6 +5,7 @@ import { IndustrialStatus } from "@/app/components/cave/ammo-status";
 import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
 import { towerLiftCells } from "@/app/lib/tower-lift";
 import { BaseRing, BuildBar, BuildGhosts } from "@/app/components/cave/build-overlay";
+import { TurretReloadHint } from "@/app/components/cave/turret-reload-hint";
 import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { PerfStats } from "@/app/components/cave/perf-stats";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
@@ -98,6 +99,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   return (
     <>
       <IndustrialStatus industrial={view.industrial ?? 0} />
+      <TurretReloadHint reload={view.turretReload} />
       <div ref={host} data-cave-host aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${shake}`} />
       {hurt.active && <div key={hurt.count} data-hurt aria-hidden="true" className="hurt-vignette pointer-events-none fixed inset-0 z-10" />}
       <PerfStats />
@@ -116,7 +118,9 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           if (!building.active) attackHandlers.onMouseDown(event);
         }}
         onClick={(event) => {
-          if (building.active) return onSend({ type: "build", item: building.item, ...cellUnderMouse(event, view, selfMotion, frame.current), ...(building.item === "torre" && { direction: building.direction }) });
+          if (building.active) return onSend({ type: "build", item: building.item, ...cellUnderMouse(event, view, selfMotion), ...(building.item === "torre" && { direction: building.direction }) });
+          // be39: com a torreta na mão, o clique a coloca na célula (o servidor confere o lugar).
+          if (view.slotDetails[view.selectedSlot]?.turret) return onSend({ type: "build", item: "torreta", ...cellUnderMouse(event, view, selfMotion) });
           attackHandlers.onClick(event);
         }}
         className="fixed inset-0"

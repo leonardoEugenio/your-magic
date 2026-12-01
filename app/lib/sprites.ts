@@ -6,6 +6,9 @@ import casaVermelho from "@/public/sprites/construcoes/casa-vermelho.json";
 import itens from "@/public/sprites/itens/itens.json";
 import torreAzul from "@/public/sprites/construcoes/torre-azul.json";
 import torreVermelho from "@/public/sprites/construcoes/torre-vermelho.json";
+import torretaAzul from "@/public/sprites/construcoes/torreta-azul.json";
+import torretaCano from "@/public/sprites/construcoes/torreta-cano.json";
+import torretaVermelho from "@/public/sprites/construcoes/torreta-vermelho.json";
 import aventureiroAzul from "@/public/sprites/personagens/aventureiro-azul.json";
 import aventureiroVermelho from "@/public/sprites/personagens/aventureiro-vermelho.json";
 import posesAzul from "@/public/sprites/personagens/poses-azul.json";
@@ -46,6 +49,10 @@ export const SHEETS = {
   casaAzul: sheet("/sprites/construcoes/casa-azul.png", casaAzul as RawSheet),
   torreVermelho: sheet("/sprites/construcoes/torre-vermelho.png", torreVermelho as RawSheet),
   torreAzul: sheet("/sprites/construcoes/torre-azul.png", torreAzul as RawSheet),
+  // be39: a base da torreta de cada time e o cano, que a tela gira.
+  torretaVermelho: sheet("/sprites/construcoes/torreta-vermelho.png", torretaVermelho as RawSheet),
+  torretaAzul: sheet("/sprites/construcoes/torreta-azul.png", torretaAzul as RawSheet),
+  torretaCano: sheet("/sprites/construcoes/torreta-cano.png", torretaCano as RawSheet),
   vermelho: sheet("/sprites/construcoes/base-vermelho.png", construcoesVermelho as RawSheet),
   azul: sheet("/sprites/construcoes/base-azul.png", construcoesAzul as RawSheet),
   aventureiroVermelho: sheet("/sprites/personagens/aventureiro-vermelho.png", aventureiroVermelho as RawSheet),
@@ -68,6 +75,8 @@ export const buildingSheet = (team: Team): Sheet => SHEETS[team];
 // Telhado da casa de cada time (um quadro grande, uma versão para cada lado da porta).
 // Torre de Vigia de cada time (a torre alta e os pés da escada).
 export const towerSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.torreVermelho : SHEETS.torreAzul);
+// Base da torreta de cada time (be39); o cano é um só (SHEETS.torretaCano).
+export const turretSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.torretaVermelho : SHEETS.torretaAzul);
 export const houseSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.casaVermelho : SHEETS.casaAzul);
 // Poses de vitória e derrota (telas do fim da partida).
 export const posesSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.posesVermelho : SHEETS.posesAzul);

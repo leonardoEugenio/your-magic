@@ -140,6 +140,8 @@ export type SlotView = {
   range?: number;
   // Arco: segurar o clique puxa a corda (níveis em app/game/draw.ts).
   draw?: boolean;
+  // be39: é uma torreta: o clique a coloca na célula (mensagem "build").
+  turret?: boolean;
 };
 
 // Armas de distância soltam projétil e gastam munição; corpo a corpo, não.
