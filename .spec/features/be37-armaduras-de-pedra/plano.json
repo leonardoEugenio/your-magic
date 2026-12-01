@@ -1,0 +1,129 @@
+{
+  "runId": "your-magic-be37-armaduras-de-pedra-mx41e79x",
+  "feature": "be37-armaduras-de-pedra",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-12-01 01:47",
+  "branchTrabalho": "spec/be37-armaduras-de-pedra",
+  "baseDir": ".spec/features/be37-armaduras-de-pedra",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be37-armaduras-de-pedra-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2",
+      "faixa-3"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be37-armaduras-de-pedra-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be37-armaduras-de-pedra-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-144",
+          "titulo": "Regras das armaduras no motor e na loja",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/game/armor.ts",
+            "app/types/weapon.ts",
+            "app/types/shop.ts",
+            "app/game/shop-catalog.ts",
+            "app/game/shop.ts",
+            "app/game/inventory.ts",
+            "app/game/health.ts",
+            "app/game/projectile.ts",
+            "app/game/knockback.ts",
+            "app/game/dash.ts",
+            "app/game/cave.ts",
+            "__tests__/game/be37-armaduras.test.ts"
+          ],
+          "refs": [
+            "US-118",
+            "US-119",
+            "AC-353",
+            "AC-354",
+            "AC-355",
+            "AC-356",
+            "AC-357",
+            "AC-358",
+            "AC-359",
+            "AC-360",
+            "AC-361"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be37-armaduras-de-pedra-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be37-armaduras-de-pedra-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-145",
+          "titulo": "Arte de pedra: ícones e corpo das três armaduras",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            ".claude/skills/pixel-art/kit/pixel.mjs",
+            ".claude/skills/pixel-art/arte/itens/itens.mjs",
+            ".claude/skills/pixel-art/arte/personagens/aventureiro.mjs",
+            ".claude/skills/pixel-art/arte/personagens/armaduras.mjs",
+            "public/sprites/itens",
+            "public/sprites/personagens",
+            ".claude/skills/pixel-art/prontos"
+          ],
+          "refs": [
+            "US-120",
+            "AC-362",
+            "AC-363"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-3",
+      "branch": "spec/be37-armaduras-de-pedra-faixa-3",
+      "worktree": "../onp-worktrees/your-magic-be37-armaduras-de-pedra-faixa-3",
+      "tarefas": [
+        {
+          "id": "T-146",
+          "titulo": "Armadura no boneco, no Tab e na previsão do passo",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/game/vision.ts",
+            "app/types/cave.ts",
+            "app/lib/sprites.ts",
+            "app/lib/actor-scene.ts",
+            "app/lib/weapon-art.ts",
+            "app/lib/scope-view.ts",
+            "app/components/cave/inventory-hero.tsx",
+            "app/components/cave/inventory-screen.tsx",
+            "app/components/cave/status-bars.tsx",
+            "app/components/cave/health-bar.tsx",
+            "app/components/cave/player-sprite.tsx",
+            "__tests__/lib/be37-armadura-visual.test.ts"
+          ],
+          "refs": [
+            "US-119",
+            "US-120",
+            "AC-357",
+            "AC-359",
+            "AC-362",
+            "AC-363"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [],
+  "concluidas": [],
+  "avisos": []
+}
