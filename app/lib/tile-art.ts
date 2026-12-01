@@ -71,7 +71,7 @@ const DARK: StonePalette = {
   front: "#121923",
   frontShade: "#0b1018",
 };
-const ORE_VEIN = { body: "#e8922e", light: "#ffc46b", shadow: "#8a4a14" };
+const ORE_VEIN = { body: "#62e4ff", light: "#e6fdff", shadow: "#2848b0" };
 const MINER = { body: "#8d99a8", light: "#c3ccd6", shade: "#556070", ink: "#10161d", drill: "#e8b84a", drillShade: "#9a6f1c" };
 
 const FLOOR = "#3b2a4f";
@@ -102,7 +102,7 @@ function baseArt(kind: TileKind, x: number, y: number, front: boolean, rim: bool
   return stone(x, y, front, rim, kind === "rock" ? ROCK : kind === "dark" ? DARK : WALL, kind);
 }
 
-// Veios metálicos alaranjados por cima da pedra da zona.
+// Veios de minério ciano (o desenho de reserva; o jogo usa os cristais em PNG) por cima da pedra da zona.
 const VEINS: [number, number, number][] = [[3, 3, 3], [4, 4, 2], [9, 2, 2], [10, 3, 3], [6, 8, 3], [7, 9, 2], [11, 9, 2], [3, 11, 2]];
 
 function oreVeins(x: number, y: number): ArtNode {

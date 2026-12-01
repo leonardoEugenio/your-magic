@@ -5,7 +5,7 @@ import { isBreakable } from "@/app/game/blocks";
 import type { CellChar, PlayerView } from "@/app/types/cave";
 
 // Quanto os destroços ficam na tela (be21: 300 → 450 ms, com poeira).
-export const DEBRIS_MS = 450;
+export const DEBRIS_MS = 700;
 
 // Bloco que acabou de quebrar, em coordenadas da janela, e o que ele era
 // (parede roxa, bloco escuro ou minério): os destroços saem da cor dele.

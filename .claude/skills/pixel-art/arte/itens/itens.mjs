@@ -3,7 +3,8 @@
 //  16 x 16, âncora no centro. Poção de outra cor: pocao('<rampa>'). Contorno escuro, luz de cima/esquerda.
 //  Armas na diagonal (cabo embaixo/esquerda), do jeito que aparecem na barra e no chão.
 // =====================================================================
-import { sprite, base, tom, TINTA, novaRampa } from '../../kit/pixel.mjs';
+import { sprite, base, tom, TINTA, novaRampa, Tela } from '../../kit/pixel.mjs';
+import { aglomerado, contornar, faisca } from '../../kit/minerio.mjs';
 
 const S = 16;
 const brilho = (t, pts) => pts.forEach(([x, y]) => t.p(x, y, '#ffffff'));
@@ -263,14 +264,19 @@ const material = () => sprite(S, S, (t) => {
   t.r(9, 12, 5, 1, tom('madeira', 3)); t.r(9, 14, 5, 1, tom('madeira', 3)); t.r(9, 10, 5, 1, tom('madeira', 0));   // fendas entre as tábuas
 } });
 
-// material industrial: pedaço de rocha escura com veios de minério azul-ciano
-const industrial = () => sprite(S, S, (t) => {
-  t.poli([[2, 10], [4, 4], [9, 2], [14, 5], [14, 12], [8, 14], [3, 13]], base('pedra'));
-}, { depois: (t) => {
-  t.linha(5, 6, 8, 9, tom('magia', 1)); t.linha(8, 9, 12, 7, tom('magia', 1)); t.linha(8, 9, 7, 12, tom('magia', 1));
-  t.p(5, 6, tom('magia', 0)); t.p(12, 7, tom('magia', 0)); t.p(7, 12, tom('magia', 2));
-  t.r(5, 3, 3, 1, tom('pedra', 0)); t.p(4, 5, tom('pedra', 0));
-} });
+// material industrial: um pedaço de pedra com o aglomerado de cristais ciano nascendo dele (o mesmo cristal do
+// minério do mapa, de kit/minerio.mjs)
+const industrial = () => {
+  const t = sprite(S, S, (r) => {
+    r.poli([[0, 15], [0, 11], [2, 8], [8, 7], [13, 8], [15, 11], [15, 15]], base('pedra'));
+  }, { depois: (r) => { r.r(3, 9, 3, 1, tom('pedra', 0)); r.r(10, 9, 2, 1, tom('pedra', 0)); r.p(11, 12, tom('pedra', 3)); r.p(4, 13, tom('pedra', 3)); r.r(7, 13, 2, 1, tom('pedra', 3)); } });
+  const cristais = new Tela(S, S);
+  aglomerado(cristais, 0, 10);
+  contornar(cristais);
+  t.colar(cristais, 0, 0);
+  faisca(t, 13, 2);
+  return t;
+};
 
 // munição leve: três balas pequenas de latão (a da pistola)
 const municaoLeve = () => sprite(S, S, (t) => {

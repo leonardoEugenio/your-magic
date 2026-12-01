@@ -174,6 +174,25 @@ body {
 .debris-flash { animation: debris-flash 140ms ease-out forwards; }
 .debris-dust { animation: debris-dust 450ms ease-out forwards; }
 
+/* Minério industrial quebrando: anel de luz e faíscas de quatro pontas que sobem girando. */
+@keyframes ore-ring {
+  0% { transform: translate(-50%, -50%) scale(0.3); opacity: 0.95; }
+  100% { transform: translate(-50%, -50%) scale(1.8); opacity: 0; }
+}
+
+@keyframes ore-sparkle {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(0); opacity: 0; }
+  30% { transform: translate(-50%, calc(-50% - var(--spark-rise) * var(--cell, 32px) * 0.5)) rotate(45deg) scale(1.15); opacity: 1; }
+  100% { transform: translate(-50%, calc(-50% - var(--spark-rise) * var(--cell, 32px))) rotate(90deg) scale(0); opacity: 0; }
+}
+
+.ore-ring { animation: ore-ring 380ms ease-out forwards; }
+.ore-sparkle {
+  opacity: 0;
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  animation: ore-sparkle 650ms ease-out both;
+}
+
 /* Arma pronta (be05): o boneco brilha roxo por 600 ms. */
 @keyframes sprite-forge {
   0% { filter: drop-shadow(0 0 0 #a855f7); }

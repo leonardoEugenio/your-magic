@@ -13,10 +13,10 @@
 //  Enfeites (sobrepostos ao chão, fundo transparente): deco-cristal, deco-cogumelo, deco-ossos, deco-pedras
 // =====================================================================
 import { Tela, sprite, sorte, tom, base, PALETA, sombraChao, novaRampa } from '../../kit/pixel.mjs';
+import { aglomerado, contornar, halo, faisca } from '../../kit/minerio.mjs';
 
-// zona do meio do mapa (pedra cinza-azulada escura) e os veios de minério alaranjado
+// zona do meio do mapa (pedra cinza-azulada escura); o minério industrial (cristais ciano) vem de kit/minerio.mjs
 novaRampa('pedraEscura', ['#2f3d4f', '#1b2430', '#121923', '#0b1018']);
-novaRampa('minerio', ['#ffc46b', '#e8922e', '#b8601c', '#8a4a14']);
 
 const S = 16;
 
@@ -143,12 +143,14 @@ const decoPedras = () => sprite(S, S, (t) => {
   t.e(5, 10, 3, 2.2, base('pedra')); t.e(10.5, 11, 2.2, 1.6, base('pedra')); t.e(9, 7, 1.6, 1.2, base('pedra'));
 }, { depois: (t) => sombraChao(t, 7.5, 12.5, 6, 1.4) });
 
-// veios de minério por cima da pedra (fundo transparente); 2 variações deslocadas 1 px, escolhidas pela posição
-function veios(dx) {
+// minério industrial por cima da pedra (fundo transparente): um aglomerado de cristais ciano com halo e faíscas;
+// 2 variações (cristais em outra ordem, faíscas em outros cantos), escolhidas pela posição
+function veios(variante) {
   const t = new Tela(S, S);
-  for (const [x, y, w] of [[3, 3, 3], [4, 4, 2], [9, 2, 2], [10, 3, 3], [6, 8, 3], [7, 9, 2], [11, 9, 2], [3, 11, 2]]) {
-    t.r(x + dx, y + 1, w, 1, tom('minerio', 3)); t.r(x + dx, y, w, 1, tom('minerio', 1)); t.p(x + dx, y, tom('minerio', 0));
-  }
+  aglomerado(t, variante);
+  contornar(t);
+  halo(t);
+  if (variante === 0) { faisca(t, 12, 3); t.p(2, 6, '#ffffff'); } else { faisca(t, 3, 3); t.p(13, 7, '#ffffff'); }
   return t;
 }
 
