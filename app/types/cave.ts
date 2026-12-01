@@ -4,6 +4,7 @@ import type { CheatId } from "@/app/types/cheats";
 import type { NoticeCode } from "@/app/types/notice";
 import type { Team } from "@/app/types/room";
 import type { Structure, VisibleStructure } from "@/app/types/structure";
+import type { TurretReloadView } from "@/app/types/turret";
 import type { ArmorLook, SlotView, Weapon, WeaponSlot, WeaponType } from "@/app/types/weapon";
 
 // be19: 50 colunas roxas de cada lado + 58 de terra de ninguém no meio.
@@ -203,6 +204,8 @@ export type Projectile = {
   start?: { x: number; y: number };
   aimed?: boolean;
   ownerId: string;
+  // be39: tiro de torreta — o time dela decide quem ele acerta (o dono pode ter saído da partida).
+  team?: Team;
   position: Position;
   // Onde o tiro saiu (be17): a luz do rastro não passa daqui para trás.
   from: Position;
@@ -398,6 +401,8 @@ export type PlayerView = {
   // Construções à vista (coordenadas da view) e a área onde o time pode construir.
   structures?: VisibleStructure[];
   base?: { x: number; y: number; radius: number };
+  // be39: perto de uma torreta do próprio time, o convite de recarga (tecla F).
+  turretReload?: TurretReloadView;
   // Casas (mapa) e o andar do próprio boneco (fase B).
   houses?: House[];
   selfFloor?: number;

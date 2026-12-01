@@ -11,7 +11,8 @@ import { buyItem } from "@/app/game/shop";
 import { setCheat, topUp } from "@/app/game/cheats";
 import type { CheatId } from "@/app/types/cheats";
 import { build, dismantle, type BuildResult, type DismantleResult } from "@/app/game/structures";
-import type { BuildableType, TowerDirection } from "@/app/types/structure";
+import type { PlaceableType, TowerDirection } from "@/app/types/structure";
+import { reloadTurret, stepTurrets, type TurretReloadResult } from "@/app/game/turret";
 import { attack, createCave, cycleSlot, look, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
 import { respawnPlayer } from "@/app/game/health";
 import { setAiming } from "@/app/game/scope";
@@ -74,6 +75,8 @@ export type CaveSession = {
   dropFlag(playerId: string): boolean;
   // Tecla F: explode os C4 do jogador. Devolve true se havia C4 para explodir.
   detonate(playerId: string): boolean;
+  // Tecla F perto da torreta do próprio time (be39): recarrega. "far" = não há torreta por perto (aí F detona o C4).
+  reloadTurret(playerId: string): TurretReloadResult;
   // Está na lápide? Morto não anda, não ataca nem compra.
   isDead(playerId: string): boolean;
   // Renasce se o tempo da lápide acabou. Devolve true se renasceu.
@@ -82,7 +85,7 @@ export type CaveSession = {
   // cheatTick repõe os saldos infinitos antes de cada ação do jogador.
   setCheat(playerId: string, id: CheatId, on: boolean): boolean;
   cheatTick(playerId: string): void;
-  build(playerId: string, item: BuildableType, x: number, y: number, direction?: TowerDirection): BuildResult;
+  build(playerId: string, item: PlaceableType, x: number, y: number, direction?: TowerDirection): BuildResult;
   dismantle(playerId: string, x: number, y: number): DismantleResult;
   viewFor(playerId: string): PlayerView | undefined;
   playerIds(): string[];
@@ -184,7 +187,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       const cleared = clearOldExplosions(cave, now());
       const reloaded = stepAutoReloads(cave, now());
       const mined = stepMiner(cave, now());
-      return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined;
+      const turrets = stepTurrets(cave, now());
+      return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined || turrets;
     },
 
     // Devolve true se a seleção mudou.
@@ -265,6 +269,10 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       if (!cave.charges.some((charge) => charge.ownerId === playerId)) return false;
       detonate(cave, playerId, now());
       return true;
+    },
+
+    reloadTurret(playerId) {
+      return reloadTurret(cave, playerId);
     },
 
     viewFor(playerId) {

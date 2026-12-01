@@ -28,6 +28,7 @@ import { minerHumFor, minerView } from "@/app/game/miner";
 import { fullMapRows, revealedWindow } from "@/app/game/reveal";
 import { weaponWait } from "@/app/game/weapon-wait";
 import { projectileWidthOf } from "@/app/game/projectile";
+import { turretReloadView } from "@/app/game/turret";
 
 const HIDDEN = " ";
 const keyOf = ({ x, y }: Position): string => `${x},${y}`;
@@ -115,6 +116,12 @@ function sightRowsOf(cave: Cave, playerId: string, position: Position): string[]
 function withMinerHum(cave: Cave, me: CavePlayer, now: number) {
   const minerHum = minerHumFor(cave, me, now);
   return minerHum ? { minerHum } : {};
+}
+
+// be39: o convite de recarga entra na view só perto de uma torreta do próprio time.
+function withTurretReload(cave: Cave, me: CavePlayer) {
+  const turretReload = turretReloadView(cave, me);
+  return turretReload ? { turretReload } : {};
 }
 
 export function buildView(cave: Cave, playerId: string, now = Date.now()): PlayerView {
@@ -231,7 +238,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
+    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
     lit: litInView,
     ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),
     allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),

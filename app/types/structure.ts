@@ -1,14 +1,18 @@
 import type { Team } from "@/app/types/room";
+import type { TurretState, VisibleTurret } from "@/app/types/turret";
 
 // Construções (fase A): peças de 1 célula que o time põe na área da própria
 // base. Cada tipo tem uma chave de arte própria. Hoje o desenho é genérico, e
 // depois cada chave ganha a sua textura, sem mexer nas regras.
 
-export const STRUCTURE_TYPES = ["muro", "portao", "parede_casa", "porta", "escada", "torre", "torre_entrada", "torre_plataforma"] as const;
+export const STRUCTURE_TYPES = ["muro", "portao", "parede_casa", "porta", "escada", "torre", "torre_entrada", "torre_plataforma", "torreta"] as const;
 export type StructureType = (typeof STRUCTURE_TYPES)[number];
 // O que o jogador pode construir (as peças da casa já vêm prontas).
 export const BUILDABLE_TYPES = ["muro", "portao", "torre"] as const satisfies readonly StructureType[];
 export type BuildableType = (typeof BUILDABLE_TYPES)[number];
+// O que se coloca com o clique (be39): as peças do menu e a torreta, que vem da barra (comprada na loja).
+export const PLACEABLE_TYPES = [...BUILDABLE_TYPES, "torreta"] as const satisfies readonly StructureType[];
+export type PlaceableType = (typeof PLACEABLE_TYPES)[number];
 
 // Quem atravessa a peça: ninguém, só o próprio time (portão) ou todos (escada e a porta da
 // casa, que fica aberta para o time inimigo entrar e pegar a bandeira).
@@ -43,6 +47,9 @@ export const STRUCTURES: Record<StructureType, StructureInfo> = {
   torre_entrada: { name: "Torre de Vigia (entrada)", cost: 0, health: 400, passable: "team", blocksSight: false, art: "structure/torre_entrada" },
   // Plataforma, junto do muro: de baixo é um bloco sólido; de cima, onde se fica.
   torre_plataforma: { name: "Torre de Vigia", cost: 0, health: 400, passable: "none", blocksSight: true, art: "structure/torre_plataforma" },
+  // be39: a torreta é paga na loja (100 de matéria + 20 industrial), não ao construir; `cost` só diz
+  // quanto desmontar devolve (metade da matéria, ASM-277). Cai com 2 C4, como o muro. Não tapa a visão (ASM-279).
+  torreta: { name: "Torreta", cost: 100, health: 200, passable: "none", blocksSight: false, art: "structure/torreta" },
 };
 
 // Peças de parede: a torre de vigia não pode ficar atrás delas (ela fica no lugar de um muro).
@@ -73,7 +80,8 @@ export const BUILD_REACH = 4;
 
 // `indestructible` (be33): as quinas e a escada da casa não levam dano nem se desmontam.
 // `mate` (torre): o índice da outra célula da torre; cair uma derruba as duas.
-export type Structure = { type: StructureType; team: Team; health: number; ownerId: string; indestructible?: boolean; mate?: number };
+// `turret` (be39): o estado da torreta (ângulo, munição, alvo).
+export type Structure = { type: StructureType; team: Team; health: number; ownerId: string; indestructible?: boolean; mate?: number; turret?: TurretState };
 
 // Quem do time `team` atravessa uma peça do time `owner`.
 export function passes(type: StructureType, owner: Team, team: Team): boolean {
@@ -82,4 +90,4 @@ export function passes(type: StructureType, owner: Team, team: Team): boolean {
 }
 
 // O que a tela recebe de cada construção à vista (coordenadas da view).
-export type VisibleStructure = { x: number; y: number; type: StructureType; team: Team; health: number };
+export type VisibleStructure = { x: number; y: number; type: StructureType; team: Team; health: number; turret?: VisibleTurret };

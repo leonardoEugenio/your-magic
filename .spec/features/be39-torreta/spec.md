@@ -56,8 +56,8 @@ quando ninguém está lá.
 #### AC-393 — A torreta é uma construção: bloqueia o corpo e cai com dano inimigo
 
 - **Dado** uma torreta no mapa
-- **Quando** alguém tenta passar pela célula dela, ou um inimigo a golpeia, atira nela ou a explode
-- **Então** ninguém atravessa a célula, os tiros param nela, só o dano inimigo tira vida (2 C4 a derrubam) e, com a vida zerada, ela some do mapa
+- **Quando** alguém tenta passar pela célula dela, atira nela, ou um inimigo a golpeia ou a explode
+- **Então** ninguém atravessa a célula, os tiros param nela (sem tirar vida, como em toda construção), só o dano inimigo tira vida (2 C4 a derrubam) e, com a vida zerada, ela some do mapa
 
 ### US-131 — A torreta atira sozinha nos inimigos
 
@@ -160,6 +160,7 @@ de longe que há uma defesa ali e onde ela mira.
 | ASM-276 | Texto do convite com as duas moedas: "F para recarregar 50 por 25 materiais + 5 industriais"; a falta de qualquer uma mostra "Materiais insuficientes" (corrigido de "insulficientes") | aberta | — |
 | ASM-277 | Vida da torreta: 200 (cai com 2 C4, como o muro); desmontar devolve metade da matéria (50) e não devolve industrial | aberta | — |
 | ASM-278 | Quem morre pela torreta vê "torreta" como causa e o dono da torreta como quem matou (se ainda está na partida) | aberta | — |
+| ASM-279 | A torreta não tapa a visão dos jogadores (é baixa, não é parede), mas bloqueia o corpo e os tiros | aberta | — |
 
 ## Perguntas em aberto
 

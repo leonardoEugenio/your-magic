@@ -102,7 +102,11 @@ export function handleGameMessage(game: Game, socket: WebSocket, playerId: strin
     return;
   }
   if (message.type === "detonate") {
-    if (cave.detonate(playerId)) views.now();
+    // be39: perto da própria torreta, F recarrega ela em vez de detonar o C4.
+    const turret = cave.reloadTurret(playerId);
+    if (turret === "reloaded") views.now();
+    if (turret === "no-materials") send(socket, { type: "error", code: "MATERIAIS_INSUFICIENTES", message: AMMO_ERROR_MESSAGES.MATERIAIS_INSUFICIENTES });
+    if (turret === "far" && cave.detonate(playerId)) views.now();
     return;
   }
   if (message.type === "forgeWeapon") {
