@@ -49,7 +49,8 @@ describe("be34 — sons novos no catálogo", () => {
       expect(db(meio)).toBeGreaterThan(clique);
       expect(db(meio)).toBeLessThan(tiro);
     }
-    const todos = (Object.keys(SOUND_CATALOG) as SoundKey[]).map(db);
+    // be43: o usuário pediu o passo a −46 dB, fora dos 15 dB do catálogo (AC-425).
+    const todos = (Object.keys(SOUND_CATALOG) as SoundKey[]).filter((key) => key !== "passo").map(db);
     expect(db("bomba")).toBe(Math.max(...todos));
     expect(Math.max(...todos) - Math.min(...todos)).toBeLessThanOrEqual(15);
   });

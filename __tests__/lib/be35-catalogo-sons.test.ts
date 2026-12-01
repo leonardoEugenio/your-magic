@@ -32,7 +32,8 @@ describe("be35 — moeda e espada no catálogo", () => {
       expect(db(key)).toBeGreaterThan(db("clique-mineradora"));
       expect(db(key)).toBeLessThan(db("bomba"));
     }
-    const todos = (Object.keys(SOUND_CATALOG) as SoundKey[]).map(db);
+    // be43: o usuário pediu o passo a −46 dB, fora dos 15 dB do catálogo (AC-425).
+    const todos = (Object.keys(SOUND_CATALOG) as SoundKey[]).filter((key) => key !== "passo").map(db);
     expect(Math.max(...todos) - Math.min(...todos)).toBeLessThanOrEqual(15);
   });
 });

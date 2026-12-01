@@ -90,7 +90,7 @@ para ajustar tudo num lugar só.
 - **Quando** ele é validado
 - **Então** `construcao-colocada`, `porta-abre`, `porta-fecha`, `mineradora-liga`, `mineradora-ligada`, `bip-mina` e `troca-item` têm parâmetros válidos e arquivos aprovados que existem em `public/sounds/` (WAV mono); `mineradora-liga` e `mineradora-ligada` são ouvidos até 50 células; `troca-item` toca no centro
 
-#### AC-343 — Os sons discretos ficam abaixo do clique e tudo cabe em 15 dB
+#### AC-343 — Os sons discretos ficam abaixo do clique e tudo cabe em 15 dB (fora o passo, que a be43 deixou a −46 dB a pedido do usuário)
 
 - **Dado** o volume médio medido de cada arquivo (em dB) e o volume do catálogo
 - **Quando** se calcula o volume efetivo de cada som

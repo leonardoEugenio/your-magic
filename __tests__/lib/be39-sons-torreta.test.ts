@@ -23,7 +23,8 @@ describe("be39 — sons da torreta no catálogo", () => {
       }
     }
     expect(SOUND_CATALOG["tiro-metralhadora"].profile.range).toBeGreaterThan(SOUND_CATALOG["recarga-torreta"].profile.range);
-    const todos = (Object.keys(SOUND_CATALOG) as SoundKey[]).map((key) => effectiveDb(SOUND_CATALOG[key]));
+    // be43: o usuário pediu o passo a −46 dB, fora dos 15 dB do catálogo (AC-425).
+    const todos = (Object.keys(SOUND_CATALOG) as SoundKey[]).filter((key) => key !== "passo").map((key) => effectiveDb(SOUND_CATALOG[key]));
     expect(Math.max(...todos) - Math.min(...todos)).toBeLessThanOrEqual(15);
   });
 });
