@@ -12,33 +12,38 @@ const CELEBRATE_MS = 1200;
 
 // be42/be44: placar do pique bandeira no alto da área do jogo, em pixel art
 // (folha hud/placar): placa de pedra, bandeira de cada time e os números em
-// dígitos de pixel art. Ao lado, pequeno, quantas bandeiras vencem a partida.
+// dígitos de pixel art. Embaixo, quantas bandeiras vencem a partida.
 export function ScoreBoard({ view }: { view: PlayerView }) {
   const score = view.score;
   const scored = useScoredSides(score ? { vermelho: score.vermelho, azul: score.azul } : null);
   if (!score || view.match) return null;
+  // be44: placa grande (arte × 3) e, embaixo dela, quantas bandeiras vencem (pedido do usuário).
   return (
-    <p
+    <div
       role="status"
       aria-label={`Placar: Vermelho ${score.vermelho}, Azul ${score.azul}, vence com ${score.target}`}
-      className="relative flex h-11 items-center gap-1 px-3 text-white"
+      className="flex flex-col items-center gap-1 text-white"
     >
-      <PlateBackground />
-      <ScoreSide side="vermelho" value={score.vermelho} scored={scored.includes("vermelho")} />
-      <ItemIcon sheet={SHEETS.hudPlacar} frame="vezes" className="relative h-6 w-[18px]" />
-      <ScoreSide side="azul" value={score.azul} scored={scored.includes("azul")} />
-      <span className="relative ml-1 text-xs font-bold text-violet-300">vence com {score.target}</span>
-    </p>
+      <p className="relative flex h-[66px] items-center gap-2 px-5">
+        <PlateBackground />
+        <ScoreSide side="vermelho" value={score.vermelho} scored={scored.includes("vermelho")} />
+        <ItemIcon sheet={SHEETS.hudPlacar} frame="vezes" className="relative h-[51px] w-9" />
+        <ScoreSide side="azul" value={score.azul} scored={scored.includes("azul")} />
+      </p>
+      <span className="border-2 border-[#33243f] bg-[#1c1326]/85 px-2 py-0.5 text-sm font-bold text-violet-200 [text-shadow:1px_1px_0_#000]">
+        Vence com {score.target}
+      </span>
+    </div>
   );
 }
 
-// Placa de pedra em 3 partes: pontas de 6 px da arte e o meio esticado (× 2 na tela).
+// Placa de pedra em 3 partes: pontas de 6 px da arte e o meio esticado (× 3 na tela).
 function PlateBackground() {
   return (
     <span aria-hidden="true" className="absolute inset-0 flex">
-      <ItemIcon sheet={SHEETS.hudPlacar} frame="placa-esq" className="h-11 w-3 shrink-0" />
-      <ItemIcon sheet={SHEETS.hudPlacar} frame="placa-meio" className="h-11 flex-1" />
-      <ItemIcon sheet={SHEETS.hudPlacar} frame="placa-dir" className="h-11 w-3 shrink-0" />
+      <ItemIcon sheet={SHEETS.hudPlacar} frame="placa-esq" className="h-[66px] w-[18px] shrink-0" />
+      <ItemIcon sheet={SHEETS.hudPlacar} frame="placa-meio" className="h-[66px] flex-1" />
+      <ItemIcon sheet={SHEETS.hudPlacar} frame="placa-dir" className="h-[66px] w-[18px] shrink-0" />
     </span>
   );
 }
@@ -46,9 +51,9 @@ function PlateBackground() {
 // Um lado do placar: bandeira do time e o número. O vermelho fica à esquerda
 // (bandeira, número) e o azul à direita (número, bandeira).
 function ScoreSide({ side, value, scored }: { side: Side; value: number; scored: boolean }) {
-  const flag = <ItemIcon sheet={SHEETS.hudPlacar} frame={`bandeira-${side}`} className="h-8 w-7" />;
+  const flag = <ItemIcon sheet={SHEETS.hudPlacar} frame={`bandeira-${side}`} className="h-12 w-[42px]" />;
   return (
-    <span data-side={side} data-scored={scored ? side : undefined} className={`relative flex items-center gap-1 ${scored ? "score-pop" : ""}`}>
+    <span data-side={side} data-scored={scored ? side : undefined} className={`relative flex items-center gap-2 ${scored ? "score-pop" : ""}`}>
       {side === "vermelho" && flag}
       <Digits value={value} />
       {side === "azul" && flag}
@@ -63,7 +68,7 @@ function Digits({ value }: { value: number }) {
       {String(value)
         .split("")
         .map((digit, index) => (
-          <ItemIcon key={index} sheet={SHEETS.hudPlacar} frame={`digito-${digit}`} className="h-[34px] w-6" />
+          <ItemIcon key={index} sheet={SHEETS.hudPlacar} frame={`digito-${digit}`} className="h-[51px] w-9" />
         ))}
     </span>
   );
@@ -83,7 +88,7 @@ function Celebration() {
   );
 }
 
-// Lados cujo número acabou de subir, por CELEBRATE_MS. Guarda o placar anterior;
+// Lados cujo número acabou de subir, por CELEBRATE_MS. Guarda o placar anterior, e
 // a primeira renderização (sem placar anterior) não comemora.
 function useScoredSides(score: Record<Side, number> | null): Side[] {
   const [scored, setScored] = useState<Side[]>([]);

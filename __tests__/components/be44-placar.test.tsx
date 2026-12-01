@@ -23,7 +23,7 @@ describe("be44 — placar em pixel art", () => {
     board.querySelectorAll<HTMLElement>("[data-item-icon]").forEach((el) => {
       expect(el.style.backgroundImage.replaceAll('"', "")).toBe(`url(${SHEETS.hudPlacar.url})`);
     });
-    expect(board).toHaveTextContent("vence com 3");
+    expect(board).toHaveTextContent("Vence com 3");
   });
 
   it("@spec:AC-433 placar de dois dígitos usa um dígito de pixel art por algarismo", () => {
