@@ -1,5 +1,5 @@
 import { areaCells } from "@/app/game/area";
-import { isBreakable } from "@/app/game/blocks";
+import { canBreakWith } from "@/app/game/blocks";
 import { addExplosion } from "@/app/game/charge";
 import { cellAt } from "@/app/game/grid";
 import { damagePlayer } from "@/app/game/health";
@@ -11,12 +11,12 @@ const MINE_DAMAGE = 100;
 
 // A mina em `position` acabou de ser quebrada: explode. Mata quem estiver até
 // MINE_RADIUS células (inclusive quem a quebrou) e quebra de uma vez as
-// paredes quebráveis do raio, sem dar matéria a ninguém. Não há reação em
+// paredes quebráveis do raio (o minério não: só a picareta o quebra), sem dar matéria a ninguém. Não há reação em
 // cadeia: outra mina dentro do raio some sem explodir. Sem `now`, a hora da
 // explosão é carimbada no próximo clearOldExplosions.
 export function explodeMine(cave: Cave, position: Position, now?: number): void {
   for (const { x, y } of areaCells(position, MINE_RADIUS, "quadrado", "right")) {
-    if (!isBreakable(cellAt(cave.map, x, y))) continue;
+    if (!canBreakWith(cellAt(cave.map, x, y), {})) continue;
     cave.map.cells[y * cave.map.width + x] = ".";
     cave.wallDamage.delete(y * cave.map.width + x);
   }

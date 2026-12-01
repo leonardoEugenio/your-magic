@@ -20,7 +20,7 @@ function ammoPack(kind: AmmoKind, name: string, price: number, amount: number, d
 export const SHOP_ITEMS: readonly ShopItem[] = [
   item("picareta", "ferramenta", {
     name: "Picareta",
-    description: "Quebra a parede da frente num golpe, com o dobro da força do soco; tira 15 de quem ela bate (muros e portões demoram).",
+    description: "Quebra a parede da frente num golpe, com o dobro da força do soco; é a única que quebra o minério industrial. Tira 15 de quem ela bate (muros e portões demoram).",
     price: 6,
     // be21: o dobro do soco (a parede roxa cai num golpe), no mesmo intervalo dele em bloco.
     damage: 2,

@@ -3,7 +3,7 @@ import { emitSound } from "@/app/game/sound";
 import { gainMatter } from "@/app/game/forge";
 import { explodeMine } from "@/app/game/landmine";
 import { STEP, cellAt } from "@/app/game/grid";
-import { isBreakable, wallHealthAt } from "@/app/game/blocks";
+import { canBreakWith, isBreakable, wallHealthAt } from "@/app/game/blocks";
 import { hitStructure, structureAt } from "@/app/game/structures";
 import type { Cave, CavePlayer, Direction, Position } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
@@ -71,8 +71,8 @@ export function breakArea(
 // mesmo repetida). Rocha, bandeira e caminho não mudam. A parede que chega a
 // vida do bloco (wallHealthAt: 2 na base, 5 no meio, be19) quebra e dá 1 ponto de matéria a `owner` (se ele ainda
 // estiver na caverna), até `matterCap` pontos no golpe (be17, Picareta).
-// Exceções (be19): o minério industrial dá 1 de material industrial em vez de
-// matéria; a mina terrestre não dá nada e explode (ver explodeMine).
+// Exceções (be19): o minério industrial só quebra com a Picareta (canBreakWith) e dá 1 de
+// material industrial em vez de matéria; a mina terrestre não dá nada e explode (ver explodeMine).
 // Devolve quantas paredes quebraram.
 export function damageWalls(
   cave: Cave,
@@ -90,7 +90,7 @@ export function damageWalls(
     // Construção na célula: só ela leva o golpe (e só se for do inimigo).
     if (structureAt(cave, x, y)) {
       if (!skipStructures) hitStructures.add(`${x},${y}`);
-    } else if (isBreakable(cellAt(cave.map, x, y))) hitCells.add(y * cave.map.width + x);
+    } else if (canBreakWith(cellAt(cave.map, x, y), weapon)) hitCells.add(y * cave.map.width + x);
   }
   for (const key of hitStructures) {
     const [x, y] = key.split(",").map(Number);
