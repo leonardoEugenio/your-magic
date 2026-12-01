@@ -1,15 +1,14 @@
 "use client";
 
-import { useViewBox } from "@/app/hooks/use-view-box";
+import { VIEW_BOX_STYLE } from "@/app/lib/view-box";
 
-// Cobre de preto tudo o que passa da caixa visível (16:9 no máximo, igual para todos),
-// para ninguém ver mais do mundo por ter uma tela mais larga ou mais alta. Um buraco
-// transparente na caixa e uma sombra enorme em volta: sem peças soltas para alinhar.
+// Cobre de preto tudo o que passa da caixa 16:9 visível (view-box.ts), para ninguém ver mais
+// do mundo por ter uma tela mais larga ou mais alta. Num monitor 16:9 a caixa é a tela
+// inteira e isto não cobre nada. Um buraco transparente e uma sombra enorme em volta.
 export function ViewportMask() {
-  const { ref, box } = useViewBox();
   return (
-    <div ref={ref} aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 grid place-items-center">
-      {box.cell > 0 && <div data-view-box className="shadow-[0_0_0_100vmax_var(--color-cave-void)]" style={{ width: box.widthCells * box.cell, height: box.heightCells * box.cell }} />}
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-10 grid place-items-center">
+      <div className="shadow-[0_0_0_100vmax_var(--color-cave-void)]" style={VIEW_BOX_STYLE} />
     </div>
   );
 }

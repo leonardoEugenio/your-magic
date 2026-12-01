@@ -56,7 +56,8 @@ Em **Settings → Environment Variables** do projeto na Vercel:
 | Variável | Valor | Para quê |
 |---|---|---|
 | `NEXT_PUBLIC_GAME_SOCKET_URL` | `wss://<nome-do-app>.fly.dev/ws` | a página conecta no servidor do jogo |
-| `NEXT_PUBLIC_WEAPON_FORGE` | `on` (opcional) | mostra a forja de armas com IA |
+
+A forja de armas com IA fica desligada no site publicado (a variável `NEXT_PUBLIC_WEAPON_FORGE` não tem efeito em produção).
 
 Depois **refaça o deploy** (Deployments → Redeploy): variáveis `NEXT_PUBLIC_*` são embutidas na página na hora do
 build; mudar a variável sem refazer o build não tem efeito.
@@ -69,7 +70,6 @@ As chaves da IA (`GEMINI_API_KEY`...) **não** vão na Vercel — a forja roda n
 | Variável | Vercel | Fly (servidor do jogo) |
 |---|---|---|
 | `NEXT_PUBLIC_GAME_SOCKET_URL` | ✅ | — |
-| `NEXT_PUBLIC_WEAPON_FORGE` | opcional | — |
 | `GAME_ALLOWED_ORIGINS` | — | ✅ (vazia = qualquer página conecta, com aviso no log) |
 | `GEMINI_API_KEY`, `GEMINI_MODEL`, `WEAPON_AI` | — | ✅ / opcional |
 | `MAP_SEED` | — | opcional |

@@ -19,6 +19,8 @@ import { Minimap } from "@/app/components/cave/minimap";
 import { ViewportMask } from "@/app/components/cave/viewport-mask";
 import { WorldMap } from "@/app/components/cave/world-map";
 import { AllyMarkers } from "@/app/components/cave/ally-markers";
+import { heldScopeOf } from "@/app/lib/scope-view";
+import { VIEW_WIDTH } from "@/app/types/cave";
 import { useMapToggle } from "@/app/hooks/use-map-toggle";
 import { useInventory } from "@/app/hooks/use-inventory";
 import { StatusBars } from "@/app/components/cave/status-bars";
@@ -107,7 +109,7 @@ export default function Home() {
       className={`fixed inset-0 flex h-dvh w-screen select-none flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
     >
       <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} onOpenShop={() => setShopOpen(true)} onOpenCheats={() => setCheatsOpen((open) => !open)} />
-      <div data-game-area className="relative min-h-0 flex-1 [container-type:size]">
+      <div data-game-area className="relative min-h-0 flex-1">
         {/* Erro do jogo por cima da escuridão do topo: não empurra nada. */}
         {error && !teamsOpen && (
           <p role="alert" className="absolute inset-x-0 top-2 z-20 mx-auto w-fit rounded border-2 border-red-500/70 bg-cave-panel px-3 py-1 text-sm text-red-300">
@@ -119,7 +121,7 @@ export default function Home() {
         <ViewportMask />
         <FlagStatus view={view} />
         <Minimap view={view} />
-        <AllyMarkers view={view} />
+        <AllyMarkers view={view} zoom={scoping && heldScopeOf(view) ? (VIEW_WIDTH + 2 * heldScopeOf(view)!.cells) / VIEW_WIDTH : 1} />
         {/* Avisos fixos do alto, um embaixo do outro (nunca um por cima do outro). */}
         <div className="pointer-events-none absolute inset-x-0 top-2 z-20 flex flex-col items-center gap-2">
           <MinerTimer view={view} hidden={notice?.code === "MINER_ON_ENEMY" || notice?.code === "MINER_ON_OWN"} />

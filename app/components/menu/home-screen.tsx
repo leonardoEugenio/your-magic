@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { CodeCard } from "@/app/components/menu/code-card";
 import { CreateRoomCard } from "@/app/components/menu/create-room-card";
 import { CaveBackdrop, GameTitle } from "@/app/components/menu/menu-panel";
 import { NAME_PATTERN, NameCard } from "@/app/components/menu/name-card";
 import { RoomList } from "@/app/components/menu/room-list";
 import type { RoomSummary } from "@/app/game/lobby";
+import { useSavedName } from "@/app/hooks/use-saved-name";
 
 type Props = {
   connected: boolean;
@@ -17,32 +18,16 @@ type Props = {
   onJoin: (username: string, code: string, password?: string) => void;
 };
 
-const NAME_KEY = "your-magic-nome";
 const REFRESH_MS = 3000;
-
-function savedName(): string {
-  try {
-    return localStorage.getItem(NAME_KEY) ?? "";
-  } catch {
-    return "";
-  }
-}
 
 // Tela inicial: o seu nome (lembrado para a próxima vez) e as três portas para jogar:
 // criar uma sala, entrar com o código de um amigo ou escolher uma das salas abertas.
 export function HomeScreen({ connected, error, rooms, onRefresh, onCreate, onJoin }: Props) {
-  const [name, setName] = useState(savedName);
+  const [name, setName] = useSavedName();
   const valid = NAME_PATTERN.test(name.trim()) && connected;
   // Sala privada pedindo senha: o campo de senha aparece no cartão do código.
   const needsPassword = error === "Senha errada";
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(NAME_KEY, name);
-    } catch {
-      // sem armazenamento (aba anônima): só não lembra o nome
-    }
-  }, [name]);
   useEffect(() => {
     if (!connected) return;
     onRefresh();

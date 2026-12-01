@@ -10,7 +10,8 @@ export type StructureType = (typeof STRUCTURE_TYPES)[number];
 export const BUILDABLE_TYPES = ["muro", "portao", "torre"] as const satisfies readonly StructureType[];
 export type BuildableType = (typeof BUILDABLE_TYPES)[number];
 
-// Quem atravessa a peça: ninguém, só o próprio time (portas) ou todos (escada).
+// Quem atravessa a peça: ninguém, só o próprio time (portão) ou todos (escada e a porta da
+// casa, que fica aberta para o time inimigo entrar e pegar a bandeira).
 export type Passable = "none" | "team" | "all";
 
 // Vida das construções contada em C4 (be32): o C4 colado tira 100 de cada vez
@@ -33,7 +34,7 @@ export const STRUCTURES: Record<StructureType, StructureInfo> = {
   portao: { name: "Portão", cost: 4, health: 200, passable: "team", blocksSight: true, art: "structure/portao" },
   // Casa inicial (fase B): já nasce em volta da bandeira; não se constrói.
   parede_casa: { name: "Parede da casa", cost: 0, health: 300, passable: "none", blocksSight: true, art: "structure/parede_casa" },
-  porta: { name: "Porta", cost: 0, health: 200, passable: "team", blocksSight: true, art: "structure/porta" },
+  porta: { name: "Porta", cost: 0, health: 200, passable: "all", blocksSight: true, art: "structure/porta" },
   escada: { name: "Escada", cost: 0, health: 300, passable: "all", blocksSight: false, art: "structure/escada" },
   // Torre de Vigia (2 blocos): "torre" é só a peça do menu de construir (preço e vida de
   // quem a ergue); no mapa ela vira duas células, a entrada e a plataforma.

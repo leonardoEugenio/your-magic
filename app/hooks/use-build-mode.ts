@@ -16,6 +16,9 @@ export type Cell = { x: number; y: number };
 
 const isTyping = (target: EventTarget | null) => target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
 
+// O que o modo construção entrega (o retorno de useBuildMode).
+export type BuildMode = ReturnType<typeof useBuildMode>;
+
 export function useBuildMode(enabled: boolean) {
   const [active, setActive] = useState(false);
   const [item, setItem] = useState<BuildableType>("muro");
@@ -61,8 +64,9 @@ export function useBuildMode(enabled: boolean) {
 }
 
 // Célula do mapa sob o mouse. A câmera segue o próprio boneco (no centro).
-export function cellUnderMouse(event: React.MouseEvent<HTMLElement>, view: PlayerView, motion?: SelfMotion): Cell {
-  const box = event.currentTarget.getBoundingClientRect();
+// `frame`: o quadro do jogo (a célula vem do tamanho dele); o mouse pode estar em qualquer lugar da tela.
+export function cellUnderMouse(event: { clientX: number; clientY: number }, view: PlayerView, motion: SelfMotion | undefined, frame: HTMLElement | null): Cell {
+  const box = (frame ?? document.body).getBoundingClientRect();
   const cell = box.width / VIEW_WIDTH;
   const self = motion?.ready ? selfPosition(motion, performance.now()) : { x: view.origin.x + CENTER_X, y: view.origin.y + CENTER_Y };
   return {
