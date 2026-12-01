@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# executar-tarefas.sh — gerado por `onp-spec plano be39-torreta` em 2026-12-01 02:28
+# executar-tarefas.sh — gerado por `onp-spec plano be39-torreta` em 2026-12-01 02:40
 # NÃO edite à mão: mudou tasks.md ou a config, regenere o plano.
 #
 # uso:
@@ -14,7 +14,7 @@
 set -u
 set -o pipefail
 
-RUN_ID='your-magic-be39-torreta-be39-torreta-mx42vhfk'
+RUN_ID='your-magic-be39-torreta-be39-torreta-mx43baff'
 FEATURE='be39-torreta'
 BASE_BRANCH='spec/be39-torreta'
 ENGINE='.claude/skills/onp-spec-driven/scripts/onp-spec.mjs'
@@ -202,7 +202,7 @@ Leia primeiro: .spec/features/be39-torreta/spec.md, .spec/features/be39-torreta/
 Sua tarefa (somente ela):
 T-160 — "Sons da torreta: tiro único de metralhadora e recarga"
   critérios/refs: AC-404 (Os sons de tiro e de recarga existem no catálogo de sons)
-  arquivos permitidos (e seus testes): public/sounds, app/lib/sound-catalog.ts, app/types/sound.ts, __tests__/lib/be38-sons-torreta.test.ts
+  arquivos permitidos (e seus testes): public/sounds, app/lib/sound-catalog.ts, app/types/sound.ts, .claude/skills/gerar-audio/efeitos.json, .claude/skills/gerar-audio/biblioteca, .claude/skills/gerar-audio/prontos, __tests__/lib/be39-sons-torreta.test.ts
   mensagem de commit: "T-160 be39-torreta: Sons da torreta: tiro único de metralhadora e recarga"
 
 Regras inegociáveis:
@@ -232,7 +232,7 @@ Leia primeiro: .spec/features/be39-torreta/spec.md, .spec/features/be39-torreta/
 Sua tarefa (somente ela):
 T-162 — "Arte da torreta: base por time, cano e ícone"
   critérios/refs: AC-402 (A torreta aparece no mapa, por time, com o cano no ângulo do servidor), AC-403 (A torreta tem ícone próprio na loja e no inventário)
-  arquivos permitidos (e seus testes): .claude/skills/pixel-art/arte/construcoes/torreta.mjs, .claude/skills/pixel-art/arte/itens/itens.mjs, public/sprites/construcoes, public/sprites/itens, .claude/skills/pixel-art/prontos
+  arquivos permitidos (e seus testes): .claude/skills/pixel-art/arte/construcoes/torreta.mjs, .claude/skills/pixel-art/arte/itens/itens.mjs, public/sprites/construcoes, public/sprites/itens, .claude/skills/pixel-art/prontos, .claude/skills/pixel-art/previa, __tests__/lib/be39-torreta-arte.test.ts
   mensagem de commit: "T-162 be39-torreta: Arte da torreta: base por time, cano e ícone"
 
 Regras inegociáveis:

@@ -1,6 +1,6 @@
 # Plano de execução — be39-torreta
 
-> gerado por `onp-spec plano` em 2026-12-01 02:28 — NÃO edite à mão;
+> gerado por `onp-spec plano` em 2026-12-01 02:40 — NÃO edite à mão;
 > mudou tasks.md ou a config? Regenere: `onp-spec plano be39-torreta --paralelizar T-160,T-162`
 
 ## Resumo — o que vai acontecer
@@ -19,13 +19,13 @@
 
 | tarefa | título | modelo | esforço | arquivos |
 |---|---|---|---|---|
-| T-160 | Sons da torreta: tiro único de metralhadora e recarga | `claude-sonnet-5-5` | medium | `public/sounds`, `app/lib/sound-catalog.ts`, `app/types/sound.ts`, `__tests__/lib/be38-sons-torreta.test.ts` |
+| T-160 | Sons da torreta: tiro único de metralhadora e recarga | `claude-sonnet-5-5` | medium | `public/sounds`, `app/lib/sound-catalog.ts`, `app/types/sound.ts`, `.claude/skills/gerar-audio/efeitos.json`, `.claude/skills/gerar-audio/biblioteca`, `.claude/skills/gerar-audio/prontos`, `__tests__/lib/be39-sons-torreta.test.ts` |
 
 #### faixa-2 — branch `spec/be39-torreta-faixa-2` — worktree `../onp-worktrees/your-magic-be39-torreta-be39-torreta-faixa-2`
 
 | tarefa | título | modelo | esforço | arquivos |
 |---|---|---|---|---|
-| T-162 | Arte da torreta: base por time, cano e ícone | `claude-sonnet-5-5` | medium | `.claude/skills/pixel-art/arte/construcoes/torreta.mjs`, `.claude/skills/pixel-art/arte/itens/itens.mjs`, `public/sprites/construcoes`, `public/sprites/itens`, `.claude/skills/pixel-art/prontos` |
+| T-162 | Arte da torreta: base por time, cano e ícone | `claude-sonnet-5-5` | medium | `.claude/skills/pixel-art/arte/construcoes/torreta.mjs`, `.claude/skills/pixel-art/arte/itens/itens.mjs`, `public/sprites/construcoes`, `public/sprites/itens`, `.claude/skills/pixel-art/prontos`, `.claude/skills/pixel-art/previa`, `__tests__/lib/be39-torreta-arte.test.ts` |
 
 ## Tarefas sequenciais (após as ondas, na árvore principal)
 
