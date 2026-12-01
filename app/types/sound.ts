@@ -38,6 +38,8 @@ export const WORLD_SOUNDS = [
   "cura-refrigerante",
   // be41: passo de quem anda, ouvido até 5 células (dá para ouvir o inimigo no escuro).
   "passo",
+  // be43: "plin" metálico quando a munição da arma acaba (só para quem ficou sem).
+  "sem-municao",
 ] as const;
 export type WorldSoundKey = (typeof WORLD_SOUNDS)[number];
 // be29: sons do próprio jogador — o navegador toca a partir da view (contador de acertos e vida).

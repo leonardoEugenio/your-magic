@@ -216,6 +216,16 @@
             "volume": 0.6,
             "falloff": "suave"
           }
+        },
+        "cura-plin": {
+          "duracao_s": 0.8,
+          "prompt": "single bright metallic ping, a small steel bell struck once, clean high clear ring that decays quickly and pleasantly, one hit only, close mic, dry, no reverb, no music, no voice, video game healing sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1.5,
+            "volume": 0.6,
+            "falloff": "suave"
+          }
         }
       }
     },

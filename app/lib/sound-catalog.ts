@@ -161,23 +161,30 @@ export const SOUND_CATALOG: Record<SoundKey, SoundSpec> = {
     pitchVariance: 0.03,
     profile: { range: 6, fullVolumeRange: 1.5, volume: 0.39, falloff: "suave" },
   },
-  // be40: lata de refrigerante abrindo na cura por poção (−27 dB, como a construção). ASM-291: até o usuário
-  // aprovar uma variação na gerar-audio, toca o som de troca de item mais agudo.
+  // be40: lata de refrigerante abrindo na cura por poção (−27 dB, como a construção). be43: a v1 aprovada pelo usuário.
   "cura-refrigerante": {
-    files: ["troca-item-v5"],
-    rmsDb: -16.2,
-    pitch: 1.3,
+    files: ["cura-refrigerante-v1"],
+    rmsDb: -15.3,
+    pitch: 1,
     pitchVariance: 0.05,
-    profile: { range: 6, fullVolumeRange: 1.5, volume: 0.29, falloff: "suave" },
+    profile: { range: 6, fullVolumeRange: 1.5, volume: 0.26, falloff: "suave" },
   },
   // be41: passo na terra da caverna (v5 aprovada, cortada no 1º impacto), a cada célula (ASM-293). Ouvido a até 5 células, paredes não abafam: é como se
-  // percebe o inimigo no escuro (ASM-292). O som que mais se repete: −31 dB, abaixo do clique (ASM-295).
+  // percebe o inimigo no escuro (ASM-292). O som que mais se repete: be43 baixou de −31 para −37 dB (ASM-300).
   passo: {
     files: ["passos-terra-v5"],
     rmsDb: -21.8,
     pitch: 1,
     pitchVariance: 0.08,
-    profile: { range: 5.5, fullVolumeRange: 1, volume: 0.35, falloff: "suave" },
+    profile: { range: 5.5, fullVolumeRange: 1, volume: 0.17, falloff: "suave" },
+  },
+  // be43: "plin" metálico (cura-plin-v5) quando a munição da arma acaba. Pessoal, no centro, −25 dB como a moeda.
+  "sem-municao": {
+    files: ["cura-plin-v5"],
+    rmsDb: -20.9,
+    pitch: 1,
+    pitchVariance: 0,
+    profile: { range: 1, fullVolumeRange: 1, volume: 0.62, falloff: "linear", pan: 0 },
   },
 };
 

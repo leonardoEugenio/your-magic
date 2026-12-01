@@ -41,5 +41,7 @@
     "passos-pedra-v3",
     "passos-pedra-v4"
   ],
-  "dash-movimento/passos-terra": "passos-terra-v5"
+  "dash-movimento/passos-terra": "passos-terra-v5",
+  "carregamento/cura-refrigerante": "cura-refrigerante-v1",
+  "carregamento/cura-plin": "cura-plin-v5"
 }
