@@ -118,7 +118,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           if (!building.active) attackHandlers.onMouseDown(event);
         }}
         onClick={(event) => {
-          if (building.active) return onSend({ type: "build", item: building.item, ...cellUnderMouse(event, view, selfMotion), ...(building.item === "torre" && { direction: building.direction }) });
+          if (building.active) return onSend({ type: "build", item: building.item, ...cellUnderMouse(event, view, selfMotion, frame.current), ...(building.item === "torre" && { direction: building.direction }) });
           attackHandlers.onClick(event);
         }}
         className="fixed inset-0"
