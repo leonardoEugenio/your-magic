@@ -40,7 +40,8 @@ Nada de imagem gerada por IA, nada de borrão: cada pixel é escolhido.
   (ex.: `cabelo: 'cabeloLoiro', pele: 'peleMorena'`), não o desenho.
 - **Cenário:** `tiles/caverna` (chão, parede, rocha, rachadura, enfeites de cristal, cogumelo, ossos e pedras) e `construcoes/base-<time>`
   (muro, portão, bandeira).
-- **Itens:** `itens/itens`: `espada`, `picareta`, `pistola`, `bomba`, `bau`, `coracao`, `pocao-vida`.
+- **Itens:** `itens/itens`: `espada`, `picareta`, `pistola`, `bomba`, `bau`, `coracao`, `pocao-vida`, `pocao-vida-pequena`, `pocao-vida-media`, `pocao-vida-grande`.
+- **Efeitos:** `efeitos/bolhas-cura` (16x24, por cima do boneco, âncora nos pés, animação `bolhas-cura` de 8 quadros a 12 fps).
 - Peça nova tem que combinar com essas: mesma paleta, mesma luz, mesmo tamanho de pixel. Ponha a peça nova na `cena-exemplo` e compare.
 
 Comandos (da raiz do jogo):
