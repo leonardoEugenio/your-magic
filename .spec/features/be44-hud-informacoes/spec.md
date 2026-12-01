@@ -1,0 +1,158 @@
+# Spec: Informações na tela (HUD)
+
+> feature: be44-hud-informacoes
+> status: rascunho
+
+## Contexto
+
+O usuário pediu para arrumar o que o jogo mostra: só a munição que a arma da mão gasta (ou o ícone da arma
+corpo a corpo), vida e munição na largura da barra de itens, um placar de bandeiras em pixel art que comemora
+quando um time pontua, um topo no formato da imagem enviada (FPS e ping à esquerda, recursos no meio, menu à
+direita, que abre com Esc), balões de ajuda bem visíveis em cima do que se vai usar e um menu de construção em
+roda, aberto com C. A arte nova sai da skill `pixel-art`.
+
+## Histórias
+
+### US-143 — Ver só a munição que importa
+
+Como jogador, quero ver só a munição que a arma da mão gasta, encostada na barra de munição, para saber de
+relance quanto ainda tenho para atirar.
+
+#### AC-430 — Só a munição da arma da mão aparece, antes da barra
+
+- **Dado** um jogador com uma arma de distância na mão (ex.: pistola, que gasta munição leve) levando munição dos três tipos
+- **Quando** o rodapé aparece
+- **Então** antes da barra de munição aparece só o ícone da munição leve com a quantidade que ele leva; os contadores de munição média e pesada não aparecem
+
+#### AC-431 — Arma corpo a corpo mostra o ícone da arma
+
+- **Dado** um jogador com o soco (mão vazia) ou uma arma corpo a corpo (espada, machado, picareta) na mão
+- **Quando** o rodapé aparece
+- **Então** antes da barra de munição aparece o ícone da arma da mão (o punho no soco), sem contador de munição
+
+#### AC-432 — Vida e munição na largura da barra de itens
+
+- **Dado** a partida aberta numa tela de computador
+- **Quando** o rodapé aparece
+- **Então** a faixa de vida e munição começa e termina junto com a fileira de itens logo abaixo (espaços, mochila e loja), com no máximo 2 px de diferença em cada ponta
+
+### US-144 — Acompanhar o placar das bandeiras
+
+Como jogador, quero um placar de bandeiras bonito, no estilo do jogo, que comemore quando um time pontua, para
+perceber na hora que alguém capturou uma bandeira.
+
+#### AC-433 — Placar em pixel art
+
+- **Dado** uma partida com placar Vermelho 1 × Azul 0, vencendo com 3
+- **Quando** o placar aparece no alto da área do jogo
+- **Então** ele é desenhado com a folha de pixel art `hud/placar` (placa de pedra, bandeira vermelha e azul, números em dígitos de pixel art) e ainda diz quantas bandeiras vencem; o leitor de tela lê "Placar: Vermelho 1, Azul 0, vence com 3"
+
+#### AC-434 — O placar comemora quando um time pontua
+
+- **Dado** o placar mostrando Vermelho 0 × Azul 0
+- **Quando** o time azul captura uma bandeira (o placar passa a 0 × 1)
+- **Então** o lado azul do placar anima (pula e brilha, com um "+1" subindo) por cerca de 1,2 s e depois volta ao normal; o lado vermelho não anima
+
+### US-145 — Topo limpo, com menu
+
+Como jogador, quero um topo enxuto (desempenho à esquerda, recursos no meio, menu à direita), para ver o que
+importa e achar as opções da sala num lugar só.
+
+#### AC-435 — O topo tem desempenho, recursos e o botão de menu
+
+- **Dado** a partida aberta
+- **Quando** o topo aparece
+- **Então** à esquerda ficam o FPS e o ping, no meio os materiais e o material industrial (com a seta para a bandeira inimiga), e à direita um botão de menu com ícone de pixel art; os botões "Cheats" e "Trocar de time" não ficam mais soltos no topo
+
+#### AC-436 — Esc ou o ícone abrem o menu, na moldura da loja
+
+- **Dado** a partida aberta sem nenhuma janela nem o modo construção
+- **Quando** o jogador aperta Esc ou clica no ícone de menu
+- **Então** abre o menu na mesma moldura da loja (parede de pedra e chão da caverna) com "Cheats" (só em desenvolvimento), "Trocar de time" e "Sair da sala"; Esc de novo, ou o botão de fechar, fecha o menu
+
+#### AC-437 — Os botões do menu fazem o que dizem
+
+- **Dado** o menu aberto
+- **Quando** o jogador escolhe "Cheats", "Trocar de time" ou "Sair da sala"
+- **Então** o menu fecha e, na ordem, abre o menu de cheats, abre a lista de times ou sai da sala
+
+#### AC-438 — Esc fecha o que está aberto antes de abrir o menu
+
+- **Dado** a loja, o inventário, o mapa, a lista de times ou o modo construção abertos
+- **Quando** o jogador aperta Esc
+- **Então** o menu não abre (Esc continua fechando o que estava aberto)
+
+### US-146 — Ver a ajuda de cada interação
+
+Como jogador, quero que a ajuda de interação apareça bem destacada em cima da coisa que vou usar, para não
+deixar passar que dá para apertar F ali.
+
+#### AC-439 — A ajuda aparece num balão em cima do que se vai usar
+
+- **Dado** um jogador perto da loja, do armazém, de uma torreta do time ou com uma poção na mão colado num aliado ferido
+- **Quando** a tela mostra o convite da tecla F
+- **Então** o convite aparece num balão de pixel art (folha `hud/balao`, com a tecla F desenhada) preso ao mapa em cima da loja, do armazém, da torreta ou do aliado; a faixa de texto embaixo do boneco não aparece mais
+
+#### AC-440 — A view diz onde ficam o armazém e a torreta
+
+- **Dado** um jogador perto do armazém do time e de uma torreta do time
+- **Quando** o servidor monta a view dele
+- **Então** o armazém e o convite de recarga da torreta trazem a célula do mapa onde cada um está
+
+### US-147 — Escolher a construção numa roda
+
+Como jogador, quero escolher o que construir numa roda que abre com C, para trocar de peça rápido, com o mouse
+ou com os números, sem uma barra comprida tampando a tela.
+
+#### AC-441 — C abre a roda com todas as peças
+
+- **Dado** a partida aberta
+- **Quando** o jogador aperta C
+- **Então** abre uma roda de pixel art (folha `hud/construcao`) com todas as peças do menu de construção em círculo, cada uma com o número, o nome e o preço; no centro fica o C com um X para fechar o modo construção; e o texto de ajuda "Esquerdo: construir · Direito: remover · C: sair ou trocar"
+
+#### AC-442 — Escolher uma peça liga o modo com ela
+
+- **Dado** a roda aberta
+- **Quando** o jogador clica numa peça ou aperta o número dela
+- **Então** a roda fecha, toca o som `clique-mineradora-v1` e o modo construção fica ligado com essa peça: cada clique constrói ela até o jogador trocar de peça ou sair do modo
+
+#### AC-443 — C troca ou sai; o X do centro sai
+
+- **Dado** o modo construção ligado com uma peça
+- **Quando** o jogador segura C (a roda abre de novo para trocar), aperta e solta C rápido (menos de 250 ms) ou clica no X do centro da roda
+- **Então** segurar abre a roda; o toque rápido e o X fecham a roda e desligam o modo construção; toda vez que a roda fecha sem escolher, toca o som `espada-corta-ar-v2`
+
+#### AC-444 — Número de um item do inventário sai do modo construção
+
+- **Dado** o modo construção ligado e a roda fechada
+- **Quando** o jogador aperta o número de um espaço da barra que tem item
+- **Então** o modo construção desliga e a arma desse espaço vai para a mão; o número de um espaço vazio não desliga o modo
+
+#### AC-445 — Os sons da roda estão no catálogo
+
+- **Dado** o catálogo de sons do jogo
+- **Quando** se olha os sons da roda de construção
+- **Então** `roda-fecha` toca `espada-corta-ar-v2` e `roda-escolhe` toca `clique-mineradora-v1`, os dois aprovados na `gerar-audio`, no centro (sem lado), com os arquivos em `public/sounds`
+
+## Fora de escopo
+
+- Trocar os botões do mouse no modo construção (ver ASM-306).
+- Colocar o armazém comprado na loja: continua com a barra de colocar de hoje, sem roda.
+- Mudar regras do jogo (preços, alcance, placar): só a tela muda; o servidor só passa a dizer onde ficam o armazém e a torreta.
+
+## Suposições
+
+| ID | Suposição | Status | Resolução |
+|---|---|---|---|
+| ASM-306 | O pedido diz "Mouse direito para construir, esquerdo para remover", mas hoje o esquerdo constrói e o direito remove. Mantive os botões de hoje e o texto de ajuda diz o que acontece de verdade ("Esquerdo: construir · Direito: remover"). | aberta | — |
+| ASM-307 | A seta para a bandeira inimiga, que não aparece na imagem, continua no topo, dentro da pílula do meio, depois dos recursos. | aberta | — |
+| ASM-308 | Esc primeiro fecha o que estiver aberto (loja, inventário, mapa, times, cheats, modo construção); só abre o menu quando nada está aberto. | aberta | — |
+| ASM-309 | "Sair da sala" sai direto, sem confirmação, como o botão que já existe na lista de times. | aberta | — |
+| ASM-310 | Toque rápido em C = soltar antes de 250 ms. Com o modo desligado, o toque abre a roda e ela fica aberta para escolher com o mouse; C de novo fecha. | aberta | — |
+| ASM-311 | O balão do aliado acompanha a posição do aliado que chega na view (não a prevista quadro a quadro). | aberta | — |
+| ASM-312 | "Cheats" no menu só em desenvolvimento, como hoje; em produção o menu tem só "Trocar de time" e "Sair da sala". | aberta | — |
+| ASM-313 | No soco, o ícone antes da barra é o punho que já aparece na barra de armas; nas outras armas corpo a corpo, o mesmo desenho da arma da barra. | aberta | — |
+
+## Perguntas em aberto
+
+Nenhuma.

@@ -1,0 +1,189 @@
+{
+  "runId": "your-magic-be44-hud-informacoes-mx59bf84",
+  "feature": "be44-hud-informacoes",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-12-01 22:16",
+  "branchTrabalho": "spec/be44-hud-informacoes",
+  "baseDir": ".spec/features/be44-hud-informacoes",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be44-hud-informacoes-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2",
+      "faixa-3"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be44-hud-informacoes-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be44-hud-informacoes-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-175",
+          "titulo": "Pixel art: placar, balão de ajuda, roda de construção e ícone de menu",
+          "modelo": "opus",
+          "esforco": "high",
+          "arquivos": [
+            ".claude/skills/pixel-art/arte/hud/interface.mjs",
+            "public/sprites/hud/placar.png",
+            "public/sprites/hud/placar.json",
+            "public/sprites/hud/balao.png",
+            "public/sprites/hud/balao.json",
+            "public/sprites/hud/construcao.png",
+            "public/sprites/hud/construcao.json",
+            "app/lib/hud-sheet.ts",
+            "__tests__/lib/be44-folhas-hud.test.ts"
+          ],
+          "refs": [
+            "US-144",
+            "US-145",
+            "US-146",
+            "US-147",
+            "AC-433",
+            "AC-439",
+            "AC-441"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be44-hud-informacoes-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be44-hud-informacoes-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-176",
+          "titulo": "Só a munição da arma da mão, e vida/munição na largura da barra de itens",
+          "modelo": "opus",
+          "esforco": "medium",
+          "arquivos": [
+            "app/components/cave/status-bars.tsx",
+            "app/components/cave/weapon-bar.tsx",
+            "app/page.tsx",
+            "__tests__/components/be44-municao-da-mao.test.tsx",
+            "__tests__/components/be23-barras.test.tsx",
+            "app/tests/be44-hud.spec.ts"
+          ],
+          "refs": [
+            "US-143",
+            "AC-430",
+            "AC-431",
+            "AC-432"
+          ]
+        },
+        {
+          "id": "T-178",
+          "titulo": "Topo novo e menu do jogo (Esc ou ícone)",
+          "modelo": "opus",
+          "esforco": "high",
+          "arquivos": [
+            "app/components/cave/cave-hud.tsx",
+            "app/components/cave/perf-stats.tsx",
+            "app/components/cave/game-menu.tsx",
+            "app/hooks/use-game-menu.ts",
+            "app/components/cave/cave-view.tsx",
+            "app/page.tsx",
+            "__tests__/components/be44-topo-menu.test.tsx",
+            "app/tests/interface-hud.spec.ts",
+            "app/tests/sala.spec.ts",
+            "app/tests/controles.spec.ts",
+            "app/tests/be22-tiro-na-sombra.spec.ts"
+          ],
+          "refs": [
+            "US-145",
+            "AC-435",
+            "AC-436",
+            "AC-437",
+            "AC-438"
+          ]
+        },
+        {
+          "id": "T-179",
+          "titulo": "Balões de ajuda em cima do que se vai usar",
+          "modelo": "opus",
+          "esforco": "high",
+          "arquivos": [
+            "app/game/warehouse.ts",
+            "app/game/turret.ts",
+            "app/types/resources.ts",
+            "app/types/turret.ts",
+            "app/components/cave/help-balloon.tsx",
+            "app/components/cave/interact-hint.tsx",
+            "app/components/cave/heal-hint.tsx",
+            "app/components/cave/turret-reload-hint.tsx",
+            "app/components/cave/cave-view.tsx",
+            "__tests__/game/be44-posicao-convites.test.ts",
+            "__tests__/components/be44-balao-ajuda.test.tsx",
+            "__tests__/lib/be40-pocoes-tela.test.tsx"
+          ],
+          "refs": [
+            "US-146",
+            "AC-439",
+            "AC-440"
+          ]
+        },
+        {
+          "id": "T-180",
+          "titulo": "Roda de construção com C",
+          "modelo": "opus",
+          "esforco": "high",
+          "arquivos": [
+            "app/hooks/use-build-mode.ts",
+            "app/components/cave/build-overlay.tsx",
+            "app/components/cave/build-wheel.tsx",
+            "app/components/cave/cave-view.tsx",
+            "app/types/sound.ts",
+            "app/lib/sound-catalog.ts",
+            "public/sounds/espada-corta-ar-v2.wav",
+            "public/sounds/clique-mineradora-v1.wav",
+            "app/page.tsx",
+            "__tests__/components/be44-roda-construcao.test.tsx",
+            "__tests__/lib/be44-sons-roda.test.ts"
+          ],
+          "refs": [
+            "US-147",
+            "AC-441",
+            "AC-442",
+            "AC-443",
+            "AC-444",
+            "AC-445"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-3",
+      "branch": "spec/be44-hud-informacoes-faixa-3",
+      "worktree": "../onp-worktrees/your-magic-be44-hud-informacoes-faixa-3",
+      "tarefas": [
+        {
+          "id": "T-177",
+          "titulo": "Placar em pixel art que comemora o ponto",
+          "modelo": "opus",
+          "esforco": "medium",
+          "arquivos": [
+            "app/components/cave/score-board.tsx",
+            "app/globals.css",
+            "__tests__/components/be44-placar.test.tsx",
+            "__tests__/components/be42-placar.test.tsx"
+          ],
+          "refs": [
+            "US-144",
+            "AC-433",
+            "AC-434"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [],
+  "concluidas": [],
+  "avisos": []
+}
