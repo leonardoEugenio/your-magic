@@ -2,9 +2,7 @@
 //  INTERFACE (be44): placar das bandeiras, balão de ajuda, roda de construção e ícones do topo.
 //  Mesma pedra roxa da moldura das barras (hud/status) e da caverna.
 //
-//  hud/placar     placa-esq / placa-meio / placa-dir (22 px de altura; as pontas não esticam, o meio é
-//                 igual em toda a largura), bandeira-vermelho / bandeira-azul, digito-0..9, vezes, mais,
-//                 estrela (o brilho da comemoração).
+//  O placar (hud/placar) mora em placar.mjs. A moldura em 3 partes daqui serve ao balão.
 //  hud/balao      balao-esq / balao-meio / balao-dir (pergaminho de 20 px de altura), balao-rabo (a ponta
 //                 que aponta para baixo, encaixa 1 px por cima da borda de baixo) e tecla (tecla em branco:
 //                 a letra vai por cima, em HTML).
@@ -198,17 +196,6 @@ const fechar = () => sprite(12, 12, (t) => {
 }, { luz: 'cima-esq' });
 
 export default function () {
-  const placar = {
-    'placa-esq': placaPonta(22, PEDRA, false),
-    'placa-meio': placaMeio(22, PEDRA),
-    'placa-dir': placaPonta(22, PEDRA, true),
-    'bandeira-vermelho': bandeira('vermelho'),
-    'bandeira-azul': bandeira('azul'),
-    ...Object.fromEntries(Array.from({ length: 10 }, (_, n) => [`digito-${n}`, glifo(GLIFOS[n])])),
-    vezes: glifo(GLIFOS.vezes, 'pedra'),
-    mais: glifo(GLIFOS.mais),
-    estrela: estrela(),
-  };
   const balao = {
     'balao-esq': placaPonta(20, PERGAMINHO, false),
     'balao-meio': placaMeio(20, PERGAMINHO),
@@ -217,7 +204,6 @@ export default function () {
     tecla: tecla(),
   };
   return [
-    { nome: 'hud/placar', quadros: placar, colunas: 6, zoomPrevia: 8 },
     { nome: 'hud/balao', quadros: balao, colunas: 5, zoomPrevia: 8 },
     { nome: 'hud/roda', quadros: { roda: roda() }, colunas: 1, zoomPrevia: 4 },
     { nome: 'hud/construcao', quadros: { slot: slot('pedra'), 'slot-ativo': slot('ouro'), centro: centro() }, colunas: 3, zoomPrevia: 6 },

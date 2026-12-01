@@ -2,10 +2,11 @@ import { SHEETS } from "@/app/lib/sprites";
 
 // be44: as folhas de pixel art do HUD novo (skill pixel-art, arte/hud/interface.mjs).
 describe("be44 — folhas de pixel art do HUD", () => {
-  test("@spec:AC-433 a folha do placar tem a placa em 3 partes, as bandeiras dos times e os dígitos de 0 a 9", () => {
+  test("@spec:AC-433 a folha do placar tem a placa inteira, os dígitos de 0 a 9 de cada time e o +1 da comemoração", () => {
     const frames = Object.keys(SHEETS.hudPlacar.frames);
-    expect(frames).toEqual(expect.arrayContaining(["placa-esq", "placa-meio", "placa-dir", "bandeira-vermelho", "bandeira-azul", "vezes", "mais", "estrela"]));
-    for (let n = 0; n <= 9; n++) expect(frames).toContain(`digito-${n}`);
+    expect(SHEETS.hudPlacar.frames.placa).toMatchObject({ w: 176, h: 64 });
+    expect(frames).toEqual(expect.arrayContaining(["mais", "digito-1", "estrela"]));
+    for (let n = 0; n <= 9; n++) expect(frames).toEqual(expect.arrayContaining([`digito-vermelho-${n}`, `digito-azul-${n}`]));
     expect(SHEETS.hudPlacar.url).toBe("/sprites/hud/placar.png");
   });
 
