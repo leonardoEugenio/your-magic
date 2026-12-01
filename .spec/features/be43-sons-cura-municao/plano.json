@@ -1,0 +1,61 @@
+{
+  "runId": "your-magic-be43-be43-sons-cura-municao-mx56gk6d",
+  "feature": "be43-sons-cura-municao",
+  "agent": "claude",
+  "modo": "sequencial",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-12-01 20:56",
+  "branchTrabalho": "spec/be43-sons-cura-municao",
+  "baseDir": ".spec/features/be43-sons-cura-municao",
+  "specDir": ".spec",
+  "repoName": "your-magic-be43",
+  "logsDir": "../onp-worktrees/your-magic-be43-be43-sons-cura-municao-logs",
+  "ondas": [],
+  "faixas": [],
+  "sequenciais": [
+    {
+      "id": "T-172",
+      "titulo": "Catálogo: passo mais baixo, refrigerante na cura e o \"plin\" da munição",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/types/sound.ts",
+        "app/lib/sound-catalog.ts",
+        "public/sounds/cura-refrigerante-v1.wav",
+        "public/sounds/cura-plin-v5.wav",
+        ".claude/skills/gerar-audio/prontos/carregamento/cura-refrigerante-v1.wav",
+        ".claude/skills/gerar-audio/prontos/carregamento/cura-plin-v5.wav",
+        ".claude/skills/gerar-audio/efeitos.json",
+        ".claude/skills/gerar-audio/biblioteca/aprovados.json",
+        ".claude/skills/gerar-audio/kit/galeria.mjs",
+        "__tests__/lib/be43-catalogo-sons.test.ts"
+      ],
+      "refs": [
+        "US-141",
+        "US-142",
+        "AC-425",
+        "AC-426",
+        "AC-428"
+      ]
+    },
+    {
+      "id": "T-173",
+      "titulo": "A munição que zera toca o \"plin\" para quem atirou",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/game/projectile.ts",
+        "app/game/charge.ts",
+        "__tests__/game/be43-sem-municao.test.ts"
+      ],
+      "refs": [
+        "US-142",
+        "AC-427"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}
