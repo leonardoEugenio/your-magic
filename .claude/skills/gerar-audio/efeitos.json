@@ -70,7 +70,7 @@
       "nome": "Explosões",
       "efeitos": {
         "bomba": {
-          "duracao_s": 2.0,
+          "duracao_s": 2,
           "prompt": "small bomb explosion, punchy boom with low rumble and falling pebbles, close mic, dry, no reverb, video game sound effect",
           "audicao": {
             "range": 20,
@@ -84,11 +84,11 @@
           "prompt": "magical energy explosion, bright shimmering burst with a deep whoomp, fantasy video game spell sound effect"
         },
         "explosao-pequena": {
-          "duracao_s": 1.0,
+          "duracao_s": 1,
           "prompt": "tiny explosion pop, short crackle and puff of smoke, retro fantasy video game sound effect"
         },
         "bip-mina-sintetizado": {
-          "duracao_s": 1.0,
+          "duracao_s": 1,
           "sintetizado": "ffmpeg aevalsrc (ver o prompt no .json de cada variação); não passa pelo Mirli",
           "audicao": {
             "range": 12,
@@ -137,7 +137,7 @@
           }
         },
         "projetil-magico": {
-          "duracao_s": 1.0,
+          "duracao_s": 1,
           "prompt": "magic projectile launched, sparkling zap with a rising whoosh, fantasy video game spell sound effect"
         },
         "projetil-acerta": {
@@ -170,7 +170,7 @@
       "nome": "Carregamento de habilidades",
       "efeitos": {
         "carregar-magia": {
-          "duracao_s": 2.0,
+          "duracao_s": 2,
           "prompt": "magic spell charging up, rising humming energy with sparkles that grows in pitch, fantasy video game sound effect"
         },
         "magia-pronta": {
@@ -224,7 +224,7 @@
           }
         },
         "mineradora-liga": {
-          "duracao_s": 2.0,
+          "duracao_s": 2,
           "prompt": "machine starting up, low muffled grinding and crunching of plastic in a shredder with a repeating electronic alarm beep on top, close mic, dry, no reverb, no music, video game machine sound effect",
           "audicao": {
             "range": 50,
@@ -234,7 +234,7 @@
           }
         },
         "mineradora-ligada": {
-          "duracao_s": 4.0,
+          "duracao_s": 4,
           "loop": true,
           "prompt": "mining machine running continuously, steady rotating mechanical whir with low muffled plastic grinding and a repeating soft alarm beep, constant even loop, close mic, dry, no reverb, no music, video game machine sound effect",
           "audicao": {
@@ -253,7 +253,7 @@
         "moeda-compra": {
           "duracao_s": 1.2,
           "ouvinte": "atacante",
-          "prompt": "cash register drawer springing open at a store checkout, bright metal bell ding followed by the spring-loaded metal drawer sliding out with coins rattling in the metal tray, classic cha-ching, close mic, dry, no reverb, no music, no voice, video game shop purchase sound effect",
+          "prompt": "bright high-pitched metallic coin purchase sound, small thin metal coins clinking and jingling together, crisp shiny ring, sparkling high treble metal ting with a short bright bell ding, light and airy, no low end, no bass, no thud, close mic, dry, no reverb, no music, no voice, video game shop purchase sound effect",
           "audicao": {
             "range": 1,
             "fullVolumeRange": 1,
@@ -280,7 +280,7 @@
       "nome": "Construções",
       "efeitos": {
         "porta-abre": {
-          "duracao_s": 1.0,
+          "duracao_s": 1,
           "prompt": "old wooden door slowly opening, quiet soft creak of door hinges, gentle wooden swing, clearly a door, close mic, dry, no reverb, video game sound effect",
           "audicao": {
             "range": 8,
