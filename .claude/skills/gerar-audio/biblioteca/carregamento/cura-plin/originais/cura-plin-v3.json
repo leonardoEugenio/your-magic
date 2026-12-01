@@ -1,0 +1,17 @@
+{
+  "categoria": "carregamento",
+  "efeito": "cura-plin",
+  "variacao": 3,
+  "prompt": "single bright metallic ping, a small steel bell struck once, clean high clear ring that decays quickly and pleasantly, one hit only, close mic, dry, no reverb, no music, no voice, video game healing sound effect",
+  "seed": 5003,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "aad6fdcc-78b4-4e5f-8a7e-bb37e70029fa",
+  "duracao_s": 0.327,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "d917fee6889b5748b16e92aecd85168627c55546a0f3860b28f62d2bb0bc7a09",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/aad6fdcc-78b4-4e5f-8a7e-bb37e70029fa.wav",
+  "copiado_em": "2026-12-01T20:50:47.728Z"
+}

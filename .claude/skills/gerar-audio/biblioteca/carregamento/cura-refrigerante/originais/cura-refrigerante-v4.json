@@ -1,0 +1,17 @@
+{
+  "categoria": "carregamento",
+  "efeito": "cura-refrigerante",
+  "variacao": 4,
+  "prompt": "soda can opening, sharp metal tab pop followed by a short fizzy carbonated gas hiss pssst, single action, foley, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": 4004,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "92e4149b-6e38-402c-af6b-0ddac98f6a36",
+  "duracao_s": 0.137,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "4fac4029b2e0921a1df1e621fb4df12f31cdbc22ca6a0db98d05b39cec8e6487",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/92e4149b-6e38-402c-af6b-0ddac98f6a36.wav",
+  "copiado_em": "2026-12-01T10:28:47.134Z"
+}
