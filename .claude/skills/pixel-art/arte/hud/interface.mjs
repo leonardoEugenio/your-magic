@@ -8,7 +8,7 @@
 //                 a letra vai por cima, em HTML).
 //  hud/roda       roda: o disco de pedra do menu de construção (120 x 120).
 //  hud/construcao slot, slot-ativo (moldura dourada), centro (botão vermelho com o X que fecha).
-//  hud/topo       menu (três barras) e fechar (X).
+//  O topo (hud/topo) mora em topo.mjs.
 // =====================================================================
 import { Tela, sprite, base, tom, TINTA } from '../../kit/pixel.mjs';
 
@@ -184,17 +184,6 @@ const centro = () => {
   return t;
 };
 
-// ---------------------------------------------------------------------
-//  Topo: ícone do menu (três barras) e fechar (X)
-// ---------------------------------------------------------------------
-const menu = () => sprite(16, 16, (t) => {
-  for (const y of [3, 7, 11]) t.r(2, y, 12, 2, base('pedra'));
-}, { luz: 'cima-esq', depois: (t) => { for (const y of [3, 7, 11]) t.r(2, y, 12, 1, tom('pedra', 0)); } });
-
-const fechar = () => sprite(12, 12, (t) => {
-  for (let i = 0; i < 8; i++) { t.r(2 + i, 2 + i, 2, 2, base('pedra')); t.r(8 - i, 2 + i, 2, 2, base('pedra')); }
-}, { luz: 'cima-esq' });
-
 export default function () {
   const balao = {
     'balao-esq': placaPonta(20, PERGAMINHO, false),
@@ -207,6 +196,5 @@ export default function () {
     { nome: 'hud/balao', quadros: balao, colunas: 5, zoomPrevia: 8 },
     { nome: 'hud/roda', quadros: { roda: roda() }, colunas: 1, zoomPrevia: 4 },
     { nome: 'hud/construcao', quadros: { slot: slot('pedra'), 'slot-ativo': slot('ouro'), centro: centro() }, colunas: 3, zoomPrevia: 6 },
-    { nome: 'hud/topo', quadros: { menu: menu(), fechar: fechar() }, colunas: 2, zoomPrevia: 10 },
   ];
 }

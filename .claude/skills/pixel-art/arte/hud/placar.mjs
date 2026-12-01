@@ -14,7 +14,7 @@ import { Tela, base, tom, TINTA } from '../../kit/pixel.mjs';
 
 const W = 176;
 const H = 56;
-const OURO = ['#fff2a4', '#f2c24a', '#c0802a', '#7a4a1c'];
+export const OURO = ['#fff2a4', '#f2c24a', '#c0802a', '#7a4a1c'];
 
 const GLIFOS = {
   0: ['.###.', '#...#', '#...#', '#...#', '#...#', '#...#', '.###.'],
@@ -49,7 +49,7 @@ const tonsDoTime = (rampa) => [...Array(7).fill('#ffffff'), ...Array(3).fill(tom
 const tonsOuro = [OURO[0], OURO[0], ...Array(6).fill(OURO[1]), ...Array(4).fill(OURO[2]), OURO[3], OURO[3]];
 
 // Retângulo com os cantos chanfrados (corta `c` px em cada canto).
-function chanfrado(t, x, y, w, h, c, cor) {
+export function chanfrado(t, x, y, w, h, c, cor) {
   for (let i = 0; i < h; i++) {
     const corte = Math.max(0, c - i, c - (h - 1 - i));
     t.r(x + corte, y + i, w - 2 * corte, 1, cor);
@@ -57,7 +57,7 @@ function chanfrado(t, x, y, w, h, c, cor) {
 }
 
 // Moldura de ouro chanfrada: contorno, ouro claro em cima/esquerda, escuro embaixo/direita, miolo.
-function molduraOuro(t, x, y, w, h, miolo, { c = 3, espessura = 2 } = {}) {
+export function molduraOuro(t, x, y, w, h, miolo, { c = 3, espessura = 2 } = {}) {
   chanfrado(t, x, y, w, h, c, TINTA);
   chanfrado(t, x + 1, y + 1, w - 2, h - 2, c, OURO[2]);
   chanfrado(t, x + 1, y + 1, w - 3, h - 3, c, OURO[0]);
