@@ -86,6 +86,8 @@ export function stepFlags(cave: Cave, now: number): boolean {
   if (cave.winner) return false;
   let changed = false;
   for (const team of TEAMS) {
+    // A captura que alcançou a meta encerra a partida: o resto do tique não mexe mais nas bandeiras.
+    if (cave.winner) break;
     const state = cave.flagStates[team];
     if (state.status === "carried") {
       const carrier = cave.players.get(state.carrierId);
@@ -97,7 +99,6 @@ export function stepFlags(cave: Cave, now: number): boolean {
         changed = true;
       } else if (carrier.floor === 0 && houseOf(cave, carrier.team) && inRoom(houseOf(cave, carrier.team)!, carrier.position.x, carrier.position.y)) {
         capture(cave, carrier, team, now);
-        if (cave.winner) return true;
         changed = true;
       }
       continue;
