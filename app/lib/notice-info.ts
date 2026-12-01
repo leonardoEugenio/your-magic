@@ -18,5 +18,6 @@ export const NOTICE_INFO: Record<NoticeCode, { title: string; message: string; s
   CELL_FULL: { title: "C4", message: "Só cabem 2 C4 no mesmo lugar.", sound: null, tone: "info", icon: { item: "c4" } },
   FLAG_STOLEN: { title: "Bandeira roubada!", message: "O time inimigo pegou a sua bandeira. Derrube quem está com ela!", sound: "alarm", tone: "alarm", icon: { flag: "mine" } },
   FLAG_TAKEN: { title: "Bandeira inimiga!", message: "Seu time pegou a bandeira inimiga. Leve ela para dentro da sua casa!", sound: "chime", tone: "good", icon: { flag: "enemy" } },
+  HEALTH_FULL: { title: "Poção de vida", message: "Sua vida já está cheia.", sound: null, tone: "info", icon: { item: "pocao-vida-media" } },
   FLAG_RETURNED: { title: "Bandeira de volta", message: "A sua bandeira voltou para a casa.", sound: "chime", tone: "good", icon: { flag: "mine" } },
 };

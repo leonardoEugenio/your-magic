@@ -13,6 +13,7 @@ import type { CheatId } from "@/app/types/cheats";
 import { build, dismantle, type BuildResult, type DismantleResult } from "@/app/game/structures";
 import type { BuildableType, TowerDirection } from "@/app/types/structure";
 import { reloadTurret, stepTurrets, type TurretReloadResult } from "@/app/game/turret";
+import { healAlly, stepPotions } from "@/app/game/potion";
 import { attack, createCave, cycleSlot, look, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
 import { respawnPlayer } from "@/app/game/health";
 import { setAiming } from "@/app/game/scope";
@@ -82,6 +83,8 @@ export type CaveSession = {
   detonate(playerId: string): boolean;
   // Tecla F perto da torreta do próprio time (be39): recarrega. "far" = não há torreta por perto (aí F detona o C4).
   reloadTurret(playerId: string): TurretReloadResult;
+  // be40: tecla F com poção na mão e aliado ferido colado: começa a curar ele. Devolve true se começou.
+  healAlly(playerId: string): boolean;
   // Está na lápide? Morto não anda, não ataca nem compra.
   isDead(playerId: string): boolean;
   // Renasce se o tempo da lápide acabou. Devolve true se renasceu.
@@ -170,7 +173,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       const result = attack(cave, playerId, now(), angle, special);
       // be17: plantar o C4 também muda o que os outros veem (o C4 aparece).
       // "battery-failed", "ground-full" e "cell-full" (be31) deixam um aviso que precisa ser enviado.
-      return ["broke", "cracked", "swung", "shot", "planted", "battery", "battery-failed", "ground-full", "cell-full"].includes(result);
+      return ["broke", "cracked", "swung", "shot", "planted", "battery", "battery-failed", "ground-full", "cell-full", "healing", "health-full"].includes(result);
     },
 
     reload(playerId) {
@@ -194,7 +197,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       const mined = stepMiner(cave, now());
       const turrets = stepTurrets(cave, now());
       const grounded = stepGroundItems(cave, now());
-      return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined || turrets || grounded;
+      const healed = stepPotions(cave, now());
+      return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined || turrets || grounded || healed;
     },
 
     // Devolve true se a seleção mudou.
@@ -243,6 +247,11 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     cheatTick(playerId) {
       topUp(cave.players.get(playerId));
+    },
+
+    healAlly(playerId) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && healAlly(cave, player, now()) === "started";
     },
 
     dismantle(playerId, x, y) {

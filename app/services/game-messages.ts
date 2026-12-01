@@ -118,6 +118,10 @@ export function handleGameMessage(game: Game, socket: WebSocket, playerId: strin
     if (result === "nothing") send(socket, { type: "error", code: "ARMAZEM_SEM_RECURSO", message: WAREHOUSE_ERROR_MESSAGES.ARMAZEM_SEM_RECURSO });
     return;
   }
+  if (message.type === "healAlly") {
+    if (cave.healAlly(playerId)) views.now();
+    return;
+  }
   if (message.type === "detonate") {
     // be39: perto da própria torreta, F recarrega ela em vez de detonar o C4.
     const turret = cave.reloadTurret(playerId);

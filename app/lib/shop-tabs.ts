@@ -9,6 +9,7 @@ export const SHOP_TABS: readonly { id: ShopTab; label: string }[] = [
   { id: "arma", label: "Armas" },
   { id: "municao", label: "Munição" },
   { id: "armadura", label: "Armaduras" },
+  { id: "pocao", label: "Poções" },
   { id: "explosivo", label: "Explosivos" },
   { id: "mundo", label: "Itens do mundo" },
 ];
@@ -18,6 +19,7 @@ export const CATEGORY_LABEL: Record<ShopCategory, string> = {
   arma: "Arma",
   municao: "Munição",
   armadura: "Armadura",
+  pocao: "Poção",
   explosivo: "Explosivo",
   mundo: "Item do mundo",
 };
