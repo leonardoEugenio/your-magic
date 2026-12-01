@@ -163,7 +163,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         const aim = spin?.angle ?? hitAngle ?? aimOf(actor, frame);
         const look = spin?.look ?? (hitAngle === undefined ? lookDirection(sprite, actor.self ? frame.lookAngle : undefined) : directionForAngle(hitAngle));
 
-        const texture = frames(heroSheet(sprite.team), bodyFrame(look, now, actor.at.step));
+        const texture = frames(heroSheet(sprite.team, sprite.armor), bodyFrame(look, now, actor.at.step));
         if (texture && body.texture !== texture) {
           body.texture = texture;
           changed = true;

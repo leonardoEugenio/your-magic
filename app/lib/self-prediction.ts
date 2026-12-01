@@ -57,7 +57,8 @@ export function viewSolid(view: PlayerView): Solid {
 
 // Um passo previsto. Devolve o número do pedido a mandar ao servidor.
 // Velocidade do passo: dobrada com o cheat de teste "turbo" (o servidor usa a mesma conta).
-export const speedOf = (view: PlayerView) => (view.cheats?.includes("turbo") ? TURBO_SPEED : 1);
+// Turbo (cheat de teste) e a armadura vestida (be37), como o servidor faz.
+export const speedOf = (view: PlayerView) => (view.cheats?.includes("turbo") ? TURBO_SPEED : 1) * (view.armorSpeed ?? 1);
 
 // `speed`: 1, ou TURBO_SPEED com o cheat de teste (o servidor usa o mesmo).
 export function predictStep(motion: SelfMotion, dx: number, dy: number, solid: Solid, now: number, speed = 1, vetoed: Solid = () => false): number {

@@ -1,3 +1,4 @@
+import { resistedPushCells, wornArmor } from "@/app/game/armor";
 import { canStepTo, slide } from "@/app/game/slide";
 import type { Cave, CavePlayer, Position } from "@/app/types/cave";
 
@@ -10,9 +11,12 @@ export const KNOCKBACK_STEP_MS = 60;
 
 let nextOrder = 1;
 
-// Começa o empurrão de `cells` células na direção `step`. Corta o dash em
-// andamento: quem leva a explosão no meio do dash é jogado para longe.
+// Começa o empurrão de `cells` células na direção `step`, menos a resistência a
+// empurrão da armadura (be37). Corta o dash em andamento: quem leva a explosão no
+// meio do dash é jogado para longe.
 export function startKnockback(player: CavePlayer, step: Position, cells: number, now: number): void {
+  cells = resistedPushCells(cells, wornArmor(player));
+  if (cells <= 0) return;
   player.dashing = undefined;
   player.knockback = { step, cellsLeft: cells, stepMs: KNOCKBACK_STEP_MS, nextStepAt: now + KNOCKBACK_STEP_MS, order: nextOrder++ };
 }
