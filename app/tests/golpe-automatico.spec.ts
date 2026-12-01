@@ -1,4 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
+import { expectSelfOnCell } from "./self-on-cell";
 
 // Mesma sala e caverna únicas dos outros E2E: em série, cada teste fecha seus
 // navegadores. MAP_SEED fixo: o vermelho nasce no canto superior esquerdo da
@@ -11,7 +12,7 @@ test.afterEach(async () => {
   await Promise.all(pages.splice(0).map((page) => page.context().close()));
 });
 
-const CENTER = { x: 10, y: 7 };
+const CENTER = { x: 10, y: 9 };
 // O placar muda de nome na be05 ("Pontos de matéria"); o valor é o que importa.
 const points = (value: number) => new RegExp(`Pontos de (construção|matéria): ${value}$`);
 
@@ -35,7 +36,8 @@ async function countActions(page: Page) {
     const win = window as unknown as { steps: number; punches: number };
     win.steps = 0;
     win.punches = 0;
-    const grid = document.querySelector('[role="grid"]')!;
+    // O boneco fica no mundo, fora da grade (be13): observa o mundo inteiro.
+    const grid = document.querySelector("[data-cave-world]")!;
     new MutationObserver((records) => {
       for (const record of records) {
         const element = record.target as Element;
@@ -62,7 +64,7 @@ test("@spec:AC-064 encostar andando com o soco quebra a parede", async ({ browse
 
   await expect(above).toHaveAttribute("data-cell", ".");
   await expect(page.locator('[data-player="self"]')).toHaveAttribute("data-facing", "up");
-  await expect(cell(page, CENTER.x, CENTER.y).locator('[data-player="self"]')).toBeVisible();
+  await expectSelfOnCell(page, cell(page, CENTER.x, CENTER.y));
   await expect(page.getByText(points(1))).toBeVisible();
 });
 

@@ -1,25 +1,30 @@
 "use client";
 
+import { playHeardSounds, preloadSounds } from "@/app/lib/sound-player";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
-import type { Direction, PlayerView } from "@/app/types/cave";
-import type { Player, RoomSnapshot, Team } from "@/app/types/room";
+import { towerSideVeto } from "@/app/lib/tower-lift";
+import { useScopeState } from "@/app/hooks/use-scope";
+import { useLobby } from "@/app/hooks/use-lobby";
+import { createSelfMotion, predictStep, reconcile, speedOf, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
+import { useNotice } from "@/app/hooks/use-notice";
+import { connectSocket, socketUrl } from "@/app/lib/reconnecting-socket";
+import { angleDifference, createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
+import { withLastSight, type ClientMessage, type ServerMessage } from "@/app/lib/room-messages";
+import type { PlayerView } from "@/app/types/cave";
+import type { ShopItemId } from "@/app/types/shop";
 import type { SlotView } from "@/app/types/weapon";
 
-const EMPTY_ROOM: RoomSnapshot = { players: [] };
-
-function socketUrl(): string {
-  const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
-  return `${protocol}//${window.location.host}/ws`;
-}
 
 export function useRoom() {
   const socketRef = useRef<WebSocket | null>(null);
   const pointerAimActive = useRef(false);
+  // A mira já foi decidida aqui (mouse ou passo): a do servidor não a sobrescreve mais.
+  const aimDecided = useRef(false);
+  // Previsão do próprio boneco (be15) e a última view, para a colisão prevista.
+  const [selfMotion] = useState<SelfMotion>(createSelfMotion);
+  const viewRef = useRef<PlayerView | null>(null);
   const aimAngleRef = useRef(0);
   const [connected, setConnected] = useState(false);
-  const [player, setPlayer] = useState<Player | null>(null);
-  const [room, setRoom] = useState<RoomSnapshot>(EMPTY_ROOM);
   const [view, setView] = useState<PlayerView | null>(null);
   const [aimAngle, setAimAngle] = useState(0);
   const [error, setError] = useState<string | null>(null);
@@ -32,14 +37,21 @@ export function useRoom() {
   // Arma revelada no cartão; `id` muda a cada revelação (reinicia o tremor e o tempo).
   const [revealed, setRevealed] = useState<{ id: number; slot: SlotView } | null>(null);
   // Erro da API da IA para o toast; `id` muda a cada erro (reinicia o tempo).
+  const { notice, showNotice, dismissNotice } = useNotice();
   const [apiError, setApiError] = useState<{ id: number; text: string } | null>(null);
 
+  const send = useCallback((message: ClientMessage) => {
+    // Sem a conexão aberta (ainda abrindo ou já caída) a mensagem é descartada: enviar
+    // assim lançaria um erro dentro do teclado ou do mouse.
+    const socket = socketRef.current;
+    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify(message));
+  }, []);
+  // Salas: lista, lobby e os pedidos (use-lobby.ts).
+  const rooms = useLobby(send);
+  const handleRoom = rooms.handle;
+
   useEffect(() => {
-    const socket = new WebSocket(socketUrl());
-    socketRef.current = socket;
-    socket.onopen = () => setConnected(true);
-    socket.onclose = () => setConnected(false);
-    socket.onmessage = (event) => {
+    const onMessage = (event: MessageEvent) => {
       const message = JSON.parse(event.data) as ServerMessage;
       if (forgingRef.current && (message.type === "error" || message.type === "forgeResult")) {
         forgingRef.current = false;
@@ -50,44 +62,93 @@ export function useRoom() {
         if (detail) setApiError((previous) => ({ id: (previous?.id ?? 0) + 1, text: detail }));
         return;
       }
+      // be29: sons do mundo ao alcance: tocam direto, sem passar pelo estado do React.
+      if (message.type === "sounds") return playHeardSounds(message.sounds);
+      if (message.type === "notice") return showNotice(message.code);
       if (message.type === "error") return setError(message.message);
       setError(null);
-      if (message.type === "joined") setPlayer(message.player);
-      if (message.type === "view") setView(message.view);
-      if (message.type === "room") setRoom(message.room);
+      if (handleRoom(message)) {
+        // De volta ao lobby (fim da partida) ou fora da sala: a caverna sai da tela.
+        if (message.type === "left" || (message.type === "lobby" && message.lobby.phase === "lobby")) {
+          viewRef.current = null;
+          setView(null);
+        }
+        return;
+      }
+      if (message.type === "view") {
+        if (!viewRef.current) preloadSounds(); // primeira view: baixa os sons antes do primeiro toque
+        viewRef.current = withLastSight(message.view, viewRef.current?.sightRows, viewRef.current?.teamRows);
+        reconcile(selfMotion, viewRef.current, performance.now());
+        setView(viewRef.current);
+        // Antes de mirar ou andar, a mira (e o rosto) é a que o servidor conhece:
+        // nasce olhando para o lado do time, como antes (be15). Depois, só a
+        // daqui vale — uma view atrasada não pode desfazer a mira recém-virada.
+        const serverLook = message.view.self.lookAngle;
+        if (!aimDecided.current && serverLook !== undefined) {
+          aimAngleRef.current = serverLook;
+          setAimAngle(serverLook);
+        }
+      }
     };
-    return () => socket.close();
-  }, []);
+    // Conexão caiu (servidor reiniciou, Wi-Fi piscou): volta para a tela inicial e
+    // tenta de novo sozinha (reconnecting-socket.ts).
+    return connectSocket(socketUrl(), {
+      onSocket: (socket) => (socketRef.current = socket),
+      onOpen: () => setConnected(true),
+      onMessage,
+      // Mesmo caminho de "saiu da sala": tela inicial, sem caverna.
+      onClose: () => (setConnected(false), onMessage(new MessageEvent("message", { data: JSON.stringify({ type: "left" }) }))),
+    });
+  }, [selfMotion, showNotice, handleRoom]);
 
-  const send = useCallback((message: ClientMessage) => {
-    socketRef.current?.send(JSON.stringify(message));
-  }, []);
 
-  const join = useCallback((username: string) => {
-    setError(null);
-    send({ type: "join", username });
+  // Botão direito segurado com arma de luneta: mirando (a tela se afasta, anda a 1/3).
+  const { scoping, scope, draw, aimSpeed } = useScopeState(send, viewRef);
+
+
+  // A mira também vai ao servidor (be15), limitada, para os outros verem o rosto virar.
+  const aimThrottle = useRef<AimThrottle | null>(null);
+  useEffect(() => {
+    const throttle = createAimThrottle((angle) => send({ type: "aim", angle }));
+    aimThrottle.current = throttle;
+    return () => throttle.dispose();
   }, [send]);
-  const chooseTeam = useCallback((team: Team) => send({ type: "chooseTeam", team }), [send]);
 
   const setAim = useCallback((angle: number) => {
     pointerAimActive.current = true;
+    aimDecided.current = true;
     aimAngleRef.current = angle;
-    setAimAngle(angle);
+    // Só redesenha a tela quando a mira mudou de verdade (1 grau): o mouse manda
+    // dezenas de movimentos por segundo e cada um refazia a página inteira.
+    setAimAngle((previous) => (angleDifference(previous, angle) < 1 ? previous : angle));
+    aimThrottle.current?.aim(angle);
   }, []);
 
-  const move = useCallback((direction: Direction) => {
+  // Um passo de movimento livre (be15): anda na hora aqui (previsão) e pede ao servidor.
+  const move = useCallback((dx: number, dy: number) => {
     if (!pointerAimActive.current) {
-      const angle = direction === "right" ? 0 : direction === "down" ? 90 : direction === "left" ? 180 : -90;
+      aimDecided.current = true;
+      const angle = (Math.atan2(dy, dx) * 180) / Math.PI;
       aimAngleRef.current = angle;
       setAimAngle(angle);
+      aimThrottle.current?.aim(angle);
     }
-    send({ type: "move", direction });
-  }, [send]);
+    const view = viewRef.current;
+    // Mirando com luneta anda a 1/3 (o servidor faz a mesma conta).
+    if (view) send({ type: "move", dx, dy, seq: predictStep(selfMotion, dx, dy, viewSolid(view), performance.now(), speedOf(view) * aimSpeed(view), towerSideVeto(view)) });
+  }, [send, selfMotion, aimSpeed]);
 
-  const attack = useCallback((angle = aimAngleRef.current) => send({ type: "attack", angle }), [send]);
+  const attack = useCallback((angle = aimAngleRef.current, special = false) => {
+    aimThrottle.current?.sentWith(angle);
+    send({ type: "attack", angle, special });
+  }, [send]);
   const selectSlot = useCallback((slot: number) => send({ type: "selectSlot", slot }), [send]);
   const cycleSlot = useCallback((delta: 1 | -1) => send({ type: "cycleSlot", delta }), [send]);
   const reload = useCallback(() => send({ type: "reload" }), [send]);
+  // Loja (be14): o cliente manda só o id do item; o servidor cobra e decide.
+  const buyItem = useCallback((item: ShopItemId) => send({ type: "buyItem", item }), [send]);
+  const respawn = useCallback(() => send({ type: "respawn" }), [send]);
+  const detonate = useCallback(() => send({ type: "detonate" }), [send]);
 
   const forgeWeapon = useCallback(
     (prompt: string) => {
@@ -110,26 +171,17 @@ export function useRoom() {
   const dismissApiError = useCallback(() => setApiError(null), []);
 
   return {
+    selfMotion, send, scoping, scope, draw,
     connected,
-    player,
-    room,
+    rooms,
     view,
-    aimAngle,
-    setAimAngle: setAim,
+    aimAngle, setAimAngle: setAim,
     error,
     forging,
     forgeError,
     revealed,
     dismissReveal,
-    apiError,
-    dismissApiError,
-    join,
-    chooseTeam,
-    move,
-    attack,
-    selectSlot,
-    cycleSlot,
-    reload,
-    forgeWeapon,
+    apiError, dismissApiError, notice, dismissNotice,
+    move, attack, selectSlot, cycleSlot, reload, buyItem, detonate, respawn, forgeWeapon,
   };
 }

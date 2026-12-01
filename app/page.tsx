@@ -1,27 +1,58 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { CaveHud } from "@/app/components/cave/cave-hud";
+import { DeathScreen } from "@/app/components/cave/death-screen";
 import { CaveView } from "@/app/components/cave/cave-view";
+import { CheatMenu } from "@/app/components/cave/cheat-menu";
 import { WeaponBar } from "@/app/components/cave/weapon-bar";
-import { AmmoStatus } from "@/app/components/cave/ammo-status";
+import { InventoryScreen } from "@/app/components/cave/inventory-screen";
+import { FlagStatus } from "@/app/components/cave/flag-status";
+import { MatchResult } from "@/app/components/cave/match-result";
+import { HomeScreen } from "@/app/components/menu/home-screen";
+import { LobbyScreen } from "@/app/components/menu/lobby-screen";
+import { TeamSwitch } from "@/app/components/menu/team-switch";
+import { FlagArrow } from "@/app/components/cave/flag-arrow";
+import { GameAlert } from "@/app/components/cave/game-alert";
+import { MinerTimer } from "@/app/components/cave/miner-timer";
+import { Minimap } from "@/app/components/cave/minimap";
+import { ViewportMask } from "@/app/components/cave/viewport-mask";
+import { WorldMap } from "@/app/components/cave/world-map";
+import { AllyMarkers } from "@/app/components/cave/ally-markers";
+import { heldScopeOf } from "@/app/lib/scope-view";
+import { VIEW_WIDTH } from "@/app/types/cave";
+import { useMapToggle } from "@/app/hooks/use-map-toggle";
+import { useInventory } from "@/app/hooks/use-inventory";
+import { StatusBars } from "@/app/components/cave/status-bars";
 import { WeaponForge } from "@/app/components/cave/weapon-forge";
+import { WeaponShop } from "@/app/components/cave/weapon-shop";
 import { ForgeReveal } from "@/app/components/cave/forge-reveal";
 import { Toast } from "@/app/components/toast";
-import { JoinForm } from "@/app/components/room/join-form";
-import { TeamBoard } from "@/app/components/room/team-board";
 import { useMoveKeys } from "@/app/hooks/use-move-keys";
 import { useRoom } from "@/app/hooks/use-room";
-import type { Team } from "@/app/types/room";
+import { useShadowSetting } from "@/app/hooks/use-shadow-setting";
+import { isForgeEnabled } from "@/app/lib/forge-flag";
+
+// Forja por IA desligada por padrão (be14); ver app/lib/forge-flag.ts.
+const FORGE_ENABLED = isForgeEnabled(process.env.NEXT_PUBLIC_WEAPON_FORGE);
 
 export default function Home() {
+  // Baixa o PixiJS já na tela de entrada (be15): ao entrar na caverna ele está
+  // pronto, sem engasgo no primeiro passo.
+  useEffect(() => {
+    void import("pixi.js");
+  }, []);
+
   const {
+    selfMotion, send,
     connected,
-    player,
-    room,
+    rooms,
     view,
     aimAngle,
     setAimAngle,
+    scoping,
+    scope,
+    draw,
     error,
     forging,
     forgeError,
@@ -29,66 +60,43 @@ export default function Home() {
     dismissReveal,
     apiError,
     dismissApiError,
-    join,
-    chooseTeam,
+    notice,
+    dismissNotice,
     move,
     attack,
     selectSlot,
     cycleSlot,
     reload,
+    buyItem,
+    detonate,
+    respawn,
     forgeWeapon,
   } = useRoom();
+  const { shadow, toggleShadow } = useShadowSetting();
   const [teamsOpen, setTeamsOpen] = useState(false);
-  const [joiningTeam, setJoiningTeam] = useState<Team | null>(null);
-  const joiningTeamSent = useRef(false);
-
-  useEffect(() => {
-    if (!joiningTeam || error) {
-      joiningTeamSent.current = false;
-      return;
-    }
-    if (player && !joiningTeamSent.current) {
-      joiningTeamSent.current = true;
-      chooseTeam(joiningTeam);
-    }
-  }, [chooseTeam, error, joiningTeam, player]);
-
-  // Com a lista de times aberta, as teclas do jogo ficam paradas.
-  useMoveKeys(view !== null && !teamsOpen, {
+  const [shopOpen, setShopOpen] = useState(false);
+  const [cheatsOpen, setCheatsOpen] = useState(false);
+  // Com a lista de times ou a loja aberta, as teclas do jogo ficam paradas.
+  // Inventário (Tab): com ele aberto, as teclas do jogo também ficam paradas.
+  const inventory = useInventory(view === null || view.death !== undefined || teamsOpen || shopOpen);
+  // Mapa inteiro (M): aberto, as teclas do jogo também param.
+  const worldMap = useMapToggle(view === null || teamsOpen || shopOpen || inventory.open);
+  useMoveKeys(view !== null && !view.death && !teamsOpen && !shopOpen && !inventory.open && !worldMap.open, {
     onMove: move,
     onAttack: attack,
     onSelectSlot: selectSlot,
     onCycleSlot: cycleSlot,
     onReload: reload,
+    onOpenShop: () => setShopOpen(true),
+    onDetonate: detonate,
+    onDropFlag: () => send({ type: "dropFlag" }),
   });
 
-  function handleChooseTeam(team: Team) {
-    setJoiningTeam(null);
-    joiningTeamSent.current = false;
-    chooseTeam(team);
-    setTeamsOpen(false);
-  }
-
-  function handleJoinTeam(username: string, team: Team) {
-    setJoiningTeam(team);
-    join(username);
-  }
-
-  if (!player || (joiningTeam && !view && !error)) {
-    return (
-      <main className="room-menu flex min-h-dvh flex-col items-center justify-center gap-6 overflow-y-auto p-6">
-        <JoinForm connected={connected} error={error} room={room} joining={joiningTeam !== null && !error} onJoin={handleJoinTeam} />
-      </main>
-    );
-  }
-
-  // Sem time ainda: só a lista de times.
-  if (!view) {
-    return (
-      <main className="room-menu flex min-h-dvh flex-col items-center justify-center gap-6 overflow-y-auto p-4 sm:p-6">
-        <TeamBoard player={player} room={room} error={error} onChooseTeam={handleChooseTeam} />
-      </main>
-    );
+  // Fora de sala: tela inicial (criar, código, salas abertas). Na sala sem partida: lobby.
+  const lobby = rooms.lobby;
+  if (!lobby) return <HomeScreen connected={connected} error={error} rooms={rooms.rooms} onRefresh={rooms.listRooms} onCreate={rooms.createRoom} onJoin={rooms.joinRoom} />;
+  if (lobby.phase === "lobby" || !view) {
+    return <LobbyScreen lobby={lobby} error={error} onTeam={rooms.setTeam} onStart={rooms.startMatch} onLeave={rooms.leaveRoom} />;
   }
 
   // Com time: tela cheia em três faixas — HUD superior, caverna e HUD inferior.
@@ -98,18 +106,31 @@ export default function Home() {
     <main
       data-screen="cave"
       data-shaking={revealed ? "true" : undefined}
-      className={`fixed inset-0 flex h-dvh w-screen flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
+      className={`fixed inset-0 flex h-dvh w-screen select-none flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
     >
-      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} />
-      <div data-game-area className="relative min-h-0 flex-1 [container-type:size]">
+      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} onOpenShop={() => setShopOpen(true)} onOpenCheats={() => setCheatsOpen((open) => !open)} />
+      <div data-game-area className="relative min-h-0 flex-1">
         {/* Erro do jogo por cima da escuridão do topo: não empurra nada. */}
         {error && !teamsOpen && (
           <p role="alert" className="absolute inset-x-0 top-2 z-20 mx-auto w-fit rounded border-2 border-red-500/70 bg-cave-panel px-3 py-1 text-sm text-red-300">
             {error}
           </p>
         )}
-        <CaveView view={view} username={player.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} />
+        {/* Partida nova (mapa novo) ou troca de time: a caverna monta de novo, sem a memória antiga. */}
+        <CaveView key={`${view.round ?? 0}-${view.team}`} view={view} username={view.self.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} onSend={send} aiming={{ scoping, onScope: scope, onDraw: draw }} />
+        <ViewportMask />
+        <FlagStatus view={view} />
+        <Minimap view={view} />
+        <AllyMarkers view={view} zoom={scoping && heldScopeOf(view) ? (VIEW_WIDTH + 2 * heldScopeOf(view)!.cells) / VIEW_WIDTH : 1} />
+        {/* Avisos fixos do alto, um embaixo do outro (nunca um por cima do outro). */}
+        <div className="pointer-events-none absolute inset-x-0 top-2 z-20 flex flex-col items-center gap-2">
+          <MinerTimer view={view} hidden={notice?.code === "MINER_ON_ENEMY" || notice?.code === "MINER_ON_OWN"} />
+          <FlagArrow view={view} hidden={notice !== null} />
+        </div>
+        {view.match && <MatchResult match={view.match} team={view.team} />}
+        {view.death && <DeathScreen key={view.death.remainingMs} death={view.death} onRespawn={respawn} />}
         {revealed && <ForgeReveal key={revealed.id} slot={revealed.slot} onClose={dismissReveal} />}
+        {cheatsOpen && <CheatMenu enabled={view.cheats ?? []} shadow={shadow} onToggleShadow={toggleShadow} onToggle={(id, on) => send({ type: "cheat", id, on })} onClose={() => setCheatsOpen(false)} />}
       </div>
       <footer
         data-hud="bottom"
@@ -120,25 +141,36 @@ export default function Home() {
           paddingRight: "max(0.75rem, env(safe-area-inset-right))",
         }}
       >
-        <WeaponBar view={view} />
-        <AmmoStatus slot={view.slotDetails[view.selectedSlot]} />
-        <WeaponForge
-          forging={forging}
-          error={forgeError}
-          onForge={forgeWeapon}
-          pending={view.slotDetails.find((slot) => slot?.status === "construindo") ?? null}
-        />
+        <StatusBars health={view.self.health} maxHealth={view.self.maxHealth} slot={view.slotDetails[view.selectedSlot]} weaponWait={view.weaponWait} />
+        <WeaponBar view={view} onOpenBackpack={() => inventory.setOpen(true)} onOpenShop={() => setShopOpen(true)} />
+        {FORGE_ENABLED && (
+          <WeaponForge
+            forging={forging}
+            error={forgeError}
+            onForge={forgeWeapon}
+            pending={view.slotDetails.find((slot) => slot?.status === "construindo") ?? null}
+          />
+        )}
       </footer>
+      {notice && (
+        <GameAlert key={notice.id} code={notice.code} team={view.team} onClose={dismissNotice} />
+      )}
       {apiError && (
         <Toast key={apiError.id} title="Erro da API da IA" message={apiError.text} onClose={dismissApiError} />
       )}
 
+      {worldMap.open && <WorldMap view={view} onClose={() => worldMap.setOpen(false)} />}
+      {inventory.open && (
+        <InventoryScreen view={view} onMove={(from, to) => send({ type: "moveItem", from, to })} onQuick={(from) => send({ type: "quickMove", from })} onSelect={selectSlot} onClose={() => inventory.setOpen(false)} />
+      )}
+
+      {shopOpen && (
+        <WeaponShop points={view.points} industrial={view.industrial ?? 0} slotsFull={[...view.slots, ...(view.backpack ?? [])].every((slot) => slot !== null)} nextSlot={view.slots.findIndex((slot) => slot === null)} onBuy={buyItem} onClose={() => setShopOpen(false)} />
+      )}
+
       {teamsOpen && (
         <div className="fixed inset-0 z-30 flex flex-col items-center justify-center gap-4 overflow-auto bg-cave-void/95 p-6">
-          <TeamBoard player={player} room={room} error={error} onChooseTeam={handleChooseTeam} />
-          <button onClick={() => setTeamsOpen(false)} className="rounded border-2 border-cave-stone bg-cave-panel px-4 py-2 hover:brightness-125 active:translate-y-px">
-            Voltar para a caverna
-          </button>
+          <TeamSwitch lobby={lobby} onTeam={(team) => (rooms.setTeam(team), setTeamsOpen(false))} onClose={() => setTeamsOpen(false)} onLeave={rooms.leaveRoom} />
         </div>
       )}
     </main>

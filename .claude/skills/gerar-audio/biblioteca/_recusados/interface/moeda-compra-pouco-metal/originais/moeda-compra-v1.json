@@ -1,0 +1,17 @@
+{
+  "categoria": "interface",
+  "efeito": "moeda-compra",
+  "variacao": 1,
+  "prompt": "a few small gold coins clinking together, bright pleasant cha-ching of a purchase completed, close mic, dry, no reverb, no music, no voice, video game shop UI sound effect",
+  "seed": 1001,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "ac4cbb8c-5bbd-44e0-bacb-f1fef94ce078",
+  "duracao_s": 0.26,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "80d047b334de8105cd4bfa348e3c79306d66b2f5eea4c9a4e396874cf7d27c38",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/ac4cbb8c-5bbd-44e0-bacb-f1fef94ce078.wav",
+  "copiado_em": "2026-11-30T01:13:49.323Z"
+}

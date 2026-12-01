@@ -1,4 +1,6 @@
+import { isBreakable } from "@/app/game/blocks";
 import { generateMap } from "@/app/game/map";
+import { inYard } from "@/app/game/scrap-yard";
 import type { CaveMap, Position } from "@/app/types/cave";
 import { MAP_HEIGHT, MAP_WIDTH } from "@/app/types/cave";
 
@@ -53,23 +55,23 @@ function findPockets(map: CaveMap): Position[][] {
 }
 
 describe("geração do mapa", () => {
-  it.each(SEEDS)("@spec:AC-010 mapa 100 × 60 com borda de rocha (semente %d)", (seed) => {
+  it.each(SEEDS)("@spec:AC-010 mapa 160 × 60 com borda de rocha (semente %d)", (seed) => {
     const map = generateMap(seed);
-    expect(map.width).toBe(100);
+    expect(map.width).toBe(160);
     expect(map.height).toBe(60);
     expect(map.width).toBe(MAP_WIDTH);
     expect(map.height).toBe(MAP_HEIGHT);
-    expect(map.cells).toHaveLength(100 * 60);
-    for (let x = 0; x < 100; x++) {
+    expect(map.cells).toHaveLength(160 * 60);
+    for (let x = 0; x < 160; x++) {
       expect(at(map, x, 0)).toBe("X");
       expect(at(map, x, 59)).toBe("X");
     }
     for (let y = 0; y < 60; y++) {
       expect(at(map, 0, y)).toBe("X");
-      expect(at(map, 99, y)).toBe("X");
+      expect(at(map, 159, y)).toBe("X");
     }
-    // Só a borda é rocha: 2 × 100 + 2 × 58 células.
-    expect(map.cells.filter((cell) => cell === "X")).toHaveLength(100 * 2 + 58 * 2);
+    // Só a borda é rocha: 2 × 160 + 2 × 58 células.
+    expect(map.cells.filter((cell) => cell === "X")).toHaveLength(160 * 2 + 58 * 2);
   });
 
   it.each(SEEDS)(
@@ -95,8 +97,10 @@ describe("geração do mapa", () => {
     const pocketCells = new Set(findPockets(map).flat().map((cell) => cell.y * map.width + cell.x));
     for (let y = 1; y < map.height - 1; y++) {
       for (let x = 1; x < map.width - 1; x++) {
-        if (isInBase(map, x, y) || pocketCells.has(y * map.width + x)) continue;
-        expect(at(map, x, y)).toBe("#");
+        // O ferro-velho da mineradora (fase B) é área aberta com sucata, não parede.
+        if (isInBase(map, x, y) || pocketCells.has(y * map.width + x) || inYard(map.yard!, x, y)) continue;
+        const cell = at(map, x, y);
+        expect(isBreakable(cell) || cell === "M").toBe(true);
       }
     }
   });
@@ -114,12 +118,16 @@ describe("geração do mapa", () => {
     expect(ratio).toBeLessThanOrEqual(0.07);
   });
 
-  it.each(SEEDS)("@spec:AC-011 buracos formam bolsões de 2 a 6 células (semente %d)", (seed) => {
-    const pockets = findPockets(generateMap(seed));
+  it.each(SEEDS)("@spec:AC-011 buracos formam bolsões de 2 a 6 células longe das bandeiras (semente %d)", (seed) => {
+    const map = generateMap(seed);
+    // O ferro-velho da mineradora (e o bolsão que encosta nele) não é bolsão.
+    const pockets = findPockets(map).filter((pocket) => !pocket.some((cell) => inYard(map.yard!, cell.x, cell.y)));
     expect(pockets.length).toBeGreaterThan(20);
     for (const pocket of pockets) {
+      // Perto do spawn (be19, AC-213) os bolsões podem ser maiores.
+      const nearFlag = pocket.some((cell) => Object.values(map.flags).some((flag) => Math.max(Math.abs(cell.x - flag.x), Math.abs(cell.y - flag.y)) <= 20));
       expect(pocket.length).toBeGreaterThanOrEqual(2);
-      expect(pocket.length).toBeLessThanOrEqual(6);
+      expect(pocket.length).toBeLessThanOrEqual(nearFlag ? 16 : 6);
     }
   });
 
@@ -127,7 +135,7 @@ describe("geração do mapa", () => {
     const map = generateMap(seed);
     for (const flag of Object.values(map.flags)) {
       const ring = square(flag, 3).filter((cell) => Math.abs(cell.x - flag.x) === 3 || Math.abs(cell.y - flag.y) === 3);
-      ring.forEach((cell) => expect(at(map, cell.x, cell.y)).toBe("#"));
+      ring.forEach((cell) => expect(isBreakable(at(map, cell.x, cell.y))).toBe(true));
     }
     for (const pocket of findPockets(map)) {
       for (const cell of pocket) expect(isInBase(map, cell.x, cell.y, 1)).toBe(false);

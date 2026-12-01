@@ -11,7 +11,7 @@ export function cellHash(x: number, y: number, salt = 0): number {
 }
 
 // Parte das células de chão que ganha pedrinhas (o spec pede entre 10% e 35%).
-const PEBBLE_PERCENT = 22;
+const PEBBLE_PERCENT = 5.5;
 
 export type PebbleSize = 1 | 2 | 3;
 // Pedrinha no desenho da célula (tile de 16 × 16 unidades). Só existem pedras:

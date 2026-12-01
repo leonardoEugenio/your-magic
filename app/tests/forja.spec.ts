@@ -1,4 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
+import { expectSelfOnCell } from "./self-on-cell";
 
 // Forja de armas (be05) com a IA falsa do servidor de testes (WEAPON_AI fake).
 // O nome é "Arma" seguido do prompt, o preço é o primeiro número do prompt, e
@@ -13,7 +14,7 @@ test.afterEach(async () => {
   await Promise.all(pages.splice(0).map((page) => page.context().close()));
 });
 
-const CENTER = { x: 10, y: 7 };
+const CENTER = { x: 10, y: 9 };
 const STEP_INTERVAL_MS = 250;
 
 async function press(page: Page, key: string) {
@@ -109,7 +110,7 @@ test("@spec:AC-048 digitar na forja não mexe o boneco", async ({ browser }) => 
   await expect(field).toHaveValue("wasd 2 ");
   await page.waitForTimeout(300);
   await expect(cell(page, CENTER.x, CENTER.y - 1)).toHaveAttribute("data-cell", "#");
-  await expect(cell(page, CENTER.x, CENTER.y).locator('[data-player="self"]')).toBeVisible();
+  await expectSelfOnCell(page, cell(page, CENTER.x, CENTER.y));
   await expect(slot(page, 1)).toHaveAttribute("data-selected", "true");
   await expect(points(page, 0)).toBeVisible();
 });

@@ -1,11 +1,11 @@
 import { createServer } from "node:http";
 import next from "next";
-import { WebSocketServer } from "ws";
-import { attachRoomSocket } from "./app/services/room-socket";
+import { createGameSocket, parseAllowedOrigins } from "./app/services/game-socket";
 
+// Next + jogo num processo só (npm run dev, Hamachi, túnel). Para a Vercel, o jogo
+// roda sozinho em game-server.ts (be36).
 const port = parseInt(process.env.PORT || "3000", 10);
 const dev = process.env.NODE_ENV !== "production";
-const ROOM_SOCKET_PATH = "/ws";
 
 async function main() {
   const app = next({ dev, port });
@@ -14,12 +14,10 @@ async function main() {
   const handleNextUpgrade = app.getUpgradeHandler();
 
   const server = createServer((req, res) => handleRequest(req, res));
-  const wss = new WebSocketServer({ noServer: true });
-  attachRoomSocket(wss);
+  const game = createGameSocket({ allowedOrigins: parseAllowedOrigins(process.env.GAME_ALLOWED_ORIGINS) });
 
   server.on("upgrade", (req, socket, head) => {
-    if (req.url !== ROOM_SOCKET_PATH) return handleNextUpgrade(req, socket, head);
-    wss.handleUpgrade(req, socket, head, (ws) => wss.emit("connection", ws, req));
+    if (!game.handleUpgrade(req, socket, head)) handleNextUpgrade(req, socket, head);
   });
 
   server.listen(port, () => {

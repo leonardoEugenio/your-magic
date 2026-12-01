@@ -30,7 +30,8 @@ export default defineConfig({
     reuseExistingServer: false,
     // Semente fixa: o mapa (e a base onde o jogador nasce) é o mesmo em todo teste.
     // IA falsa e previsível no lugar do Gemini (app/services/weapon-generator.ts).
-    env: { MAP_SEED: "1", PORT: String(E2E_PORT), NEXT_DIST_DIR: ".next-e2e", WEAPON_AI: "fake" },
+    // Forja por IA ligada só aqui (be14: desligada por padrão), para os E2E dela.
+    env: { MAP_SEED: "1", PORT: String(E2E_PORT), NEXT_DIST_DIR: ".next-e2e", WEAPON_AI: "fake", NEXT_PUBLIC_WEAPON_FORGE: "on" },
   },
 
   projects: [

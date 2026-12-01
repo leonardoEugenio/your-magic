@@ -1,72 +1,36 @@
+import { armorSpeedFactor, maxHealthOf, wornArmor } from "@/app/game/armor";
 import type {
   Cave,
-  CavePlayer,
   CellChar,
+  CavePlayer,
   PlayerView,
   Position,
+  VisibleCrack,
   SpriteState,
-  ViewChar,
   VisiblePlayer,
   VisibleProjectile,
 } from "@/app/types/cave";
-import { VIEW_HEIGHT, VIEW_WIDTH, VISION_RADIUS } from "@/app/types/cave";
+import { MAX_HEALTH, VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
+import { sightBlockers, structureView } from "@/app/game/structures";
+import { aimingScope } from "@/app/game/scope";
+import { flagView } from "@/app/game/ctf";
+import { rememberForTeam } from "@/app/game/team-memory";
+import { minerTimer } from "@/app/game/miner";
+import { elevatedRadius, inRoom, roofSeenFromGround, seenFromRoof, seesPlayer } from "@/app/game/house";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
+import { crackStage, isBreakable, viewChar, wallHealthAt } from "@/app/game/blocks";
+import { mapCell, visibleMapRows } from "@/app/game/line-of-sight";
+import { litCells } from "@/app/game/vision-light";
+import { cheatOn, enabledCheats } from "@/app/game/cheats";
+import { deathView } from "@/app/game/health";
+import { minerHumFor, minerView } from "@/app/game/miner";
+import { fullMapRows, revealedWindow } from "@/app/game/reveal";
+import { weaponWait } from "@/app/game/weapon-wait";
+import { projectileWidthOf } from "@/app/game/projectile";
 
-const HIDDEN: ViewChar = " ";
-
-function cellAt(cave: Cave, x: number, y: number): CellChar | null {
-  const { width, height, cells } = cave.map;
-  if (x < 0 || y < 0 || x >= width || y >= height) return null;
-  return cells[y * width + x];
-}
-
-function blocksSight(cell: CellChar): boolean {
-  return cell === "#" || cell === "X";
-}
-
-// Células da linha reta (Bresenham) de `from` até `to`, incluindo as duas pontas.
-function lineBetween(from: Position, to: Position): Position[] {
-  const points: Position[] = [];
-  const dx = Math.abs(to.x - from.x);
-  const dy = Math.abs(to.y - from.y);
-  const stepX = from.x < to.x ? 1 : -1;
-  const stepY = from.y < to.y ? 1 : -1;
-  let error = dx - dy;
-  let x = from.x;
-  let y = from.y;
-  while (true) {
-    points.push({ x, y });
-    if (x === to.x && y === to.y) return points;
-    const doubled = 2 * error;
-    if (doubled > -dy) {
-      error -= dy;
-      x += stepX;
-    }
-    if (doubled < dx) {
-      error += dx;
-      y += stepY;
-    }
-  }
-}
-
-function withinRadius(from: Position, to: Position): boolean {
-  const dx = to.x - from.x;
-  const dy = to.y - from.y;
-  return dx * dx + dy * dy <= VISION_RADIUS * VISION_RADIUS;
-}
-
-// Uma célula é visível se está dentro do raio de visão e nenhuma célula
-// intermediária da linha reta bloqueia a vista. A própria célula alvo pode ser
-// parede: é a parede que bloqueia, e ela aparece.
-function isVisible(cave: Cave, from: Position, to: Position): boolean {
-  if (!withinRadius(from, to)) return false;
-  const line = lineBetween(from, to);
-  return line.slice(1, -1).every((p) => {
-    const cell = cellAt(cave, p.x, p.y);
-    return cell !== null && !blocksSight(cell);
-  });
-}
+const HIDDEN = " ";
+const keyOf = ({ x, y }: Position): string => `${x},${y}`;
 
 export function arrowAngle(from: Position, to: Position): number {
   return (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
@@ -83,6 +47,9 @@ function slotView(slot: WeaponSlot): SlotView {
     ammo: isRanged(slot.weapon) ? slot.ammo : null,
     ammoCapacity: isRanged(slot.weapon) ? slot.weapon.ammo_capacity : null,
     ammoCost: isRanged(slot.weapon) ? slot.weapon.ammo_cost : null,
+    ammoIndustrialCost: isRanged(slot.weapon) ? (slot.weapon.ammoIndustrialCost ?? 0) : 0,
+    ...(slot.weapon.scope && { scope: slot.weapon.scope, range: slot.weapon.max_range }),
+    ...(slot.weapon.draw && { draw: true }),
   };
 }
 
@@ -93,75 +60,188 @@ function spriteOf(player: CavePlayer): SpriteState {
     username: player.username,
     team: player.team,
     facing: player.facing,
+    lookAngle: player.lookAngle,
     weapon: inHand?.name ?? null,
     weaponType: inHand?.weapon_type ?? null,
     steps: player.steps,
     punches: player.punches,
     forges: player.forges,
+    health: player.health, dashes: player.dashes, dashAngle: player.dashAngle, dashFrom: player.dashFrom,
+    hitAngle: player.hitAngle,
+    dead: player.dead !== undefined,
+    ...(player.spinning && { spinning: true }),
+    ...(player.drawingSince !== undefined && { drawing: true }),
+    ...(player.carrying && { carryingFlag: player.carrying }),
+    ...armorSprite(player),
   };
 }
 
-export function buildView(cave: Cave, playerId: string): PlayerView {
+// be37: o corpo da armadura vestida e, se ela dá vida extra, a vida máxima.
+function armorSprite(player: CavePlayer): Pick<SpriteState, "armor" | "maxHealth"> {
+  const armor = wornArmor(player);
+  if (!armor) return {};
+  const max = maxHealthOf(player);
+  return { armor: armor.look, ...(max !== MAX_HEALTH && { maxHealth: max }) };
+}
+
+// Visão do mapa guardada por jogador: vale até ele mudar de célula ou o mapa mudar (AC-228, AC-230).
+type SightMemory = { x: number; y: number; cells: CellChar[]; blockers: string; sightRows: string[] };
+const sightMemories = new WeakMap<Cave, Map<string, SightMemory>>();
+
+function sightRowsOf(cave: Cave, playerId: string, position: Position): string[] {
+  let memories = sightMemories.get(cave);
+  if (!memories) {
+    memories = new Map();
+    sightMemories.set(cave, memories);
+  }
+  // Quem saiu da caverna não precisa mais da visão guardada.
+  for (const id of memories.keys()) if (!cave.players.has(id)) memories.delete(id);
+  const { cells } = cave.map;
+  const memory = memories.get(playerId);
+  const blockers = sightBlockers(cave);
+  const sameCell = memory !== undefined && memory.x === position.x && memory.y === position.y && memory.blockers === blockers;
+  if (sameCell && memory.cells.length === cells.length && memory.cells.every((cell, i) => cell === cells[i])) {
+    return memory.sightRows;
+  }
+  // A mina vai para o jogador como bloco escuro (AC-224).
+  const sightRows = visibleMapRows(cave, position).map((row) =>
+    [...row].map((char) => (char === HIDDEN ? char : viewChar(char as CellChar))).join(""),
+  );
+  memories.set(playerId, { x: position.x, y: position.y, cells: [...cells], blockers, sightRows });
+  return sightRows;
+}
+
+// be34: o zumbido entra na view só quando há (sem a chave, a view fica igual à de antes).
+function withMinerHum(cave: Cave, me: CavePlayer, now: number) {
+  const minerHum = minerHumFor(cave, me, now);
+  return minerHum ? { minerHum } : {};
+}
+
+export function buildView(cave: Cave, playerId: string, now = Date.now()): PlayerView {
   const me = cave.players.get(playerId);
   if (!me) throw new Error(`Jogador ${playerId} não está na caverna`);
 
   const originX = me.position.x - Math.floor(VIEW_WIDTH / 2);
   const originY = me.position.y - Math.floor(VIEW_HEIGHT / 2);
 
+  // Do andar de cima (telhado ou torre) se vê por cima das paredes, até este raio.
+  const radius = me.floor === 1 ? elevatedRadius(cave, me) : 0;
+  const lit = litCells(cave);
+  // Células a mais de cada lado da janela enquanto mira com luneta (sniper, pistola, binóculo).
+  const zoom = Math.max(0, aimingScope(me)?.cells ?? 0);
+  const litInView: Position[] = [];
+  // Modo de teste: o mapa inteiro, todos os jogadores e construções (reveal.ts).
+  const reveal = cheatOn(me, "reveal");
+  const sightRows = reveal ? fullMapRows(cave) : sightRowsOf(cave, playerId, me.position);
   const rows: string[] = [];
   for (let row = 0; row < VIEW_HEIGHT; row++) {
     let line = "";
     for (let col = 0; col < VIEW_WIDTH; col++) {
       const target = { x: originX + col, y: originY + row };
-      const cell = cellAt(cave, target.x, target.y);
-      line += cell !== null && isVisible(cave, me.position, target) ? cell : HIDDEN;
+      const cell = mapCell(cave, target.x, target.y);
+      if (me.floor === 1) {
+        // Do telhado, enxerga por cima das paredes (seenFromRoof).
+        line += cell !== null && seenFromRoof(me.position, target, radius) ? viewChar(cell) : HIDDEN;
+        continue;
+      }
+      // Célula acesa vale mesmo fora do raio de visão, se houver linha de visão (ASM-107).
+      const isLit = cell !== null && lit.has(keyOf(target)) && sightRows[target.y][target.x] !== HIDDEN;
+      if (isLit) litInView.push({ x: col, y: row });
+      line += cell !== null && (isLit || sightRows[target.y]?.[target.x] !== HIDDEN) ? viewChar(cell) : HIDDEN;
     }
     rows.push(line);
   }
+  if (reveal) rows.splice(0, rows.length, ...revealedWindow(cave, originX, originY));
 
   const players: VisiblePlayer[] = [];
   for (const other of cave.players.values()) {
     if (other.id === playerId) continue;
     const x = other.position.x - originX;
     const y = other.position.y - originY;
-    if (x < 0 || y < 0 || x >= VIEW_WIDTH || y >= VIEW_HEIGHT) continue;
-    if (rows[y][x] === HIDDEN) continue;
-    players.push({ ...spriteOf(other), x, y });
+    // Visão sem limite de janela (be17, AC-208): vale o que se enxerga em linha reta.
+    const groundSeen = (cellX: number, cellY: number) => (sightRows[cellY]?.[cellX] ?? HIDDEN) !== HIDDEN;
+    // Do telhado: o raio de visão. Do chão: a célula à vista, ou (quem está no telhado) a casa à vista.
+    let cellVisible = groundSeen(other.position.x, other.position.y);
+    if (me.floor === 1) cellVisible = seenFromRoof(me.position, other.position, radius);
+    else if (other.floor === 1) cellVisible = roofSeenFromGround(cave, other, groundSeen);
+    if (!reveal && !seesPlayer(cave, me, other, cellVisible)) continue;
+    players.push({ ...spriteOf(other), x, y, at: { ...other.exact }, floor: other.floor });
   }
 
-  // Projéteis em células que o jogador enxerga.
+  // Projéteis em células que o jogador enxerga. O próprio tiro nunca some na
+  // sombra (be17, AC-210): quem atirou vê a bala sempre que ela está na tela.
   const projectiles: VisibleProjectile[] = [];
   for (const projectile of cave.projectiles) {
     const x = projectile.position.x - originX;
     const y = projectile.position.y - originY;
-    const cellX = Math.floor(x);
-    const cellY = Math.floor(y);
-    if (cellX < 0 || cellY < 0 || cellX >= VIEW_WIDTH || cellY >= VIEW_HEIGHT || rows[cellY][cellX] === HIDDEN) continue;
-    projectiles.push({ x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType });
+    const cellX = Math.round(x);
+    const cellY = Math.round(y);
+    // Mirando com luneta, a tela se afasta: os tiros dessa área maior também vêm.
+    if (cellX < -zoom || cellY < -zoom || cellX >= VIEW_WIDTH + zoom || cellY >= VIEW_HEIGHT + zoom) continue;
+    const mine = projectile.ownerId === playerId;
+    // Na janela vale o que ela mostra; fora dela (área a mais da mira), a visão do mapa.
+    const shown = rows[cellY]?.[cellX] ?? sightRows[originY + cellY]?.[originX + cellX] ?? HIDDEN;
+    if (!mine && shown === HIDDEN) continue;
+    projectiles.push({ id: projectile.id, x, y, direction: projectile.direction, angle: projectile.angle, weaponType: projectile.weaponType, weapon: projectile.weapon.name, width: projectileWidthOf(projectile.weapon), ...(projectile.fromRoof && projectile.start && { start: { x: projectile.start.x - originX, y: projectile.start.y - originY } }) });
   }
 
   // Paredes rachadas que o jogador enxerga.
-  const cracks: Position[] = [];
-  for (const index of cave.wallDamage.keys()) {
-    const x = (index % cave.map.width) - originX;
-    const y = Math.floor(index / cave.map.width) - originY;
-    if (x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT && rows[y][x] === "#") cracks.push({ x, y });
+  const cracks: VisibleCrack[] = [];
+  for (const [index, damage] of cave.wallDamage) {
+    const mapX = index % cave.map.width;
+    const mapY = Math.floor(index / cave.map.width);
+    const seenChar = sightRows[mapY]?.[mapX];
+    if (seenChar === undefined || !isBreakable(seenChar as CellChar)) continue;
+    cracks.push({ x: mapX - originX, y: mapY - originY, stage: crackStage(damage, wallHealthAt(cave.map, mapX, mapY)) });
   }
 
+  const seen = ({ x, y }: Position) => {
+    const mapX = originX + x;
+    const mapY = originY + y;
+    return sightRows[mapY]?.[mapX] !== undefined && sightRows[mapY][mapX] !== HIDDEN;
+  };
+  // C4 plantados (uma posição por célula, be31) e explosões recentes em células que o jogador enxerga.
+  // Bombas e explosões acontecem no chão. Do telhado se vê o chão em volta (menos
+  // dentro dos cômodos, como com as pessoas); do chão, o que está à vista.
+  const seenFrom = (cell: Position) => {
+    if (me.floor === 0 || reveal) return seen(cell);
+    const at = { x: originX + cell.x, y: originY + cell.y };
+    return seenFromRoof(me.position, at, radius) && !cave.houses.some((house) => inRoom(house, at.x, at.y));
+  };
+  const chargeCells = new Map(cave.charges.map(({ position }) => [`${position.x},${position.y}`, { x: position.x - originX, y: position.y - originY }]));
+  const charges = [...chargeCells.values()].filter(seenFrom);
+  const explosions = cave.explosions.map(({ id, position, radius }) => ({ id, x: position.x - originX, y: position.y - originY, radius })).filter(seenFrom);
+
+  const wait = weaponWait(me, now);
   const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
   return {
     rows,
+    sightRows,
     origin: { x: originX, y: originY },
     players,
-    self: spriteOf(me),
+    ...{ self: spriteOf(me), selfAt: { ...me.exact }, inputSeq: me.inputSeq },
     slots: me.slots.map((slot) => slot?.weapon.name ?? null),
     slotDetails: me.slots.map((slot) => (slot ? slotView(slot) : null)),
+    backpack: me.backpack.map((slot) => (slot ? slotView(slot) : null)),
+    armor: me.armor ? slotView(me.armor) : null,
+    ...(wornArmor(me)?.speed && { armorSpeed: armorSpeedFactor(wornArmor(me)) }),
     selectedSlot: me.selectedSlot,
     points: me.points,
+    industrial: me.industrial,
     team: me.team,
     arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    projectiles,
-    cracks,
+    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
+    lit: litInView,
+    ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),
+    allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),
+    // Memória do time (o "ver tudo" não conta como explorado).
+    ...(!reveal && teamMemoryView(cave, me.team, playerId, sightRows)),
+    ...flagView(cave, now, (x, y) => reveal || (sightRows[y]?.[x] ?? HIDDEN) !== HIDDEN, me.exact),
   };
+}
+
+function teamMemoryView(cave: Cave, team: Team, playerId: string, sightRows: string[]) {
+  const { rows, version } = rememberForTeam(cave, team, playerId, sightRows);
+  return { teamRows: rows, teamVersion: version };
 }

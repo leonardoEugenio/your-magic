@@ -1,0 +1,17 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "acerto-jogador",
+  "variacao": 1,
+  "prompt": "short crisp hit confirmation, punchy impact tick with a bright snap, close mic, dry, no reverb, video game hit marker sound effect",
+  "seed": 5001,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "c7cc2135-3ecb-4ceb-8b1f-db7021f546d0",
+  "duracao_s": 0.138,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "9f6863fa4860a80aeca3ebb998a8a7512d6a2eeca73f70b5cf083e30c9ff7c95",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/c7cc2135-3ecb-4ceb-8b1f-db7021f546d0.wav",
+  "copiado_em": "2026-11-29T21:53:29.506Z"
+}

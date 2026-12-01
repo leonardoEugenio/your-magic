@@ -1,0 +1,145 @@
+{
+  "runId": "your-magic-be19-mapa-zonas-be19-mapa-zonas-mx118fp6",
+  "feature": "be19-mapa-zonas",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-11-28 23:19",
+  "branchTrabalho": "spec/be19-mapa-zonas",
+  "baseDir": ".spec/features/be19-mapa-zonas",
+  "specDir": ".spec",
+  "repoName": "your-magic-be19-mapa-zonas",
+  "logsDir": "../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2",
+      "faixa-3"
+    ],
+    [
+      "faixa-4"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be19-mapa-zonas-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-082",
+          "titulo": "Gerador do mapa em zonas",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/game/map.ts",
+            "__tests__/game/be19-gerador.test.ts"
+          ],
+          "refs": [
+            "US-064",
+            "US-065",
+            "US-066",
+            "US-067",
+            "AC-210",
+            "AC-211",
+            "AC-213",
+            "AC-215",
+            "AC-219",
+            "AC-223"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be19-mapa-zonas-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-083",
+          "titulo": "Regras: minério, mineradora e mina",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "high",
+          "arquivos": [
+            "app/game/miner.ts",
+            "app/game/landmine.ts",
+            "app/game/area.ts",
+            "app/game/charge.ts",
+            "app/game/cave.ts",
+            "__tests__/game/be19-regras.test.ts"
+          ],
+          "refs": [
+            "US-064",
+            "US-065",
+            "US-066",
+            "US-067",
+            "AC-212",
+            "AC-216",
+            "AC-220",
+            "AC-221",
+            "AC-225"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-3",
+      "branch": "spec/be19-mapa-zonas-faixa-3",
+      "worktree": "../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-faixa-3",
+      "tarefas": [
+        {
+          "id": "T-084",
+          "titulo": "View e barra de status com material industrial",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/game/vision.ts",
+            "app/components/cave/ammo-status.tsx",
+            "app/components/cave/cave-view.tsx",
+            "__tests__/game/be19-view.test.ts",
+            "__tests__/components/be19-industrial.test.tsx"
+          ],
+          "refs": [
+            "US-065",
+            "US-067",
+            "AC-217",
+            "AC-224"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-4",
+      "branch": "spec/be19-mapa-zonas-faixa-4",
+      "worktree": "../onp-worktrees/your-magic-be19-mapa-zonas-be19-mapa-zonas-faixa-4",
+      "tarefas": [
+        {
+          "id": "T-085",
+          "titulo": "Arte: bloco escuro, minério e mineradora",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/lib/tile-art.ts",
+            "app/lib/tile-knowledge.ts",
+            "__tests__/lib/be19-tile-art.test.ts"
+          ],
+          "refs": [
+            "US-064",
+            "US-065",
+            "US-066",
+            "AC-214",
+            "AC-218",
+            "AC-222"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [],
+  "concluidas": [
+    "T-081"
+  ],
+  "avisos": []
+}

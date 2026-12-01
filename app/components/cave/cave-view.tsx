@@ -1,267 +1,214 @@
 "use client";
 
-import type { CSSProperties } from "react";
-import { CaveTile, type TileKind } from "@/app/components/cave/cave-tile";
+import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
+import { IndustrialStatus } from "@/app/components/cave/ammo-status";
+import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
+import { towerLiftCells } from "@/app/lib/tower-lift";
+import { BaseRing, BuildBar, BuildGhosts } from "@/app/components/cave/build-overlay";
+import { CaveGrid } from "@/app/components/cave/cave-grid";
+import { PerfStats } from "@/app/components/cave/perf-stats";
+import { useExplosionShake } from "@/app/components/cave/explosion-burst";
+import { usePlayerSounds } from "@/app/hooks/use-hurt-sound";
+import { useMinerHum } from "@/app/hooks/use-miner-hum";
+import { shakeClass, useHurtFlash } from "@/app/hooks/use-hurt-flash";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
-import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
-import { WallDebris } from "@/app/components/cave/wall-debris";
+import { buildCells, canBuildAt, cellUnderMouse, useBuildMode } from "@/app/hooks/use-build-mode";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
+import { useScope } from "@/app/hooks/use-scope";
+import { usePointerAim } from "@/app/hooks/use-pointer-aim";
+import { useBowDraw } from "@/app/hooks/use-bow-draw";
+import { useCaveRenderer } from "@/app/hooks/use-cave-renderer";
 import { useExplored } from "@/app/hooks/use-explored";
-import { lightLevel, PENUMBRA, type Visibility } from "@/app/lib/cave-light";
-import { cellKey, type Explored } from "@/app/lib/explored";
-import { VIEW_HEIGHT, VIEW_WIDTH, type CellChar, type PlayerView, type Position } from "@/app/types/cave";
+import { HOLD_REPEAT_MS } from "@/app/hooks/use-move-keys";
+import type { SelfMotion } from "@/app/lib/self-prediction";
+import type { ClientMessage } from "@/app/lib/room-messages";
+import { VIEW_CELL_CSS } from "@/app/lib/view-box";
+import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type Position, type SpriteState } from "@/app/types/cave";
+
+export { cellPlacement };
 
 type CaveViewProps = {
   view: PlayerView;
   username: string;
   aimAngle?: number;
   onAim?: (angle: number) => void;
-  onAttack?: (angle: number) => void;
+  onAttack?: (angle: number, special?: boolean) => void;
+  // Sombra da visão ligada (padrão) ou desligada pelo jogador (be13).
+  shadow?: boolean;
+  // Previsão do próprio boneco (movimento livre): a câmera segue ela.
+  selfMotion?: SelfMotion;
+  // Mensagens ao servidor (construir e desmontar, no modo construção).
+  onSend?: (message: ClientMessage) => void;
+  // Botão direito com luneta na mão (sniper, pistola, binóculo): mirando ou não.
+  // `onDraw`: arco, começou ou parou de puxar a corda (anda a 1/3 puxando).
+  aiming?: { scoping: boolean; onScope: (on: boolean) => void; onDraw: (on: boolean) => void };
 };
 
-const CENTER_X = Math.floor(VIEW_WIDTH / 2);
-const CENTER_Y = Math.floor(VIEW_HEIGHT / 2);
-// Quantas células lembradas desenhar em volta da janela: o bastante para a
-// caverna chegar às bordas da tela, inclusive no celular em pé.
-const MEMORY_MARGIN_X = 16;
-const MEMORY_MARGIN_Y = 20;
-// A camada de sombra desfocada vai um pouco além da janela (borda suave).
-const LIGHT_MARGIN = 2;
+const NOT_AIMING = { scoping: false, onScope: () => {}, onDraw: () => {} };
 
-const TILE_KIND: Partial<Record<CellChar, TileKind>> = { "#": "wall", X: "rock", ".": "floor", r: "floor", b: "floor" };
-const isStone = (char: CellChar | undefined) => char === "#" || char === "X";
+export const CENTER_X = Math.floor(VIEW_WIDTH / 2);
+export const CENTER_Y = Math.floor(VIEW_HEIGHT / 2);
 
-// Posição de uma célula em relação à janela, em múltiplos do tamanho da célula.
-function cellPlacement(x: number, y: number): CSSProperties {
-  return {
-    left: `calc(var(--cell) * ${x})`,
-    top: `calc(var(--cell) * ${y})`,
-    width: "var(--cell)",
-    height: "var(--cell)",
-  };
+const NO_EXPLOSIONS: NonNullable<PlayerView["explosions"]> = [];
+const SELF_CELL = { x: CENTER_X, y: CENTER_Y };
+
+// O quadro lógico (VIEW_WIDTH × VIEW_HEIGHT células) no centro da tela, com a célula do tamanho
+// que a tela inteira pede (view-box.ts): 40 células de largura na tela toda.
+const FRAME_STYLE = {
+  width: `calc(var(--cell) * ${VIEW_WIDTH})`,
+  height: `calc(var(--cell) * ${VIEW_HEIGHT})`,
+  "--cell": VIEW_CELL_CSS,
+} as CSSProperties;
+
+// Ângulo do centro da janela até o ponteiro; perto demais do centro não conta.
+function angleFromCenter(event: React.MouseEvent<HTMLElement>): number | null {
+  const bounds = event.currentTarget.getBoundingClientRect();
+  const dx = event.clientX - (bounds.left + bounds.width / 2);
+  const dy = event.clientY - (bounds.top + bounds.height / 2);
+  if (dx * dx + dy * dy < 16) return null;
+  return (Math.atan2(dy, dx) * 180) / Math.PI;
 }
 
-// O que o jogador sabe de cada célula do mapa: o que vê agora ou o que lembra.
-function knowledge(view: PlayerView, explored: Explored) {
-  const { origin } = view;
-  const visibleChar = (x: number, y: number): CellChar | undefined => {
-    const char = view.rows[y - origin.y]?.[x - origin.x];
-    return char && char !== " " ? (char as CellChar) : undefined;
-  };
-  const known = (x: number, y: number) => visibleChar(x, y) ?? explored.get(cellKey(x, y));
-  const visibility = (x: number, y: number): Visibility => {
-    if (visibleChar(x, y)) return "visivel";
-    return explored.has(cellKey(x, y)) ? "explorado" : "desconhecido";
-  };
-  return { known, visibility };
-}
+// Caverna (be15): terreno e sombra desenhados pelo PixiJS num canvas atrás de
+// tudo (cobrindo a tela, por trás dos HUDs). Por cima: a grade da janela sem
+// desenho, a camada da câmera, o próprio boneco no centro e a mira.
+export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {}, shadow = true, selfMotion, onSend = () => {}, aiming = NOT_AIMING }: CaveViewProps) {
+  const { scoping, onScope, onDraw } = aiming;
+  const { breaking } = useCaveMotion(view);
+  const explored = useExplored(view);
+  const host = useRef<HTMLDivElement>(null);
+  const frame = useRef<HTMLDivElement>(null);
+  const cameraLayer = useRef<HTMLDivElement>(null);
+  const scope = useScope(view, scoping, onScope);
+  const bow = useBowDraw(view, aimAngle, onDraw, onAttack);
+  useCaveRenderer({ host, frame, cameraLayer, view, explored, shadow: shadow && !view.reveal, username, selfMotion, lookAngle: aimAngle, scope: scope.aim, drawStart: bow.drawStart });
+  // C4 explodiu perto (be16): o canvas e o quadro tremem juntos.
+  const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
+  usePlayerSounds(view.hitsLanded, view.self.health, view.selectedSlot);
+  // be34: zumbido da mineradora ligada, em loop enquanto a view o trouxer.
+  useMinerHum(view.minerHum);
+  // be22: levou dano → a tela treme e os cantos ficam vermelhos.
+  const hurt = useHurtFlash(view.self.health);
+  const shake = shakeClass(hurt, shaking);
+  // Modo construção (fase A): o clique constrói em vez de atacar.
+  const building = useBuildMode(true);
+  const attackHandlers = useHeldMouseAttack(aimAngle, onAim, onAttack, scope.start, bow.begin);
+  usePointerAim({ frame, building, view, selfMotion, onAim });
 
-// Desenho da célula (x, y) do mapa, com bordas e sombras que dependem dos vizinhos.
-type TileProps = { at: Position; known: (x: number, y: number) => CellChar | undefined; cracked?: boolean };
-
-function Tile({ at, known, cracked = false }: TileProps) {
-  const kind = TILE_KIND[known(at.x, at.y) as CellChar];
-  if (!kind) return null;
-  const above = known(at.x, at.y - 1);
-  const below = known(at.x, at.y + 1);
-  const stone = kind !== "floor";
   return (
-    <CaveTile
-      kind={kind}
-      x={at.x}
-      y={at.y}
-      front={stone && below !== undefined && !isStone(below)}
-      rim={stone && above !== undefined && !isStone(above)}
-      shadow={!stone && isStone(above)}
-      cracked={cracked}
-    />
+    <>
+      <IndustrialStatus industrial={view.industrial ?? 0} />
+      <div ref={host} data-cave-host aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${shake}`} />
+      {hurt.active && <div key={hurt.count} data-hurt aria-hidden="true" className="hurt-vignette pointer-events-none fixed inset-0 z-10" />}
+      <PerfStats />
+      {/* O mouse vale na tela inteira (mirar, atacar, construir), mesmo longe do quadro: o centro
+          desta camada é o centro do quadro, então o ângulo da mira sai igual de qualquer lugar. */}
+      <div
+        data-cave-pointer
+        onContextMenu={(event) => {
+          event.preventDefault();
+          if (!building.active) return;
+          onSend({ type: "dismantle", ...cellUnderMouse(event, view, selfMotion, frame.current) });
+        }}
+        onMouseDown={(event) => {
+          // Sem seleção de texto, arrasto nem rolagem do botão do meio: eles engolem o teclado.
+          event.preventDefault();
+          if (!building.active) attackHandlers.onMouseDown(event);
+        }}
+        onClick={(event) => {
+          if (building.active) return onSend({ type: "build", item: building.item, ...cellUnderMouse(event, view, selfMotion, frame.current), ...(building.item === "torre" && { direction: building.direction }) });
+          attackHandlers.onClick(event);
+        }}
+        className="fixed inset-0"
+      >
+      <div
+        ref={frame}
+        data-cave-frame
+        data-cave-world
+        {...{ "data-aim-angle": aimAngle, "data-shadow": shadow ? "on" : "off", "data-shake": shaking || hurt.active ? "true" : undefined }}
+        className={`pointer-events-none absolute inset-0 m-auto ${shake}`}
+        style={FRAME_STYLE}
+      >
+        <CaveGrid view={view} explored={explored} breaking={breaking} />
+        <CameraLayer layerRef={cameraLayer} view={view} username={username} breaking={breaking}>
+          {building.active && view.base && <BaseRing {...view.base} />}
+          {building.active && building.hover && <BuildGhosts cells={buildCells(building.item, building.hover, building.direction)} valid={canBuildAt(view, building.item, building.hover, selfMotion, building.direction)} />}
+        </CameraLayer>
+        <SelfSprite sprite={view.self} lookAngle={aimAngle} at={view.selfAt} lift={view.selfAt ? towerLiftCells(view, view.selfFloor ?? 0, view.selfAt.x, view.selfAt.y) : 0} />
+      </div>
+      </div>
+      {building.active && <BuildBar item={building.item} points={view.points} onPick={building.setItem} />}
+    </>
   );
 }
 
-export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {} }: CaveViewProps) {
-  const others = view.players.filter((visible) => visible.username !== username);
-  const { gridRef, breaking } = useCaveMotion(view);
-  const cracked = new Set(view.cracks.map((crack) => `${crack.x}-${crack.y}`));
-  const explored = useExplored(view);
-  const { known, visibility } = knowledge(view, explored);
-  const { origin } = view;
-
-  // Escuridão (0 = clara, 1 = preta) de cada célula, relativa à janela.
-  function darkness(x: number, y: number): number {
-    const state = visibility(origin.x + x, origin.y + y);
-    if (state === "visivel") return 1 - lightLevel(x - CENTER_X, y - CENTER_Y);
-    return state === "explorado" ? 1 - PENUMBRA : 1;
-  }
-
-  const insideWindow = (x: number, y: number) => x >= 0 && y >= 0 && x < VIEW_WIDTH && y < VIEW_HEIGHT;
-  const nearWindow = (x: number, y: number) =>
-    x >= -LIGHT_MARGIN && y >= -LIGHT_MARGIN && x < VIEW_WIDTH + LIGHT_MARGIN && y < VIEW_HEIGHT + LIGHT_MARGIN;
-
-  // Células lembradas fora da janela: a caverna continua até as bordas da tela.
-  const memory = [...explored.keys()].flatMap((key) => {
-    const [mapX, mapY] = key.split(",").map(Number);
-    const x = mapX - origin.x;
-    const y = mapY - origin.y;
-    if (insideWindow(x, y)) return [];
-    if (Math.abs(x - CENTER_X) > CENTER_X + MEMORY_MARGIN_X || Math.abs(y - CENTER_Y) > CENTER_Y + MEMORY_MARGIN_Y) return [];
-    return [{ key, x, y, at: { x: mapX, y: mapY } }];
+// Segurar o botão do mouse ataca sem parar (be17): ataca ao apertar e repete
+// no mesmo ritmo do Espaço segurado, sempre com a mira atual; quem decide se
+// o golpe ou o tiro sai é o servidor. Soltar o botão ou sair da janela para.
+// `startScope`: o botão direito começa a mirar (devolve false se a arma não tem luneta).
+// `startDraw`: o botão esquerdo começa a puxar o arco (devolve false sem arco na mão).
+function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, onAttack: (angle: number, special?: boolean) => void, startScope: () => boolean, startDraw: () => boolean) {
+  const latest = useRef({ aimAngle, onAim, onAttack });
+  useLayoutEffect(() => {
+    latest.current = { aimAngle, onAim, onAttack };
   });
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pressed = useRef(false);
 
-  const shadows: { x: number; y: number; alpha: number }[] = [];
-  for (let y = -LIGHT_MARGIN; y < VIEW_HEIGHT + LIGHT_MARGIN; y++) {
-    for (let x = -LIGHT_MARGIN; x < VIEW_WIDTH + LIGHT_MARGIN; x++) {
-      const alpha = darkness(x, y);
-      if (alpha > 0) shadows.push({ x, y, alpha });
-    }
-  }
+  const stop = () => {
+    if (timer.current) clearInterval(timer.current);
+    timer.current = null;
+  };
 
-  return (
-    // A janela 21 × 15 cabe inteira na área do jogo, centralizada e com
-    // células quadradas (--cell). O desenho transborda dela até as bordas da
-    // tela; quem corta é a própria tela (overflow da página).
-    <div
-      data-cave-frame
-      data-aim-angle={aimAngle}
-      onMouseMove={(event) => {
-        if (event.movementX === 0 && event.movementY === 0) return;
-        const bounds = event.currentTarget.getBoundingClientRect();
-        const centerX = bounds.left + bounds.width / 2;
-        const centerY = bounds.top + bounds.height / 2;
-        const dx = event.clientX - centerX;
-        const dy = event.clientY - centerY;
-        if (dx * dx + dy * dy < 16) return;
-        onAim((Math.atan2(dy, dx) * 180) / Math.PI);
-      }}
-      onClick={(event) => {
-        const bounds = event.currentTarget.getBoundingClientRect();
-        const dx = event.clientX - (bounds.left + bounds.width / 2);
-        const dy = event.clientY - (bounds.top + bounds.height / 2);
-        const angle = dx * dx + dy * dy < 16 ? aimAngle : (Math.atan2(dy, dx) * 180) / Math.PI;
-        onAim(angle);
-        onAttack(angle);
-      }}
-      className="absolute inset-0 m-auto"
-      style={
-        {
-          width: `min(100cqw, 100cqh * ${VIEW_WIDTH} / ${VIEW_HEIGHT})`,
-          aspectRatio: `${VIEW_WIDTH} / ${VIEW_HEIGHT}`,
-          "--cell": `calc(min(100cqw, 100cqh * ${VIEW_WIDTH} / ${VIEW_HEIGHT}) / ${VIEW_WIDTH})`,
-        } as CSSProperties
+  useEffect(() => {
+    window.addEventListener("mouseup", stop);
+    window.addEventListener("blur", stop);
+    return () => {
+      stop();
+      window.removeEventListener("mouseup", stop);
+      window.removeEventListener("blur", stop);
+    };
+  }, []);
+
+  // Aperta: ataca e começa a repetir. O click que fecha o mousedown não
+  // ataca de novo; um click sem mousedown (teclado, teste) ataca uma vez.
+  return {
+    onMouseDown(event: React.MouseEvent<HTMLElement>) {
+      // Botão direito: o golpe especial da arma (dash da Espada), uma vez por clique.
+      if (event.button === 2) {
+        if (startScope()) return;
+        const special = angleFromCenter(event) ?? latest.current.aimAngle;
+        latest.current.onAim(special);
+        latest.current.onAttack(special, true);
+        return;
       }
-    >
-      {/* O "mundo" desliza inteiro a cada passo: memória, janela e luz juntas. */}
-      <div ref={gridRef} data-cave-world className="relative h-full w-full">
-        <svg
-          data-aim-reticle
-          aria-hidden="true"
-          className="pointer-events-none absolute z-20 overflow-visible"
-          viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
-          style={{ width: "100%", height: "100%" }}
-        >
-          <circle cx={CENTER_X + 0.5} cy={CENTER_Y + 0.5} r={1.12} fill="none" stroke="#42b9ff" strokeWidth={0.13} strokeDasharray="0.65 0.2" />
-          <g transform={`translate(${CENTER_X + 0.5} ${CENTER_Y + 0.5}) rotate(${aimAngle})`}>
-            <line x1="0.45" y1="0" x2="1.45" y2="0" stroke="#42b9ff" strokeWidth={0.16} strokeLinecap="round" />
-          </g>
-        </svg>
-        <div
-          data-cave-memory
-          aria-hidden="true"
-          className="pointer-events-none absolute"
-          style={{
-            left: `calc(var(--cell) * ${-MEMORY_MARGIN_X})`,
-            top: `calc(var(--cell) * ${-MEMORY_MARGIN_Y})`,
-            width: `calc(var(--cell) * ${VIEW_WIDTH + 2 * MEMORY_MARGIN_X})`,
-            height: `calc(var(--cell) * ${VIEW_HEIGHT + 2 * MEMORY_MARGIN_Y})`,
-          }}
-        >
-          {memory.map(({ key, x, y, at }) => (
-            <div
-              key={key}
-              data-memory-cell
-              className="absolute"
-              style={{
-                ...cellPlacement(x + MEMORY_MARGIN_X, y + MEMORY_MARGIN_Y),
-                // Perto da janela, quem escurece é a camada de luz; longe, a própria célula.
-                opacity: nearWindow(x, y) ? 1 : PENUMBRA,
-              }}
-            >
-              <Tile at={at} known={known} />
-            </div>
-          ))}
-        </div>
+      if (event.button !== 0) return;
+      const angle = angleFromCenter(event) ?? latest.current.aimAngle;
+      stop();
+      pressed.current = true;
+      latest.current.onAim(angle);
+      // Arco: segurar puxa a corda; a flecha sai ao soltar (use-bow-draw.ts).
+      if (startDraw()) return;
+      latest.current.onAttack(angle);
+      timer.current = setInterval(() => latest.current.onAttack(latest.current.aimAngle), HOLD_REPEAT_MS);
+    },
+    onClick(event: React.MouseEvent<HTMLElement>) {
+      if (pressed.current) {
+        pressed.current = false;
+        return;
+      }
+      const angle = angleFromCenter(event) ?? latest.current.aimAngle;
+      latest.current.onAim(angle);
+      latest.current.onAttack(angle);
+    },
+  };
+}
 
-        <div
-          role="grid"
-          aria-label="Caverna"
-          className="relative grid h-full w-full"
-          style={{ gridTemplateColumns: `repeat(${VIEW_WIDTH}, minmax(0, 1fr))` }}
-        >
-          {view.rows.flatMap((row, y) =>
-            Array.from(row).map((char, x) => {
-              const at = { x: origin.x + x, y: origin.y + y };
-              const state = visibility(at.x, at.y);
-              const isSelf = x === CENTER_X && y === CENTER_Y;
-              const other = others.find((visible) => visible.x === x && visible.y === y);
-              const isBreaking = breaking.has(`${x}-${y}`);
-              return (
-                <div
-                  key={`${x}-${y}`}
-                  data-cell={char}
-                  data-x={x}
-                  data-y={y}
-                  data-map-x={at.x}
-                  data-map-y={at.y}
-                  data-vis={state}
-                  data-memory={state === "explorado" ? known(at.x, at.y) : undefined}
-                  data-light={state === "visivel" ? lightLevel(x - CENTER_X, y - CENTER_Y).toFixed(2) : undefined}
-                  data-breaking={isBreaking ? "true" : undefined}
-                  className={`relative flex aspect-square items-center justify-center ${isBreaking ? "cell-breaking" : ""}`}
-                >
-                  {state !== "desconhecido" && <Tile at={at} known={known} cracked={cracked.has(`${x}-${y}`)} />}
-                  {isBreaking && <WallDebris />}
-                  {isSelf && <PlayerSprite sprite={view.self} self />}
-                  {other && <PlayerSprite sprite={other} />}
-                  {view.projectiles
-                    .filter((projectile) => Math.floor(projectile.x) === x && Math.floor(projectile.y) === y)
-                    .map((projectile, index) => (
-                      <ProjectileSprite
-                        key={index}
-                        projectile={projectile}
-                        offsetX={projectile.x - x}
-                        offsetY={projectile.y - y}
-                      />
-                    ))}
-                </div>
-              );
-            }),
-          )}
-        </div>
-
-        {/* Sombra da visão: uma célula por quadrado, desfocada para a borda ficar suave. */}
-        <svg
-          data-light-layer
-          aria-hidden="true"
-          className="pointer-events-none absolute z-10"
-          viewBox={`${-LIGHT_MARGIN} ${-LIGHT_MARGIN} ${VIEW_WIDTH + 2 * LIGHT_MARGIN} ${VIEW_HEIGHT + 2 * LIGHT_MARGIN}`}
-          style={{
-            left: `calc(var(--cell) * ${-LIGHT_MARGIN})`,
-            top: `calc(var(--cell) * ${-LIGHT_MARGIN})`,
-            width: `calc(var(--cell) * ${VIEW_WIDTH + 2 * LIGHT_MARGIN})`,
-            height: `calc(var(--cell) * ${VIEW_HEIGHT + 2 * LIGHT_MARGIN})`,
-          }}
-        >
-          <defs>
-            <filter id="cave-light-blur" x="-10%" y="-10%" width="120%" height="120%" colorInterpolationFilters="sRGB">
-              <feGaussianBlur stdDeviation="0.45" />
-            </filter>
-          </defs>
-          <g filter="url(#cave-light-blur)">
-            {shadows.map(({ x, y, alpha }) => (
-              <rect key={`${x}-${y}`} x={x} y={y} width={1.02} height={1.02} fill="#0b0710" opacity={alpha} />
-            ))}
-          </g>
-        </svg>
-      </div>
+// O próprio boneco fica preso ao centro da tela; quem anda é a câmera.
+function SelfSprite({ sprite, lookAngle, at, lift }: { sprite: SpriteState; lookAngle: number; at?: Position; lift: number }) {
+  return (
+    <div data-self-slot className="pointer-events-none absolute" style={cellPlacement(CENTER_X, CENTER_Y)}>
+      <PlayerSprite sprite={sprite} self lookAngle={lookAngle} at={at} lift={lift} />
     </div>
   );
 }

@@ -23,10 +23,10 @@
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "be01-sala-escolha-time",
       "ref": "T-003",
-      "ocorrencias": 4,
+      "ocorrencias": 12,
       "primeiraVez": "2026-11-28T05:16:41.701Z",
-      "ultimaVez": "2026-11-28T05:16:41.701Z",
-      "gitRev": "209d48c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_TESTE::be01-sala-escolha-time::AC-001": {
       "codigo": "AC_SEM_TESTE",
@@ -374,10 +374,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be01-sala-escolha-time",
       "ref": "—",
-      "ocorrencias": 20,
+      "ocorrencias": 84,
       "primeiraVez": "2026-11-28T05:38:46.822Z",
-      "ultimaVez": "2026-11-28T17:26:57.632Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "TASK_CONCLUIDA_SEM_PROVA::be02-mapa-caverna::T-005": {
       "codigo": "TASK_CONCLUIDA_SEM_PROVA",
@@ -428,10 +428,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be02-mapa-caverna",
       "ref": "—",
-      "ocorrencias": 19,
+      "ocorrencias": 83,
       "primeiraVez": "2026-11-28T05:52:11.127Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "ARQUIVO_INEXISTENTE::be03-controles-armas-boneco::T-012": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -644,10 +644,10 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be03-controles-armas-boneco",
       "ref": "—",
-      "ocorrencias": 17,
+      "ocorrencias": 81,
       "primeiraVez": "2026-11-28T06:23:47.079Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "ARQUIVO_INEXISTENTE::be04-animacoes-boneco::T-015": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -1004,10 +1004,10 @@
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "be05-armas-ia",
       "ref": "T-021",
-      "ocorrencias": 18,
+      "ocorrencias": 53,
       "primeiraVez": "2026-11-28T06:24:01.863Z",
-      "ultimaVez": "2026-11-28T06:47:40.043Z",
-      "gitRev": "001a7f2"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "ARQUIVO_INEXISTENTE::be05-armas-ia::T-022": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -1319,37 +1319,37 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be04-animacoes-boneco",
       "ref": "—",
-      "ocorrencias": 15,
+      "ocorrencias": 79,
       "primeiraVez": "2026-11-28T06:52:44.412Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "VERIFY_OBSOLETO::be06-golpe-automatico::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be06-golpe-automatico",
       "ref": "—",
-      "ocorrencias": 15,
+      "ocorrencias": 79,
       "primeiraVez": "2026-11-28T06:52:44.412Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "VERIFY_OBSOLETO::be05-armas-ia::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be05-armas-ia",
       "ref": "—",
-      "ocorrencias": 14,
+      "ocorrencias": 78,
       "primeiraVez": "2026-11-28T12:22:56.699Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "VERIFY_OBSOLETO::be07-ritmo-do-soco::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be07-ritmo-do-soco",
       "ref": "—",
-      "ocorrencias": 12,
+      "ocorrencias": 76,
       "primeiraVez": "2026-11-28T13:06:29.949Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "ARQUIVO_INEXISTENTE::be08-disparo-municao::T-030": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -1760,28 +1760,28 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be08-disparo-municao",
       "ref": "—",
-      "ocorrencias": 10,
+      "ocorrencias": 74,
       "primeiraVez": "2026-11-28T13:59:06.273Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "ARQUIVO_INEXISTENTE::be09-interface-caverna::T-038": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "be09-interface-caverna",
       "ref": "T-038",
-      "ocorrencias": 30,
+      "ocorrencias": 222,
       "primeiraVez": "2026-11-28T13:59:06.273Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "ARQUIVO_INEXISTENTE::be09-interface-caverna::T-039": {
       "codigo": "ARQUIVO_INEXISTENTE",
       "feature": "be09-interface-caverna",
       "ref": "T-039",
-      "ocorrencias": 20,
+      "ocorrencias": 148,
       "primeiraVez": "2026-11-28T13:59:06.273Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_PROVA::be09-interface-caverna::AC-088": {
       "codigo": "AC_SEM_PROVA",
@@ -1796,10 +1796,10 @@
       "codigo": "AC_SEM_PROVA",
       "feature": "be09-interface-caverna",
       "ref": "AC-089",
-      "ocorrencias": 10,
+      "ocorrencias": 74,
       "primeiraVez": "2026-11-28T13:59:06.273Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_PROVA::be09-interface-caverna::AC-090": {
       "codigo": "AC_SEM_PROVA",
@@ -1814,19 +1814,19 @@
       "codigo": "AC_SEM_PROVA",
       "feature": "be09-interface-caverna",
       "ref": "AC-091",
-      "ocorrencias": 10,
+      "ocorrencias": 74,
       "primeiraVez": "2026-11-28T13:59:06.273Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_PROVA::be09-interface-caverna::AC-092": {
       "codigo": "AC_SEM_PROVA",
       "feature": "be09-interface-caverna",
       "ref": "AC-092",
-      "ocorrencias": 10,
+      "ocorrencias": 74,
       "primeiraVez": "2026-11-28T13:59:06.273Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_PROVA::be09-interface-caverna::AC-093": {
       "codigo": "AC_SEM_PROVA",
@@ -1850,19 +1850,19 @@
       "codigo": "AC_SEM_TESTE",
       "feature": "be09-interface-caverna",
       "ref": "AC-095",
-      "ocorrencias": 10,
+      "ocorrencias": 74,
       "primeiraVez": "2026-11-28T13:59:06.273Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_TESTE::be09-interface-caverna::AC-096": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be09-interface-caverna",
       "ref": "AC-096",
-      "ocorrencias": 10,
+      "ocorrencias": 74,
       "primeiraVez": "2026-11-28T13:59:06.273Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_PROVA::be09-interface-caverna::AC-097": {
       "codigo": "AC_SEM_PROVA",
@@ -1886,37 +1886,37 @@
       "codigo": "AC_SEM_PROVA",
       "feature": "be09-interface-caverna",
       "ref": "AC-099",
-      "ocorrencias": 10,
+      "ocorrencias": 74,
       "primeiraVez": "2026-11-28T13:59:06.273Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_TESTE::be09-interface-caverna::AC-100": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be09-interface-caverna",
       "ref": "AC-100",
-      "ocorrencias": 10,
+      "ocorrencias": 74,
       "primeiraVez": "2026-11-28T13:59:06.273Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_TESTE::be09-interface-caverna::AC-101": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be09-interface-caverna",
       "ref": "AC-101",
-      "ocorrencias": 10,
+      "ocorrencias": 74,
       "primeiraVez": "2026-11-28T13:59:06.273Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_TESTE::be09-interface-caverna::AC-102": {
       "codigo": "AC_SEM_TESTE",
       "feature": "be09-interface-caverna",
       "ref": "AC-102",
-      "ocorrencias": 10,
+      "ocorrencias": 74,
       "primeiraVez": "2026-11-28T13:59:06.273Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_PROVA::be09-interface-caverna::AC-103": {
       "codigo": "AC_SEM_PROVA",
@@ -2057,19 +2057,19 @@
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be09-interface-caverna",
       "ref": "—",
-      "ocorrencias": 9,
+      "ocorrencias": 73,
       "primeiraVez": "2026-11-28T14:11:30.641Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "VERIFY_OBSOLETO::be10-forja-amigavel::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be10-forja-amigavel",
       "ref": "—",
-      "ocorrencias": 8,
+      "ocorrencias": 72,
       "primeiraVez": "2026-11-28T14:11:30.641Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "ARQUIVO_INEXISTENTE::be11-passo-fluido-vida-do-bloco::T-046": {
       "codigo": "ARQUIVO_INEXISTENTE",
@@ -2183,82 +2183,82 @@
       "codigo": "TASK_CONCLUIDA_SEM_PROVA",
       "feature": "be10-forja-amigavel",
       "ref": "T-043",
-      "ocorrencias": 8,
+      "ocorrencias": 72,
       "primeiraVez": "2026-11-28T14:14:07.916Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "TASK_CONCLUIDA_SEM_PROVA::be10-forja-amigavel::T-044": {
       "codigo": "TASK_CONCLUIDA_SEM_PROVA",
       "feature": "be10-forja-amigavel",
       "ref": "T-044",
-      "ocorrencias": 16,
+      "ocorrencias": 144,
       "primeiraVez": "2026-11-28T14:14:07.916Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_PROVA::be10-forja-amigavel::AC-108": {
       "codigo": "AC_SEM_PROVA",
       "feature": "be10-forja-amigavel",
       "ref": "AC-108",
-      "ocorrencias": 8,
+      "ocorrencias": 72,
       "primeiraVez": "2026-11-28T14:14:07.916Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_PROVA::be10-forja-amigavel::AC-109": {
       "codigo": "AC_SEM_PROVA",
       "feature": "be10-forja-amigavel",
       "ref": "AC-109",
-      "ocorrencias": 8,
+      "ocorrencias": 72,
       "primeiraVez": "2026-11-28T14:14:07.916Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_PROVA::be10-forja-amigavel::AC-111": {
       "codigo": "AC_SEM_PROVA",
       "feature": "be10-forja-amigavel",
       "ref": "AC-111",
-      "ocorrencias": 8,
+      "ocorrencias": 72,
       "primeiraVez": "2026-11-28T14:14:07.916Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "AC_SEM_PROVA::be10-forja-amigavel::AC-120": {
       "codigo": "AC_SEM_PROVA",
       "feature": "be10-forja-amigavel",
       "ref": "AC-120",
-      "ocorrencias": 7,
+      "ocorrencias": 71,
       "primeiraVez": "2026-11-28T14:20:11.663Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "VERIFY_OBSOLETO::be11-passo-fluido-vida-do-bloco::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "be11-passo-fluido-vida-do-bloco",
       "ref": "—",
-      "ocorrencias": 6,
+      "ocorrencias": 70,
       "primeiraVez": "2026-11-28T15:46:42.617Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
     },
     "VERIFY_OBSOLETO::menu-sala-interativo::—": {
       "codigo": "VERIFY_OBSOLETO",
       "feature": "menu-sala-interativo",
       "ref": "—",
-      "ocorrencias": 4,
+      "ocorrencias": 68,
       "primeiraVez": "2026-11-28T15:46:42.617Z",
-      "ultimaVez": "2026-11-28T17:26:57.633Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
     },
     "VERIFICACAO_MALFORMADA::—::P-002": {
       "codigo": "VERIFICACAO_MALFORMADA",
       "feature": "—",
       "ref": "P-002",
-      "ocorrencias": 3,
+      "ocorrencias": 5,
       "primeiraVez": "2026-11-28T15:46:42.617Z",
-      "ultimaVez": "2026-11-28T15:54:02.685Z",
-      "gitRev": "da1f36c"
+      "ultimaVez": "2026-11-28T21:31:48.262Z",
+      "gitRev": "12f2ac1"
     },
     "ID_DUPLICADO::be12-mira-livre::ASM-060": {
       "codigo": "ID_DUPLICADO",
@@ -2376,6 +2376,4011 @@
       "primeiraVez": "2026-11-28T17:21:02.670Z",
       "ultimaVez": "2026-11-28T17:21:02.670Z",
       "gitRev": "da1f36c"
+    },
+    "ARQUIVO_INEXISTENTE::be13-desempenho-sombra::T-050": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be13-desempenho-sombra",
+      "ref": "T-050",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T17:54:12.856Z",
+      "ultimaVez": "2026-11-28T17:54:12.856Z",
+      "gitRev": "6bbf423"
+    },
+    "ARQUIVO_INEXISTENTE::be13-desempenho-sombra::T-051": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be13-desempenho-sombra",
+      "ref": "T-051",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T17:54:12.856Z",
+      "ultimaVez": "2026-11-28T17:54:12.856Z",
+      "gitRev": "6bbf423"
+    },
+    "AC_SEM_TESTE::be13-desempenho-sombra::AC-129": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-129",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T17:54:12.856Z",
+      "ultimaVez": "2026-11-28T17:54:12.856Z",
+      "gitRev": "6bbf423"
+    },
+    "AC_SEM_TESTE::be13-desempenho-sombra::AC-130": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-130",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T17:54:12.856Z",
+      "ultimaVez": "2026-11-28T17:54:12.856Z",
+      "gitRev": "6bbf423"
+    },
+    "AC_SEM_TESTE::be13-desempenho-sombra::AC-131": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-131",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T17:54:12.856Z",
+      "ultimaVez": "2026-11-28T17:54:12.856Z",
+      "gitRev": "6bbf423"
+    },
+    "AC_SEM_TESTE::be13-desempenho-sombra::AC-132": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-132",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T17:54:12.856Z",
+      "ultimaVez": "2026-11-28T17:54:12.856Z",
+      "gitRev": "6bbf423"
+    },
+    "AC_SEM_TESTE::be13-desempenho-sombra::AC-133": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-133",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T17:54:12.856Z",
+      "ultimaVez": "2026-11-28T17:54:12.856Z",
+      "gitRev": "6bbf423"
+    },
+    "AC_SEM_TESTE::be13-desempenho-sombra::AC-134": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-134",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T17:54:12.856Z",
+      "ultimaVez": "2026-11-28T17:54:12.856Z",
+      "gitRev": "6bbf423"
+    },
+    "AC_SEM_TESTE::be13-desempenho-sombra::AC-135": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-135",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T17:54:12.856Z",
+      "ultimaVez": "2026-11-28T17:54:12.856Z",
+      "gitRev": "6bbf423"
+    },
+    "VERIFY_OBSOLETO::be12-mira-livre::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be12-mira-livre",
+      "ref": "—",
+      "ocorrencias": 63,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be13-desempenho-sombra::AC-129": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-129",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_PROVA::be13-desempenho-sombra::AC-130": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-130",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_PROVA::be13-desempenho-sombra::AC-131": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-131",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_PROVA::be13-desempenho-sombra::AC-132": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-132",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_PROVA::be13-desempenho-sombra::AC-133": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-133",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_PROVA::be13-desempenho-sombra::AC-134": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-134",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_PROVA::be13-desempenho-sombra::AC-135": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be13-desempenho-sombra",
+      "ref": "AC-135",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "ARQUIVO_INEXISTENTE::be14-loja-de-armas::T-052": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "T-052",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "ARQUIVO_INEXISTENTE::be14-loja-de-armas::T-053": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "T-053",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "ARQUIVO_INEXISTENTE::be14-loja-de-armas::T-054": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "T-054",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "ARQUIVO_INEXISTENTE::be14-loja-de-armas::T-055": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "T-055",
+      "ocorrencias": 9,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:40:36.106Z",
+      "gitRev": "e5649df"
+    },
+    "ARQUIVO_INEXISTENTE::be14-loja-de-armas::T-056": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "T-056",
+      "ocorrencias": 116,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be14-loja-de-armas::AC-136": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-136",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:40:36.106Z",
+      "gitRev": "e5649df"
+    },
+    "AC_SEM_TESTE::be14-loja-de-armas::AC-137": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-137",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_TESTE::be14-loja-de-armas::AC-138": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-138",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_TESTE::be14-loja-de-armas::AC-139": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-139",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_TESTE::be14-loja-de-armas::AC-140": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-140",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:40:36.106Z",
+      "gitRev": "e5649df"
+    },
+    "AC_SEM_TESTE::be14-loja-de-armas::AC-141": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-141",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_TESTE::be14-loja-de-armas::AC-142": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-142",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_TESTE::be14-loja-de-armas::AC-143": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-143",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_TESTE::be14-loja-de-armas::AC-144": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-144",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_TESTE::be14-loja-de-armas::AC-145": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-145",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_TESTE::be14-loja-de-armas::AC-146": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-146",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_TESTE::be14-loja-de-armas::AC-147": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-147",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:06:20.546Z",
+      "gitRev": "af3918f"
+    },
+    "AC_SEM_TESTE::be14-loja-de-armas::AC-148": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-148",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-11-28T18:06:20.546Z",
+      "ultimaVez": "2026-11-28T18:40:36.106Z",
+      "gitRev": "e5649df"
+    },
+    "ID_DUPLICADO::be14-loja-de-armas::US-043": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be14-loja-de-armas",
+      "ref": "US-043",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T18:31:41.809Z",
+      "gitRev": "e5649df"
+    },
+    "ID_DUPLICADO::be14-loja-de-armas::AC-136": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-136",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T18:31:41.809Z",
+      "gitRev": "e5649df"
+    },
+    "ID_DUPLICADO::be14-loja-de-armas::AC-137": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-137",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T18:31:41.809Z",
+      "gitRev": "e5649df"
+    },
+    "ID_DUPLICADO::be14-loja-de-armas::AC-138": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-138",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T18:31:41.809Z",
+      "gitRev": "e5649df"
+    },
+    "ID_DUPLICADO::be14-loja-de-armas::ASM-080": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be14-loja-de-armas",
+      "ref": "ASM-080",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T18:31:41.809Z",
+      "gitRev": "e5649df"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be14-loja-de-armas::T-052": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "T-052",
+      "ocorrencias": 133,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be14-loja-de-armas::T-053": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "T-053",
+      "ocorrencias": 54,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_PROVA::be14-loja-de-armas::AC-136": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-136",
+      "ocorrencias": 17,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_PROVA::be14-loja-de-armas::AC-137": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-137",
+      "ocorrencias": 18,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_PROVA::be14-loja-de-armas::AC-138": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-138",
+      "ocorrencias": 18,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_PROVA::be14-loja-de-armas::AC-139": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-139",
+      "ocorrencias": 18,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_PROVA::be14-loja-de-armas::AC-141": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-141",
+      "ocorrencias": 62,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be14-loja-de-armas::AC-142": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-142",
+      "ocorrencias": 18,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_PROVA::be14-loja-de-armas::AC-143": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-143",
+      "ocorrencias": 18,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_PROVA::be14-loja-de-armas::AC-144": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-144",
+      "ocorrencias": 18,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_PROVA::be14-loja-de-armas::AC-145": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-145",
+      "ocorrencias": 18,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_PROVA::be14-loja-de-armas::AC-146": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-146",
+      "ocorrencias": 18,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_PROVA::be14-loja-de-armas::AC-147": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-147",
+      "ocorrencias": 18,
+      "primeiraVez": "2026-11-28T18:31:41.809Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "VERIFY_OBSOLETO::be13-desempenho-sombra::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be13-desempenho-sombra",
+      "ref": "—",
+      "ocorrencias": 60,
+      "primeiraVez": "2026-11-28T18:46:18.153Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be14-loja-de-armas::T-056": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "T-056",
+      "ocorrencias": 32,
+      "primeiraVez": "2026-11-28T18:46:18.153Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_PROVA::be14-loja-de-armas::AC-140": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-140",
+      "ocorrencias": 16,
+      "primeiraVez": "2026-11-28T18:46:18.153Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_PROVA::be14-loja-de-armas::AC-148": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-148",
+      "ocorrencias": 16,
+      "primeiraVez": "2026-11-28T18:46:18.153Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "ID_DUPLICADO::be15-vida-e-combate::ASM-088": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be15-vida-e-combate",
+      "ref": "ASM-088",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T19:12:09.865Z",
+      "ultimaVez": "2026-11-28T19:12:09.865Z",
+      "gitRev": "0f5f3d1"
+    },
+    "ARQUIVO_INEXISTENTE::be15-vida-e-combate::T-058": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "T-058",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "ARQUIVO_INEXISTENTE::be15-vida-e-combate::T-059": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "T-059",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "ARQUIVO_INEXISTENTE::be15-vida-e-combate::T-060": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "T-060",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "ARQUIVO_INEXISTENTE::be15-vida-e-combate::T-061": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "T-061",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "ARQUIVO_INEXISTENTE::be15-vida-e-combate::T-062": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "T-062",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "ARQUIVO_INEXISTENTE::be15-vida-e-combate::T-063": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "T-063",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "ARQUIVO_INEXISTENTE::be15-vida-e-combate::T-064": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "T-064",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-152": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-152",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-153": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-153",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-154": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-154",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-155": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-155",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-156": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-156",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-157": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-157",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-158": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-158",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-159": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-159",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-160": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-160",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-161": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-161",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-162": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-162",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-163": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-163",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-164": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-164",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-165": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-165",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-166": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-166",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-167": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-167",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "AC_SEM_TESTE::be15-vida-e-combate::AC-168": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-vida-e-combate",
+      "ref": "AC-168",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T19:12:09.866Z",
+      "ultimaVez": "2026-11-28T19:22:01.031Z",
+      "gitRev": "c854bcb"
+    },
+    "ARQUIVO_INEXISTENTE::be15-canvas-fluido::T-058": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "T-058",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-11-28T18:51:45.048Z",
+      "gitRev": "0f5f3d1"
+    },
+    "ARQUIVO_INEXISTENTE::be15-canvas-fluido::T-059": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "T-059",
+      "ocorrencias": 6,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-11-28T18:51:45.048Z",
+      "gitRev": "0f5f3d1"
+    },
+    "ARQUIVO_INEXISTENTE::be15-canvas-fluido::T-060": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "T-060",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-11-28T18:51:45.048Z",
+      "gitRev": "0f5f3d1"
+    },
+    "ARQUIVO_INEXISTENTE::be15-canvas-fluido::T-061": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "T-061",
+      "ocorrencias": 114,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be15-canvas-fluido::T-062": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "T-062",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-11-28T18:51:45.048Z",
+      "gitRev": "0f5f3d1"
+    },
+    "ARQUIVO_INEXISTENTE::be15-canvas-fluido::T-063": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "T-063",
+      "ocorrencias": 114,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be15-canvas-fluido::T-064": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "T-064",
+      "ocorrencias": 338,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-152": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-152",
+      "ocorrencias": 57,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-153": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-153",
+      "ocorrencias": 57,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-154": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-154",
+      "ocorrencias": 57,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-155": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-155",
+      "ocorrencias": 57,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-156": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-156",
+      "ocorrencias": 57,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-157": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-157",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-11-28T18:51:45.048Z",
+      "gitRev": "0f5f3d1"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-158": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-158",
+      "ocorrencias": 57,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-159": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-159",
+      "ocorrencias": 57,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-160": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-160",
+      "ocorrencias": 57,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-161": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-161",
+      "ocorrencias": 57,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-162": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-162",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-11-28T18:51:45.048Z",
+      "gitRev": "0f5f3d1"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-163": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-163",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-11-28T18:51:45.049Z",
+      "gitRev": "0f5f3d1"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-164": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-164",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-11-28T18:51:45.049Z",
+      "gitRev": "0f5f3d1"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-165": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-165",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-11-28T18:51:45.049Z",
+      "gitRev": "0f5f3d1"
+    },
+    "AC_SEM_TESTE::be15-canvas-fluido::AC-166": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-166",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T18:51:40.506Z",
+      "ultimaVez": "2026-11-28T18:51:45.049Z",
+      "gitRev": "0f5f3d1"
+    },
+    "ARQUIVO_INEXISTENTE::be13-desempenho-sombra::T-057": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be13-desempenho-sombra",
+      "ref": "T-057",
+      "ocorrencias": 165,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be15-canvas-fluido::AC-157": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-157",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be15-canvas-fluido::AC-162": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-162",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be15-canvas-fluido::AC-163": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-163",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be15-canvas-fluido::AC-164": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-164",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be15-canvas-fluido::AC-165": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-165",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be15-canvas-fluido::AC-166": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be15-canvas-fluido",
+      "ref": "AC-166",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be16-vida-e-combate::T-066": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "T-066",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be16-vida-e-combate::T-067": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "T-067",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be16-vida-e-combate::T-068": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "T-068",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be16-vida-e-combate::T-069": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "T-069",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be16-vida-e-combate::T-070": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "T-070",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be16-vida-e-combate::T-071": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "T-071",
+      "ocorrencias": 90,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be16-vida-e-combate::T-072": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "T-072",
+      "ocorrencias": 110,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-167": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-167",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-168": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-168",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-169": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-169",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-170": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-170",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-171": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-171",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-172": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-172",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-173": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-173",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-174": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-174",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-175": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-175",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-184": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-184",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-176": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-176",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-177": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-177",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-178": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-178",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-179": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-179",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-180": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-180",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-181": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-181",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-182": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-182",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be16-vida-e-combate::AC-183": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be16-vida-e-combate",
+      "ref": "AC-183",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/camera-layer.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/camera-layer.tsx",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:00:55.005Z",
+      "ultimaVez": "2026-11-28T20:00:55.005Z",
+      "gitRev": "97be744"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/cave-grid.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/cave-grid.tsx",
+      "ocorrencias": 7,
+      "primeiraVez": "2026-11-28T20:00:55.006Z",
+      "ultimaVez": "2026-11-28T21:31:48.262Z",
+      "gitRev": "12f2ac1"
+    },
+    "ARQUIVO_ORFAO::—::app/game/body.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/body.ts",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.006Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/cave-scene.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/cave-scene.ts",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:00:55.006Z",
+      "ultimaVez": "2026-11-28T20:00:55.006Z",
+      "gitRev": "97be744"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/light-map.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/light-map.ts",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:00:55.006Z",
+      "ultimaVez": "2026-11-28T20:00:55.006Z",
+      "gitRev": "97be744"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/map-chunks.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/map-chunks.ts",
+      "ocorrencias": 7,
+      "primeiraVez": "2026-11-28T20:00:55.006Z",
+      "ultimaVez": "2026-11-28T21:31:48.262Z",
+      "gitRev": "12f2ac1"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/self-prediction.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/self-prediction.ts",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.006Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/tile-art.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/tile-art.ts",
+      "ocorrencias": 12,
+      "primeiraVez": "2026-11-28T20:00:55.006Z",
+      "ultimaVez": "2026-11-28T23:26:56.916Z",
+      "gitRev": "aa4ce64"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/tile-knowledge.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/tile-knowledge.ts",
+      "ocorrencias": 6,
+      "primeiraVez": "2026-11-28T20:00:55.006Z",
+      "ultimaVez": "2026-11-28T21:16:38.274Z",
+      "gitRev": "12f2ac1"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/tile-paint.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/tile-paint.ts",
+      "ocorrencias": 55,
+      "primeiraVez": "2026-11-28T20:00:55.006Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be17-balanceamento-armas::T-073": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "T-073",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "ARQUIVO_INEXISTENTE::be17-balanceamento-armas::T-074": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "T-074",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "ARQUIVO_INEXISTENTE::be17-balanceamento-armas::T-075": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "T-075",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T22:52:21.844Z",
+      "gitRev": "1d027a4"
+    },
+    "ARQUIVO_INEXISTENTE::be17-balanceamento-armas::T-076": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "T-076",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "ARQUIVO_INEXISTENTE::be17-balanceamento-armas::T-077": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "T-077",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "ARQUIVO_INEXISTENTE::be17-balanceamento-armas::T-078": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "T-078",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "ARQUIVO_INEXISTENTE::be17-balanceamento-armas::T-079": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "T-079",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T22:52:21.844Z",
+      "gitRev": "1d027a4"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-185": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-185",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-186": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-186",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-187": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-187",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-188": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-188",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-189": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-189",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-190": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-190",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-191": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-191",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-192": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-192",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-193": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-193",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-194": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-194",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-195": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-195",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-196": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-196",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-197": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-197",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-198": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-198",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-199": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-199",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T22:52:21.844Z",
+      "gitRev": "1d027a4"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-200": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-200",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-201": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-201",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T22:52:21.844Z",
+      "gitRev": "1d027a4"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-202": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-202",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T22:52:21.844Z",
+      "gitRev": "1d027a4"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-203": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-203",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T22:52:21.844Z",
+      "gitRev": "1d027a4"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-204": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-204",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "AC_SEM_TESTE::be17-balanceamento-armas::AC-205": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be17-balanceamento-armas",
+      "ref": "AC-205",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T20:32:24.321Z",
+      "ultimaVez": "2026-11-28T20:32:24.321Z",
+      "gitRev": "ce6ad8b"
+    },
+    "VERIFY_FALHOU::be18-alcance-sombra::AC-207": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "be18-alcance-sombra",
+      "ref": "AC-207",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T21:06:12.833Z",
+      "ultimaVez": "2026-11-28T21:06:12.833Z",
+      "gitRev": "12f2ac1"
+    },
+    "ID_DUPLICADO::be18-alcance-sombra::ASM-117": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be18-alcance-sombra",
+      "ref": "ASM-117",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T21:07:39.820Z",
+      "ultimaVez": "2026-11-28T21:07:39.820Z",
+      "gitRev": "12f2ac1"
+    },
+    "VERIFY_OBSOLETO::be17-balanceamento-armas::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be17-balanceamento-armas",
+      "ref": "—",
+      "ocorrencias": 47,
+      "primeiraVez": "2026-11-28T21:07:39.820Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be18-alcance-sombra::AC-207": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be18-alcance-sombra",
+      "ref": "AC-207",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T21:07:39.820Z",
+      "ultimaVez": "2026-11-28T21:15:39.080Z",
+      "gitRev": "12f2ac1"
+    },
+    "VERIFY_OBSOLETO::be18-alcance-sombra::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be18-alcance-sombra",
+      "ref": "—",
+      "ocorrencias": 51,
+      "primeiraVez": "2026-11-28T21:07:39.820Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be18-alcance-sombra::AC-208": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be18-alcance-sombra",
+      "ref": "AC-208",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T21:31:48.262Z",
+      "ultimaVez": "2026-11-28T21:31:48.262Z",
+      "gitRev": "12f2ac1"
+    },
+    "AC_SEM_PROVA::be18-alcance-sombra::AC-209": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be18-alcance-sombra",
+      "ref": "AC-209",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T21:31:48.262Z",
+      "ultimaVez": "2026-11-28T21:31:48.262Z",
+      "gitRev": "12f2ac1"
+    },
+    "ID_DUPLICADO::be18-alcance-sombra::ASM-118": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be18-alcance-sombra",
+      "ref": "ASM-118",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T22:59:14.551Z",
+      "ultimaVez": "2026-11-28T22:59:14.552Z",
+      "gitRev": "3a9fce7"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be17-balanceamento-armas::T-080": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be17-balanceamento-armas",
+      "ref": "T-080",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T22:59:14.552Z",
+      "ultimaVez": "2026-11-28T23:05:13.537Z",
+      "gitRev": "3a9fce7"
+    },
+    "ARQUIVO_INEXISTENTE::be19-mapa-zonas::T-081": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "T-081",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "ARQUIVO_INEXISTENTE::be19-mapa-zonas::T-082": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "T-082",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "ARQUIVO_INEXISTENTE::be19-mapa-zonas::T-083": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "T-083",
+      "ocorrencias": 6,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "ARQUIVO_INEXISTENTE::be19-mapa-zonas::T-084": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "T-084",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "ARQUIVO_INEXISTENTE::be19-mapa-zonas::T-085": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "T-085",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-210": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-210",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-211": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-211",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-212": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-212",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-213": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-213",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-214": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-214",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-215": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-215",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-216": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-216",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-217": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-217",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-218": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-218",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-219": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-219",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-220": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-220",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-221": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-221",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-222": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-222",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-223": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-223",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-224": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-224",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "AC_SEM_TESTE::be19-mapa-zonas::AC-225": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-225",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-28T23:05:13.537Z",
+      "ultimaVez": "2026-11-28T23:11:08.684Z",
+      "gitRev": "3a9fce7"
+    },
+    "VERIFY_FALHOU::be14-loja-de-armas::AC-141": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "be14-loja-de-armas",
+      "ref": "AC-141",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T23:05:47.828Z",
+      "ultimaVez": "2026-11-28T23:05:47.828Z",
+      "gitRev": "3a9fce7"
+    },
+    "ID_DUPLICADO::be18-alcance-sombra::AC-206": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be18-alcance-sombra",
+      "ref": "AC-206",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-28T23:18:41.204Z",
+      "ultimaVez": "2026-11-28T23:18:41.205Z",
+      "gitRev": "aa4ce64"
+    },
+    "VERIFY_OBSOLETO::be14-loja-de-armas::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be14-loja-de-armas",
+      "ref": "—",
+      "ocorrencias": 43,
+      "primeiraVez": "2026-11-28T23:18:41.205Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "ID_DUPLICADO::be19-mapa-zonas::Q-054": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be19-mapa-zonas",
+      "ref": "Q-054",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.421Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be19-mapa-zonas::T-086": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "T-086",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be19-mapa-zonas::T-082": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "T-082",
+      "ocorrencias": 246,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be19-mapa-zonas::T-083": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "T-083",
+      "ocorrencias": 205,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be19-mapa-zonas::T-084": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "T-084",
+      "ocorrencias": 82,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "TASK_CONCLUIDA_SEM_PROVA::be19-mapa-zonas::T-085": {
+      "codigo": "TASK_CONCLUIDA_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "T-085",
+      "ocorrencias": 123,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-226": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-226",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-211": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-211",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-212": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-212",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-213": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-213",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-214": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-214",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-215": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-215",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-216": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-216",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-217": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-217",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-218": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-218",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-219": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-219",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-220": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-220",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-221": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-221",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-222": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-222",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-223": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-223",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-224": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-224",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be19-mapa-zonas::AC-225": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be19-mapa-zonas",
+      "ref": "AC-225",
+      "ocorrencias": 41,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be20-otimiza-visao::T-087": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be20-otimiza-visao",
+      "ref": "T-087",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-11-29T00:14:01.422Z",
+      "gitRev": "8734db6"
+    },
+    "ARQUIVO_INEXISTENTE::be20-otimiza-visao::T-088": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be20-otimiza-visao",
+      "ref": "T-088",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-11-29T00:14:01.422Z",
+      "gitRev": "8734db6"
+    },
+    "ARQUIVO_INEXISTENTE::be20-otimiza-visao::T-089": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be20-otimiza-visao",
+      "ref": "T-089",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-11-29T00:14:01.422Z",
+      "gitRev": "8734db6"
+    },
+    "AC_SEM_TESTE::be20-otimiza-visao::AC-227": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be20-otimiza-visao",
+      "ref": "AC-227",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-11-29T00:14:01.422Z",
+      "gitRev": "8734db6"
+    },
+    "AC_SEM_TESTE::be20-otimiza-visao::AC-228": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be20-otimiza-visao",
+      "ref": "AC-228",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-11-29T00:14:01.422Z",
+      "gitRev": "8734db6"
+    },
+    "AC_SEM_TESTE::be20-otimiza-visao::AC-229": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be20-otimiza-visao",
+      "ref": "AC-229",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-11-29T00:14:01.422Z",
+      "gitRev": "8734db6"
+    },
+    "AC_SEM_TESTE::be20-otimiza-visao::AC-230": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be20-otimiza-visao",
+      "ref": "AC-230",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-11-29T00:14:01.422Z",
+      "gitRev": "8734db6"
+    },
+    "AC_SEM_TESTE::be20-otimiza-visao::AC-231": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be20-otimiza-visao",
+      "ref": "AC-231",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-11-29T00:14:01.422Z",
+      "gitRev": "8734db6"
+    },
+    "AC_SEM_TESTE::be20-otimiza-visao::AC-232": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be20-otimiza-visao",
+      "ref": "AC-232",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-11-29T00:14:01.422Z",
+      "gitRev": "8734db6"
+    },
+    "AC_SEM_TESTE::be20-otimiza-visao::AC-233": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be20-otimiza-visao",
+      "ref": "AC-233",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-11-29T00:14:01.422Z",
+      "gitRev": "8734db6"
+    },
+    "AC_SEM_TESTE::be20-otimiza-visao::AC-234": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be20-otimiza-visao",
+      "ref": "AC-234",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-11-29T00:14:01.422Z",
+      "gitRev": "8734db6"
+    },
+    "AC_SEM_TESTE::be20-otimiza-visao::AC-235": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be20-otimiza-visao",
+      "ref": "AC-235",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T00:14:01.422Z",
+      "ultimaVez": "2026-11-29T00:14:01.422Z",
+      "gitRev": "8734db6"
+    },
+    "VERIFY_OBSOLETO::be21-golpe-no-bloco::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be21-golpe-no-bloco",
+      "ref": "—",
+      "ocorrencias": 36,
+      "primeiraVez": "2026-11-29T01:04:34.789Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ID_DUPLICADO::be21-golpe-no-bloco::AC-236": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be21-golpe-no-bloco",
+      "ref": "AC-236",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be04-animacoes-boneco::T-014": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be04-animacoes-boneco",
+      "ref": "T-014",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "VERIFY_OBSOLETO::be20-otimiza-visao::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be20-otimiza-visao",
+      "ref": "—",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be22-tiro-e-dash::T-094": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "T-094",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "ARQUIVO_INEXISTENTE::be22-tiro-e-dash::T-095": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "T-095",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "ARQUIVO_INEXISTENTE::be22-tiro-e-dash::T-096": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "T-096",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "ARQUIVO_INEXISTENTE::be22-tiro-e-dash::T-097": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "T-097",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "ARQUIVO_INEXISTENTE::be22-tiro-e-dash::T-098": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "T-098",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "ARQUIVO_INEXISTENTE::be22-tiro-e-dash::T-099": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "T-099",
+      "ocorrencias": 6,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "ARQUIVO_INEXISTENTE::be22-tiro-e-dash::T-100": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "T-100",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-243": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-243",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-244": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-244",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-245": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-245",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-246": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-246",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-247": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-247",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-248": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-248",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-249": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-249",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-250": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-250",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-251": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-251",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-252": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-252",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-253": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-253",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-254": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-254",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-255": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-255",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-256": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-256",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-257": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-257",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-258": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-258",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "AC_SEM_TESTE::be22-tiro-e-dash::AC-259": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be22-tiro-e-dash",
+      "ref": "AC-259",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T15:02:10.921Z",
+      "gitRev": "2185178"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/build-overlay.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/build-overlay.tsx",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/cheat-menu.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/cheat-menu.tsx",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/death-screen.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/death-screen.tsx",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/item-icon.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/item-icon.tsx",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/perf-stats.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/perf-stats.tsx",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/cheats.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/cheats.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/house.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/house.ts",
+      "ocorrencias": 26,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-30T00:38:26.834Z",
+      "gitRev": "c0ff0d9"
+    },
+    "ARQUIVO_ORFAO::—::app/game/reveal.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/reveal.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/scrap-yard.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/scrap-yard.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/structures.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/structures.ts",
+      "ocorrencias": 26,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-30T00:38:26.834Z",
+      "gitRev": "c0ff0d9"
+    },
+    "ARQUIVO_ORFAO::—::app/hooks/use-build-mode.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/hooks/use-build-mode.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/hooks/use-notice.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/hooks/use-notice.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/actor-pose.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/actor-pose.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/actor-scene.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/actor-scene.ts",
+      "ocorrencias": 34,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:32:41.942Z",
+      "gitRev": "62d3d96"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/death-info.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/death-info.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/flag-scene.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/flag-scene.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/lamp-scene.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/lamp-scene.ts",
+      "ocorrencias": 15,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T23:15:21.353Z",
+      "gitRev": "39d3a4a"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/look-direction.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/look-direction.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/miner-scene.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/miner-scene.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/net-stats.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/net-stats.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/notice-info.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/notice-info.ts",
+      "ocorrencias": 18,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T23:53:11.074Z",
+      "gitRev": "1af0751"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/pixi-textures.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/pixi-textures.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/roof-scene.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/roof-scene.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/sprites.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/sprites.ts",
+      "ocorrencias": 34,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:32:41.942Z",
+      "gitRev": "62d3d96"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/structure-art.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/structure-art.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/tile-sprites.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/tile-sprites.ts",
+      "ocorrencias": 14,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T23:15:21.354Z",
+      "gitRev": "39d3a4a"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/weapon-art.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/weapon-art.ts",
+      "ocorrencias": 34,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:32:41.942Z",
+      "gitRev": "62d3d96"
+    },
+    "ARQUIVO_ORFAO::—::app/types/cheats.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/types/cheats.ts",
+      "ocorrencias": 35,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/types/notice.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/types/notice.ts",
+      "ocorrencias": 18,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-29T23:53:11.074Z",
+      "gitRev": "1af0751"
+    },
+    "ARQUIVO_ORFAO::—::app/types/structure.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/types/structure.ts",
+      "ocorrencias": 23,
+      "primeiraVez": "2026-11-29T15:02:04.774Z",
+      "ultimaVez": "2026-11-30T00:20:46.849Z",
+      "gitRev": "467d873"
+    },
+    "ARQUIVO_INEXISTENTE::be18-alcance-sombra::T-080": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be18-alcance-sombra",
+      "ref": "T-080",
+      "ocorrencias": 31,
+      "primeiraVez": "2026-11-29T20:16:11.258Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "VERIFY_OBSOLETO::be22-tiro-e-dash::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be22-tiro-e-dash",
+      "ref": "—",
+      "ocorrencias": 31,
+      "primeiraVez": "2026-11-29T20:16:11.258Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be23-barras-de-status::T-102": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be23-barras-de-status",
+      "ref": "T-102",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T20:16:11.258Z",
+      "ultimaVez": "2026-11-29T20:16:11.258Z",
+      "gitRev": "dcb0d82"
+    },
+    "ARQUIVO_INEXISTENTE::be23-barras-de-status::T-103": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be23-barras-de-status",
+      "ref": "T-103",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-11-29T20:16:11.258Z",
+      "ultimaVez": "2026-11-29T20:16:11.258Z",
+      "gitRev": "dcb0d82"
+    },
+    "ARQUIVO_INEXISTENTE::be23-barras-de-status::T-104": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be23-barras-de-status",
+      "ref": "T-104",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-29T20:16:11.258Z",
+      "ultimaVez": "2026-11-29T20:16:11.258Z",
+      "gitRev": "dcb0d82"
+    },
+    "AC_SEM_TESTE::be23-barras-de-status::AC-261": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be23-barras-de-status",
+      "ref": "AC-261",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T20:16:11.258Z",
+      "ultimaVez": "2026-11-29T20:16:11.258Z",
+      "gitRev": "dcb0d82"
+    },
+    "AC_SEM_TESTE::be23-barras-de-status::AC-262": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be23-barras-de-status",
+      "ref": "AC-262",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T20:16:11.258Z",
+      "ultimaVez": "2026-11-29T20:16:11.258Z",
+      "gitRev": "dcb0d82"
+    },
+    "AC_SEM_TESTE::be23-barras-de-status::AC-263": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be23-barras-de-status",
+      "ref": "AC-263",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T20:16:11.258Z",
+      "ultimaVez": "2026-11-29T20:16:11.258Z",
+      "gitRev": "dcb0d82"
+    },
+    "AC_SEM_TESTE::be23-barras-de-status::AC-264": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be23-barras-de-status",
+      "ref": "AC-264",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T20:16:11.258Z",
+      "ultimaVez": "2026-11-29T20:16:11.258Z",
+      "gitRev": "dcb0d82"
+    },
+    "AC_SEM_TESTE::be23-barras-de-status::AC-265": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be23-barras-de-status",
+      "ref": "AC-265",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T20:16:11.258Z",
+      "ultimaVez": "2026-11-29T20:16:11.258Z",
+      "gitRev": "dcb0d82"
+    },
+    "AC_SEM_TESTE::be23-barras-de-status::AC-266": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be23-barras-de-status",
+      "ref": "AC-266",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T20:16:11.258Z",
+      "ultimaVez": "2026-11-29T20:16:11.258Z",
+      "gitRev": "dcb0d82"
+    },
+    "VERIFY_OBSOLETO::be23-barras-de-status::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be23-barras-de-status",
+      "ref": "—",
+      "ocorrencias": 27,
+      "primeiraVez": "2026-11-29T21:03:53.899Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be24-sons-equipamentos::T-107": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be24-sons-equipamentos",
+      "ref": "T-107",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T21:03:53.899Z",
+      "ultimaVez": "2026-11-29T21:03:53.899Z",
+      "gitRev": "9ee86f4"
+    },
+    "ARQUIVO_INEXISTENTE::be24-sons-equipamentos::T-108": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be24-sons-equipamentos",
+      "ref": "T-108",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-11-29T21:03:53.899Z",
+      "ultimaVez": "2026-11-29T21:03:53.899Z",
+      "gitRev": "9ee86f4"
+    },
+    "AC_SEM_TESTE::be24-sons-equipamentos::AC-267": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-267",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T21:03:53.899Z",
+      "ultimaVez": "2026-11-29T21:03:53.899Z",
+      "gitRev": "9ee86f4"
+    },
+    "AC_SEM_TESTE::be24-sons-equipamentos::AC-268": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-268",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T21:03:53.899Z",
+      "ultimaVez": "2026-11-29T21:03:53.899Z",
+      "gitRev": "9ee86f4"
+    },
+    "AC_SEM_TESTE::be24-sons-equipamentos::AC-269": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-269",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T21:03:53.899Z",
+      "ultimaVez": "2026-11-29T21:03:53.899Z",
+      "gitRev": "9ee86f4"
+    },
+    "AC_SEM_TESTE::be24-sons-equipamentos::AC-271": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-271",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T21:03:53.899Z",
+      "ultimaVez": "2026-11-29T21:03:53.899Z",
+      "gitRev": "9ee86f4"
+    },
+    "AC_SEM_TESTE::be24-sons-equipamentos::AC-272": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-272",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T21:03:53.899Z",
+      "ultimaVez": "2026-11-29T21:03:53.899Z",
+      "gitRev": "9ee86f4"
+    },
+    "AC_SEM_TESTE::be24-sons-equipamentos::AC-273": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-273",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T21:03:53.899Z",
+      "ultimaVez": "2026-11-29T21:03:53.899Z",
+      "gitRev": "9ee86f4"
+    },
+    "AC_SEM_TESTE::be24-sons-equipamentos::AC-270": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-270",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T21:03:53.899Z",
+      "ultimaVez": "2026-11-29T21:03:53.899Z",
+      "gitRev": "9ee86f4"
+    },
+    "VERIFY_FALHOU::be24-sons-equipamentos::AC-267": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-267",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T21:13:41.531Z",
+      "ultimaVez": "2026-11-29T21:13:41.531Z",
+      "gitRev": "e33bfa2"
+    },
+    "VERIFY_FALHOU::be24-sons-equipamentos::AC-268": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-268",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T21:13:41.531Z",
+      "ultimaVez": "2026-11-29T21:13:41.531Z",
+      "gitRev": "e33bfa2"
+    },
+    "VERIFY_FALHOU::be24-sons-equipamentos::AC-269": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-269",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T21:13:41.531Z",
+      "ultimaVez": "2026-11-29T21:13:41.531Z",
+      "gitRev": "e33bfa2"
+    },
+    "AC_SEM_PROVA::be24-sons-equipamentos::AC-267": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-267",
+      "ocorrencias": 7,
+      "primeiraVez": "2026-11-29T21:13:41.760Z",
+      "ultimaVez": "2026-11-29T23:10:03.358Z",
+      "gitRev": "39d3a4a"
+    },
+    "AC_SEM_PROVA::be24-sons-equipamentos::AC-268": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-268",
+      "ocorrencias": 7,
+      "primeiraVez": "2026-11-29T21:13:41.760Z",
+      "ultimaVez": "2026-11-29T23:10:03.358Z",
+      "gitRev": "39d3a4a"
+    },
+    "AC_SEM_PROVA::be24-sons-equipamentos::AC-269": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-269",
+      "ocorrencias": 7,
+      "primeiraVez": "2026-11-29T21:13:41.760Z",
+      "ultimaVez": "2026-11-29T23:10:03.358Z",
+      "gitRev": "39d3a4a"
+    },
+    "AC_SEM_PROVA::be24-sons-equipamentos::AC-274": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be24-sons-equipamentos",
+      "ref": "AC-274",
+      "ocorrencias": 5,
+      "primeiraVez": "2026-11-29T22:41:26.573Z",
+      "ultimaVez": "2026-11-29T23:10:03.358Z",
+      "gitRev": "39d3a4a"
+    },
+    "VERIFY_OBSOLETO::be24-sons-equipamentos::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be24-sons-equipamentos",
+      "ref": "—",
+      "ocorrencias": 23,
+      "primeiraVez": "2026-11-29T22:41:26.573Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ID_DUPLICADO::be25-destrocos-sem-loop::ASM-175": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be25-destrocos-sem-loop",
+      "ref": "ASM-175",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T22:48:50.484Z",
+      "ultimaVez": "2026-11-29T22:48:54.638Z",
+      "gitRev": "39d3a4a"
+    },
+    "ID_DUPLICADO::be25-destrocos-sem-loop::ASM-176": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be25-destrocos-sem-loop",
+      "ref": "ASM-176",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-29T22:48:50.484Z",
+      "ultimaVez": "2026-11-29T22:48:54.638Z",
+      "gitRev": "39d3a4a"
+    },
+    "VERIFY_OBSOLETO::be25-destrocos-sem-loop::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be25-destrocos-sem-loop",
+      "ref": "—",
+      "ocorrencias": 23,
+      "primeiraVez": "2026-11-29T22:48:50.485Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ID_DUPLICADO::be26-aviso-recarga-sem-zoom::ASM-177": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be26-aviso-recarga-sem-zoom",
+      "ref": "ASM-177",
+      "ocorrencias": 21,
+      "primeiraVez": "2026-11-29T23:10:03.358Z",
+      "ultimaVez": "2026-12-01T01:47:13.952Z",
+      "gitRev": "f539053"
+    },
+    "VERIFY_OBSOLETO::be26-aviso-recarga-sem-zoom::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be26-aviso-recarga-sem-zoom",
+      "ref": "—",
+      "ocorrencias": 21,
+      "primeiraVez": "2026-11-29T23:10:03.358Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ID_DUPLICADO::be28-brilho-poste-na-sombra::US-087": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be28-brilho-poste-na-sombra",
+      "ref": "US-087",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T23:20:43.396Z",
+      "ultimaVez": "2026-11-29T23:20:43.396Z",
+      "gitRev": "9bf4281"
+    },
+    "ID_DUPLICADO::be28-brilho-poste-na-sombra::AC-279": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be28-brilho-poste-na-sombra",
+      "ref": "AC-279",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T23:20:43.396Z",
+      "ultimaVez": "2026-11-29T23:20:43.396Z",
+      "gitRev": "9bf4281"
+    },
+    "ID_DUPLICADO::be28-brilho-poste-na-sombra::AC-280": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be28-brilho-poste-na-sombra",
+      "ref": "AC-280",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T23:20:43.396Z",
+      "ultimaVez": "2026-11-29T23:20:43.396Z",
+      "gitRev": "9bf4281"
+    },
+    "ID_DUPLICADO::be28-brilho-poste-na-sombra::AC-281": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be28-brilho-poste-na-sombra",
+      "ref": "AC-281",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T23:20:43.396Z",
+      "ultimaVez": "2026-11-29T23:20:43.396Z",
+      "gitRev": "9bf4281"
+    },
+    "ID_DUPLICADO::be28-brilho-poste-na-sombra::AC-282": {
+      "codigo": "ID_DUPLICADO",
+      "feature": "be28-brilho-poste-na-sombra",
+      "ref": "AC-282",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-29T23:20:43.396Z",
+      "ultimaVez": "2026-11-29T23:20:43.396Z",
+      "gitRev": "9bf4281"
+    },
+    "VERIFY_OBSOLETO::be27-rachaduras-bloco-escuro::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be27-rachaduras-bloco-escuro",
+      "ref": "—",
+      "ocorrencias": 20,
+      "primeiraVez": "2026-11-29T23:20:43.396Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "VERIFY_OBSOLETO::be28-brilho-poste-na-sombra::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be28-brilho-poste-na-sombra",
+      "ref": "—",
+      "ocorrencias": 18,
+      "primeiraVez": "2026-11-29T23:53:05.646Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "VERIFY_OBSOLETO::be29-sons-no-jogo::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be29-sons-no-jogo",
+      "ref": "—",
+      "ocorrencias": 16,
+      "primeiraVez": "2026-11-29T23:53:05.646Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "VERIFY_OBSOLETO::be30-empurrao-explosao::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be30-empurrao-explosao",
+      "ref": "—",
+      "ocorrencias": 18,
+      "primeiraVez": "2026-11-29T23:53:05.646Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "VERIFY_OBSOLETO::be31-c4-fantasma-limite-chao::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be31-c4-fantasma-limite-chao",
+      "ref": "—",
+      "ocorrencias": 14,
+      "primeiraVez": "2026-11-29T23:53:05.646Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "VERIFY_OBSOLETO::be32-c4-quebra-casa-recarga::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be32-c4-quebra-casa-recarga",
+      "ref": "—",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-30T00:49:01.462Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "VERIFY_OBSOLETO::be33-quinas-escada-indestrutiveis::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be33-quinas-escada-indestrutiveis",
+      "ref": "—",
+      "ocorrencias": 7,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be34-sons-construcao-mineradora::T-136": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "T-136",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-11-30T02:43:52.896Z",
+      "gitRev": "ec7948f"
+    },
+    "ARQUIVO_INEXISTENTE::be34-sons-construcao-mineradora::T-137": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "T-137",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-11-30T02:43:52.896Z",
+      "gitRev": "ec7948f"
+    },
+    "ARQUIVO_INEXISTENTE::be34-sons-construcao-mineradora::T-138": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "T-138",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-11-30T02:43:52.896Z",
+      "gitRev": "ec7948f"
+    },
+    "ARQUIVO_INEXISTENTE::be34-sons-construcao-mineradora::T-139": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "T-139",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-11-30T02:43:52.896Z",
+      "gitRev": "ec7948f"
+    },
+    "AC_SEM_TESTE::be34-sons-construcao-mineradora::AC-335": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "AC-335",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-11-30T02:43:52.896Z",
+      "gitRev": "ec7948f"
+    },
+    "AC_SEM_TESTE::be34-sons-construcao-mineradora::AC-336": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "AC-336",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-11-30T02:43:52.896Z",
+      "gitRev": "ec7948f"
+    },
+    "AC_SEM_TESTE::be34-sons-construcao-mineradora::AC-337": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "AC-337",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-11-30T02:43:52.896Z",
+      "gitRev": "ec7948f"
+    },
+    "AC_SEM_TESTE::be34-sons-construcao-mineradora::AC-338": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "AC-338",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-11-30T02:43:52.896Z",
+      "gitRev": "ec7948f"
+    },
+    "AC_SEM_TESTE::be34-sons-construcao-mineradora::AC-339": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "AC-339",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-11-30T02:43:52.896Z",
+      "gitRev": "ec7948f"
+    },
+    "AC_SEM_TESTE::be34-sons-construcao-mineradora::AC-340": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "AC-340",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-11-30T02:43:52.896Z",
+      "gitRev": "ec7948f"
+    },
+    "AC_SEM_TESTE::be34-sons-construcao-mineradora::AC-341": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "AC-341",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-11-30T02:43:52.896Z",
+      "gitRev": "ec7948f"
+    },
+    "AC_SEM_TESTE::be34-sons-construcao-mineradora::AC-342": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "AC-342",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-11-30T02:43:52.896Z",
+      "gitRev": "ec7948f"
+    },
+    "AC_SEM_TESTE::be34-sons-construcao-mineradora::AC-343": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "AC-343",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-11-30T02:43:52.896Z",
+      "gitRev": "ec7948f"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/shop-details.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/shop-details.tsx",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/shop-frame.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/shop-frame.tsx",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/shop-grid.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/shop-grid.tsx",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/shop-header.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/shop-header.tsx",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/shop-tabs-bar.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/shop-tabs-bar.tsx",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/hooks/use-tile-pattern.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/hooks/use-tile-pattern.ts",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/shop-stats.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/shop-stats.ts",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/shop-tabs.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/shop-tabs.ts",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-11-30T02:43:52.896Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "VERIFY_OBSOLETO::be34-sons-construcao-mineradora::—": {
+      "codigo": "VERIFY_OBSOLETO",
+      "feature": "be34-sons-construcao-mineradora",
+      "ref": "—",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be35-sons-moeda-espada::AC-344": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be35-sons-moeda-espada",
+      "ref": "AC-344",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be35-sons-moeda-espada::AC-345": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be35-sons-moeda-espada",
+      "ref": "AC-345",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_PROVA::be35-sons-moeda-espada::AC-346": {
+      "codigo": "AC_SEM_PROVA",
+      "feature": "be35-sons-moeda-espada",
+      "ref": "AC-346",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::menu-sala-interativo::T-049": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "menu-sala-interativo",
+      "ref": "T-049",
+      "ocorrencias": 8,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/ally-markers.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/ally-markers.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/flag-arrow.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/flag-arrow.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/flag-status.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/flag-status.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/game-alert.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/game-alert.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/hud-shortcut.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/hud-shortcut.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/inventory-hero.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/inventory-hero.tsx",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:32:41.942Z",
+      "gitRev": "62d3d96"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/inventory-screen.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/inventory-screen.tsx",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:32:41.942Z",
+      "gitRev": "62d3d96"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/inventory-slot.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/inventory-slot.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/match-result.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/match-result.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/miner-timer.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/miner-timer.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/minimap.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/minimap.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/pose-sprite.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/pose-sprite.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/viewport-mask.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/viewport-mask.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/cave/world-map.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/cave/world-map.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/menu/code-card.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/menu/code-card.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/menu/create-room-card.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/menu/create-room-card.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/menu/home-screen.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/menu/home-screen.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/menu/lobby-screen.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/menu/lobby-screen.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/menu/lobby-team.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/menu/lobby-team.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/menu/menu-panel.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/menu/menu-panel.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/menu/name-card.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/menu/name-card.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/menu/room-list.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/menu/room-list.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/components/menu/team-switch.tsx": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/components/menu/team-switch.tsx",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/corner.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/corner.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/ctf.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/ctf.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/draw.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/draw.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/house-area.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/house-area.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/inventory.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/inventory.ts",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:32:41.942Z",
+      "gitRev": "62d3d96"
+    },
+    "ARQUIVO_ORFAO::—::app/game/lobby.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/lobby.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/melee-target.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/melee-target.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/pellets.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/pellets.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/scope.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/scope.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/shop-catalog.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/shop-catalog.ts",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:32:41.942Z",
+      "gitRev": "62d3d96"
+    },
+    "ARQUIVO_ORFAO::—::app/game/spin.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/spin.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/team-memory.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/team-memory.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/game/tower.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/game/tower.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/hooks/use-bow-draw.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/hooks/use-bow-draw.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/hooks/use-inventory.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/hooks/use-inventory.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/hooks/use-item-drag.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/hooks/use-item-drag.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/hooks/use-lobby.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/hooks/use-lobby.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/hooks/use-map-toggle.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/hooks/use-map-toggle.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/hooks/use-scope.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/hooks/use-scope.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/hooks/use-team-explored.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/hooks/use-team-explored.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/hooks/use-view-box.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/hooks/use-view-box.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/aim-laser.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/aim-laser.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/axe-whirl.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/axe-whirl.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/carried-flag.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/carried-flag.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/cave-layout.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/cave-layout.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/ctf-scene.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/ctf-scene.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/explosion-particles.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/explosion-particles.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/explosion-scene.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/explosion-scene.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/fly-to-slot.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/fly-to-slot.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/map-drawing.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/map-drawing.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/quality.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/quality.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/scope-view.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/scope-view.ts",
+      "ocorrencias": 3,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:32:41.942Z",
+      "gitRev": "62d3d96"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/tower-lift.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/tower-lift.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/tower-scene.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/tower-scene.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/lib/view-box.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/lib/view-box.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/services/game-messages.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/services/game-messages.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_ORFAO::—::app/services/view-sender.ts": {
+      "codigo": "ARQUIVO_ORFAO",
+      "feature": "—",
+      "ref": "app/services/view-sender.ts",
+      "ocorrencias": 4,
+      "primeiraVez": "2026-12-01T01:32:08.445Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be37-armaduras-de-pedra::T-144": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "T-144",
+      "ocorrencias": 2,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be37-armaduras-de-pedra::T-145": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "T-145",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "ARQUIVO_INEXISTENTE::be37-armaduras-de-pedra::T-146": {
+      "codigo": "ARQUIVO_INEXISTENTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "T-146",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be37-armaduras-de-pedra::AC-353": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "AC-353",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be37-armaduras-de-pedra::AC-354": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "AC-354",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be37-armaduras-de-pedra::AC-355": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "AC-355",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be37-armaduras-de-pedra::AC-356": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "AC-356",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be37-armaduras-de-pedra::AC-357": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "AC-357",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be37-armaduras-de-pedra::AC-358": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "AC-358",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be37-armaduras-de-pedra::AC-359": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "AC-359",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be37-armaduras-de-pedra::AC-360": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "AC-360",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be37-armaduras-de-pedra::AC-361": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "AC-361",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be37-armaduras-de-pedra::AC-362": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "AC-362",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
+    },
+    "AC_SEM_TESTE::be37-armaduras-de-pedra::AC-363": {
+      "codigo": "AC_SEM_TESTE",
+      "feature": "be37-armaduras-de-pedra",
+      "ref": "AC-363",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-01T01:47:13.953Z",
+      "ultimaVez": "2026-12-01T01:47:13.953Z",
+      "gitRev": "f539053"
     }
   }
 }

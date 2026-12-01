@@ -1,4 +1,5 @@
 import { expect, test, type Browser, type Page } from "@playwright/test";
+import { expectSelfOnCell } from "./self-on-cell";
 
 // Mesma sala e mesma caverna únicas dos outros E2E: em série, cada teste
 // fecha seus navegadores. O servidor sobe com MAP_SEED fixo, então o jogador
@@ -11,7 +12,7 @@ test.afterEach(async () => {
   await Promise.all(pages.splice(0).map((page) => page.context().close()));
 });
 
-const CENTER = { x: 10, y: 7 };
+const CENTER = { x: 10, y: 9 };
 
 // O servidor ignora passos e socos com menos de 100 ms entre si: o teste
 // espera um pouco mais que isso entre uma tecla e outra, como um jogador real.
@@ -49,7 +50,7 @@ test("@spec:AC-025 sem arma corpo a corpo, andar contra a parede só bloqueia", 
   // Segue no mesmo lugar, a parede está inteira e não houve ponto de matéria.
   await page.waitForTimeout(300);
   await expect(above).toHaveAttribute("data-cell", "#");
-  await expect(cell(page, CENTER.x, CENTER.y).locator('[data-player="self"]')).toBeVisible();
+  await expectSelfOnCell(page, cell(page, CENTER.x, CENTER.y));
   await expect(page.getByText("Pontos de matéria: 0")).toBeVisible();
 });
 

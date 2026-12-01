@@ -24,11 +24,97 @@ export type WeaponSpec = { [K in WeaponFieldName]: FieldValue<(typeof WEAPON_FIE
 };
 
 // Arma montada pelo servidor: parâmetros + preço cobrado (o soco custa 0).
-export type Weapon = WeaponSpec & { price: number };
+// `plantable` (C4 da loja, be14): Espaço planta o explosivo em vez de disparar.
+// be15 — `playerDamage`: dano em jogador (sem ele vale `damage`; o dano em
+// parede continua sendo `damage`) · `dash`: células que o boneco avança no
+// golpe · `reloadMs`: tempo da recarga (sem disparar até ela terminar) ·
+// `autoReload` (Arco): a carga acabou, recarrega sozinha em `reloadMs`,
+// cobrando `ammo_cost` pontos de matéria · `structureDamage`: dano em
+// construções (muro, portão, casa); sem ele vale metade do dano em parede.
+// be17 — `dashWidth`: largura (em células) da faixa de dano no fim do dash
+// (sem ele = 1) · `digArea`: área quebrada à frente num golpe (Picareta,
+// `width` × `depth` células) · `matterCap`: pontos de matéria máximos por golpe.
+// be22 — `projectileWidth`: largura do tiro em células (sem ela = 0,35; de 0,2 a 1).
+// Dash com duração (app/game/dash.ts): `dash` é a distância máxima em células,
+// `dashMs` a duração, `dashSpeed` a velocidade em células/s (sem ela =
+// distância ÷ duração), `dashKnockback` quantas células empurra quem é atingido,
+// `dashPierce` quantos inimigos atravessa, `dashHitsPerEnemy` quantos golpes cada
+// inimigo pode levar num dash (sem ele = 1) e `dashEffect` o desenho do rastro.
+// Mira com o botão direito (luneta): `cells` = quanto a tela se afasta, em
+// células a mais de cada lado (negativo aproxima: a shotgun perde visão mirando) · `laser`: o traço amarelo que só quem mira vê
+// ("longo", na sniper, vai até onde o tiro chega; "nenhum" na pistola e no binóculo).
+// `zoomMs`: quanto a tela leva para se afastar (sem ele, o padrão de app/lib/cave-layout.ts).
+export type Scope = { cells: number; laser: "longo" | "nenhum"; zoomMs?: number };
+
+// Giro do machado (botão direito): dura `ms`, fere a cada `everyMs` quem estiver a até
+// `range` células, e só começa de novo `cooldown` ms depois do começo do anterior.
+export type Spin = { ms: number; everyMs: number; range: number; cooldown: number };
+
+// Chumbos da shotgun: `count` tiros de uma vez num leque de `spread` graus. O dano
+// de todos juntos cai com a distância: `near` colado, `far` no fim do alcance, e
+// `aimedNear` colado mirando (botão direito).
+export type Pellets = { count: number; spread: number; near: number; aimedNear: number; far: number };
+
+// Arco: segurar o clique puxa a corda. Cada nível vale a partir de `ms` segurando e
+// multiplica o alcance (`range`) e a velocidade (`speed`) da flecha. O dano não muda.
+export type DrawLevel = { ms: number; range: number; speed: number };
+
+// Armadura (be37): os parâmetros que valem enquanto ela está no espaço de armadura.
+// Porcentagens de 0 a 100 (`speed` vai de -100 a 100: −5 anda 95% do normal).
+// `durability`: quanto dano ela segura antes de quebrar; sem ela, não quebra.
+// `look`: o corpo do boneco que veste (folha personagens/armadura-<look>-<time>).
+export const ARMOR_LOOKS = ["leve", "media", "pesada"] as const;
+export type ArmorLook = (typeof ARMOR_LOOKS)[number];
+export type ArmorStats = {
+  look: ArmorLook;
+  absorption: number;
+  extraHealth: number;
+  speed: number;
+  knockbackResistance: number;
+  projectileResistance: number;
+  explosionResistance: number;
+  durability?: number;
+};
+
+export type Weapon = WeaponSpec & {
+  price: number;
+  // É armadura: só ela vai no espaço de armadura do inventário (be37).
+  armor?: ArmorStats;
+  draw?: DrawLevel[];
+  scope?: Scope;
+  spin?: Spin;
+  pellets?: Pellets;
+  plantable?: boolean;
+  playerDamage?: number;
+  dash?: number;
+  reloadMs?: number;
+  autoReload?: boolean;
+  structureDamage?: number;
+  dashWidth?: number;
+  digArea?: { width: number; depth: number };
+  matterCap?: number;
+  projectileWidth?: number;
+  dashMs?: number;
+  dashSpeed?: number;
+  dashKnockback?: number;
+  dashPierce?: number;
+  dashHitsPerEnemy?: number;
+  dashEffect?: "raio";
+  // Espera (ms) entre um dash e o próximo; o golpe normal não depende dela.
+  dashCooldown?: number;
+  // Preço em material industrial (a bateria) e "é a bateria": Espaço perto da
+  // mineradora a encaixa, e ela some do inventário.
+  industrialPrice?: number;
+  battery?: boolean;
+  // Material industrial cobrado na recarga, além de `ammo_cost` (C4, be32).
+  ammoIndustrialCost?: number;
+};
 
 // Um espaço ocupado da barra. Fica pronta quando `progress` chega a `weapon.price`.
 // `ammo`: tiros na carga (só armas de distância; corpo a corpo fica em 0).
-export type WeaponSlot = { weapon: Weapon; progress: number; ammo: number };
+// `reloadAt`: quando termina a recarga automática em andamento (Arco, be15).
+// `durability`: o que resta da armadura com durabilidade (be37).
+export type WeaponSlot = { weapon: Weapon; progress: number; ammo: number; reloadAt?: number; durability?: number };
 
 export type SlotStatus = "pronta" | "construindo";
 
@@ -44,6 +130,13 @@ export type SlotView = {
   ammo: number | null;
   ammoCapacity: number | null;
   ammoCost: number | null;
+  // Material industrial da recarga (be32); 0 quando a arma não cobra.
+  ammoIndustrialCost?: number;
+  // Mira com o botão direito (sniper, pistola, binóculo) e o alcance do tiro, para o laser.
+  scope?: Scope;
+  range?: number;
+  // Arco: segurar o clique puxa a corda (níveis em app/game/draw.ts).
+  draw?: boolean;
 };
 
 // Armas de distância soltam projétil e gastam munição; corpo a corpo, não.

@@ -25,19 +25,23 @@ para começar a cavar até a bandeira inimiga.
 - **Quando** ele escolhe o time Vermelho
 - **Então** ele vê a caverna, com ele mesmo dentro da base do time Vermelho e a bandeira vermelha a seu lado
 
-#### AC-010 — Mapa tem 100 × 60 células com bandeiras em lados opostos
+#### AC-010 — Mapa tem 160 × 60 células com bandeiras em lados opostos
+
+<!-- Alterado por be19-mapa-zonas: o mapa cresceu de 100 × 60 para 160 × 60 (ASM-121), e "parede" inclui os blocos novos (bloco escuro, minério, mina e mineradora). -->
 
 - **Dado** um mapa recém-gerado
 - **Quando** o mapa é inspecionado
-- **Então** ele tem 100 colunas e 60 linhas, cercado por uma borda de rocha que não quebra
+- **Então** ele tem 160 colunas e 60 linhas, cercado por uma borda de rocha que não quebra
 - **E** a bandeira vermelha fica no lado esquerdo e a azul no lado direito, cada uma no centro de uma área aberta de 5 × 5
-- **E** o resto do mapa é feito de paredes, exceto pelos buracos
+- **E** o resto do mapa é feito de paredes (de qualquer tipo), exceto pelos buracos
 
 #### AC-011 — Buracos raros em pequenas cavernas
 
+<!-- Alterado por be19-mapa-zonas: a até 20 células de uma bandeira os bolsões são maiores (8 a 16 células, AC-213); longe delas continuam de 2 a 6. -->
+
 - **Dado** um mapa recém-gerado
 - **Quando** contamos as células vazias fora das bases
-- **Então** elas somam entre 3% e 7% do mapa, agrupadas em bolsões de 2 a 6 células
+- **Então** elas somam entre 3% e 7% do mapa, agrupadas em bolsões de 2 a 6 células longe das bandeiras (perto delas, de 2 a 16)
 - **E** nenhum bolsão encosta numa base (a base é sempre cercada de paredes)
 - **E** o mesmo número de semente gera exatamente o mesmo mapa
 
@@ -61,9 +65,11 @@ caminho e juntar pontos de matéria.
 
 #### AC-012 — Andar para uma célula vazia
 
+<!-- Movimento livre (d5c249f): cada passo anda 1/4 de célula, a 5 células por segundo. -->
+
 - **Dado** um jogador na caverna com uma célula vazia à sua direita
 - **Quando** ele aperta D (ou a seta para a direita)
-- **Então** ele aparece uma célula à direita
+- **Então** ele anda até a célula à direita (4 passos de 1/4 de célula)
 - **E** W/↑, A/← e S/↓ movem para cima, esquerda e baixo do mesmo jeito
 
 #### AC-013 — Espaço soca a parede para onde o boneco está virado
@@ -80,6 +86,7 @@ caminho e juntar pontos de matéria.
 - **Dado** um jogador virado para a borda de rocha ou para uma bandeira, logo ao lado dela
 - **Quando** ele aperta Espaço
 - **Então** nada muda: o jogador fica no lugar, a rocha ou a bandeira continuam lá e ele não ganha ponto
+- **E** a bandeira não tem colisão: dá para andar por cima dela (7281775)
 
 #### AC-015 — Parede quebrada fica quebrada para todos
 
@@ -90,6 +97,7 @@ caminho e juntar pontos de matéria.
 #### AC-016 — O soco inicial tem alcance 1 e um intervalo de 200 ms
 
 <!-- Alterado por be07-ritmo-do-soco: o intervalo do soco era 100 ms. -->
+<!-- be21-golpe-no-bloco: depois de acertar um bloco, o soco espera 300 ms (AC-241). -->
 
 - **Dado** um jogador que acabou de dar um soco (Espaço) com o soco inicial (alcance 1, intervalo de 200 ms)
 - **Quando** ele aperta Espaço de novo antes de passar 200 ms

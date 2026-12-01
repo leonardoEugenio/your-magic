@@ -1,0 +1,40 @@
+{
+  "disparos-projeteis/tiro-pistola": [
+    "tiro-pistola-v1",
+    "tiro-pistola-v2"
+  ],
+  "disparos-projeteis/flecha-voo": "flecha-voo-v3",
+  "explosoes/bomba": "bomba-v4",
+  "socos-impactos/acerto-jogador": [
+    "acerto-jogador-v1",
+    "acerto-jogador-v3",
+    "acerto-jogador-v5"
+  ],
+  "disparos-projeteis/flecha-acerta": "flecha-acerta-v4",
+  "dash-movimento/dash": [
+    "dash-v3",
+    "dash-v5"
+  ],
+  "maquinas/clique-mineradora": "clique-mineradora-v4",
+  "colisoes-blocos/bloco-quebra": [
+    "bloco-quebra-v1",
+    "bloco-quebra-v3",
+    "bloco-quebra-v5"
+  ],
+  "socos-impactos/dano-recebido": [
+    "dano-recebido-v3",
+    "dano-recebido-v5"
+  ],
+  "maquinas/mineradora-liga": "mineradora-liga-v1",
+  "construcoes/construcao-colocada": "construcao-colocada-v4",
+  "maquinas/mineradora-ligada": [
+    "mineradora-ligada-v1",
+    "mineradora-ligada-v2"
+  ],
+  "construcoes/porta-abre": "porta-abre-v3",
+  "construcoes/porta-fecha": "porta-fecha-v5",
+  "explosoes/bip-mina-sintetizado": "bip-mina-sintetizado-v5",
+  "interface/troca-item": "troca-item-v5",
+  "socos-impactos/espada-corta-ar-b": "espada-corta-ar-b-v5",
+  "interface/moeda-compra": "moeda-compra-v1"
+}

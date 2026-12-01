@@ -1,17 +1,65 @@
+import type { HeardSound } from "@/app/types/sound";
 import { z } from "zod";
-import { DIRECTIONS, SLOT_COUNT, type PlayerView } from "@/app/types/cave";
+import { BACKPACK_SIZE, ITEM_AREAS } from "@/app/game/inventory";
+import { SLOT_COUNT, type PlayerView } from "@/app/types/cave";
+import { CHEAT_IDS } from "@/app/types/cheats";
+import type { NoticeCode } from "@/app/types/notice";
+import { SHOP_ITEM_IDS } from "@/app/types/shop";
+import { BUILDABLE_TYPES, TOWER_DIRECTIONS } from "@/app/types/structure";
+import type { BuildResult } from "@/app/game/structures";
 import type { SlotStatus } from "@/app/types/weapon";
 import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "@/app/lib/weapon-schema";
-import { TEAMS, type Player, type RoomError, type RoomSnapshot } from "@/app/types/room";
+import { TEAMS, type RoomError } from "@/app/types/room";
+import { CODE_LENGTH, PASSWORD_MAX, ROOM_NAME_MAX, type LobbyError, type LobbyView, type RoomSummary } from "@/app/game/lobby";
+
+const itemRefSchema = z.object({ area: z.enum(ITEM_AREAS), index: z.number().int().min(0).max(BACKPACK_SIZE - 1) });
 
 export const clientMessageSchema = z.discriminatedUnion("type", [
-  z.object({ type: z.literal("join"), username: z.string() }),
-  z.object({ type: z.literal("chooseTeam"), team: z.enum(TEAMS) }),
-  z.object({ type: z.literal("move"), direction: z.enum(DIRECTIONS) }),
-  z.object({ type: z.literal("attack"), angle: z.number().finite().min(-180).max(180) }),
+  // Salas: lista das abertas, criar (pública ou privada com senha), entrar pelo código
+  // (ou pela lista), sair, trocar de time no lobby (ou na partida) e o anfitrião começar.
+  z.object({ type: z.literal("listRooms") }),
+  z.object({ type: z.literal("createRoom"), username: z.string(), name: z.string().max(ROOM_NAME_MAX), isPrivate: z.boolean(), password: z.string().max(PASSWORD_MAX).optional() }),
+  z.object({ type: z.literal("joinRoom"), username: z.string(), code: z.string().trim().toUpperCase().length(CODE_LENGTH), password: z.string().max(PASSWORD_MAX).optional() }),
+  z.object({ type: z.literal("leaveRoom") }),
+  z.object({ type: z.literal("lobbyTeam"), team: z.enum(TEAMS) }),
+  z.object({ type: z.literal("startMatch") }),
+  // Um passo de movimento livre (be15): direção em cada eixo e o número do pedido.
+  z.object({
+    type: z.literal("move"),
+    dx: z.number().int().min(-1).max(1),
+    dy: z.number().int().min(-1).max(1),
+    seq: z.number().int().min(0),
+  }),
+  z.object({ type: z.literal("attack"), angle: z.number().finite().min(-180).max(180), special: z.boolean().optional() }),
+  // Mira do mouse (be15): só vira o rosto do boneco, para os outros verem.
+  z.object({ type: z.literal("aim"), angle: z.number().finite().min(-180).max(180) }),
+  // Botão direito com luneta (sniper, pistola, binóculo): começa ou para de mirar.
+  z.object({ type: z.literal("scope"), on: z.boolean() }),
+  // Inventário (Tab): arrastar um item de um espaço para outro (troca os dois) e o
+  // botão direito, que manda o item da mochila para a barra ou da barra para a mochila.
+  z.object({ type: z.literal("moveItem"), from: itemRefSchema, to: itemRefSchema }),
+  z.object({ type: z.literal("quickMove"), from: itemRefSchema }),
+  // Arco: começa a puxar a corda (o tiro sai no "attack", ao soltar) ou desiste.
+  z.object({ type: z.literal("draw"), on: z.boolean() }),
   z.object({ type: z.literal("selectSlot"), slot: z.number().int().min(0).max(SLOT_COUNT - 1) }),
   z.object({ type: z.literal("cycleSlot"), delta: z.union([z.literal(1), z.literal(-1)]) }),
   z.object({ type: z.literal("reload") }),
+  // Construção (fase A): tipo da peça e a célula do mapa; desmontar só a célula.
+  z.object({ type: z.literal("build"), item: z.enum(BUILDABLE_TYPES), x: z.number().int(), y: z.number().int(), direction: z.enum(TOWER_DIRECTIONS).optional() }),
+  z.object({ type: z.literal("dismantle"), x: z.number().int(), y: z.number().int() }),
+  // Cheat de teste (só em desenvolvimento): liga ou desliga um deles.
+  z.object({ type: z.literal("cheat"), id: z.enum(CHEAT_IDS), on: z.boolean() }),
+  // Medição de ping: o servidor devolve o mesmo `t` na hora.
+  z.object({ type: z.literal("ping"), t: z.number().finite() }),
+  // Loja (be14): só o id do item vale. Preço e atributos que vierem junto são
+  // descartados pelo Zod (objeto sem .strict()): o catálogo é do servidor.
+  z.object({ type: z.literal("buyItem"), item: z.enum(SHOP_ITEM_IDS) }),
+  // Tecla G: solta a bandeira que está carregando (pique bandeira).
+  z.object({ type: z.literal("dropFlag") }),
+  // Tecla F: detona todos os C4 do jogador.
+  z.object({ type: z.literal("detonate") }),
+  // Renascer depois do tempo na lápide.
+  z.object({ type: z.literal("respawn") }),
   z.object({
     type: z.literal("forgeWeapon"),
     prompt: z.string().trim().min(PROMPT_MIN_LENGTH).max(PROMPT_MAX_LENGTH),
@@ -33,21 +81,78 @@ export const FORGE_ERROR_MESSAGES: Record<ForgeErrorCode, string> = {
 };
 
 // Recarga (tecla R) sem pontos de matéria suficientes.
-export type AmmoErrorCode = "SEM_MATERIA";
+export type AmmoErrorCode = "SEM_MATERIA" | "SEM_INDUSTRIAL";
 
 export const AMMO_ERROR_MESSAGES: Record<AmmoErrorCode, string> = {
   SEM_MATERIA: "Sem matéria para munição",
+  SEM_INDUSTRIAL: "Sem material industrial para munição",
 };
 
-export type ServerErrorCode = RoomError | ForgeErrorCode | AmmoErrorCode | "MENSAGEM_INVALIDA";
+// Compra na loja recusada: saldo menor que o preço ou barra cheia.
+export type ShopErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "SEM_ESPACO";
+
+export const SHOP_ERROR_MESSAGES: Record<ShopErrorCode, string> = {
+  MATERIA_INSUFICIENTE: "Matéria insuficiente para comprar",
+  INDUSTRIAL_INSUFICIENTE: "Material industrial insuficiente para comprar",
+  SEM_ESPACO: FORGE_ERROR_MESSAGES.SEM_ESPACO,
+};
+
+// Construção recusada (a peça não é colocada nem cobrada).
+export type BuildErrorCode = "MATERIA_INSUFICIENTE" | "FORA_DA_BASE" | "LONGE_DEMAIS" | "CELULA_OCUPADA" | "NO_TELHADO" | "DENTRO_DA_CASA" | "TORRE_ATRAS_DO_MURO";
+
+export const BUILD_ERROR_MESSAGES: Record<BuildErrorCode, string> = {
+  MATERIA_INSUFICIENTE: "Matéria insuficiente para construir",
+  FORA_DA_BASE: "Só dá para construir na área da sua base",
+  LONGE_DEMAIS: "Chegue mais perto para construir",
+  CELULA_OCUPADA: "Não dá para construir aí",
+  NO_TELHADO: "Do telhado não dá para construir",
+  DENTRO_DA_CASA: "Não dá para construir dentro da casa",
+  TORRE_ATRAS_DO_MURO: "A torre de vigia fica no lugar de um muro, não atrás dele",
+};
+
+// Resultado da construção que vira aviso na tela.
+export const BUILD_ERROR_CODE: Partial<Record<BuildResult, BuildErrorCode>> = {
+  "no-matter": "MATERIA_INSUFICIENTE",
+  "out-of-base": "FORA_DA_BASE",
+  "too-far": "LONGE_DEMAIS",
+  occupied: "CELULA_OCUPADA",
+  "on-roof": "NO_TELHADO",
+  "in-house": "DENTRO_DA_CASA",
+  "behind-wall": "TORRE_ATRAS_DO_MURO",
+};
+
+export type ServerErrorCode = RoomError | LobbyError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | BuildErrorCode | "MENSAGEM_INVALIDA";
 
 export type ServerMessage =
-  | { type: "joined"; player: Player }
-  | { type: "room"; room: RoomSnapshot }
+  | { type: "rooms"; rooms: RoomSummary[] }
+  | { type: "lobby"; lobby: LobbyView }
+  // Saiu da sala (pediu, ou a conexão da sala acabou): volta para a tela inicial.
+  | { type: "left" }
   | { type: "view"; view: PlayerView }
+  | { type: "pong"; t: number }
+  // Aviso da mineradora e da bateria (o texto e o som ficam na tela).
+  | { type: "notice"; code: NoticeCode }
+  // be29: sons do mundo que o jogador ouve (já filtrados pelo alcance), com a posição relativa a ele.
+  | { type: "sounds"; sounds: HeardSound[] }
   | { type: "forgeResult"; slot: number; status: SlotStatus }
   // `detail`: erro da API da IA (só em FORJA_FALHOU), mostrado num toast.
   | { type: "error"; code: ServerErrorCode; message: string; detail?: string };
+
+function sameSight(a: string[], b: string[]) {
+  return a === b || (a.length === b.length && a.every((row, y) => row === b[y]));
+}
+
+// Servidor (be20): a visão do mapa só vai quando mudou desde a última enviada.
+export function omitUnchangedSight(view: PlayerView, lastSent: string[] | undefined): PlayerView {
+  if (!view.sightRows || !lastSent || !sameSight(view.sightRows, lastSent)) return view;
+  return { ...view, sightRows: undefined };
+}
+
+// Tela (be20): view sem a visão do mapa reaproveita a última recebida (e a memória do time também).
+export function withLastSight(view: PlayerView, lastReceived: string[] | undefined, lastTeam?: string[]): PlayerView {
+  const sight = view.sightRows || !lastReceived ? view : { ...view, sightRows: lastReceived };
+  return sight.teamRows || !lastTeam || view.teamVersion === undefined ? sight : { ...sight, teamRows: lastTeam };
+}
 
 export function parseClientMessage(raw: string): ClientMessage | null {
   try {

@@ -11,7 +11,7 @@ test.afterEach(async () => {
 });
 
 const STEP_INTERVAL_MS = 150;
-const CENTER = { x: 10, y: 7 };
+const CENTER = { x: 10, y: 9 };
 
 async function press(page: Page, key: string) {
   await page.waitForTimeout(STEP_INTERVAL_MS);
@@ -56,8 +56,10 @@ test("@spec:AC-039 ciclo de caminhada enquanto anda", async ({ browser }) => {
   for (const key of ["d", "a", "d", "a"]) {
     await press(page, key);
     await expect(self(page)).toHaveAttribute("data-pose", "andando");
-    await expect.poll(() => runningAnimations(leg)).toContain("sprite-leg-a");
-    expect(await runningAnimations(part(page, "torso"))).toContain("sprite-bob");
+    // Pernas e tronco conferidos no mesmo instante: os dois animam juntos enquanto anda.
+    await expect
+      .poll(async () => [...(await runningAnimations(leg)), ...(await runningAnimations(part(page, "torso")))], { intervals: [10] })
+      .toEqual(expect.arrayContaining(["sprite-leg-a", "sprite-bob"]));
   }
 
   await expect(self(page)).toHaveAttribute("data-pose", "parado", { timeout: 1000 });

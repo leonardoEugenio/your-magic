@@ -62,10 +62,11 @@ describe("tile da caverna", () => {
 
   it("@spec:AC-119 a caverna desenha a rachadura na célula que a view marca", () => {
     const rows = Array.from({ length: VIEW_HEIGHT }, () => "#".repeat(VIEW_WIDTH));
-    const view = { ...emptyView(), rows, cracks: [{ x: 3, y: 2 }] };
+    const view = { ...emptyView(), rows, cracks: [{ x: 3, y: 2, stage: 2 }] };
     const { container } = render(<CaveView view={view} username="robin" />);
-    expect(container.querySelector('[data-x="3"][data-y="2"] [data-part="cracks"]')).toBeInTheDocument();
-    expect(container.querySelectorAll('[data-cell] [data-part="cracks"]')).toHaveLength(1);
+    // A grade diz o que o PixiJS pinta: a mesma tilePropsAt alimenta os dois.
+    expect(container.querySelector('[data-x="3"][data-y="2"]')).toHaveAttribute("data-cracked", "true");
+    expect(container.querySelectorAll('[data-cell][data-cracked]')).toHaveLength(1);
   });
 });
 
@@ -74,7 +75,7 @@ function emptyView(): PlayerView {
     rows: [],
     origin: { x: 0, y: 0 },
     players: [],
-    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps: 0, punches: 0, forges: 0 },
+    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps: 0, punches: 0, forges: 0, health: 100, dashes: 0 },
     slots: [],
     slotDetails: [],
     selectedSlot: 0,

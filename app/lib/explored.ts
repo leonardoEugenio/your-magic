@@ -11,13 +11,40 @@ export function cellKey(x: number, y: number): string {
   return `${x},${y}`;
 }
 
-// Nova memória com as células visíveis desta view (as antigas continuam).
-export function rememberView(explored: Explored, view: PlayerView): Explored {
-  const next = new Map(explored);
+// Memória com as células visíveis desta view (as antigas continuam). Sem
+// nenhuma célula nova ou mudada, devolve a mesma memória (não copia o mapa,
+// que cresce conforme o jogador explora). `sightKnown`: a visão do mapa desta
+// view já foi guardada (é a mesma da view anterior), então não é relida.
+export function rememberView(explored: Explored, view: PlayerView, sightKnown = false): Explored {
+  // Cheat "ver tudo": o que ele mostra não conta como explorado.
+  if (view.reveal) return explored;
+  let next: Map<string, CellChar> | null = null;
   view.rows.forEach((row, y) => {
     Array.from(row).forEach((char, x) => {
-      if (char !== " ") next.set(cellKey(view.origin.x + x, view.origin.y + y), char as CellChar);
+      if (char === " ") return;
+      const key = cellKey(view.origin.x + x, view.origin.y + y);
+      if (explored.get(key) === char) return;
+      next ??= new Map(explored);
+      next.set(key, char as CellChar);
     });
   });
-  return next;
+  if (!sightKnown) view.sightRows?.forEach((row, y) => {
+    Array.from(row).forEach((char, x) => {
+      if (char === " ") return;
+      const key = cellKey(x, y);
+      if (explored.get(key) === char) return;
+      next ??= new Map(explored);
+      next.set(key, char as CellChar);
+    });
+  });
+  return next ?? explored;
+}
+
+// A memória do time como chega do servidor: uma linha por fileira do mapa, espaço = nunca visto.
+export function exploredFromRows(rows: string[]): Explored {
+  const explored = new Map<string, CellChar>();
+  rows.forEach((row, y) => {
+    for (let x = 0; x < row.length; x++) if (row[x] !== " ") explored.set(cellKey(x, y), row[x] as CellChar);
+  });
+  return explored;
 }

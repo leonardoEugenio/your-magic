@@ -1,0 +1,17 @@
+{
+  "categoria": "explosoes",
+  "efeito": "bip-mina",
+  "variacao": 2,
+  "prompt": "repeating high pitched electronic beep beep beep, short identical square tone pulses at a steady even rhythm, each beep stops abruptly, no whistle, no tail, no pitch slide, close mic, dry, no reverb, no music, video game mine proximity alarm sound effect",
+  "seed": 4002,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "0fba9f32-a846-468b-ab65-3350fc17dc0a",
+  "duracao_s": 0.112,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "ef98f589bc6c64e615fa3ce81b386545f3a76ee8abc24c69811e5a817374fdc5",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/0fba9f32-a846-468b-ab65-3350fc17dc0a.wav",
+  "copiado_em": "2026-11-30T02:17:50.133Z"
+}

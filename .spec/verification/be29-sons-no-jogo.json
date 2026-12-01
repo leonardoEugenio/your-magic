@@ -1,0 +1,57 @@
+{
+  "feature": "be29-sons-no-jogo",
+  "timestamp": "2026-11-30T03:13:08.261Z",
+  "gitRev": "c41fb46",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 617,
+  "results": {
+    "AC-290": {
+      "status": "pass",
+      "testName": "be29 — o motor registra o som de cada ação @spec:AC-290 disparo da Pistola registra tiro; do Arco registra flecha-voo, na posição de quem atirou @spec:AC-290 disparo da Pistola registra tiro; do Arco registra flecha-voo, na posição de quem atirou",
+      "method": "jest-json"
+    },
+    "AC-291": {
+      "status": "pass",
+      "testName": "be29 — cada jogador recebe só o que ouve @spec:AC-291 recebe o som a menos que o alcance, com a posição relativa; além do alcance, não @spec:AC-291 recebe o som a menos que o alcance, com a posição relativa; além do alcance, não",
+      "method": "jest-json"
+    },
+    "AC-292": {
+      "status": "pass",
+      "testName": "be29 — o navegador toca com distância e direção @spec:AC-292 o volume é o do som × a queda pela distância, e o lado segue a direção @spec:AC-292 o volume é o do som × a queda pela distância, e o lado segue a direção",
+      "method": "jest-json"
+    },
+    "AC-293": {
+      "status": "pass",
+      "testName": "be29 — sons das ações direto no jogador @spec:AC-293 o contador de acertos subindo toca acerto-jogador, no centro; primeira view e contador igual não tocam @spec:AC-293 o contador de acertos subindo toca acerto-jogador, no centro; primeira view e contador igual não tocam",
+      "method": "jest-json"
+    },
+    "AC-294": {
+      "status": "pass",
+      "testName": "be29 — sons das ações direto no jogador @spec:AC-294 a vida caindo toca dano-recebido, no centro; primeira view, vida igual e renascer não tocam @spec:AC-294 a vida caindo toca dano-recebido, no centro; primeira view, vida igual e renascer não tocam",
+      "method": "jest-json"
+    },
+    "AC-295": {
+      "status": "pass",
+      "testName": "be29 — catálogo de sons @spec:AC-295 todos os sons têm parâmetros válidos e arquivos que existem em public/sounds @spec:AC-295 todos os sons têm parâmetros válidos e arquivos que existem em public/sounds",
+      "method": "jest-json"
+    },
+    "AC-296": {
+      "status": "pass",
+      "testName": "be29 — catálogo de sons @spec:AC-296 a explosão é a mais alta, o clique o mais baixo, o tiro acima de flecha, dash e bloco, e tudo cabe em 15 dB @spec:AC-296 a explosão é a mais alta, o clique o mais baixo, o tiro acima de flecha, dash e bloco, e tudo cabe em 15 dB",
+      "method": "jest-json"
+    },
+    "AC-297": {
+      "status": "pass",
+      "testName": "be29 — o som não pesa no jogo @spec:AC-297 o arquivo é baixado e decodificado uma vez só, mesmo tocando várias vezes @spec:AC-297 o arquivo é baixado e decodificado uma vez só, mesmo tocando várias vezes",
+      "method": "jest-json"
+    },
+    "AC-298": {
+      "status": "pass",
+      "testName": "be29 — altura e variações @spec:AC-298 a altura fica sempre entre pitch × (1 − variação) e pitch × (1 + variação) @spec:AC-298 a altura fica sempre entre pitch × (1 − variação) e pitch × (1 + variação)",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

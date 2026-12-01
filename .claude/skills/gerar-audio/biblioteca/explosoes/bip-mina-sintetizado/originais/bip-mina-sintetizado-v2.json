@@ -1,0 +1,15 @@
+{
+  "categoria": "explosoes",
+  "efeito": "bip-mina-sintetizado",
+  "variacao": 2,
+  "prompt": "síntese ffmpeg: onda senoidal, 2500 Hz, bip de 80 ms a cada 180 ms, 2 bips (bip-bip duplo e limpo)",
+  "seed": null,
+  "modelo": "ffmpeg (síntese própria)",
+  "licenca": "próprio (gerado no projeto)",
+  "uso_comercial": "yes",
+  "duracao_s": 0.36,
+  "sample_rate": 44100,
+  "canais": 1,
+  "sha256": "f0b9f2aeced1d2e4df2e0498a427b14ed17fc238ad77f4158d635bcd3f8dbf3c",
+  "copiado_em": "2026-11-30T02:19:56.440156Z"
+}

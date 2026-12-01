@@ -6,15 +6,13 @@ import { WebSocket, WebSocketServer } from "ws";
 import { createRoom } from "@/app/game/room";
 import { createCaveSession } from "@/app/services/cave-session";
 import { attachRoomSocket } from "@/app/services/room-socket";
-import { VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
+import { BEFORE_YARD_WALL, cellIn, walkTo, YARD_WALL } from "@/test-utils/socket-walk";
 import { connectTestClient, sendMessage, type TestClient } from "@/test-utils/ws-client";
 
 let wss: WebSocketServer;
 let url: string;
 const clients: WebSocket[] = [];
 
-const CENTER_ROW = Math.floor(VIEW_HEIGHT / 2);
-const CENTER_COL = Math.floor(VIEW_WIDTH / 2);
 
 // Relógio falso: cada leitura avança 1 s, então nenhum intervalo de 100 ms atrapalha o teste.
 function fakeClock() {
@@ -45,14 +43,16 @@ async function redPlayer(username: string): Promise<TestClient> {
 describe("bater e trocar de arma no servidor", () => {
   it("@spec:AC-013 Espaço soca a parede para onde o boneco está virado e dá 1 ponto", async () => {
     const merlin = await redPlayer("merlin");
-    const before = await merlin.viewWhere(() => true);
-    expect(before.rows[CENTER_ROW - 1][CENTER_COL]).toBe("#");
+    // Sai da casa e para encostado na primeira parede depois do quintal.
+    const before = await walkTo(merlin, BEFORE_YARD_WALL);
+    expect(cellIn(before, YARD_WALL)).toBe("#");
 
-    sendMessage(merlin, { type: "move", direction: "up" });
-    sendMessage(merlin, { type: "attack", angle: -90 });
+    // Dois socos (vida 2, be11) quebram a parede da direita.
+    sendMessage(merlin, { type: "attack", angle: 0 });
+    sendMessage(merlin, { type: "attack", angle: 0 });
 
     const after = await merlin.viewWhere((view) => view.points === 1);
-    expect(after.rows[CENTER_ROW - 1][CENTER_COL]).toBe(".");
+    expect(cellIn(after, YARD_WALL)).toBe(".");
   });
 
   it("@spec:AC-027 teclas 1 a 9 selecionam o espaço pedido", async () => {

@@ -6,10 +6,14 @@ import { ArrowIcon, MatterIcon } from "./hud-icons";
 type CaveHudProps = {
   view: PlayerView;
   onSwitchTeam: () => void;
+  // Abre a loja de armas e equipamentos (be14).
+  onOpenShop?: () => void;
+  // Abre o menu de cheats de teste (só em desenvolvimento).
+  onOpenCheats?: () => void;
 };
 
 // Faixa única no topo (máx. 64 px). O recuo respeita a área segura do celular.
-export function CaveHud({ view, onSwitchTeam }: CaveHudProps) {
+export function CaveHud({ view, onSwitchTeam, onOpenShop = () => {}, onOpenCheats = () => {} }: CaveHudProps) {
   return (
     <header
       data-hud="top"
@@ -36,6 +40,33 @@ export function CaveHud({ view, onSwitchTeam }: CaveHudProps) {
       >
         <ArrowIcon className="h-7 w-7" />
       </span>
+      <button
+        title="Loja (B)"
+        onClick={(event) => {
+          // Sem foco no botão, o Espaço do jogo não o aciona de novo.
+          event.currentTarget.blur();
+          onOpenShop();
+        }}
+        className="shrink-0 rounded-lg border-2 border-amber-400/70 bg-amber-700/80 px-3 py-1 font-semibold text-white shadow-[0_0_10px_rgba(251,191,36,0.4)] hover:brightness-125 active:translate-y-0.5 active:brightness-75"
+      >
+        Loja
+      </button>
+      {process.env.NODE_ENV !== "production" && (
+        <button
+          aria-pressed={(view.cheats?.length ?? 0) > 0}
+          title="Cheats de teste"
+          onClick={(event) => {
+            // Sem foco no botão, o Espaço do jogo não o aciona de novo.
+            event.currentTarget.blur();
+            onOpenCheats();
+          }}
+          className={`shrink-0 rounded-lg border-2 px-3 py-1 text-white hover:brightness-125 active:translate-y-0.5 active:brightness-75 ${
+            view.cheats?.length ? "border-emerald-300 bg-emerald-700/80" : "border-emerald-400/50 bg-emerald-950/70"
+          }`}
+        >
+          Cheats{view.cheats?.length ? ` (${view.cheats.length})` : ""}
+        </button>
+      )}
       <button
         onClick={(event) => {
           // Sem foco no botão, o Espaço do jogo não o aciona de novo.

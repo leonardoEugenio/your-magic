@@ -1,0 +1,17 @@
+{
+  "categoria": "interface",
+  "efeito": "moeda-compra",
+  "variacao": 3,
+  "prompt": "two or three small metal coins dropped on a metal counter, bright ringing metallic coin clink and jingle, shiny metal, close mic, dry, no reverb, no music, no voice, video game shop UI sound effect",
+  "seed": 1003,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "3249d75e-6175-4a3d-8a47-32fcc256a402",
+  "duracao_s": 0.223,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "9d71a45c5b4ba4049a2e6213449d2f3ef5ac3f30d4647cf29743574bbad84fbf",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/3249d75e-6175-4a3d-8a47-32fcc256a402.wav",
+  "copiado_em": "2026-11-30T02:05:20.076Z"
+}

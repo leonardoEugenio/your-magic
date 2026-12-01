@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useLayoutEffect, useRef } from "react";
 import type { Direction } from "@/app/types/cave";
 
 const DIRECTION_BY_KEY: Record<string, Direction> = {
@@ -15,19 +15,32 @@ const DIRECTION_BY_KEY: Record<string, Direction> = {
 };
 
 const ATTACK_KEY = " ";
+// Teclas que abrem atalhos do navegador ou do sistema (e engolem o keyup do resto).
+const SHORTCUT_KEYS = new Set(["alt", "meta", "control", "os"]);
 
 // Com teclas seguradas, a intenção é reenviada neste ritmo; quem decide se o
 // passo ou o golpe acontece é o servidor, pelos intervalos de cada ação.
-const HOLD_REPEAT_MS = 50;
+export const HOLD_REPEAT_MS = 50;
+// Quanto a soltada de uma tecla espera para ter certeza de que não foi a repetição do sistema.
+const RELEASE_DELAY_MS = 12;
 
 export type CaveControls = {
-  onMove: (direction: Direction) => void;
+  // Movimento livre (be15): direção em cada eixo, -1, 0 ou 1.
+  onMove: (dx: number, dy: number) => void;
   onAttack: () => void;
   onSelectSlot: (slot: number) => void;
   onCycleSlot: (delta: 1 | -1) => void;
   // Tecla R: recarrega a arma de distância (be08).
   onReload?: () => void;
+  // Tecla B: abre a loja · tecla F: detona os C4 plantados (be14).
+  onOpenShop?: () => void;
+  onDetonate?: () => void;
+  // Tecla G: solta a bandeira (pique bandeira).
+  onDropFlag?: () => void;
 };
+
+// A tecla física (a mesma no keydown e no keyup, com ou sem Shift); sem `code`, o caractere.
+const keyId = (event: KeyboardEvent) => event.code || event.key.toLowerCase();
 
 function isTypingTarget(target: EventTarget | null): boolean {
   return target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
@@ -38,38 +51,90 @@ function isTypingTarget(target: EventTarget | null): boolean {
 // anterior (cima). O navegador só repete a última tecla apertada, então as
 // teclas de andar e o Espaço são guardados enquanto estão seguradas e
 // reenviados juntos — assim dá para andar e bater ao mesmo tempo.
+//
+// Os controles ficam num ref (be15): a página passa funções novas a cada
+// redesenho, e se o efeito dependesse delas seria refeito a cada view do
+// servidor — esquecendo as teclas seguradas (o boneco andava só 1 bloco).
 export function useMoveKeys(enabled: boolean, controls: CaveControls) {
-  const { onMove, onAttack, onSelectSlot, onCycleSlot, onReload } = controls;
+  const controlsRef = useRef(controls);
+  useLayoutEffect(() => {
+    controlsRef.current = controls;
+  });
 
   useEffect(() => {
     if (!enabled) return;
 
-    // Direções seguradas, da mais antiga para a mais recente (vale a última).
-    let heldDirections: Direction[] = [];
+    // Teclas de andar seguradas, da mais antiga para a mais recente. Cada tecla física
+    // conta à parte (W e a seta para cima juntas: soltar uma não solta a outra).
+    let heldKeys: { id: string; direction: Direction }[] = [];
     let attackHeld = false;
 
+    // Em cada eixo vale a tecla apertada por último: trocar de A para D sem soltar o A
+    // vira para a direita na hora (antes as duas se anulavam e o boneco parava).
+    function axis(negative: Direction, positive: Direction): number {
+      const last = (direction: Direction) => heldKeys.findLastIndex((held) => held.direction === direction);
+      if (last(negative) === last(positive)) return 0;
+      return last(positive) > last(negative) ? 1 : -1;
+    }
+    function moveHeld() {
+      const dx = axis("left", "right");
+      const dy = axis("up", "down");
+      if (dx !== 0 || dy !== 0) controlsRef.current.onMove(dx, dy);
+    }
+    const onAttack = () => controlsRef.current.onAttack();
+    const onSelectSlot = (slot: number) => controlsRef.current.onSelectSlot(slot);
+    const onCycleSlot = (delta: 1 | -1) => controlsRef.current.onCycleSlot(delta);
+
     function sendHeld() {
-      const direction = heldDirections.at(-1);
-      if (direction) onMove(direction);
+      moveHeld();
       if (attackHeld) onAttack();
     }
 
     function handleKeyDown(event: KeyboardEvent) {
+      // Um atalho do navegador ou do sistema pode engolir o keyup do que estava segurado.
+      if (SHORTCUT_KEYS.has(event.key.toLowerCase())) return releaseAll();
       if (isTypingTarget(event.target) || event.ctrlKey || event.metaKey || event.altKey) return;
       const direction = DIRECTION_BY_KEY[event.key.toLowerCase()];
 
       if (direction || event.key === ATTACK_KEY) {
         // preventDefault também evita que o Espaço role a página.
         event.preventDefault();
-        if (event.repeat) return; // a repetição do navegador dá lugar ao ritmo próprio
-        if (direction) heldDirections = [...heldDirections.filter((held) => held !== direction), direction];
+        const id = keyId(event);
+        // Apertou de novo antes de a soltada valer: era só a repetição do sistema.
+        clearTimeout(releasing.get(id));
+        releasing.delete(id);
+        const known = direction ? heldKeys.some((held) => held.id === id) : attackHeld;
+        // A repetição do navegador dá lugar ao ritmo próprio, mas uma tecla que repete e
+        // não está na lista (o estado foi limpo) volta a valer — sem isso ela "morria".
+        if (event.repeat && known) return;
+        if (direction) heldKeys = [...heldKeys.filter((held) => held.id !== id), { id, direction }];
         else attackHeld = true;
-        return direction ? onMove(direction) : onAttack();
+        return direction ? moveHeld() : onAttack();
+      }
+
+      const { onReload, onOpenShop, onDetonate, onDropFlag } = controlsRef.current;
+
+      if (event.key.toLowerCase() === "g" && onDropFlag) {
+        event.preventDefault();
+        if (!event.repeat) onDropFlag();
+        return;
       }
 
       if (event.key.toLowerCase() === "r" && onReload) {
         event.preventDefault();
         if (!event.repeat) onReload();
+        return;
+      }
+
+      if (event.key.toLowerCase() === "b" && onOpenShop) {
+        event.preventDefault();
+        if (!event.repeat) onOpenShop();
+        return;
+      }
+
+      if (event.key.toLowerCase() === "f" && onDetonate) {
+        event.preventDefault();
+        if (!event.repeat) onDetonate();
         return;
       }
 
@@ -79,17 +144,42 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
       }
     }
 
+    // O keyup não passa pela trava de modificadores: soltar a tecla sempre vale. A
+    // soltada espera um instante: o Linux (X11) repete tecla como "soltou + apertou" no
+    // mesmo momento, e sem a espera a tecla segurada parecia solta e parava de andar.
+    const releasing = new Map<string, ReturnType<typeof setTimeout>>();
     function handleKeyUp(event: KeyboardEvent) {
-      const direction = DIRECTION_BY_KEY[event.key.toLowerCase()];
-      if (direction) heldDirections = heldDirections.filter((held) => held !== direction);
-      if (event.key === ATTACK_KEY) attackHeld = false;
+      const id = keyId(event);
+      if (event.key === ATTACK_KEY || event.code === "Space") attackHeld = false;
+      clearTimeout(releasing.get(id));
+      releasing.set(
+        id,
+        setTimeout(() => {
+          releasing.delete(id);
+          heldKeys = heldKeys.filter((held) => held.id !== id);
+        }, RELEASE_DELAY_MS),
+      );
     }
 
-    // Trocar de aba ou de janela solta tudo, senão o boneco seguiria andando.
+    // Trocar de aba ou de janela, abrir um menu ou usar um atalho solta tudo,
+    // senão o boneco seguiria andando sem ninguém apertar nada.
     function releaseAll() {
-      heldDirections = [];
+      heldKeys = [];
       attackHeld = false;
+      releasing.forEach((timer) => clearTimeout(timer));
+      releasing.clear();
     }
+    function handleVisibility() {
+      if (document.hidden) releaseAll();
+    }
+    // O menu do botão direito engole o keyup de tudo o que estava segurado; no
+    // jogo o botão direito é o golpe especial, então o menu nem abre.
+    const blockMenu = (event: Event) => event.preventDefault();
+    // Selecionar texto ou arrastar algo com o mouse (clicar rápido seleciona palavras)
+    // começa um "arrastar e soltar" do navegador, que engole o keyup de todas as teclas.
+    const blockDrag = (event: Event) => {
+      if (!isTypingTarget(event.target)) event.preventDefault();
+    };
 
     // Listener não passivo: só assim o preventDefault impede a página de rolar.
     function handleWheel(event: WheelEvent) {
@@ -100,15 +190,26 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
 
     const repeat = setInterval(sendHeld, HOLD_REPEAT_MS);
     window.addEventListener("keydown", handleKeyDown);
-    window.addEventListener("keyup", handleKeyUp);
+    window.addEventListener("keyup", handleKeyUp, { capture: true });
     window.addEventListener("blur", releaseAll);
+    window.addEventListener("contextmenu", blockMenu);
+    window.addEventListener("dragstart", blockDrag);
+    window.addEventListener("selectstart", blockDrag);
+    window.addEventListener("dragend", releaseAll);
+    document.addEventListener("visibilitychange", handleVisibility);
     window.addEventListener("wheel", handleWheel, { passive: false });
     return () => {
       clearInterval(repeat);
       window.removeEventListener("keydown", handleKeyDown);
-      window.removeEventListener("keyup", handleKeyUp);
+      window.removeEventListener("keyup", handleKeyUp, { capture: true });
       window.removeEventListener("blur", releaseAll);
+      window.removeEventListener("contextmenu", blockMenu);
+      window.removeEventListener("dragstart", blockDrag);
+      window.removeEventListener("selectstart", blockDrag);
+      window.removeEventListener("dragend", releaseAll);
+      releasing.forEach((timer) => clearTimeout(timer));
+      document.removeEventListener("visibilitychange", handleVisibility);
       window.removeEventListener("wheel", handleWheel);
     };
-  }, [enabled, onMove, onAttack, onSelectSlot, onCycleSlot, onReload]);
+  }, [enabled]);
 }

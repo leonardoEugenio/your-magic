@@ -30,18 +30,19 @@ continuam valendo, agora pela vida da parede.
 Como jogador, quero que o boneco ande num passo regular enquanto seguro a
 tecla, para que o movimento pareça fluido e não aos trancos.
 
-#### AC-112 — Segurar uma direção dá um passo a cada 100 ms, mesmo com atraso de rede
+#### AC-112 — Segurar uma direção anda no ritmo certo, mesmo com atraso de rede
+
+<!-- Movimento livre (d5c249f): passos de 1/4 de célula a cada 50 ms (5 células por segundo), até 4 guardados. -->
 
 - **Dado** um jogador num corredor livre
-- **Quando** ele segura uma direção por 1 segundo e as intenções chegam ao servidor a cada 50 ms com atraso variável de até 20 ms
-- **Então** ele dá 10 passos
-- **E** nenhum intervalo entre dois passos passa de 120 ms
+- **Quando** ele segura uma direção por 1 segundo e os passos chegam ao servidor a cada 50 ms com atraso variável de até 20 ms
+- **Então** nenhum passo é perdido e ele anda 5 células
 
-#### AC-113 — Andar não fica mais rápido que 10 passos por segundo
+#### AC-113 — Andar não fica mais rápido que 5 células por segundo
 
 - **Dado** um jogador num corredor livre
-- **Quando** intenções de andar chegam a cada 10 ms por 2 segundos
-- **Então** ele dá no máximo 21 passos (10 por segundo, mais o primeiro)
+- **Quando** pedidos de passo chegam a cada 10 ms por 2 segundos
+- **Então** ele anda no máximo 11 células (5 por segundo, mais o primeiro lote de 4 passos guardados)
 
 ### US-036 — Cavar pela vida da parede, não pelo intervalo do soco
 
@@ -57,6 +58,8 @@ caras ou mais lentas.
 - **E** o valor do soco em `cooldown` é 100 ms, então uma arma criada com intervalo de 100 ms não paga nada a mais por isso
 
 #### AC-115 — Uma parede aguenta dois socos
+
+<!-- be21-golpe-no-bloco: o segundo soco só sai 300 ms depois do primeiro (AC-241). -->
 
 - **Dado** um jogador com o soco diante de uma parede inteira
 - **Quando** ele bate uma vez
@@ -74,7 +77,7 @@ caras ou mais lentas.
 
 - **Dado** um jogador com o soco diante de um corredor de paredes
 - **Quando** ele segura Espaço e anda contra as paredes por 2 segundos
-- **Então** ele quebra no máximo 10 blocos (um a cada 200 ms)
+- **Então** ele quebra no máximo 3 blocos (um a cada 600 ms, com os 300 ms entre golpes em bloco da be21)
 
 #### AC-118 — Quem enxerga a parede rachada recebe a rachadura
 

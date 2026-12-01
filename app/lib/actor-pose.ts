@@ -1,0 +1,126 @@
+import { BOW_DRAW } from "@/app/game/draw";
+import type { WeaponArt } from "@/app/lib/weapon-art";
+import type { Direction } from "@/app/types/cave";
+
+// Pose do boneco (só aparência): qual quadro do aventureiro mostrar e como a
+// arma na mão se move no golpe. Tudo função pura do tempo.
+
+// Quanto cada pose dura depois do último passo, golpe, dash ou arma pronta.
+export const WALK_MS = 250;
+export const PUNCH_MS = 200;
+// O golpe de espada e picareta é mais longo: levanta, desce com força e volta.
+export const SWING_MS = 300;
+// O machado é pesado: o golpe dele demora mais para subir e descer.
+export const AXE_SWING_MS = 420;
+export const DASH_MS = 220;
+export const FORGE_MS = 600;
+export const MUZZLE_MS = 90;
+
+const DIRECTION_NAME: Record<Direction, string> = { down: "baixo", up: "cima", right: "direita", left: "esquerda" };
+
+// Parado: 2 quadros (respira) a 2 por segundo. Andando: 4 quadros a 8 por segundo.
+export function bodyFrame(look: Direction, now: number, stepAt: number): string {
+  const walking = now - stepAt < WALK_MS;
+  const frames = walking ? 4 : 2;
+  const period = walking ? 125 : 500;
+  return `${DIRECTION_NAME[look]}-${walking ? "andar" : "parado"}-${Math.floor(now / period) % frames}`;
+}
+
+// Mão da arma em relação aos pés do boneco, em pixels da arte (quadro 16 × 24).
+export const HAND: Record<Direction, { x: number; y: number }> = {
+  down: { x: 5, y: -9 },
+  up: { x: 5, y: -9 },
+  right: { x: 1, y: -9 },
+  left: { x: -1, y: -9 },
+};
+
+export type WeaponPose = { rotation: number; dx: number; dy: number; scale: number; flipY: boolean };
+
+const radians = (degrees: number) => (degrees * Math.PI) / 180;
+const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
+
+// Golpe em arco em três tempos: levanta a arma para trás (preparo), desce rápido
+// e com força até o fim do arco (impacto) e volta ao repouso. `angle` é o desvio
+// da mira em graus; `push` avança a arma na direção da mira, em pixels.
+const WINDUP_END = 0.28;
+const IMPACT_END = 0.55;
+const easeOut = (t: number) => 1 - (1 - t) ** 2;
+
+export function swingPhase(u: number): { angle: number; push: number } {
+  if (u < WINDUP_END) {
+    const t = u / WINDUP_END;
+    return { angle: lerp(0, -105, easeOut(t)), push: -2 * t };
+  }
+  if (u < IMPACT_END) {
+    const t = (u - WINDUP_END) / (IMPACT_END - WINDUP_END);
+    return { angle: lerp(-105, 60, t * t), push: lerp(-2, 5, t) };
+  }
+  const t = (u - IMPACT_END) / (1 - IMPACT_END);
+  return { angle: lerp(60, 0, easeOut(t)), push: lerp(5, 0, t) };
+}
+
+// Quanto o boneco avança com o golpe (pixels), forte no impacto.
+export function swingLunge(u: number): number {
+  return 3.5 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - WINDUP_END) / (1 - WINDUP_END))));
+}
+
+// Quanto do rastro do golpe aparece (0 a 1): nasce no impacto e some até o fim.
+export function slashAlpha(u: number): number {
+  if (u < WINDUP_END + 0.05) return 0;
+  return u < IMPACT_END ? 1 : Math.max(0, 1 - (u - IMPACT_END) / (1 - IMPACT_END));
+}
+
+// Arma apontando para a mira. `u` (0 a 1) é o andamento do golpe; sem golpe, `null`.
+// Espada e picareta varrem um arco; pistola e arco recuam; a bomba pula.
+export function weaponPose(art: WeaponArt, aimDegrees: number, u: number | null): WeaponPose {
+  const aim = radians(aimDegrees);
+  let rotation = art.motion === "toss" ? 0 : aim - radians(art.baseAngle);
+  let push = 0;
+  let scale = 1;
+  if (u !== null) {
+    if (art.motion === "swing") {
+      const swing = swingPhase(u);
+      rotation += radians(swing.angle);
+      push = swing.push;
+      scale = 1 + 0.3 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - WINDUP_END) / 0.4)));
+    } else if (art.motion === "recoil") {
+      push = -3 * (1 - u);
+    } else {
+      scale = 1 + 0.35 * Math.sin(Math.PI * u);
+    }
+  }
+  // Pistola e arco viram de cabeça para baixo ao mirar para a esquerda: espelha na vertical.
+  const flipY = art.motion === "recoil" && Math.cos(aim) < 0;
+  return { rotation, dx: Math.cos(aim) * push, dy: Math.sin(aim) * push, scale: scale * (art.handScale ?? 1), flipY };
+}
+
+// O soco: o punho vai até 11 pixels à frente da mão e volta.
+export function fistReach(u: number): number {
+  return 4 + 7 * Math.sin(Math.PI * u);
+}
+
+// Giro do machado: uma volta a cada SPIN_TURN_MS. O corpo vira junto (cada
+// quadro olha para um lado) e a arma vai na ponta do braço, apontando para fora.
+export const SPIN_TURN_MS = 340;
+
+export function spinPose(now: number): { angle: number; look: Direction } {
+  const angle = ((now / SPIN_TURN_MS) * 360) % 360;
+  const looks: Direction[] = ["right", "down", "left", "up"];
+  return { angle, look: looks[Math.round(angle / 90) % 4] };
+}
+
+// Arco puxado há `heldMs`: o quadro do arco (corda solta, meio puxada ou no máximo,
+// nos mesmos tempos dos níveis do tiro), o quanto o braço estica (cresce aos
+// poucos, sem pular) e, no máximo, o tremor da mão fazendo força.
+export function drawPose(heldMs: number): { frame: string; pull: number; shake: { x: number; y: number } } {
+  const level = BOW_DRAW.filter((step) => heldMs >= step.ms).length - 1;
+  const full = BOW_DRAW[BOW_DRAW.length - 1].ms;
+  const pull = 3 * Math.min(1, heldMs / full);
+  const frames = ["arco", "arco-puxado-1", "arco-puxado-2"];
+  const strain = level === BOW_DRAW.length - 1 ? 0.8 : 0;
+  return {
+    frame: frames[Math.max(0, level)],
+    pull,
+    shake: { x: Math.sin(heldMs * 0.11) * strain, y: Math.cos(heldMs * 0.157) * strain * 0.7 },
+  };
+}

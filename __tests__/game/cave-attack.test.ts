@@ -1,5 +1,5 @@
-import { attack, move, selectSlot } from "@/app/game/cave";
-import { getCell, setCell, setCrackedWall, setup } from "@/test-utils/cave-fixture";
+import { attack, selectSlot } from "@/app/game/cave";
+import { getCell, place, setCell, setCrackedWall, setup, walkCell } from "@/test-utils/cave-fixture";
 
 describe("regras da caverna: bater com Espaço", () => {
   it("@spec:AC-013 Espaço soca a parede para onde o boneco está virado, dá 1 ponto e mantém o jogador no lugar", () => {
@@ -11,7 +11,7 @@ describe("regras da caverna: bater com Espaço", () => {
     p1.facing = "up";
     expect(p1.points).toBe(0);
     expect(attack(cave, "p1", 2000)).toBe("cracked"); // parede com vida 2 (be11)
-    expect(attack(cave, "p1", 2100)).toBe("broke");
+    expect(attack(cave, "p1", 2300)).toBe("broke"); // be21: 300 ms entre socos em bloco
     expect(getCell(cave.map, 2, 1)).toBe(".");
     expect(getCell(cave.map, 3, 2)).toBe("#"); // a parede ao lado, fora da direção, fica inteira
     expect(p1.position).toEqual({ x: 2, y: 2 });
@@ -20,27 +20,27 @@ describe("regras da caverna: bater com Espaço", () => {
 
   it("@spec:AC-014 Espaço contra a rocha da borda não quebra", () => {
     const { cave, p1 } = setup();
-    p1.position = { x: 1, y: 1 };
+    place(p1, 1, 1);
     setCell(cave.map, 1, 1, ".");
-    move(cave, "p1", "up", 1000);
-    expect(attack(cave, "p1", 2000)).toBe("swung");
-    move(cave, "p1", "left", 3000);
-    expect(attack(cave, "p1", 4000)).toBe("swung");
+    expect(attack(cave, "p1", 2000, -90)).toBe("swung"); // para cima
+    expect(attack(cave, "p1", 4000, 180)).toBe("swung"); // para a esquerda
     expect(getCell(cave.map, 1, 0)).toBe("X");
     expect(getCell(cave.map, 0, 1)).toBe("X");
     expect(p1.position).toEqual({ x: 1, y: 1 });
     expect(p1.points).toBe(0);
   });
 
-  it("@spec:AC-014 Espaço contra a bandeira não quebra e andar não a atravessa", () => {
+  // Fase B (7281775): a bandeira não tem colisão; o golpe continua sem quebrá-la.
+  it("@spec:AC-014 Espaço contra a bandeira não quebra (e dá para andar por cima dela)", () => {
     const { cave, p1 } = setup();
     const flag = cave.map.flags.vermelho;
-    p1.position = { x: flag.x - 1, y: flag.y };
-    expect(move(cave, "p1", "right", 1000)).toBe("blocked");
-    expect(attack(cave, "p1", 2000)).toBe("swung");
+    place(p1, flag.x - 1, flag.y);
+    expect(attack(cave, "p1", 1000, 0)).toBe("swung");
     expect(getCell(cave.map, flag.x, flag.y)).toBe("r");
-    expect(p1.position).toEqual({ x: flag.x - 1, y: flag.y });
     expect(p1.points).toBe(0);
+    walkCell(cave, "p1", "right", 2000);
+    expect(p1.position).toEqual(flag);
+    expect(getCell(cave.map, flag.x, flag.y)).toBe("r");
   });
 
   it("@spec:AC-016 o soco tem alcance 1: parede a duas células não quebra", () => {
@@ -65,17 +65,19 @@ describe("regras da caverna: bater com Espaço", () => {
     expect(attack(cave, "p1", 1050)).toBe("too-soon");
     expect(getCell(cave.map, 1, 3)).toBe("#");
     expect(p1.points).toBe(1);
-    expect(attack(cave, "p1", 1100)).toBe("broke");
+    // be21: depois de acertar um bloco o soco espera 300 ms (100 ms não basta).
+    expect(attack(cave, "p1", 1100)).toBe("too-soon");
+    expect(attack(cave, "p1", 1300)).toBe("broke");
     expect(getCell(cave.map, 1, 3)).toBe(".");
     expect(p1.points).toBe(2);
   });
 
   it("@spec:AC-029 espaço vazio selecionado não bate: a parede fica inteira e sem ponto", () => {
     const { cave, p1 } = setup();
-    p1.position = { x: 2, y: 2 };
+    place(p1, 2, 2);
     setCell(cave.map, 2, 1, "#");
     selectSlot(cave, "p1", 3);
-    move(cave, "p1", "up", 1000); // com espaço vazio, encostar só vira
+    walkCell(cave, "p1", "up", 1000); // com espaço vazio, encostar só vira
     expect(attack(cave, "p1", 2000)).toBe("no-weapon");
     expect(getCell(cave.map, 2, 1)).toBe("#");
     expect(p1.points).toBe(0);

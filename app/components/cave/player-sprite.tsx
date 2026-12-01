@@ -1,22 +1,17 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { SpriteFace } from "@/app/components/cave/sprite-face";
-import { WeaponGlyph } from "@/app/components/cave/weapon-glyph";
-import type { Direction, SpriteState } from "@/app/types/cave";
-import type { WeaponType } from "@/app/types/weapon";
+import { useEffect, useRef, useState } from "react";
+import { DashEffect, RAIO_MS } from "@/app/components/cave/dash-effect";
+import { HealthBar } from "@/app/components/cave/health-bar";
+import { lookDirection } from "@/app/lib/look-direction";
+import type { Position, SpriteState } from "@/app/types/cave";
 
-type Pose = "parado" | "andando" | "batendo";
+// O corpo e a arma do boneco são desenhados no PixiJS junto do mapa
+// (app/lib/actor-scene.ts). Aqui ficam o que é texto e interface: nome, barra
+// de vida e o efeito do dash, na mesma caixa de uma célula que anda com ele.
 
-// Quanto tempo cada pose dura depois do último passo/soco (ASM-022).
-const WALK_MS = 250;
-const PUNCH_MS = 200;
-// Brilho roxo quando uma arma fica pronta (ASM-034).
-const FORGE_MS = 600;
-
-// Fica `true` por `durationMs` sempre que `trigger` muda, e continua ligado
-// enquanto ele seguir mudando (segurar a tecla). Na primeira renderização fica
-// desligado: o boneco que acabou de aparecer não está andando nem batendo.
+// Fica `true` por `durationMs` sempre que `trigger` muda. Na primeira
+// renderização fica desligado: o boneco que acabou de aparecer não está no dash.
 function useFlash(trigger: number, durationMs: number): boolean {
   const [active, setActive] = useState(false);
   const previous = useRef(trigger);
@@ -32,80 +27,49 @@ function useFlash(trigger: number, durationMs: number): boolean {
   return active;
 }
 
-// Até onde o braço vai no soco: uma célula inteira (20 unidades) à frente.
-const REACH: Record<Direction, [number, number]> = {
-  up: [0, -20],
-  down: [0, 20],
-  left: [-20, 0],
-  right: [20, 0],
-};
+const FACING_ANGLE = { right: 0, down: 90, left: 180, up: -90 };
 
-const INK = "#111827";
-const SKIN = "#fcd34d";
+// `lookAngle`: mira de quem desenha o próprio boneco (mais rápida que a do servidor).
+// `at`: posição do boneco no mapa: o raio do dash vai dela até onde o dash começou.
+// `lift`: quanto o boneco sobe na tela, em células (no alto da torre de vigia).
+type SpriteProps = { sprite: SpriteState; self?: boolean; lookAngle?: number; at?: Position; lift?: number };
 
-type WeaponArmProps = { handX: number; facing: Direction; weapon: string | null; weaponType: WeaponType | null };
-
-// Braço que segura a arma: no soco ele vai até a célula da frente e volta (CSS).
-function WeaponArm({ handX, facing, weapon, weaponType }: WeaponArmProps) {
-  const [reachX, reachY] = REACH[facing];
-  const reach = { "--reach-x": reachX, "--reach-y": reachY } as CSSProperties;
-  return (
-    <g data-part="arm-weapon" className="sprite-arm" style={reach}>
-      <rect x={handX - 1.5} y={9} width={3} height={4} fill="#f59e0b" />
-      <WeaponGlyph handX={handX} weapon={weapon} weaponType={weaponType} />
-    </g>
-  );
+// Comprimento do raio em células: do começo do dash até o boneco (sem os dados, 1).
+function dashLength(sprite: SpriteState, at?: Position): number {
+  if (!at || !sprite.dashFrom) return 1;
+  return Math.hypot(at.x - sprite.dashFrom.x, at.y - sprite.dashFrom.y);
 }
 
-type SpriteProps = { sprite: SpriteState; self?: boolean };
-
-export function PlayerSprite({ sprite, self = false }: SpriteProps) {
-  const walking = useFlash(sprite.steps, WALK_MS);
-  const punching = useFlash(sprite.punches, PUNCH_MS);
-  const forging = useFlash(sprite.forges, FORGE_MS);
-  let pose: Pose = "parado";
-  if (punching) pose = "batendo";
-  else if (walking) pose = "andando";
-
-  // As pernas trocam de lugar a cada passo e, andando, alternam em ciclo (CSS).
-  const legsSwapped = sprite.steps % 2 === 1;
-  // A mão da arma é a do lado para onde olha; para cima ou baixo, a da direita.
-  const handX = sprite.facing === "left" ? 2.5 : 17.5;
-  const bandColor = sprite.team === "vermelho" ? "#dc2626" : "#2563eb";
+export function PlayerSprite({ sprite, self = false, lookAngle, at, lift = 0 }: SpriteProps) {
+  const dashing = useFlash(sprite.dashes, RAIO_MS);
 
   return (
     <span
-      className={`sprite relative flex h-full w-full items-center justify-center ${walking ? "sprite-walking" : ""} ${punching ? "sprite-punching" : ""} ${forging ? "sprite-forging" : ""}`}
+      className="sprite relative block h-full w-full"
       data-player={self ? "self" : "other"}
       data-facing={sprite.facing}
-      data-pose={pose}
+      data-look={lookDirection(sprite, lookAngle)}
       data-weapon={sprite.weapon ?? ""}
       data-weapon-type={sprite.weaponType ?? ""}
-      data-forging={forging ? "true" : undefined}
       data-team={sprite.team}
       data-punches={sprite.punches}
+      data-armor={sprite.armor ?? ""}
+      style={lift ? { top: `calc(var(--cell) * ${-lift})` } : undefined}
     >
-      <span className="pointer-events-none absolute bottom-full z-10 whitespace-nowrap rounded bg-black/60 px-1 text-[10px] leading-tight text-white">
-        {sprite.username}
+      {/* key = nº de dashes: cada dash recomeça a animação */}
+      {dashing && <DashEffect key={sprite.dashes} angle={sprite.dashAngle ?? FACING_ANGLE[sprite.facing]} length={dashLength(sprite, at)} />}
+      {/* A cabeça do desenho passa meia célula do topo da caixa: o nome fica acima dela. */}
+      <span
+        className="pointer-events-none absolute bottom-full z-10 flex w-full flex-col items-center gap-px"
+        style={{ marginBottom: "calc(var(--cell) * 0.72)" }}
+      >
+        <span className="whitespace-nowrap rounded bg-black/60 px-1 text-[10px] leading-tight text-white">{sprite.username}</span>
+        {!sprite.dead && (
+          <span className="block w-4/5">
+            <HealthBar health={sprite.health} max={sprite.maxHealth} variant="sprite" />
+          </span>
+        )}
       </span>
-      <svg viewBox="0 0 20 20" className="h-full w-full overflow-visible" role="img" aria-label={self ? "Você" : sprite.username}>
-        <rect data-part="leg" className="sprite-leg-a" x={5} y={legsSwapped ? 17 : 15} width={4} height={3} fill={INK} />
-        <rect data-part="leg" className="sprite-leg-b" x={11} y={legsSwapped ? 15 : 17} width={4} height={3} fill={INK} />
-        <g data-part="torso" className="sprite-torso">
-          <rect data-part="body" x={4} y={4} width={12} height={12} fill="#fde68a" stroke={INK} strokeWidth={1} />
-          <rect data-part="band" x={4} y={4} width={12} height={sprite.facing === "up" ? 4 : 3} fill={bandColor} />
-          <SpriteFace facing={sprite.facing} />
-          <rect data-part="arm" x={sprite.facing === "left" ? 16 : 1} y={9} width={3} height={4} fill={SKIN} />
-{/* key = nº de golpes: cada golpe recomeça a animação, mesmo segurando Espaço */}
-          <WeaponArm
-            key={sprite.punches}
-            handX={handX}
-            facing={sprite.facing}
-            weapon={sprite.weapon}
-            weaponType={sprite.weaponType}
-          />
-        </g>
-      </svg>
     </span>
   );
 }

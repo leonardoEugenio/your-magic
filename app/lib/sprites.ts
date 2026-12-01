@@ -1,0 +1,115 @@
+import construcoesAzul from "@/public/sprites/construcoes/base-azul.json";
+import construcoesVermelho from "@/public/sprites/construcoes/base-vermelho.json";
+import mineradora from "@/public/sprites/construcoes/mineradora.json";
+import casaAzul from "@/public/sprites/construcoes/casa-azul.json";
+import casaVermelho from "@/public/sprites/construcoes/casa-vermelho.json";
+import itens from "@/public/sprites/itens/itens.json";
+import torreAzul from "@/public/sprites/construcoes/torre-azul.json";
+import torreVermelho from "@/public/sprites/construcoes/torre-vermelho.json";
+import aventureiroAzul from "@/public/sprites/personagens/aventureiro-azul.json";
+import aventureiroVermelho from "@/public/sprites/personagens/aventureiro-vermelho.json";
+import posesAzul from "@/public/sprites/personagens/poses-azul.json";
+import armaduraLeveAzul from "@/public/sprites/personagens/armadura-leve-azul.json";
+import armaduraLeveVermelho from "@/public/sprites/personagens/armadura-leve-vermelho.json";
+import armaduraMediaAzul from "@/public/sprites/personagens/armadura-media-azul.json";
+import armaduraMediaVermelho from "@/public/sprites/personagens/armadura-media-vermelho.json";
+import armaduraPesadaAzul from "@/public/sprites/personagens/armadura-pesada-azul.json";
+import armaduraPesadaVermelho from "@/public/sprites/personagens/armadura-pesada-vermelho.json";
+import posesVermelho from "@/public/sprites/personagens/poses-vermelho.json";
+import tiles from "@/public/sprites/tiles/caverna.json";
+import sucata from "@/public/sprites/tiles/sucata.json";
+import type { ArmorLook } from "@/app/types/weapon";
+
+// Arte pronta em PNG (spritesheets gerados pela skill pixel-art, em
+// public/sprites). Os JSONs entram no pacote (os quadros são conhecidos na
+// hora); só as imagens carregam depois. Enquanto não carregam, o jogo usa o
+// desenho de reserva em código (tile-art.ts e structure-art.ts).
+
+export type Team = "vermelho" | "azul";
+export type Frame = { x: number; y: number; w: number; h: number; ax: number; ay: number };
+type RawSheet = { frames: Record<string, { frame: { x: number; y: number; w: number; h: number }; anchor?: { x: number; y: number } }>; animations: Record<string, string[]>; meta: { size: { w: number; h: number } } };
+
+export type Sheet = { url: string; width: number; height: number; frames: Record<string, Frame>; animations: Record<string, string[]>; image: HTMLImageElement | null };
+
+function sheet(url: string, raw: RawSheet): Sheet {
+  const frames: Record<string, Frame> = {};
+  for (const [name, { frame, anchor }] of Object.entries(raw.frames)) frames[name] = { ...frame, ax: anchor?.x ?? 0, ay: anchor?.y ?? 0 };
+  return { url, width: raw.meta.size.w, height: raw.meta.size.h, frames, animations: raw.animations, image: null };
+}
+
+export const SHEETS = {
+  tiles: sheet("/sprites/tiles/caverna.png", tiles as RawSheet),
+  sucata: sheet("/sprites/tiles/sucata.png", sucata as RawSheet),
+  mineradora: sheet("/sprites/construcoes/mineradora.png", mineradora as RawSheet),
+  itens: sheet("/sprites/itens/itens.png", itens as RawSheet),
+  casaVermelho: sheet("/sprites/construcoes/casa-vermelho.png", casaVermelho as RawSheet),
+  casaAzul: sheet("/sprites/construcoes/casa-azul.png", casaAzul as RawSheet),
+  torreVermelho: sheet("/sprites/construcoes/torre-vermelho.png", torreVermelho as RawSheet),
+  torreAzul: sheet("/sprites/construcoes/torre-azul.png", torreAzul as RawSheet),
+  vermelho: sheet("/sprites/construcoes/base-vermelho.png", construcoesVermelho as RawSheet),
+  azul: sheet("/sprites/construcoes/base-azul.png", construcoesAzul as RawSheet),
+  aventureiroVermelho: sheet("/sprites/personagens/aventureiro-vermelho.png", aventureiroVermelho as RawSheet),
+  aventureiroAzul: sheet("/sprites/personagens/aventureiro-azul.png", aventureiroAzul as RawSheet),
+  posesVermelho: sheet("/sprites/personagens/poses-vermelho.png", posesVermelho as RawSheet),
+  posesAzul: sheet("/sprites/personagens/poses-azul.png", posesAzul as RawSheet),
+  // be37: o aventureiro vestindo a armadura de pedra de cada peso, por time.
+  armaduraLeveVermelho: sheet("/sprites/personagens/armadura-leve-vermelho.png", armaduraLeveVermelho as RawSheet),
+  armaduraLeveAzul: sheet("/sprites/personagens/armadura-leve-azul.png", armaduraLeveAzul as RawSheet),
+  armaduraMediaVermelho: sheet("/sprites/personagens/armadura-media-vermelho.png", armaduraMediaVermelho as RawSheet),
+  armaduraMediaAzul: sheet("/sprites/personagens/armadura-media-azul.png", armaduraMediaAzul as RawSheet),
+  armaduraPesadaVermelho: sheet("/sprites/personagens/armadura-pesada-vermelho.png", armaduraPesadaVermelho as RawSheet),
+  armaduraPesadaAzul: sheet("/sprites/personagens/armadura-pesada-azul.png", armaduraPesadaAzul as RawSheet),
+};
+
+export type SheetName = keyof typeof SHEETS;
+
+// Construções e bandeira de cada time; o aventureiro de cada time.
+export const buildingSheet = (team: Team): Sheet => SHEETS[team];
+// Telhado da casa de cada time (um quadro grande, uma versão para cada lado da porta).
+// Torre de Vigia de cada time (a torre alta e os pés da escada).
+export const towerSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.torreVermelho : SHEETS.torreAzul);
+export const houseSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.casaVermelho : SHEETS.casaAzul);
+// Poses de vitória e derrota (telas do fim da partida).
+export const posesSheet = (team: Team): Sheet => (team === "vermelho" ? SHEETS.posesVermelho : SHEETS.posesAzul);
+// O corpo do boneco: o aventureiro, ou ele vestindo a armadura de pedra (be37).
+const ARMOR_SHEETS: Record<ArmorLook, Record<Team, Sheet>> = {
+  leve: { vermelho: SHEETS.armaduraLeveVermelho, azul: SHEETS.armaduraLeveAzul },
+  media: { vermelho: SHEETS.armaduraMediaVermelho, azul: SHEETS.armaduraMediaAzul },
+  pesada: { vermelho: SHEETS.armaduraPesadaVermelho, azul: SHEETS.armaduraPesadaAzul },
+};
+export const heroSheet = (team: Team, armor?: ArmorLook): Sheet => {
+  if (armor) return ARMOR_SHEETS[armor][team];
+  return team === "vermelho" ? SHEETS.aventureiroVermelho : SHEETS.aventureiroAzul;
+};
+
+let loading: Promise<boolean> | null = null;
+
+// Carrega todas as imagens (uma vez só). Devolve true se todas carregaram.
+export function loadSprites(): Promise<boolean> {
+  loading ??= Promise.all(
+    Object.values(SHEETS).map(
+      (entry) =>
+        new Promise<boolean>((resolve) => {
+          const image = new Image();
+          image.onload = () => {
+            entry.image = image;
+            resolve(true);
+          };
+          image.onerror = () => resolve(false);
+          image.src = entry.url;
+        }),
+    ),
+  ).then((results) => results.every(Boolean));
+  return loading;
+}
+
+// As imagens já carregaram? Sem elas, quem desenha usa o desenho de reserva.
+export const spritesReady = () => Object.values(SHEETS).every((entry) => entry.image !== null);
+
+// Desenha um quadro num canvas 2D (1 pixel da arte = 1 pixel do canvas).
+export function drawFrame(ctx: CanvasRenderingContext2D, source: Sheet, name: string, left: number, top: number): boolean {
+  const frame = source.frames[name];
+  if (!frame || !source.image) return false;
+  ctx.drawImage(source.image, frame.x, frame.y, frame.w, frame.h, left, top, frame.w, frame.h);
+  return true;
+}

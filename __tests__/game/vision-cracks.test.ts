@@ -14,7 +14,7 @@ describe("parede rachada na view", () => {
     expect(buildView(cave, "p1").cracks).toEqual([]); // parede inteira não aparece
 
     expect(attack(cave, "p1", 1000)).toBe("cracked");
-    expect(buildView(cave, "p1").cracks).toEqual([{ x: CENTER.x, y: CENTER.y - 1 }]);
+    expect(buildView(cave, "p1").cracks).toEqual([{ x: CENTER.x, y: CENTER.y - 1, stage: 2 }]); // parede roxa: 1 de 2 de vida = estágio 2 (be27)
 
     // Atrás de paredes, fora da vista, a rachadura não chega.
     p1.position = { x: 15, y: 6 };

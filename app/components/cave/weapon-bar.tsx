@@ -1,12 +1,16 @@
 "use client";
 
 import { useState } from "react";
-import { WeaponGlyph } from "@/app/components/cave/weapon-glyph";
+import { WeaponIcon } from "@/app/components/cave/item-icon";
+import { HudShortcut } from "@/app/components/cave/hud-shortcut";
 import type { PlayerView } from "@/app/types/cave";
 import type { SlotView, WeaponType } from "@/app/types/weapon";
 
 type WeaponBarProps = {
   view: PlayerView;
+  // Abre o inventário (a mochila ao lado da barra) e a loja (a vendinha ao lado dela).
+  onOpenBackpack?: () => void;
+  onOpenShop?: () => void;
 };
 
 export const WEAPON_TYPE_LABEL: Record<WeaponType, string> = {
@@ -62,11 +66,19 @@ function EmptySlotIcon() {
   );
 }
 
-// Ícone da arma no espaço: o mesmo desenho que o boneco segura.
-function SlotIcon({ slot, weapon }: { slot: SlotView | null; weapon: string }) {
+// Ícone da arma no espaço: o mesmo desenho que o boneco segura. O soco não tem
+// desenho de arma: mostra o punho.
+export function SlotIcon({ slot, weapon }: { slot: SlotView | null; weapon: string }) {
+  if (weapon === "soco") return <FistIcon />;
+  return <WeaponIcon name={weapon} type={slot?.weaponType ?? "corpo_a_corpo"} className="h-7 w-7" />;
+}
+
+function FistIcon() {
   return (
-    <svg data-icon="weapon" viewBox="0 0 20 20" shapeRendering="crispEdges" aria-hidden="true" className="h-6 w-6">
-      <WeaponGlyph handX={10} weapon={weapon} weaponType={slot?.weaponType ?? "corpo_a_corpo"} />
+    <svg data-icon="fist" viewBox="0 0 8 8" shapeRendering="crispEdges" aria-hidden="true" className="h-6 w-6">
+      <rect x={1} y={2} width={6} height={5} fill="#2a1820" />
+      <rect x={2} y={3} width={4} height={3} fill="#f2ac7c" />
+      <rect x={2} y={3} width={4} height={1} fill="#ffdcb4" />
     </svg>
   );
 }
@@ -105,7 +117,7 @@ function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps
       onMouseLeave={hide}
       onFocus={show}
       onBlur={hide}
-      className={`relative flex h-14 w-[min(3.5rem,calc((100vw-4.5rem)/9))] shrink-0 flex-col items-center justify-between border-4 p-0.5 text-[10px] sm:h-16 sm:w-14 sm:p-1 sm:text-xs ${tone}`}
+      className={`relative flex h-14 w-[min(3.5rem,calc((100vw-11rem)/9))] shrink-0 flex-col items-center justify-between border-4 p-0.5 text-[10px] sm:h-16 sm:w-14 sm:p-1 sm:text-xs ${tone}`}
     >
       <span className="self-start font-bold">{index + 1}</span>
       {weapon ? <SlotIcon slot={slot} weapon={weapon} /> : <EmptySlotIcon />}
@@ -119,22 +131,29 @@ function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps
   );
 }
 
-export function WeaponBar({ view }: WeaponBarProps) {
+export function WeaponBar({ view, onOpenBackpack = () => {}, onOpenShop = () => {} }: WeaponBarProps) {
   const [openSlot, setOpenSlot] = useState<number | null>(null);
+  const backpackFull = (view.backpack ?? []).every((slot) => slot !== null);
 
   return (
-    <ol aria-label="Barra de armas" className="flex max-w-full gap-1">
-      {view.slots.map((weapon, index) => (
-        <SlotCell
-          key={index}
-          index={index}
-          weapon={weapon}
-          slot={view.slotDetails[index]}
-          selected={index === view.selectedSlot}
-          open={openSlot === index}
-          onOpen={(open) => setOpenSlot(open ? index : null)}
-        />
-      ))}
-    </ol>
+    <div className="flex max-w-full items-center gap-1">
+      <ol aria-label="Barra de armas" className="flex max-w-full gap-1">
+        {view.slots.map((weapon, index) => (
+          <SlotCell
+            key={index}
+            index={index}
+            weapon={weapon}
+            slot={view.slotDetails[index]}
+            selected={index === view.selectedSlot}
+            open={openSlot === index}
+            onOpen={(open) => setOpenSlot(open ? index : null)}
+          />
+        ))}
+      </ol>
+      <span className="flex shrink-0 items-center gap-2 pl-2 sm:gap-3 sm:pl-3">
+        <HudShortcut frame="mochila" label="Mochila" hotkey="TAB" onOpen={onOpenBackpack} data={{ "data-backpack-button": "" }} warn={backpackFull} />
+        <HudShortcut frame="loja" label="Loja" hotkey="B" onOpen={onOpenShop} />
+      </span>
+    </div>
   );
 }

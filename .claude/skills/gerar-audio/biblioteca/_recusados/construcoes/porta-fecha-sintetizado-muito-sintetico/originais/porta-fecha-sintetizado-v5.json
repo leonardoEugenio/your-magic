@@ -1,0 +1,15 @@
+{
+  "categoria": "construcoes",
+  "efeito": "porta-fecha-sintetizado",
+  "variacao": 5,
+  "prompt": "síntese ffmpeg em camadas: trinco ecoando duplo",
+  "seed": null,
+  "modelo": "ffmpeg (síntese própria)",
+  "licenca": "próprio (gerado no projeto)",
+  "uso_comercial": "yes",
+  "duracao_s": 0.63,
+  "sample_rate": 44100,
+  "canais": 1,
+  "sha256": "312301c113fa40761568d88cc718b5f041896ae8b8499591302862c0477d1b2e",
+  "copiado_em": "2026-11-30T02:25:03.460343+00:00"
+}

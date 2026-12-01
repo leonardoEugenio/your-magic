@@ -1,0 +1,47 @@
+{
+  "feature": "be31-c4-fantasma-limite-chao",
+  "timestamp": "2026-11-30T03:18:32.585Z",
+  "gitRev": "c41fb46",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 617,
+  "results": {
+    "AC-316": {
+      "status": "pass",
+      "testName": "be31 — C4 fantasma @spec:AC-316 dois C4 na mesma célula viram uma posição só na tela @spec:AC-316 dois C4 na mesma célula viram uma posição só na tela",
+      "method": "jest-json"
+    },
+    "AC-317": {
+      "status": "pass",
+      "testName": "be31 — C4 fantasma na tela @spec:AC-317 depois de andar e explodir a célula empilhada, só o C4 que sobrou fica desenhado @spec:AC-317 depois de andar e explodir a célula empilhada, só o C4 que sobrou fica desenhado",
+      "method": "jest-json"
+    },
+    "AC-318": {
+      "status": "pass",
+      "testName": "be31 — limite de itens no chão @spec:AC-318 com 20 C4 no chão, plantar é recusado sem gastar carga e avisa @spec:AC-318 com 20 C4 no chão, plantar é recusado sem gastar carga e avisa",
+      "method": "jest-json"
+    },
+    "AC-319": {
+      "status": "pass",
+      "testName": "be31 — limite de itens no chão @spec:AC-319 construções não contam no limite @spec:AC-319 construções não contam no limite",
+      "method": "jest-json"
+    },
+    "AC-320": {
+      "status": "pass",
+      "testName": "be31 — limite de itens no chão @spec:AC-320 explodir libera espaço no chão @spec:AC-320 explodir libera espaço no chão",
+      "method": "jest-json"
+    },
+    "AC-321": {
+      "status": "pass",
+      "testName": "be31 — no máximo 2 C4 empilhados @spec:AC-321 o terceiro C4 na mesma célula é recusado sem gastar carga e avisa @spec:AC-321 o terceiro C4 na mesma célula é recusado sem gastar carga e avisa",
+      "method": "jest-json"
+    },
+    "AC-322": {
+      "status": "pass",
+      "testName": "be31 — no máximo 2 C4 empilhados @spec:AC-322 depois de explodir os 2, dá para plantar de novo na célula @spec:AC-322 depois de explodir os 2, dá para plantar de novo na célula",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

@@ -1,0 +1,160 @@
+import type { SoundKey, SoundSpec } from "@/app/types/sound";
+
+// be29: os sons do jogo e os parâmetros de cada um — um lugar só para ajustar.
+// Arquivos: variações aprovadas na be24, em WAV mono em public/sounds/ (skill gerar-audio).
+//
+// Balanceamento (ASM-193): `rmsDb` é o volume médio medido dos arquivos; o volume do perfil leva cada som ao
+// alvo do tipo. A explosão é a referência (volume 1); o resto fica abaixo dela:
+//   tiro e dano −24 dB · acerto −25 · flecha, dash e bloco −27 (o bloco repete muito) · clique da mineradora −30.
+// be34 (ASM-230): partida da mineradora −25 · construção −27 · portas −28 · e os discretos, abaixo do clique:
+//   zumbido da mineradora −31 · bip da mina −32 · troca de item −33.
+// be35 (ASM-234): moeda da compra −25 · espada cortando o ar −27.
+// Volume efetivo = rmsDb + 20·log10(volume). Alcance em células (a visão é 9).
+export const SOUND_CATALOG: Record<SoundKey, SoundSpec> = {
+  bomba: {
+    files: ["bomba-v4"],
+    rmsDb: -22.8,
+    pitch: 1,
+    pitchVariance: 0.04,
+    profile: { range: 20, fullVolumeRange: 4, volume: 1, falloff: "suave" },
+  },
+  tiro: {
+    files: ["tiro-pistola-v1", "tiro-pistola-v2"],
+    rmsDb: -18.1,
+    pitch: 1,
+    pitchVariance: 0.05,
+    profile: { range: 14, fullVolumeRange: 2, volume: 0.5, falloff: "suave" },
+  },
+  "flecha-voo": {
+    files: ["flecha-voo-v3"],
+    rmsDb: -18.7,
+    pitch: 1,
+    pitchVariance: 0.05,
+    profile: { range: 8, fullVolumeRange: 2, volume: 0.39, falloff: "suave" },
+  },
+  "flecha-acerta": {
+    files: ["flecha-acerta-v4"],
+    rmsDb: -17.9,
+    pitch: 1,
+    pitchVariance: 0.06,
+    profile: { range: 8, fullVolumeRange: 2, volume: 0.35, falloff: "suave" },
+  },
+  dash: {
+    files: ["dash-v3", "dash-v5"],
+    rmsDb: -17.3,
+    pitch: 1,
+    pitchVariance: 0.05,
+    profile: { range: 6, fullVolumeRange: 2, volume: 0.33, falloff: "suave" },
+  },
+  "bloco-quebra": {
+    files: ["bloco-quebra-v1", "bloco-quebra-v3", "bloco-quebra-v5"],
+    rmsDb: -24.1,
+    pitch: 1,
+    pitchVariance: 0.08,
+    profile: { range: 10, fullVolumeRange: 2, volume: 0.72, falloff: "suave" },
+  },
+  "clique-mineradora": {
+    files: ["clique-mineradora-v4"],
+    rmsDb: -24.7,
+    pitch: 1,
+    pitchVariance: 0.03,
+    profile: { range: 7, fullVolumeRange: 2, volume: 0.54, falloff: "linear" },
+  },
+  // be34: sons do mundo das construções, da porta e da mineradora.
+  "construcao-colocada": {
+    files: ["construcao-colocada-v4"],
+    rmsDb: -18.8,
+    pitch: 1,
+    pitchVariance: 0.05,
+    profile: { range: 8, fullVolumeRange: 2, volume: 0.39, falloff: "suave" },
+  },
+  "porta-abre": {
+    files: ["porta-abre-v3"],
+    rmsDb: -17.5,
+    pitch: 1,
+    pitchVariance: 0.04,
+    profile: { range: 8, fullVolumeRange: 2, volume: 0.3, falloff: "suave" },
+  },
+  "porta-fecha": {
+    files: ["porta-fecha-v5"],
+    rmsDb: -18.1,
+    pitch: 1,
+    pitchVariance: 0.04,
+    profile: { range: 8, fullVolumeRange: 2, volume: 0.32, falloff: "suave" },
+  },
+  // Partida com alarme: todos até 50 células ouvem que a mineradora foi ligada.
+  "mineradora-liga": {
+    files: ["mineradora-liga-v1"],
+    rmsDb: -19.8,
+    pitch: 1,
+    pitchVariance: 0,
+    profile: { range: 50, fullVolumeRange: 2, volume: 0.55, falloff: "suave" },
+  },
+  // Bip da mina: só quem chegou a ~10 células recebe (som pessoal); discreto, cheio até 10.
+  "bip-mina": {
+    files: ["bip-mina-sintetizado-v5"],
+    rmsDb: -16.1,
+    pitch: 1,
+    pitchVariance: 0,
+    profile: { range: 12, fullVolumeRange: 10, volume: 0.16, falloff: "linear" },
+  },
+  // Zumbido em loop enquanto a mineradora minera (v1 e v2 se alternam), mais baixo que a partida.
+  "mineradora-ligada": {
+    files: ["mineradora-ligada-v1", "mineradora-ligada-v2"],
+    rmsDb: -17.2,
+    pitch: 1,
+    pitchVariance: 0,
+    profile: { range: 50, fullVolumeRange: 2, volume: 0.2, falloff: "suave" },
+  },
+  // be35: ka-ching da compra, só para quem comprou (vai com listenerId, a distância é zero), no centro.
+  "moeda-compra": {
+    files: ["moeda-compra-v1"],
+    rmsDb: -19.6,
+    pitch: 1,
+    pitchVariance: 0,
+    profile: { range: 1, fullVolumeRange: 1, volume: 0.54, falloff: "linear", pan: 0 },
+  },
+  // be35: golpe normal da Espada cortando o ar.
+  "espada-corta-ar": {
+    files: ["espada-corta-ar-b-v5"],
+    rmsDb: -16.7,
+    pitch: 1,
+    pitchVariance: 0.06,
+    profile: { range: 6, fullVolumeRange: 2, volume: 0.3, falloff: "suave" },
+  },
+  // Sons do próprio jogador: tocam no centro (pan 0) e o alcance não conta (o navegador toca direto).
+  "acerto-jogador": {
+    files: ["acerto-jogador-v1", "acerto-jogador-v3", "acerto-jogador-v5"],
+    rmsDb: -21.3,
+    pitch: 1,
+    pitchVariance: 0.04,
+    profile: { range: 1, fullVolumeRange: 1, volume: 0.65, falloff: "linear", pan: 0 },
+  },
+  "dano-recebido": {
+    files: ["dano-recebido-v3", "dano-recebido-v5"],
+    rmsDb: -12,
+    pitch: 1,
+    pitchVariance: 0.03,
+    profile: { range: 1, fullVolumeRange: 1, volume: 0.25, falloff: "linear", pan: 0 },
+  },
+  // be34: clique bem baixinho da troca do item da mão.
+  "troca-item": {
+    files: ["troca-item-v5"],
+    rmsDb: -16.2,
+    pitch: 1,
+    pitchVariance: 0.03,
+    profile: { range: 1, fullVolumeRange: 1, volume: 0.14, falloff: "linear", pan: 0 },
+  },
+};
+
+// Volume geral do jogo (multiplica todos os sons).
+export const MASTER_VOLUME = 0.8;
+
+export function soundUrl(file: string): string {
+  return `/sounds/${file}.wav`;
+}
+
+// Volume efetivo do som (dB) depois do volume do catálogo: base do equilíbrio entre os sons.
+export function effectiveDb(spec: SoundSpec): number {
+  return spec.rmsDb + 20 * Math.log10(spec.profile.volume);
+}

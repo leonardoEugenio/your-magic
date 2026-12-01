@@ -1,0 +1,17 @@
+{
+  "feature": "be26-aviso-recarga-sem-zoom",
+  "timestamp": "2026-11-29T22:48:50.216Z",
+  "gitRev": "39d3a4a",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 550,
+  "results": {
+    "AC-278": {
+      "status": "pass",
+      "testName": "aviso de recarga sem zoom (be26) @spec:AC-278 o aviso de recarga aparece por cima, sem ocupar espaço no rodapé @spec:AC-278 o aviso de recarga aparece por cima, sem ocupar espaço no rodapé",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

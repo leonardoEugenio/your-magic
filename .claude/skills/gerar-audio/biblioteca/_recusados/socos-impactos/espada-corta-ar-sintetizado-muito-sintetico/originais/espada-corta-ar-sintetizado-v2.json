@@ -1,0 +1,15 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "espada-corta-ar-sintetizado",
+  "variacao": 2,
+  "prompt": "síntese ffmpeg em camadas: swoosh médio + brilho metálico no pico",
+  "seed": null,
+  "modelo": "ffmpeg (síntese própria)",
+  "licenca": "próprio (gerado no projeto)",
+  "uso_comercial": "yes",
+  "duracao_s": 0.38,
+  "sample_rate": 44100,
+  "canais": 1,
+  "sha256": "567ca3329313b3fa4f80abf3213fadbeda94ac0fdb73c8eb298df24d84c72043",
+  "copiado_em": "2026-11-30T02:29:32.758060+00:00"
+}

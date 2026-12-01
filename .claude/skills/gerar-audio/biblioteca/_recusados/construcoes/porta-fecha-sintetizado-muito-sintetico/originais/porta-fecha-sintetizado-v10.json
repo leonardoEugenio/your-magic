@@ -1,0 +1,15 @@
+{
+  "categoria": "construcoes",
+  "efeito": "porta-fecha-sintetizado",
+  "variacao": 10,
+  "prompt": "síntese ffmpeg em camadas: natural: baque + trinco que assenta duas vezes",
+  "seed": null,
+  "modelo": "ffmpeg (síntese própria)",
+  "licenca": "próprio (gerado no projeto)",
+  "uso_comercial": "yes",
+  "duracao_s": 0.68,
+  "sample_rate": 44100,
+  "canais": 1,
+  "sha256": "b8e981d006cf8b7b1564d26feeefce5f15b96501edfe2b350d9d3dd6da409931",
+  "copiado_em": "2026-11-30T02:31:05.334163+00:00"
+}

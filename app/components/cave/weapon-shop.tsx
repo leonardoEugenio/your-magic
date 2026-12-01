@@ -1,0 +1,77 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import { SHOP_ITEMS } from "@/app/game/shop";
+import { flyToSlot } from "@/app/lib/fly-to-slot";
+import { itemsOfTab, type ShopTab } from "@/app/lib/shop-tabs";
+import type { ShopItem, ShopItemId } from "@/app/types/shop";
+import { ShopDetails } from "./shop-details";
+import { ShopFrame } from "./shop-frame";
+import { ShopGrid } from "./shop-grid";
+import { ShopHeader } from "./shop-header";
+import { ShopTabsBar } from "./shop-tabs-bar";
+
+type WeaponShopProps = {
+  points: number;
+  // Material industrial (a bateria custa também).
+  industrial?: number;
+  // Barra e mochila sem espaço livre: nada pode ser comprado.
+  slotsFull: boolean;
+  // Primeiro espaço livre da barra (-1 se cheia): para onde o item comprado voa.
+  // Barra cheia: ele voa para a mochila.
+  nextSlot?: number;
+  onBuy: (item: ShopItemId) => void;
+  onClose: () => void;
+};
+
+// Por que o item não pode ser comprado agora (null = pode).
+function blockedReason(item: ShopItem, points: number, industrial: number, slotsFull: boolean): string | null {
+  if (slotsFull) return "Barra e mochila cheias";
+  if (points < item.weapon.price) return `Faltam ${item.weapon.price - points} de matéria`;
+  const lacking = item.weapon.industrialPrice ?? 0;
+  if (industrial < lacking) return `Faltam ${lacking - industrial} de industrial`;
+  return null;
+}
+
+// Loja (be14): armas e equipamentos prontos, pagos com pontos de matéria. O visual
+// imita o mapa: moldura de parede e fundo de chão da caverna. Quem decide a compra
+// é o servidor; aqui o botão só evita pedidos inúteis.
+export function WeaponShop({ points, industrial = 0, slotsFull, nextSlot = -1, onBuy, onClose }: WeaponShopProps) {
+  const [tab, setTab] = useState<ShopTab>("todos");
+  const [selectedId, setSelectedId] = useState<ShopItemId | null>(null);
+
+  // Esc ou B fecham a loja (com ela aberta, as teclas do jogo ficam paradas).
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape" || event.key.toLowerCase() === "b") {
+        event.preventDefault();
+        onClose();
+      }
+    }
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [onClose]);
+
+  // Compra liberada pelo botão: o ícone voa para a barra enquanto o servidor confirma.
+  function handleBuy(id: ShopItemId) {
+    const icon = document.querySelector<HTMLElement>("[data-shop-icon] [data-item-icon]");
+    if (icon && !slotsFull) flyToSlot(icon, nextSlot + 1);
+    onBuy(id);
+  }
+
+  const items = itemsOfTab(SHOP_ITEMS, tab);
+  const selected = items.find((item) => item.id === selectedId) ?? null;
+
+  return (
+    <div className="fixed inset-0 z-30 flex items-center justify-center overflow-auto bg-cave-void/90 p-3 sm:p-6">
+      <ShopFrame>
+        <ShopHeader points={points} industrial={industrial} onClose={onClose} />
+        <ShopTabsBar tab={tab} onPick={setTab} />
+        <div className="grid gap-3 md:h-[30rem] md:grid-cols-[1fr_18rem]">
+          <ShopGrid items={items} selectedId={selected?.id ?? null} onPick={setSelectedId} />
+          <ShopDetails item={selected} reason={selected ? blockedReason(selected, points, industrial, slotsFull) : null} onBuy={handleBuy} />
+        </div>
+      </ShopFrame>
+    </div>
+  );
+}

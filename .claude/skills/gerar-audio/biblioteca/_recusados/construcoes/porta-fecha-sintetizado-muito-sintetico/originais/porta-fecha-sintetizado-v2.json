@@ -1,0 +1,15 @@
+{
+  "categoria": "construcoes",
+  "efeito": "porta-fecha-sintetizado",
+  "variacao": 2,
+  "prompt": "síntese ffmpeg em camadas: baque mais abafado e macio",
+  "seed": null,
+  "modelo": "ffmpeg (síntese própria)",
+  "licenca": "próprio (gerado no projeto)",
+  "uso_comercial": "yes",
+  "duracao_s": 0.68,
+  "sample_rate": 44100,
+  "canais": 1,
+  "sha256": "1f809e121aaae4b7959472b6d743dbf815ea98f2fc20a0c94ff4cf2eaa1edf61",
+  "copiado_em": "2026-11-30T02:25:02.722289+00:00"
+}

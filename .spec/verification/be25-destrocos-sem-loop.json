@@ -1,0 +1,27 @@
+{
+  "feature": "be25-destrocos-sem-loop",
+  "timestamp": "2026-11-29T22:57:36.751Z",
+  "gitRev": "39d3a4a",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 550,
+  "results": {
+    "AC-275": {
+      "status": "pass",
+      "testName": "be25 — destroços tocam uma vez e somem @spec:AC-275 andar logo depois de quebrar não prende os destroços @spec:AC-275 andar logo depois de quebrar não prende os destroços",
+      "method": "jest-json"
+    },
+    "AC-276": {
+      "status": "pass",
+      "testName": "be25 — destroços tocam uma vez e somem @spec:AC-276 quebrar outro bloco não estica a vida dos destroços anteriores @spec:AC-276 quebrar outro bloco não estica a vida dos destroços anteriores",
+      "method": "jest-json"
+    },
+    "AC-277": {
+      "status": "pass",
+      "testName": "be25 — destroços tocam uma vez e somem @spec:AC-277 os destroços ficam presos ao lugar do mapa enquanto o jogador anda @spec:AC-277 os destroços ficam presos ao lugar do mapa enquanto o jogador anda",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

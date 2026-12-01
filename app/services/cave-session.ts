@@ -1,12 +1,30 @@
 import { addForgedWeapon, freeSlot, hasPendingWeapon, type ForgeOutcome } from "@/app/game/forge";
-import { reload, stepProjectiles, type ReloadResult } from "@/app/game/projectile";
+import { reload, stepAutoReloads, stepProjectiles, type ReloadResult } from "@/app/game/projectile";
+import { stepDashes } from "@/app/game/dash";
+import { stepSpins } from "@/app/game/spin";
+import { stepKnockbacks } from "@/app/game/knockback";
 import { normalizeWeapon } from "@/app/game/weapon";
 import type { ForgeErrorCode } from "@/app/lib/room-messages";
 import { defaultWeaponGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
-import { attack, createCave, cycleSlot, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
+import { clearOldExplosions, detonate } from "@/app/game/charge";
+import { buyItem } from "@/app/game/shop";
+import { setCheat, topUp } from "@/app/game/cheats";
+import type { CheatId } from "@/app/types/cheats";
+import { build, dismantle, type BuildResult, type DismantleResult } from "@/app/game/structures";
+import type { BuildableType, TowerDirection } from "@/app/types/structure";
+import { attack, createCave, cycleSlot, look, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
+import { respawnPlayer } from "@/app/game/health";
+import { setAiming } from "@/app/game/scope";
+import { setDrawing } from "@/app/game/draw";
+import { dropFlag, MATCH_RESTART_MS, stepFlags } from "@/app/game/ctf";
+import { moveItem, quickMove, type ItemRef } from "@/app/game/inventory";
 import { generateMap } from "@/app/game/map";
 import { buildView } from "@/app/game/vision";
-import type { Cave, Direction, PlayerView } from "@/app/types/cave";
+import type { BuyResult, ShopItemId } from "@/app/types/shop";
+import type { Cave, Notice, PlayerView } from "@/app/types/cave";
+import { stepMiner } from "@/app/game/miner";
+import { drainSounds, soundsHeardBy } from "@/app/game/sound";
+import type { HeardSound, SoundEvent } from "@/app/types/sound";
 import type { Team } from "@/app/types/room";
 
 export type CaveSessionOptions = {
@@ -29,16 +47,51 @@ const DETAIL_MAX_LENGTH = 300;
 export type CaveSession = {
   enter(playerId: string, username: string, team: Team): void;
   leave(playerId: string): void;
-  move(playerId: string, direction: Direction): boolean;
-  attack(playerId: string, angle?: number): boolean;
+  move(playerId: string, dx: number, dy: number, seq: number): boolean;
+  // Com o botão direito, vale o golpe especial da arma (o dash da Espada).
+  attack(playerId: string, angle?: number, special?: boolean): boolean;
+  // Vira o rosto para a mira (be15, só aparência). Devolve true se mudou.
+  look(playerId: string, angle: number): boolean;
+  // Mira com luneta (botão direito). Devolve true se mudou.
+  scope(playerId: string, on: boolean): boolean;
+  // Inventário: troca dois espaços ou manda um item para o outro lado. Devolve true se mudou.
+  moveItem(playerId: string, from: ItemRef, to: ItemRef): boolean;
+  quickMove(playerId: string, from: ItemRef): boolean;
+  // Arco: começa ou para de puxar a corda. Devolve true se mudou.
+  draw(playerId: string, on: boolean): boolean;
   reload(playerId: string): ReloadResult;
-  // Avança os projéteis até agora. Devolve true se algum mudou.
+  // Avança os projéteis, termina recargas automáticas e apaga explosões terminadas.
+  // Devolve true se algo mudou.
   step(): boolean;
   selectSlot(playerId: string, slot: number): boolean;
   cycleSlot(playerId: string, delta: 1 | -1): boolean;
   forgeWeapon(playerId: string, prompt: string): Promise<ForgeReply>;
+  // Loja: o servidor decide preço e atributos pelo catálogo.
+  buyItem(playerId: string, itemId: ShopItemId): BuyResult;
+  // A partida acabou e a tela de resultado já passou: a sala volta para o lobby.
+  finished(): boolean;
+  // Tecla G: solta a bandeira. Devolve true se estava com ela.
+  dropFlag(playerId: string): boolean;
+  // Tecla F: explode os C4 do jogador. Devolve true se havia C4 para explodir.
+  detonate(playerId: string): boolean;
+  // Está na lápide? Morto não anda, não ataca nem compra.
+  isDead(playerId: string): boolean;
+  // Renasce se o tempo da lápide acabou. Devolve true se renasceu.
+  respawn(playerId: string): boolean;
+  // Cheats de teste: setCheat devolve true se mudou (em produção nunca muda);
+  // cheatTick repõe os saldos infinitos antes de cada ação do jogador.
+  setCheat(playerId: string, id: CheatId, on: boolean): boolean;
+  cheatTick(playerId: string): void;
+  build(playerId: string, item: BuildableType, x: number, y: number, direction?: TowerDirection): BuildResult;
+  dismantle(playerId: string, x: number, y: number): DismantleResult;
   viewFor(playerId: string): PlayerView | undefined;
   playerIds(): string[];
+  teamOf(playerId: string): Team | undefined;
+  // Avisos que esperam para ser enviados (a fila fica vazia depois).
+  drainNotices(): Notice[];
+  // be29: sons do mundo registrados desde o último envio (a fila esvazia) e o que cada jogador ouve deles.
+  drainSounds(): SoundEvent[];
+  soundsFor(playerId: string, events: SoundEvent[]): HeardSound[];
 };
 
 function seedFromEnvironment(): number | undefined {
@@ -51,6 +104,9 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
   const now = options.now ?? Date.now;
   const newMap = () => generateMap(fixedSeed ?? Math.floor(Math.random() * 2 ** 32));
   let cave: Cave = createCave(newMap());
+  // Número da partida: muda a cada mapa novo (a tela esquece o mapa antigo quando ele muda).
+  let round = 1;
+  let over = false;
   const generateWeapon = options.generateWeapon ?? defaultWeaponGenerator();
   // Jogadores com um pedido à IA em andamento (um por vez).
   const forging = new Set<string>();
@@ -65,26 +121,70 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     leave(playerId) {
       if (!cave.players.has(playerId)) return;
       removePlayer(cave, playerId);
-      if (cave.players.size === 0) cave = createCave(newMap());
+      if (cave.players.size === 0) {
+        cave = createCave(newMap());
+        round += 1;
+      }
     },
 
     // Devolve true se algo visível mudou (o boneco andou ou, ao menos, virou).
-    move(playerId, direction) {
-      return move(cave, playerId, direction, now()) !== "unknown-player";
+    move(playerId, dx, dy, seq) {
+      return move(cave, playerId, dx, dy, now(), seq) !== "unknown-player";
     },
 
-    // Devolve true se o golpe saiu (no ar, rachando ou quebrando parede, ou disparando): o braço anima para quem vê.
-    attack(playerId, angle) {
-      const result = attack(cave, playerId, now(), angle);
-      return result === "broke" || result === "cracked" || result === "swung" || result === "shot";
+    look(playerId, angle) {
+      return look(cave, playerId, angle);
+    },
+
+    moveItem(playerId, from, to) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && moveItem(player, from, to);
+    },
+
+    quickMove(playerId, from) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && quickMove(player, from);
+    },
+
+    draw(playerId, on) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && setDrawing(player, on, now());
+    },
+
+    scope(playerId, on) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && setAiming(player, on);
+    },
+
+    // Devolve true se o golpe saiu (no ar, rachando ou quebrando parede,
+    // disparando ou plantando o C4): o braço anima para quem vê.
+    attack(playerId, angle, special) {
+      const result = attack(cave, playerId, now(), angle, special);
+      // be17: plantar o C4 também muda o que os outros veem (o C4 aparece).
+      // "battery-failed", "ground-full" e "cell-full" (be31) deixam um aviso que precisa ser enviado.
+      return ["broke", "cracked", "swung", "shot", "planted", "battery", "battery-failed", "ground-full", "cell-full"].includes(result);
     },
 
     reload(playerId) {
-      return reload(cave, playerId);
+      return reload(cave, playerId, now());
     },
 
     step() {
-      return stepProjectiles(cave, now());
+      // Fim da partida: depois da tela de vitória e derrota (MATCH_RESTART_MS), acabou
+      // (a sala volta para o lobby, e o anfitrião começa outra quando quiser).
+      if (cave.winner && now() - cave.winner.at >= MATCH_RESTART_MS) {
+        over = true;
+        return false;
+      }
+      const flagged = stepFlags(cave, now());
+      const moved = stepProjectiles(cave, now());
+      const dashed = stepDashes(cave, now());
+      const spun = stepSpins(cave, now());
+      const pushed = stepKnockbacks(cave, now());
+      const cleared = clearOldExplosions(cave, now());
+      const reloaded = stepAutoReloads(cave, now());
+      const mined = stepMiner(cave, now());
+      return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined;
     },
 
     // Devolve true se a seleção mudou.
@@ -122,8 +222,70 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       }
     },
 
+    build(playerId, item, x, y, direction) {
+      return build(cave, playerId, item, x, y, direction);
+    },
+
+    setCheat(playerId, id, on) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && setCheat(player, id, on);
+    },
+
+    cheatTick(playerId) {
+      topUp(cave.players.get(playerId));
+    },
+
+    dismantle(playerId, x, y) {
+      return dismantle(cave, playerId, x, y);
+    },
+
+    buyItem(playerId, itemId) {
+      return buyItem(cave, playerId, itemId);
+    },
+
+    isDead(playerId) {
+      return cave.players.get(playerId)?.dead !== undefined;
+    },
+
+    respawn(playerId) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && respawnPlayer(cave, player, now());
+    },
+
+    finished() {
+      return over;
+    },
+
+    dropFlag(playerId) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && dropFlag(cave, player, now());
+    },
+
+    detonate(playerId) {
+      if (!cave.charges.some((charge) => charge.ownerId === playerId)) return false;
+      detonate(cave, playerId, now());
+      return true;
+    },
+
     viewFor(playerId) {
-      return cave.players.has(playerId) ? buildView(cave, playerId) : undefined;
+      return cave.players.has(playerId) ? { ...buildView(cave, playerId, now()), round } : undefined;
+    },
+
+    teamOf(playerId) {
+      return cave.players.get(playerId)?.team;
+    },
+
+    drainSounds() {
+      return drainSounds(cave);
+    },
+
+    soundsFor(playerId, events) {
+      const player = cave.players.get(playerId);
+      return player ? soundsHeardBy(events, player.exact, playerId) : [];
+    },
+
+    drainNotices() {
+      return cave.notices.splice(0);
     },
 
     playerIds() {

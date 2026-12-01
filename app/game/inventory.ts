@@ -1,0 +1,75 @@
+import { capHealth } from "@/app/game/armor";
+import { STARTING_PUNCH, type CavePlayer } from "@/app/types/cave";
+import type { WeaponSlot } from "@/app/types/weapon";
+
+// Inventário (tecla Tab): a barra de atalhos (1 a 9, o que vai na mão), a mochila
+// de 27 espaços (3 fileiras de 9, como no Minecraft) e um espaço de armadura.
+// Quem move os itens é o servidor; a tela só pede.
+export const BACKPACK_SIZE = 27;
+export const ITEM_AREAS = ["barra", "mochila", "armadura"] as const;
+export type ItemArea = (typeof ITEM_AREAS)[number];
+export type ItemRef = { area: ItemArea; index: number };
+
+function list(player: CavePlayer, area: ItemArea): (WeaponSlot | null)[] | null {
+  if (area === "barra") return player.slots;
+  if (area === "mochila") return player.backpack;
+  return null;
+}
+
+function read(player: CavePlayer, ref: ItemRef): WeaponSlot | null | undefined {
+  if (ref.area === "armadura") return ref.index === 0 ? player.armor : undefined;
+  const items = list(player, ref.area);
+  return items && ref.index >= 0 && ref.index < items.length ? items[ref.index] : undefined;
+}
+
+function write(player: CavePlayer, ref: ItemRef, slot: WeaponSlot | null): void {
+  if (ref.area === "armadura") player.armor = slot;
+  else list(player, ref.area)![ref.index] = slot;
+}
+
+// O item pode ficar neste lugar? O soco não sai da barra; o espaço de armadura só
+// aceita armadura, e a armadura fica nele ou guardada na mochila (nunca na barra).
+function fits(slot: WeaponSlot | null, area: ItemArea): boolean {
+  if (!slot) return true;
+  if (slot.weapon.name === STARTING_PUNCH.name && area !== "barra") return false;
+  if (slot.weapon.armor) return area !== "barra";
+  return area !== "armadura";
+}
+
+// A arma da mão mudou: a mira, a corda do arco e o giro do machado acabam.
+function letGo(player: CavePlayer): void {
+  player.aiming = false;
+  player.drawingSince = undefined;
+  player.spinning = undefined;
+}
+
+// Troca o que está em `from` com o que está em `to` (arrastar e soltar). Devolve true se mudou.
+export function moveItem(player: CavePlayer, from: ItemRef, to: ItemRef): boolean {
+  const moving = read(player, from);
+  const target = read(player, to);
+  if (moving === undefined || target === undefined || moving === null) return false;
+  if (from.area === to.area && from.index === to.index) return false;
+  if (!fits(moving, to.area) || !fits(target, from.area)) return false;
+  const inHand = player.slots[player.selectedSlot];
+  write(player, to, moving);
+  write(player, from, target);
+  if (player.slots[player.selectedSlot] !== inHand) letGo(player);
+  // Tirou (ou trocou) a armadura: a vida extra que sobrar acima do máximo some (ASM-245).
+  capHealth(player);
+  return true;
+}
+
+// Primeiro espaço vazio da mochila (-1 se cheia).
+export function freeBackpackSlot(player: CavePlayer): number {
+  return player.backpack.findIndex((slot) => slot === null);
+}
+
+// Botão direito num item: da mochila vai para o primeiro espaço vazio da barra (a
+// armadura, para o espaço de armadura), e da barra (ou da armadura) para o primeiro da mochila. Devolve true se mudou.
+export function quickMove(player: CavePlayer, from: ItemRef): boolean {
+  // Armadura na mochila: veste (troca com a que estiver vestida).
+  if (from.area === "mochila" && read(player, from)?.weapon.armor) return moveItem(player, from, { area: "armadura", index: 0 });
+  const toArea: ItemArea = from.area === "mochila" ? "barra" : "mochila";
+  const index = (list(player, toArea) ?? []).findIndex((slot) => slot === null);
+  return index !== -1 && moveItem(player, from, { area: toArea, index });
+}

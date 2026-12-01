@@ -10,7 +10,7 @@ const BASE: SpriteState = {
   weaponType: "corpo_a_corpo",
   steps: 0,
   punches: 0,
-  forges: 0,
+  forges: 0, health: 100, dashes: 0,
 };
 
 function spriteEl() {
@@ -46,7 +46,7 @@ describe("boneco com a arma criada", () => {
     const { rerender } = render(<PlayerSprite sprite={BASE} self />);
     expect(spriteEl()).not.toHaveAttribute("data-forging");
 
-    rerender(<PlayerSprite sprite={{ ...BASE, forges: 1 }} self />);
+    rerender(<PlayerSprite sprite={{ ...BASE, forges: 1, health: 100, dashes: 0 }} self />);
     expect(spriteEl()).toHaveAttribute("data-forging", "true");
     expect(spriteEl()).toHaveClass("sprite-forging");
 
