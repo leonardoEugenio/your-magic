@@ -1,0 +1,16 @@
+node_modules
+.next
+.next-e2e
+.git
+.claude
+.spec
+.env
+.env.*
+playwright-report
+test-results
+coverage
+__tests__
+test-utils
+app/tests
+docs
+dist

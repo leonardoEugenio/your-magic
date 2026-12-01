@@ -11,8 +11,10 @@ das Functions da Vercel (jun/2026) espalha os jogadores da mesma sala por instâ
 tempo máximo da função (300 s no Hobby), então não serve para a partida.
 
 Decisão do usuário (2026-11-30): **dividir** — as páginas ficam na Vercel e o servidor do jogo vira um processo
-próprio, hospedado em qualquer host que mantenha o processo ligado (Railway, Render, Fly, VPS). O `npm run dev`
-continua igual: um processo só, Next + jogo.
+próprio, no **Fly.io** (escolha do usuário em 2026-11-30). O `npm run dev` continua igual: um processo só, Next + jogo.
+
+Achado no caminho: o `next build` da Vercel também quebrava antes de publicar, na checagem de tipos, porque o
+`tsconfig.json` inclui os testes e vários têm tipos desatualizados (US-117, AC-352).
 
 ## Histórias
 
@@ -54,19 +56,28 @@ processo ligado.
 
 ### US-117 — Saber como publicar as duas partes
 
-Como dono do projeto, quero um jeito pronto de empacotar o servidor do jogo e um guia do que configurar em cada lado,
-para publicar sem adivinhar variáveis.
+Como dono do projeto, quero um jeito pronto de empacotar o servidor do jogo, um build da Vercel que passe e um guia do
+que configurar em cada lado (`docs/deploy.md`), para publicar sem adivinhar variáveis.
 
-#### AC-351 — O pacote do servidor do jogo sobe só o servidor do jogo
+#### AC-351 — O pacote do servidor do jogo sobe só o servidor do jogo, pronto para o Fly
 
-- **Dado** o `Dockerfile` do projeto
-- **Quando** o host constrói e roda a imagem
-- **Então** ela executa `npm run start:game`, que roda `game-server.ts` em produção na porta da variável `PORT`
+- **Dado** o `Dockerfile` e o `fly.toml` do projeto
+- **Quando** o Fly constrói e roda a imagem
+- **Então** ela empacota `game-server.ts` (`npm run build:game`) e roda `npm run start:game` na porta 8080; o Fly checa
+  `/health` e mantém uma máquina sempre ligada (sem desligamento automático)
+
+#### AC-352 — O build da Vercel não cai por causa dos testes
+
+- **Dado** um teste com tipo desatualizado no projeto
+- **Quando** a Vercel roda `next build`
+- **Então** a checagem de tipos olha só o código da aplicação (`tsconfig.build.json`, sem `__tests__`, `test-utils` e
+  `app/tests`) e o build passa; o editor e o Jest continuam vendo os testes pelo `tsconfig.json`
 
 ## Fora de escopo
 
 - Usar o WebSocket (beta) das Functions da Vercel.
-- Escolher e configurar um host específico (Railway, Render, Fly): o Dockerfile é genérico.
+- Criar o app no Fly e configurar a Vercel (feito pelo usuário, seguindo `docs/deploy.md`).
+- Corrigir os tipos desatualizados dos testes antigos (dívida separada; ficam fora do build).
 - Guardar salas fora da memória (Redis) ou rodar mais de uma instância do servidor do jogo.
 - Mudar o protocolo de mensagens, a simulação ou a forja.
 
@@ -74,13 +85,15 @@ para publicar sem adivinhar variáveis.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-236 | O host do jogo ainda não foi escolhido; um Dockerfile genérico + `npm run start:game` serve para Railway, Render, Fly e VPS | confirmada | usuário respondeu "ainda não sei" em 2026-11-30 |
+| ASM-236 | O servidor do jogo roda no Fly.io, com Dockerfile (serve também para outro host) | confirmada | usuário: "vou usar o fly.io" (2026-11-30) |
 | ASM-237 | As chaves da IA (`GEMINI_API_KEY`, `GEMINI_MODEL`, `WEAPON_AI`) e `MAP_SEED` vão no host do jogo, não na Vercel: a forja e o mapa rodam no servidor do jogo | confirmada | `weapon-generator.ts` e `cave-session.ts` só rodam no processo do WebSocket |
-| ASM-238 | `GAME_ALLOWED_ORIGINS` vazia libera qualquer origem (e o servidor avisa no log), para não travar quem testa | aberta | — |
-| ASM-239 | Só uma instância do servidor do jogo: todas as salas ficam no mesmo processo | confirmada | decorre de manter as salas na memória (fora de escopo mudar) |
+| ASM-238 | `GAME_ALLOWED_ORIGINS` vazia libera qualquer origem (e o servidor avisa no log), para não travar quem testa | confirmada | escolha do usuário em 2026-11-30 |
+| ASM-239 | Só uma instância do servidor do jogo: todas as salas ficam no mesmo processo | confirmada | decorre de manter as salas na memória; no Fly: `fly scale count 1` e `--ha=false` |
+| ASM-240 | Executar as tarefas uma após a outra, na árvore principal | confirmada | a resposta marcou "nenhuma" e as três; seguido o recomendado (2026-11-30) |
+| ASM-241 | O build da Vercel pode deixar os testes fora da checagem de tipos, porque eles não vão para produção | confirmada | doc do Next 16 (`typescript.tsconfigPath`); build local passou com a mudança |
 
 ## Perguntas em aberto
 
 | ID | Pergunta | Status | Resposta |
 |---|---|---|---|
-| Q-063 | Onde roda o servidor do jogo? | respondida | ainda não decidido; Dockerfile genérico (ASM-236) |
+| Q-063 | Onde roda o servidor do jogo? | respondida | Fly.io (ASM-236) |

@@ -1,0 +1,15 @@
+{
+  "//": "Checagem de tipos do `next build` (Vercel): só o código da aplicação. Os testes ficam no tsconfig.json (editor e Jest).",
+  "extends": "./tsconfig.json",
+  "exclude": [
+    "node_modules",
+    ".claude",
+    "__tests__",
+    "test-utils",
+    "app/tests",
+    "playwright*.config.ts",
+    "jest.setup.ts",
+    "scripts",
+    "dist"
+  ]
+}

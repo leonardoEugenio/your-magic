@@ -1,0 +1,35 @@
+# Servidor do jogo no Fly.io (be36). Guia: docs/deploy.md.
+# Troque `app` pelo nome criado no `fly launch --no-deploy` (precisa ser único no Fly).
+app = "your-magic-jogo"
+primary_region = "gru"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  # As salas vivem na memória: a máquina não pode dormir nem ser trocada no meio da partida.
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [http_service.concurrency]
+    type = "connections"
+    soft_limit = 200
+    hard_limit = 250
+
+  [[http_service.checks]]
+    grace_period = "15s"
+    interval = "15s"
+    method = "GET"
+    path = "/health"
+    timeout = "2s"
+
+[[vm]]
+  memory = "512mb"
+  cpu_kind = "shared"
+  cpus = 1
