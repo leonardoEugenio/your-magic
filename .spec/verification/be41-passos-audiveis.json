@@ -1,0 +1,27 @@
+{
+  "feature": "be41-passos-audiveis",
+  "timestamp": "2026-12-01T14:51:28.901Z",
+  "gitRev": "6c5a1c0",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 686,
+  "results": {
+    "AC-417": {
+      "status": "pass",
+      "testName": "be41 — passos @spec:AC-417 andar 3 células registra 3 passos, cada um onde o jogador estava @spec:AC-417 andar 3 células registra 3 passos, cada um onde o jogador estava",
+      "method": "jest-json"
+    },
+    "AC-418": {
+      "status": "pass",
+      "testName": "be41 — passo no catálogo @spec:AC-418 o passo se ouve até 5 células e some a partir de 6 @spec:AC-418 o passo se ouve até 5 células e some a partir de 6",
+      "method": "jest-json"
+    },
+    "AC-419": {
+      "status": "pass",
+      "testName": "be41 — passo no catálogo @spec:AC-419 o passo usa variações aprovadas da passos-pedra, em mono, com a altura variando @spec:AC-419 o passo usa variações aprovadas da passos-pedra, em mono, com a altura variando",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
