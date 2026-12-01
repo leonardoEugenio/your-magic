@@ -161,6 +161,7 @@ de longe que há uma defesa ali e onde ela mira.
 | ASM-277 | Vida da torreta: 200 (cai com 2 C4, como o muro); desmontar devolve metade da matéria (50) e não devolve industrial | aberta | — |
 | ASM-278 | Quem morre pela torreta vê "torreta" como causa e o dono da torreta como quem matou (se ainda está na partida) | aberta | — |
 | ASM-279 | A torreta não tapa a visão dos jogadores (é baixa, não é parede), mas bloqueia o corpo e os tiros | aberta | — |
+| ASM-280 | Até o áudio próprio ser escolhido (o usuário pediu para deixar para depois), `tiro-metralhadora` usa o tiro da pistola mais agudo e `recarga-torreta` o som de construção mais grave; as 5 variações de cada já foram geradas no Mirli | aberta | — |
 
 ## Perguntas em aberto
 
