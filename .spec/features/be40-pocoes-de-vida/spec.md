@@ -104,11 +104,11 @@ Como jogador, quero ver e ouvir quando alguém é curado, para saber que a poç�
 - **Quando** a tela de qualquer jogador que o vê desenha o boneco
 - **Então** a animação `bolhas-cura` (8 quadros, por cima do boneco) toca por 1 segundo a cada cura
 
-#### AC-416 — Ouve-se uma lata de refrigerante abrindo na cura
+#### AC-416 — Ouve-se a cura acontecer
 
 - **Dado** um jogador que acabou de ser curado
 - **Quando** a cura acontece
-- **Então** o som `cura-refrigerante` toca na posição de quem foi curado, para quem estiver ao alcance dele (6 células)
+- **Então** o som de fim da cura (`cura-bolha-fim`, be43; antes a lata `cura-refrigerante`) toca na posição de quem foi curado, para quem estiver ao alcance dele (6 células)
 
 ## Fora de escopo
 

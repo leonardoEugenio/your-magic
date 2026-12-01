@@ -1,0 +1,21 @@
+{
+  "categoria": "carregamento",
+  "efeito": "cura-bolha-fim",
+  "variacao": "c1",
+  "origem": "corte da referência (pedido do usuário)",
+  "referencia": "ref-1",
+  "trecho_s": [
+    0.94,
+    1.14
+  ],
+  "receita": "ffmpeg: corte + fade de entrada e saída, sem outra mudança",
+  "modelo": "ffmpeg (corte)",
+  "referencia_autor": "krnbeatz",
+  "licenca": "Pixabay Content License (presumida pela origem; não conferida)",
+  "uso_comercial": "yes",
+  "duracao_s": 0.2,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "3704d2c41e7bf42ded37085d3a779c20d280c4f82b8c4891c29be3838a36087b",
+  "gerado_em": "2026-12-01T18:25:37.961348-03:00"
+}

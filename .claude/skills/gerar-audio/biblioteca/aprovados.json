@@ -43,5 +43,7 @@
   ],
   "dash-movimento/passos-terra": "passos-terra-v5",
   "carregamento/cura-refrigerante": "cura-refrigerante-v1",
-  "carregamento/cura-plin": "cura-plin-v5"
+  "carregamento/cura-plin": "cura-plin-v5",
+  "carregamento/cura-bolhas": "cura-bolhas-c1",
+  "carregamento/cura-bolha-fim": "cura-bolha-fim-c1"
 }

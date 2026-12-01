@@ -197,15 +197,15 @@ describe("curar o aliado com F (be40)", () => {
 });
 
 describe("som e anel da cura (be40)", () => {
-  it("@spec:AC-416 a cura toca a lata de refrigerante na posição de quem foi curado, ouvida até 6 células", () => {
+  it("@spec:AC-416 a cura toca o som de fim da cura na posição de quem foi curado, ouvida até 6 células", () => {
     const { cave, red, ana } = setup();
     givePotion(cave, red, "pocao-vida-pequena");
     ana.health = 30;
     cave.sounds = [];
     healAlly(cave, red, 1000);
     stepPotions(cave, 1800);
-    expect(soundsOf(cave, "cura-refrigerante").map((sound) => sound.position)).toEqual([ana.exact]);
-    expect(SOUND_CATALOG["cura-refrigerante"].profile.range).toBe(6);
+    expect(soundsOf(cave, "cura-bolha-fim").map((sound) => sound.position)).toEqual([ana.exact]);
+    expect(SOUND_CATALOG["cura-bolha-fim"].profile.range).toBe(6);
     expect(ana.heals).toBe(1);
   });
 

@@ -161,13 +161,21 @@ export const SOUND_CATALOG: Record<SoundKey, SoundSpec> = {
     pitchVariance: 0.03,
     profile: { range: 6, fullVolumeRange: 1.5, volume: 0.39, falloff: "suave" },
   },
-  // be40: lata de refrigerante abrindo na cura por poção (−27 dB, como a construção). be43: a v1 aprovada pelo usuário.
-  "cura-refrigerante": {
-    files: ["cura-refrigerante-v1"],
-    rmsDb: -15.3,
+  // be43: bolhas na água (corte de 800 ms do arquivo do usuário) enquanto a poção é aplicada, e uma bolha
+  // de 200 ms quando a cura acontece (a cópia do jogo tem +6 dB). As duas a −27 dB, como a construção.
+  "cura-bolhas": {
+    files: ["cura-bolhas-c1"],
+    rmsDb: -26.1,
+    pitch: 1,
+    pitchVariance: 0.04,
+    profile: { range: 6, fullVolumeRange: 1.5, volume: 0.9, falloff: "suave" },
+  },
+  "cura-bolha-fim": {
+    files: ["cura-bolha-fim-c1"],
+    rmsDb: -24.2,
     pitch: 1,
     pitchVariance: 0.05,
-    profile: { range: 6, fullVolumeRange: 1.5, volume: 0.26, falloff: "suave" },
+    profile: { range: 6, fullVolumeRange: 1.5, volume: 0.72, falloff: "suave" },
   },
   // be41: passo na terra da caverna (v5 aprovada, cortada no 1º impacto), a cada célula (ASM-293). Ouvido a até 5 células, paredes não abafam: é como se
   // percebe o inimigo no escuro (ASM-292). O som que mais se repete: be43 baixou de −31 para −46 dB, a pedido do usuário
