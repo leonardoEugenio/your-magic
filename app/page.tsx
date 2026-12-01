@@ -171,8 +171,11 @@ export default function Home() {
           paddingRight: "max(0.75rem, env(safe-area-inset-right))",
         }}
       >
-        <StatusBars health={view.self.health} maxHealth={view.self.maxHealth} slot={view.slotDetails[view.selectedSlot]} weaponWait={view.weaponWait} reserve={reserveOf(view)} stock={view.ammoStock} />
-        <WeaponBar view={view} onOpenBackpack={() => inventory.setOpen(true)} onOpenShop={shop.show} />
+        {/* Vida e munição na largura da fileira de itens logo abaixo (be44). */}
+        <div className="flex w-fit max-w-full flex-col gap-2">
+          <StatusBars health={view.self.health} maxHealth={view.self.maxHealth} slot={view.slotDetails[view.selectedSlot]} weaponWait={view.weaponWait} reserve={reserveOf(view)} />
+          <WeaponBar view={view} onOpenBackpack={() => inventory.setOpen(true)} onOpenShop={shop.show} />
+        </div>
         {FORGE_ENABLED && (
           <WeaponForge
             forging={forging}
