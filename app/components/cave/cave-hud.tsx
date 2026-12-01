@@ -7,14 +7,12 @@ import { ArrowIcon } from "./hud-icons";
 type CaveHudProps = {
   view: PlayerView;
   onSwitchTeam: () => void;
-  // Abre o catálogo da loja (de qualquer lugar; só compra perto dela).
-  onOpenCatalog: () => void;
   // Abre o menu de cheats de teste (só em desenvolvimento).
   onOpenCheats?: () => void;
 };
 
 // Faixa única no topo (máx. 64 px). O recuo respeita a área segura do celular.
-export function CaveHud({ view, onSwitchTeam, onOpenCatalog, onOpenCheats = () => {} }: CaveHudProps) {
+export function CaveHud({ view, onSwitchTeam, onOpenCheats = () => {} }: CaveHudProps) {
   return (
     <header
       data-hud="top"
@@ -40,17 +38,6 @@ export function CaveHud({ view, onSwitchTeam, onOpenCatalog, onOpenCheats = () =
       >
         <ArrowIcon className="h-7 w-7" />
       </span>
-      <button
-        title="Catálogo da loja (L)"
-        onClick={(event) => {
-          // Sem foco no botão, o Espaço do jogo não o aciona de novo.
-          event.currentTarget.blur();
-          onOpenCatalog();
-        }}
-        className="shrink-0 rounded-lg border-2 border-amber-300/70 bg-amber-700/80 px-3 py-1 text-white hover:brightness-125 active:translate-y-0.5 active:brightness-75"
-      >
-        Catálogo
-      </button>
       {process.env.NODE_ENV !== "production" && (
         <button
           aria-pressed={(view.cheats?.length ?? 0) > 0}
