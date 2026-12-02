@@ -152,6 +152,12 @@ ou com os números, sem uma barra comprida tampando a tela.
 - **Quando** o jogador olha a tela
 - **Então** aparece um card com o desenho da peça, o nome, o preço, uma descrição do que ela faz (com a vida e, na torreta, o alcance, a rajada e o dano do catálogo) e a ajuda dos botões; na torreta, o card diz qual bala ela usa (munição média, do armazém, com o ícone) e quanto F recarrega
 
+#### AC-456 — Os avisos do alto ficam abaixo do placar
+
+- **Dado** o placar pendurado no meio do topo
+- **Quando** aparece um card de evento (bandeira roubada, ponto, mineradora ligada…), a seta da sua bandeira ou o tempo da mineradora
+- **Então** eles ficam logo abaixo do placar, sem ficar por cima dele (em tela estreita, onde o placar cabe no topo, ficam logo abaixo do topo)
+
 ### US-148 — Ver como cada jogador está indo
 
 Como jogador, quero ver ao lado do menu uma tabela com todos os jogadores da sala, para saber quem está
@@ -196,7 +202,7 @@ ações do jogo, para não pegar a bandeira sem querer e saber o que fazer quand
 
 - **Dado** um jogador que pode pegar a bandeira inimiga ou encaixar a bateria
 - **Quando** o servidor monta a view dele
-- **Então** a view diz onde está a bandeira ou o encaixe, a tela mostra o balão "F: Para pegar a bandeira" ou "F: ligar a mineradora" em cima dele, e F vai para o servidor; com a bandeira na mão, o balão "G: soltar a bandeira" fica em cima do próprio boneco
+- **Então** a view diz onde está a bandeira ou o encaixe, a tela mostra o balão "F: Para pegar a bandeira" ou "F: ligar a mineradora" em cima dele, e F vai para o servidor; com a bandeira na mão, um balão menor que os outros fica em cima do próprio boneco com "Leve a bandeira para sua casa / Ou / Aperte G para soltar" (a faixa que ficava embaixo da área do jogo sai)
 
 #### AC-455 — A ordem do F
 

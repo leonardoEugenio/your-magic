@@ -9,11 +9,14 @@ import type { WeaponType } from "@/app/types/weapon";
 
 // `sheet`: outra folha (a bandeira de um time, por exemplo); sem ela, a de itens.
 // `style`: tamanho e posição em CSS, quando a classe não basta (o placar mede em pixels da arte).
-type Props = { frame: string; className?: string; sheet?: Sheet; style?: CSSProperties };
+// `crop`: só um pedaço do quadro, em pixels da arte (o balão de ajuda fatia o pergaminho em 9 partes, be44).
+type Crop = { x: number; y: number; w: number; h: number };
+type Props = { frame: string; className?: string; sheet?: Sheet; style?: CSSProperties; crop?: Crop };
 
-export function ItemIcon({ frame, className = "", sheet = SHEETS.itens, style }: Props) {
-  const found = sheet.frames[frame];
-  if (!found) return null;
+export function ItemIcon({ frame, className = "", sheet = SHEETS.itens, style, crop }: Props) {
+  const whole = sheet.frames[frame];
+  if (!whole) return null;
+  const found = crop ? { x: whole.x + crop.x, y: whole.y + crop.y, w: crop.w, h: crop.h } : whole;
   // Sheet de uma linha só: sem folga na vertical, a posição é 0.
   const slackX = sheet.width - found.w;
   const slackY = sheet.height - found.h;

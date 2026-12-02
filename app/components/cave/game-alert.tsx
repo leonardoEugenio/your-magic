@@ -6,8 +6,8 @@ import { NOTICE_INFO, type NoticeTone } from "@/app/lib/notice-info";
 import { buildingSheet, type Team } from "@/app/lib/sprites";
 import type { NoticeCode } from "@/app/types/notice";
 
-// Aviso grande do jogo (pique bandeira, mineradora, bateria): desce do alto da área
-// do jogo com um quique, numa moldura de pedra na cor do tipo (vermelho pulsando é
+// Aviso grande do jogo (pique bandeira, mineradora, bateria): desce logo abaixo do placar
+// pendurado no topo (be44; em tela estreita o placar cabe no topo) com um quique, numa moldura de pedra na cor do tipo (vermelho pulsando é
 // alerta, dourado é boa notícia, roxo é só informação), com o desenho do assunto, o
 // título bem grande e uma barra que esvazia até ele sumir. Clicar fecha na hora.
 
@@ -45,7 +45,7 @@ export function GameAlert({ code, team, onClose }: { code: NoticeCode; team: Tea
     : <ItemIcon frame="bandeira-0" sheet={buildingSheet(info.icon.flag === "mine" ? team : enemy)} className="h-16 w-11" />;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-16 z-40 flex justify-center px-3">
+    <div className="pointer-events-none fixed inset-x-0 top-16 z-40 flex justify-center px-3 md:top-[7.5rem]">
       <button
         type="button"
         role="alert"
