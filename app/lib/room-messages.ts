@@ -40,6 +40,9 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   // botão direito, que manda o item da mochila para a barra ou da barra para a mochila.
   z.object({ type: z.literal("moveItem"), from: itemRefSchema, to: itemRefSchema }),
   z.object({ type: z.literal("quickMove"), from: itemRefSchema }),
+  // be45: arrastar um item para a área "Vender" (perto da própria loja) ou "Jogar fora" (cai no chão, como o G).
+  z.object({ type: z.literal("sellItem"), from: itemRefSchema }),
+  z.object({ type: z.literal("discardItem"), from: itemRefSchema }),
   // Arco: começa a puxar a corda (o tiro sai no "attack", ao soltar) ou desiste.
   z.object({ type: z.literal("draw"), on: z.boolean() }),
   z.object({ type: z.literal("selectSlot"), slot: z.number().int().min(0).max(SLOT_COUNT - 1) }),

@@ -8,6 +8,7 @@ import type {
   WeaponFieldName,
 } from "@/app/lib/weapon-schema";
 import type { AmmoKind } from "@/app/types/resources";
+import type { ShopItemId } from "@/app/types/shop";
 
 export type WeaponType = (typeof WEAPON_TYPES)[number];
 
@@ -125,7 +126,8 @@ export type Weapon = WeaponSpec & {
 // `ammo`: tiros na carga (só armas de distância; corpo a corpo fica em 0).
 // `reloadAt`: quando termina a recarga automática em andamento (Arco, be15).
 // `durability`: o que resta da armadura com durabilidade (be37).
-export type WeaponSlot = { weapon: Weapon; progress: number; ammo: number; reloadAt?: number; durability?: number };
+// `shopId` (be45): o item da loja de onde ele veio; só com ele o item se vende. Arma da IA não tem.
+export type WeaponSlot = { weapon: Weapon; progress: number; ammo: number; reloadAt?: number; durability?: number; shopId?: ShopItemId };
 
 export type SlotStatus = "pronta" | "construindo";
 
@@ -150,7 +152,12 @@ export type SlotView = {
   range?: number;
   // Arco: segurar o clique puxa a corda (níveis em app/game/draw.ts).
   draw?: boolean;
+  // be45: quanto a venda devolve (metade do preço). Sem ele, o item não se vende (arma da IA).
+  sellValue?: SellValue;
 };
+
+// be45: materiais e material industrial que a venda de um item devolve.
+export type SellValue = { matter: number; industrial: number };
 
 // Armas de distância soltam projétil e gastam munição; corpo a corpo, não.
 export function isRanged(weapon: Pick<WeaponSpec, "weapon_type">): boolean {
