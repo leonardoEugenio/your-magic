@@ -1,0 +1,92 @@
+{
+  "feature": "be19-mapa-zonas",
+  "timestamp": "2026-12-02T20:18:18.160Z",
+  "gitRev": "4b574d8",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 826,
+  "results": {
+    "AC-226": {
+      "status": "pass",
+      "testName": "be19 — gerador do mapa em zonas @spec:AC-226 o mapa tem 160 × 60, bandeiras em (5, 30) e (154, 30) e borda de rocha (semente 1) @spec:AC-226 o mapa tem 160 × 60, bandeiras em (5, 30) e (154, 30) e borda de rocha (semente 1)",
+      "method": "jest-json"
+    },
+    "AC-211": {
+      "status": "pass",
+      "testName": "be19 — gerador do mapa em zonas @spec:AC-211 a base é roxa (ou minério) e o meio é escuro (ou minério, mineradora, mina) (semente 1) @spec:AC-211 a base é roxa (ou minério) e o meio é escuro (ou minério, mineradora, mina) (semente 1)",
+      "method": "jest-json"
+    },
+    "AC-212": {
+      "status": "fail",
+      "testName": "be19 — bloco escuro e minério da terra de ninguém @spec:AC-212 a Picareta (dano 2) quebra o bloco escuro no 3º golpe e a parede roxa da base no 1º @spec:AC-212 a Picareta (dano 2) quebra o bloco escuro no 3º golpe e a parede roxa da base no 1º",
+      "method": "jest-json"
+    },
+    "AC-213": {
+      "status": "pass",
+      "testName": "be19 — gerador do mapa em zonas @spec:AC-213 bolsões a até 20 células de uma bandeira têm 8 a 16 células; os mais longe, 2 a 6 (semente 1) @spec:AC-213 bolsões a até 20 células de uma bandeira têm 8 a 16 células; os mais longe, 2 a 6 (semente 1)",
+      "method": "jest-json"
+    },
+    "AC-214": {
+      "status": "pass",
+      "testName": "arte be19 @spec:AC-214 o bloco escuro tem paleta própria, mais escura que a parede e diferente da rocha @spec:AC-214 o bloco escuro tem paleta própria, mais escura que a parede e diferente da rocha",
+      "method": "jest-json"
+    },
+    "AC-215": {
+      "status": "pass",
+      "testName": "be19 — gerador do mapa em zonas @spec:AC-215 o minério é de 0,2% a 4% das paredes da base e de 1% a 8% das da terra de ninguém, e é mais comum no meio @spec:AC-215 o minério é de 0,2% a 4% das paredes da base e de 1% a 8% das da terra de ninguém, e é mais comum no meio",
+      "method": "jest-json"
+    },
+    "AC-216": {
+      "status": "fail",
+      "testName": "be19 — bloco escuro e minério da terra de ninguém @spec:AC-216 quebrar o minério do meio (5 socos) dá 1 de material industrial e nenhuma matéria @spec:AC-216 quebrar o minério do meio (5 socos) dá 1 de material industrial e nenhuma matéria",
+      "method": "jest-json"
+    },
+    "AC-217": {
+      "status": "fail",
+      "testName": "material industrial na tela @spec:AC-217 a barra mostra '3 de material industrial' @spec:AC-217 a barra mostra '3 de material industrial'",
+      "method": "jest-json"
+    },
+    "AC-218": {
+      "status": "pass",
+      "testName": "arte be19 @spec:AC-218 o minério é pedra com veios metálicos, diferente da parede da zona @spec:AC-218 o minério é pedra com veios metálicos, diferente da parede da zona",
+      "method": "jest-json"
+    },
+    "AC-219": {
+      "status": "pass",
+      "testName": "be19 — gerador do mapa em zonas @spec:AC-219 há uma única mineradora (2 × 2) nas colunas 61 a 98, com caminho vizinho (semente 1) @spec:AC-219 há uma única mineradora (2 × 2) nas colunas 61 a 98, com caminho vizinho (semente 1)",
+      "method": "jest-json"
+    },
+    "AC-220": {
+      "status": "pass",
+      "testName": "be19 — mineradora @spec:AC-220 desligada não dá nada; ligada, não entrega minério aos poucos (o prêmio é do evento do be51) @spec:AC-220 desligada não dá nada; ligada, não entrega minério aos poucos (o prêmio é do evento do be51)",
+      "method": "jest-json"
+    },
+    "AC-221": {
+      "status": "fail",
+      "testName": "be19 — mineradora @spec:AC-221 andar contra a mineradora, socos e Picareta não a quebram e o jogador não atravessa @spec:AC-221 andar contra a mineradora, socos e Picareta não a quebram e o jogador não atravessa",
+      "method": "jest-json"
+    },
+    "AC-222": {
+      "status": "pass",
+      "testName": "arte be19 @spec:AC-222 a mineradora é uma máquina com broca, diferente de parede, rocha e minério @spec:AC-222 a mineradora é uma máquina com broca, diferente de parede, rocha e minério",
+      "method": "jest-json"
+    },
+    "AC-223": {
+      "status": "pass",
+      "testName": "be19 — gerador do mapa em zonas @spec:AC-223 são 4 minas, todas na faixa de MINE_RADIUS células em volta do ferro-velho (semente 1) @spec:AC-223 são 4 minas, todas na faixa de MINE_RADIUS células em volta do ferro-velho (semente 1)",
+      "method": "jest-json"
+    },
+    "AC-224": {
+      "status": "pass",
+      "testName": "view da be19 @spec:AC-224 a mina chega ao jogador como bloco escuro, com a mesma vida @spec:AC-224 a mina chega ao jogador como bloco escuro, com a mesma vida",
+      "method": "jest-json"
+    },
+    "AC-225": {
+      "status": "fail",
+      "testName": "be19 — mina terrestre @spec:AC-225 quebrar a mina mata quem está a 2 células, poupa quem está a 4 e quebra as paredes do raio sem dar matéria @spec:AC-225 quebrar a mina mata quem está a 2 células, poupa quem está a 4 e quebra as paredes do raio sem dar matéria",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
