@@ -3,6 +3,7 @@ import { cheatOn } from "@/app/game/cheats";
 import { cornerWall } from "@/app/game/corner";
 import { pelletAngles, pelletDamage } from "@/app/game/pellets";
 import { aimingScope } from "@/app/game/scope";
+import { shotAngle } from "@/app/game/spread";
 import { terrainAt } from "@/app/game/structures";
 import { directionForAngle } from "@/app/game/grid";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
@@ -190,7 +191,8 @@ export function fire(cave: Cave, player: CavePlayer, now: number, boost?: { rang
   const stepMs = stepMsFor(slot.weapon) / (boost?.speed ?? 1);
   const start = muzzleOf(player);
   // Shotgun: vários chumbos em leque (pellets.ts); o resto, um tiro só na mira.
-  for (const angle of pelletAngles(slot.weapon, player.aimAngle)) {
+  // be48: Pistola e Sniper espalham sem mirar ou andando (spread.ts).
+  for (const angle of pelletAngles(slot.weapon, shotAngle(cave, player, slot.weapon, player.aimAngle, now))) {
     const projectile: Projectile = {
       id: nextProjectileId++,
       ownerId: player.id,

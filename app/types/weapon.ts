@@ -94,6 +94,8 @@ export type Weapon = WeaponSpec & {
   scope?: Scope;
   spin?: Spin;
   pellets?: Pellets;
+  // be48: até quantos graus para cada lado a bala sai da mira quando o jogador atira sem mirar ou andando.
+  inaccuracy?: number;
   plantable?: boolean;
   playerDamage?: number;
   dash?: number;

@@ -269,6 +269,8 @@ export type FlagState =
 export type MatchEnd = { team: Team; scorer: string; at: number; position: { x: number; y: number } };
 
 export type Cave = {
+  // be48: sorteio da dispersão dos tiros (os testes fixam; sem ele, Math.random).
+  random?: () => number;
   map: CaveMap;
   flagStates: Record<Team, FlagState>;
   // be42: bandeiras capturadas por cada time e quantas vencem a partida.
