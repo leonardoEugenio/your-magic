@@ -44,7 +44,7 @@ export function createCave(map: CaveMap, capturesToWin = 1): Cave {
   // be47: um espantalho de teste ao lado de cada casa.
   for (const { id, username, team, home } of dummiesFor(cave)) pinDummy(spawnPlayer(cave, id, username, team), home);
   // A mineradora nasce desligada: só produz com a bateria encaixada.
-  if (map.miner) cave.miner = { position: { ...map.miner }, battery: null, stored: 0, nextAt: 0, lastTick: 0, inside: new Map() };
+  if (map.miner) cave.miner = { position: { ...map.miner }, battery: null, nextAt: 0, lastTick: 0, inside: new Map() };
   return cave;
 }
 

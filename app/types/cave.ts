@@ -74,18 +74,19 @@ export type CaveMap = {
 // Retângulo de células do mapa: x, y é o canto de cima e da esquerda.
 export type Yard = { x: number; y: number; w: number; h: number };
 
-// A bateria encaixada na mineradora: de que time e de quem, e quando acaba.
-export type MinerBattery = { team: Team; ownerId: string; endsAt: number };
+// A bateria encaixada na mineradora (be51: o evento de permanência): de que time, quem encaixou,
+// quando começou e acaba, quem está no controle agora e, sem ninguém do time no círculo, até
+// quando dá para voltar (`graceUntil`).
+export type MinerBattery = { team: Team; ownerId: string; holderId: string; startedAt: number; endsAt: number; graceUntil?: number };
 
-// Mineradora (be19). Só produz com bateria: 1 minério industrial a cada 5 s,
-// guardado até MINER_CAPACITY e entregue a quem estiver na área (app/game/miner.ts).
+// Mineradora (be19). Com bateria, liga o evento de permanência do be51 (app/game/miner.ts).
 export type Miner = {
   position: Position;
   battery: MinerBattery | null;
-  stored: number;
+  // Próximo clique da máquina trabalhando (só som, a cada 5 s).
   nextAt: number;
   lastTick: number;
-  // Quem está na área e desde quando (para decidir quem recebe).
+  // Quem está no círculo do evento e desde quando (o controle passa para quem está há mais tempo).
   inside: Map<string, number>;
   // be34: o zumbido já começou nesta bateria (a view precisa ir uma vez quando ele começa).
   humming?: boolean;
@@ -95,7 +96,9 @@ export type Miner = {
 export type MinerHum = { dx: number; dy: number };
 
 // O que a tela recebe da mineradora (só quando alguma célula da área está à vista).
-export type MinerView = { x: number; y: number; area: Yard; on: boolean; remainingMs: number };
+// be51: `circle` é o círculo do evento (centro e raio em células), só com ela ligada; `grace` = o time
+// da bateria está fora do círculo (a tela pisca o círculo).
+export type MinerView = { x: number; y: number; area: Yard; on: boolean; remainingMs: number; circle?: { x: number; y: number; radius: number }; grace?: boolean };
 
 // Aviso para um jogador ou para um time inteiro.
 export type Notice = { code: NoticeCode; team?: Team; playerId?: string };
@@ -415,6 +418,9 @@ export type PlayerView = {
   slotDetails: (SlotView | null)[];
   // Mineradora ligada (bateria de algum time): de quem é e quanto falta para desligar.
   minerTimer?: { team: Team; remainingMs: number; totalMs: number };
+  // be51: ninguém do time da bateria no círculo do evento: quanto falta para a missão ser perdida
+  // (de `totalMs`). Só vai para o time da bateria.
+  minerGrace?: { remainingMs: number; totalMs: number };
   // Parceiros de time vivos, onde estiverem no mapa (o minimapa e as setas da borda
   // da tela mostram). Inimigo nunca vem aqui.
   allies?: { username: string; x: number; y: number }[];

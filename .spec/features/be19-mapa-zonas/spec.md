@@ -117,15 +117,15 @@ industrial sozinha, para ter um ponto valioso a disputar com o outro time.
 - **Então** há exatamente 1 mineradora de 2 × 2 células, com o canto nas colunas 61 a 98 (a pelo menos 10 células das bases), no meio de um ferro-velho aberto de 8 × 8 (510de63, 8f59b7f)
 - **E** pelo menos uma célula vizinha a ela é caminho
 
-#### AC-220 — A mineradora produz com a bateria, até um limite
+#### AC-220 — A mineradora só trabalha com a bateria
 
-<!-- 510de63: a mineradora só liga com a bateria encaixada e entrega a quem está no ferro-velho. -->
+<!-- 510de63: a mineradora só liga com a bateria encaixada. be51: a entrega de 1 minério a cada 5 s saiu;
+     o prêmio vem de uma vez no fim do evento de permanência (be51-evento-mineradora, AC-494 e AC-495). -->
 
-- **Dado** uma mineradora com a bateria encaixada
-- **Quando** passa o tempo com um jogador no ferro-velho
-- **Então** ele recebe 1 de material industrial a cada 5 segundos
-- **E** sem bateria ela não produz nada
-- **E** sem ninguém no ferro-velho ela guarda no máximo 5, que vão para o primeiro que entrar
+- **Dado** uma mineradora sem bateria, ou com a bateria encaixada e um jogador no ferro-velho
+- **Quando** passa o tempo
+- **Então** sem bateria ela não dá nada a ninguém
+- **E** com bateria ela não entrega minério aos poucos (o prêmio é do evento do be51)
 
 #### AC-221 — A mineradora não quebra nem deixa passar
 

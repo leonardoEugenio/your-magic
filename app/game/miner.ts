@@ -1,19 +1,23 @@
-import { addExplosion } from "@/app/game/charge";
-import { dockPoint, inYard } from "@/app/game/scrap-yard";
+import { dockPoint, MINER_SIZE } from "@/app/game/scrap-yard";
 import { emitSound } from "@/app/game/sound";
 import { SOUND_CATALOG } from "@/app/lib/sound-catalog";
-import type { Cave, CavePlayer, MinerHum, MinerView } from "@/app/types/cave";
+import type { Cave, CavePlayer, Miner, MinerHum, MinerView } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import type { NoticeCode } from "@/app/types/notice";
 
-// A mineradora (be19) com bateria: encaixada no ponto da frente dela, liga por
-// BATTERY_MS e produz 1 minério industrial a cada PRODUCE_MS (guarda até
-// MINER_CAPACITY). Quem recebe é decidido por prioridade, entre quem está na
-// área de ferro-velho (ver `recipientOf`). Lógica pura, sem React.
+// A mineradora (be19) com bateria liga o evento de permanência (be51): quem encaixou fica no
+// controle e precisa ficar BATTERY_MS no círculo em volta dela. No fim, quem está no controle
+// ganha REWARD. Se ele morre ou sai, o controle passa para o aliado que está há mais tempo no
+// círculo; sem ninguém do time nele, há GRACE_MS para voltar, senão a missão é perdida (a
+// bateria já foi gasta). Lógica pura, sem React.
 
-export const BATTERY_MS = 5 * 60_000;
+export const BATTERY_MS = 30_000;
+export const GRACE_MS = 3_000;
+export const REWARD = { industrial: 100, points: 200 };
+// Raio do círculo do evento, em células, a partir do meio da mineradora (cabe no ferro-velho 8 × 8).
+export const CIRCLE_RADIUS = 4;
+// A máquina trabalhando clica a cada PRODUCE_MS (só som).
 export const PRODUCE_MS = 5_000;
-export const MINER_CAPACITY = 5;
 // Até onde o jogador alcança o encaixe da bateria, em células.
 export const DOCK_REACH = 1.6;
 
@@ -24,6 +28,17 @@ const enemyOf = (team: Team): Team => (team === "vermelho" ? "azul" : "vermelho"
 // servidor mandaria uma view nova para todos, o tempo todo (pico de CPU no Fly).
 export const remainingSeconds = (endsAt: number, now: number) => Math.ceil(Math.max(0, endsAt - now) / 1000) * 1000;
 
+// O meio da mineradora 2 × 2: o centro do círculo. Como em `exact`, o número inteiro é o meio da
+// célula (o mesmo jeito do `dockPoint`).
+export const circleCenter = (miner: Miner) => ({ x: miner.position.x + (MINER_SIZE - 1) / 2, y: miner.position.y + (MINER_SIZE - 1) / 2 });
+
+// Conta como dentro do círculo: vivo, no chão e com o meio do boneco a até CIRCLE_RADIUS do centro.
+export function inCircle(miner: Miner, player: CavePlayer): boolean {
+  if (player.dead || player.floor !== 0) return false;
+  const center = circleCenter(miner);
+  return Math.hypot(player.exact.x - center.x, player.exact.y - center.y) <= CIRCLE_RADIUS;
+}
+
 export type PlaceResult = "placed" | "far" | "busy" | "no-miner";
 
 const FAILURE_NOTICE: Record<Exclude<PlaceResult, "placed">, NoticeCode> = {
@@ -32,8 +47,8 @@ const FAILURE_NOTICE: Record<Exclude<PlaceResult, "placed">, NoticeCode> = {
   "no-miner": "BATTERY_NO_MINER",
 };
 
-// Encaixa a bateria que o jogador tem na mão. Liga a mineradora, avisa os dois
-// times (o inimigo ouve o alarme, sem saber onde) e a bateria some do inventário.
+// Encaixa a bateria que o jogador tem na mão. Liga o evento com ele no controle, avisa os
+// dois times (o inimigo ouve o alarme, sem saber onde) e a bateria some do inventário.
 export function placeBattery(cave: Cave, player: CavePlayer, now: number): PlaceResult {
   const miner = cave.miner;
   let result: PlaceResult = "placed";
@@ -47,9 +62,8 @@ export function placeBattery(cave: Cave, player: CavePlayer, now: number): Place
     if (result !== "placed") cave.notices.push({ code: FAILURE_NOTICE[result], playerId: player.id });
     return result;
   }
-  miner.battery = { team: player.team, ownerId: player.id, endsAt: now + BATTERY_MS };
+  miner.battery = { team: player.team, ownerId: player.id, holderId: player.id, startedAt: now, endsAt: now + BATTERY_MS };
   miner.nextAt = now + PRODUCE_MS;
-  miner.stored = 0;
   miner.humming = false;
   // be34: a partida com alarme, ouvida até 50 células.
   emitSound(cave, "mineradora-liga", miner.position);
@@ -57,34 +71,30 @@ export function placeBattery(cave: Cave, player: CavePlayer, now: number): Place
   return "placed";
 }
 
-// Quem recebe o minério agora (ou ninguém). Só conta quem está na área, no
-// chão. O time que encaixou a bateria tem a preferência: o próprio jogador que
-// encaixou, se estiver na área; senão, quem está há mais tempo nela. Se o time
-// inimigo tem MAIS jogadores na área, a preferência passa para ele: o primeiro
-// inimigo que entrou, depois o segundo, e assim por diante.
-export function recipientOf(cave: Cave): CavePlayer | undefined {
-  const miner = cave.miner;
-  const battery = miner?.battery;
-  if (!miner || !battery) return undefined;
-  const inArea = [...cave.players.values()].filter((player) => miner.inside.has(player.id));
-  const oldestFirst = (players: CavePlayer[]) => [...players].sort((a, b) => (miner.inside.get(a.id) ?? 0) - (miner.inside.get(b.id) ?? 0))[0];
-  const own = inArea.filter((player) => player.team === battery.team);
-  const enemy = inArea.filter((player) => player.team !== battery.team);
-  if (enemy.length > own.length) return oldestFirst(enemy);
-  return own.find((player) => player.id === battery.ownerId) ?? oldestFirst(own);
+// Quem fica no controle agora: o do controle, se segue no círculo; senão o aliado que está há
+// mais tempo nele; senão ninguém (começa ou segue o prazo de GRACE_MS).
+function holderNow(cave: Cave, miner: Miner, team: Team, holderId: string): CavePlayer | undefined {
+  const current = cave.players.get(holderId);
+  if (current && miner.inside.has(current.id)) return current;
+  const allies = [...cave.players.values()].filter((player) => player.team === team && miner.inside.has(player.id));
+  return allies.sort((a, b) => (miner.inside.get(a.id) ?? 0) - (miner.inside.get(b.id) ?? 0))[0];
 }
 
-// Um tick do jogo: quem está na área, fim da bateria, produção e entrega.
+function switchOff(miner: Miner) {
+  miner.battery = null;
+  miner.humming = false;
+}
+
+// Um tick do jogo: quem está no círculo, o controle, o prazo de 3 s, o fim do evento e o som.
 // Devolve true se algo mudou (a tela precisa de uma view nova).
 export function stepMiner(cave: Cave, now: number): boolean {
   const miner = cave.miner;
-  const yard = cave.map.yard;
-  if (!miner || !yard) return false;
+  if (!miner) return false;
   miner.lastTick = now;
 
   const present = new Set<string>();
   for (const player of cave.players.values()) {
-    if (player.dead || player.floor !== 0 || !inYard(yard, player.position.x, player.position.y)) continue;
+    if (!inCircle(miner, player)) continue;
     present.add(player.id);
     if (!miner.inside.has(player.id)) miner.inside.set(player.id, now);
   }
@@ -92,31 +102,45 @@ export function stepMiner(cave: Cave, now: number): boolean {
 
   const battery = miner.battery;
   if (!battery) return false;
-  if (now >= battery.endsAt) {
-    // A bateria acabou: se autodestrói e a mineradora desliga.
-    miner.battery = null;
-    miner.stored = 0;
-    const dock = dockPoint(miner.position);
-    addExplosion(cave, { x: Math.round(dock.x), y: Math.round(dock.y) }, 1);
-    cave.notices.push({ code: "MINER_OFF_OWN", team: battery.team });
+  const holder = holderNow(cave, miner, battery.team, battery.holderId);
+  let changed = false;
+  if (holder && holder.id !== battery.holderId) {
+    battery.holderId = holder.id;
+    cave.notices.push({ code: "MINER_HOLDER", playerId: holder.id });
+    changed = true;
+  }
+  if (holder && battery.graceUntil !== undefined) {
+    delete battery.graceUntil;
+    changed = true;
+  }
+  if (!holder && battery.graceUntil === undefined) {
+    battery.graceUntil = now + GRACE_MS;
+    changed = true;
+  }
+  const lost = !holder && (now >= (battery.graceUntil ?? Infinity) || now >= battery.endsAt);
+  if (lost) {
+    switchOff(miner);
+    cave.notices.push({ code: "MINER_LOST", team: battery.team });
+    return true;
+  }
+  if (holder && now >= battery.endsAt) {
+    holder.industrial += REWARD.industrial;
+    holder.points += REWARD.points;
+    switchOff(miner);
+    cave.notices.push({ code: "MINER_DONE", playerId: holder.id });
     return true;
   }
   // be34: o zumbido começa agora: as views precisam levá-lo.
-  const humStarts = !miner.humming && now >= battery.endsAt - BATTERY_MS + MINER_HUM_DELAY_MS;
-  if (humStarts) miner.humming = true;
-  let produced = false;
-  while (now >= miner.nextAt) {
-    miner.nextAt += PRODUCE_MS;
-    miner.stored = Math.min(MINER_CAPACITY, miner.stored + 1);
-    produced = true;
+  if (!miner.humming && now >= battery.startedAt + MINER_HUM_DELAY_MS) {
+    miner.humming = true;
+    changed = true;
   }
-  // be29: o clique da máquina a cada minério (um só, mesmo se o servidor atrasou).
-  if (produced) emitSound(cave, "clique-mineradora", miner.position);
-  const recipient = recipientOf(cave);
-  if (!recipient || miner.stored === 0) return humStarts;
-  recipient.industrial += miner.stored;
-  miner.stored = 0;
-  return true;
+  // be29: o clique da máquina trabalhando (um só, mesmo se o servidor atrasou).
+  if (now >= miner.nextAt) {
+    while (now >= miner.nextAt) miner.nextAt += PRODUCE_MS;
+    emitSound(cave, "clique-mineradora", miner.position);
+  }
+  return changed;
 }
 
 // be34: o zumbido começa quando termina o som de partida (mineradora-liga, ~1,1 s).
@@ -127,7 +151,7 @@ export const MINER_HUM_DELAY_MS = 1100;
 export function minerHumFor(cave: Cave, player: CavePlayer, now: number): MinerHum | undefined {
   const battery = cave.miner?.battery;
   if (!cave.miner || !battery || now >= battery.endsAt) return undefined;
-  if (now < battery.endsAt - BATTERY_MS + MINER_HUM_DELAY_MS) return undefined;
+  if (now < battery.startedAt + MINER_HUM_DELAY_MS) return undefined;
   const dx = cave.miner.position.x - player.exact.x;
   const dy = cave.miner.position.y - player.exact.y;
   if (Math.hypot(dx, dy) >= SOUND_CATALOG["mineradora-ligada"].profile.range) return undefined;
@@ -135,7 +159,7 @@ export function minerHumFor(cave: Cave, player: CavePlayer, now: number): MinerH
 }
 
 // O que a tela recebe: a posição e a área, se alguma célula da área está à
-// vista (ou no cheat "ver tudo"); e se está ligada e por quanto tempo.
+// vista (ou no cheat "ver tudo"); e se está ligada, por quanto tempo e o círculo do evento.
 export function minerView(cave: Cave, sightRows: string[], reveal: boolean): MinerView | undefined {
   const { miner } = cave;
   const yard = cave.map.yard;
@@ -151,7 +175,16 @@ export function minerView(cave: Cave, sightRows: string[], reveal: boolean): Min
   }
   if (!seen) return undefined;
   const remaining = miner.battery ? remainingSeconds(miner.battery.endsAt, miner.lastTick) : 0;
-  return { x: miner.position.x, y: miner.position.y, area: yard, on: miner.battery !== null, remainingMs: remaining };
+  const view: MinerView = { x: miner.position.x, y: miner.position.y, area: yard, on: miner.battery !== null, remainingMs: remaining };
+  if (!miner.battery) return view;
+  return { ...view, circle: { ...circleCenter(miner), radius: CIRCLE_RADIUS }, ...(miner.battery.graceUntil !== undefined && { grace: true }) };
+}
+
+// be51: o contador para voltar ao círculo, só para o time da bateria e só durante o prazo.
+export function minerGrace(cave: Cave, team: Team): { remainingMs: number; totalMs: number } | undefined {
+  const battery = cave.miner?.battery;
+  if (!battery || battery.team !== team || battery.graceUntil === undefined) return undefined;
+  return { remainingMs: remainingSeconds(battery.graceUntil, cave.miner!.lastTick), totalMs: GRACE_MS };
 }
 
 // Mineradora ligada: de que time é a bateria e quanto falta para ela desligar. Vai para

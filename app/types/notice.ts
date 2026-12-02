@@ -4,7 +4,10 @@
 export const NOTICE_CODES = [
   "MINER_ON_ENEMY",
   "MINER_ON_OWN",
-  "MINER_OFF_OWN",
+  // be51: o evento da mineradora — quem assumiu o controle, a missão cumprida (para quem ganhou) e a perdida (o time).
+  "MINER_HOLDER",
+  "MINER_DONE",
+  "MINER_LOST",
   "BATTERY_FAR",
   "BATTERY_BUSY",
   "BATTERY_NO_MINER",

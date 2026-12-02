@@ -26,6 +26,6 @@ describe("tempo da mineradora em segundos", () => {
     const second = buildView(cave, "p1", 2100);
     expect(second.minerTimer).toEqual(first.minerTimer);
     expect(second.miner).toEqual(first.miner);
-    expect(minerTimer(cave, 2100)?.remainingMs).toBe(299_000);
+    expect(minerTimer(cave, 2100)?.remainingMs).toBe(29_000);
   });
 });

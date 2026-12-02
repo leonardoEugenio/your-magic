@@ -8,9 +8,11 @@ export type NoticeTone = "alarm" | "good" | "info";
 export type NoticeIcon = { item: string } | { flag: "mine" | "enemy" };
 
 export const NOTICE_INFO: Record<NoticeCode, { title: string; message: string; sound: "alarm" | "chime" | null; tone: NoticeTone; icon: NoticeIcon }> = {
-  MINER_ON_ENEMY: { title: "Alerta!", message: "O time inimigo ligou a mineradora.", sound: "alarm", tone: "alarm", icon: { item: "bateria" } },
-  MINER_ON_OWN: { title: "Mineradora ligada", message: "Seu time ligou a mineradora por 5 minutos.", sound: "chime", tone: "good", icon: { item: "bateria" } },
-  MINER_OFF_OWN: { title: "Mineradora desligada", message: "A bateria acabou.", sound: null, tone: "info", icon: { item: "bateria" } },
+  MINER_ON_ENEMY: { title: "Alerta!", message: "O time inimigo ligou a mineradora. Derrube eles do círculo azul antes de 30 segundos!", sound: "alarm", tone: "alarm", icon: { item: "bateria" } },
+  MINER_ON_OWN: { title: "Evento da mineradora", message: "Fique 30 segundos no círculo azul. No fim, ganhe 100 de industrial e 200 materiais!", sound: "chime", tone: "good", icon: { item: "bateria" } },
+  MINER_HOLDER: { title: "Você está no controle", message: "Fique no círculo azul até o fim do evento.", sound: "chime", tone: "good", icon: { item: "bateria" } },
+  MINER_DONE: { title: "Missão cumprida!", message: "Você ganhou 100 de industrial e 200 materiais.", sound: "chime", tone: "good", icon: { item: "industrial" } },
+  MINER_LOST: { title: "Missão perdida", message: "Ninguém ficou no círculo. Compre uma bateria nova para tentar de novo.", sound: "alarm", tone: "alarm", icon: { item: "bateria" } },
   BATTERY_FAR: { title: "Bateria", message: "Chegue mais perto do encaixe da mineradora.", sound: null, tone: "info", icon: { item: "bateria" } },
   BATTERY_BUSY: { title: "Bateria", message: "A mineradora já está ligada.", sound: null, tone: "info", icon: { item: "bateria" } },
   BATTERY_NO_MINER: { title: "Bateria", message: "Não há mineradora neste mapa.", sound: null, tone: "info", icon: { item: "bateria" } },
