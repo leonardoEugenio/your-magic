@@ -23,7 +23,6 @@ function clearLine(from: Position, to: Position, blocks: (x: number, y: number) 
   const dy = Math.abs(to.y - from.y);
   const stepX = from.x < to.x ? 1 : -1;
   const stepY = from.y < to.y ? 1 : -1;
-  const targetBlocks = blocks(to.x, to.y);
   let error = dx - dy;
   let x = from.x;
   let y = from.y;
@@ -46,7 +45,8 @@ function clearLine(from: Position, to: Position, blocks: (x: number, y: number) 
     // Uma parede alvo aparece; duas paredes adjacentes vedam a quina atrás delas. A exceção
     // vale só para o último passo (a própria parede alvo): uma parede mais longe, atrás de
     // uma quina fechada, continua escondida mesmo com o bloco do meio quebrado.
-    if (x !== previousX && y !== previousY && !(isTarget && targetBlocks)) {
+    // (A parede alvo só é consultada aqui, quando a regra precisa dela.)
+    if (x !== previousX && y !== previousY && !(isTarget && blocks(to.x, to.y))) {
       if (blocks(x, previousY) && blocks(previousX, y)) return false;
     }
   }
@@ -76,10 +76,17 @@ function sightGrid(cave: Cave): Uint8Array {
 
 // O mapa inteiro visto de `origin`. As 9 600 linhas só leem a grade pronta (sightGrid): o resultado é o
 // mesmo de traçar com `opaque`, e sai mais rápido. `toChar` troca o caractere de cada célula visível.
-export function visibleMapRows(cave: Cave, origin: Position, toChar: (cell: CellChar) => string = (cell) => cell): string[] {
+// `consulted` (opcional) recebe 1 em cada célula cuja grade as linhas leram: se uma célula não lida muda,
+// o resultado não muda (a não ser que ela esteja à vista, porque aí o caractere dela aparece).
+export function visibleMapRows(cave: Cave, origin: Position, toChar: (cell: CellChar) => string = (cell) => cell, consulted?: Uint8Array): string[] {
   const { width, height, cells } = cave.map;
   const grid = sightGrid(cave);
-  const blocks = (x: number, y: number) => x < 0 || y < 0 || x >= width || y >= height || grid[y * width + x] === 1;
+  const blocks = (x: number, y: number) => {
+    if (x < 0 || y < 0 || x >= width || y >= height) return true;
+    const index = y * width + x;
+    if (consulted) consulted[index] = 1;
+    return grid[index] === 1;
+  };
   const rows: string[] = [];
   const chars: string[] = new Array(width);
   for (let y = 0; y < height; y++) {

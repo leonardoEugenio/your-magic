@@ -104,7 +104,7 @@ function armorSprite(player: CavePlayer): Pick<SpriteState, "armor" | "maxHealth
 }
 
 // Visão do mapa guardada por jogador: vale até ele mudar de célula ou o mapa mudar (AC-228, AC-230).
-type SightMemory = { x: number; y: number; mapVersion: number; blockers: string; sightRows: string[] };
+type SightMemory = { x: number; y: number; mapVersion: number; blockers: string; sightRows: string[]; consulted: Uint8Array };
 const sightMemories = new WeakMap<Cave, Map<string, SightMemory>>();
 
 function sightRowsOf(cave: Cave, playerId: string, position: Position): string[] {
@@ -120,10 +120,29 @@ function sightRowsOf(cave: Cave, playerId: string, position: Position): string[]
   const mapVersion = cave.map.version ?? 0;
   const sameCell = memory !== undefined && memory.x === position.x && memory.y === position.y && memory.blockers === blockers;
   if (sameCell && memory.mapVersion === mapVersion) return memory.sightRows;
+  // O mapa mudou, mas talvez longe: se nenhuma célula que mudou foi lida pelas linhas nem está à vista,
+  // a visão é a mesma (só a versão guardada anda).
+  if (sameCell && !sightChangedBy(cave, memory)) {
+    memory.mapVersion = mapVersion;
+    return memory.sightRows;
+  }
   // A mina vai para o jogador como bloco escuro (AC-224).
-  const sightRows = visibleMapRows(cave, position, viewChar);
-  memories.set(playerId, { x: position.x, y: position.y, mapVersion, blockers, sightRows });
+  const consulted = new Uint8Array(cave.map.width * cave.map.height);
+  const sightRows = visibleMapRows(cave, position, viewChar, consulted);
+  memories.set(playerId, { x: position.x, y: position.y, mapVersion, blockers, sightRows, consulted });
   return sightRows;
+}
+
+// Alguma célula que mudou desde a visão guardada pesa nela? (lida pelas linhas, ou à vista.) Sem a lista
+// de mudanças (mapa de teste mexido direto), responde que sim: refaz.
+function sightChangedBy(cave: Cave, memory: SightMemory): boolean {
+  const { changes, width } = cave.map;
+  if (!changes || changes.length !== cave.map.version) return true;
+  for (let v = memory.mapVersion; v < changes.length; v++) {
+    const index = changes[v];
+    if (memory.consulted[index] === 1 || memory.sightRows[Math.floor(index / width)][index % width] !== HIDDEN) return true;
+  }
+  return false;
 }
 
 // be34: o zumbido entra na view só quando há (sem a chave, a view fica igual à de antes).

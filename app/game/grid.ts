@@ -17,7 +17,8 @@ export function cellAt(map: CaveMap, x: number, y: number): CellChar | undefined
 export function setCell(map: CaveMap, index: number, char: CellChar): void {
   if (map.cells[index] === char) return;
   map.cells[index] = char;
-  map.version = (map.version ?? 0) + 1;
+  (map.changes ??= []).push(index);
+  map.version = map.changes.length;
 }
 
 export function stepFrom(position: Position, direction: Direction, distance = 1): Position {

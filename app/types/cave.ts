@@ -60,6 +60,9 @@ export type CaveMap = {
   cells: CellChar[];
   // Quantas vezes uma célula mudou na partida (ausente = nenhuma).
   version?: number;
+  // Índice de cada célula que mudou, na ordem (changes[v] mudou ao ir da versão v para v + 1): a visão
+  // guardada de um jogador olha só as que mudaram desde a dela.
+  changes?: number[];
   flags: Record<Team, Position>;
   // Canto de cima e da esquerda da mineradora de 2 × 2 (be19); ausente = sem mineradora.
   miner?: Position;
