@@ -1,0 +1,42 @@
+{
+  "feature": "be50-veias-industriais",
+  "timestamp": "2026-12-02T18:22:06.602Z",
+  "gitRev": "ab35528",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 815,
+  "results": {
+    "AC-488": {
+      "status": "pass",
+      "testName": "be50 — veias de minério industrial @spec:AC-488 a chance começa em 15% e divide por 1,5 a cada geração @spec:AC-488 a chance começa em 15% e divide por 1,5 a cada geração",
+      "method": "jest-json"
+    },
+    "AC-489": {
+      "status": "pass",
+      "testName": "be50 — veias de minério industrial @spec:AC-489 o vizinho do filho nasce com sorteio abaixo de 10% (sorteio 0.09 → i) @spec:AC-489 o vizinho do filho nasce com sorteio abaixo de 10% (sorteio 0.09 → i)",
+      "method": "jest-json"
+    },
+    "AC-490": {
+      "status": "pass",
+      "testName": "be50 — veias de minério industrial @spec:AC-490 a veia só cresce sobre parede roxa ou escura @spec:AC-490 a veia só cresce sobre parede roxa ou escura",
+      "method": "jest-json"
+    },
+    "AC-491": {
+      "status": "pass",
+      "testName": "be50 — veias de minério industrial @spec:AC-491 no mapa gerado, pelo menos 30% dos minérios estão colados em outro @spec:AC-491 no mapa gerado, pelo menos 30% dos minérios estão colados em outro",
+      "method": "jest-json"
+    },
+    "AC-492": {
+      "status": "pass",
+      "testName": "be50 — veias de minério industrial @spec:AC-492 nasce mais minério: de 2% a 4% das paredes da base e de 4,5% a 8% das do meio @spec:AC-492 nasce mais minério: de 2% a 4% das paredes da base e de 4,5% a 8% das do meio",
+      "method": "jest-json"
+    },
+    "AC-493": {
+      "status": "pass",
+      "testName": "be50 — veias de minério industrial @spec:AC-493 na base as veias são menores: a chance começa em 7,5% e as veias têm menos minério que as do meio @spec:AC-493 na base as veias são menores: a chance começa em 7,5% e as veias têm menos minério que as do meio",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
