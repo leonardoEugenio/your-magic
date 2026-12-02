@@ -5,7 +5,7 @@
 ## T-193 — 5 de material industrial nas armas da loja (menos o Arco) [pendente]
 
 - Refs: US-157, AC-481, AC-482
-- Arquivos: app/game/shop-catalog.ts, __tests__/game/be48-custo-industrial.test.ts
+- Arquivos: app/game/shop-catalog.ts, __tests__/game/be48-custo-industrial.test.ts, __tests__/game/be45-vender-jogar-fora.test.ts
 - Notas: o campo `industrialPrice` e a mensagem "no-industrial" já existem (be32).
 
 ## T-194 — Dispersão da Pistola e da Sniper sem mira ou andando [pendente]
