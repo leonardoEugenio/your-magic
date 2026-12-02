@@ -33,7 +33,8 @@ import { weaponWait } from "@/app/game/weapon-wait";
 import { projectileWidthOf } from "@/app/game/projectile";
 import { turretReloadView } from "@/app/game/turret";
 import { warehouseView } from "@/app/game/warehouse";
-import { shopIsNearest } from "@/app/game/shop-counter";
+import { nearOwnShop, shopIsNearest } from "@/app/game/shop-counter";
+import { sellValue } from "@/app/game/shop";
 import { healHintView } from "@/app/game/potion";
 import { groundItemsView } from "@/app/game/ground-items";
 
@@ -55,7 +56,19 @@ function slotView(slot: WeaponSlot): SlotView {
     ammoIndustrialCost: isRanged(slot.weapon) ? (slot.weapon.ammoIndustrialCost ?? 0) : 0,
     ...(slot.weapon.scope && { scope: slot.weapon.scope, range: slot.weapon.max_range }),
     ...(slot.weapon.draw && { draw: true }),
+    ...withSellValue(slot),
   };
+}
+
+// be45: só o item que veio da loja leva o valor de venda (arma da IA, não).
+function withSellValue(slot: WeaponSlot) {
+  const value = sellValue(slot);
+  return value ? { sellValue: value } : {};
+}
+
+// be45: perto da loja da própria casa (a mesma distância da compra), o inventário deixa vender.
+function withCanSell(cave: Cave, me: CavePlayer) {
+  return nearOwnShop(cave, me) ? { canSell: true } : {};
 }
 
 function spriteOf(player: CavePlayer): SpriteState {
@@ -266,6 +279,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     ammoStock: { ...me.ammoStock },
     ...withWarehouse(cave, me),
     ...withShopNear(cave, me),
+    ...withCanSell(cave, me),
     plantedCharges: cave.charges.filter((charge) => charge.ownerId === playerId).length,
     team: me.team,
     aimAngle: me.aimAngle,

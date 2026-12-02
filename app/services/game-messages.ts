@@ -6,6 +6,7 @@ import {
   WAREHOUSE_ERROR_MESSAGES,
   FORGE_ERROR_MESSAGES,
   SHOP_ERROR_MESSAGES,
+  SELL_ERROR_MESSAGES,
   type ClientMessage,
 } from "@/app/lib/room-messages";
 import type { CaveSession } from "@/app/services/cave-session";
@@ -35,6 +36,17 @@ export function handleGameMessage(game: Game, socket: WebSocket, playerId: strin
   }
   if (message.type === "quickMove") {
     if (cave.quickMove(playerId, message.from)) views.now();
+    return;
+  }
+  if (message.type === "sellItem") {
+    const result = cave.sellItem(playerId, message.from);
+    if (result === "sold") views.now();
+    if (result === "far") send(socket, { type: "error", code: "VENDA_LONGE", message: SELL_ERROR_MESSAGES.VENDA_LONGE });
+    if (result === "not-sellable") send(socket, { type: "error", code: "NAO_VENDE", message: SELL_ERROR_MESSAGES.NAO_VENDE });
+    return;
+  }
+  if (message.type === "discardItem") {
+    if (cave.discardItem(playerId, message.from)) views.now();
     return;
   }
   if (message.type === "draw") {
