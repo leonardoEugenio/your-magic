@@ -13,6 +13,8 @@ export const MOVE_STEP_MS = 50;
 export const CELLS_PER_SECOND = 5;
 // Cheat de teste "velocidade dobrada".
 export const TURBO_SPEED = 2;
+// be46: girando o machado, o boneco anda 50% mais rápido (servidor e previsão da tela).
+export const SPIN_SPEED = 1.5;
 export const STEP_DISTANCE = (CELLS_PER_SECOND * MOVE_STEP_MS) / 1000;
 export const BODY_HALF = 0.3;
 // Desalinhamento máximo que o "ajuste de corredor" corrige: encostar de leve

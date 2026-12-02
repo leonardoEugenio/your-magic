@@ -8,10 +8,10 @@ import {
   SLOT_COUNT,
 } from "@/app/types/cave";
 import { angleForDirection, directionForAngle } from "@/app/game/grid";
-import { facingFor, MOVE_STEP_MS, stepBody, TURBO_SPEED } from "@/app/game/body";
+import { facingFor, MOVE_STEP_MS, SPIN_SPEED, stepBody, TURBO_SPEED } from "@/app/game/body";
 import { cheatOn } from "@/app/game/cheats";
 import { AIM_SPEED, aimingScope, setAiming } from "@/app/game/scope";
-import { SPIN_SPEED, startSpin } from "@/app/game/spin";
+import { startSpin } from "@/app/game/spin";
 import { BACKPACK_SIZE, heldSlot } from "@/app/game/inventory";
 import { noWarehouses } from "@/app/game/warehouse";
 import { emptyAmmo } from "@/app/types/resources";
