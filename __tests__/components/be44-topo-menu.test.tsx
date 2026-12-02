@@ -5,7 +5,7 @@ import { useGameMenu, useGameMenuKey } from "@/app/hooks/use-game-menu";
 import { SHEETS } from "@/app/lib/sprites";
 import type { PlayerView } from "@/app/types/cave";
 
-const view = { points: 12, industrial: 3, arrowAngle: 45, cheats: [], score: { vermelho: 1, azul: 0, target: 3 } } as unknown as PlayerView;
+const view = { points: 12, industrial: 3, cheats: [], score: { vermelho: 1, azul: 0, target: 3 } } as unknown as PlayerView;
 
 const pressEscape = () => act(() => void fireEvent.keyDown(window, { key: "Escape" }));
 
@@ -40,7 +40,8 @@ describe("be44 — topo e menu do jogo", () => {
     expect(frames(resources)).toEqual(expect.arrayContaining(["pilula-ouro-esq", "pilula-ouro-meio", "pilula-ouro-dir"]));
     expect(within(resources).getByLabelText("Materiais: 12")).toBeInTheDocument();
     expect(within(resources).getByLabelText("Material industrial: 3")).toBeInTheDocument();
-    expect(within(resources).getByRole("img", { name: "Seta para a bandeira inimiga" })).toHaveAttribute("data-angle", "45");
+    // A bússola para a bandeira inimiga saiu do jogo.
+    expect(within(top).queryByRole("img", { name: /bandeira inimiga/ })).not.toBeInTheDocument();
 
     // O placar mora no meio do topo.
     expect(within(top).getByRole("status", { name: /Placar/ })).toBeInTheDocument();

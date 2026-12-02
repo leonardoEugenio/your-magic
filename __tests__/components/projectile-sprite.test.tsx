@@ -13,7 +13,6 @@ function view(): PlayerView {
     selectedSlot: 0,
     points: 0,
     team: "vermelho",
-    arrowAngle: 0,
     projectiles: [{ x: 12, y: 7, direction: "right", weaponType: "projetil" }],
     cracks: [],
   };

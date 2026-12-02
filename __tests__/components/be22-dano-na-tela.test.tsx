@@ -14,7 +14,6 @@ function view(health: number): PlayerView {
     selectedSlot: 0,
     points: 0,
     team: "vermelho",
-    arrowAngle: 0,
     projectiles: [],
     cracks: [],
   };

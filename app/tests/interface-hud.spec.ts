@@ -30,20 +30,19 @@ const openMenu = async (page: Page) => {
   return page.getByRole("dialog", { name: "Menu" });
 };
 
-test("@spec:AC-090 o topo traz matéria, seta e o menu (com a troca de time) numa faixa de até 64 px sem cobrir a caverna", async ({ browser }) => {
+test("@spec:AC-090 o topo traz matéria e o menu (com a troca de time) numa faixa de até 64 px sem cobrir a caverna", async ({ browser }) => {
   const page = await enterCave(browser);
   const hud = page.locator('[data-hud="top"]');
 
   // Recém-chegado: o número de materiais acompanha o da view.
   await expect(hud.getByLabel(/^Materiais: \d+$/)).toBeVisible();
-  await expect(hud.locator("svg").first()).toBeVisible();
-  await expect(hud.getByRole("img", { name: "Seta para a bandeira inimiga" })).toBeVisible();
   await expect(hud.getByRole("button", { name: "Menu" })).toBeVisible();
+  // A bússola para a bandeira inimiga saiu do jogo.
+  await expect(hud.getByRole("img", { name: /bandeira inimiga/ })).toHaveCount(0);
 
-  // Uma única faixa: os três itens ficam na mesma linha.
+  // Uma única faixa: os itens ficam na mesma linha.
   const boxes = await Promise.all([
     hud.getByLabel(/^Materiais/).boundingBox(),
-    hud.getByRole("img", { name: "Seta para a bandeira inimiga" }).boundingBox(),
     hud.getByRole("button", { name: "Menu" }).boundingBox(),
   ]);
   const hudBox = await hud.boundingBox();
@@ -106,7 +105,6 @@ test("@spec:AC-435 o topo em pixel art: FPS e ping e os recursos à esquerda, o 
   await expect(perf).toContainText("Ping");
   await expect(resources.getByLabel(/^Materiais: \d+$/)).toBeVisible();
   await expect(resources.getByLabel(/^Material industrial: \d+$/)).toBeVisible();
-  await expect(resources.getByRole("img", { name: "Seta para a bandeira inimiga" })).toBeVisible();
   // O ícone do menu é pixel art (a folha hud/topo), não um caractere.
   await expect(menu.locator('[data-item-icon="menu"]')).toHaveCSS("background-image", /sprites\/hud\/topo\.png/);
 

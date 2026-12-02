@@ -80,7 +80,6 @@ describe("barras de status (be23)", () => {
     const view = {
       self: { username: "a", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps: 0, punches: 0, forges: 0, health: 50, dashes: 0 },
       points: 0,
-      arrowAngle: 0,
     } as unknown as PlayerView;
     const { container } = render(<CaveHud view={view} onSwitchTeam={() => {}} />);
     expect(container.querySelector("[data-hud='top']")).toBeInTheDocument();

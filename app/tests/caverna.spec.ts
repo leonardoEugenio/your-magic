@@ -109,13 +109,3 @@ test("@spec:AC-017 a tela mostra só a região ao redor do jogador", async ({ br
   await expectSelfOnCell(page, cell(page, CENTER.x, CENTER.y));
 });
 
-test("@spec:AC-020 seta aponta para a bandeira inimiga", async ({ browser }) => {
-  const page = await enterCave(browser, "Vermelho");
-  const arrow = page.getByRole("img", { name: "Seta para a bandeira inimiga" });
-  // Base vermelha à esquerda, bandeira azul à direita: a seta aponta (quase) para a direita.
-  const before = Number(await arrow.getAttribute("data-angle"));
-  expect(Math.abs(before)).toBeLessThan(45);
-
-  await step(page, "d");
-  await expect(arrow).not.toHaveAttribute("data-angle", String(before));
-});

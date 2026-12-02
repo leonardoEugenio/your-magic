@@ -40,7 +40,6 @@ function viewAt(originX: number, originY: number, steps: number, players: Visibl
     selectedSlot: 0,
     points: 0,
     team: "vermelho",
-    arrowAngle: 0,
     projectiles: [],
     cracks: [],
   };

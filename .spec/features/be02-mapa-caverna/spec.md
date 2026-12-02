@@ -138,20 +138,9 @@ paredes, para que explorar a caverna seja parte do jogo.
 - **Então** nenhum dos dois aparece na tela do outro
 - **E** assim que um caminho aberto liga os dois dentro da janela, eles passam a se ver
 
-### US-007 — Seta para a bandeira inimiga
-
-Como jogador, quero uma seta sempre apontando para a bandeira inimiga, para
-saber para onde cavar mesmo sem enxergá-la.
-
-#### AC-020 — Seta aponta para a bandeira inimiga
-
-- **Dado** um jogador do time Vermelho na sua base
-- **Quando** a tela da caverna é exibida
-- **Então** a seta aponta para a direita, na direção da bandeira azul
-- **E** quando o jogador se move, a seta é recalculada a partir da nova posição
-
 ## Fora de escopo
 
+- Seta para a bandeira inimiga (antiga US-007, AC-020): retirada na be44-hud-informacoes a pedido do usuário.
 - Capturar, carregar ou devolver bandeiras, pontuação de partida e vitória.
 - Usar os pontos de matéria (construir paredes, magias).
 - Melhorar o alcance ou o ritmo do soco e outras armas (só o soco inicial existe).

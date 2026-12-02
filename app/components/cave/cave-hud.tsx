@@ -7,7 +7,6 @@ import { ItemIcon } from "@/app/components/cave/item-icon";
 import { PerfStats } from "@/app/components/cave/perf-stats";
 import { ScoreBoard } from "@/app/components/cave/score-board";
 import { SHEETS } from "@/app/lib/sprites";
-import { ArrowIcon } from "./hud-icons";
 
 type CaveHudProps = {
   view: PlayerView;
@@ -53,7 +52,7 @@ function Rail() {
 }
 
 // Faixa do topo: a barra de pedra corre a tela toda; à esquerda a pílula de pedra com FPS e ping e a
-// pílula dourada com os recursos (e a seta para a bandeira inimiga, ASM-307); no meio o placar,
+// pílula dourada com os recursos; no meio o placar,
 // pendurado na barra (passa da altura do topo, por cima da área do jogo); à direita o botão do menu.
 // O recuo respeita a área segura do celular.
 export function CaveHud({ view, menuOpen = false, onOpenMenu = () => {} }: CaveHudProps) {
@@ -78,15 +77,6 @@ export function CaveHud({ view, menuOpen = false, onOpenMenu = () => {} }: CaveH
         <ResourceAmount icon="material" label="Materiais" amount={view.points} />
         <span aria-hidden="true" className="h-5 w-[2px] bg-[#7a4a1c]" />
         <ResourceAmount icon="industrial" label="Material industrial" amount={view.industrial ?? 0} />
-        <span
-          role="img"
-          aria-label="Seta para a bandeira inimiga"
-          data-angle={view.arrowAngle}
-          className="inline-flex h-6 w-6 shrink-0 items-center justify-center"
-          style={{ transform: `rotate(${view.arrowAngle}deg)` }}
-        >
-          <ArrowIcon className="h-5 w-5" />
-        </span>
       </Pill>
 
       {/* O placar pendurado no meio da barra. */}
