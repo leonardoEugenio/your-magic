@@ -386,3 +386,14 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .help-pop, .miner-timer.help-pop { animation: none; }
 }
+
+/* be47: número de dano do espantalho de teste — sobe e some (DAMAGE_NUMBER_MS). */
+@keyframes damage-number-rise {
+  0% { transform: translateY(0) scale(1.2); opacity: 1; }
+  70% { opacity: 1; }
+  100% { transform: translateY(-18px) scale(1); opacity: 0; }
+}
+.damage-number {
+  animation: damage-number-rise 800ms ease-out forwards;
+  text-shadow: 0 1px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 -1px 0 #000;
+}

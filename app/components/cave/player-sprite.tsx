@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { DashEffect, RAIO_MS } from "@/app/components/cave/dash-effect";
 import { HealthBar } from "@/app/components/cave/health-bar";
+import { DamageNumbers } from "@/app/components/cave/damage-numbers";
 import { lookDirection } from "@/app/lib/look-direction";
 import type { Position, SpriteState } from "@/app/types/cave";
 
@@ -63,6 +64,8 @@ export function PlayerSprite({ sprite, self = false, lookAngle, at, lift = 0 }: 
         className="pointer-events-none absolute bottom-full z-10 flex w-full flex-col items-center gap-px"
         style={{ marginBottom: "calc(var(--cell) * 0.72)" }}
       >
+        {/* be47: o espantalho de teste mostra o dano que levou, em cima do nome. */}
+        {sprite.dummy && <DamageNumbers health={sprite.health} />}
         <span className="whitespace-nowrap rounded bg-black/60 px-1 text-[10px] leading-tight text-white">{sprite.username}</span>
         {!sprite.dead && (
           <span className="block w-4/5">

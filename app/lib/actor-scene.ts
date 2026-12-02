@@ -9,6 +9,7 @@ import type { Frames } from "@/app/lib/pixi-textures";
 import { heroSheet, SHEETS } from "@/app/lib/sprites";
 import { weaponArt } from "@/app/lib/weapon-art";
 import { healBubbleFrame } from "@/app/lib/heal-bubbles";
+import { showDummy } from "@/app/lib/dummy-art";
 import { liftPxAt, towerPairs, type TowerPair } from "@/app/lib/tower-lift";
 import type { PlayerView, SpriteState } from "@/app/types/cave";
 
@@ -41,8 +42,8 @@ type Actor = {
   roofShadow: InstanceType<Pixi["Graphics"]>;
   // be40: bolhas verdes de cura, por cima do boneco.
   bubbles: InstanceType<Pixi["Sprite"]>;
-  seen: { steps: number; punches: number; dashes: number; forges: number; heals: number };
-  at: { step: number; punch: number; dash: number; forge: number; heal: number };
+  seen: { steps: number; punches: number; dashes: number; forges: number; heals: number; health: number };
+  at: { step: number; punch: number; dash: number; forge: number; heal: number; hurt: number };
   animating: boolean;
   // Quando a tela viu este boneco começar a puxar a corda (os outros jogadores).
   drawSeen?: number;
@@ -111,8 +112,8 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     const { steps, punches, dashes, forges } = sprite;
     return {
       self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, flash, slash, whirl, banner, roofShadow, bubbles, animating: false,
-      seen: { steps, punches, dashes, forges, heals: sprite.heals ?? 0 },
-      at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS, heal: -Infinity },
+      seen: { steps, punches, dashes, forges, heals: sprite.heals ?? 0, health: sprite.health },
+      at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS, heal: -Infinity, hurt: -Infinity },
     };
   }
 
@@ -136,7 +137,8 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         if (sprite.dashes !== seen.dashes) at.dash = now;
         if (sprite.forges !== seen.forges) at.forge = now;
         if ((sprite.heals ?? 0) !== seen.heals) at.heal = now;
-        actor.seen = { steps: sprite.steps, punches: sprite.punches, dashes: sprite.dashes, forges: sprite.forges, heals: sprite.heals ?? 0 };
+        if (sprite.health < seen.health) at.hurt = now;
+        actor.seen = { steps: sprite.steps, punches: sprite.punches, dashes: sprite.dashes, forges: sprite.forges, heals: sprite.heals ?? 0, health: sprite.health };
         Object.assign(actor, { sprite, floor, self });
       }
     },
@@ -152,6 +154,10 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         box.visible = at !== null && at !== undefined;
         if (!at) continue;
 
+        if (sprite.dummy) {
+          changed = showDummy(actor, frames, at, now, snap) || changed;
+          continue;
+        }
         if (sprite.dead) {
           changed = showTomb(actor, frames, at, snap) || changed;
           continue;

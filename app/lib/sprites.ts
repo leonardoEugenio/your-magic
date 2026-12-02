@@ -20,6 +20,7 @@ import armaduraMediaVermelho from "@/public/sprites/personagens/armadura-media-v
 import armaduraPesadaAzul from "@/public/sprites/personagens/armadura-pesada-azul.json";
 import armaduraPesadaVermelho from "@/public/sprites/personagens/armadura-pesada-vermelho.json";
 import posesVermelho from "@/public/sprites/personagens/poses-vermelho.json";
+import espantalho from "@/public/sprites/personagens/espantalho.json";
 import tiles from "@/public/sprites/tiles/caverna.json";
 import bolhasCura from "@/public/sprites/efeitos/bolhas-cura.json";
 import sucata from "@/public/sprites/tiles/sucata.json";
@@ -77,6 +78,8 @@ export const SHEETS = {
   armaduraMediaAzul: sheet("/sprites/personagens/armadura-media-azul.png", armaduraMediaAzul as RawSheet),
   armaduraPesadaVermelho: sheet("/sprites/personagens/armadura-pesada-vermelho.png", armaduraPesadaVermelho as RawSheet),
   armaduraPesadaAzul: sheet("/sprites/personagens/armadura-pesada-azul.png", armaduraPesadaAzul as RawSheet),
+  // be47: o espantalho de teste ao lado da casa (parado e balançando ao levar golpe).
+  espantalho: sheet("/sprites/personagens/espantalho.png", espantalho as RawSheet),
   // be44: placar das bandeiras, balão de ajuda, roda de construção e ícones do topo.
   hudPlacar: sheet("/sprites/hud/placar.png", hudPlacar as RawSheet),
   hudBalao: sheet("/sprites/hud/balao.png", hudBalao as RawSheet),
