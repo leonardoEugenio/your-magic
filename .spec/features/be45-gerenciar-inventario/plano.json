@@ -1,0 +1,90 @@
+{
+  "runId": "your-magic-be45-gerenciar-inventario-mx5kj6lq",
+  "feature": "be45-gerenciar-inventario",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-12-02 03:30",
+  "branchTrabalho": "spec/be45-gerenciar-inventario",
+  "baseDir": ".spec/features/be45-gerenciar-inventario",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be45-gerenciar-inventario-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be45-gerenciar-inventario-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be45-gerenciar-inventario-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-186",
+          "titulo": "Servidor: vender e jogar fora um espaço do inventário",
+          "modelo": "opus",
+          "esforco": "medium",
+          "arquivos": [
+            "app/types/weapon.ts",
+            "app/types/shop.ts",
+            "app/types/cave.ts",
+            "app/game/shop.ts",
+            "app/game/inventory.ts",
+            "app/game/ground-items.ts",
+            "app/game/vision.ts",
+            "app/lib/room-messages.ts",
+            "app/services/cave-session.ts",
+            "app/services/game-messages.ts",
+            "__tests__/game/be45-vender-jogar-fora.test.ts"
+          ],
+          "refs": [
+            "US-150",
+            "US-151",
+            "AC-457",
+            "AC-458",
+            "AC-459",
+            "AC-462",
+            "AC-463"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be45-gerenciar-inventario-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be45-gerenciar-inventario-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-187",
+          "titulo": "Tela: áreas \"Vender\" e \"Jogar fora\" embaixo do inventário",
+          "modelo": "opus",
+          "esforco": "medium",
+          "arquivos": [
+            "app/hooks/use-item-drag.ts",
+            "app/components/cave/inventory-screen.tsx",
+            "app/components/cave/item-drop-zones.tsx",
+            "app/components/cave/hud-icons.tsx",
+            "app/page.tsx",
+            "__tests__/components/be45-areas-inventario.test.tsx"
+          ],
+          "refs": [
+            "US-150",
+            "US-151",
+            "AC-460",
+            "AC-461",
+            "AC-464",
+            "AC-465"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [],
+  "concluidas": [],
+  "avisos": []
+}
