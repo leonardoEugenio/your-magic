@@ -76,14 +76,14 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("machado", "arma", {
     name: "Machado",
-    description: "Clique esquerdo: golpe de 33 de vida a até 1,5 bloco, com metade da velocidade da espada. Clique direito: gira por 3 s, tirando 10 de vida a cada 0,2 s de quem estiver a até 2 blocos, e anda 1,5 vez mais rápido girando (espera de 8 s entre giros). Não quebra blocos.",
+    description: "Clique esquerdo: golpe de 45 de vida a até 1,5 bloco, com metade da velocidade da espada. Clique direito: gira por 3 s, tirando 10 de vida a cada 0,2 s de quem estiver a até 2 blocos, e anda 1,5 vez mais rápido girando (espera de 8 s entre giros). Não quebra blocos.",
     price: 12,
     damage: 1,
     max_range: 1.5,
     impact_radius: 0,
-    // Metade da velocidade da espada (400 ms); be46: golpe de 33.
+    // Metade da velocidade da espada (400 ms); be46: golpe de 45.
     cooldown: 800,
-    playerDamage: 33,
+    playerDamage: 45,
     // be46: giro de 3 s, 10 a cada 200 ms, até 2 blocos.
     spin: { ms: 3000, everyMs: 200, range: 2, cooldown: 8000, damage: 10 },
   }),
