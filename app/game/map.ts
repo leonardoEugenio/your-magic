@@ -2,6 +2,7 @@ import { isBreakable, zoneAt } from "@/app/game/blocks";
 import { mulberry32, randomInt } from "@/app/lib/random";
 import { MAP_HEIGHT, MAP_WIDTH } from "@/app/types/cave";
 import type { CaveMap, CellChar, Position, Yard } from "@/app/types/cave";
+import { scatterOre } from "@/app/game/ore-veins";
 import { inYard, layoutYard, MINER_SIZE, YARD_MARGIN, yardAround } from "@/app/game/scrap-yard";
 import { TEAMS } from "@/app/types/room";
 import type { Team } from "@/app/types/room";
@@ -10,8 +11,6 @@ export const BASE_SIZE = 5;
 // Bolsão perto da bandeira (a até NEAR_FLAG_DISTANCE células) é largo; longe dela é pequeno.
 export const POCKET_CELLS = { perto: { min: 8, max: 16 }, longe: { min: 2, max: 6 } };
 export const NEAR_FLAG_DISTANCE = 20;
-// Fração das paredes de cada zona que vira minério industrial (be19).
-export const ORE_RATIO = { base: 0.005, meio: 0.02 };
 // A mineradora (canto de cima e da esquerda) fica nestas colunas, longe das
 // bases, protegida por MINE_COUNT minas na faixa de MINE_RADIUS células em
 // volta da área aberta dela (be19).
@@ -145,14 +144,6 @@ function isIsolated(map: CaveMap, cell: Position, pocket: Position[]): boolean {
     }
   }
   return true;
-}
-
-// O minério industrial nasce no lugar de parede: raro na base, menos raro no meio.
-function scatterOre(map: CaveMap, random: () => number) {
-  forEachInterior(map, (x, y) => {
-    const index = cellIndex(map, x, y);
-    if (isBreakable(map.cells[index]) && random() < ORE_RATIO[zoneAt(map, x)]) map.cells[index] = "i";
-  });
 }
 
 // Blocos escuros numa faixa de MINE_RADIUS células em volta da área (fora dela).

@@ -81,8 +81,8 @@ construir drills automáticas, metralhadoras e bazucas.
 
 - **Dado** 20 mapas gerados com sementes diferentes
 - **Quando** se conta o minério industrial em cada zona
-- **Então** na base, em média, de 0,2% a 1% das paredes são minério
-- **E** na terra de ninguém, em média, de 1% a 4% das paredes são minério
+- **Então** na base, em média, de 0,2% a 4% das paredes são minério (o teto subiu de 1% para 4% no be50, a pedido do usuário)
+- **E** na terra de ninguém, em média, de 1% a 8% das paredes são minério (o teto subiu de 4% para 8% no be50)
 - **E** a proporção na terra de ninguém é maior que na base
 
 #### AC-216 — Quebrar o minério dá material industrial
