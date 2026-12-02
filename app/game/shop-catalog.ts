@@ -113,7 +113,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("pistola", "arma", {
     name: "Pistola",
-    description: "6 balas de 25 de dano, uma a cada 450 ms (segure o mouse); recarga (R) de 600 ms, gastando munição leve. Sem mirar (botão direito) ou andando, a bala espalha até 6° para cada lado; mirando parado, sai reta.",
+    description: "6 balas de 25 de dano, uma a cada 450 ms (segure o mouse); recarga (R) de 600 ms, gastando munição leve. Andando, a bala espalha até 6° para cada lado; parado, sai reta.",
     price: 14,
     // be48: toda arma da loja (menos o Arco) custa também 5 de material industrial.
     industrialPrice: 5,
@@ -132,7 +132,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     reloadMs: 600,
     // Botão direito: a tela se afasta 2 blocos (sem laser: mira-se pelo mouse).
     scope: { cells: 2, laser: "nenhum" },
-    // be48: sem mirar ou andando, a bala sai até 6° para cada lado.
+    // be48: andando, a bala sai até 6° para cada lado.
     inaccuracy: 6,
   }),
   item("shotgun", "arma", {
@@ -157,7 +157,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("sniper", "arma", {
     name: "Sniper",
-    description: "Rifle de caçador com luneta: bala com o dobro da velocidade e do alcance da pistola (16 células), 50 de dano. Botão direito mira: a tela se afasta até onde o tiro chega e um laser amarelo (só você vê) mostra onde ele vai; mirando, anda a 1/3 da velocidade. Sem mirar ou andando, a bala espalha até 10° para cada lado; mirando parado, sai reta. Recarrega com munição pesada.",
+    description: "Rifle de caçador com luneta: bala com o dobro da velocidade e do alcance da pistola (16 células), 50 de dano. Botão direito mira: a tela se afasta até onde o tiro chega e um laser amarelo (só você vê) mostra onde ele vai; mirando, anda a 1/3 da velocidade. Andando, a bala espalha até 10° para cada lado; parado, sai reta. Recarrega com munição pesada.",
     price: 22,
     // be48: toda arma da loja (menos o Arco) custa também 5 de material industrial.
     industrialPrice: 5,
@@ -175,7 +175,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     reloadMs: 1500,
     // A luneta afasta a tela devagar: o dobro do tempo da pistola e do binóculo.
     scope: { cells: 7, laser: "longo", zoomMs: 600 },
-    // be48: sem mirar ou andando, a bala sai até 10° para cada lado.
+    // be48: andando, a bala sai até 10° para cada lado.
     inaccuracy: 10,
   }),
   ammoPack("leve", "Munição leve", 4, 12, "12 balas leves, para a pistola. Recarregar (R) gasta uma por tiro que falta."),

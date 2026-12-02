@@ -15,11 +15,11 @@ anda, para ou mira, como na imagem de referência. Só quem segura a arma vê o 
 
 Como jogador de Pistola ou Sniper, quero ver um cone branco na frente da arma com a abertura da dispersão, para saber quando o tiro vai sair espalhado e quando vai sair reto.
 
-#### AC-485 — O cone abre com a dispersão da arma e fecha mirando parado
+#### AC-485 — O cone sai da ponta da arma, abre andando e fecha parado
 
 - **Dado** um jogador com a Pistola (6°) ou a Sniper (10°) pronta na mão
-- **Quando** ele está sem mirar ou andando, e depois mira parado
-- **Então** o cone aponta para a mira com a abertura da arma (6° ou 10° para cada lado); mirando parado, o alvo da abertura é 0°; ao andar, conta como andando por 150 ms depois do último passo (a mesma regra do servidor)
+- **Quando** ele anda e depois para
+- **Então** o cone sai da ponta da arma (o mesmo lugar do clarão do tiro: a mão mais 11 pixels na direção da mira) e aponta para a mira; andando, abre até a dispersão da arma (6° ou 10° para cada lado); parado, mirando ou não, o alvo da abertura é 0°; conta como andando por 150 ms depois do último passo (a mesma regra do servidor)
 
 #### AC-486 — A abertura muda animada, sem pulo
 
@@ -42,7 +42,7 @@ Como jogador de Pistola ou Sniper, quero ver um cone branco na frente da arma co
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-340 | O cone tem 1,5 bloco de comprimento, branco, com miolo translúcido e as duas bordas mais fortes, como na imagem; fechado (mirando parado) fica só uma linha fina que some. | aberta | — |
+| ASM-340 | O cone tem 1,5 bloco de comprimento, branco e bem transparente (miolo quase invisível, bordas suaves), como na imagem; fechado (parado) fica só uma linha fina que some. | aberta | — |
 | ASM-341 | "Andando" na tela = a posição prevista do próprio boneco mudou nos últimos 150 ms (o servidor usa o último passo recebido, com a mesma janela). | aberta | — |
 
 ## Perguntas em aberto

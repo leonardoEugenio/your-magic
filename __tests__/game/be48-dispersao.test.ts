@@ -33,15 +33,16 @@ function shoot(ctx: ReturnType<typeof shooter>, { aiming, moving }: { aiming: bo
   return ctx.cave.projectiles.map((projectile) => projectile.angle);
 }
 
-describe("be48 — Pistola e Sniper espalham sem mira ou andando", () => {
+describe("be48 — Pistola e Sniper espalham andando", () => {
   it.each([
     ["pistola", 6],
     ["sniper", 10],
-  ] as const)("@spec:AC-483 %s espalha até %i° sem mirar ou andando e sai reta mirando parada", (id, limit) => {
-    expect(shoot(shooter(id, 1), { aiming: false, moving: false })).toEqual([limit]);
+  ] as const)("@spec:AC-483 %s espalha até %i° andando e sai reta parada", (id, limit) => {
+    expect(shoot(shooter(id, 1), { aiming: false, moving: true })).toEqual([limit]);
     expect(shoot(shooter(id, 0), { aiming: false, moving: true })).toEqual([-limit]);
     expect(shoot(shooter(id, 1), { aiming: true, moving: true })).toEqual([limit]);
-    expect(shoot(shooter(id, 0.5), { aiming: false, moving: false })).toEqual([0]);
+    expect(shoot(shooter(id, 0.5), { aiming: false, moving: true })).toEqual([0]);
+    expect(shoot(shooter(id, 1), { aiming: false, moving: false })).toEqual([0]);
     expect(shoot(shooter(id, 1), { aiming: true, moving: false })).toEqual([0]);
     expect(shopWeapon("sniper").inaccuracy).toBeGreaterThan(shopWeapon("pistola").inaccuracy!);
   });

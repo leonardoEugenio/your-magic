@@ -157,7 +157,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
       const lampsMoved = lamps.update(now);
       const exploding = explosions.update(now);
       const flagged = ctf.update(now);
-      const coned = cone.update(now, frame.self, frame.lookAngle, spread, aim !== undefined);
+      const coned = cone.update(now, frame.self, frame.lookAngle, spread);
       const lasing = laser.update(frame.self, frame.lookAngle, aim) || flagged || coned;
       return actors.update(now, frame, pixel) || flagMoved || minerMoved || lampsMoved || exploding || lasing;
     },

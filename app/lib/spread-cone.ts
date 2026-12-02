@@ -1,9 +1,11 @@
+import { directionForAngle } from "@/app/game/grid";
 import { MOVING_MS } from "@/app/game/spread";
+import { GUN_TIP, HAND } from "@/app/lib/actor-pose";
 import { TILE_PX } from "@/app/lib/map-chunks";
 
-// be49: cone branco na frente da Pistola e da Sniper (só aparência, só para quem segura):
-// mostra a dispersão do tiro (app/game/spread.ts). Abre até a dispersão da arma sem
-// mirar ou andando e fecha mirando parado, sempre aos poucos.
+// be49: cone branco na ponta da Pistola e da Sniper (só aparência, só para quem segura):
+// mostra a dispersão do tiro (app/game/spread.ts). Abre até a dispersão da arma andando
+// e fecha parado, sempre aos poucos.
 
 type Pixi = typeof import("pixi.js");
 type Point = { x: number; y: number };
@@ -12,14 +14,25 @@ type Point = { x: number; y: number };
 export const CONE_LENGTH = 1.5;
 // Em quanto tempo a abertura anda metade do caminho até o alvo.
 export const CONE_HALF_LIFE_MS = 60;
-// O tiro sai na altura da mão, um pouco acima do centro (como em app/game/projectile.ts).
-const MUZZLE_LIFT = 0.25;
+// Os pés do boneco dentro da célula (app/lib/actor-scene.ts), em células.
+const FEET = { x: 0.5, y: 0.8 };
 // Abaixo disso (em graus) o cone fechado some.
 const HIDDEN_BELOW = 0.2;
 
-// Para onde a abertura vai: a dispersão da arma, ou 0 mirando parado.
-export function coneTarget(limit: number, aiming: boolean, moving: boolean): number {
-  return aiming && !moving ? 0 : limit;
+// Para onde a abertura vai: a dispersão da arma andando, ou 0 parado.
+export function coneTarget(limit: number, moving: boolean): number {
+  return moving ? limit : 0;
+}
+
+// A ponta da arma, em pixels do mundo: a mão do boneco (virado para a mira) mais o
+// comprimento da arma na direção da mira, o mesmo lugar do clarão do tiro.
+export function gunTipPx(self: Point, angle: number): Point {
+  const hand = HAND[directionForAngle(angle)];
+  const radians = (angle * Math.PI) / 180;
+  return {
+    x: (self.x + FEET.x) * TILE_PX + hand.x + Math.cos(radians) * GUN_TIP,
+    y: (self.y + FEET.y) * TILE_PX + hand.y + Math.sin(radians) * GUN_TIP,
+  };
 }
 
 // Um passo da animação: anda parte do caminho até o alvo, sem passar dele.
@@ -50,7 +63,7 @@ export function createSpreadCone(PIXI: Pixi, layer: InstanceType<Pixi["Container
   return {
     // A cada quadro. `limit`: a dispersão da arma na mão (undefined: sem cone).
     // Devolve true se o cone está (ou estava) na tela.
-    update(now: number, self: Point | null, angle: number, limit: number | undefined, aiming: boolean): boolean {
+    update(now: number, self: Point | null, angle: number, limit: number | undefined): boolean {
       const elapsed = Number.isFinite(lastAt) ? now - lastAt : 0;
       lastAt = now;
       if (self && last && (self.x !== last.x || self.y !== last.y)) movedAt = now;
@@ -61,21 +74,20 @@ export function createSpreadCone(PIXI: Pixi, layer: InstanceType<Pixi["Container
         cone.visible = false;
         return wasVisible;
       }
-      open = approachSpread(open, coneTarget(limit, aiming, now - movedAt < MOVING_MS), elapsed);
+      open = approachSpread(open, coneTarget(limit, now - movedAt < MOVING_MS), elapsed);
       cone.visible = open >= HIDDEN_BELOW;
       if (!cone.visible) return wasVisible;
-      const px = (p: Point) => ({ x: (p.x + 0.5) * TILE_PX, y: (p.y + 0.5) * TILE_PX });
-      const [tip, left, right] = coneCorners({ x: self.x, y: self.y - MUZZLE_LIFT }, angle, open).map(px);
+      const [tip, left, right] = coneCorners(gunTipPx(self, angle), angle, open, CONE_LENGTH * TILE_PX);
       const strength = Math.min(1, open / limit);
       cone
         .clear()
         .poly([tip.x, tip.y, left.x, left.y, right.x, right.y])
-        .fill({ color: 0xffffff, alpha: 0.12 + 0.1 * strength })
+        .fill({ color: 0xffffff, alpha: 0.04 + 0.04 * strength })
         .moveTo(tip.x, tip.y)
         .lineTo(left.x, left.y)
         .moveTo(tip.x, tip.y)
         .lineTo(right.x, right.y)
-        .stroke({ width: 0.6, color: 0xffffff, alpha: 0.45 + 0.4 * strength });
+        .stroke({ width: 0.6, color: 0xffffff, alpha: 0.2 + 0.2 * strength });
       return true;
     },
   };

@@ -3,7 +3,9 @@ import { SHOP_ITEMS } from "@/app/game/shop";
 import { MOVING_MS } from "@/app/game/spread";
 import { buildView } from "@/app/game/vision";
 import { heldInaccuracyOf } from "@/app/lib/scope-view";
-import { CONE_HALF_LIFE_MS, CONE_LENGTH, approachSpread, coneCorners, coneTarget } from "@/app/lib/spread-cone";
+import { GUN_TIP, HAND } from "@/app/lib/actor-pose";
+import { TILE_PX } from "@/app/lib/map-chunks";
+import { CONE_HALF_LIFE_MS, CONE_LENGTH, approachSpread, coneCorners, coneTarget, gunTipPx } from "@/app/lib/spread-cone";
 import type { ShopItemId } from "@/app/types/shop";
 import { setup } from "@/test-utils/cave-fixture";
 
@@ -19,13 +21,19 @@ function holding(id: ShopItemId | null) {
 }
 
 describe("be49 — cone branco da dispersão", () => {
-  it("@spec:AC-485 o cone abre com a dispersão da arma, aponta para a mira e fecha mirando parado", () => {
+  it("@spec:AC-485 o cone sai da ponta da arma, abre andando e fecha parado", () => {
     expect(heldInaccuracyOf(holding("pistola").view)).toBe(6);
     expect(heldInaccuracyOf(holding("sniper").view)).toBe(10);
 
-    expect(coneTarget(10, false, false)).toBe(10);
-    expect(coneTarget(10, true, true)).toBe(10);
-    expect(coneTarget(10, true, false)).toBe(0);
+    expect(coneTarget(10, true)).toBe(10);
+    expect(coneTarget(10, false)).toBe(0);
+
+    // Ponta da arma: pés do boneco (0,5 e 0,8 da célula) + mão + 11 px na direção da mira (o clarão do tiro).
+    expect(GUN_TIP).toBe(11);
+    expect(gunTipPx({ x: 5, y: 3 }, 0)).toEqual({ x: 5.5 * TILE_PX + HAND.right.x + 11, y: 3.8 * TILE_PX + HAND.right.y });
+    const below = gunTipPx({ x: 5, y: 3 }, 90);
+    expect(below.x).toBeCloseTo(5.5 * TILE_PX + HAND.down.x);
+    expect(below.y).toBeCloseTo(3.8 * TILE_PX + HAND.down.y + 11);
     expect(MOVING_MS).toBe(150);
 
     // Mirando para a direita (0°): a boca e as bordas a 10° para cima e para baixo.

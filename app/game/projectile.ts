@@ -191,7 +191,7 @@ export function fire(cave: Cave, player: CavePlayer, now: number, boost?: { rang
   const stepMs = stepMsFor(slot.weapon) / (boost?.speed ?? 1);
   const start = muzzleOf(player);
   // Shotgun: vários chumbos em leque (pellets.ts); o resto, um tiro só na mira.
-  // be48: Pistola e Sniper espalham sem mirar ou andando (spread.ts).
+  // be48: Pistola e Sniper espalham andando (spread.ts).
   for (const angle of pelletAngles(slot.weapon, shotAngle(cave, player, slot.weapon, player.aimAngle, now))) {
     const projectile: Projectile = {
       id: nextProjectileId++,

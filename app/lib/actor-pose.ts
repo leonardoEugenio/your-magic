@@ -15,6 +15,8 @@ export const AXE_SWING_MS = 420;
 export const DASH_MS = 220;
 export const FORGE_MS = 600;
 export const MUZZLE_MS = 90;
+// Da mão até a ponta da Pistola, da Sniper e da Shotgun, em pixels da arte (clarão do tiro e cone da be49).
+export const GUN_TIP = 11;
 
 const DIRECTION_NAME: Record<Direction, string> = { down: "baixo", up: "cima", right: "direita", left: "esquerda" };
 
