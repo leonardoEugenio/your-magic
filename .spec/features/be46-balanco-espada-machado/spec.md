@@ -38,17 +38,17 @@ giro sirva para limpar inimigos em volta.
 - **Quando** ele dá o golpe normal (clique esquerdo) no inimigo
 - **Então** o inimigo fica com 72 de vida
 
-#### AC-469 — O giro dura 3 segundos e tira 5 a cada 200 ms
+#### AC-469 — O giro dura 3 segundos e tira 10 a cada 200 ms
 
 - **Dado** um jogador com o Machado e um inimigo com 100 de vida a 1 bloco dele
 - **Quando** ele começa a girar (clique direito) e passam 450 ms
-- **Então** o inimigo levou 3 golpes de 5 (0, 200 e 400 ms) e está com 85 de vida; aos 3 segundos o giro acaba e a loja mostra "Giro: 3 s, 5 a cada 0,2 s"
+- **Então** o inimigo levou 3 golpes de 10 (0, 200 e 400 ms) e está com 70 de vida; aos 3 segundos o giro acaba e a loja mostra "Giro: 3 s, 10 a cada 0,2 s"
 
 #### AC-470 — O giro acerta até 2 blocos, inclusive colado no boneco
 
 - **Dado** um jogador girando o Machado com três inimigos: um na mesma célula que ele (colado), um a 2 blocos e um a 3 blocos
 - **Quando** o giro dá o primeiro golpe
-- **Então** o inimigo colado e o de 2 blocos levam 5 de vida cada; o de 3 blocos não leva nada
+- **Então** o inimigo colado e o de 2 blocos levam 10 de vida cada; o de 3 blocos não leva nada
 
 #### AC-471 — Girando, o boneco anda 1,5 vez mais rápido
 
@@ -72,7 +72,7 @@ giro sirva para limpar inimigos em volta.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-327 | "Diminua o tempo dele" é a duração do giro: de 5 s para 3 s. O dano do giro (5 a cada 200 ms, pedido pelo usuário; antes 15 a cada 100 ms) é próprio do giro e não usa o dano do golpe (28). | aberta | — |
+| ASM-327 | "Diminua o tempo dele" é a duração do giro: de 5 s para 3 s. O dano do giro (10 a cada 200 ms, pedido pelo usuário; antes 15 a cada 100 ms e 5 a cada 200 ms) é próprio do giro e não usa o dano do golpe (28). | aberta | — |
 | ASM-328 | "Velocidade 1.5" é um multiplicador: girando, o boneco anda 1,5× a velocidade normal (antes andava 1×). | aberta | — |
 | ASM-329 | O dano do dash vira um campo próprio da arma (`dashPlayerDamage`); sem ele, o dash usa o dano do golpe como antes. | aberta | — |
 | ASM-330 | "Hitbox de 2 unidades" é o alcance do giro medido do centro do boneco (2 blocos, mais metade do corpo do inimigo, como já era com 1,5). | aberta | — |

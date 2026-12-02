@@ -5,7 +5,7 @@ import type { Weapon } from "@/app/types/weapon";
 
 // Giro do machado (botão direito): o boneco rodopia por `spin.ms` (3 s) e, a cada
 // `spin.everyMs` (200 ms), quem estiver a até `spin.range` (2 blocos) leva `spin.damage`
-// (5). Dá para andar girando — e mais rápido (SPIN_SPEED); golpear, não. Começa na hora e fere já no começo.
+// (10). Dá para andar girando — e mais rápido (SPIN_SPEED); golpear, não. Começa na hora e fere já no começo.
 
 
 // O giro ainda está na espera (contada do começo do anterior)?
