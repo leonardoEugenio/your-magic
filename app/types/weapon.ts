@@ -157,6 +157,8 @@ export type SlotView = {
   range?: number;
   // Arco: segurar o clique puxa a corda (níveis em app/game/draw.ts).
   draw?: boolean;
+  // be48/be49: dispersão da arma (graus para cada lado), para o cone na frente da arma.
+  inaccuracy?: number;
   // be45: quanto a venda devolve (metade do preço). Sem ele, o item não se vende (arma da IA).
   sellValue?: SellValue;
 };

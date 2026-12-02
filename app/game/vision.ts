@@ -56,6 +56,7 @@ function slotView(slot: WeaponSlot): SlotView {
     ammoIndustrialCost: isRanged(slot.weapon) ? (slot.weapon.ammoIndustrialCost ?? 0) : 0,
     ...(slot.weapon.scope && { scope: slot.weapon.scope, range: slot.weapon.max_range }),
     ...(slot.weapon.draw && { draw: true }),
+    ...(slot.weapon.inaccuracy && { inaccuracy: slot.weapon.inaccuracy }),
     ...withSellValue(slot),
   };
 }

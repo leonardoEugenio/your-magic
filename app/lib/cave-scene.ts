@@ -1,6 +1,7 @@
 import { type ActorFrame, createActors } from "@/app/lib/actor-scene";
 import type { Explored } from "@/app/lib/explored";
 import { createLaser, type LaserAim } from "@/app/lib/aim-laser";
+import { createSpreadCone } from "@/app/lib/spread-cone";
 import { createCtf } from "@/app/lib/ctf-scene";
 import { createExplosions } from "@/app/lib/explosion-scene";
 import { createFlags } from "@/app/lib/flag-scene";
@@ -65,6 +66,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   overlay.addChild(effectLayer);
   const explosions = createExplosions(PIXI, effectLayer);
   const laser = createLaser(PIXI, effectLayer);
+  const cone = createSpreadCone(PIXI, effectLayer);
   const ctf = createCtf(PIXI, effectLayer, frames);
 
   const sources = new Map<string, InstanceType<Pixi["CanvasSource"]>>();
@@ -148,13 +150,15 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
     },
     // A cada quadro: animações (bandeira, bonecos). Devolve true se algo mudou na tela.
     // `aim`: a mira com luneta do próprio jogador (o laser), se estiver mirando.
-    update(now: number, frame: ActorFrame, aim?: LaserAim): boolean {
+    // `spread`: a dispersão da arma na mão (be49: o cone branco), se ela espalha.
+    update(now: number, frame: ActorFrame, aim?: LaserAim, spread?: number): boolean {
       const flagMoved = flags.update(now);
       const minerMoved = miner.update(now) || turrets.update(now);
       const lampsMoved = lamps.update(now);
       const exploding = explosions.update(now);
       const flagged = ctf.update(now);
-      const lasing = laser.update(frame.self, frame.lookAngle, aim) || flagged;
+      const coned = cone.update(now, frame.self, frame.lookAngle, spread, aim !== undefined);
+      const lasing = laser.update(frame.self, frame.lookAngle, aim) || flagged || coned;
       return actors.update(now, frame, pixel) || flagMoved || minerMoved || lampsMoved || exploding || lasing;
     },
     // Câmera: `cell` px por célula; o canto da janela em (frameLeft, frameTop).

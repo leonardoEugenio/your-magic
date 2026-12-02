@@ -21,3 +21,9 @@ export function aimSpeed(view: PlayerView, scoping: boolean, drawing = false): n
   const bow = view.slotDetails[view.selectedSlot]?.draw === true;
   return (scoping && heldScopeOf(view)) || (drawing && bow) ? AIM_SPEED : 1;
 }
+
+// be49: a dispersão da arma pronta na mão (graus para cada lado), se ela espalha.
+export function heldInaccuracyOf(view: PlayerView): number | undefined {
+  const slot = view.slotDetails[view.selectedSlot];
+  return slot?.status === "pronta" ? slot.inaccuracy : undefined;
+}

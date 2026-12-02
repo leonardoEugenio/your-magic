@@ -8,6 +8,7 @@ import { selfPosition, type SelfMotion } from "@/app/lib/self-prediction";
 import { advance, createMover, setTarget, type Mover } from "@/app/lib/smooth-motion";
 import { approachZoom, cellSize, centeredCamera, measure, placeDom, zoomFor, type Layout } from "@/app/lib/cave-layout";
 import type { LaserAim } from "@/app/lib/aim-laser";
+import { heldInaccuracyOf } from "@/app/lib/scope-view";
 import { createQualityWatch } from "@/app/lib/quality";
 import type { PlayerView } from "@/app/types/cave";
 
@@ -152,7 +153,7 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
         // Bonecos e bandeiras animam (quadro do corpo, arma, bandeira tremulando).
         const view = input.current.view;
         const self = selfMotion?.ready ? selfPosition(selfMotion, now) : (view.selfAt ?? null);
-        const animated = scene.update(now, { self, others: others.current, lookAngle: aim.current, selfDrawSince: drawStart?.current }, scoped.current);
+        const animated = scene.update(now, { self, others: others.current, lookAngle: aim.current, selfDrawSince: drawStart?.current }, scoped.current, heldInaccuracyOf(view));
         const frameElement = frame.current;
         if (!frameElement) return;
         // O canvas cobre a tela; a janela fica centralizada na área do jogo.
