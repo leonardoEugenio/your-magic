@@ -63,6 +63,23 @@ export function moveItem(player: CavePlayer, from: ItemRef, to: ItemRef): boolea
   return true;
 }
 
+// O item de um espaço (null se vazio ou se o espaço não existe).
+export function itemAt(player: CavePlayer, ref: ItemRef): WeaponSlot | null {
+  return read(player, ref) ?? null;
+}
+
+// be45: tira o item de um espaço (vender ou jogar fora) e o devolve. Saindo da mão, o atalho fica
+// vazio (vale o soco) e a mira acaba; saindo a armadura, a vida extra some. Espaço vazio: null.
+export function removeItem(player: CavePlayer, ref: ItemRef): WeaponSlot | null {
+  const slot = itemAt(player, ref);
+  if (!slot) return null;
+  const inHand = player.slots[player.selectedSlot];
+  write(player, ref, null);
+  if (player.slots[player.selectedSlot] !== inHand) letGo(player);
+  capHealth(player);
+  return slot;
+}
+
 // Primeiro espaço vazio da mochila (-1 se cheia).
 export function freeBackpackSlot(player: CavePlayer): number {
   return player.backpack.findIndex((slot) => slot === null);

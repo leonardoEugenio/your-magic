@@ -22,3 +22,7 @@ export type ShopItem = { id: ShopItemId; category: ShopCategory; weapon: Weapon;
 // "no-industrial": falta material industrial (a bateria custa também).
 // "far": longe da loja da própria casa · "has-warehouse": o time já tem armazém.
 export type BuyResult = "bought" | "no-matter" | "no-industrial" | "no-slot" | "far" | "has-warehouse" | "unknown-player";
+
+// be45: "sold": o espaço ficou vazio e voltou metade do preço · "far": longe da loja da própria casa ·
+// "not-sellable": arma criada pela IA (não veio da loja) · "empty": espaço vazio ou que não existe.
+export type SellResult = "sold" | "far" | "not-sellable" | "empty";

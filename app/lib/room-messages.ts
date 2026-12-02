@@ -119,6 +119,14 @@ export const SHOP_ERROR_MESSAGES: Record<ShopErrorCode, string> = {
   JA_TEM_ARMAZEM: "Seu time já tem um armazém",
 };
 
+// be45: venda recusada (longe da loja da própria casa, ou arma criada pela IA, que só se joga fora).
+export type SellErrorCode = "VENDA_LONGE" | "NAO_VENDE";
+
+export const SELL_ERROR_MESSAGES: Record<SellErrorCode, string> = {
+  VENDA_LONGE: "Só dá para vender na loja da sua casa (chegue perto dela)",
+  NAO_VENDE: "Arma criada pela IA não pode ser vendida: jogue fora",
+};
+
 // Construção recusada (a peça não é colocada nem cobrada).
 export type BuildErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "FORA_DA_BASE" | "LONGE_DEMAIS" | "CELULA_OCUPADA" | "NO_TELHADO" | "DENTRO_DA_CASA" | "TORRE_ATRAS_DO_MURO" | "SEM_ARMAZEM" | "JA_TEM_ARMAZEM" | "PORTA_BLOQUEADA" | "COMPRE_ARMAZEM";
 
@@ -153,7 +161,7 @@ export const BUILD_ERROR_CODE: Partial<Record<BuildResult, BuildErrorCode>> = {
   "no-permit": "COMPRE_ARMAZEM",
 };
 
-export type ServerErrorCode = RoomError | LobbyError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | BuildErrorCode | WarehouseErrorCode | "MENSAGEM_INVALIDA";
+export type ServerErrorCode = RoomError | LobbyError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | SellErrorCode | BuildErrorCode | WarehouseErrorCode | "MENSAGEM_INVALIDA";
 
 export type ServerMessage =
   | { type: "rooms"; rooms: RoomSummary[] }

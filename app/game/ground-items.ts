@@ -1,5 +1,5 @@
 import { isOpenGround } from "@/app/game/blocks";
-import { giveItem } from "@/app/game/inventory";
+import { giveItem, removeItem, type ItemRef } from "@/app/game/inventory";
 import { terrainAt } from "@/app/game/structures";
 import { type Cave, type CavePlayer, type GroundItem, type Position } from "@/app/types/cave";
 import type { VisibleGroundItem } from "@/app/types/resources";
@@ -19,13 +19,6 @@ export const GROUND_ITEM_REPICK_MS = 1000;
 
 let nextGroundItemId = 1;
 
-// Largar o item acaba com a mira, a corda do arco e o giro do machado.
-function letGo(player: CavePlayer): void {
-  player.aiming = false;
-  player.drawingSince = undefined;
-  player.spinning = undefined;
-}
-
 // Onde o item cai: meio bloco à frente, se ali for chão livre, ou onde o boneco está.
 function dropPlace(cave: Cave, player: CavePlayer): Position {
   const radians = (player.aimAngle * Math.PI) / 180;
@@ -36,12 +29,15 @@ function dropPlace(cave: Cave, player: CavePlayer): Position {
 // Tecla G: larga o item da mão. Devolve true se largou (mão vazia não larga nada, nem quem está
 // carregando a bandeira, no telhado ou depois do fim da partida).
 export function dropHeldItem(cave: Cave, player: CavePlayer, now: number): boolean {
-  const slot = player.slots[player.selectedSlot];
-  if (!slot) return false;
+  return discardItem(cave, player, { area: "barra", index: player.selectedSlot }, now);
+}
+
+// be45: "Jogar fora" no inventário: larga o item de qualquer espaço (barra, mochila ou armadura)
+// como a tecla G, com as mesmas travas. Saindo da mão, o atalho fica vazio e vale o soco.
+export function discardItem(cave: Cave, player: CavePlayer, from: ItemRef, now: number): boolean {
   if (player.dead || player.carrying || player.floor !== 0 || cave.winner) return false;
-  player.slots[player.selectedSlot] = null;
-  // Sem nada na mão, o atalho fica vazio e vale o soco.
-  letGo(player);
+  const slot = removeItem(player, from);
+  if (!slot) return false;
   cave.groundItems.push({ id: nextGroundItemId++, slot, at: dropPlace(cave, player), dropperId: player.id, pickableAt: now + GROUND_ITEM_REPICK_MS, expiresAt: now + GROUND_ITEM_LIFE_MS });
   if (cave.groundItems.length > GROUND_ITEM_MAX) cave.groundItems.shift();
   return true;
