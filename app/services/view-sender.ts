@@ -1,6 +1,6 @@
 import { WebSocket } from "ws";
 import type { ServerMessage } from "@/app/lib/room-messages";
-import { encodeView, newDeltaMemory, type DeltaMemory } from "@/app/lib/view-delta";
+import { encodeFullView, encodeView, newDeltaMemory, type DeltaMemory } from "@/app/lib/view-delta";
 import type { CaveSession } from "@/app/services/cave-session";
 
 // Menor intervalo entre duas rodadas de views (só rede, não mexe nas regras):
@@ -16,7 +16,8 @@ export function send(socket: WebSocket, message: ServerMessage) {
 // Envia a cada jogador da caverna a própria visão, já recortada pelo servidor,
 // e depois os avisos e os sons. Cada tela vai só com o que mudou desde a última
 // enviada a ele (view-delta.ts); uma tela igual à anterior não é mandada de novo.
-export function createViewSender(sockets: Map<string, WebSocket>, cave: CaveSession) {
+// `inPieces`: o navegador do jogador pediu o formato em pedaços; senão vai a tela inteira (formato antigo).
+export function createViewSender(sockets: Map<string, WebSocket>, cave: CaveSession, inPieces: (id: string) => boolean = () => false) {
   const sent = new Map<string, DeltaMemory>();
   let lastRoundAt = -Infinity;
   let timer: ReturnType<typeof setTimeout> | null = null;
@@ -31,7 +32,7 @@ export function createViewSender(sockets: Map<string, WebSocket>, cave: CaveSess
       if (!socket || !view) continue;
       let memory = sent.get(id);
       if (!memory) sent.set(id, (memory = newDeltaMemory()));
-      const text = encodeView(view, memory);
+      const text = inPieces(id) ? encodeView(view, memory) : encodeFullView(view, memory);
       if (text !== null && socket.readyState === WebSocket.OPEN) socket.send(text);
     }
     flushNotices();

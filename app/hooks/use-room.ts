@@ -10,7 +10,7 @@ import { useNotice } from "@/app/hooks/use-notice";
 import { connectSocket, socketUrl } from "@/app/lib/reconnecting-socket";
 import { angleDifference, createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
 import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
-import { decodeView } from "@/app/lib/view-delta";
+import { decodeView, withViewDelta } from "@/app/lib/view-delta";
 import type { PlayerView } from "@/app/types/cave";
 import type { ShopItemId } from "@/app/types/shop";
 import type { SlotView } from "@/app/types/weapon";
@@ -93,7 +93,7 @@ export function useRoom() {
     };
     // Conexão caiu (servidor reiniciou, Wi-Fi piscou): volta para a tela inicial e
     // tenta de novo sozinha (reconnecting-socket.ts).
-    return connectSocket(socketUrl(), {
+    return connectSocket(withViewDelta(socketUrl()), {
       onSocket: (socket) => (socketRef.current = socket),
       onOpen: () => setConnected(true),
       onMessage,

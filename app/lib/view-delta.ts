@@ -12,8 +12,14 @@ export type SentView = Partial<PlayerView> & {
   teamPatch?: Record<number, string>;
 };
 
-// O que já foi enviado a um jogador (no servidor).
-export type DeltaMemory = { fields: Map<string, string>; sight?: string[]; team?: string[]; teamVersion?: number };
+// O que já foi enviado a um jogador (no servidor). `lastText`: a última tela inteira (formato antigo).
+export type DeltaMemory = { fields: Map<string, string>; sight?: string[]; team?: string[]; teamVersion?: number; lastText?: string };
+
+// O navegador que sabe remontar a tela em pedaços pede o formato novo ao conectar (`?v=2`). Quem não pede
+// (uma aba aberta com o código anterior, durante um deploy) continua recebendo a tela inteira.
+const VIEW_DELTA_QUERY = "v=2";
+export const withViewDelta = (url: string) => `${url}${url.includes("?") ? "&" : "?"}${VIEW_DELTA_QUERY}`;
+export const acceptsViewDelta = (url: string | undefined) => new RegExp(`[?&]${VIEW_DELTA_QUERY}(&|$)`).test(url ?? "");
 
 export const newDeltaMemory = (): DeltaMemory => ({ fields: new Map() });
 
@@ -65,6 +71,19 @@ export function encodeView(view: PlayerView, memory: DeltaMemory): string | null
   if (!changed) return null;
   if (same.length > 0) parts.push(`"same":${JSON.stringify(same)}`);
   return `{"type":"view","view":{${parts.join(",")}}}`;
+}
+
+// Servidor, formato antigo (be20): a tela inteira, sem a visão do mapa quando ela não mudou e sem a memória
+// do time quando a versão é a mesma; null se o texto é igual ao da última enviada.
+export function encodeFullView(view: PlayerView, memory: DeltaMemory): string | null {
+  const sameSight = view.sightRows !== undefined && memory.sight !== undefined && sameRows(view.sightRows, memory.sight);
+  const sameTeam = view.teamVersion !== undefined && memory.teamVersion === view.teamVersion;
+  const text = JSON.stringify({ type: "view", view: { ...view, ...(sameSight && { sightRows: undefined }), ...(sameTeam && { teamRows: undefined }) } });
+  if (view.sightRows) memory.sight = view.sightRows;
+  if (view.teamVersion !== undefined) memory.teamVersion = view.teamVersion;
+  if (text === memory.lastText) return null;
+  memory.lastText = text;
+  return text;
 }
 
 function applyPatch(rows: string[], patch: Record<number, string>): string[] {

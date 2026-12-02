@@ -5,6 +5,7 @@ import { parseClientMessage, type ClientMessage } from "@/app/lib/room-messages"
 import { createCaveSession, type CaveSession } from "@/app/services/cave-session";
 import { handleGameMessage, type Game } from "@/app/services/game-messages";
 import { createViewSender, send } from "@/app/services/view-sender";
+import { acceptsViewDelta } from "@/app/lib/view-delta";
 
 export const TICK_MS = 50;
 
@@ -18,6 +19,8 @@ type Room = { lobby: Lobby; sockets: Map<string, WebSocket>; game?: Game };
 export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWin: number) => CaveSession = (capturesToWin) => createCaveSession({ capturesToWin })) {
   const rooms = new Map<string, Room>();
   const roomOf = new Map<string, Room>();
+  // Jogadores cujo navegador pediu a tela em pedaços (view-delta.ts).
+  const inPieces = new Set<string>();
 
   const fail = (socket: WebSocket, error: LobbyError) => send(socket, { type: "error", code: error, message: LOBBY_ERROR_MESSAGES[error] });
   const publicRooms = () => [...rooms.values()].filter((room) => !room.lobby.isPrivate).map((room) => lobbySummary(room.lobby));
@@ -25,7 +28,7 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWi
 
   function startGame(room: Room) {
     const cave = newSession(room.lobby.capturesToWin);
-    room.game = { cave, views: createViewSender(room.sockets, cave), aimPending: false };
+    room.game = { cave, views: createViewSender(room.sockets, cave, (id) => inPieces.has(id)), aimPending: false };
     room.lobby.phase = "playing";
     for (const player of room.lobby.players.values()) cave.enter(player.id, player.username, player.team);
     broadcastLobby(room);
@@ -138,8 +141,9 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWi
     rooms.forEach((room) => room.game?.views.dispose());
   });
 
-  wss.on("connection", (socket) => {
+  wss.on("connection", (socket, request?: { url?: string }) => {
     const playerId = randomUUID();
+    if (acceptsViewDelta(request?.url)) inPieces.add(playerId);
 
     socket.on("message", (data) => {
       const message = parseClientMessage(String(data));
@@ -156,6 +160,9 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWi
       if (game) handleGameMessage(game, socket, playerId, message);
     });
 
-    socket.on("close", () => leave(playerId));
+    socket.on("close", () => {
+      leave(playerId);
+      inPieces.delete(playerId);
+    });
   });
 }
