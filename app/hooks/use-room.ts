@@ -1,12 +1,13 @@
 "use client";
 
-import { playHeardSounds, preloadSounds } from "@/app/lib/sound-player";
+import { preloadSounds } from "@/app/lib/sound-player";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { towerSideVeto } from "@/app/lib/tower-lift";
 import { useScopeState } from "@/app/hooks/use-scope";
 import { useLobby } from "@/app/hooks/use-lobby";
 import { createSelfMotion, predictStep, reconcile, speedOf, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
 import { useNotice } from "@/app/hooks/use-notice";
+import { useDryFire } from "@/app/hooks/use-dry-fire-hint";
 import { connectSocket, socketUrl } from "@/app/lib/reconnecting-socket";
 import { angleDifference, createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
 import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
@@ -39,6 +40,7 @@ export function useRoom() {
   const [revealed, setRevealed] = useState<{ id: number; slot: SlotView } | null>(null);
   // Erro da API da IA para o toast; `id` muda a cada erro (reinicia o tempo).
   const { notice, showNotice, dismissNotice } = useNotice();
+  const { dryFireId, playSounds } = useDryFire();
   const [apiError, setApiError] = useState<{ id: number; text: string } | null>(null);
 
   const send = useCallback((message: ClientMessage) => {
@@ -64,7 +66,7 @@ export function useRoom() {
         return;
       }
       // be29: sons do mundo ao alcance: tocam direto, sem passar pelo estado do React.
-      if (message.type === "sounds") return playHeardSounds(message.sounds);
+      if (message.type === "sounds") return playSounds(message.sounds);
       if (message.type === "notice") return showNotice(message.code);
       if (message.type === "error") return setError(message.message);
       setError(null);
@@ -100,7 +102,7 @@ export function useRoom() {
       // Mesmo caminho de "saiu da sala": tela inicial, sem caverna.
       onClose: () => (setConnected(false), onMessage(new MessageEvent("message", { data: JSON.stringify({ type: "left" }) }))),
     });
-  }, [selfMotion, showNotice, handleRoom]);
+  }, [selfMotion, showNotice, playSounds, handleRoom]);
 
 
   // Botão direito segurado com arma de luneta: mirando (a tela se afasta, anda a 1/3).
@@ -184,7 +186,7 @@ export function useRoom() {
     forgeError,
     revealed,
     dismissReveal,
-    apiError, dismissApiError, notice, dismissNotice,
+    apiError, dismissApiError, notice, dismissNotice, dryFireId,
     move, attack, selectSlot, cycleSlot, reload, buyItem, detonate, healAlly, respawn, forgeWeapon,
   };
 }

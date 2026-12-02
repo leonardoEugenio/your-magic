@@ -7,6 +7,7 @@ import { GameMenu } from "@/app/components/cave/game-menu";
 import { useGameMenu, useGameMenuKey } from "@/app/hooks/use-game-menu";
 import { DeathScreen } from "@/app/components/cave/death-screen";
 import { CaveView } from "@/app/components/cave/cave-view";
+import { GameError } from "@/app/components/cave/game-error";
 import { CheatMenu } from "@/app/components/cave/cheat-menu";
 import { WeaponBar } from "@/app/components/cave/weapon-bar";
 import { InventoryScreen } from "@/app/components/cave/inventory-screen";
@@ -69,6 +70,7 @@ export default function Home() {
     dismissApiError,
     notice,
     dismissNotice,
+    dryFireId,
     move,
     attack,
     selectSlot,
@@ -150,12 +152,8 @@ export default function Home() {
     >
       <CaveHud view={view} menuOpen={menu.open} onOpenMenu={() => menu.setOpen(true)} />
       <div data-game-area className="relative min-h-0 flex-1">
-        {/* Erro do jogo por cima da escuridão do topo: não empurra nada. */}
-        {error && !teamsOpen && (
-          <p role="alert" className="absolute inset-x-0 top-2 z-20 mx-auto w-fit rounded border-2 border-red-500/70 bg-cave-panel px-3 py-1 text-sm text-red-300">
-            {error}
-          </p>
-        )}
+        {/* Erro do jogo logo abaixo do placar: não empurra nada. */}
+        {error && !teamsOpen && <GameError key={error} message={error} />}
         {/* Partida nova (mapa novo) ou troca de time: a caverna monta de novo, sem a memória antiga. */}
         <CaveView key={`${view.round ?? 0}-${view.team}`} view={view} username={view.self.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} onSend={send} modes={{ aiming: { scoping, onScope: scope, onDraw: draw }, building }} />
         <ViewportMask />
@@ -183,7 +181,7 @@ export default function Home() {
       >
         {/* Vida e munição na largura da fileira de itens logo abaixo (be44). */}
         <div className="flex w-fit max-w-full flex-col gap-2">
-          <StatusBars health={view.self.health} maxHealth={view.self.maxHealth} slot={view.slotDetails[view.selectedSlot]} weaponWait={view.weaponWait} reserve={reserveOf(view)} />
+          <StatusBars health={view.self.health} maxHealth={view.self.maxHealth} slot={view.slotDetails[view.selectedSlot]} weaponWait={view.weaponWait} reserve={reserveOf(view)} dryFireId={dryFireId} />
           <WeaponBar view={view} onOpenBackpack={() => inventory.setOpen(true)} />
         </div>
         {FORGE_ENABLED && (

@@ -1,6 +1,7 @@
 "use client";
 
 import { HighlightBox, KeyedText } from "@/app/components/cave/highlight";
+import { useDryFireVisible } from "@/app/hooks/use-dry-fire-hint";
 import type { CSSProperties } from "react";
 import sheet from "@/public/sprites/hud/status.json";
 import { WaitBorder } from "@/app/components/cave/wait-border";
@@ -101,6 +102,8 @@ type StatusBarsProps = {
   weaponWait?: WeaponWait;
   // Munição que o jogador leva do tipo que a arma na mão gasta (sem ela, null).
   reserve?: { kind: AmmoKind; amount: number } | null;
+  // Número da última tentativa de atirar sem munição (0 = nenhuma): o aviso aparece por 5 segundos a cada tentativa.
+  dryFireId?: number;
 };
 
 // O que vem antes da barra de munição (be44): a munição que a arma da mão gasta, com quanto
@@ -129,7 +132,8 @@ function HandAmmo({ slot, reserve }: { slot: SlotView | null; reserve: { kind: A
 
 // Faixa logo acima da barra de armas, da largura da fileira de itens (be44). A vida ocupa
 // dois terços; no terço que sobra ficam a munição da arma da mão e a barra da arma (be23).
-export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait, reserve = null }: StatusBarsProps) {
+export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait, reserve = null, dryFireId = 0 }: StatusBarsProps) {
+  const dryFireVisible = useDryFireVisible(dryFireId);
   // A vida pode ter casas decimais; a tela mostra arredondado para cima.
   const shownHealth = Math.ceil(Math.max(0, Math.min(maxHealth, health)));
   // Arma sem munição (soco e corpo a corpo): barra cheia, com "∞".
@@ -142,7 +146,7 @@ export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait, r
     <div data-hud="status-bars" className="flex w-full flex-col gap-1" style={{ position: "relative" }}>
       {/* Avisos da arma em cima das barras. Ficam fora do fluxo (be26): aparecer
           ou sumir não muda a altura do rodapé, então a caverna não encolhe. */}
-      {hasAmmo && ammo === 0 && (
+      {hasAmmo && ammo === 0 && dryFireVisible && (
         <p role="alert" className="pointer-events-none inset-x-0 mb-2 flex justify-center text-center" style={{ position: "absolute", bottom: "100%" }}>
           <HighlightBox tone="danger">
             <KeyedText text={reserve?.amount === 0 ? "Sem munição: compre na loja da casa (F) ou pegue no armazém" : "Sem munição: aperte R"} />

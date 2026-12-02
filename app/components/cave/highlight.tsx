@@ -21,7 +21,7 @@ const KEYS = /\b(F|G|R|Tab)\b/;
 // A tecla dourada de pixel art (quadro `tecla` da folha hud/balao) com a letra por cima.
 export function KeyCap({ label }: { label: string }) {
   return (
-    <span data-key={label} className="relative mx-0.5 inline-flex h-7 min-w-7 items-center justify-center px-1.5 align-middle text-base font-black text-[#3b2410]">
+    <span data-key={label} className="relative mx-0.5 inline-flex h-7 min-w-7 items-center justify-center px-1.5 align-middle text-base font-black text-[#3b2410]" style={{ textShadow: "0 1px 0 #fff7e0" }}>
       <ItemIcon sheet={SHEETS.hudBalao} frame="tecla" className="absolute inset-0 h-full w-full" />
       <span className="relative">{label}</span>
     </span>
@@ -49,7 +49,7 @@ export function HighlightBox({ tone, children, className = "", ...rest }: { tone
     <span
       {...rest}
       data-tone={tone}
-      className={`help-pop inline-flex items-center gap-1 border-4 bg-[#1c1326]/95 px-3 py-1 text-lg font-black ${className}`}
+      className={`help-pop inline-block border-4 bg-[#1c1326]/95 px-3 py-1 text-center text-lg font-black leading-8 ${className}`}
       style={{ ...highlightFrame(tone), color: HIGHLIGHT[tone].text, textShadow: TEXT_SHADOW }}
     >
       {children}
