@@ -42,6 +42,8 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
   const aim = useRef(lookAngle);
   const scoped = useRef(scope);
   const zoom = useRef(1);
+  // Tamanho da célula na última medida do laço de quadros (0 = ainda não mediu).
+  const measuredCell = useRef(0);
 
   // Cada view nova: alvos novos para a câmera e para os outros jogadores.
   useLayoutEffect(() => {
@@ -61,7 +63,9 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
     }
     // Quem saiu da visão é esquecido; ao voltar, aparece direto no lugar.
     for (const name of others.current.keys()) if (!seen.has(name)) others.current.delete(name);
-    placeDom(cellSize(frame.current), cameraLayer.current, camera.current, others.current, zoom.current);
+    // A medida guardada pelo laço: ler o tamanho aqui, logo depois de o React mexer na página, forçaria
+    // o navegador a refazer o layout na hora a cada tela que chega.
+    placeDom(measuredCell.current || cellSize(frame.current), cameraLayer.current, camera.current, others.current, zoom.current);
     syncScene.current?.();
   });
 
@@ -156,6 +160,7 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
         // a refazer o layout da página logo depois de cada view.
         layout ??= measure(hostElement, frameElement);
         const { cell, left, top, width, height } = layout;
+        measuredCell.current = cell;
         if (cell === 0) return;
         const where = [camera.current.x, camera.current.y, cell, zoom.current, left, top, width, height, ...[...others.current.values()].flatMap((m) => [m.x, m.y])].join();
         if (where === placed && !dirty && !animated) return;
