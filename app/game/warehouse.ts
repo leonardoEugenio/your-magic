@@ -121,5 +121,5 @@ export function warehouseView(cave: Cave, player: CavePlayer): WarehouseView | u
   const warehouse = cave.warehouses[player.team];
   if (!warehouse || !inBuildArea(cave.map.flags[player.team], player.position.x, player.position.y)) return undefined;
   const { points, industrial, ammoStock } = warehouse;
-  return { points, industrial, ammoStock: { ...ammoStock }, near: nearOwnWarehouse(cave, player) };
+  return { points, industrial, ammoStock: { ...ammoStock }, near: nearOwnWarehouse(cave, player), at: { ...warehouse.at } };
 }

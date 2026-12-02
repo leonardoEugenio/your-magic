@@ -38,7 +38,8 @@ export type TransferDirection = (typeof TRANSFER_DIRECTIONS)[number];
 export const emptyAmmo = (): Record<AmmoKind, number> => ({ leve: 0, media: 0, pesada: 0 });
 
 // O que a tela recebe do armazém do próprio time: o estoque e se o jogador está perto para abrir.
-export type WarehouseView = Stock & { near: boolean };
+// `at`: célula do mapa do armazém (be44: o balão de ajuda fica em cima dele).
+export type WarehouseView = Stock & { near: boolean; at: { x: number; y: number } };
 
 // Item solto no chão (tecla G): quem passar por cima pega.
 export type VisibleGroundItem = { id: number; x: number; y: number; name: string; weaponType: WeaponType };

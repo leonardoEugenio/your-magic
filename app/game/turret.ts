@@ -174,8 +174,8 @@ export function reloadTurret(cave: Cave, playerId: string): TurretReloadResult {
 
 // O convite de recarga que a view leva: só perto de uma torreta do próprio time (vivo, no chão).
 export function turretReloadView(cave: Cave, player: CavePlayer): TurretReloadView | undefined {
-  const turret = nearestOwnTurret(cave, player)?.turret;
-  if (!turret) return undefined;
-  const amount = reloadAmount(cave, player.team, turret);
-  return { amount, stock: mediaAmmoOf(cave, player.team), affordable: amount > 0 };
+  const near = nearestOwnTurret(cave, player);
+  if (!near) return undefined;
+  const amount = reloadAmount(cave, player.team, near.turret);
+  return { amount, stock: mediaAmmoOf(cave, player.team), affordable: amount > 0, at: near.at };
 }
