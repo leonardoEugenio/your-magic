@@ -1,0 +1,32 @@
+{
+  "feature": "be48-custo-industrial-e-dispersao",
+  "timestamp": "2026-12-02T16:39:56.089Z",
+  "gitRev": "0169459",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 726,
+  "results": {
+    "AC-481": {
+      "status": "pass",
+      "testName": "be48 — armas custam material industrial @spec:AC-481 espada custa 5 de material industrial @spec:AC-481 espada custa 5 de material industrial",
+      "method": "jest-json"
+    },
+    "AC-482": {
+      "status": "pass",
+      "testName": "be48 — armas custam material industrial @spec:AC-482 o Arco continua sem material industrial @spec:AC-482 o Arco continua sem material industrial",
+      "method": "jest-json"
+    },
+    "AC-483": {
+      "status": "pass",
+      "testName": "be48 — Pistola e Sniper espalham sem mira ou andando @spec:AC-483 pistola espalha até 6° sem mirar ou andando e sai reta mirando parada @spec:AC-483 pistola espalha até 6° sem mirar ou andando e sai reta mirando parada",
+      "method": "jest-json"
+    },
+    "AC-484": {
+      "status": "pass",
+      "testName": "be48 — Pistola e Sniper espalham sem mira ou andando @spec:AC-484 o Arco e a Shotgun atiram como antes, mesmo andando e sem mirar @spec:AC-484 o Arco e a Shotgun atiram como antes, mesmo andando e sem mirar",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
