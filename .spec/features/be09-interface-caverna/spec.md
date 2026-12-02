@@ -43,7 +43,7 @@ controles nas bordas, para me concentrar na caverna.
 
 - **Dado** um jogador com 3 pontos de matéria
 - **Quando** a tela é exibida
-- **Então** o topo mostra o ícone de matéria, "Pontos de matéria: 3", a seta para a bandeira inimiga e o botão "Trocar de time" numa única faixa
+- **Então** o topo mostra o ícone de matéria, "Pontos de matéria: 3" e o botão do menu (com "Trocar de time" dentro) numa única faixa (be44: a seta para a bandeira inimiga saiu do jogo)
 - **E** essa faixa tem no máximo 64 px de altura, tem fundo translúcido (a caverna aparece por trás) e não cobre nenhuma célula da janela 21 × 15
 
 #### AC-091 — HUD inferior com barra de armas e forja, também no celular

@@ -441,7 +441,6 @@ export type PlayerView = {
   // Itens no chão em células visíveis (coordenadas da view).
   groundItems?: VisibleGroundItem[];
   team: Team;
-  arrowAngle: number;
   aimAngle?: number;
   projectiles: VisibleProjectile[];
   // Paredes visíveis que já levaram golpe e seguem de pé, em coordenadas da view,

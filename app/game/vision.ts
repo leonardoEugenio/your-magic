@@ -39,10 +39,6 @@ import { groundItemsView } from "@/app/game/ground-items";
 const HIDDEN = " ";
 const keyOf = ({ x, y }: Position): string => `${x},${y}`;
 
-export function arrowAngle(from: Position, to: Position): number {
-  return (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
-}
-
 function slotView(slot: WeaponSlot): SlotView {
   return {
     name: slot.weapon.name,
@@ -245,7 +241,6 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
   const explosions = cave.explosions.map(({ id, position, radius }) => ({ id, x: position.x - originX, y: position.y - originY, radius })).filter(seenFrom);
 
   const wait = weaponWait(me, now);
-  const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
   return {
     rows,
     sightRows,
@@ -265,7 +260,6 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     ...withShopNear(cave, me),
     plantedCharges: cave.charges.filter((charge) => charge.ownerId === playerId).length,
     team: me.team,
-    arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
     ...{ projectiles, cracks, charges, explosions, groundItems: groundItemsView(cave, originX, originY, seenFrom), ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), ...withHealHint(cave, me), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
     lit: litInView,
