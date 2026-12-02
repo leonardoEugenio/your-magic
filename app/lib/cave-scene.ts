@@ -142,6 +142,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
         actors.sync(input.view, performance.now());
         explosions.sync(input.view, performance.now());
         laser.sync(input.view);
+        cone.sync(input.view);
         ctf.sync(input.view, performance.now());
       }
       shade.visible = input.shadow;

@@ -2,7 +2,7 @@ import { directionForAngle } from "@/app/game/grid";
 import { AXE_SWING_MS, drawPose, spinPose } from "@/app/lib/actor-pose";
 import { createWhirl, placeWhirl } from "@/app/lib/axe-whirl";
 import { placeBanner } from "@/app/lib/carried-flag";
-import { bodyFrame, DASH_MS, FORGE_MS, fistReach, GUN_TIP, HAND, MUZZLE_MS, PUNCH_MS, slashAlpha, SWING_MS, swingLunge, weaponPose } from "@/app/lib/actor-pose";
+import { bodyFrame, DASH_MS, FORGE_MS, fistReach, gunTip, HAND, MUZZLE_MS, PUNCH_MS, slashAlpha, SWING_MS, swingLunge, weaponPose } from "@/app/lib/actor-pose";
 import { lookDirection } from "@/app/lib/look-direction";
 import { TILE_PX } from "@/app/lib/map-chunks";
 import type { Frames } from "@/app/lib/pixi-textures";
@@ -230,9 +230,9 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           weapon.scale.set(pose.scale, pose.flipY ? -pose.scale : pose.scale);
           weapon.tint = forging ? 0xd9b8ff : 0xffffff;
           weapon.zIndex = look === "up" ? -1 : 1;
-          if (["pistola", "sniper", "shotgun"].includes(art.frame) && u !== null && u * PUNCH_MS < MUZZLE_MS) {
-            const rad = (aim * Math.PI) / 180;
-            flash.position.set(hand.x + Math.cos(rad) * GUN_TIP, hand.y + Math.sin(rad) * GUN_TIP);
+          const tip = gunTip(art, aim, u, look);
+          if (tip && u !== null && u * PUNCH_MS < MUZZLE_MS) {
+            flash.position.set(tip.x, tip.y);
             // A shotgun solta um clarão bem maior (são 5 chumbos de uma vez).
             flash.scale.set(art.frame === "shotgun" ? 2.2 : 1);
             flash.visible = true;

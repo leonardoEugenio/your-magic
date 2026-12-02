@@ -3,7 +3,8 @@ import { SHOP_ITEMS } from "@/app/game/shop";
 import { MOVING_MS } from "@/app/game/spread";
 import { buildView } from "@/app/game/vision";
 import { heldInaccuracyOf } from "@/app/lib/scope-view";
-import { GUN_TIP, HAND } from "@/app/lib/actor-pose";
+import { gunTip } from "@/app/lib/actor-pose";
+import { weaponArt } from "@/app/lib/weapon-art";
 import { TILE_PX } from "@/app/lib/map-chunks";
 import { CONE_HALF_LIFE_MS, CONE_LENGTH, approachSpread, coneCorners, coneTarget, gunTipPx } from "@/app/lib/spread-cone";
 import type { ShopItemId } from "@/app/types/shop";
@@ -28,12 +29,22 @@ describe("be49 — cone branco da dispersão", () => {
     expect(coneTarget(10, true)).toBe(10);
     expect(coneTarget(10, false)).toBe(0);
 
-    // Ponta da arma: pés do boneco (0,5 e 0,8 da célula) + mão + 11 px na direção da mira (o clarão do tiro).
-    expect(GUN_TIP).toBe(11);
-    expect(gunTipPx({ x: 5, y: 3 }, 0)).toEqual({ x: 5.5 * TILE_PX + HAND.right.x + 11, y: 3.8 * TILE_PX + HAND.right.y });
-    const below = gunTipPx({ x: 5, y: 3 }, 90);
-    expect(below.x).toBeCloseTo(5.5 * TILE_PX + HAND.down.x);
-    expect(below.y).toBeCloseTo(3.8 * TILE_PX + HAND.down.y + 11);
+    // Boca do cano desenhada: pistola (cano em x 15, y 6; empunhadura em x 5, y 9) e sniper
+    // (cano em x 16, y 8,5; empunhadura em x 7, y 11), a partir dos pés do boneco, mão em (1, -9) olhando à direita.
+    const pistol = weaponArt("Pistola", "projetil")!;
+    const sniper = weaponArt("Sniper", "projetil")!;
+    expect(gunTip(pistol, 0, null, "right")).toEqual({ x: 1 + 10, y: -9 - 3 });
+    expect(gunTip(sniper, 0, null, "right")).toEqual({ x: 1 + 9, y: -9 - 2.5 });
+    // Mirando para a esquerda a arma vira espelhada: o cano fica na mesma altura, do outro lado.
+    const left = gunTip(pistol, 180, null, "left")!;
+    expect(left.x).toBeCloseTo(-1 - 10);
+    expect(left.y).toBeCloseTo(-9 - 3);
+    // Mirando para baixo, o cano gira junto com a arma.
+    const below = gunTip(pistol, 90, null, "down")!;
+    expect(below.x).toBeCloseTo(5 + 3);
+    expect(below.y).toBeCloseTo(-9 + 10);
+    // O cone começa nesse ponto, a partir dos pés (0,5 e 0,8 da célula).
+    expect(gunTipPx({ x: 5, y: 3 }, 0, pistol)).toEqual({ x: 5.5 * TILE_PX + 11, y: 3.8 * TILE_PX - 12 });
     expect(MOVING_MS).toBe(150);
 
     // Mirando para a direita (0°): a boca e as bordas a 10° para cima e para baixo.

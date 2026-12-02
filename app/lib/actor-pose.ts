@@ -15,8 +15,6 @@ export const AXE_SWING_MS = 420;
 export const DASH_MS = 220;
 export const FORGE_MS = 600;
 export const MUZZLE_MS = 90;
-// Da mão até a ponta da Pistola, da Sniper e da Shotgun, em pixels da arte (clarão do tiro e cone da be49).
-export const GUN_TIP = 11;
 
 const DIRECTION_NAME: Record<Direction, string> = { down: "baixo", up: "cima", right: "direita", left: "esquerda" };
 
@@ -94,6 +92,20 @@ export function weaponPose(art: WeaponArt, aimDegrees: number, u: number | null)
   // Pistola e arco viram de cabeça para baixo ao mirar para a esquerda: espelha na vertical.
   const flipY = art.motion === "recoil" && Math.cos(aim) < 0;
   return { rotation, dx: Math.cos(aim) * push, dy: Math.sin(aim) * push, scale: scale * (art.handScale ?? 1), flipY };
+}
+
+// be49: a boca do cano da arma na mão, em pixels a partir dos pés do boneco: a mão, o
+// recuo e o pixel do cano (`art.muzzle`) girado junto com a arma (e espelhado quando
+// ela vira para a esquerda). O clarão do tiro e o cone da dispersão saem daqui.
+export function gunTip(art: WeaponArt, aimDegrees: number, u: number | null, look: Direction): { x: number; y: number } | null {
+  if (!art.muzzle) return null;
+  const pose = weaponPose(art, aimDegrees, u);
+  const across = pose.flipY ? -1 : 1;
+  const ox = (art.muzzle.x - art.grip.x) * pose.scale;
+  const oy = (art.muzzle.y - art.grip.y) * pose.scale * across;
+  const [cos, sin] = [Math.cos(pose.rotation), Math.sin(pose.rotation)];
+  const hand = HAND[look];
+  return { x: hand.x + pose.dx + ox * cos - oy * sin, y: hand.y + pose.dy + ox * sin + oy * cos };
 }
 
 // O soco: o punho vai até 11 pixels à frente da mão e volta.

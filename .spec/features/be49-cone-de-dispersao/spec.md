@@ -19,7 +19,7 @@ Como jogador de Pistola ou Sniper, quero ver um cone branco na frente da arma co
 
 - **Dado** um jogador com a Pistola (6°) ou a Sniper (10°) pronta na mão
 - **Quando** ele anda e depois para
-- **Então** o cone sai da ponta da arma (o mesmo lugar do clarão do tiro: a mão mais 11 pixels na direção da mira) e aponta para a mira; andando, abre até a dispersão da arma (6° ou 10° para cada lado); parado, mirando ou não, o alvo da abertura é 0°; conta como andando por 150 ms depois do último passo (a mesma regra do servidor)
+- **Então** o cone sai da boca do cano desenhada da arma (Pistola: pixel x 15, y 6; Sniper: x 16, y 8,5 do quadro de 16 × 16), girada e espelhada junto com a arma, o mesmo lugar do clarão do tiro e aponta para a mira; andando, abre até a dispersão da arma (6° ou 10° para cada lado); parado, mirando ou não, o alvo da abertura é 0°; conta como andando por 150 ms depois do último passo (a mesma regra do servidor)
 
 #### AC-486 — A abertura muda animada, sem pulo
 

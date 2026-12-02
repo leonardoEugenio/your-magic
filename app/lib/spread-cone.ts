@@ -1,7 +1,9 @@
 import { directionForAngle } from "@/app/game/grid";
 import { MOVING_MS } from "@/app/game/spread";
-import { GUN_TIP, HAND } from "@/app/lib/actor-pose";
+import { gunTip } from "@/app/lib/actor-pose";
 import { TILE_PX } from "@/app/lib/map-chunks";
+import { weaponArt, type WeaponArt } from "@/app/lib/weapon-art";
+import type { PlayerView } from "@/app/types/cave";
 
 // be49: cone branco na ponta da Pistola e da Sniper (só aparência, só para quem segura):
 // mostra a dispersão do tiro (app/game/spread.ts). Abre até a dispersão da arma andando
@@ -24,15 +26,11 @@ export function coneTarget(limit: number, moving: boolean): number {
   return moving ? limit : 0;
 }
 
-// A ponta da arma, em pixels do mundo: a mão do boneco (virado para a mira) mais o
-// comprimento da arma na direção da mira, o mesmo lugar do clarão do tiro.
-export function gunTipPx(self: Point, angle: number): Point {
-  const hand = HAND[directionForAngle(angle)];
-  const radians = (angle * Math.PI) / 180;
-  return {
-    x: (self.x + FEET.x) * TILE_PX + hand.x + Math.cos(radians) * GUN_TIP,
-    y: (self.y + FEET.y) * TILE_PX + hand.y + Math.sin(radians) * GUN_TIP,
-  };
+// A boca do cano da arma na mão, em pixels do mundo: os pés do boneco mais a ponta
+// da arma desenhada (app/lib/actor-pose.ts), o mesmo lugar do clarão do tiro.
+export function gunTipPx(self: Point, angle: number, art: WeaponArt): Point | null {
+  const tip = gunTip(art, angle, null, directionForAngle(angle));
+  return tip && { x: (self.x + FEET.x) * TILE_PX + tip.x, y: (self.y + FEET.y) * TILE_PX + tip.y };
 }
 
 // Um passo da animação: anda parte do caminho até o alvo, sem passar dele.
@@ -59,8 +57,13 @@ export function createSpreadCone(PIXI: Pixi, layer: InstanceType<Pixi["Container
   let lastAt = -Infinity;
   let last: Point | null = null;
   let movedAt = -Infinity;
+  let art: WeaponArt | null = null;
 
   return {
+    // A cada view: a arte da arma na mão (onde fica a boca do cano).
+    sync(view: PlayerView) {
+      art = weaponArt(view.self.weapon, view.self.weaponType);
+    },
     // A cada quadro. `limit`: a dispersão da arma na mão (undefined: sem cone).
     // Devolve true se o cone está (ou estava) na tela.
     update(now: number, self: Point | null, angle: number, limit: number | undefined): boolean {
@@ -77,7 +80,12 @@ export function createSpreadCone(PIXI: Pixi, layer: InstanceType<Pixi["Container
       open = approachSpread(open, coneTarget(limit, now - movedAt < MOVING_MS), elapsed);
       cone.visible = open >= HIDDEN_BELOW;
       if (!cone.visible) return wasVisible;
-      const [tip, left, right] = coneCorners(gunTipPx(self, angle), angle, open, CONE_LENGTH * TILE_PX);
+      const muzzle = art && gunTipPx(self, angle, art);
+      if (!muzzle) {
+        cone.visible = false;
+        return wasVisible;
+      }
+      const [tip, left, right] = coneCorners(muzzle, angle, open, CONE_LENGTH * TILE_PX);
       const strength = Math.min(1, open / limit);
       cone
         .clear()
