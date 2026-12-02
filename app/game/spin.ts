@@ -4,7 +4,7 @@ import type { Cave, CavePlayer } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
 
 // Giro do machado (botão direito): o boneco rodopia por `spin.ms` (3 s) e, a cada
-// `spin.everyMs` (100 ms), quem estiver a até `spin.range` (2 blocos) leva `spin.damage`
+// `spin.everyMs` (200 ms), quem estiver a até `spin.range` (2 blocos) leva `spin.damage`
 // (15). Dá para andar girando — e mais rápido (SPIN_SPEED); golpear, não. Começa na hora e fere já no começo.
 
 // be46: girando, o boneco anda 1,5 vez mais rápido.

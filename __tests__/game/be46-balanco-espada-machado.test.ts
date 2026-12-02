@@ -62,17 +62,19 @@ describe("be46 — Machado mais forte e giro que pega", () => {
     expect(target.health).toBe(72);
   });
 
-  it("@spec:AC-469 o giro dura 3 s e tira 15 a cada 100 ms", () => {
+  it("@spec:AC-469 o giro dura 3 s e tira 15 a cada 200 ms", () => {
     const ctx = arena("machado");
     const target = enemy(ctx, "a", 6, 3);
     expect(attack(ctx.cave, "p1", START, 0, true)).toBe("swung");
-    stepSpins(ctx.cave, START + 250);
+    stepSpins(ctx.cave, START + 399);
+    expect(target.health).toBe(70);
+    stepSpins(ctx.cave, START + 450);
     expect(target.health).toBe(55);
     stepSpins(ctx.cave, START + 2999);
     expect(ctx.p1.spinning).toBeDefined();
     stepSpins(ctx.cave, START + 3000);
     expect(ctx.p1.spinning).toBeUndefined();
-    expect(stat(shopWeapon("machado"), "Giro")).toBe("3 s, 15 a cada 0,1 s");
+    expect(stat(shopWeapon("machado"), "Giro")).toBe("3 s, 15 a cada 0,2 s");
   });
 
   it("@spec:AC-470 o giro acerta até 2 blocos, inclusive colado no boneco", () => {
