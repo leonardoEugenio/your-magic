@@ -2,12 +2,13 @@
 
 import { InventoryHero } from "@/app/components/cave/inventory-hero";
 import { InventorySlot } from "@/app/components/cave/inventory-slot";
+import { ItemDropZones } from "@/app/components/cave/item-drop-zones";
 import { ResourcesPanel } from "@/app/components/cave/resources-panel";
 import { ItemIcon } from "@/app/components/cave/item-icon";
 import { CloseIcon } from "@/app/components/cave/hud-icons";
 import { ShopFrame } from "@/app/components/cave/shop-frame";
 import { SlotIcon } from "@/app/components/cave/weapon-bar";
-import { useItemDrag } from "@/app/hooks/use-item-drag";
+import { useItemDrag, type Dragging, type ItemZone } from "@/app/hooks/use-item-drag";
 import type { ItemArea, ItemRef } from "@/app/game/inventory";
 import type { ResourceId, TransferAmount, TransferDirection } from "@/app/types/resources";
 import type { PlayerView } from "@/app/types/cave";
@@ -17,6 +18,9 @@ type Props = {
   view: PlayerView;
   onMove: (from: ItemRef, to: ItemRef) => void;
   onQuick: (from: ItemRef) => void;
+  // be45: soltou o item na área "Vender" ou "Jogar fora" (o servidor decide).
+  onSell: (from: ItemRef) => void;
+  onDiscard: (from: ItemRef) => void;
   // Armazém: passa um recurso (um, metade ou tudo) do jogador para o armazém ou de volta.
   onTransfer: (resource: ResourceId, amount: TransferAmount, direction: TransferDirection) => void;
   // Clique num atalho da barra: ele vai para a mão (o boneco do lado mostra na hora).
@@ -35,8 +39,9 @@ function itemAt(view: PlayerView, at: ItemRef): SlotView | null {
 // espaço da armadura. Arrastar troca de lugar; botão direito manda para o outro lado.
 type SlotProps = (area: ItemArea, index: number) => React.ComponentProps<typeof InventorySlot>;
 
-export function InventoryScreen({ view, onMove, onQuick, onTransfer, onSelect, onClose }: Props) {
-  const { dragging, begin } = useItemDrag(onMove, (at) => at.area === "barra" && onSelect(at.index));
+export function InventoryScreen({ view, onMove, onQuick, onSell, onDiscard, onTransfer, onSelect, onClose }: Props) {
+  const onZone = (zone: ItemZone, from: ItemRef) => (zone === "vender" ? onSell(from) : onDiscard(from));
+  const { dragging, begin } = useItemDrag(onMove, (at) => at.area === "barra" && onSelect(at.index), onZone);
   const lifted = (at: ItemRef) => dragging?.from.area === at.area && dragging.from.index === at.index;
   const slotProps: SlotProps = (area, index) => {
     const at = { area, index };
@@ -49,7 +54,7 @@ export function InventoryScreen({ view, onMove, onQuick, onTransfer, onSelect, o
       <ShopFrame label="Inventário">
         <InventoryHeader onClose={onClose} />
         <div className="flex flex-col-reverse gap-4 md:flex-row md:items-stretch">
-          <LeftColumn view={view} slotProps={slotProps} onTransfer={onTransfer} />
+          <LeftColumn view={view} slotProps={slotProps} dragging={dragging} onTransfer={onTransfer} />
           <CharacterPanel view={view} slotProps={slotProps} />
         </div>
       </ShopFrame>
@@ -63,10 +68,12 @@ export function InventoryScreen({ view, onMove, onQuick, onTransfer, onSelect, o
 }
 
 // A mochila e a barra de atalhos, e embaixo os recursos (com o armazém, quando se está perto dele).
-function LeftColumn({ view, slotProps, onTransfer }: { view: PlayerView; slotProps: SlotProps; onTransfer: Props["onTransfer"] }) {
+type LeftColumnProps = { view: PlayerView; slotProps: SlotProps; dragging: Dragging | null; onTransfer: Props["onTransfer"] };
+
+function LeftColumn({ view, slotProps, dragging, onTransfer }: LeftColumnProps) {
   return (
     <div className="flex w-full flex-col gap-3 md:w-[40rem]">
-      <ItemGrids view={view} slotProps={slotProps} />
+      <ItemGrids view={view} slotProps={slotProps} dragging={dragging} />
       <ResourcesPanel view={view} onTransfer={onTransfer} />
     </div>
   );
@@ -77,7 +84,7 @@ function InventoryHeader({ onClose }: { onClose: () => void }) {
     <header className="flex items-center gap-3 bg-cave-void/80 px-3 py-2">
       <ItemIcon frame="mochila" className="h-8 w-8" />
       <h2 className="text-2xl font-extrabold uppercase tracking-widest text-white">Mochila</h2>
-      <p className="hidden text-xs text-violet-300 sm:block">Arraste para mover · botão direito: manda para a barra ou para a mochila</p>
+      <p className="hidden text-xs text-violet-300 sm:block">Arraste para mover, vender ou jogar fora · botão direito: manda para a barra ou para a mochila</p>
       <button type="button" aria-label="Fechar o inventário" title="Fechar (Tab ou Esc)" onClick={onClose} className="ml-auto grid h-10 w-10 place-items-center border-4 border-cave-stone bg-cave-panel shadow-[inset_0_-3px_0_rgba(0,0,0,0.4)] hover:border-red-400 hover:bg-red-900/70 active:translate-y-0.5">
         <CloseIcon className="h-4 w-4" />
       </button>
@@ -85,8 +92,9 @@ function InventoryHeader({ onClose }: { onClose: () => void }) {
   );
 }
 
-// A mochila (3 × 9) em cima e a barra de atalhos (1 a 9) embaixo, separada por uma faixa escura.
-function ItemGrids({ view, slotProps }: { view: PlayerView; slotProps: SlotProps }) {
+// A mochila (3 × 9) em cima e a barra de atalhos (1 a 9) embaixo, separada por uma faixa escura;
+// logo abaixo da barra, as áreas de vender e jogar fora (be45).
+function ItemGrids({ view, slotProps, dragging }: { view: PlayerView; slotProps: SlotProps; dragging: Dragging | null }) {
   return (
     <div className="flex w-full flex-col justify-between gap-3">
       <ol aria-label="Mochila" className="grid grid-cols-9 gap-1 bg-black/30 p-1.5">
@@ -95,6 +103,7 @@ function ItemGrids({ view, slotProps }: { view: PlayerView; slotProps: SlotProps
       <ol aria-label="Barra de atalhos" className="grid grid-cols-9 gap-1 border-t-4 border-[#0e0914] bg-black/30 p-1.5">
         {view.slotDetails.map((_, index) => <InventorySlot key={index} {...slotProps("barra", index)} shortcut={index + 1} selected={index === view.selectedSlot} />)}
       </ol>
+      <ItemDropZones dragged={dragging ? itemAt(view, dragging.from) : null} over={dragging?.over ?? null} canSell={view.canSell ?? false} />
     </div>
   );
 }
