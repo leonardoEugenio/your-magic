@@ -95,7 +95,7 @@ test("@spec:AC-106 'Trocar de time' (no menu) clareia por cima, afunda ao pressi
 
 // be44 (US-145): topo em três colunas e o menu do jogo.
 
-test("@spec:AC-435 o topo tem FPS e ping à esquerda, recursos com a seta no meio e o botão de menu à direita", async ({ browser }) => {
+test("@spec:AC-435 o topo em pixel art: FPS e ping e os recursos à esquerda, o placar no meio e o botão do menu à direita", async ({ browser }) => {
   const page = await enterCave(browser);
   const hud = page.locator('[data-hud="top"]');
   const perf = hud.locator("[data-perf-stats]");
@@ -110,11 +110,18 @@ test("@spec:AC-435 o topo tem FPS e ping à esquerda, recursos com a seta no mei
   // O ícone do menu é pixel art (a folha hud/topo), não um caractere.
   await expect(menu.locator('[data-item-icon="menu"]')).toHaveCSS("background-image", /sprites\/hud\/topo\.png/);
 
-  // Esquerda, meio e direita, na mesma faixa.
-  const [perfBox, resourcesBox, menuBox, hudBox] = await Promise.all([perf.boundingBox(), resources.boundingBox(), menu.boundingBox(), hud.boundingBox()]);
+  // A barra de pedra com friso dourado corre o topo; as pílulas são de pedra (FPS) e dourada (recursos).
+  await expect(hud.locator('[data-item-icon="trilho"]').first()).toBeVisible();
+  await expect(resources.locator('[data-item-icon="pilula-ouro-meio"]')).toBeVisible();
+  await expect(menu.locator('[data-item-icon="botao"]')).toBeVisible();
+
+  // Pílulas à esquerda, placar no meio e o menu à direita, sem se cobrirem.
+  const board = hud.getByRole("status", { name: /^Placar/ });
+  const [perfBox, resourcesBox, boardBox, menuBox, hudBox] = await Promise.all([perf.boundingBox(), resources.boundingBox(), board.boundingBox(), menu.boundingBox(), hud.boundingBox()]);
   expect(perfBox!.x + perfBox!.width).toBeLessThan(resourcesBox!.x);
-  expect(resourcesBox!.x + resourcesBox!.width).toBeLessThan(menuBox!.x);
-  expect(Math.abs(resourcesBox!.x + resourcesBox!.width / 2 - (hudBox!.x + hudBox!.width / 2))).toBeLessThan(4);
+  expect(resourcesBox!.x + resourcesBox!.width).toBeLessThan(boardBox!.x);
+  expect(boardBox!.x + boardBox!.width).toBeLessThan(menuBox!.x);
+  expect(Math.abs(boardBox!.x + boardBox!.width / 2 - (hudBox!.x + hudBox!.width / 2))).toBeLessThan(4);
   expect(hudBox!.x + hudBox!.width - (menuBox!.x + menuBox!.width)).toBeLessThan(24);
 
   // "Cheats" e "Trocar de time" não ficam mais soltos no topo.

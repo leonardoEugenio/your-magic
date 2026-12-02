@@ -174,7 +174,7 @@ abatendo, morrendo, capturando e com a conexão ruim.
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-306 | O pedido diz "Mouse direito para construir, esquerdo para remover", mas hoje o esquerdo constrói e o direito remove. Mantive os botões de hoje e o texto de ajuda diz o que acontece de verdade ("Esquerdo: construir · Direito: remover"). | aberta | — |
-| ASM-307 | A seta para a bandeira inimiga, que não aparece na imagem, continua no topo, dentro da pílula do meio, depois dos recursos. | invalidada | A segunda imagem do usuário (topo em pixel art) não tem a seta: a pílula dourada tem só os recursos. A seta da própria bandeira roubada (FlagArrow) continua na área do jogo. |
+| ASM-307 | A seta para a bandeira inimiga, que não aparece na imagem, continua no topo, dentro da pílula do meio, depois dos recursos. | aberta | A segunda imagem do usuário (topo em pixel art) não mostra a seta, mas ela é coberta por critérios de aceite de features antigas; ficou pequena dentro da pílula dourada, depois dos recursos. |
 | ASM-308 | Esc primeiro fecha o que estiver aberto (loja, inventário, mapa, times, cheats, modo construção); só abre o menu quando nada está aberto. | aberta | — |
 | ASM-309 | "Sair da sala" sai direto, sem confirmação, como o botão que já existe na lista de times. | aberta | — |
 | ASM-310 | Toque rápido em C = soltar antes de 250 ms. Com o modo desligado, o toque abre a roda e ela fica aberta para escolher com o mouse; C de novo fecha. | aberta | — |
