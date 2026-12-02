@@ -15,7 +15,7 @@ function playerCell(view: PlayerView, username?: string): Position | undefined {
 export function HelpHints({ view }: { view: PlayerView }) {
   if (view.healHint) return <HealHint hint={view.healHint} at={playerCell(view, view.healHint.username)} />;
   if (view.turretReload) return <TurretReloadHint reload={view.turretReload} />;
-  if (view.flagPickup) return <HelpBalloon hud="flag-hint" tone="action" text="F: pegar a bandeira" at={view.flagPickup} />;
+  if (view.flagPickup) return <HelpBalloon hud="flag-hint" tone="action" text="F: Para pegar a bandeira" at={view.flagPickup} />;
   if (view.batteryDock) return <HelpBalloon hud="battery-hint" tone="action" text="F: ligar a mineradora" at={view.batteryDock} />;
   return <InteractHint view={view} />;
 }

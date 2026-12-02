@@ -196,7 +196,7 @@ ações do jogo, para não pegar a bandeira sem querer e saber o que fazer quand
 
 - **Dado** um jogador que pode pegar a bandeira inimiga ou encaixar a bateria
 - **Quando** o servidor monta a view dele
-- **Então** a view diz onde está a bandeira ou o encaixe, a tela mostra o balão "F: pegar a bandeira" ou "F: ligar a mineradora" em cima dele, e F vai para o servidor; com a bandeira na mão, o balão "G: soltar a bandeira" fica em cima do próprio boneco
+- **Então** a view diz onde está a bandeira ou o encaixe, a tela mostra o balão "F: Para pegar a bandeira" ou "F: ligar a mineradora" em cima dele, e F vai para o servidor; com a bandeira na mão, o balão "G: soltar a bandeira" fica em cima do próprio boneco
 
 #### AC-455 — A ordem do F
 

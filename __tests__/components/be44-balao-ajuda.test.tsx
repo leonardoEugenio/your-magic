@@ -45,12 +45,12 @@ describe("be44 — balões de ajuda", () => {
 });
 
 describe("be44 — balões da bandeira e da mineradora", () => {
-  it("@spec:AC-454 perto da bandeira inimiga, o balão 'F: pegar a bandeira' fica em cima dela; perto do encaixe, 'F: ligar a mineradora'", () => {
+  it("@spec:AC-454 perto da bandeira inimiga, o balão 'F: Para pegar a bandeira' fica em cima dela; perto do encaixe, 'F: ligar a mineradora'", () => {
     const { rerender } = render(<HelpHints view={view({ flagPickup: { x: 150, y: 30 }, shopNear: true })} />);
     const flag = screen.getByRole("status");
     expect(flag).toHaveAttribute("data-hud", "flag-hint");
     expect(flag).toHaveAttribute("data-at", "150,30");
-    expect(flag.textContent).toBe("F: pegar a bandeira");
+    expect(flag.textContent).toBe("F: Para pegar a bandeira");
     expect(flag.querySelector("[data-key='F']")).not.toBeNull();
 
     rerender(<HelpHints view={view({ batteryDock: { x: 60, y: 5 } })} />);
