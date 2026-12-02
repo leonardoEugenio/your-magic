@@ -18,10 +18,12 @@ bazucas); nesta feature ele só é coletado e aparece na tela.
 
 ### Zonas e blocos
 
-| Bloco | Onde | Vida | Soco (1) | Picareta (1, área 2×2) | Dá ao quebrar |
+<!-- Alterado por be21-golpe-no-bloco: a coluna da Picareta passou de "1, área 2×2" para "2, um bloco"; o bloco escuro cai no 3º golpe (AC deste arquivo, linha "com a Picareta (dano 2)"). -->
+
+| Bloco | Onde | Vida | Soco (1) | Picareta (2, um bloco) | Dá ao quebrar |
 |---|---|---|---|---|---|
 | Parede roxa `#` | base (50 colunas de cada lado) | 2 | 2 golpes | 1 golpe | 1 de matéria |
-| Bloco escuro `D` | terra de ninguém (colunas do meio) | 5 | 5 golpes | 2 golpes | 1 de matéria |
+| Bloco escuro `D` | terra de ninguém (colunas do meio) | 5 | 5 golpes | 3 golpes | 1 de matéria |
 | Minério industrial `i` | nas duas zonas (raro) | a do bloco da zona | — | — | 1 de material industrial |
 | Mineradora `M` | 1 por mapa, na terra de ninguém | não quebra | — | — | junta material industrial |
 | Mina terrestre `m` | em volta da mineradora | 5 | — | — | explode |
