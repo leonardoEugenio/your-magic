@@ -1,7 +1,7 @@
 import { act, render } from "@testing-library/react";
 import { useMoveKeys, type CaveControls } from "@/app/hooks/use-move-keys";
 
-// Como a página: a cada redesenho, passa funções NOVAS ao hook (onOpenShop é uma arrow inline).
+// Como a página: a cada redesenho, passa funções NOVAS ao hook (as funções são arrows inline).
 // Movimento livre (be15): o hook manda a direção em cada eixo (dx, dy).
 function Keys({ onMove, tick }: { onMove: (dx: number, dy: number) => void; tick: number }) {
   const controls: CaveControls = {
@@ -9,7 +9,7 @@ function Keys({ onMove, tick }: { onMove: (dx: number, dy: number) => void; tick
     onAttack: () => {},
     onSelectSlot: () => {},
     onCycleSlot: () => {},
-    onOpenShop: () => {},
+    onReload: () => {},
   };
   useMoveKeys(true, controls);
   return <span data-tick={tick} />;

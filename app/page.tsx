@@ -129,7 +129,6 @@ export default function Home() {
     onCycleSlot: cycleSlot,
     onReload: reload,
     onDetonate: interact,
-    onOpenShop: shop.show,
     onDrop: () => send({ type: "drop" }),
   });
 
@@ -185,7 +184,7 @@ export default function Home() {
         {/* Vida e munição na largura da fileira de itens logo abaixo (be44). */}
         <div className="flex w-fit max-w-full flex-col gap-2">
           <StatusBars health={view.self.health} maxHealth={view.self.maxHealth} slot={view.slotDetails[view.selectedSlot]} weaponWait={view.weaponWait} reserve={reserveOf(view)} />
-          <WeaponBar view={view} onOpenBackpack={() => inventory.setOpen(true)} onOpenShop={shop.show} />
+          <WeaponBar view={view} onOpenBackpack={() => inventory.setOpen(true)} />
         </div>
         {FORGE_ENABLED && (
           <WeaponForge

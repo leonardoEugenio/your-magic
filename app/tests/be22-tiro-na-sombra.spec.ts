@@ -19,7 +19,9 @@ test("@spec:AC-256 o tiro de quem disparou fica por cima da sombra, até parar",
   await cheats.getByText("Matéria infinita").click();
   await cheats.getByText("Munição infinita").click();
   await page.getByRole("button", { name: "Fechar" }).click();
-  await page.getByTitle("Loja (B)").click();
+  // be44: a loja abre com F perto dela (o jogador nasce colado na loja da casa).
+  await expect(page.locator('[data-hud="interact-hint"]')).toBeVisible();
+  await page.keyboard.press("f");
   await page.getByRole("listitem", { name: "Pistola" }).getByRole("button").click();
   await page.keyboard.press("Escape");
 
