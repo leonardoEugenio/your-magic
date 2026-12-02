@@ -66,6 +66,8 @@ Captura de bandeira: proteger a sua bandeira e capturar a do adversário.
 
 ## Anotações
 
+- Para mudar uma célula do mapa durante a partida, use `setCell(cave.map, index, char)` (`app/game/grid.ts`), nunca `cave.map.cells[i] = ...` direto: o `setCell` sobe a versão do mapa, e é por ela que a visão guardada de cada jogador sabe que precisa ser refeita.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 <!-- BEGIN:nextjs-agent-rules -->
