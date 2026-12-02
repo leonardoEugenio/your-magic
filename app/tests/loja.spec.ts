@@ -11,7 +11,7 @@ test.afterEach(async () => {
 
 // be44: a loja só abre com F perto da loja da própria casa (o jogador nasce colado nela).
 async function openShop(page: Page) {
-  await expect(page.locator('[data-hud="interact-hint"]')).toBeVisible();
+  await expect(page.locator('[data-hud="interact-hint"] [data-line]')).toBeVisible();
   await page.keyboard.press("f");
 }
 
@@ -34,9 +34,8 @@ test("@spec:AC-136 perto da loja da própria casa, F abre a loja; Esc e Fechar f
 
   await openShop(page);
   await expect(shop).toBeVisible();
-  for (const name of ["Picareta", "Espada", "Arco", "Pistola", "C4"]) {
-    await expect(shop.getByRole("listitem", { name })).toBeVisible();
-  }
+  // O catálogo de hoje vem em abas, com cada item num botão (a primeira aba traz a Picareta).
+  await expect(shop.getByRole("button", { name: "Picareta" })).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(shop).toBeHidden();
 
