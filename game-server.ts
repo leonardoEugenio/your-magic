@@ -9,7 +9,7 @@ if (allowedOrigins.length === 0) {
   console.warn("[jogo] GAME_ALLOWED_ORIGINS vazia: qualquer página pode conectar. Preencha com o endereço da Vercel.");
 }
 
-createGameServer({ allowedOrigins }).listen(port, () => {
+createGameServer({ allowedOrigins, logHealth: true }).listen(port, () => {
   console.log(`> Servidor do jogo na porta ${port}: WebSocket em ${ROOM_SOCKET_PATH}, saúde em ${HEALTH_PATH}`);
   if (allowedOrigins.length) console.log(`> Origens liberadas: ${allowedOrigins.join(", ")}`);
 });
