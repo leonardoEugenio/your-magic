@@ -19,6 +19,11 @@ export const DOCK_REACH = 1.6;
 
 const enemyOf = (team: Team): Team => (team === "vermelho" ? "azul" : "vermelho");
 
+// Quanto falta para a bateria acabar, arredondado para cima no segundo. A tela conta
+// sozinha entre uma view e outra; ao milissegundo, a view mudaria a cada tick e o
+// servidor mandaria uma view nova para todos, o tempo todo (pico de CPU no Fly).
+export const remainingSeconds = (endsAt: number, now: number) => Math.ceil(Math.max(0, endsAt - now) / 1000) * 1000;
+
 export type PlaceResult = "placed" | "far" | "busy" | "no-miner";
 
 const FAILURE_NOTICE: Record<Exclude<PlaceResult, "placed">, NoticeCode> = {
@@ -145,7 +150,7 @@ export function minerView(cave: Cave, sightRows: string[], reveal: boolean): Min
     }
   }
   if (!seen) return undefined;
-  const remaining = miner.battery ? Math.max(0, miner.battery.endsAt - miner.lastTick) : 0;
+  const remaining = miner.battery ? remainingSeconds(miner.battery.endsAt, miner.lastTick) : 0;
   return { x: miner.position.x, y: miner.position.y, area: yard, on: miner.battery !== null, remainingMs: remaining };
 }
 
@@ -154,5 +159,5 @@ export function minerView(cave: Cave, sightRows: string[], reveal: boolean): Min
 export function minerTimer(cave: Cave, now: number): { team: Team; remainingMs: number; totalMs: number } | undefined {
   const battery = cave.miner?.battery;
   if (!battery) return undefined;
-  return { team: battery.team, remainingMs: Math.max(0, battery.endsAt - now), totalMs: BATTERY_MS };
+  return { team: battery.team, remainingMs: remainingSeconds(battery.endsAt, now), totalMs: BATTERY_MS };
 }

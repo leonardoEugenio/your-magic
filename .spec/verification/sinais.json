@@ -7254,6 +7254,15 @@
       "primeiraVez": "2026-12-02T02:06:25.977Z",
       "ultimaVez": "2026-12-02T02:06:26.244Z",
       "gitRev": "2968319"
+    },
+    "VERIFY_FALHOU::be44-hud-informacoes::AC-438": {
+      "codigo": "VERIFY_FALHOU",
+      "feature": "be44-hud-informacoes",
+      "ref": "AC-438",
+      "ocorrencias": 1,
+      "primeiraVez": "2026-12-02T03:00:17.321Z",
+      "ultimaVez": "2026-12-02T03:00:17.321Z",
+      "gitRev": "72363d1"
     }
   }
 }

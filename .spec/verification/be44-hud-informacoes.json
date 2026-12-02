@@ -1,11 +1,11 @@
 {
   "feature": "be44-hud-informacoes",
-  "timestamp": "2026-12-02T02:06:18.930Z",
-  "gitRev": "2968319",
+  "timestamp": "2026-12-02T03:00:17.314Z",
+  "gitRev": "72363d1",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 673,
+  "testsParsed": 763,
   "results": {
     "AC-430": {
       "status": "pass",
@@ -48,8 +48,8 @@
       "method": "jest-json"
     },
     "AC-438": {
-      "status": "pass",
-      "testName": "be44 — topo e menu do jogo @spec:AC-438 com outra coisa aberta, Esc fecha o que está aberto e o menu não abre @spec:AC-438 com outra coisa aberta, Esc fecha o que está aberto e o menu não abre",
+      "status": "fail",
+      "testName": "@spec:AC-438 Esc fecha a loja, o inventário, o mapa, a lista de times ou o modo construção sem abrir o menu @spec:AC-438 Esc fecha a loja, o inventário, o mapa, a lista de times ou o modo construção sem abrir o menu",
       "method": "jest-json"
     },
     "AC-439": {
@@ -92,6 +92,16 @@
       "testName": "be44 — roda de construção @spec:AC-445 roda-fecha toca espada-corta-ar-v2 e roda-escolhe toca clique-mineradora-v1, no centro, com os arquivos em public/sounds @spec:AC-445 roda-fecha toca espada-corta-ar-v2 e roda-escolhe toca clique-mineradora-v1, no centro, com os arquivos em public/sounds",
       "method": "jest-json"
     },
+    "AC-450": {
+      "status": "pass",
+      "testName": "be44 — torreta da roda e card da construção @spec:AC-450 a casa da torreta na roda mostra a torreta inteira da folha hud/construcao, na cor do time @spec:AC-450 a casa da torreta na roda mostra a torreta inteira da folha hud/construcao, na cor do time",
+      "method": "jest-json"
+    },
+    "AC-451": {
+      "status": "pass",
+      "testName": "be44 — torreta da roda e card da construção @spec:AC-451 o card traz o desenho, o nome, o preço, a descrição com a vida e a ajuda dos botões @spec:AC-451 o card traz o desenho, o nome, o preço, a descrição com a vida e a ajuda dos botões",
+      "method": "jest-json"
+    },
     "AC-446": {
       "status": "pass",
       "testName": "be44 — tabela de jogadores @spec:AC-446 abate conta para quem abateu, morte para quem morreu; aliado e mina não contam abate @spec:AC-446 abate conta para quem abateu, morte para quem morreu; aliado e mina não contam abate",
@@ -105,6 +115,26 @@
     "AC-448": {
       "status": "pass",
       "testName": "be44 — tabela de jogadores no menu @spec:AC-448 ao lado dos botões, a tabela Nome | Time | Abates | Mortes | Capturas | Ping, uma linha por jogador @spec:AC-448 ao lado dos botões, a tabela Nome | Time | Abates | Mortes | Capturas | Ping, uma linha por jogador",
+      "method": "jest-json"
+    },
+    "AC-452": {
+      "status": "pass",
+      "testName": "be44 — tecla F na bandeira e na mineradora @spec:AC-452 encostar na bandeira inimiga não pega; F pega @spec:AC-452 encostar na bandeira inimiga não pega; F pega",
+      "method": "jest-json"
+    },
+    "AC-453": {
+      "status": "pass",
+      "testName": "be44 — tecla F na bandeira e na mineradora @spec:AC-453 com a bateria na mochila, F perto do encaixe liga a mineradora e a bateria sai do inventário @spec:AC-453 com a bateria na mochila, F perto do encaixe liga a mineradora e a bateria sai do inventário",
+      "method": "jest-json"
+    },
+    "AC-454": {
+      "status": "pass",
+      "testName": "be44 — balões da bandeira e da mineradora @spec:AC-454 perto da bandeira inimiga, o balão 'F: pegar a bandeira' fica em cima dela; perto do encaixe, 'F: ligar a mineradora' @spec:AC-454 perto da bandeira inimiga, o balão 'F: pegar a bandeira' fica em cima dela; perto do encaixe, 'F: ligar a mineradora'",
+      "method": "jest-json"
+    },
+    "AC-455": {
+      "status": "pass",
+      "testName": "be44 — tecla F na bandeira e na mineradora @spec:AC-455 a ordem do F: cura, torreta, bandeira, mineradora, loja, armazém, C4 @spec:AC-455 a ordem do F: cura, torreta, bandeira, mineradora, loja, armazém, C4",
       "method": "jest-json"
     }
   },
