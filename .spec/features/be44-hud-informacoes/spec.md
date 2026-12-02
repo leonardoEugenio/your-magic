@@ -140,6 +140,18 @@ ou com os números, sem uma barra comprida tampando a tela.
 - **Quando** se olha os sons da roda de construção
 - **Então** `roda-fecha` toca `espada-corta-ar-v2` e `roda-escolhe` toca `clique-mineradora-v1`, os dois aprovados na `gerar-audio`, no centro (sem lado), com os arquivos em `public/sounds`
 
+#### AC-450 — A torreta da roda tem desenho próprio
+
+- **Dado** a roda de construção aberta
+- **Quando** o jogador olha a casa da torreta
+- **Então** ela mostra a torreta inteira em pixel art (pé, corpo na cor do time, cúpula e cano), da folha `hud/construcao`, e não só a base
+
+#### AC-451 — A peça escolhida aparece num card com a descrição
+
+- **Dado** o modo construção ligado com uma peça e a roda fechada
+- **Quando** o jogador olha a tela
+- **Então** aparece um card com o desenho da peça, o nome, o preço, uma descrição do que ela faz (com a vida e, na torreta, o alcance, a rajada e o dano do catálogo) e a ajuda dos botões; na torreta, o card diz qual bala ela usa (munição média, do armazém, com o ícone) e quanto F recarrega
+
 ### US-148 — Ver como cada jogador está indo
 
 Como jogador, quero ver ao lado do menu uma tabela com todos os jogadores da sala, para saber quem está

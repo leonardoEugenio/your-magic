@@ -2,7 +2,7 @@
 
 import type { CSSProperties } from "react";
 import { ItemIcon } from "@/app/components/cave/item-icon";
-import { buildingSheet, SHEETS, towerSheet, turretSheet, type Sheet } from "@/app/lib/sprites";
+import { buildingSheet, SHEETS, towerSheet, type Sheet } from "@/app/lib/sprites";
 import type { Team } from "@/app/types/room";
 import { MENU_BUILD_TYPES, STRUCTURES, type BuildableType } from "@/app/types/structure";
 
@@ -28,13 +28,21 @@ type Props = {
   onDismiss: () => void;
 };
 
-// O desenho de cada peça, da folha do time.
-const PIECE_ART: Record<(typeof MENU_BUILD_TYPES)[number], { sheet: (team: Team) => Sheet; frame: string; tall?: boolean }> = {
-  muro: { sheet: buildingSheet, frame: "muro" },
-  portao: { sheet: buildingSheet, frame: "portao" },
-  torre: { sheet: towerSheet, frame: "torre", tall: true },
-  torreta: { sheet: turretSheet, frame: "torreta" },
+export type MenuPiece = (typeof MENU_BUILD_TYPES)[number];
+
+// O desenho de cada peça, da folha do time (AC-450: a torreta tem o desenho inteiro, feito para a roda).
+const PIECE_ART: Record<MenuPiece, (team: Team) => { sheet: Sheet; frame: string; tall?: boolean }> = {
+  muro: (team) => ({ sheet: buildingSheet(team), frame: "muro" }),
+  portao: (team) => ({ sheet: buildingSheet(team), frame: "portao" }),
+  torre: (team) => ({ sheet: towerSheet(team), frame: "torre", tall: true }),
+  torreta: (team) => ({ sheet: SHEETS.hudConstrucao, frame: `torreta-${team}` }),
 };
+
+// O desenho da peça na roda e no card. `size`: o lado da caixa em px (a torre, alta, fica com metade da largura).
+export function PieceIcon({ type, team, size }: { type: MenuPiece; team: Team; size: number }) {
+  const art = PIECE_ART[type](team);
+  return <ItemIcon sheet={art.sheet} frame={art.frame} style={{ width: art.tall ? size / 2 : size, height: size }} />;
+}
 
 // Texto de ajuda da roda e da etiqueta do modo ligado (ASM-306: os botões do mouse de hoje).
 export function buildHelpText(item: BuildableType): string {
@@ -68,13 +76,14 @@ function PiecePrice({ cost, industrialCost, warehouse }: { cost: number; industr
 
 // Uma peça da roda: a casa (dourada na peça atual), o desenho, o número e, embaixo, o nome e o preço
 // (vermelho se o armazém não paga).
-function WheelPiece({ type, index, team, current, warehouse, onPick }: { type: (typeof MENU_BUILD_TYPES)[number]; index: number; team: Team; current: boolean; warehouse?: Stock; onPick: Props["onPick"] }) {
+function WheelPiece({ type, index, team, current, warehouse, onPick }: { type: MenuPiece; index: number; team: Team; current: boolean; warehouse?: Stock; onPick: Props["onPick"] }) {
   const { name, cost, industrialCost = 0 } = STRUCTURES[type];
-  const art = PIECE_ART[type];
   return (
     <button type="button" aria-label={`${index + 1}. ${name}`} aria-pressed={current} onMouseDown={(event) => event.preventDefault()} onClick={() => onPick(type)} className="absolute hover:brightness-125 active:translate-y-0.5" style={slotPlace(index)}>
       <ItemIcon sheet={SHEETS.hudConstrucao} frame={current ? "slot-ativo" : "slot"} className="absolute inset-0 h-full w-full" />
-      <ItemIcon sheet={art.sheet(team)} frame={art.frame} className={`absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 ${art.tall ? "h-11 w-6" : "h-10 w-10"}`} />
+      <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+        <PieceIcon type={type} team={team} size={44} />
+      </span>
       <span className="absolute left-1.5 top-0.5 text-sm font-black text-white [text-shadow:0_2px_0_#0e0914]">{index + 1}</span>
       <span className="absolute left-1/2 top-full mt-0.5 flex -translate-x-1/2 flex-col items-center whitespace-nowrap bg-[#1c1326]/90 px-1.5 text-xs font-bold leading-tight text-violet-100">
         {name}

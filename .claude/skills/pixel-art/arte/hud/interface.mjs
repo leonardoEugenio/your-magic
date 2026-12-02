@@ -184,6 +184,26 @@ const centro = () => {
   return t;
 };
 
+// Torreta da roda de construção (be44): a base sozinha parecia uma caixa. Aqui ela aparece inteira, em 3/4:
+// pé de aço em cruz, corpo com a faixa do time, cúpula escura e o cano duplo apontando para a direita e um
+// pouco para cima, com a caixa de munição ao lado.
+const torretaIcone = (time) => sprite(16, 16, (t) => {
+  t.r(2, 13, 12, 2, base('metal'));                        // pé (base em cruz, de frente)
+  t.r(4, 12, 8, 1, base('metal'));
+  t.r(3, 9, 10, 3, base(time));                            // corpo com a cor do time
+  t.e(7, 6.5, 4, 3.5, base('calca'));                      // cúpula
+  t.r(10, 5, 4, 3, base('metal'));                         // cano grosso
+  t.r(13, 4, 2, 5, base('metal'));                         // luva da boca
+}, { luz: 'cima-esq', tintaContorno: '#10161d', depois: (t) => {
+  t.r(2, 13, 12, 1, tom('metal', 0));                      // luz no pé
+  t.r(3, 9, 10, 1, tom(time, 0));                          // luz no corpo
+  t.r(4, 11, 2, 1, tom('couro', 1)); t.r(10, 11, 2, 1, tom('couro', 1));   // parafusos de bronze
+  t.r(10, 5, 3, 1, tom('metal', 0)); t.p(13, 4, tom('metal', 0));          // brilho no cano
+  t.p(14, 6, TINTA);                                       // boca escura
+  t.r(5, 4, 2, 1, tom('calca', 0)); t.p(4, 5, tom('calca', 0));            // reflexo na cúpula
+  t.r(7, 6, 2, 2, tom('metal', 1));                        // eixo do cano
+} });
+
 export default function () {
   const balao = {
     'balao-esq': placaPonta(20, PERGAMINHO, false),
@@ -195,6 +215,6 @@ export default function () {
   return [
     { nome: 'hud/balao', quadros: balao, colunas: 5, zoomPrevia: 8 },
     { nome: 'hud/roda', quadros: { roda: roda() }, colunas: 1, zoomPrevia: 4 },
-    { nome: 'hud/construcao', quadros: { slot: slot('pedra'), 'slot-ativo': slot('ouro'), centro: centro() }, colunas: 3, zoomPrevia: 6 },
+    { nome: 'hud/construcao', quadros: { slot: slot('pedra'), 'slot-ativo': slot('ouro'), centro: centro(), 'torreta-vermelho': torretaIcone('vermelho'), 'torreta-azul': torretaIcone('azul') }, colunas: 5, zoomPrevia: 6 },
   ];
 }

@@ -57,3 +57,10 @@
 - Modelo: opus
 - Esforço: medio
 - Notas: depois da T-179 (o balão). Letra ≥ 18 px em negrito com sombra, moldura grossa dourada (ação) ou vermelha (falta/perigo) com brilho, quique na entrada e pulsar leve; tecla F/R como tecla dourada.
+
+## T-183 — Ícone da torreta na roda e card da peça escolhida [concluida]
+- Refs: US-147, AC-450, AC-451
+- Arquivos: .claude/skills/pixel-art/arte/hud/interface.mjs, public/sprites/hud/construcao.png, public/sprites/hud/construcao.json, app/components/cave/build-wheel.tsx, app/components/cave/build-card.tsx, app/components/cave/build-overlay.tsx, app/components/cave/cave-view.tsx, __tests__/lib/be39-torreta-tela.test.tsx, __tests__/components/be44-card-construcao.test.tsx
+- Modelo: opus
+- Esforço: medio
+- Notas: pedido do usuário depois da T-180. Torreta da roda desenhada na skill pixel-art (quadros torreta-vermelho/azul em hud/construcao). Com o modo ligado e a roda fechada, o card substitui a etiqueta pequena.
