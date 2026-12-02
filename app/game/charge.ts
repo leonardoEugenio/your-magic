@@ -3,7 +3,7 @@ import { cheatOn } from "@/app/game/cheats";
 import { damagePlayer } from "@/app/game/health";
 import { startKnockback } from "@/app/game/knockback";
 import { snapStep } from "@/app/game/slide";
-import { hitStructure } from "@/app/game/structures";
+import { hitStructure, structureAt } from "@/app/game/structures";
 import { emitSound } from "@/app/game/sound";
 import type { Cave, CavePlayer, PlantedCharge, Position } from "@/app/types/cave";
 
@@ -13,6 +13,9 @@ export const EXPLOSION_MS = 600;
 // extra na mesma célula soma 20 em cada anel e 1 no raio (ASM-096).
 const C4_DAMAGE = 100;
 const C4_STEP = 20;
+// be52: cada explosão tira o dobro de UM muro só (o mais perto, a até 1 bloco), que cai de primeira.
+// Os outros muros, o portão, a porta, a parede da casa e a torreta levam o dano normal (a metade).
+const C4_WALL_FACTOR = 2;
 // Quantas células o C4 empurra quem sobrevive (be17, ASM-115).
 const C4_PUSH_CELLS = 3;
 
@@ -69,6 +72,17 @@ export function c4StructureDamageAt(perCharge: number, distance: number, stacked
   return stacked * Math.max(0, perCharge - C4_STEP * Math.max(0, distance - 1));
 }
 
+// be52: o muro que a explosão derruba de primeira: o mais perto do C4, a até 1 bloco
+// (de lado antes da diagonal). Sem muro colado, nenhum.
+function nearestWall(cave: Cave, center: Position, cells: Position[]): Position | undefined {
+  const near = cells.filter((cell) => {
+    const away = Math.max(Math.abs(cell.x - center.x), Math.abs(cell.y - center.y));
+    return away <= 1 && structureAt(cave, cell.x, cell.y)?.type === "muro";
+  });
+  const distance = (cell: Position) => Math.hypot(cell.x - center.x, cell.y - center.y);
+  return near.sort((a, b) => distance(a) - distance(b))[0];
+}
+
 // Os C4 do dono agrupados por célula.
 function byCell(charges: PlantedCharge[]): PlantedCharge[][] {
   const groups = new Map<string, PlantedCharge[]>();
@@ -97,9 +111,12 @@ export function detonate(cave: Cave, id: string, now = 0): number {
     const radius = Math.round(weapon.explosion_radius) + group.length - 1;
     // A pedra da caverna leva o dano de sempre; as construções, o dano por distância.
     broken += breakArea(cave, owner, position, "right", { ...weapon, explosion_radius: radius }, false, true);
-    for (const cell of areaCells(position, radius, weapon.explosion_shape, "right")) {
+    const cells = areaCells(position, radius, weapon.explosion_shape, "right");
+    const wall = nearestWall(cave, position, cells);
+    for (const cell of cells) {
       const away = Math.max(Math.abs(cell.x - position.x), Math.abs(cell.y - position.y));
-      hitStructure(cave, owner, cell.x, cell.y, c4StructureDamageAt(weapon.structureDamage ?? 0, away, group.length));
+      const factor = cell === wall ? C4_WALL_FACTOR : 1;
+      hitStructure(cave, owner, cell.x, cell.y, factor * c4StructureDamageAt(weapon.structureDamage ?? 0, away, group.length));
     }
     addExplosion(cave, position, radius, now);
 

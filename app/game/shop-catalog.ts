@@ -55,9 +55,8 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   item("espada", "arma", {
     name: "Espada",
     description: "Clique esquerdo: golpe de 28 de vida em quem estiver a até 1,5 bloco. Clique direito: dash de 3 células (espera de 3 s) que tira 33 de vida de quem estiver numa faixa de 3 pelo caminho todo, atravessa até 3 inimigos, empurrando cada um 3 células.",
-    price: 8,
-    // be48: toda arma da loja (menos o Arco) custa também 5 de material industrial.
-    industrialPrice: 5,
+    // be52: 8 → 12 de matéria, e sem material industrial.
+    price: 12,
     damage: 1,
     // Golpe normal: um bloco e meio (o dash tem o alcance dele).
     max_range: 1.5,
@@ -80,8 +79,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     name: "Machado",
     description: "Clique esquerdo: golpe de 45 de vida a até 1,5 bloco, com metade da velocidade da espada. Clique direito: gira por 3 s, tirando 10 de vida a cada 0,2 s de quem estiver a até 2 blocos, e anda 1,5 vez mais rápido girando (espera de 8 s entre giros). Não quebra blocos.",
     price: 12,
-    // be48: toda arma da loja (menos o Arco) custa também 5 de material industrial.
-    industrialPrice: 5,
+    // be52: o Machado não custa material industrial.
     damage: 1,
     max_range: 1.5,
     impact_radius: 0,
@@ -115,7 +113,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     name: "Pistola",
     description: "6 balas de 25 de dano, uma a cada 450 ms (segure o mouse); recarga (R) de 600 ms, gastando munição leve. Andando, a bala espalha até 6° para cada lado; parado, sai reta.",
     price: 14,
-    // be48: toda arma da loja (menos o Arco) custa também 5 de material industrial.
+    // be48: as armas de fogo da loja (menos o Arco) custam também 5 de material industrial.
     industrialPrice: 5,
     weapon_type: "projetil",
     damage: 2,
@@ -139,7 +137,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     name: "Shotgun",
     description: "Cano duplo: 5 chumbos em leque até 4 células (metade da pistola). Quanto mais perto, mais dano: colado, todos juntos tiram metade da vida; mirando (botão direito, a tela se aproxima 2 blocos), até 70%. 2 tiros por carga (recarga com munição média).",
     price: 16,
-    // be48: toda arma da loja (menos o Arco) custa também 5 de material industrial.
+    // be48: as armas de fogo da loja (menos o Arco) custam também 5 de material industrial.
     industrialPrice: 5,
     weapon_type: "projetil",
     damage: 2,
@@ -159,7 +157,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     name: "Sniper",
     description: "Rifle de caçador com luneta: bala com o dobro da velocidade e do alcance da pistola (16 células), 50 de dano. Botão direito mira: a tela se afasta até onde o tiro chega e um laser amarelo (só você vê) mostra onde ele vai; mirando, anda a 1/3 da velocidade. Andando, a bala espalha até 10° para cada lado; parado, sai reta. Recarrega com munição pesada.",
     price: 22,
-    // be48: toda arma da loja (menos o Arco) custa também 5 de material industrial.
+    // be48: as armas de fogo da loja (menos o Arco) custam também 5 de material industrial.
     industrialPrice: 5,
     weapon_type: "projetil",
     damage: 2,
@@ -202,7 +200,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("c4", "explosivo", {
     name: "C4",
-    description: "Planta com Espaço, detona com F: perto mata, empilhado explode mais, empurra quem sobra; 2 C4 derrubam um muro ou a porta, 3 a parede da casa.",
+    description: "Planta com Espaço, detona com F: perto mata, empilhado explode mais, empurra quem sobra; 1 C4 colado derruba um muro (os outros por perto só racham), 2 a porta ou o portão, 3 a parede da casa.",
     // be32: 20 de matéria + 5 de material industrial, na loja e na recarga.
     price: 20,
     industrialPrice: 5,

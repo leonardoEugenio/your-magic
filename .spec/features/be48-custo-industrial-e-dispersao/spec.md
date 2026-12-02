@@ -15,10 +15,10 @@ industrial, e a Pistola e a Sniper deixam de acertar sempre o centro da mira: an
 
 Como jogador, quero que as armas fortes custem material industrial, para que o minério industrial valha a pena e as armas não saiam de graça no começo.
 
-#### AC-481 — Espada, Machado, Pistola, Shotgun e Sniper custam 5 de material industrial
+#### AC-481 — Pistola, Shotgun e Sniper custam 5 de material industrial
 
 - **Dado** um jogador na loja com os materiais da arma
-- **Quando** ele compra a Espada, o Machado, a Pistola, a Shotgun ou a Sniper
+- **Quando** ele compra a Pistola, a Shotgun ou a Sniper (be52: a Espada e o Machado saíram, custam só matéria)
 - **Então** a compra só sai com 5 de material industrial (sem ele, a resposta é "falta material industrial") e gasta os 5; a loja mostra "5 industrial" no preço
 
 #### AC-482 — O Arco continua sem material industrial

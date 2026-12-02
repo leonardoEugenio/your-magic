@@ -15,7 +15,8 @@ function atShop(industrial: number) {
   return { cave, p1 };
 }
 
-const WEAPONS: ShopItemId[] = ["espada", "machado", "pistola", "shotgun", "sniper"];
+// be52: a Espada e o Machado saíram da lista (custam só matéria).
+const WEAPONS: ShopItemId[] = ["pistola", "shotgun", "sniper"];
 
 describe("be48 — armas custam material industrial", () => {
   it.each(WEAPONS)("@spec:AC-481 %s custa 5 de material industrial", (id) => {

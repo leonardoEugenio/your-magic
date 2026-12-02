@@ -39,11 +39,11 @@ que dê para invadir a base e pegar a bandeira.
 - **Quando** o jogador explode os 2 C4, planta mais 1 no mesmo lugar e explode de novo
 - **Então** a parede continua de pé depois dos 2 primeiros e cai com o terceiro
 
-#### AC-326 — 1 C4 sozinho não derruba muro nem porta
+#### AC-326 — 1 C4 sozinho não derruba a porta
 
-- **Dado** um muro e uma porta inimigos colados a uma célula com 1 C4 do jogador
+- **Dado** uma porta inimiga colada a uma célula com 1 C4 do jogador
 - **Quando** o jogador explode o C4
-- **Então** os dois continuam de pé, rachados
+- **Então** a porta continua de pé, rachada (be52: o muro passou a cair com 1 C4, ver AC-508)
 
 ### US-105 — Recarga e compra do C4 custam matéria e material industrial
 

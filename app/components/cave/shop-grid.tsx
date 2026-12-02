@@ -10,7 +10,8 @@ type Props = {
   onQuery: (query: string) => void;
 };
 
-// Busca e grade de itens da aba: um quadrado por item, com o ícone, o nome e o preço (material e, nos itens que pedem, também o industrial).
+// Busca e grade de itens da aba: um quadrado por item, com o ícone, o nome e o preço
+// (matéria e, quando o item pede, o material industrial — be52).
 export function ShopGrid({ items, selectedId, onPick, query, onQuery }: Props) {
   return (
     <div className="flex min-h-0 flex-col gap-3">
@@ -46,7 +47,7 @@ function ShopSlot({ item, selected, onPick }: { item: ShopItem; selected: boolea
     >
       <WeaponIcon name={item.weapon.name} type={item.weapon.weapon_type} className="h-12 w-12" />
       <span className="flex min-h-[2.25rem] items-center text-xs font-bold leading-tight text-white [overflow-wrap:anywhere]">{item.weapon.name}</span>
-      <span className="mt-auto flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-xs">
+      <span className="mt-auto flex flex-wrap items-center justify-center gap-x-2 text-xs">
         <span className="flex items-center gap-1 text-cave-gold">
           <ItemIcon frame="material" className="h-3 w-3" />
           {item.weapon.price}

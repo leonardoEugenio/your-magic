@@ -70,13 +70,12 @@ describe("be32 — C4 derruba construções e a casa", () => {
     expect(structureAt(cave, 7, 3)).toBeUndefined();
   });
 
-  it("@spec:AC-326 1 C4 sozinho não derruba muro nem porta", () => {
+  // be52: o muro passou a cair com 1 C4 colado (AC-508); a porta segue aguentando.
+  it("@spec:AC-326 1 C4 sozinho não derruba a porta", () => {
     const { cave } = arena();
-    putStructure(cave, "muro", 7, 3);
     putStructure(cave, "porta", 5, 3);
     plantC4(cave, 1);
     detonate(cave, "p1", 1000);
-    expect(structureAt(cave, 7, 3)?.health).toBe(STRUCTURES.muro.health - 100);
     expect(structureAt(cave, 5, 3)?.health).toBe(STRUCTURES.porta.health - 100);
   });
 });

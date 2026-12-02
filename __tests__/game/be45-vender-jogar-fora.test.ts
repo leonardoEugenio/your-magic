@@ -50,16 +50,15 @@ function gameWith(cave: Partial<CaveSession>): { game: Game; viewsNow: jest.Mock
 describe("be45 — vender um espaço do inventário", () => {
   it("@spec:AC-457 vender a Espada comprada esvazia o espaço, devolve metade do preço e toca a moeda só para quem vendeu", () => {
     const { cave, p1 } = nearShop();
-    p1.points = 8;
-    p1.industrial = 5; // be48: a Espada custa também 5 de material industrial
+    p1.points = 12; // be52: a Espada custa 12 de matéria e nenhum industrial
     expect(buyItem(cave, "p1", "espada")).toBe("bought");
     expect(p1.slots[0]?.shopId).toBe("espada");
     drainSounds(cave);
 
     expect(sellItem(cave, p1, { area: "barra", index: 0 })).toBe("sold");
     expect(p1.slots[0]).toBeNull();
-    expect(p1.points).toBe(4);
-    expect(p1.industrial).toBe(2);
+    expect(p1.points).toBe(6);
+    expect(p1.industrial).toBe(0);
     expect(drainSounds(cave)).toEqual([expect.objectContaining({ key: "moeda-compra", listenerId: "p1" })]);
   });
 
@@ -103,8 +102,7 @@ describe("be45 — vender um espaço do inventário", () => {
 
   it("@spec:AC-458 longe da própria loja (ou perto da loja do outro time) nada muda", () => {
     const { cave, p1 } = nearShop();
-    p1.points = 8;
-    p1.industrial = 5;
+    p1.points = 12;
     buyItem(cave, "p1", "espada");
     const sword = p1.slots[0];
     drainSounds(cave);
@@ -151,8 +149,7 @@ describe("be45 — vender um espaço do inventário", () => {
 describe("be45 — jogar fora um espaço do inventário", () => {
   function withSword() {
     const ctx = nearShop();
-    ctx.p1.points = 8;
-    ctx.p1.industrial = 5;
+    ctx.p1.points = 12;
     buyItem(ctx.cave, "p1", "espada");
     return ctx;
   }

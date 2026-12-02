@@ -36,8 +36,8 @@ export type StructureInfo = {
 };
 
 export const STRUCTURES: Record<StructureType, StructureInfo> = {
-  muro: { name: "Muro", cost: 2, health: 200, passable: "none", blocksSight: true, art: "structure/muro" },
-  portao: { name: "Portão", cost: 4, health: 200, passable: "team", blocksSight: true, art: "structure/portao" },
+  muro: { name: "Muro", cost: 5, health: 200, passable: "none", blocksSight: true, art: "structure/muro" },
+  portao: { name: "Portão", cost: 10, health: 200, passable: "team", blocksSight: true, art: "structure/portao" },
   // Casa inicial (fase B): já nasce em volta da bandeira; não se constrói.
   parede_casa: { name: "Parede da casa", cost: 0, health: 300, passable: "none", blocksSight: true, art: "structure/parede_casa" },
   porta: { name: "Porta", cost: 0, health: 200, passable: "all", blocksSight: true, art: "structure/porta" },
