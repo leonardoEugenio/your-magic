@@ -4,6 +4,7 @@ import mineradora from "@/public/sprites/construcoes/mineradora.json";
 import casaAzul from "@/public/sprites/construcoes/casa-azul.json";
 import casaVermelho from "@/public/sprites/construcoes/casa-vermelho.json";
 import itens from "@/public/sprites/itens/itens.json";
+import categorias from "@/public/sprites/itens/categorias.json";
 import torreAzul from "@/public/sprites/construcoes/torre-azul.json";
 import torreVermelho from "@/public/sprites/construcoes/torre-vermelho.json";
 import torretaAzul from "@/public/sprites/construcoes/torreta-azul.json";
@@ -46,6 +47,8 @@ export const SHEETS = {
   sucata: sheet("/sprites/tiles/sucata.png", sucata as RawSheet),
   mineradora: sheet("/sprites/construcoes/mineradora.png", mineradora as RawSheet),
   itens: sheet("/sprites/itens/itens.png", itens as RawSheet),
+  // Emblemas das categorias da loja (menu da esquerda).
+  categorias: sheet("/sprites/itens/categorias.png", categorias as RawSheet),
   // be40: bolhas verdes de cura, por cima do boneco (8 quadros, âncora nos pés).
   bolhasCura: sheet("/sprites/efeitos/bolhas-cura.png", bolhasCura as RawSheet),
   casaVermelho: sheet("/sprites/construcoes/casa-vermelho.png", casaVermelho as RawSheet),

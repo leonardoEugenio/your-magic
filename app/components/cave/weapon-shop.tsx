@@ -3,13 +3,13 @@
 import { useEffect, useState } from "react";
 import { SHOP_ITEMS } from "@/app/game/shop";
 import { flyToAmmo, flyToSlot } from "@/app/lib/fly-to-slot";
-import { itemsOfTab, type ShopTab } from "@/app/lib/shop-tabs";
+import { itemsOfTab, searchItems, SHOP_TABS, type ShopTab } from "@/app/lib/shop-tabs";
 import type { ShopItem, ShopItemId } from "@/app/types/shop";
 import { ShopDetails } from "./shop-details";
 import { ShopFrame } from "./shop-frame";
 import { ShopGrid } from "./shop-grid";
 import { ShopHeader } from "./shop-header";
-import { ShopTabsBar } from "./shop-tabs-bar";
+import { ShopMenu } from "./shop-menu";
 
 type WeaponShopProps = {
   points: number;
@@ -45,6 +45,7 @@ function blockedReason(item: ShopItem, points: number, industrial: number, slots
 // é o servidor; aqui o botão só evita pedidos inúteis.
 export function WeaponShop({ points, industrial = 0, warehouseBuilt = false, canBuy, slotsFull, nextSlot = -1, onBuy, onClose }: WeaponShopProps) {
   const [tab, setTab] = useState<ShopTab>("todos");
+  const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<ShopItemId | null>(null);
 
   // Esc fecha a loja (com ela aberta, as teclas do jogo ficam paradas).
@@ -69,17 +70,22 @@ export function WeaponShop({ points, industrial = 0, warehouseBuilt = false, can
     onBuy(id);
   }
 
-  const items = itemsOfTab(SHOP_ITEMS, tab);
+  const items = searchItems(itemsOfTab(SHOP_ITEMS, tab), query);
+  const counts = Object.fromEntries(SHOP_TABS.map(({ id }) => [id, itemsOfTab(SHOP_ITEMS, id).length])) as Record<ShopTab, number>;
   const selected = items.find((item) => item.id === selectedId) ?? null;
 
   return (
     <div className="fixed inset-0 z-30 flex items-center justify-center overflow-auto bg-cave-void/90 p-3 sm:p-6">
-      <ShopFrame>
+      <ShopFrame wide>
         <ShopHeader points={points} industrial={industrial} canBuy={canBuy} onClose={onClose} />
-        <ShopTabsBar tab={tab} onPick={setTab} />
-        <div className="grid gap-3 md:h-[30rem] md:grid-cols-[1fr_18rem]">
-          <ShopGrid items={items} selectedId={selected?.id ?? null} onPick={setSelectedId} />
-          <ShopDetails item={selected} reason={selected ? blockedReason(selected, points, industrial, slotsFull, warehouseBuilt, canBuy) : null} onBuy={handleBuy} />
+        <div className="grid gap-3 md:h-[35rem] md:grid-cols-[14rem_1fr_18rem]">
+          <ShopMenu tab={tab} counts={counts} onPick={setTab} />
+          <ShopGrid items={items} selectedId={selected?.id ?? null} onPick={setSelectedId} query={query} onQuery={setQuery} />
+          <ShopDetails
+            item={selected}
+            reason={selected ? blockedReason(selected, points, industrial, slotsFull, warehouseBuilt, canBuy) : null}
+            onBuy={handleBuy}
+          />
         </div>
       </ShopFrame>
     </div>
