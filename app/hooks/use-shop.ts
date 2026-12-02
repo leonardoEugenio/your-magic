@@ -3,8 +3,8 @@
 import { useState } from "react";
 import type { PlayerView } from "@/app/types/cave";
 
-// O catálogo da loja abre de qualquer lugar (botão da barra ou tecla B) só para consulta. Comprar exige
-// estar perto da loja da própria casa (`canBuy`; F perto dela também abre). Fecha sozinho se o jogador
+// A loja abre com F perto da loja da própria casa (be44: o botão da barra e a tecla B saíram). Comprar exige
+// estar perto dela (`canBuy`). Fecha sozinho se o jogador
 // morrer ou levar dano: o jogo não para enquanto ele está aberto.
 export function useShop(view: PlayerView | null) {
   // Vida do jogador na hora em que abriu (null: fechada).

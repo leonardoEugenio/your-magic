@@ -36,10 +36,10 @@ matéria, para saber exatamente o que vou ganhar e quanto custa.
 
 #### AC-136 — A loja abre e mostra o catálogo
 
-- **Dado** um jogador na caverna
-- **Quando** ele clica no botão "Loja" do HUD ou aperta a tecla B
+- **Dado** um jogador perto da loja da própria casa
+- **Quando** ele aperta F (be44: o botão "Loja" da barra e a tecla B saíram; a loja só abre na base)
 - **Então** abre o painel "Loja" com Picareta, Espada, Arco, Pistola e C4, cada um com nome, descrição e preço em pontos de matéria
-- **E** o botão "Fechar", a tecla Esc ou a tecla B de novo fecham o painel
+- **E** o botão "Fechar" ou a tecla Esc fecham o painel
 
 #### AC-137 — Comprar com saldo põe o item pronto na barra
 

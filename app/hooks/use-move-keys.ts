@@ -34,8 +34,6 @@ export type CaveControls = {
   onReload?: () => void;
   // Tecla F: perto da loja ou do armazém abre eles; senão detona os C4 plantados (be14).
   onDetonate?: () => void;
-  // Tecla B: abre a loja de qualquer lugar (só consulta longe dela).
-  onOpenShop?: () => void;
   // Tecla G: solta a bandeira (pique bandeira) ou o item da mão.
   onDrop?: () => void;
 };
@@ -113,17 +111,11 @@ export function useMoveKeys(enabled: boolean, controls: CaveControls) {
         return direction ? moveHeld() : onAttack();
       }
 
-      const { onReload, onDetonate, onDrop, onOpenShop } = controlsRef.current;
+      const { onReload, onDetonate, onDrop } = controlsRef.current;
 
       if (event.key.toLowerCase() === "g" && onDrop) {
         event.preventDefault();
         if (!event.repeat) onDrop();
-        return;
-      }
-
-      if (event.key.toLowerCase() === "b" && onOpenShop) {
-        event.preventDefault();
-        if (!event.repeat) onOpenShop();
         return;
       }
 

@@ -179,8 +179,14 @@ test("@spec:AC-438 Esc fecha a loja, o inventário, o mapa, a lista de times ou 
   };
 
   const cases: { open: () => Promise<unknown>; shown: Locator }[] = [
-    // A loja pelo botão da barra: logo depois de a partida começar, a primeira tecla às vezes chega antes do teclado do jogo.
-    { open: () => page.getByTitle("Loja (B)").click(), shown: page.getByRole("dialog", { name: "Loja" }) },
+    // A loja com F perto dela (be44: o botão da barra e a tecla B saíram); espera o balão para o F não chegar antes do teclado do jogo.
+    {
+      open: async () => {
+        await expect(page.locator('[data-hud="interact-hint"]')).toBeVisible();
+        await page.keyboard.press("f");
+      },
+      shown: page.getByRole("dialog", { name: "Loja" }),
+    },
     { open: () => page.keyboard.press("Tab"), shown: page.getByRole("button", { name: "Fechar o inventário" }) },
     { open: () => page.keyboard.press("m"), shown: page.getByRole("button", { name: "Fechar o mapa" }) },
     { open: () => page.keyboard.press("c"), shown: page.locator("[data-build-wheel]") },
