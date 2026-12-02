@@ -6,7 +6,7 @@ import { TEAMS, type Team } from "@/app/types/room";
 import { countStat } from "@/app/game/roster";
 
 // Pique bandeira. A bandeira de cada time fica no meio da casa dele. Um inimigo pega
-// só passando por cima dela; com ela na mão não usa arma nem item. Soltar (G) joga a
+// apertando F perto dela (be44: só encostar não pega mais); com ela na mão não usa arma nem item. Soltar (G) joga a
 // bandeira meio bloco à frente; morrer derruba ela onde caiu. Caída, ela fica 10 s no
 // chão (qualquer inimigo pode pegar de novo) e depois volta sozinha para a casa. Quem
 // leva a bandeira inimiga para dentro da própria casa faz o ponto e ela volta para a
@@ -70,20 +70,27 @@ export function dropFlag(cave: Cave, player: CavePlayer, now: number): boolean {
   return true;
 }
 
-// Quem pode pegar a bandeira de `team` agora, perto de `point`.
-function catcher(cave: Cave, team: Team, point: { x: number; y: number }, blocked?: string): CavePlayer | undefined {
-  return [...cave.players.values()].find(
-    (player) =>
-      player.team !== team &&
-      !player.dead &&
-      !player.carrying &&
-      player.floor === 0 &&
-      player.id !== blocked &&
-      Math.hypot(player.exact.x - point.x, player.exact.y - point.y) <= PICKUP_RADIUS,
-  );
+// be44: a bandeira inimiga que `player` alcança agora (na casa dela ou caída e já liberada para ele), ou
+// nada. Vivo, no chão, sem outra bandeira e a no máximo PICKUP_RADIUS dela.
+export function flagInReach(cave: Cave, player: CavePlayer, now: number): { team: Team; at: { x: number; y: number } } | undefined {
+  if (cave.winner || player.dead || player.carrying || player.floor !== 0) return undefined;
+  const team: Team = player.team === "vermelho" ? "azul" : "vermelho";
+  const state = cave.flagStates[team];
+  if (state.status === "carried") return undefined;
+  if (state.status === "dropped" && now < state.pickableAt && state.dropperId === player.id) return undefined;
+  const at = state.status === "dropped" ? state.at : cave.map.flags[team];
+  return Math.hypot(player.exact.x - at.x, player.exact.y - at.y) <= PICKUP_RADIUS ? { team, at } : undefined;
 }
 
-// A cada tique do jogo: pega, derruba (morte), devolve (10 s) e marca o ponto. Devolve true se mudou.
+// be44 (tecla F): pega a bandeira inimiga ao alcance. Devolve true se pegou.
+export function grabFlag(cave: Cave, player: CavePlayer, now: number): boolean {
+  const flag = flagInReach(cave, player, now);
+  if (!flag) return false;
+  grab(cave, player, flag.team);
+  return true;
+}
+
+// A cada tique do jogo: derruba (morte), devolve (10 s) e marca o ponto. Devolve true se mudou. Pegar é com F (grabFlag).
 export function stepFlags(cave: Cave, now: number): boolean {
   if (cave.winner) return false;
   let changed = false;
@@ -108,14 +115,6 @@ export function stepFlags(cave: Cave, now: number): boolean {
     if (state.status === "dropped" && now >= state.returnAt) {
       cave.flagStates[team] = { status: "base" };
       notify(cave, "FLAG_RETURNED", team);
-      changed = true;
-      continue;
-    }
-    const point = state.status === "dropped" ? state.at : cave.map.flags[team];
-    const blocked = state.status === "dropped" && now < state.pickableAt ? state.dropperId : undefined;
-    const thief = catcher(cave, team, point, blocked);
-    if (thief) {
-      grab(cave, thief, team);
       changed = true;
     }
   }

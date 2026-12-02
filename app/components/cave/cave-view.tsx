@@ -4,7 +4,7 @@ import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
 import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
 import { towerLiftCells } from "@/app/lib/tower-lift";
 import { BaseRing, BuildBar, BuildGhosts } from "@/app/components/cave/build-overlay";
-import { HelpHints } from "@/app/components/cave/help-hints";
+import { DropFlagHint, HelpHints } from "@/app/components/cave/help-hints";
 import { BuildWheel } from "@/app/components/cave/build-wheel";
 import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
@@ -147,6 +147,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           {mapHints}
           {building.active && building.hover && <BuildGhosts cells={buildCells(building.item, building.hover, building.direction)} valid={canBuildAt(view, building.item, building.hover, selfMotion, building.direction)} />}
         </CameraLayer>
+        <DropFlagHint carrying={view.self.carryingFlag !== undefined} at={{ x: CENTER_X, y: CENTER_Y }} />
         <SelfSprite sprite={view.self} lookAngle={aimAngle} at={view.selfAt} lift={view.selfAt ? towerLiftCells(view, view.selfFloor ?? 0, view.selfAt.x, view.selfAt.y) : 0} />
       </div>
       </div>

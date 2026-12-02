@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { HelpHints } from "@/app/components/cave/help-hints";
+import { DropFlagHint, HelpHints } from "@/app/components/cave/help-hints";
 import { StatusBars } from "@/app/components/cave/status-bars";
 import { FlagArrow } from "@/app/components/cave/flag-arrow";
 import { SHEETS } from "@/app/lib/sprites";
@@ -41,6 +41,34 @@ describe("be44 — balões de ajuda", () => {
     expect(heal).toHaveAttribute("data-hud", "heal-hint");
     expect(heal).toHaveAttribute("data-at", "12,11");
     expect(heal.textContent).toBe("Aperte F para curar Ana");
+  });
+});
+
+describe("be44 — balões da bandeira e da mineradora", () => {
+  it("@spec:AC-454 perto da bandeira inimiga, o balão 'F: pegar a bandeira' fica em cima dela; perto do encaixe, 'F: ligar a mineradora'", () => {
+    const { rerender } = render(<HelpHints view={view({ flagPickup: { x: 150, y: 30 }, shopNear: true })} />);
+    const flag = screen.getByRole("status");
+    expect(flag).toHaveAttribute("data-hud", "flag-hint");
+    expect(flag).toHaveAttribute("data-at", "150,30");
+    expect(flag.textContent).toBe("F: pegar a bandeira");
+    expect(flag.querySelector("[data-key='F']")).not.toBeNull();
+
+    rerender(<HelpHints view={view({ batteryDock: { x: 60, y: 5 } })} />);
+    const dock = screen.getByRole("status");
+    expect(dock).toHaveAttribute("data-hud", "battery-hint");
+    expect(dock).toHaveAttribute("data-at", "60,5");
+    expect(dock.textContent).toBe("F: ligar a mineradora");
+  });
+
+  it("@spec:AC-454 com a bandeira na mão, o balão 'G: soltar a bandeira' fica em cima do próprio boneco, com a tecla G dourada", () => {
+    const { rerender } = render(<DropFlagHint carrying at={{ x: 10, y: 9 }} />);
+    const balloon = screen.getByRole("status");
+    expect(balloon).toHaveAttribute("data-hud", "drop-flag-hint");
+    expect(balloon).toHaveAttribute("data-at", "10,9");
+    expect(balloon.textContent).toBe("G: soltar a bandeira");
+    expect(balloon.querySelector("[data-key='G']")).not.toBeNull();
+    rerender(<DropFlagHint carrying={false} at={{ x: 10, y: 9 }} />);
+    expect(screen.queryByRole("status")).toBeNull();
   });
 });
 

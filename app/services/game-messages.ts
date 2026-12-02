@@ -127,7 +127,8 @@ export function handleGameMessage(game: Game, socket: WebSocket, playerId: strin
     const turret = cave.reloadTurret(playerId);
     if (turret === "reloaded") views.now();
     if (turret === "no-ammo") send(socket, { type: "error", code: "SEM_MUNICAO_NO_ARMAZEM", message: AMMO_ERROR_MESSAGES.SEM_MUNICAO_NO_ARMAZEM });
-    if (turret === "far" && cave.detonate(playerId)) views.now();
+    // be44: sem torreta, F pega a bandeira inimiga ou encaixa a bateria; sem nada disso, detona o C4.
+    if (turret === "far" && (cave.interact(playerId) || cave.detonate(playerId))) views.now();
     return;
   }
   if (message.type === "forgeWeapon") {

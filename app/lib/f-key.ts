@@ -7,7 +7,8 @@ export type FKeyAction = "heal" | "shop" | "warehouse" | "server";
 
 export function fKeyAction(view: PlayerView | null): FKeyAction {
   if (view?.healHint) return "heal";
-  if (!view || view.turretReload) return "server";
+  // be44: torreta, bandeira inimiga e encaixe da mineradora ao alcance: quem resolve é o servidor (AC-455).
+  if (!view || view.turretReload || view.flagPickup || view.batteryDock) return "server";
   if (view.shopNear) return "shop";
   if (view.warehouse?.near && !view.plantedCharges) return "warehouse";
   return "server";

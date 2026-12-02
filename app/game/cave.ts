@@ -16,7 +16,6 @@ import { BACKPACK_SIZE, heldSlot } from "@/app/game/inventory";
 import { noWarehouses } from "@/app/game/warehouse";
 import { emptyAmmo } from "@/app/types/resources";
 import { releaseDraw } from "@/app/game/draw";
-import { placeBattery } from "@/app/game/miner";
 import { blocksBody } from "@/app/game/structures";
 import { entranceBlocks, towerPairsOf } from "@/app/game/tower";
 import { footstep, stepSounds } from "@/app/game/step-sounds";
@@ -32,10 +31,9 @@ import type { Team } from "@/app/types/room";
 
 export type MoveResult = "moved" | "blocked" | "too-soon" | "unknown-player";
 // "shot": a arma de distância soltou um projétil · "no-ammo": sem munição.
-// "battery": a bateria foi encaixada na mineradora · "battery-failed": não deu (aviso na tela).
 // "ground-full": já há 20 itens no chão · "cell-full": já há 2 C4 na célula (be31, aviso na tela).
 // "healing": começou a beber a poção (be40) · "health-full": vida cheia, nada gasto (aviso na tela).
-export type AttackResult = "healing" | "health-full" | "battery" | "battery-failed" | "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "ground-full" | "cell-full" | "no-weapon" | "too-soon" | "unknown-player";
+export type AttackResult = "healing" | "health-full" | "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "ground-full" | "cell-full" | "no-weapon" | "too-soon" | "unknown-player";
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 // `capturesToWin` (be42): quantas bandeiras um time captura para vencer (a sala escolhe).
@@ -198,14 +196,8 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
     const potion = drinkPotion(cave, player, now);
     return potion === "started" ? "healing" : potion === "full" ? "health-full" : "too-soon";
   }
-  // Bateria na mão: encaixa na mineradora (e some do inventário) se estiver perto do encaixe.
-  if (slot.weapon.battery && player.floor === 0) {
-    player.lastPunchAt = now;
-    if (placeBattery(cave, player, now) !== "placed") return "battery-failed";
-    player.slots[player.selectedSlot] = null;
-    player.selectedSlot = 0;
-    return "battery";
-  }
+  // be44 (ASM-318): a bateria encaixa com F (battery-dock.ts); o clique com ela na mão não faz nada.
+  if (slot.weapon.battery) return "no-weapon";
   // No telhado: nada de C4, e o golpe só acerta jogadores (não quebra blocos).
   if (player.floor === 1 && (slot.weapon.plantable || !isRanged(slot.weapon))) {
     if (slot.weapon.plantable) return "no-weapon";

@@ -18,7 +18,8 @@ import { attack, createCave, cycleSlot, look, move, removePlayer, selectSlot, sp
 import { respawnPlayer } from "@/app/game/health";
 import { setAiming } from "@/app/game/scope";
 import { setDrawing } from "@/app/game/draw";
-import { dropFlag, MATCH_RESTART_MS, stepFlags } from "@/app/game/ctf";
+import { dropFlag, grabFlag, MATCH_RESTART_MS, stepFlags } from "@/app/game/ctf";
+import { dockBattery } from "@/app/game/battery-dock";
 import { dropHeldItem, stepGroundItems } from "@/app/game/ground-items";
 import { transfer, type TransferResult } from "@/app/game/warehouse";
 import type { ResourceId, TransferAmount, TransferDirection } from "@/app/types/resources";
@@ -86,6 +87,8 @@ export type CaveSession = {
   detonate(playerId: string): boolean;
   // Tecla F perto da torreta do próprio time (be39): recarrega. "far" = não há torreta por perto (aí F detona o C4).
   reloadTurret(playerId: string): TurretReloadResult;
+  // be44, tecla F: pega a bandeira inimiga ao alcance ou, sem ela, encaixa a bateria na mineradora. Devolve true se fez algo.
+  interact(playerId: string): boolean;
   // be40: tecla F com poção na mão e aliado ferido colado: começa a curar ele. Devolve true se começou.
   healAlly(playerId: string): boolean;
   // Está na lápide? Morto não anda, não ataca nem compra.
@@ -177,8 +180,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     attack(playerId, angle, special) {
       const result = attack(cave, playerId, now(), angle, special);
       // be17: plantar o C4 também muda o que os outros veem (o C4 aparece).
-      // "battery-failed", "ground-full" e "cell-full" (be31) deixam um aviso que precisa ser enviado.
-      return ["broke", "cracked", "swung", "shot", "planted", "battery", "battery-failed", "ground-full", "cell-full", "healing", "health-full"].includes(result);
+      // "ground-full" e "cell-full" (be31) deixam um aviso que precisa ser enviado.
+      return ["broke", "cracked", "swung", "shot", "planted", "ground-full", "cell-full", "healing", "health-full"].includes(result);
     },
 
     reload(playerId) {
@@ -302,6 +305,13 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     reloadTurret(playerId) {
       return reloadTurret(cave, playerId);
+    },
+
+    interact(playerId) {
+      const player = cave.players.get(playerId);
+      if (!player) return false;
+      const at = now();
+      return grabFlag(cave, player, at) || dockBattery(cave, player, at);
     },
 
     viewFor(playerId) {

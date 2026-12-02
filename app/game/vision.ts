@@ -14,7 +14,7 @@ import type {
 import { MAX_HEALTH, VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import { sightBlockers, structureView } from "@/app/game/structures";
 import { aimingScope } from "@/app/game/scope";
-import { flagView } from "@/app/game/ctf";
+import { flagInReach, flagView } from "@/app/game/ctf";
 import { rememberForTeam } from "@/app/game/team-memory";
 import { minerTimer } from "@/app/game/miner";
 import { elevatedRadius, inRoom, roofSeenFromGround, seenFromRoof, seesPlayer } from "@/app/game/house";
@@ -25,6 +25,7 @@ import { mapCell, visibleMapRows } from "@/app/game/line-of-sight";
 import { litCells } from "@/app/game/vision-light";
 import { cheatOn, enabledCheats } from "@/app/game/cheats";
 import { deathView } from "@/app/game/health";
+import { batteryDockInReach } from "@/app/game/battery-dock";
 import { minerHumFor, minerView } from "@/app/game/miner";
 import { fullMapRows, revealedWindow } from "@/app/game/reveal";
 import { heldSlot } from "@/app/game/inventory";
@@ -145,6 +146,13 @@ function withHealHint(cave: Cave, me: CavePlayer) {
   return healHint ? { healHint } : {};
 }
 
+// be44: o que a tecla F alcança agora (pegar a bandeira, encaixar a bateria), para o balão da tela.
+function withFKeyTargets(cave: Cave, me: CavePlayer, now: number) {
+  const flag = flagInReach(cave, me, now);
+  const dock = batteryDockInReach(cave, me);
+  return { ...(flag && { flagPickup: { x: Math.round(flag.at.x), y: Math.round(flag.at.y) } }), ...(dock && { batteryDock: dock }) };
+}
+
 export function buildView(cave: Cave, playerId: string, now = Date.now()): PlayerView {
   const me = cave.players.get(playerId);
   if (!me) throw new Error(`Jogador ${playerId} não está na caverna`);
@@ -261,7 +269,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     plantedCharges: cave.charges.filter((charge) => charge.ownerId === playerId).length,
     team: me.team,
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, groundItems: groundItemsView(cave, originX, originY, seenFrom), ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), ...withHealHint(cave, me), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
+    ...{ projectiles, cracks, charges, explosions, groundItems: groundItemsView(cave, originX, originY, seenFrom), ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), ...withHealHint(cave, me), ...withFKeyTargets(cave, me, now), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
     lit: litInView,
     roster: rosterView(cave),
     ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),

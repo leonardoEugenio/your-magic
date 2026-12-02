@@ -2,6 +2,7 @@ import type { PlayerView, Position } from "@/app/types/cave";
 import { HealHint } from "@/app/components/cave/heal-hint";
 import { InteractHint } from "@/app/components/cave/interact-hint";
 import { TurretReloadHint } from "@/app/components/cave/turret-reload-hint";
+import { HelpBalloon } from "@/app/components/cave/help-balloon";
 
 // Célula do mapa de um jogador à vista (o aliado do convite de cura).
 function playerCell(view: PlayerView, username?: string): Position | undefined {
@@ -9,14 +10,19 @@ function playerCell(view: PlayerView, username?: string): Position | undefined {
   return player && (player.at ?? { x: view.origin.x + player.x, y: view.origin.y + player.y });
 }
 
-// Os convites da tecla F, presos ao mapa (be44: num balão em cima do alvo). be40: o de cura vale
-// antes dos da torreta, da loja e do armazém.
+// Os convites da tecla F, presos ao mapa (be44: num balão em cima do alvo), na ordem do F (AC-455): curar o
+// aliado, recarregar a torreta, pegar a bandeira, ligar a mineradora, e só então a loja e o armazém.
 export function HelpHints({ view }: { view: PlayerView }) {
   if (view.healHint) return <HealHint hint={view.healHint} at={playerCell(view, view.healHint.username)} />;
-  return (
-    <>
-      <TurretReloadHint reload={view.turretReload} />
-      <InteractHint view={view} />
-    </>
-  );
+  if (view.turretReload) return <TurretReloadHint reload={view.turretReload} />;
+  if (view.flagPickup) return <HelpBalloon hud="flag-hint" tone="action" text="F: pegar a bandeira" at={view.flagPickup} />;
+  if (view.batteryDock) return <HelpBalloon hud="battery-hint" tone="action" text="F: ligar a mineradora" at={view.batteryDock} />;
+  return <InteractHint view={view} />;
+}
+
+// be44: com a bandeira inimiga na mão, o balão do G fica em cima do próprio boneco. `at` é a célula do boneco
+// no quadro do jogo (a câmera o mantém no centro).
+export function DropFlagHint({ carrying, at }: { carrying: boolean; at: Position }) {
+  if (!carrying) return null;
+  return <HelpBalloon hud="drop-flag-hint" tone="action" text="G: soltar a bandeira" at={at} />;
 }

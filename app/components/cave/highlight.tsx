@@ -16,7 +16,7 @@ export const HIGHLIGHT: Record<HighlightTone, { frame: string; glow: string; tex
 export const TEXT_SHADOW = "0 2px 0 #0e0914";
 
 // Teclas que viram a tecla dourada dentro do texto.
-const KEYS = /\b(F|R|Tab)\b/;
+const KEYS = /\b(F|G|R|Tab)\b/;
 
 // A tecla dourada de pixel art (quadro `tecla` da folha hud/balao) com a letra por cima.
 export function KeyCap({ label }: { label: string }) {

@@ -175,6 +175,35 @@ abatendo, morrendo, capturando e com a conexão ruim.
 - **Quando** o jogador olha a tela
 - **Então** ao lado dos botões do menu aparece a tabela com as colunas Nome | Time | Abates | Mortes | Capturas | Ping, uma linha por jogador, a linha do próprio jogador destacada e o time na cor dele; em tela estreita a tabela vai para baixo dos botões
 
+### US-149 — Usar a tecla F para ligar a mineradora e pegar a bandeira
+
+Como jogador, quero ligar a mineradora com a bateria e pegar a bandeira inimiga apertando F, como as outras
+ações do jogo, para não pegar a bandeira sem querer e saber o que fazer quando chego perto.
+
+#### AC-452 — F pega a bandeira inimiga; só encostar não pega mais
+
+- **Dado** um jogador vivo, no chão e sem bandeira, a menos de 0,7 célula da bandeira inimiga (na casa dela ou caída e já liberada)
+- **Quando** ele aperta F
+- **Então** ele pega a bandeira, como antes; se só encostar nela sem apertar F, a bandeira continua onde está
+
+#### AC-453 — F encaixa a bateria e liga a mineradora
+
+- **Dado** um jogador com uma bateria na barra ou na mochila, perto do encaixe de uma mineradora desligada
+- **Quando** ele aperta F
+- **Então** a bateria encaixa, a mineradora liga como antes e a bateria sai do inventário; o clique com a bateria na mão não encaixa mais
+
+#### AC-454 — A tela mostra o balão do F em cima da bandeira e da mineradora, e o do G no boneco
+
+- **Dado** um jogador que pode pegar a bandeira inimiga ou encaixar a bateria
+- **Quando** o servidor monta a view dele
+- **Então** a view diz onde está a bandeira ou o encaixe, a tela mostra o balão "F: pegar a bandeira" ou "F: ligar a mineradora" em cima dele, e F vai para o servidor; com a bandeira na mão, o balão "G: soltar a bandeira" fica em cima do próprio boneco
+
+#### AC-455 — A ordem do F
+
+- **Dado** mais de uma ação do F ao alcance
+- **Quando** o jogador aperta F
+- **Então** vale a primeira desta ordem: curar o aliado, recarregar a torreta, pegar a bandeira, ligar a mineradora, abrir a loja, abrir o armazém, detonar o C4
+
 ## Fora de escopo
 
 - Trocar os botões do mouse no modo construção (ver ASM-306).
@@ -194,6 +223,9 @@ abatendo, morrendo, capturando e com a conexão ruim.
 | ASM-312 | "Cheats" no menu só em desenvolvimento, como hoje; em produção o menu tem só "Trocar de time" e "Sair da sala". | aberta | — |
 | ASM-314 | "kills" = abates de inimigos; a torreta credita o abate ao dono enquanto ele está no time dela (como o nome na lápide, ASM-278). Os números zeram a cada partida nova e ficam ao trocar de time. | aberta | — |
 | ASM-315 | O ping da tabela é o que o navegador de cada jogador mede (o mesmo do topo) e manda junto da próxima medição; quem ainda não mediu aparece com "–". | aberta | — |
+| ASM-316 | A bateria vale em qualquer espaço da barra ou da mochila: não precisa estar na mão para o F encaixar. | aberta | — |
+| ASM-317 | Com a mineradora já ligada (ou sem bateria no inventário), F perto dela não mostra balão e faz o que já fazia (detona o C4). | aberta | — |
+| ASM-318 | Clicar com a bateria na mão não faz nada (nem encaixa, nem soca). | aberta | — |
 | ASM-313 | No soco, o ícone antes da barra é o punho que já aparece na barra de armas; nas outras armas corpo a corpo, o mesmo desenho da arma da barra. | aberta | — |
 
 ## Perguntas em aberto

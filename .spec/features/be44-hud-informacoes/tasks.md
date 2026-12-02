@@ -64,3 +64,10 @@
 - Modelo: opus
 - Esforço: medio
 - Notas: pedido do usuário depois da T-180. Torreta da roda desenhada na skill pixel-art (quadros torreta-vermelho/azul em hud/construcao). Com o modo ligado e a roda fechada, o card substitui a etiqueta pequena.
+
+## T-184 — F liga a mineradora e pega a bandeira; balão do G no boneco [concluida]
+- Refs: US-149, AC-452, AC-453, AC-454, AC-455
+- Arquivos: app/game/ctf.ts, app/game/battery-dock.ts, app/game/cave.ts, app/game/vision.ts, app/types/cave.ts, app/services/cave-session.ts, app/services/game-messages.ts, app/lib/f-key.ts, app/components/cave/help-hints.tsx, app/components/cave/highlight.tsx, app/components/cave/cave-view.tsx, __tests__/game/be44-tecla-f.test.ts, __tests__/components/be44-balao-ajuda.test.tsx, __tests__/lib/be40-pocoes-tela.test.tsx, __tests__/game/be44-tabela-jogadores.test.ts
+- Modelo: opus
+- Esforço: medio
+- Notas: pedido do usuário. Sem mexer em app/game/miner.ts (outra sessão está nele): a busca da bateria no inventário e o encaixe pelo F ficam em battery-dock.ts, que chama placeBattery.

@@ -455,6 +455,10 @@ export type PlayerView = {
   roster?: RosterEntry[];
   // be40: poção na mão e aliado ferido colado: "Aperte F para curar {nome}".
   healHint?: HealHintView;
+  // be44 (tecla F): a bandeira inimiga ao alcance para pegar e o encaixe da mineradora ao alcance (com bateria
+  // no inventário), em células do mapa. Ausentes quando não há.
+  flagPickup?: Position;
+  batteryDock?: Position;
   // Casas (mapa) e o andar do próprio boneco (fase B).
   houses?: House[];
   selfFloor?: number;
