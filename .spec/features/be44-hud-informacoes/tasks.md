@@ -71,3 +71,10 @@
 - Modelo: opus
 - Esforço: medio
 - Notas: pedido do usuário. Sem mexer em app/game/miner.ts (outra sessão está nele): a busca da bateria no inventário e o encaixe pelo F ficam em battery-dock.ts, que chama placeBattery.
+
+## T-185 — Balão da bandeira no boneco e avisos abaixo do placar [concluida]
+- Refs: US-144, US-149, AC-454, AC-456
+- Arquivos: app/components/cave/help-balloon.tsx, app/components/cave/help-hints.tsx, app/components/cave/item-icon.tsx, app/components/cave/game-alert.tsx, app/page.tsx, app/globals.css, __tests__/components/be44-balao-ajuda.test.tsx, __tests__/components/be44-avisos-abaixo-placar.test.tsx
+- Modelo: opus
+- Esforço: baixo
+- Notas: pedidos do usuário. O balão passou a ser fatiado em 9 (cresce em várias linhas sem deformar os cantos) e tem o tamanho pequeno; a faixa da bandeira embaixo da área do jogo (flag-status.tsx) saiu.

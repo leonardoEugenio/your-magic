@@ -10,7 +10,6 @@ import { CaveView } from "@/app/components/cave/cave-view";
 import { CheatMenu } from "@/app/components/cave/cheat-menu";
 import { WeaponBar } from "@/app/components/cave/weapon-bar";
 import { InventoryScreen } from "@/app/components/cave/inventory-screen";
-import { FlagStatus } from "@/app/components/cave/flag-status";
 import { MatchResult } from "@/app/components/cave/match-result";
 import { HomeScreen } from "@/app/components/menu/home-screen";
 import { LobbyScreen } from "@/app/components/menu/lobby-screen";
@@ -161,12 +160,11 @@ export default function Home() {
         {/* Partida nova (mapa novo) ou troca de time: a caverna monta de novo, sem a memória antiga. */}
         <CaveView key={`${view.round ?? 0}-${view.team}`} view={view} username={view.self.username} aimAngle={aimAngle} onAim={setAimAngle} onAttack={attack} shadow={shadow} selfMotion={selfMotion} onSend={send} modes={{ aiming: { scoping, onScope: scope, onDraw: draw }, building }} />
         <ViewportMask />
-        <FlagStatus view={view} />
         <BaseStock view={view} />
         <Minimap view={view} />
         <AllyMarkers view={view} zoom={scoping && heldScopeOf(view) ? (VIEW_WIDTH + 2 * heldScopeOf(view)!.cells) / VIEW_WIDTH : 1} />
-        {/* Avisos fixos do alto, um embaixo do outro (nunca um por cima do outro). */}
-        <div className="pointer-events-none absolute inset-x-0 top-2 z-20 flex flex-col items-center gap-2">
+        {/* Avisos fixos do alto, um embaixo do outro (nunca um por cima do outro), abaixo do placar pendurado (be44). */}
+        <div className="pointer-events-none absolute inset-x-0 top-2 z-20 flex flex-col items-center gap-2 md:top-16">
           <MinerTimer view={view} hidden={notice?.code === "MINER_ON_ENEMY" || notice?.code === "MINER_ON_OWN"} />
           <FlagArrow view={view} hidden={notice !== null} />
         </div>
