@@ -182,7 +182,7 @@ test("@spec:AC-438 Esc fecha a loja, o inventário, o mapa, a lista de times ou 
     // A loja com F perto dela (be44: o botão da barra e a tecla B saíram); espera o balão para o F não chegar antes do teclado do jogo.
     {
       open: async () => {
-        await expect(page.locator('[data-hud="interact-hint"]')).toBeVisible();
+        await expect(page.locator('[data-hud="interact-hint"] [data-line]')).toBeVisible();
         await page.keyboard.press("f");
       },
       shown: page.getByRole("dialog", { name: "Loja" }),
