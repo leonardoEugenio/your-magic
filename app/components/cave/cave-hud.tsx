@@ -1,6 +1,6 @@
 "use client";
 
-import type { ReactNode } from "react";
+import { memo, type ReactNode } from "react";
 import type { PlayerView } from "@/app/types/cave";
 import { ResourceAmount } from "@/app/components/cave/resource-amount";
 import { ItemIcon } from "@/app/components/cave/item-icon";
@@ -37,8 +37,9 @@ function Pill({ gold = false, className = "", children, ...rest }: { gold?: bool
   );
 }
 
-// A barra de pedra com o friso dourado, atrás de tudo, e os losangos presos nela.
-function Rail() {
+// A barra de pedra com o friso dourado, atrás de tudo, e os losangos presos nela. Não muda nunca: memo,
+// para os 160 quadros não serem refeitos a cada tela que chega do servidor (~30 por segundo).
+const Rail = memo(function Rail() {
   return (
     <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-1/2 flex -translate-y-1/2 overflow-hidden" style={{ height: 14 * PX }}>
       {Array.from({ length: RAIL_TILES }, (_, index) => (
@@ -49,7 +50,7 @@ function Rail() {
       ))}
     </span>
   );
-}
+});
 
 // Faixa do topo: a barra de pedra corre a tela toda; à esquerda a pílula de pedra com FPS e ping e a
 // pílula dourada com os recursos; no meio o placar,

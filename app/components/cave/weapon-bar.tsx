@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useCallback, useState } from "react";
 import { WeaponIcon } from "@/app/components/cave/item-icon";
 import { HudShortcut } from "@/app/components/cave/hud-shortcut";
 import type { PlayerView } from "@/app/types/cave";
@@ -88,14 +88,15 @@ type SlotCellProps = {
   slot: SlotView | null;
   selected: boolean;
   open: boolean;
-  onOpen: (open: boolean) => void;
+  onOpen: (index: number, open: boolean) => void;
 };
 
-function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps) {
+// memo: a casa só é refeita quando o que ela mostra muda (a tela do servidor chega ~30 vezes por segundo).
+const SlotCell = memo(function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps) {
   const detailsId = `slot-details-${index + 1}`;
   // Mouse por cima ou foco do teclado abrem os detalhes.
-  const show = () => slot && onOpen(true);
-  const hide = () => onOpen(false);
+  const show = () => slot && onOpen(index, true);
+  const hide = () => onOpen(index, false);
   // Paleta da caverna: dourado no selecionado, pedra roxa nos demais.
   const tone = selected
     ? "border-[#fbbf24] bg-[#3b2a4f] text-[#fbbf24] shadow-[0_0_0_2px_#1a1025,0_0_8px_#fbbf24]"
@@ -128,10 +129,11 @@ function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps
       {slot && open && <SlotDetails slot={slot} id={detailsId} />}
     </li>
   );
-}
+});
 
 export function WeaponBar({ view, onOpenBackpack = () => {} }: WeaponBarProps) {
   const [openSlot, setOpenSlot] = useState<number | null>(null);
+  const toggleSlot = useCallback((index: number, open: boolean) => setOpenSlot(open ? index : null), []);
   const backpackFull = (view.backpack ?? []).every((slot) => slot !== null);
 
   return (
@@ -145,7 +147,7 @@ export function WeaponBar({ view, onOpenBackpack = () => {} }: WeaponBarProps) {
             slot={view.slotDetails[index]}
             selected={index === view.selectedSlot}
             open={openSlot === index}
-            onOpen={(open) => setOpenSlot(open ? index : null)}
+            onOpen={toggleSlot}
           />
         ))}
       </ol>
