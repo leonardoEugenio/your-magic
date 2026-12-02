@@ -6,28 +6,20 @@ import type { MinerView } from "@/app/types/cave";
 
 // Mineradora 2 × 2 no PixiJS: apagada enquanto não tem bateria; com bateria,
 // anima em 4 quadros a 6 por segundo, mostra uma barrinha do tempo restante e o
-// círculo azul brilhante do evento (be51), que pulsa e pisca rápido durante os 3 s para voltar.
+// círculo azul brilhante do evento (be51, pixel art), que pulsa e pisca rápido durante os 3 s para voltar.
 
 type Pixi = typeof import("pixi.js");
 
 const FRAME_MS = 1000 / 6;
 const BAR_WIDTH = 28;
 const BAR_REFRESH_MS = 500;
-const RING_COLOR = 0x38bdf8;
+// be51: o círculo do evento é a pixel art `efeitos/area-extracao` (anel de RING_ART_RADIUS px, 4 quadros a 8 fps).
+export const RING_ART_RADIUS = 64;
+const RING_FRAME_MS = 1000 / 8;
 const RING_REFRESH_MS = 80;
 
-// O círculo do evento, desenhado uma vez (com o centro na origem): o chão tingido de azul, o brilho
-// largo e a linha clara, e um losango em cada ponto cardeal.
-export function drawRing(ring: { clear(): unknown; circle(x: number, y: number, r: number): typeof ring; fill(style: object): typeof ring; stroke(style: object): typeof ring; poly(points: number[]): typeof ring }, radiusPx: number) {
-  ring.clear();
-  ring.circle(0, 0, radiusPx).fill({ color: RING_COLOR, alpha: 0.1 });
-  ring.circle(0, 0, radiusPx).stroke({ width: 6, color: RING_COLOR, alpha: 0.25 });
-  ring.circle(0, 0, radiusPx).stroke({ width: 2, color: 0xe0f2fe, alpha: 0.95 });
-  for (const [dx, dy] of [[0, -1], [1, 0], [0, 1], [-1, 0]]) {
-    const [x, y] = [dx * radiusPx, dy * radiusPx];
-    ring.poly([x, y - 4, x + 4, y, x, y + 4, x - 4, y]).fill({ color: 0xe0f2fe }).stroke({ width: 1, color: RING_COLOR });
-  }
-}
+// Quadro do círculo no instante `now` (as faíscas correm pelo anel).
+export const ringFrame = (now: number) => `area-extracao-${Math.floor(now / RING_FRAME_MS) % 4}`;
 
 // Brilho do círculo no instante `now`: pulsa devagar; durante os 3 s para voltar, pisca rápido.
 export function ringAlpha(now: number, grace: boolean): number {
@@ -38,14 +30,15 @@ export function ringAlpha(now: number, grace: boolean): number {
 export function createMiner(PIXI: Pixi, layer: InstanceType<Pixi["Container"]>, frames: Frames) {
   const sprite = new PIXI.Sprite();
   const bar = new PIXI.Graphics();
-  const ring = new PIXI.Graphics();
+  const ring = new PIXI.Sprite();
+  ring.anchor.set(0.5);
   sprite.visible = false;
   bar.visible = false;
   ring.visible = false;
   // O círculo fica embaixo da máquina.
   layer.addChild(ring, sprite, bar);
-  let ringRadius = 0;
   let ringAt = -Infinity;
+  let ringShown = "";
   let state: MinerView | null = null;
   let seenAt = 0;
   let shownFrame = "";
@@ -85,8 +78,13 @@ export function createMiner(PIXI: Pixi, layer: InstanceType<Pixi["Container"]>, 
       ring.visible = miner.circle !== undefined;
       if (miner.circle) {
         ring.position.set((miner.circle.x + 0.5) * TILE_PX, (miner.circle.y + 0.5) * TILE_PX);
-        if (miner.circle.radius !== ringRadius) drawRing(ring, miner.circle.radius * TILE_PX);
-        ringRadius = miner.circle.radius;
+        // A arte tem o raio de 4 células (64 px); outro raio muda a escala.
+        ring.scale.set((miner.circle.radius * TILE_PX) / RING_ART_RADIUS);
+        const texture = ringShown ? null : frames(SHEETS.areaExtracao, ringFrame(now));
+        if (texture) {
+          ring.texture = texture;
+          ringShown = ringFrame(now);
+        }
       }
     },
     // A cada quadro. Devolve true se algo mudou na tela.
@@ -96,6 +94,12 @@ export function createMiner(PIXI: Pixi, layer: InstanceType<Pixi["Container"]>, 
       if (ring.visible && now - ringAt >= RING_REFRESH_MS) {
         ringAt = now;
         ring.alpha = ringAlpha(now, state.grace === true);
+        const name = ringFrame(now);
+        const texture = name === ringShown ? null : frames(SHEETS.areaExtracao, name);
+        if (texture) {
+          ring.texture = texture;
+          ringShown = name;
+        }
         changed = true;
       }
       if (now - barAt < BAR_REFRESH_MS) return changed;

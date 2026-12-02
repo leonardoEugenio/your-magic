@@ -11,3 +11,8 @@
 - Refs: US-165, AC-496, AC-501, AC-502, AC-503
 - Arquivos: app/components/cave/help-hints.tsx, __tests__/components/be44-balao-ajuda.test.tsx, app/lib/miner-scene.ts, app/components/cave/miner-grace-alert.tsx, app/components/cave/game-alert.tsx, app/page.tsx, __tests__/components/be51-alerta-evento.test.tsx
 - Notas: o círculo é desenhado no PixiJS (azul brilhando, pisca durante os 3 s). O alerta do contador usa a moldura dos avisos do jogo (tom de alarme).
+
+## T-199 — Pixel art da área de extração (círculo do evento) [concluida]
+- Refs: AC-496
+- Arquivos: app/lib/miner-scene.ts, app/lib/sprites.ts, public/sprites/efeitos/area-extracao.png, public/sprites/efeitos/area-extracao.json, .claude/skills/pixel-art/arte/efeitos/area-extracao.mjs, .claude/skills/pixel-art/arte/cenas/area-extracao-cena.mjs, __tests__/components/be51-alerta-evento.test.tsx
+- Notas: pedido do usuário ("use o /pixel-art para criar a área de extração"). O círculo vetorial da T-198 vira a folha `efeitos/area-extracao` (144 × 144, anel de 64 px = 4 células, losangos nos pontos cardeais, ondas no chão e 4 faíscas correndo, 4 quadros a 8 fps). O pulsar e o piscar do prazo continuam por alpha no PixiJS.

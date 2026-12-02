@@ -23,6 +23,7 @@ import posesVermelho from "@/public/sprites/personagens/poses-vermelho.json";
 import espantalho from "@/public/sprites/personagens/espantalho.json";
 import tiles from "@/public/sprites/tiles/caverna.json";
 import bolhasCura from "@/public/sprites/efeitos/bolhas-cura.json";
+import areaExtracao from "@/public/sprites/efeitos/area-extracao.json";
 import sucata from "@/public/sprites/tiles/sucata.json";
 import hudPlacar from "@/public/sprites/hud/placar.json";
 import hudBalao from "@/public/sprites/hud/balao.json";
@@ -57,6 +58,8 @@ export const SHEETS = {
   categorias: sheet("/sprites/itens/categorias.png", categorias as RawSheet),
   // be40: bolhas verdes de cura, por cima do boneco (8 quadros, âncora nos pés).
   bolhasCura: sheet("/sprites/efeitos/bolhas-cura.png", bolhasCura as RawSheet),
+  // be51: o círculo azul do evento da mineradora (144 × 144, anel de raio 64 px, 4 quadros a 8 fps).
+  areaExtracao: sheet("/sprites/efeitos/area-extracao.png", areaExtracao as RawSheet),
   casaVermelho: sheet("/sprites/construcoes/casa-vermelho.png", casaVermelho as RawSheet),
   casaAzul: sheet("/sprites/construcoes/casa-azul.png", casaAzul as RawSheet),
   torreVermelho: sheet("/sprites/construcoes/torre-vermelho.png", torreVermelho as RawSheet),

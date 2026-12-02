@@ -2,7 +2,10 @@ import { act, render, screen } from "@testing-library/react";
 import { GameAlert } from "@/app/components/cave/game-alert";
 import { HelpHints } from "@/app/components/cave/help-hints";
 import { GRACE_ALERT_TEXT, MinerGraceAlert } from "@/app/components/cave/miner-grace-alert";
-import { drawRing, ringAlpha } from "@/app/lib/miner-scene";
+import { RING_ART_RADIUS, ringAlpha, ringFrame } from "@/app/lib/miner-scene";
+import { TILE_PX } from "@/app/lib/map-chunks";
+import { SHEETS } from "@/app/lib/sprites";
+import areaExtracao from "@/public/sprites/efeitos/area-extracao.json";
 import type { PlayerView } from "@/app/types/cave";
 
 // be51: a tela do evento da mineradora — o círculo, os avisos, o contador e o balão do F.
@@ -10,28 +13,16 @@ import type { PlayerView } from "@/app/types/cave";
 const base = { team: "vermelho", origin: { x: 10, y: 10 }, players: [], houses: [] } as unknown as PlayerView;
 const view = (extra: Partial<PlayerView>) => ({ ...base, ...extra }) as PlayerView;
 
-// Um Graphics de mentira que anota cada círculo e cada estilo.
-function fakeGraphics() {
-  const calls: { shape: string; args: number[]; style?: object }[] = [];
-  const g = {
-    calls,
-    clear: () => g,
-    circle: (x: number, y: number, r: number) => (calls.push({ shape: "circle", args: [x, y, r] }), g),
-    poly: (points: number[]) => (calls.push({ shape: "poly", args: points }), g),
-    fill: (style: object) => ((calls[calls.length - 1].style = { ...calls[calls.length - 1].style, fill: style }), g),
-    stroke: (style: object) => ((calls[calls.length - 1].style = { ...calls[calls.length - 1].style, stroke: style }), g),
-  };
-  return g;
-}
-
 describe("be51 — tela do evento da mineradora", () => {
-  it("@spec:AC-496 a tela desenha o círculo em azul brilhante, do raio da view, e pisca durante o prazo", () => {
-    const g = fakeGraphics();
-    drawRing(g, 64);
-    const circles = g.calls.filter((call) => call.shape === "circle");
-    expect(circles.every((call) => call.args[2] === 64)).toBe(true);
-    expect(circles.some((call) => (call.style as { stroke?: { color: number } }).stroke?.color === 0x38bdf8)).toBe(true);
-    expect(g.calls.filter((call) => call.shape === "poly")).toHaveLength(4);
+  it("@spec:AC-496 a tela desenha o círculo com a pixel art azul do raio do evento, animada, e pisca durante o prazo", () => {
+    // A arte: 4 quadros de 144 × 144 com âncora no meio; o anel tem raio de 64 px = 4 células do jogo.
+    expect(SHEETS.areaExtracao.url).toBe("/sprites/efeitos/area-extracao.png");
+    expect(areaExtracao.animations["area-extracao"]).toHaveLength(4);
+    expect(areaExtracao.frames["area-extracao-0"].frame).toMatchObject({ w: 144, h: 144 });
+    expect(areaExtracao.frames["area-extracao-0"].anchor).toEqual({ x: 0.5, y: 0.5 });
+    expect(RING_ART_RADIUS).toBe(4 * TILE_PX);
+    // As faíscas correm a 8 quadros por segundo, em loop.
+    expect([0, 125, 250, 375, 500].map(ringFrame)).toEqual(["area-extracao-0", "area-extracao-1", "area-extracao-2", "area-extracao-3", "area-extracao-0"]);
     expect(ringAlpha(0, true)).toBe(1);
     expect(ringAlpha(250, true)).toBe(0.35);
     expect(ringAlpha(1000, false)).toBeGreaterThanOrEqual(0.5);
