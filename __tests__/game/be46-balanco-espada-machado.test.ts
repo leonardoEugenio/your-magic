@@ -57,11 +57,11 @@ describe("be46 — Espada mais forte", () => {
 });
 
 describe("be46 — Machado mais forte e giro que pega", () => {
-  it("@spec:AC-468 o golpe do Machado tira 28 de vida", () => {
+  it("@spec:AC-468 o golpe do Machado tira 33 de vida", () => {
     const ctx = arena("machado");
     const target = enemy(ctx, "a", 6, 3);
     expect(attack(ctx.cave, "p1", START, 0)).toBe("swung");
-    expect(target.health).toBe(72);
+    expect(target.health).toBe(67);
   });
 
   it("@spec:AC-469 o giro dura 3 s e tira 10 a cada 200 ms", () => {

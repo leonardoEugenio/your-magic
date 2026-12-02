@@ -32,11 +32,11 @@ Como jogador, quero que a Espada tire mais vida no golpe e no dash, para que ela
 Como jogador, quero que o Machado bata mais forte e que o giro acerte quem está perto de mim, para que o
 giro sirva para limpar inimigos em volta.
 
-#### AC-468 — O golpe do Machado tira 28 de vida
+#### AC-468 — O golpe do Machado tira 33 de vida
 
 - **Dado** um jogador com o Machado na mão e um inimigo com 100 de vida colado na frente dele
 - **Quando** ele dá o golpe normal (clique esquerdo) no inimigo
-- **Então** o inimigo fica com 72 de vida
+- **Então** o inimigo fica com 67 de vida
 
 #### AC-469 — O giro dura 3 segundos e tira 10 a cada 200 ms
 
@@ -72,7 +72,7 @@ giro sirva para limpar inimigos em volta.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-327 | "Diminua o tempo dele" é a duração do giro: de 5 s para 3 s. O dano do giro (10 a cada 200 ms, pedido pelo usuário; antes 15 a cada 100 ms e 5 a cada 200 ms) é próprio do giro e não usa o dano do golpe (28). | aberta | — |
+| ASM-327 | "Diminua o tempo dele" é a duração do giro: de 5 s para 3 s. O dano do giro (10 a cada 200 ms, pedido pelo usuário; antes 15 a cada 100 ms e 5 a cada 200 ms) é próprio do giro e não usa o dano do golpe (33). | aberta | — |
 | ASM-328 | "Velocidade 1.5" é um multiplicador: girando, o boneco anda 1,5× a velocidade normal (antes andava 1×). | aberta | — |
 | ASM-329 | O dano do dash vira um campo próprio da arma (`dashPlayerDamage`); sem ele, o dash usa o dano do golpe como antes. | aberta | — |
 | ASM-330 | "Hitbox de 2 unidades" é o alcance do giro medido do centro do boneco (2 blocos, mais metade do corpo do inimigo, como já era com 1,5). | aberta | — |
