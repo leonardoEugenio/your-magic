@@ -37,8 +37,11 @@ async function joinPlayer(browser: Browser, username: string, team: "Vermelho" |
 
 const teamList = (page: Page, team: "Vermelho" | "Azul") => page.getByRole("list", { name: `Time ${team}` });
 
-// Quem já tem time vê a caverna: a lista de times fica atrás do botão (AC-030).
-const openTeams = (page: Page) => page.getByRole("button", { name: "Trocar de time" }).click();
+// Quem já tem time vê a caverna: a lista de times fica atrás do botão (AC-030), dentro do menu do topo (be44).
+const openTeams = async (page: Page) => {
+  await page.locator('[data-hud="top"]').getByRole("button", { name: "Menu" }).click();
+  await page.getByRole("dialog", { name: "Menu" }).getByRole("button", { name: "Trocar de time" }).click();
+};
 
 test("@spec:AC-001 username válido entra na sala", async ({ browser }) => {
   const name = uniqueName("mago");
@@ -129,7 +132,7 @@ test("@spec:AC-122 nome inválido não permite continuar", async ({ browser }) =
   await name.fill("  Merlin_7  ");
   await page.getByRole("button", { name: "Entrar no Vermelho" }).click();
   await expect(page.getByRole("grid", { name: "Caverna" })).toBeVisible();
-  await page.getByRole("button", { name: "Trocar de time" }).click();
+  await openTeams(page);
   await expect(teamList(page, "Vermelho")).toContainText("Merlin_7");
 });
 

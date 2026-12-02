@@ -1,8 +1,10 @@
 "use client";
 
 import { fKeyAction } from "@/app/lib/f-key";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { CaveHud } from "@/app/components/cave/cave-hud";
+import { GameMenu } from "@/app/components/cave/game-menu";
+import { useGameMenu, useGameMenuKey } from "@/app/hooks/use-game-menu";
 import { DeathScreen } from "@/app/components/cave/death-screen";
 import { CaveView } from "@/app/components/cave/cave-view";
 import { CheatMenu } from "@/app/components/cave/cheat-menu";
@@ -82,16 +84,29 @@ export default function Home() {
   } = useRoom();
   const { shadow, toggleShadow } = useShadowSetting();
   const [teamsOpen, setTeamsOpen] = useState(false);
+  // Menu do jogo (Esc ou o ícone do topo): aberto, as teclas do jogo e os outros atalhos param.
+  const menu = useGameMenu();
   // O catálogo da loja abre de qualquer lugar (botão da barra ou B), mas só compra perto dela (use-shop.ts); o modo construção vive aqui porque comprar o armazém o liga.
   const shop = useShop(view);
   const shopOpen = shop.open;
-  const building = useBuildMode(true);
+  const building = useBuildMode(!menu.open);
   const [cheatsOpen, setCheatsOpen] = useState(false);
   // Com a lista de times ou a loja aberta, as teclas do jogo ficam paradas.
   // Inventário (Tab): com ele aberto, as teclas do jogo também ficam paradas.
-  const inventory = useInventory(view === null || view.death !== undefined || teamsOpen || shopOpen);
+  const inventory = useInventory(view === null || view.death !== undefined || teamsOpen || shopOpen || menu.open);
   // Mapa inteiro (M): aberto, as teclas do jogo também param.
-  const worldMap = useMapToggle(view === null || teamsOpen || shopOpen || inventory.open);
+  const worldMap = useMapToggle(view === null || teamsOpen || shopOpen || inventory.open || menu.open);
+  // Esc fecha primeiro o que estiver aberto; só abre o menu quando nada está (be44).
+  const closeTeamsAndCheats = useCallback(() => {
+    setTeamsOpen(false);
+    setCheatsOpen(false);
+  }, []);
+  useGameMenuKey(menu, view === null || teamsOpen || cheatsOpen || shopOpen || inventory.open || worldMap.open || building.active, closeTeamsAndCheats);
+  // Cada botão do menu fecha o menu e faz o que diz.
+  const fromMenu = (action: () => void) => () => {
+    menu.setOpen(false);
+    action();
+  };
   // Tecla F (app/lib/f-key.ts): com o convite de cura, cura o aliado (be40); senão, perto da torreta
   // recarrega (servidor), perto da loja abre a loja, perto do armazém sem C4 plantado abre o armazém
   // (o inventário o mostra quando se está perto); senão detona os C4 (servidor).
@@ -109,7 +124,7 @@ export default function Home() {
     shop.hide();
     building.placeWarehouse();
   };
-  useMoveKeys(view !== null && !view.death && !teamsOpen && !shopOpen && !inventory.open && !worldMap.open, {
+  useMoveKeys(view !== null && !view.death && !teamsOpen && !shopOpen && !inventory.open && !worldMap.open && !menu.open, {
     onMove: move,
     onAttack: attack,
     onSelectSlot: selectSlot,
@@ -136,7 +151,7 @@ export default function Home() {
       data-shaking={revealed ? "true" : undefined}
       className={`fixed inset-0 flex h-dvh w-screen select-none flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
     >
-      <CaveHud view={view} onSwitchTeam={() => setTeamsOpen(true)} onOpenCheats={() => setCheatsOpen((open) => !open)} />
+      <CaveHud view={view} menuOpen={menu.open} onOpenMenu={() => menu.setOpen(true)} />
       <div data-game-area className="relative min-h-0 flex-1">
         {/* Erro do jogo por cima da escuridão do topo: não empurra nada. */}
         {error && !teamsOpen && (
@@ -199,6 +214,17 @@ export default function Home() {
 
       {shopOpen && (
         <WeaponShop points={view.points} industrial={view.industrial ?? 0} slotsFull={[...view.slots, ...(view.backpack ?? [])].every((slot) => slot !== null)} nextSlot={view.slots.findIndex((slot) => slot === null)} warehouseBuilt={view.warehouse !== undefined} canBuy={shop.canBuy} onBuy={buyShopItem} onClose={shop.hide} />
+      )}
+
+      {menu.open && (
+        <GameMenu
+          showCheats={process.env.NODE_ENV !== "production"}
+          cheatsOn={view.cheats?.length ?? 0}
+          onCheats={fromMenu(() => setCheatsOpen(true))}
+          onSwitchTeam={fromMenu(() => setTeamsOpen(true))}
+          onLeave={fromMenu(rooms.leaveRoom)}
+          onClose={() => menu.setOpen(false)}
+        />
       )}
 
       {teamsOpen && (

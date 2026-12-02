@@ -8,7 +8,6 @@ import { towerLiftCells } from "@/app/lib/tower-lift";
 import { BaseRing, BuildBar, BuildGhosts } from "@/app/components/cave/build-overlay";
 import { TurretReloadHint } from "@/app/components/cave/turret-reload-hint";
 import { CaveGrid } from "@/app/components/cave/cave-grid";
-import { PerfStats } from "@/app/components/cave/perf-stats";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
 import { usePlayerSounds } from "@/app/hooks/use-hurt-sound";
 import { useMinerHum } from "@/app/hooks/use-miner-hum";
@@ -117,7 +116,6 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
       {!view.healHint && <InteractHint view={view} />}
       <div ref={host} data-cave-host aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${shake}`} />
       {hurt.active && <div key={hurt.count} data-hurt aria-hidden="true" className="hurt-vignette pointer-events-none fixed inset-0 z-10" />}
-      <PerfStats />
       {/* O mouse vale na tela inteira (mirar, atacar, construir), mesmo longe do quadro: o centro
           desta camada é o centro do quadro, então o ângulo da mira sai igual de qualquer lugar. */}
       <div
