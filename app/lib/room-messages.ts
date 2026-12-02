@@ -40,6 +40,9 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   // botão direito, que manda o item da mochila para a barra ou da barra para a mochila.
   z.object({ type: z.literal("moveItem"), from: itemRefSchema, to: itemRefSchema }),
   z.object({ type: z.literal("quickMove"), from: itemRefSchema }),
+  // be45: arrastar um item para a área "Vender" (perto da própria loja) ou "Jogar fora" (cai no chão, como o G).
+  z.object({ type: z.literal("sellItem"), from: itemRefSchema }),
+  z.object({ type: z.literal("discardItem"), from: itemRefSchema }),
   // Arco: começa a puxar a corda (o tiro sai no "attack", ao soltar) ou desiste.
   z.object({ type: z.literal("draw"), on: z.boolean() }),
   z.object({ type: z.literal("selectSlot"), slot: z.number().int().min(0).max(SLOT_COUNT - 1) }),
@@ -116,6 +119,14 @@ export const SHOP_ERROR_MESSAGES: Record<ShopErrorCode, string> = {
   JA_TEM_ARMAZEM: "Seu time já tem um armazém",
 };
 
+// be45: venda recusada (longe da loja da própria casa, ou arma criada pela IA, que só se joga fora).
+export type SellErrorCode = "VENDA_LONGE" | "NAO_VENDE";
+
+export const SELL_ERROR_MESSAGES: Record<SellErrorCode, string> = {
+  VENDA_LONGE: "Só dá para vender na loja da sua casa (chegue perto dela)",
+  NAO_VENDE: "Arma criada pela IA não pode ser vendida: jogue fora",
+};
+
 // Construção recusada (a peça não é colocada nem cobrada).
 export type BuildErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "FORA_DA_BASE" | "LONGE_DEMAIS" | "CELULA_OCUPADA" | "NO_TELHADO" | "DENTRO_DA_CASA" | "TORRE_ATRAS_DO_MURO" | "SEM_ARMAZEM" | "JA_TEM_ARMAZEM" | "PORTA_BLOQUEADA" | "COMPRE_ARMAZEM";
 
@@ -150,7 +161,7 @@ export const BUILD_ERROR_CODE: Partial<Record<BuildResult, BuildErrorCode>> = {
   "no-permit": "COMPRE_ARMAZEM",
 };
 
-export type ServerErrorCode = RoomError | LobbyError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | BuildErrorCode | WarehouseErrorCode | "MENSAGEM_INVALIDA";
+export type ServerErrorCode = RoomError | LobbyError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | SellErrorCode | BuildErrorCode | WarehouseErrorCode | "MENSAGEM_INVALIDA";
 
 export type ServerMessage =
   | { type: "rooms"; rooms: RoomSummary[] }

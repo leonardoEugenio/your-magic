@@ -7,7 +7,7 @@ import { normalizeWeapon } from "@/app/game/weapon";
 import type { ForgeErrorCode } from "@/app/lib/room-messages";
 import { defaultWeaponGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
 import { clearOldExplosions, detonate } from "@/app/game/charge";
-import { buyItem } from "@/app/game/shop";
+import { buyItem, sellItem } from "@/app/game/shop";
 import { setCheat, topUp } from "@/app/game/cheats";
 import type { CheatId } from "@/app/types/cheats";
 import { build, dismantle, type BuildResult, type DismantleResult } from "@/app/game/structures";
@@ -20,13 +20,13 @@ import { setAiming } from "@/app/game/scope";
 import { setDrawing } from "@/app/game/draw";
 import { dropFlag, grabFlag, MATCH_RESTART_MS, stepFlags } from "@/app/game/ctf";
 import { dockBattery } from "@/app/game/battery-dock";
-import { dropHeldItem, stepGroundItems } from "@/app/game/ground-items";
+import { discardItem, dropHeldItem, stepGroundItems } from "@/app/game/ground-items";
 import { transfer, type TransferResult } from "@/app/game/warehouse";
 import type { ResourceId, TransferAmount, TransferDirection } from "@/app/types/resources";
 import { moveItem, quickMove, type ItemRef } from "@/app/game/inventory";
 import { generateMap } from "@/app/game/map";
 import { buildView } from "@/app/game/vision";
-import type { BuyResult, ShopItemId } from "@/app/types/shop";
+import type { BuyResult, SellResult, ShopItemId } from "@/app/types/shop";
 import type { Cave, Notice, PlayerView } from "@/app/types/cave";
 import { stepMiner } from "@/app/game/miner";
 import { drainSounds, soundsHeardBy } from "@/app/game/sound";
@@ -66,6 +66,9 @@ export type CaveSession = {
   // Inventário: troca dois espaços ou manda um item para o outro lado. Devolve true se mudou.
   moveItem(playerId: string, from: ItemRef, to: ItemRef): boolean;
   quickMove(playerId: string, from: ItemRef): boolean;
+  // be45: vende o item de um espaço (perto da loja da própria casa) ou o joga fora (cai no chão, como o G).
+  sellItem(playerId: string, from: ItemRef): SellResult;
+  discardItem(playerId: string, from: ItemRef): boolean;
   // Arco: começa ou para de puxar a corda. Devolve true se mudou.
   draw(playerId: string, on: boolean): boolean;
   reload(playerId: string): ReloadResult;
@@ -163,6 +166,16 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     quickMove(playerId, from) {
       const player = cave.players.get(playerId);
       return player !== undefined && quickMove(player, from);
+    },
+
+    sellItem(playerId, from) {
+      const player = cave.players.get(playerId);
+      return player ? sellItem(cave, player, from) : "empty";
+    },
+
+    discardItem(playerId, from) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && discardItem(cave, player, from, now());
     },
 
     draw(playerId, on) {

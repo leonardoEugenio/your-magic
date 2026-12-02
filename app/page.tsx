@@ -204,7 +204,7 @@ export default function Home() {
 
       {worldMap.open && <WorldMap view={view} onClose={() => worldMap.setOpen(false)} />}
       {inventory.open && (
-        <InventoryScreen view={view} onMove={(from, to) => send({ type: "moveItem", from, to })} onQuick={(from) => send({ type: "quickMove", from })} onTransfer={(resource, amount, direction) => send({ type: "transfer", resource, amount, direction })} onSelect={selectSlot} onClose={() => inventory.setOpen(false)} />
+        <InventoryScreen view={view} onMove={(from, to) => send({ type: "moveItem", from, to })} onQuick={(from) => send({ type: "quickMove", from })} onSell={(from) => send({ type: "sellItem", from })} onDiscard={(from) => send({ type: "discardItem", from })}onTransfer={(resource, amount, direction) => send({ type: "transfer", resource, amount, direction })} onSelect={selectSlot} onClose={() => inventory.setOpen(false)} />
       )}
 
       {shopOpen && (

@@ -438,6 +438,8 @@ export type PlayerView = {
   plantedCharges?: number;
   // Perto da loja da própria casa (e ela é o que está mais perto: F abre a loja). Só então a loja compra.
   shopNear?: boolean;
+  // be45: perto da loja da própria casa (mesma distância da compra): o inventário deixa vender.
+  canSell?: boolean;
   // Itens no chão em células visíveis (coordenadas da view).
   groundItems?: VisibleGroundItem[];
   team: Team;
