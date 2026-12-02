@@ -222,6 +222,8 @@ export default function Home() {
           onSwitchTeam={fromMenu(() => setTeamsOpen(true))}
           onLeave={fromMenu(rooms.leaveRoom)}
           onClose={() => menu.setOpen(false)}
+          roster={view.roster}
+          self={view.self.username}
         />
       )}
 

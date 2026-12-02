@@ -3,6 +3,8 @@
 import type { ReactNode } from "react";
 import { ItemIcon } from "@/app/components/cave/item-icon";
 import { ShopFrame } from "@/app/components/cave/shop-frame";
+import { RosterTable } from "@/app/components/cave/roster-table";
+import type { RosterEntry } from "@/app/types/cave";
 import { SHEETS } from "@/app/lib/sprites";
 
 type Props = {
@@ -14,6 +16,9 @@ type Props = {
   onSwitchTeam: () => void;
   onLeave: () => void;
   onClose: () => void;
+  // Tabela da sala (AC-448) e o nome de quem olha (a linha destacada).
+  roster?: RosterEntry[];
+  self?: string;
 };
 
 // Borda de pedra dos botões do menu (a cor de fundo vem de cada um).
@@ -46,9 +51,9 @@ function MenuHeader({ onClose }: { onClose: () => void }) {
 }
 
 // Os botões do menu, um embaixo do outro.
-function MenuOptions({ showCheats, cheatsOn = 0, onCheats, onSwitchTeam, onLeave }: Omit<Props, "onClose">) {
+function MenuOptions({ showCheats, cheatsOn = 0, onCheats, onSwitchTeam, onLeave }: Omit<Props, "onClose" | "roster" | "self">) {
   return (
-    <nav aria-label="Opções da sala" className="flex flex-col gap-3">
+    <nav aria-label="Opções da sala" className="flex w-full shrink-0 flex-col gap-3 md:w-64">
       {showCheats && (
         <MenuButton onClick={onCheats} colors={cheatsOn > 0 ? "bg-[#4a3563] text-emerald-300" : undefined}>
           Cheats{cheatsOn > 0 ? ` (${cheatsOn})` : ""}
@@ -62,15 +67,30 @@ function MenuOptions({ showCheats, cheatsOn = 0, onCheats, onSwitchTeam, onLeave
   );
 }
 
-// Menu do jogo (Esc ou o ícone do topo), na moldura da loja. Cada botão fecha o menu e faz o que
-// diz: quem fecha e abre as outras janelas é a página.
-export function GameMenu({ onClose, ...options }: Props) {
+// Os botões e, ao lado (embaixo em tela estreita), a tabela da sala, rolando de lado se não couber.
+function MenuBody({ roster, self, options }: { roster: RosterEntry[]; self: string; options: Omit<Props, "onClose" | "roster" | "self"> }) {
   return (
-    <div data-game-menu className="fixed inset-0 z-30 flex items-center justify-center bg-cave-void/80 p-4">
-      <div className="w-full max-w-sm">
+    <div className="flex flex-col gap-4 md:flex-row md:items-start">
+      <MenuOptions {...options} />
+      {roster.length > 0 && (
+        <div className="min-w-0 flex-1 overflow-x-auto">
+          <RosterTable roster={roster} self={self} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Menu do jogo (Esc ou o ícone do topo), na moldura da loja. Cada botão fecha o menu e faz o que
+// diz: quem fecha e abre as outras janelas é a página. Ao lado dos botões, a tabela da sala; em tela
+// estreita ela vai para baixo.
+export function GameMenu({ onClose, roster = [], self = "", ...options }: Props) {
+  return (
+    <div data-game-menu className="fixed inset-0 z-30 flex items-center justify-center overflow-auto bg-cave-void/80 p-4">
+      <div className={`w-full ${roster.length > 0 ? "max-w-4xl" : "max-w-sm"}`}>
         <ShopFrame label="Menu">
           <MenuHeader onClose={onClose} />
-          <MenuOptions {...options} />
+          <MenuBody roster={roster} self={self} options={options} />
         </ShopFrame>
       </div>
     </div>
