@@ -1,5 +1,6 @@
-import { render, screen } from "@testing-library/react";
-import { BuildBar } from "@/app/components/cave/build-overlay";
+import { render, screen, within } from "@testing-library/react";
+import { BuildWheel } from "@/app/components/cave/build-wheel";
+import { STRUCTURES } from "@/app/types/structure";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { TurretReloadHint, turretReloadText } from "@/app/components/cave/turret-reload-hint";
 import { spawnPlayer } from "@/app/game/cave";
@@ -67,10 +68,11 @@ describe("torreta na tela (be39)", () => {
 
   it("@spec:AC-403 o menu de construção mostra a torreta com o ícone próprio e os dois preços", () => {
     expect(SHEETS.itens.frames.torreta).toBeDefined();
-    render(<BuildBar item="torreta" points={100} industrial={10} onPick={() => {}} />);
+    // be44: o menu de construção virou a roda (build-wheel.tsx); a torreta tem o desenho próprio e os dois preços.
+    render(<BuildWheel team="vermelho" item="muro" warehouse={{ points: 100, industrial: 10 }} onPick={() => {}} onLeave={() => {}} onDismiss={() => {}} />);
     const button = screen.getByRole("button", { name: /Torreta/ });
     expect(button.querySelector('[data-item-icon="torreta"]')).not.toBeNull();
-    expect(button).toHaveTextContent("4. Torreta (100)+ 20 industrial");
-    expect(screen.getByText("+ 20 industrial")).toHaveClass("text-red-400");
+    expect(button).toHaveTextContent(`4${STRUCTURES.torreta.name}${STRUCTURES.torreta.cost}${STRUCTURES.torreta.industrialCost}`);
+    expect(within(button).getByText(String(STRUCTURES.torreta.industrialCost))).toHaveClass("text-red-400");
   });
 });

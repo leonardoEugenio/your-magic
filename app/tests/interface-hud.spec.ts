@@ -183,7 +183,7 @@ test("@spec:AC-438 Esc fecha a loja, o inventário, o mapa, a lista de times ou 
     { open: () => page.getByTitle("Loja (B)").click(), shown: page.getByRole("dialog", { name: "Loja" }) },
     { open: () => page.keyboard.press("Tab"), shown: page.getByRole("button", { name: "Fechar o inventário" }) },
     { open: () => page.keyboard.press("m"), shown: page.getByRole("button", { name: "Fechar o mapa" }) },
-    { open: () => page.keyboard.press("c"), shown: page.locator("[data-build-bar]") },
+    { open: () => page.keyboard.press("c"), shown: page.locator("[data-build-wheel]") },
     { open: async () => (await openMenu(page)).getByRole("button", { name: "Trocar de time" }).click(), shown: teamList(page) },
   ];
   for (const { open, shown } of cases) {

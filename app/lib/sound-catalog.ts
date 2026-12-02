@@ -145,6 +145,21 @@ export const SOUND_CATALOG: Record<SoundKey, SoundSpec> = {
     pitchVariance: 0.03,
     profile: { range: 1, fullVolumeRange: 1, volume: 0.14, falloff: "linear", pan: 0 },
   },
+  // be44: roda de construção, discretos como a troca de item (≈ −31 dB), no centro (escolhidos pelo usuário).
+  "roda-fecha": {
+    files: ["espada-corta-ar-v2"],
+    rmsDb: -17.3,
+    pitch: 1,
+    pitchVariance: 0.03,
+    profile: { range: 1, fullVolumeRange: 1, volume: 0.2, falloff: "linear", pan: 0 },
+  },
+  "roda-escolhe": {
+    files: ["clique-mineradora-v1"],
+    rmsDb: -19.5,
+    pitch: 1,
+    pitchVariance: 0.03,
+    profile: { range: 1, fullVolumeRange: 1, volume: 0.27, falloff: "linear", pan: 0 },
+  },
   // be39 (provisório até sair o áudio próprio da skill gerar-audio): tiro da pistola mais agudo e curto,
   // e a recarga com o som de construção.
   "tiro-metralhadora": {

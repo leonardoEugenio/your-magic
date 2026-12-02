@@ -88,7 +88,7 @@ export default function Home() {
   // O catálogo da loja abre de qualquer lugar (botão da barra ou B), mas só compra perto dela (use-shop.ts); o modo construção vive aqui porque comprar o armazém o liga.
   const shop = useShop(view);
   const shopOpen = shop.open;
-  const building = useBuildMode(!menu.open);
+  const building = useBuildMode(!menu.open, view?.slots ?? []);
   const [cheatsOpen, setCheatsOpen] = useState(false);
   // Com a lista de times ou a loja aberta, as teclas do jogo ficam paradas.
   // Inventário (Tab): com ele aberto, as teclas do jogo também ficam paradas.
@@ -100,7 +100,7 @@ export default function Home() {
     setTeamsOpen(false);
     setCheatsOpen(false);
   }, []);
-  useGameMenuKey(menu, view === null || teamsOpen || cheatsOpen || shopOpen || inventory.open || worldMap.open || building.active, closeTeamsAndCheats);
+  useGameMenuKey(menu, view === null || teamsOpen || cheatsOpen || shopOpen || inventory.open || worldMap.open || building.active || building.wheelOpen, closeTeamsAndCheats);
   // Cada botão do menu fecha o menu e faz o que diz.
   const fromMenu = (action: () => void) => () => {
     menu.setOpen(false);
