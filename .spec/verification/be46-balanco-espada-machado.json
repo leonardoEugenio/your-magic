@@ -1,0 +1,47 @@
+{
+  "feature": "be46-balanco-espada-machado",
+  "timestamp": "2026-12-02T16:01:05.095Z",
+  "gitRev": "e7ed5b7",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 788,
+  "results": {
+    "AC-466": {
+      "status": "pass",
+      "testName": "be46 — Espada mais forte @spec:AC-466 o golpe da Espada tira 28 de vida @spec:AC-466 o golpe da Espada tira 28 de vida",
+      "method": "jest-json"
+    },
+    "AC-467": {
+      "status": "pass",
+      "testName": "be46 — Espada mais forte @spec:AC-467 o dash da Espada tira 33 de vida e a loja mostra o dano do dash @spec:AC-467 o dash da Espada tira 33 de vida e a loja mostra o dano do dash",
+      "method": "jest-json"
+    },
+    "AC-468": {
+      "status": "pass",
+      "testName": "be46 — Machado mais forte e giro que pega @spec:AC-468 o golpe do Machado tira 28 de vida @spec:AC-468 o golpe do Machado tira 28 de vida",
+      "method": "jest-json"
+    },
+    "AC-469": {
+      "status": "pass",
+      "testName": "be46 — Machado mais forte e giro que pega @spec:AC-469 o giro dura 3 s e tira 15 a cada 100 ms @spec:AC-469 o giro dura 3 s e tira 15 a cada 100 ms",
+      "method": "jest-json"
+    },
+    "AC-470": {
+      "status": "pass",
+      "testName": "be46 — Machado mais forte e giro que pega @spec:AC-470 o giro acerta até 2 blocos, inclusive colado no boneco @spec:AC-470 o giro acerta até 2 blocos, inclusive colado no boneco",
+      "method": "jest-json"
+    },
+    "AC-471": {
+      "status": "pass",
+      "testName": "be46 — Machado mais forte e giro que pega @spec:AC-471 girando, o boneco anda 1,5 vez mais rápido @spec:AC-471 girando, o boneco anda 1,5 vez mais rápido",
+      "method": "jest-json"
+    },
+    "AC-472": {
+      "status": "pass",
+      "testName": "be46 — animação do giro do machado @spec:AC-472 o rastro tem raio de 2 blocos, mostra a área atingida e gira mais rápido @spec:AC-472 o rastro tem raio de 2 blocos, mostra a área atingida e gira mais rápido",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
