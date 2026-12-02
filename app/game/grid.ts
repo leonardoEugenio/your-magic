@@ -13,6 +13,13 @@ export function cellAt(map: CaveMap, x: number, y: number): CellChar | undefined
   return map.cells[y * map.width + x];
 }
 
+// Troca uma célula do mapa durante a partida e marca que o mapa mudou (a visão guardada é refeita).
+export function setCell(map: CaveMap, index: number, char: CellChar): void {
+  if (map.cells[index] === char) return;
+  map.cells[index] = char;
+  map.version = (map.version ?? 0) + 1;
+}
+
 export function stepFrom(position: Position, direction: Direction, distance = 1): Position {
   return { x: position.x + STEP[direction].x * distance, y: position.y + STEP[direction].y * distance };
 }

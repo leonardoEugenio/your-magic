@@ -56,7 +56,10 @@ export const SLOT_COUNT = 9;
 export type CaveMap = {
   width: number;
   height: number;
+  // Mude uma célula da partida com setCell (grid.ts): ela sobe `version`, e a visão guardada de cada jogador sabe que o mapa mudou.
   cells: CellChar[];
+  // Quantas vezes uma célula mudou na partida (ausente = nenhuma).
+  version?: number;
   flags: Record<Team, Position>;
   // Canto de cima e da esquerda da mineradora de 2 × 2 (be19); ausente = sem mineradora.
   miner?: Position;

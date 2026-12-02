@@ -1,7 +1,7 @@
 import { areaCells } from "@/app/game/area";
 import { canBreakWith } from "@/app/game/blocks";
 import { addExplosion } from "@/app/game/charge";
-import { cellAt } from "@/app/game/grid";
+import { cellAt, setCell } from "@/app/game/grid";
 import { damagePlayer } from "@/app/game/health";
 import type { Cave, Position } from "@/app/types/cave";
 
@@ -17,7 +17,7 @@ const MINE_DAMAGE = 100;
 export function explodeMine(cave: Cave, position: Position, now?: number): void {
   for (const { x, y } of areaCells(position, MINE_RADIUS, "quadrado", "right")) {
     if (!canBreakWith(cellAt(cave.map, x, y), {})) continue;
-    cave.map.cells[y * cave.map.width + x] = ".";
+    setCell(cave.map, y * cave.map.width + x, ".");
     cave.wallDamage.delete(y * cave.map.width + x);
   }
   addExplosion(cave, position, MINE_RADIUS, now);

@@ -104,7 +104,7 @@ function armorSprite(player: CavePlayer): Pick<SpriteState, "armor" | "maxHealth
 }
 
 // Visão do mapa guardada por jogador: vale até ele mudar de célula ou o mapa mudar (AC-228, AC-230).
-type SightMemory = { x: number; y: number; cells: CellChar[]; blockers: string; sightRows: string[] };
+type SightMemory = { x: number; y: number; mapVersion: number; blockers: string; sightRows: string[] };
 const sightMemories = new WeakMap<Cave, Map<string, SightMemory>>();
 
 function sightRowsOf(cave: Cave, playerId: string, position: Position): string[] {
@@ -115,18 +115,16 @@ function sightRowsOf(cave: Cave, playerId: string, position: Position): string[]
   }
   // Quem saiu da caverna não precisa mais da visão guardada.
   for (const id of memories.keys()) if (!cave.players.has(id)) memories.delete(id);
-  const { cells } = cave.map;
   const memory = memories.get(playerId);
   const blockers = sightBlockers(cave);
+  const mapVersion = cave.map.version ?? 0;
   const sameCell = memory !== undefined && memory.x === position.x && memory.y === position.y && memory.blockers === blockers;
-  if (sameCell && memory.cells.length === cells.length && memory.cells.every((cell, i) => cell === cells[i])) {
-    return memory.sightRows;
-  }
+  if (sameCell && memory.mapVersion === mapVersion) return memory.sightRows;
   // A mina vai para o jogador como bloco escuro (AC-224).
   const sightRows = visibleMapRows(cave, position).map((row) =>
     [...row].map((char) => (char === HIDDEN ? char : viewChar(char as CellChar))).join(""),
   );
-  memories.set(playerId, { x: position.x, y: position.y, cells: [...cells], blockers, sightRows });
+  memories.set(playerId, { x: position.x, y: position.y, mapVersion, blockers, sightRows });
   return sightRows;
 }
 

@@ -10,6 +10,7 @@ import { alignToTower } from "@/app/game/tower";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
 import { meleeTarget } from "@/app/game/melee-target";
 import { blocksBody, structureAt } from "@/app/game/structures";
+import { setCell } from "@/app/game/grid";
 
 // Casa inicial (fase B): um cômodo de HOUSE_SIZE × HOUSE_SIZE com a bandeira
 // no meio, paredes na borda, porta virada para o meio do mapa e uma escada
@@ -27,7 +28,7 @@ export const houseAt = (cave: Cave, x: number, y: number) => cave.houses.find((h
 
 function place(cave: Cave, team: Team, at: Position, type: StructureType, indestructible = false) {
   const index = at.y * cave.map.width + at.x;
-  cave.map.cells[index] = ".";
+  setCell(cave.map, index, ".");
   cave.structures.set(index, { type, team, health: STRUCTURES[type].health, ownerId: "", ...(indestructible && { indestructible }) });
 }
 
@@ -99,8 +100,8 @@ function clearYard(cave: Cave, house: House) {
       if (x <= 0 || y <= 0 || x >= width - 1 || y >= height - 1) continue;
       const index = y * width + x;
       const inside = x >= x0 && x <= x1 && y >= y0 && y <= y1;
-      if (inside && (cave.map.cells[index] === "#" || cave.map.cells[index] === "i")) cave.map.cells[index] = ".";
-      if (!inside && cave.map.cells[index] === ".") cave.map.cells[index] = "#";
+      if (inside && (cave.map.cells[index] === "#" || cave.map.cells[index] === "i")) setCell(cave.map, index, ".");
+      if (!inside && cave.map.cells[index] === ".") setCell(cave.map, index, "#");
     }
   }
 }

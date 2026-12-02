@@ -2,7 +2,7 @@ import { cheatOn } from "@/app/game/cheats";
 import { emitSound } from "@/app/game/sound";
 import { gainMatter } from "@/app/game/forge";
 import { explodeMine } from "@/app/game/landmine";
-import { STEP, cellAt } from "@/app/game/grid";
+import { STEP, cellAt, setCell } from "@/app/game/grid";
 import { canBreakWith, isBreakable, wallHealthAt } from "@/app/game/blocks";
 import { hitStructure, structureAt } from "@/app/game/structures";
 import type { Cave, CavePlayer, Direction, Position } from "@/app/types/cave";
@@ -109,7 +109,7 @@ export function damageWalls(
     }
     const cell = cave.map.cells[index];
     cave.wallDamage.delete(index);
-    cave.map.cells[index] = ".";
+    setCell(cave.map, index, ".");
     broken += 1;
     firstBroken ??= { x: index % cave.map.width, y: Math.floor(index / cave.map.width) };
     if (cell === "m") {
