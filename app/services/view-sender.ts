@@ -1,5 +1,6 @@
 import { WebSocket } from "ws";
-import { omitUnchangedSight, type ServerMessage } from "@/app/lib/room-messages";
+import type { ServerMessage } from "@/app/lib/room-messages";
+import { encodeView, newDeltaMemory, type DeltaMemory } from "@/app/lib/view-delta";
 import type { CaveSession } from "@/app/services/cave-session";
 
 // Menor intervalo entre duas rodadas de views (só rede, não mexe nas regras):
@@ -13,13 +14,10 @@ export function send(socket: WebSocket, message: ServerMessage) {
 }
 
 // Envia a cada jogador da caverna a própria visão, já recortada pelo servidor,
-// e depois os avisos e os sons. A visão do mapa (`sightRows`) só vai quando
-// muda (be20), e uma view igual à última enviada não é mandada de novo.
+// e depois os avisos e os sons. Cada tela vai só com o que mudou desde a última
+// enviada a ele (view-delta.ts); uma tela igual à anterior não é mandada de novo.
 export function createViewSender(sockets: Map<string, WebSocket>, cave: CaveSession) {
-  const lastSight = new Map<string, string[]>();
-  // Versão da memória do time já enviada a cada jogador: igual, as linhas não vão de novo.
-  const lastTeam = new Map<string, number>();
-  const lastText = new Map<string, string>();
+  const sent = new Map<string, DeltaMemory>();
   let lastRoundAt = -Infinity;
   let timer: ReturnType<typeof setTimeout> | null = null;
 
@@ -31,14 +29,10 @@ export function createViewSender(sockets: Map<string, WebSocket>, cave: CaveSess
       const socket = sockets.get(id);
       const view = cave.viewFor(id);
       if (!socket || !view) continue;
-      const sameTeam = view.teamVersion !== undefined && lastTeam.get(id) === view.teamVersion;
-      const sent = { ...omitUnchangedSight(view, lastSight.get(id)), ...(sameTeam && { teamRows: undefined }) };
-      const text = JSON.stringify({ type: "view", view: sent } satisfies ServerMessage);
-      if (view.sightRows) lastSight.set(id, view.sightRows);
-      if (view.teamVersion !== undefined) lastTeam.set(id, view.teamVersion);
-      if (text === lastText.get(id)) continue;
-      lastText.set(id, text);
-      if (socket.readyState === WebSocket.OPEN) socket.send(text);
+      let memory = sent.get(id);
+      if (!memory) sent.set(id, (memory = newDeltaMemory()));
+      const text = encodeView(view, memory);
+      if (text !== null && socket.readyState === WebSocket.OPEN) socket.send(text);
     }
     flushNotices();
     flushSounds();
@@ -77,9 +71,7 @@ export function createViewSender(sockets: Map<string, WebSocket>, cave: CaveSess
     },
     sounds: flushSounds,
     forget(id: string) {
-      lastSight.delete(id);
-      lastTeam.delete(id);
-      lastText.delete(id);
+      sent.delete(id);
     },
     dispose() {
       if (timer) clearTimeout(timer);

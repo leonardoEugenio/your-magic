@@ -11,6 +11,7 @@ import type { BuildResult } from "@/app/game/structures";
 import type { SlotStatus } from "@/app/types/weapon";
 import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "@/app/lib/weapon-schema";
 import { TEAMS, type RoomError } from "@/app/types/room";
+import type { SentView } from "@/app/lib/view-delta";
 import { CAPTURE_GOALS, CODE_LENGTH, PASSWORD_MAX, ROOM_NAME_MAX, type LobbyError, type LobbyView, type RoomSummary } from "@/app/game/lobby";
 
 const itemRefSchema = z.object({ area: z.enum(ITEM_AREAS), index: z.number().int().min(0).max(BACKPACK_SIZE - 1) });
@@ -168,7 +169,8 @@ export type ServerMessage =
   | { type: "lobby"; lobby: LobbyView }
   // Saiu da sala (pediu, ou a conexão da sala acabou): volta para a tela inicial.
   | { type: "left" }
-  | { type: "view"; view: PlayerView }
+  // A tela em pedaços (só o que mudou): o navegador a remonta com decodeView (view-delta.ts).
+  | { type: "view"; view: SentView }
   | { type: "pong"; t: number }
   // Aviso da mineradora e da bateria (o texto e o som ficam na tela).
   | { type: "notice"; code: NoticeCode }

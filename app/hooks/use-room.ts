@@ -9,7 +9,8 @@ import { createSelfMotion, predictStep, reconcile, speedOf, viewSolid, type Self
 import { useNotice } from "@/app/hooks/use-notice";
 import { connectSocket, socketUrl } from "@/app/lib/reconnecting-socket";
 import { angleDifference, createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
-import { withLastSight, type ClientMessage, type ServerMessage } from "@/app/lib/room-messages";
+import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
+import { decodeView } from "@/app/lib/view-delta";
 import type { PlayerView } from "@/app/types/cave";
 import type { ShopItemId } from "@/app/types/shop";
 import type { SlotView } from "@/app/types/weapon";
@@ -77,13 +78,13 @@ export function useRoom() {
       }
       if (message.type === "view") {
         if (!viewRef.current) preloadSounds(); // primeira view: baixa os sons antes do primeiro toque
-        viewRef.current = withLastSight(message.view, viewRef.current?.sightRows, viewRef.current?.teamRows);
+        viewRef.current = decodeView(message.view, viewRef.current);
         reconcile(selfMotion, viewRef.current, performance.now());
         setView(viewRef.current);
         // Antes de mirar ou andar, a mira (e o rosto) é a que o servidor conhece:
         // nasce olhando para o lado do time, como antes (be15). Depois, só a
         // daqui vale — uma view atrasada não pode desfazer a mira recém-virada.
-        const serverLook = message.view.self.lookAngle;
+        const serverLook = viewRef.current.self.lookAngle;
         if (!aimDecided.current && serverLook !== undefined) {
           aimAngleRef.current = serverLook;
           setAimAngle(serverLook);
