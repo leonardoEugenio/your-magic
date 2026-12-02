@@ -88,6 +88,7 @@ function spriteOf(player: CavePlayer): SpriteState {
     hitAngle: player.hitAngle,
     dead: player.dead !== undefined,
     ...(player.spinning && { spinning: true }),
+    ...(player.dummy && { dummy: true }),
     ...(player.drawingSince !== undefined && { drawing: true }),
     ...(player.carrying && { carryingFlag: player.carrying }),
     ...(player.heals && { heals: player.heals }),
@@ -302,7 +303,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     lit: litInView,
     roster: rosterView(cave),
     ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),
-    allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),
+    allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead && !other.dummy).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),
     // Memória do time (o "ver tudo" não conta como explorado).
     ...(!reveal && teamMemoryView(cave, me.team, playerId, sightRows)),
     ...flagView(cave, now, (x, y) => reveal || (sightRows[y]?.[x] ?? HIDDEN) !== HIDDEN, me.exact),

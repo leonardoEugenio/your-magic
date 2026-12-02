@@ -47,6 +47,8 @@ export function caveWithoutHouses(map: CaveMap): Cave {
   map.cells.splice(0, cells.length, ...cells);
   cave.structures.clear();
   cave.houses = [];
+  // be47: sem casas, sem os espantalhos de teste que ficam ao lado delas.
+  cave.players.clear();
   return cave;
 }
 

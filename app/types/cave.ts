@@ -119,6 +119,8 @@ export type CavePlayer = {
   aiming?: boolean;
   // Morreu e espera para renascer: fica parado onde caiu (a tela mostra uma lápide).
   dead?: Death;
+  // be47: espantalho de teste (app/game/dummy.ts): não anda e volta sozinho para `home`.
+  dummy?: { home: Position };
   points: number;
   // Saldo de material industrial (be19): fica ao morrer e ao trocar de time.
   industrial: number;
@@ -351,6 +353,8 @@ export type SpriteState = {
   dead?: boolean;
   // Girando com o machado: a tela faz o boneco rodopiar.
   spinning?: boolean;
+  // be47: espantalho de teste (a tela desenha o espantalho, o dano em cima e pisca vermelho morto).
+  dummy?: boolean;
   // Puxando a corda do arco: a tela mostra o arco envergando.
   drawing?: boolean;
   // Carregando a bandeira deste time: a tela desenha a bandeira na mão.

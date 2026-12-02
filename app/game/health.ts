@@ -4,6 +4,7 @@ import { findSpawn } from "@/app/game/spawn";
 import { type Cave, type CavePlayer, type DeathCause, type DeathView, type Position } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
 import { countDeath } from "@/app/game/roster";
+import { DUMMY_REVIVE_MS } from "@/app/game/dummy";
 
 // Tempo na lápide antes de poder renascer.
 export const RESPAWN_MS = 20_000;
@@ -50,7 +51,9 @@ export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, targe
   target.health = Number(Math.max(0, target.health - amount).toFixed(6));
   if (target.health > 0) return "hurt";
 
-  target.dead = { cause, killer: attacker?.username, until: Date.now() + RESPAWN_MS };
+  // be47: o espantalho volta sozinho em DUMMY_REVIVE_MS e não conta no placar.
+  target.dead = { cause, killer: attacker?.username, until: Date.now() + (target.dummy ? DUMMY_REVIVE_MS : RESPAWN_MS) };
+  if (target.dummy) return "died";
   countDeath(target, attacker);
   // Cheat de teste: renasce na hora, sem esperar a lápide.
   if (cheatOn(target, "autoRespawn")) respawnPlayer(cave, target, Infinity);

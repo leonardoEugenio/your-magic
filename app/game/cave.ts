@@ -25,6 +25,7 @@ import { plant } from "@/app/game/charge";
 import { drinkPotion } from "@/app/game/potion";
 import { fire } from "@/app/game/projectile";
 import { findSpawn } from "@/app/game/spawn";
+import { dummiesFor, pinDummy } from "@/app/game/dummy";
 import { isRanged, isReady, type WeaponSlot } from "@/app/types/weapon";
 import { emitSound } from "@/app/game/sound";
 import type { Team } from "@/app/types/room";
@@ -40,6 +41,8 @@ export type AttackResult = "healing" | "health-full" | "broke" | "cracked" | "sw
 export function createCave(map: CaveMap, capturesToWin = 1): Cave {
   const cave: Cave = { map, flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, score: { vermelho: 0, azul: 0 }, capturesToWin, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), warehouses: noWarehouses(), groundItems: [], houses: [], notices: [] };
   buildHouses(cave);
+  // be47: um espantalho de teste ao lado de cada casa.
+  for (const { id, username, team, home } of dummiesFor(cave)) pinDummy(spawnPlayer(cave, id, username, team), home);
   // A mineradora nasce desligada: só produz com a bateria encaixada.
   if (map.miner) cave.miner = { position: { ...map.miner }, battery: null, stored: 0, nextAt: 0, lastTick: 0, inside: new Map() };
   return cave;

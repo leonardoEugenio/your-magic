@@ -33,6 +33,8 @@ export function canStepTo(cave: Cave, from: Position, step: Position, throughPla
 // bandeira ou jogador (menos com `throughPlayers`, o dash). Termina no centro da célula (movimento livre).
 // Devolve quantas células andou.
 export function slide(cave: Cave, player: CavePlayer, step: Position, cells: number, throughPlayers = false): number {
+  // be47: o espantalho de teste fica preso no chão (dash e explosão não o empurram).
+  if (player.dummy) return 0;
   let moved = 0;
   while (moved < cells && canStepTo(cave, player.position, step, throughPlayers)) {
     player.position = { x: player.position.x + step.x, y: player.position.y + step.y };

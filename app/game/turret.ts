@@ -49,7 +49,8 @@ export function chooseTarget(cave: Cave, center: Position, team: Team, stats: Tu
   let target: CavePlayer | undefined;
   let nearest = Infinity;
   for (const player of cave.players.values()) {
-    if (player.dead || player.team === team || player.floor !== 0) continue;
+    // be47: o espantalho de teste não é alvo (não gasta a munição da torreta).
+    if (player.dead || player.dummy || player.team === team || player.floor !== 0) continue;
     const distance = Math.hypot(player.exact.x - center.x, player.exact.y - center.y);
     if (distance > stats.range || distance >= nearest) continue;
     if (!hasLineOfSight(cave, center, player.position)) continue;

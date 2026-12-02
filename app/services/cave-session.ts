@@ -33,6 +33,7 @@ import { drainSounds, soundsHeardBy } from "@/app/game/sound";
 import type { HeardSound, SoundEvent } from "@/app/types/sound";
 import type { Team } from "@/app/types/room";
 import { reportPing } from "@/app/game/roster";
+import { realPlayers, stepDummies } from "@/app/game/dummy";
 
 export type CaveSessionOptions = {
   // Semente do mapa. Sem ela, usa MAP_SEED (ambiente) ou uma semente aleatória.
@@ -143,7 +144,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     leave(playerId) {
       if (!cave.players.has(playerId)) return;
       removePlayer(cave, playerId);
-      if (cave.players.size === 0) {
+      // be47: os espantalhos não seguram a partida: sem jogador de verdade, ela recomeça.
+      if (realPlayers(cave).length === 0) {
         cave = createCave(newMap(), options.capturesToWin);
         round += 1;
       }
@@ -219,7 +221,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       const turrets = stepTurrets(cave, now());
       const grounded = stepGroundItems(cave, now());
       const healed = stepPotions(cave, now());
-      return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined || turrets || grounded || healed;
+      const revived = stepDummies(cave, now());
+      return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined || turrets || grounded || healed || revived;
     },
 
     // Devolve true se a seleção mudou.
@@ -349,7 +352,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     },
 
     playerIds() {
-      return [...cave.players.keys()];
+      return realPlayers(cave).map((player) => player.id);
     },
   };
 }

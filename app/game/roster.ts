@@ -1,3 +1,4 @@
+import { realPlayers } from "@/app/game/dummy";
 import type { Cave, CavePlayer, RosterEntry } from "@/app/types/cave";
 
 // be44: placar de jogadores da sala (tabela ao lado do menu do Esc). O servidor conta abates,
@@ -25,7 +26,7 @@ const TEAM_ORDER = { vermelho: 0, azul: 1 } as const;
 
 // Todos os jogadores da sala: o vermelho primeiro; no time, mais capturas e depois mais abates em cima.
 export function rosterView(cave: Cave): RosterEntry[] {
-  return [...cave.players.values()]
+  return realPlayers(cave)
     .map((player) => ({
       username: player.username,
       team: player.team,

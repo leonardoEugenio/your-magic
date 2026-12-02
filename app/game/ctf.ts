@@ -1,3 +1,4 @@
+import { realPlayers } from "@/app/game/dummy";
 import { isOpenGround } from "@/app/game/blocks";
 import { inRoom } from "@/app/game/house-area";
 import { terrainAt } from "@/app/game/structures";
@@ -141,7 +142,7 @@ export function flagView(cave: Cave, now: number, seen: (x: number, y: number) =
     winner: end.team,
     scorer: end.scorer,
     at: end.position,
-    players: [...cave.players.values()].map(({ username, team }) => ({ username, team })),
+    players: realPlayers(cave).map(({ username, team }) => ({ username, team })),
     restartMs: Math.max(0, end.at + MATCH_RESTART_MS - now),
   };
   const score = { ...cave.score, target: cave.capturesToWin };
