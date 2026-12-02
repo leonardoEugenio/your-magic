@@ -23,7 +23,7 @@ const BOXES: Record<Side, { x: number; y: number; w: number; h: number }> = {
 };
 const LABEL = { x: 54, y: 43, w: 68, h: 10 };
 
-// Um pixel da arte vale 2 px de tela (3 px em tela grande).
+// Um pixel da arte vale 2 px de tela (1 px em tela estreita, para não cobrir as pílulas do topo).
 const px = (n: number) => `calc(var(--px) * ${n})`;
 const area = ({ x, y, w, h }: { x: number; y: number; w: number; h: number }): CSSProperties => ({ left: px(x), top: px(y), width: px(w), height: px(h) });
 
@@ -35,7 +35,7 @@ export function ScoreBoard({ view }: { view: PlayerView }) {
     <div
       role="status"
       aria-label={`Placar: Vermelho ${score.vermelho}, Azul ${score.azul}, vence com ${score.target}`}
-      className="relative shrink-0 [--px:2px] 2xl:[--px:3px]"
+      className="relative shrink-0 [--px:1px] md:[--px:2px]"
       style={{ width: px(ART.w), height: px(ART.h) }}
     >
       <ItemIcon sheet={SHEETS.hudPlacar} frame="placa" className="absolute inset-0 h-full w-full" />

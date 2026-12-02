@@ -15,7 +15,9 @@ async function enterCave(browser: Browser): Promise<Page> {
   pages.push(page);
   await page.goto("/");
   await page.getByLabel("Seu nome").fill(`mago_${Math.random().toString(36).slice(2, 8)}`);
-  await page.getByRole("button", { name: "Entrar no Vermelho" }).click();
+  // Tela inicial da be42: cria a própria sala (o anfitrião fica no Vermelho) e começa a partida.
+  await page.getByRole("button", { name: "Criar", exact: true }).click();
+  await page.getByRole("button", { name: "Começar partida" }).click();
   await expect(page.getByRole("grid", { name: "Caverna" })).toBeVisible();
   return page;
 }

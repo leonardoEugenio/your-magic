@@ -5,7 +5,7 @@ import { useGameMenu, useGameMenuKey } from "@/app/hooks/use-game-menu";
 import { SHEETS } from "@/app/lib/sprites";
 import type { PlayerView } from "@/app/types/cave";
 
-const view = { points: 12, industrial: 3, arrowAngle: 45, cheats: [] } as unknown as PlayerView;
+const view = { points: 12, industrial: 3, arrowAngle: 45, cheats: [], score: { vermelho: 1, azul: 0, target: 3 } } as unknown as PlayerView;
 
 const pressEscape = () => act(() => void fireEvent.keyDown(window, { key: "Escape" }));
 
@@ -23,22 +23,32 @@ function renderMenu(overrides: Partial<Parameters<typeof GameMenu>[0]> = {}) {
 }
 
 describe("be44 — topo e menu do jogo", () => {
-  it("@spec:AC-435 o topo tem o desempenho à esquerda, os recursos com a seta no meio e o botão de menu com ícone à direita", () => {
+  it("@spec:AC-435 o topo em pixel art: barra de pedra, FPS/ping na pílula de pedra, recursos na dourada, o placar no meio e o botão dourado do menu", () => {
     render(<CaveHud view={view} />);
     const top = screen.getByRole("banner");
-    const [left, middle, right] = Array.from(top.children);
+    const frames = (root: Element) => Array.from(root.querySelectorAll("[data-item-icon]")).map((el) => el.getAttribute("data-item-icon"));
 
-    expect(left).toHaveAttribute("data-perf-stats");
-    expect(left).toHaveTextContent(/FPS/);
-    expect(left).toHaveTextContent(/Ping/);
+    // A barra de pedra com friso dourado e os losangos.
+    expect(frames(top)).toEqual(expect.arrayContaining(["trilho", "losango"]));
 
-    expect(within(middle as HTMLElement).getByLabelText("Materiais: 12")).toBeInTheDocument();
-    expect(within(middle as HTMLElement).getByLabelText("Material industrial: 3")).toBeInTheDocument();
-    expect(within(middle as HTMLElement).getByRole("img", { name: "Seta para a bandeira inimiga" })).toHaveAttribute("data-angle", "45");
+    const perf = top.querySelector("[data-perf-stats]")!;
+    expect(perf).toHaveTextContent(/FPS/);
+    expect(perf).toHaveTextContent(/Ping/);
+    expect(frames(perf.closest("div:not([data-perf-stats])")!)).toEqual(expect.arrayContaining(["pilula-esq", "pilula-meio", "pilula-dir"]));
 
-    const menuButton = screen.getByRole("button", { name: "Menu" });
-    expect(right).toBe(menuButton);
+    const resources = top.querySelector<HTMLElement>('[data-hud="own-resources"]')!;
+    expect(frames(resources)).toEqual(expect.arrayContaining(["pilula-ouro-esq", "pilula-ouro-meio", "pilula-ouro-dir"]));
+    expect(within(resources).getByLabelText("Materiais: 12")).toBeInTheDocument();
+    expect(within(resources).getByLabelText("Material industrial: 3")).toBeInTheDocument();
+    expect(within(resources).getByRole("img", { name: "Seta para a bandeira inimiga" })).toHaveAttribute("data-angle", "45");
+
+    // O placar mora no meio do topo.
+    expect(within(top).getByRole("status", { name: /Placar/ })).toBeInTheDocument();
+
+    const menuButton = within(top).getByRole("button", { name: "Menu" });
+    expect(top.lastElementChild).toBe(menuButton);
     expect(menuButton).toHaveAttribute("aria-expanded", "false");
+    expect(frames(menuButton)).toEqual(["botao", "menu"]);
     const icon = menuButton.querySelector<HTMLElement>('[data-item-icon="menu"]')!;
     expect(icon.style.backgroundImage.replaceAll('"', "")).toBe(`url(${SHEETS.hudTopo.url})`);
 
