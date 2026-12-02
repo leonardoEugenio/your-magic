@@ -11,9 +11,9 @@ const cells = (n: number) => `calc(var(--cell) * ${n})`;
 const LIFT = 0.6;
 
 export type BalloonSize = "normal" | "small";
-const SIZES: Record<BalloonSize, { px: number; text: string }> = {
-  normal: { px: 3, text: "text-lg sm:text-xl" },
-  small: { px: 2, text: "text-sm sm:text-base" },
+const SIZES: Record<BalloonSize, { px: number; text: string; detail: string }> = {
+  normal: { px: 3, text: "text-lg sm:text-xl", detail: "text-xs sm:text-sm" },
+  small: { px: 2, text: "text-sm sm:text-base", detail: "text-[10px] sm:text-xs" },
 };
 
 // Contorno grosso na cor do tipo seguindo o desenho (balão e rabo) e o brilho em volta.
@@ -48,9 +48,10 @@ function ParchmentBack({ px }: { px: number }) {
   );
 }
 
-// O pergaminho com o texto (cada "\n" é uma linha, centrada) e a tecla dourada.
-function Parchment({ text, size }: { text: string; size: BalloonSize }) {
-  const { px, text: textSize } = SIZES[size];
+// O pergaminho com o texto (cada "\n" é uma linha, centrada) e a tecla dourada. `detail` (be51): linhas de
+// explicação embaixo, em letra menor.
+function Parchment({ text, detail, size }: { text: string; detail?: string; size: BalloonSize }) {
+  const { px, text: textSize, detail: detailSize } = SIZES[size];
   return (
     <div className="relative flex items-center justify-center" style={{ minHeight: ART_H * px, padding: `${4 * px}px ${7 * px}px` }}>
       <ParchmentBack px={px} />
@@ -58,6 +59,11 @@ function Parchment({ text, size }: { text: string; size: BalloonSize }) {
         {text.split("\n").map((line) => (
           <span key={line} data-line>
             <KeyedText text={line} />
+          </span>
+        ))}
+        {detail?.split("\n").map((line) => (
+          <span key={line} data-line data-detail className={`font-bold ${detailSize}`}>
+            {line}
           </span>
         ))}
       </span>
@@ -73,16 +79,18 @@ type Props = {
   // Célula do mapa do alvo: o rabo aponta para ela, com o balão logo acima. Sem ela, o balão fica no lugar.
   at?: Position;
   size?: BalloonSize;
+  // be51: explicação embaixo do convite, em letra menor.
+  detail?: string;
 };
 
-export function HelpBalloon({ text, tone, hud, at, size = "normal" }: Props) {
+export function HelpBalloon({ text, detail, tone, hud, at, size = "normal" }: Props) {
   const { px } = SIZES[size];
   const anchor: CSSProperties | undefined = at && { position: "absolute", left: cells(at.x + 0.5), top: cells(at.y - LIFT), zIndex: 5 };
   return (
     <div role="status" data-hud={hud} data-tone={tone} data-size={size} data-at={at ? `${at.x},${at.y}` : undefined} className="pointer-events-none" style={anchor}>
       <div className={at ? "absolute bottom-0 left-0 w-max -translate-x-1/2" : "inline-block"}>
         <div className="help-pop flex flex-col items-center" style={outline(tone, px)}>
-          <Parchment text={text} size={size} />
+          <Parchment text={text} detail={detail} size={size} />
           <ItemIcon sheet={SHEETS.hudBalao} frame="balao-rabo" className="shrink-0" style={{ width: 10 * px, height: 7 * px, marginTop: -px }} />
         </div>
       </div>

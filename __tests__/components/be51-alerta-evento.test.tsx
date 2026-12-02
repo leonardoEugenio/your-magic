@@ -50,12 +50,14 @@ describe("be51 — tela do evento da mineradora", () => {
     jest.useRealTimers();
   });
 
-  it("@spec:AC-503 o balão do F diz quanto tempo ficar e o que se ganha", () => {
+  it("@spec:AC-503 o balão do F diz quanto tempo ficar e o que se ganha, em letra menor", () => {
     render(<HelpHints view={view({ batteryDock: { x: 60, y: 5 } })} />);
-    const lines = Array.from(screen.getByRole("status").querySelectorAll("span, p, div"))
-      .filter((el) => el.children.length === 0 && el.textContent)
-      .map((el) => el.textContent);
-    expect(screen.getByRole("status").textContent).toBe("F: ligar a mineradoraPermaneça na área por 30 segundos e receba:100 Matéria industrial200 de matéria");
-    expect(lines).toEqual(expect.arrayContaining(["Permaneça na área por 30 segundos e receba:", "100 Matéria industrial", "200 de matéria"]));
+    const balloon = screen.getByRole("status");
+    expect(balloon.textContent).toBe("F: ligar a mineradoraPermaneça na área por 30 segundos e receba:100 Matéria industrial200 de matéria");
+    const detail = Array.from(balloon.querySelectorAll("[data-detail]"));
+    expect(detail.map((line) => line.textContent)).toEqual(["Permaneça na área por 30 segundos e receba:", "100 Matéria industrial", "200 de matéria"]);
+    // A explicação usa letra menor que o convite (text-lg no balão normal).
+    expect(detail.every((line) => line.className.includes("text-xs"))).toBe(true);
+    expect(balloon.querySelector("[data-line]:not([data-detail])")?.textContent).toBe("F: ligar a mineradora");
   });
 });

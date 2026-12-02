@@ -89,7 +89,7 @@ Como jogador, quero avisos simples sobre o evento, para que eu entenda o que faz
 
 - **Dado** um jogador com bateria perto do encaixe da mineradora desligada
 - **Quando** a tela mostra o balão do F
-- **Então** abaixo de "F: ligar a mineradora" vêm as linhas "Permaneça na área por 30 segundos e receba:", "100 Matéria industrial" e "200 de matéria" (os números vêm das regras do evento)
+- **Então** abaixo de "F: ligar a mineradora" vêm, em letra menor, as linhas "Permaneça na área por 30 segundos e receba:", "100 Matéria industrial" e "200 de matéria" (os números vêm das regras do evento)
 
 ## Fora de escopo
 

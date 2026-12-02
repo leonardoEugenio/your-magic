@@ -9,7 +9,7 @@
 
 ## T-198 — Tela: círculo azul, alerta com contador e textos dos avisos [concluida]
 - Refs: US-165, AC-496, AC-501, AC-502, AC-503
-- Arquivos: app/components/cave/help-hints.tsx, __tests__/components/be44-balao-ajuda.test.tsx, app/lib/miner-scene.ts, app/components/cave/miner-grace-alert.tsx, app/components/cave/game-alert.tsx, app/page.tsx, __tests__/components/be51-alerta-evento.test.tsx
+- Arquivos: app/components/cave/help-hints.tsx, app/components/cave/help-balloon.tsx, __tests__/components/be44-balao-ajuda.test.tsx, app/lib/miner-scene.ts, app/components/cave/miner-grace-alert.tsx, app/components/cave/game-alert.tsx, app/page.tsx, __tests__/components/be51-alerta-evento.test.tsx
 - Notas: o círculo é desenhado no PixiJS (azul brilhando, pisca durante os 3 s). O alerta do contador usa a moldura dos avisos do jogo (tom de alarme).
 
 ## T-199 — Pixel art da área de extração (círculo do evento) [concluida]
