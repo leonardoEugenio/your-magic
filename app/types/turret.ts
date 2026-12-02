@@ -55,4 +55,5 @@ export type VisibleTurret = { angle: number; ammo?: number };
 
 // O convite de recarga da tela (tecla F): quantas balas entram agora (o que cabe e o que o armazém tem)
 // e quanta munição média o armazém guarda; sem nenhuma, F não recarrega (`affordable` falso).
-export type TurretReloadView = { amount: number; stock: number; affordable: boolean };
+// `at`: célula do mapa da torreta (be44: o balão de ajuda fica em cima dela).
+export type TurretReloadView = { amount: number; stock: number; affordable: boolean; at: { x: number; y: number } };

@@ -1,5 +1,6 @@
 "use client";
 
+import { HighlightBox, KeyedText } from "@/app/components/cave/highlight";
 import type { CSSProperties } from "react";
 import sheet from "@/public/sprites/hud/status.json";
 import { WaitBorder } from "@/app/components/cave/wait-border";
@@ -142,12 +143,10 @@ export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait, r
       {/* Avisos da arma em cima das barras. Ficam fora do fluxo (be26): aparecer
           ou sumir não muda a altura do rodapé, então a caverna não encolhe. */}
       {hasAmmo && ammo === 0 && (
-        <p
-          role="alert"
-          className="pointer-events-none inset-x-0 mb-1 text-center text-sm font-semibold text-red-400 [text-shadow:1px_1px_0_#000]"
-          style={{ position: "absolute", bottom: "100%" }}
-        >
-          {reserve?.amount === 0 ? "Sem munição: compre na loja da casa (F) ou pegue no armazém" : "Sem munição: aperte R"}
+        <p role="alert" className="pointer-events-none inset-x-0 mb-2 flex justify-center text-center" style={{ position: "absolute", bottom: "100%" }}>
+          <HighlightBox tone="danger">
+            <KeyedText text={reserve?.amount === 0 ? "Sem munição: compre na loja da casa (F) ou pegue no armazém" : "Sem munição: aperte R"} />
+          </HighlightBox>
         </p>
       )}
       <div className="flex w-full gap-3">

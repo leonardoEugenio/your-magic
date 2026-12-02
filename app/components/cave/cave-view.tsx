@@ -1,12 +1,10 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
-import { InteractHint } from "@/app/components/cave/interact-hint";
-import { HealHint } from "@/app/components/cave/heal-hint";
 import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
 import { towerLiftCells } from "@/app/lib/tower-lift";
 import { BaseRing, BuildBar, BuildGhosts } from "@/app/components/cave/build-overlay";
-import { TurretReloadHint } from "@/app/components/cave/turret-reload-hint";
+import { HelpHints } from "@/app/components/cave/help-hints";
 import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
 import { usePlayerSounds } from "@/app/hooks/use-hurt-sound";
@@ -108,12 +106,10 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
     onSend({ type: "build", item: building.item, ...cell, ...(building.item === "torre" && { direction: building.direction }) });
   }
 
+  // Os convites da tecla F, em balões presos ao mapa (be44).
+  const mapHints = <HelpHints view={view} />;
   return (
     <>
-      {/* be40: o convite de cura (F) vale antes dos da torreta, da loja e do armazém. */}
-      <HealHint hint={view.healHint} />
-      {!view.healHint && <TurretReloadHint reload={view.turretReload} />}
-      {!view.healHint && <InteractHint view={view} />}
       <div ref={host} data-cave-host aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${shake}`} />
       {hurt.active && <div key={hurt.count} data-hurt aria-hidden="true" className="hurt-vignette pointer-events-none fixed inset-0 z-10" />}
       {/* O mouse vale na tela inteira (mirar, atacar, construir), mesmo longe do quadro: o centro
@@ -147,6 +143,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
         <CaveGrid view={view} explored={explored} breaking={breaking} />
         <CameraLayer layerRef={cameraLayer} view={view} username={username} breaking={breaking}>
           {building.active && view.base && <BaseRing {...view.base} />}
+          {mapHints}
           {building.active && building.hover && <BuildGhosts cells={buildCells(building.item, building.hover, building.direction)} valid={canBuildAt(view, building.item, building.hover, selfMotion, building.direction)} />}
         </CameraLayer>
         <SelfSprite sprite={view.self} lookAngle={aimAngle} at={view.selfAt} lift={view.selfAt ? towerLiftCells(view, view.selfFloor ?? 0, view.selfAt.x, view.selfAt.y) : 0} />
