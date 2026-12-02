@@ -1,11 +1,11 @@
 {
   "feature": "be46-balanco-espada-machado",
-  "timestamp": "2026-12-02T16:01:05.095Z",
-  "gitRev": "e7ed5b7",
+  "timestamp": "2026-12-02T16:50:09.917Z",
+  "gitRev": "22698b8",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 788,
+  "testsParsed": 805,
   "results": {
     "AC-466": {
       "status": "pass",
@@ -19,12 +19,12 @@
     },
     "AC-468": {
       "status": "pass",
-      "testName": "be46 — Machado mais forte e giro que pega @spec:AC-468 o golpe do Machado tira 28 de vida @spec:AC-468 o golpe do Machado tira 28 de vida",
+      "testName": "be46 — Machado mais forte e giro que pega @spec:AC-468 o golpe do Machado tira 45 de vida @spec:AC-468 o golpe do Machado tira 45 de vida",
       "method": "jest-json"
     },
     "AC-469": {
       "status": "pass",
-      "testName": "be46 — Machado mais forte e giro que pega @spec:AC-469 o giro dura 3 s e tira 15 a cada 100 ms @spec:AC-469 o giro dura 3 s e tira 15 a cada 100 ms",
+      "testName": "be46 — Machado mais forte e giro que pega @spec:AC-469 o giro dura 3 s e tira 10 a cada 200 ms @spec:AC-469 o giro dura 3 s e tira 10 a cada 200 ms",
       "method": "jest-json"
     },
     "AC-470": {
@@ -40,6 +40,11 @@
     "AC-472": {
       "status": "pass",
       "testName": "be46 — animação do giro do machado @spec:AC-472 o rastro tem raio de 2 blocos, mostra a área atingida e gira mais rápido @spec:AC-472 o rastro tem raio de 2 blocos, mostra a área atingida e gira mais rápido",
+      "method": "jest-json"
+    },
+    "AC-480": {
+      "status": "pass",
+      "testName": "be46 — Arco mais forte e mais rápido de puxar @spec:AC-480 a flecha tira 35 e a corda fica meio puxada aos 250 ms e no máximo aos 650 ms @spec:AC-480 a flecha tira 35 e a corda fica meio puxada aos 250 ms e no máximo aos 650 ms",
       "method": "jest-json"
     }
   },
