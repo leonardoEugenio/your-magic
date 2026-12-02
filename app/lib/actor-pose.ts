@@ -101,7 +101,8 @@ export function fistReach(u: number): number {
 
 // Giro do machado: uma volta a cada SPIN_TURN_MS. O corpo vira junto (cada
 // quadro olha para um lado) e a arma vai na ponta do braço, apontando para fora.
-export const SPIN_TURN_MS = 340;
+// be46: mais rápido (era 340 ms).
+export const SPIN_TURN_MS = 240;
 
 export function spinPose(now: number): { angle: number; look: Direction } {
   const angle = ((now / SPIN_TURN_MS) * 360) % 360;
