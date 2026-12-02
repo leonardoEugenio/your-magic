@@ -3,9 +3,12 @@ import { damagePlayer, playerDamageOf } from "@/app/game/health";
 import type { Cave, CavePlayer } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
 
-// Giro do machado (botão direito): o boneco rodopia por `spin.ms` (5 s) e, a cada
-// `spin.everyMs` (1 s), quem estiver a até `spin.range` (1,5 bloco) leva o dano do
-// golpe normal. Dá para andar girando; golpear, não. Começa na hora e fere já no começo.
+// Giro do machado (botão direito): o boneco rodopia por `spin.ms` (3 s) e, a cada
+// `spin.everyMs` (100 ms), quem estiver a até `spin.range` (2 blocos) leva `spin.damage`
+// (15). Dá para andar girando — e mais rápido (SPIN_SPEED); golpear, não. Começa na hora e fere já no começo.
+
+// be46: girando, o boneco anda 1,5 vez mais rápido.
+export const SPIN_SPEED = 1.5;
 
 // O giro ainda está na espera (contada do começo do anterior)?
 export function spinResting(player: CavePlayer, weapon: Weapon, now: number): boolean {
@@ -43,7 +46,7 @@ export function stepSpins(cave: Cave, now: number): boolean {
     const inHand = player.slots[player.selectedSlot]?.weapon === spinning.weapon;
     while (spin && inHand && !player.dead && spinning.nextHitAt <= now && spinning.nextHitAt < spinning.until) {
       for (const enemy of enemiesAround(cave, player, spin.range)) {
-        damagePlayer(cave, player, enemy, playerDamageOf(spinning.weapon), { how: "weapon", weapon: spinning.weapon.name });
+        damagePlayer(cave, player, enemy, spin.damage ?? playerDamageOf(spinning.weapon), { how: "weapon", weapon: spinning.weapon.name });
       }
       spinning.nextHitAt += spin.everyMs;
       changed = true;

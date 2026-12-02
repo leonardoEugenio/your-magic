@@ -50,7 +50,8 @@ export type Scope = { cells: number; laser: "longo" | "nenhum"; zoomMs?: number 
 
 // Giro do machado (botão direito): dura `ms`, fere a cada `everyMs` quem estiver a até
 // `range` células, e só começa de novo `cooldown` ms depois do começo do anterior.
-export type Spin = { ms: number; everyMs: number; range: number; cooldown: number };
+// be46 — `damage`: dano de cada golpe do giro (sem ele vale o dano do golpe normal).
+export type Spin = { ms: number; everyMs: number; range: number; cooldown: number; damage?: number };
 
 // Chumbos da shotgun: `count` tiros de uma vez num leque de `spread` graus. O dano
 // de todos juntos cai com a distância: `near` colado, `far` no fim do alcance, e
@@ -96,6 +97,8 @@ export type Weapon = WeaponSpec & {
   plantable?: boolean;
   playerDamage?: number;
   dash?: number;
+  // be46: dano em jogador do dash (sem ele vale o do golpe normal).
+  dashPlayerDamage?: number;
   reloadMs?: number;
   autoReload?: boolean;
   structureDamage?: number;

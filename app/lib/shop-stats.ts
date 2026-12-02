@@ -16,7 +16,7 @@ export function shopStats(weapon: Weapon): ShopStat[] {
   const damage = weapon.playerDamage === undefined ? null : String(weapon.playerDamage);
   add("Dano em jogador", pellets ? `até ${pellets.near} (${pellets.aimedNear} mirando)` : damage);
   add("Chumbos", pellets ? String(pellets.count) : null);
-  add("Giro", weapon.spin ? `${seconds(weapon.spin.ms)}, ${weapon.playerDamage ?? 0} por segundo` : null);
+  add("Giro", weapon.spin ? `${seconds(weapon.spin.ms)}, ${weapon.spin.damage ?? weapon.playerDamage ?? 0} a cada ${seconds(weapon.spin.everyMs)}` : null);
   add("Espera do giro", weapon.spin ? seconds(weapon.spin.cooldown) : null);
   add("Dano em blocos", weapon.structureDamage === undefined ? null : String(weapon.structureDamage));
   add("Área de escavação", weapon.digArea ? `${weapon.digArea.width}×${weapon.digArea.depth}` : null);
@@ -25,6 +25,7 @@ export function shopStats(weapon: Weapon): ShopStat[] {
   add("Munição", weapon.ammo_capacity > 0 && !weapon.battery ? String(weapon.ammo_capacity) : null);
   add("Recarga", weapon.reloadMs ? seconds(weapon.reloadMs) : null);
   add("Dash", weapon.dash ? blocks(weapon.dash) : null);
+  add("Dano do dash", weapon.dashPlayerDamage === undefined ? null : String(weapon.dashPlayerDamage));
   add("Espera do dash", weapon.dashCooldown ? seconds(weapon.dashCooldown) : null);
   add("Raio da explosão", weapon.explosion_enabled ? blocks(weapon.explosion_radius) : null);
   return stats;

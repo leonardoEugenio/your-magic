@@ -54,14 +54,16 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("espada", "arma", {
     name: "Espada",
-    description: "Clique esquerdo: golpe de 10 de vida em quem estiver a até 1,5 bloco. Clique direito: dash de 3 células (espera de 3 s) que tira 10 de vida de quem estiver numa faixa de 3 pelo caminho todo, atravessa até 3 inimigos, empurrando cada um 3 células.",
+    description: "Clique esquerdo: golpe de 28 de vida em quem estiver a até 1,5 bloco. Clique direito: dash de 3 células (espera de 3 s) que tira 33 de vida de quem estiver numa faixa de 3 pelo caminho todo, atravessa até 3 inimigos, empurrando cada um 3 células.",
     price: 8,
     damage: 1,
     // Golpe normal: um bloco e meio (o dash tem o alcance dele).
     max_range: 1.5,
     impact_radius: 0,
     cooldown: 400,
-    playerDamage: 10,
+    // be46: golpe 28 e dash 33.
+    playerDamage: 28,
+    dashPlayerDamage: 33,
     // be22: dash com duração que fere o caminho todo.
     // 3 células na mesma velocidade de antes (5 em 180 ms): 108 ms; espera de 3 s entre dashes.
     dash: 3,
@@ -74,15 +76,16 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("machado", "arma", {
     name: "Machado",
-    description: "Clique esquerdo: golpe de 20 de vida (o dobro da espada) a até 1,5 bloco, com metade da velocidade dela. Clique direito: gira por 5 s, tirando 20 de vida por segundo de quem estiver a até 1,5 bloco (espera de 8 s entre giros). Não quebra blocos.",
+    description: "Clique esquerdo: golpe de 28 de vida a até 1,5 bloco, com metade da velocidade da espada. Clique direito: gira por 3 s, tirando 15 de vida a cada 0,1 s de quem estiver a até 2 blocos, e anda 1,5 vez mais rápido girando (espera de 8 s entre giros). Não quebra blocos.",
     price: 12,
     damage: 1,
     max_range: 1.5,
     impact_radius: 0,
-    // Metade da velocidade da espada (400 ms) e o dobro do dano dela (10).
+    // Metade da velocidade da espada (400 ms); be46: golpe de 28.
     cooldown: 800,
-    playerDamage: 20,
-    spin: { ms: 5000, everyMs: 1000, range: 1.5, cooldown: 8000 },
+    playerDamage: 28,
+    // be46: giro de 3 s, 15 a cada 100 ms, até 2 blocos.
+    spin: { ms: 3000, everyMs: 100, range: 2, cooldown: 8000, damage: 15 },
   }),
   item("arco", "arma", {
     name: "Arco",

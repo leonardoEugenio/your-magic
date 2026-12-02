@@ -1,0 +1,82 @@
+# Spec: Balanço da Espada e do Machado
+
+> feature: be46-balanco-espada-machado
+> status: rascunho
+
+## Contexto
+
+O usuário achou a Espada e o Machado fracos: os golpes tiram pouca vida (10 e 20) e o giro do machado "não
+pega direito" — dura demais, tem alcance curto (1,5 bloco) e o boneco anda devagar girando. Esta feature
+rebalanceia as duas armas da loja e melhora a aparência do giro.
+
+## Histórias
+
+### US-152 — Espada mais forte
+
+Como jogador, quero que a Espada tire mais vida no golpe e no dash, para que ela valha a pena na luta.
+
+#### AC-466 — O golpe da Espada tira 28 de vida
+
+- **Dado** um jogador com a Espada na mão e um inimigo com 100 de vida colado na frente dele
+- **Quando** ele dá o golpe normal (clique esquerdo) no inimigo
+- **Então** o inimigo fica com 72 de vida
+
+#### AC-467 — O dash da Espada tira 33 de vida
+
+- **Dado** um jogador com a Espada na mão e um inimigo com 100 de vida no caminho do dash
+- **Quando** ele dá o dash (clique direito) atravessando o inimigo
+- **Então** o inimigo fica com 67 de vida, e a loja mostra "Dano do dash: 33" na Espada
+
+### US-153 — Machado mais forte e giro que pega
+
+Como jogador, quero que o Machado bata mais forte e que o giro acerte quem está perto de mim, para que o
+giro sirva para limpar inimigos em volta.
+
+#### AC-468 — O golpe do Machado tira 28 de vida
+
+- **Dado** um jogador com o Machado na mão e um inimigo com 100 de vida colado na frente dele
+- **Quando** ele dá o golpe normal (clique esquerdo) no inimigo
+- **Então** o inimigo fica com 72 de vida
+
+#### AC-469 — O giro dura 3 segundos e tira 15 a cada 100 ms
+
+- **Dado** um jogador com o Machado e um inimigo com 100 de vida a 1 bloco dele
+- **Quando** ele começa a girar (clique direito) e passam 250 ms
+- **Então** o inimigo levou 3 golpes de 15 (0, 100 e 200 ms) e está com 55 de vida; aos 3 segundos o giro acaba e a loja mostra "Giro: 3 s, 15 a cada 0,1 s"
+
+#### AC-470 — O giro acerta até 2 blocos, inclusive colado no boneco
+
+- **Dado** um jogador girando o Machado com três inimigos: um na mesma célula que ele (colado), um a 2 blocos e um a 3 blocos
+- **Quando** o giro dá o primeiro golpe
+- **Então** o inimigo colado e o de 2 blocos levam 15 de vida cada; o de 3 blocos não leva nada
+
+#### AC-471 — Girando, o boneco anda 1,5 vez mais rápido
+
+- **Dado** um jogador com o Machado
+- **Quando** ele anda pelo mesmo tempo girando e sem girar
+- **Então** girando ele percorre 1,5 vez a distância que percorre sem girar
+
+#### AC-472 — A animação do giro mostra o alcance de 2 blocos
+
+- **Dado** um jogador girando o Machado na tela
+- **Quando** o giro é desenhado
+- **Então** o rastro do giro tem o raio de 2 blocos (32 px), mostra a área atingida e gira mais rápido que antes (uma volta em menos de 340 ms)
+
+## Fora de escopo
+
+- Mudar o preço, o alcance do golpe normal, a espera do dash ou a espera entre giros (8 s).
+- Mudar outras armas ou as armas criadas pela IA.
+- Consertar os testes antigos que já estavam quebrados antes desta feature (be22 e outros em `__tests__/game`).
+
+## Suposições
+
+| ID | Suposição | Status | Resolução |
+|---|---|---|---|
+| ASM-327 | "Diminua o tempo dele" é a duração do giro: de 5 s para 3 s. O dano do giro (15 a cada 100 ms, pedido pelo usuário) é próprio do giro e não usa o dano do golpe (28). | aberta | — |
+| ASM-328 | "Velocidade 1.5" é um multiplicador: girando, o boneco anda 1,5× a velocidade normal (antes andava 1×). | aberta | — |
+| ASM-329 | O dano do dash vira um campo próprio da arma (`dashPlayerDamage`); sem ele, o dash usa o dano do golpe como antes. | aberta | — |
+| ASM-330 | "Hitbox de 2 unidades" é o alcance do giro medido do centro do boneco (2 blocos, mais metade do corpo do inimigo, como já era com 1,5). | aberta | — |
+
+## Perguntas em aberto
+
+Nenhuma.

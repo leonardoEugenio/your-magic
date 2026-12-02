@@ -11,7 +11,7 @@ import { angleForDirection, directionForAngle } from "@/app/game/grid";
 import { facingFor, MOVE_STEP_MS, stepBody, TURBO_SPEED } from "@/app/game/body";
 import { cheatOn } from "@/app/game/cheats";
 import { AIM_SPEED, aimingScope, setAiming } from "@/app/game/scope";
-import { startSpin } from "@/app/game/spin";
+import { SPIN_SPEED, startSpin } from "@/app/game/spin";
 import { BACKPACK_SIZE, heldSlot } from "@/app/game/inventory";
 import { noWarehouses } from "@/app/game/warehouse";
 import { emptyAmmo } from "@/app/types/resources";
@@ -143,7 +143,9 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   // Mirando (botão direito com luneta) ou puxando a corda do arco, anda a 1/3 da velocidade.
   const slowed = aimingScope(player) !== undefined || player.drawingSince !== undefined;
   // be37: a armadura vestida muda o passo (−5% anda 95%).
-  const speed = (cheatOn(player, "turbo") ? TURBO_SPEED : 1) * (slowed ? AIM_SPEED : 1) * armorSpeedFactor(wornArmor(player));
+  // be46: girando o machado, anda 1,5 vez mais rápido.
+  const spinning = player.spinning ? SPIN_SPEED : 1;
+  const speed = (cheatOn(player, "turbo") ? TURBO_SPEED : 1) * (slowed ? AIM_SPEED : 1) * spinning * armorSpeedFactor(wornArmor(player));
   const { at } = stepBody(player.exact, dx, dy, solid, speed);
   // A escada da torre de vigia é uma parede pelos lados: só se entra de frente.
   if (player.floor === 0 && entranceBlocks(towerPairsOf(cave), at.x, at.y)) return "blocked";
