@@ -1,0 +1,57 @@
+{
+  "feature": "be45-gerenciar-inventario",
+  "timestamp": "2026-12-02T03:54:15.223Z",
+  "gitRev": "a9d32dd",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 781,
+  "results": {
+    "AC-457": {
+      "status": "pass",
+      "testName": "be45 — vender um espaço do inventário @spec:AC-457 vender a Espada comprada esvazia o espaço, devolve metade do preço e toca a moeda só para quem vendeu @spec:AC-457 vender a Espada comprada esvazia o espaço, devolve metade do preço e toca a moeda só para quem vendeu",
+      "method": "jest-json"
+    },
+    "AC-458": {
+      "status": "pass",
+      "testName": "be45 — vender um espaço do inventário @spec:AC-458 longe da própria loja (ou perto da loja do outro time) nada muda @spec:AC-458 longe da própria loja (ou perto da loja do outro time) nada muda",
+      "method": "jest-json"
+    },
+    "AC-459": {
+      "status": "pass",
+      "testName": "be45 — vender um espaço do inventário @spec:AC-459 arma criada pela IA não se vende, mesmo perto da própria loja @spec:AC-459 arma criada pela IA não se vende, mesmo perto da própria loja",
+      "method": "jest-json"
+    },
+    "AC-460": {
+      "status": "pass",
+      "testName": "be45: áreas Vender e Jogar fora no inventário @spec:AC-460 por cima de Vender mostra 'Vender por' com os materiais e o industrial; arma da IA 'Não vende'; longe da loja fica apagada com 'Só na loja da sua casa' @spec:AC-460 por cima de Vender mostra 'Vender por' com os materiais e o industrial; arma da IA 'Não vende'; longe da loja fica apagada com 'Só na loja da sua casa'",
+      "method": "jest-json"
+    },
+    "AC-461": {
+      "status": "pass",
+      "testName": "be45: áreas Vender e Jogar fora no inventário @spec:AC-461 soltar em Vender pede a venda daquele espaço (barra, mochila ou armadura) e nenhuma troca de lugar @spec:AC-461 soltar em Vender pede a venda daquele espaço (barra, mochila ou armadura) e nenhuma troca de lugar",
+      "method": "jest-json"
+    },
+    "AC-462": {
+      "status": "pass",
+      "testName": "be45 — jogar fora um espaço do inventário @spec:AC-462 jogar fora da mochila larga o item no chão à frente; quem largou só pega depois de 1 s, outro pega na hora @spec:AC-462 jogar fora da mochila larga o item no chão à frente; quem largou só pega depois de 1 s, outro pega na hora",
+      "method": "jest-json"
+    },
+    "AC-463": {
+      "status": "pass",
+      "testName": "be45 — jogar fora um espaço do inventário @spec:AC-463 com a bandeira, no telhado ou com a partida encerrada nada muda @spec:AC-463 com a bandeira, no telhado ou com a partida encerrada nada muda",
+      "method": "jest-json"
+    },
+    "AC-464": {
+      "status": "pass",
+      "testName": "be45: áreas Vender e Jogar fora no inventário @spec:AC-464 soltar em Jogar fora pede para largar aquele espaço e nenhuma troca de lugar @spec:AC-464 soltar em Jogar fora pede para largar aquele espaço e nenhuma troca de lugar",
+      "method": "jest-json"
+    },
+    "AC-465": {
+      "status": "pass",
+      "testName": "be45: áreas Vender e Jogar fora no inventário @spec:AC-465 logo abaixo da barra de atalhos há Vender (moeda) e Jogar fora (lixeira) lado a lado, com a dica, e clicar não faz nada @spec:AC-465 logo abaixo da barra de atalhos há Vender (moeda) e Jogar fora (lixeira) lado a lado, com a dica, e clicar não faz nada",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
