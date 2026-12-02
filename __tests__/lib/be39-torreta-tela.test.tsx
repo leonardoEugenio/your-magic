@@ -71,7 +71,7 @@ describe("torreta na tela (be39)", () => {
     // be44: o menu de construção virou a roda (build-wheel.tsx); a torreta tem o desenho próprio e os dois preços.
     render(<BuildWheel team="vermelho" item="muro" warehouse={{ points: 100, industrial: 10 }} onPick={() => {}} onLeave={() => {}} onDismiss={() => {}} />);
     const button = screen.getByRole("button", { name: /Torreta/ });
-    expect(button.querySelector('[data-item-icon="torreta"]')).not.toBeNull();
+    expect(button.querySelector('[data-item-icon="torreta-vermelho"]')).not.toBeNull();
     expect(button).toHaveTextContent(`4${STRUCTURES.torreta.name}${STRUCTURES.torreta.cost}${STRUCTURES.torreta.industrialCost}`);
     expect(within(button).getByText(String(STRUCTURES.torreta.industrialCost))).toHaveClass("text-red-400");
   });

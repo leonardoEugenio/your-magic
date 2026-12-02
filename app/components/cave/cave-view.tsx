@@ -150,7 +150,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
         <SelfSprite sprite={view.self} lookAngle={aimAngle} at={view.selfAt} lift={view.selfAt ? towerLiftCells(view, view.selfFloor ?? 0, view.selfAt.x, view.selfAt.y) : 0} />
       </div>
       </div>
-      {building.active && !building.wheelOpen && <BuildBar item={building.item} warehouse={view.warehouse} points={view.points} />}
+      {building.active && !building.wheelOpen && <BuildBar item={building.item} team={view.team} warehouse={view.warehouse} points={view.points} />}
       {building.wheelOpen && <BuildWheel team={view.team} item={building.item} warehouse={view.warehouse} onPick={building.pick} onLeave={() => building.closeWheel(true)} onDismiss={() => building.closeWheel(false)} />}
     </>
   );

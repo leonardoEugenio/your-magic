@@ -71,6 +71,54 @@
     "x": 0.5,
     "y": 0.5
    }
+  },
+  "torreta-vermelho": {
+   "frame": {
+    "x": 111,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
+  },
+  "torreta-azul": {
+   "frame": {
+    "x": 148,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 0.5
+   }
   }
  },
  "animations": {},
@@ -79,7 +127,7 @@
   "image": "construcao.png",
   "format": "RGBA8888",
   "size": {
-   "w": 110,
+   "w": 184,
    "h": 36
   },
   "scale": "1"
