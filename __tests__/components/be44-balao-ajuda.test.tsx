@@ -57,7 +57,8 @@ describe("be44 — balões da bandeira e da mineradora", () => {
     const dock = screen.getByRole("status");
     expect(dock).toHaveAttribute("data-hud", "battery-hint");
     expect(dock).toHaveAttribute("data-at", "60,5");
-    expect(dock.textContent).toBe("F: ligar a mineradora");
+    // be51 (AC-503): abaixo vem a explicação do evento.
+    expect(dock.textContent).toMatch(/^F: ligar a mineradora/);
   });
 
   it("@spec:AC-454 com a bandeira na mão, um balão menor em cima do próprio boneco diz para levar a bandeira para a base ou apertar G, com a tecla G dourada", () => {

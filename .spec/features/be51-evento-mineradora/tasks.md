@@ -7,7 +7,7 @@
 - Arquivos: app/game/miner.ts, app/game/cave.ts, app/game/vision.ts, app/types/cave.ts, app/types/notice.ts, app/lib/notice-info.ts, __tests__/game/be51-evento-mineradora.test.ts, __tests__/game/be51-avisos-evento.test.ts, test-utils/miner-event.ts, __tests__/game/be19-mineradora.test.ts, __tests__/game/mineradora-tempo-em-segundos.test.ts, .spec/features/be19-mapa-zonas/spec.md
 - Notas: `placeBattery` liga por BATTERY_MS = 30 s com `holderId`; `stepMiner` acompanha quem está no círculo (raio 4 do meio), passa o controle, abre/fecha o prazo de 3 s (`graceUntil`) e paga o prêmio no fim. A view leva o círculo em `miner` e o contador em `minerGrace` (só o time da bateria). O AC-220 do be19 muda: a mineradora não entrega mais aos poucos.
 
-## T-198 — Tela: círculo azul, alerta com contador e textos dos avisos [pendente]
+## T-198 — Tela: círculo azul, alerta com contador e textos dos avisos [concluida]
 - Refs: US-165, AC-496, AC-501, AC-502, AC-503
 - Arquivos: app/components/cave/help-hints.tsx, __tests__/components/be44-balao-ajuda.test.tsx, app/lib/miner-scene.ts, app/components/cave/miner-grace-alert.tsx, app/components/cave/game-alert.tsx, app/page.tsx, __tests__/components/be51-alerta-evento.test.tsx
 - Notas: o círculo é desenhado no PixiJS (azul brilhando, pisca durante os 3 s). O alerta do contador usa a moldura dos avisos do jogo (tom de alarme).

@@ -13,7 +13,7 @@ import type { NoticeCode } from "@/app/types/notice";
 
 export const ALERT_MS = 4200;
 
-const TONES: Record<NoticeTone, { frame: string; glow: string; title: string; bar: string }> = {
+export const TONES: Record<NoticeTone, { frame: string; glow: string; title: string; bar: string }> = {
   alarm: { frame: "#ef4444", glow: "rgba(239, 68, 68, 0.65)", title: "#fecaca", bar: "#ef4444" },
   good: { frame: "#fbbf24", glow: "rgba(251, 191, 36, 0.55)", title: "#fde68a", bar: "#fbbf24" },
   info: { frame: "#a78bfa", glow: "rgba(167, 139, 250, 0.45)", title: "#ede9fe", bar: "#a78bfa" },
