@@ -1,5 +1,5 @@
 import { blocksSight } from "@/app/game/blocks";
-import { blocksSightAt } from "@/app/game/structures";
+import { blocksSightAt, sightBlockers } from "@/app/game/structures";
 import type { Cave, CellChar, Position, ViewChar } from "@/app/types/cave";
 
 const HIDDEN: ViewChar = " ";
@@ -57,18 +57,36 @@ export function hasLineOfSight(cave: Cave, from: Position, to: Position): boolea
   return clearLine(from, to, (x, y) => opaque(cave, x, y));
 }
 
-// O mapa inteiro visto de `origin`. Antes de traçar as 9 600 linhas, monta uma vez a grade do que tapa a
-// visão (o mesmo `opaque`), e cada passo das linhas só lê a grade: o resultado é igual, e sai mais rápido.
-export function visibleMapRows(cave: Cave, origin: Position): string[] {
-  const { width, height, cells } = cave.map;
+// Grade do que tapa a visão (1 = tapa), a mesma para todos os jogadores da caverna: só é montada de novo
+// quando o mapa (`version`) ou as construções que tapam a visão mudam.
+type SightGrid = { version: number; blockers: string; grid: Uint8Array };
+const sightGrids = new WeakMap<Cave, SightGrid>();
+
+function sightGrid(cave: Cave): Uint8Array {
+  const { width, height } = cave.map;
+  const version = cave.map.version ?? 0;
+  const blockers = sightBlockers(cave);
+  const saved = sightGrids.get(cave);
+  if (saved && saved.version === version && saved.blockers === blockers) return saved.grid;
   const grid = new Uint8Array(width * height);
   for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) grid[y * width + x] = opaque(cave, x, y) ? 1 : 0;
+  sightGrids.set(cave, { version, blockers, grid });
+  return grid;
+}
+
+// O mapa inteiro visto de `origin`. As 9 600 linhas só leem a grade pronta (sightGrid): o resultado é o
+// mesmo de traçar com `opaque`, e sai mais rápido. `toChar` troca o caractere de cada célula visível.
+export function visibleMapRows(cave: Cave, origin: Position, toChar: (cell: CellChar) => string = (cell) => cell): string[] {
+  const { width, height, cells } = cave.map;
+  const grid = sightGrid(cave);
   const blocks = (x: number, y: number) => x < 0 || y < 0 || x >= width || y >= height || grid[y * width + x] === 1;
-  return Array.from({ length: height }, (_, y) => {
-    let row = "";
-    for (let x = 0; x < width; x++) row += clearLine(origin, { x, y }, blocks) ? cells[y * width + x] : HIDDEN;
-    return row;
-  });
+  const rows: string[] = [];
+  const chars: string[] = new Array(width);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) chars[x] = clearLine(origin, { x, y }, blocks) ? toChar(cells[y * width + x]) : HIDDEN;
+    rows.push(chars.join(""));
+  }
+  return rows;
 }
 
 export function mapCell(cave: Cave, x: number, y: number): CellChar | null {

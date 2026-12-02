@@ -121,9 +121,7 @@ function sightRowsOf(cave: Cave, playerId: string, position: Position): string[]
   const sameCell = memory !== undefined && memory.x === position.x && memory.y === position.y && memory.blockers === blockers;
   if (sameCell && memory.mapVersion === mapVersion) return memory.sightRows;
   // A mina vai para o jogador como bloco escuro (AC-224).
-  const sightRows = visibleMapRows(cave, position).map((row) =>
-    [...row].map((char) => (char === HIDDEN ? char : viewChar(char as CellChar))).join(""),
-  );
+  const sightRows = visibleMapRows(cave, position, viewChar);
   memories.set(playerId, { x: position.x, y: position.y, mapVersion, blockers, sightRows });
   return sightRows;
 }
