@@ -1,0 +1,62 @@
+# Spec: Custo industrial das armas e dispersão da pistola e da sniper
+
+> feature: be48-custo-industrial-e-dispersao
+> status: rascunho
+
+## Contexto
+
+Balanço de armas pedido pelo usuário: as armas da loja (menos o Arco) passam a custar também 5 de material
+industrial, e a Pistola e a Sniper deixam de acertar sempre o centro da mira: sem mirar ou andando, o tiro
+sai espalhado (a Sniper espalha mais, a Pistola um pouco menos); mirando parado, sai reto.
+
+## Histórias
+
+### US-157 — Armas custam material industrial
+
+Como jogador, quero que as armas fortes custem material industrial, para que o minério industrial valha a pena e as armas não saiam de graça no começo.
+
+#### AC-481 — Espada, Machado, Pistola, Shotgun e Sniper custam 5 de material industrial
+
+- **Dado** um jogador na loja com os materiais da arma
+- **Quando** ele compra a Espada, o Machado, a Pistola, a Shotgun ou a Sniper
+- **Então** a compra só sai com 5 de material industrial (sem ele, a resposta é "falta material industrial") e gasta os 5; a loja mostra "5 industrial" no preço
+
+#### AC-482 — O Arco continua sem material industrial
+
+- **Dado** um jogador na loja sem material industrial
+- **Quando** ele compra o Arco
+- **Então** a compra sai só com os materiais, como antes
+
+### US-158 — Pistola e Sniper espalham o tiro sem mira ou andando
+
+Como jogador, quero que a Pistola e a Sniper só sejam precisas mirando parado, para que atirar correndo ou sem mira tenha um custo.
+
+#### AC-483 — Sem mirar ou andando, o tiro sai espalhado; mirando parado, sai reto
+
+- **Dado** um jogador com a Pistola ou a Sniper na mão
+- **Quando** ele atira sem mirar, ou mirando mas tendo andado nos últimos 150 ms
+- **Então** a bala sai num ângulo sorteado em volta da mira: até 6° para cada lado na Pistola e até 10° na Sniper; mirando (botão direito) e parado, a bala sai exatamente na mira
+
+#### AC-484 — As outras armas não espalham
+
+- **Dado** um jogador com o Arco ou a Shotgun
+- **Quando** ele atira andando e sem mirar
+- **Então** o tiro sai como antes (a flecha na mira; os chumbos da Shotgun no leque de sempre)
+
+## Fora de escopo
+
+- Armas geradas pela IA na forja (o custo industrial vale para as armas da loja).
+- Mostrar na tela um círculo de dispersão em volta da mira.
+- Ferramentas (Picareta, Binóculo), C4 e Bateria: continuam com o preço de hoje.
+
+## Suposições
+
+| ID | Suposição | Status | Resolução |
+|---|---|---|---|
+| ASM-337 | "Todas as armas menos o arco" = as armas da loja na categoria arma (Espada, Machado, Pistola, Shotgun, Sniper); ferramentas e explosivos não mudam. Os 5 industriais somam ao preço em materiais, que continua o mesmo. | aberta | — |
+| ASM-338 | "Sem mira ou andando" espalha; "se estiver parado anula" = mirando e parado o tiro sai reto. Parado sem mirar ainda espalha. | aberta | — |
+| ASM-339 | "Andando" = o boneco se moveu nos últimos 150 ms. A dispersão é um ângulo sorteado por igual dentro do limite: 10° para cada lado na Sniper e 6° na Pistola. | aberta | — |
+
+## Perguntas em aberto
+
+Nenhuma.
