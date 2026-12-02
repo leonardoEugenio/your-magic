@@ -22,7 +22,7 @@ export function HelpHints({ view }: { view: PlayerView }) {
 
 // be44: com a bandeira inimiga na mão, um balão menor em cima do próprio boneco diz o que fazer (no lugar da
 // faixa que ficava embaixo). `at` é a célula do boneco no quadro do jogo (a câmera o mantém no centro).
-export const DROP_FLAG_TEXT = "Leve a bandeira para sua casa\nOu\nAperte G para soltar";
+export const DROP_FLAG_TEXT = "Leve a bandeira para sua base\nG para soltar";
 
 export function DropFlagHint({ carrying, at }: { carrying: boolean; at: Position }) {
   if (!carrying) return null;
