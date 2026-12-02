@@ -19,7 +19,7 @@ Como jogador, quero um espantalho parado ao lado da minha casa, para testar o da
 
 - **Dado** uma partida nova
 - **Quando** a caverna é criada
-- **Então** há um espantalho ao lado de cada casa (no quintal, 2 células para fora da porta e 2 acima dela, num chão livre), com 100 de vida, que não anda; ele não aparece na tabela de jogadores nem na lista do fim da partida, e a partida não fica viva só com espantalhos
+- **Então** há um espantalho na lateral de cada casa (colado na parede de cima, do lado de fora, no meio dela, num chão livre), com 100 de vida, que não anda; ele não aparece na tabela de jogadores nem na lista do fim da partida, e a partida não fica viva só com espantalhos
 
 #### AC-474 — Bater no espantalho tira vida e toca o som de acerto
 
@@ -72,7 +72,8 @@ Como jogador, quero ver em cima do espantalho quanto de dano ele levou e quando 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-331 | O espantalho é um "jogador" especial do time adversário, marcado como boneco, que não anda: assim todas as armas (golpe, dash, giro, tiro, explosão) já o acertam do mesmo jeito que acertam um inimigo. | aberta | — |
-| ASM-332 | "Ao lado da casa de spawn" = no quintal, 2 células para fora da porta e 2 acima (não tapa a porta). Há um espantalho por casa. | aberta | — |
+| ASM-332 | "Ao lado da casa de spawn" = no quintal, 2 células para fora da porta e 2 acima (não tapa a porta). Há um espantalho por casa. | invalidada | O usuário pediu o espantalho "na lateral da casa": ver ASM-342. |
+| ASM-342 | "Na lateral da casa" = colado na parede de cima da casa (a parede sem porta), do lado de fora, no meio dela. | aberta | — |
 | ASM-333 | "Som de hit nele" = o mesmo som de acerto que toca para quem acerta um inimigo (só para quem bateu). | aberta | — |
 | ASM-334 | Morto, o espantalho volta em 2 s com a vida cheia. Não é empurrado nem alvo de torreta (para não sair do lugar nem gastar munição da torreta). | aberta | — |
 | ASM-335 | O nome em cima do espantalho é "Espantalho" seguido da cor da casa (os nomes precisam ser diferentes na tela). | aberta | — |

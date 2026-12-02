@@ -15,17 +15,16 @@ export const isDummy = (player: CavePlayer): boolean => player.dummy !== undefin
 // Só os jogadores de verdade (placar, fim da partida, sala vazia).
 export const realPlayers = (cave: Cave): CavePlayer[] => [...cave.players.values()].filter((player) => !isDummy(player));
 
-// No quintal, 2 células para fora da porta e 2 acima dela (não tapa a passagem).
-export function dummySpot(house: House, width: number): Position {
-  const toCenter = house.door.x < width / 2 ? 1 : -1;
-  return { x: house.door.x + 2 * toCenter, y: house.door.y - 2 };
+// Na lateral da casa: colado na parede de cima, do lado de fora, no meio dela (longe da porta).
+export function dummySpot(house: House): Position {
+  return { x: house.x + Math.floor(house.size / 2), y: house.y - 1 };
 }
 
 // Os espantalhos a criar (um por casa): quem, de que time e onde fica. A caverna os cria
 // com spawnPlayer (app/game/cave.ts) e os prende no lugar com `pinDummy`.
 export function dummiesFor(cave: Cave): { id: string; username: string; team: Team; home: Position }[] {
   return cave.houses.map((house) => {
-    const home = dummySpot(house, cave.map.width);
+    const home = dummySpot(house);
     cave.map.cells[home.y * cave.map.width + home.x] = ".";
     return { id: `espantalho-${house.team}`, username: `Espantalho ${house.team}`, team: rival(house.team), home };
   });

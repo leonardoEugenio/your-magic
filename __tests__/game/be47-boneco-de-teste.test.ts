@@ -33,18 +33,20 @@ function hitter(cave: Cave, id: string, team: Team, target: CavePlayer): { playe
 }
 
 describe("be47 — espantalho de teste ao lado da casa", () => {
-  it("@spec:AC-473 cada casa tem um espantalho no quintal, com 100 de vida, fora do placar", () => {
+  it("@spec:AC-473 cada casa tem um espantalho na lateral, com 100 de vida, fora do placar", () => {
     const cave = createCave(generateMap(42));
     for (const house of cave.houses) {
       const dummy = dummyOf(cave, house.team);
-      const spot = dummySpot(house, cave.map.width);
+      const spot = dummySpot(house);
       expect(dummy.position).toEqual(spot);
       expect(dummy.team).not.toBe(house.team);
       expect(dummy.health).toBe(100);
       expect(inHouse(house, spot.x, spot.y)).toBe(false);
       expect(cellAt(cave.map, spot.x, spot.y)).toBe(".");
-      expect(Math.abs(spot.x - house.door.x)).toBe(2);
-      expect(spot.y).toBe(house.door.y - 2);
+      // Colado na parede de cima, do lado de fora, no meio dela.
+      expect(spot.y).toBe(house.y - 1);
+      expect(spot.x).toBe(house.x + Math.floor(house.size / 2));
+      expect(inHouse(house, spot.x, spot.y + 1)).toBe(true);
     }
     const real = spawnPlayer(cave, "p1", "merlin", "vermelho");
     expect(rosterView(cave).map((entry) => entry.username)).toEqual(["merlin"]);
