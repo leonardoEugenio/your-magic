@@ -1,11 +1,11 @@
 {
   "feature": "be48-custo-industrial-e-dispersao",
-  "timestamp": "2026-12-02T16:39:56.089Z",
-  "gitRev": "0169459",
+  "timestamp": "2026-12-02T17:11:55.904Z",
+  "gitRev": "2ae8c0e",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 726,
+  "testsParsed": 808,
   "results": {
     "AC-481": {
       "status": "pass",
@@ -19,12 +19,12 @@
     },
     "AC-483": {
       "status": "pass",
-      "testName": "be48 — Pistola e Sniper espalham sem mira ou andando @spec:AC-483 pistola espalha até 6° sem mirar ou andando e sai reta mirando parada @spec:AC-483 pistola espalha até 6° sem mirar ou andando e sai reta mirando parada",
+      "testName": "be48 — Pistola e Sniper espalham andando @spec:AC-483 pistola espalha até 6° andando e sai reta parada @spec:AC-483 pistola espalha até 6° andando e sai reta parada",
       "method": "jest-json"
     },
     "AC-484": {
       "status": "pass",
-      "testName": "be48 — Pistola e Sniper espalham sem mira ou andando @spec:AC-484 o Arco e a Shotgun atiram como antes, mesmo andando e sem mirar @spec:AC-484 o Arco e a Shotgun atiram como antes, mesmo andando e sem mirar",
+      "testName": "be48 — Pistola e Sniper espalham andando @spec:AC-484 o Arco e a Shotgun atiram como antes, mesmo andando e sem mirar @spec:AC-484 o Arco e a Shotgun atiram como antes, mesmo andando e sem mirar",
       "method": "jest-json"
     }
   },
