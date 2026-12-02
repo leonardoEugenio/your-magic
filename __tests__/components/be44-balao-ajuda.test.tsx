@@ -60,14 +60,14 @@ describe("be44 — balões da bandeira e da mineradora", () => {
     expect(dock.textContent).toBe("F: ligar a mineradora");
   });
 
-  it("@spec:AC-454 com a bandeira na mão, um balão menor em cima do próprio boneco diz para levar a bandeira para casa ou apertar G, com a tecla G dourada", () => {
+  it("@spec:AC-454 com a bandeira na mão, um balão menor em cima do próprio boneco diz para levar a bandeira para a base ou apertar G, com a tecla G dourada", () => {
     const { rerender } = render(<DropFlagHint carrying at={{ x: 10, y: 9 }} />);
     const balloon = screen.getByRole("status");
     expect(balloon).toHaveAttribute("data-hud", "drop-flag-hint");
     expect(balloon).toHaveAttribute("data-at", "10,9");
     expect(balloon).toHaveAttribute("data-size", "small");
     const lines = Array.from(balloon.querySelectorAll("[data-line]")).map((line) => line.textContent);
-    expect(lines).toEqual(["Leve a bandeira para sua casa", "Ou", "Aperte G para soltar"]);
+    expect(lines).toEqual(["Leve a bandeira para sua base", "G para soltar"]);
     expect(balloon.querySelector("[data-key='G']")).not.toBeNull();
     rerender(<DropFlagHint carrying={false} at={{ x: 10, y: 9 }} />);
     expect(screen.queryByRole("status")).toBeNull();
