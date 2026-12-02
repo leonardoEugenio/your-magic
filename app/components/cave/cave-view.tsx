@@ -5,6 +5,7 @@ import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
 import { towerLiftCells } from "@/app/lib/tower-lift";
 import { BaseRing, BuildBar, BuildGhosts } from "@/app/components/cave/build-overlay";
 import { HelpHints } from "@/app/components/cave/help-hints";
+import { BuildWheel } from "@/app/components/cave/build-wheel";
 import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
 import { usePlayerSounds } from "@/app/hooks/use-hurt-sound";
@@ -149,7 +150,8 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
         <SelfSprite sprite={view.self} lookAngle={aimAngle} at={view.selfAt} lift={view.selfAt ? towerLiftCells(view, view.selfFloor ?? 0, view.selfAt.x, view.selfAt.y) : 0} />
       </div>
       </div>
-      {building.active && <BuildBar item={building.item} warehouse={view.warehouse} points={view.points} onPick={building.setItem} />}
+      {building.active && !building.wheelOpen && <BuildBar item={building.item} warehouse={view.warehouse} points={view.points} />}
+      {building.wheelOpen && <BuildWheel team={view.team} item={building.item} warehouse={view.warehouse} onPick={building.pick} onLeave={() => building.closeWheel(true)} onDismiss={() => building.closeWheel(false)} />}
     </>
   );
 }

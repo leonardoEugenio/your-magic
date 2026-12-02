@@ -15,7 +15,10 @@
     "dash-v3",
     "dash-v5"
   ],
-  "maquinas/clique-mineradora": "clique-mineradora-v4",
+  "maquinas/clique-mineradora": [
+    "clique-mineradora-v4",
+    "clique-mineradora-v1"
+  ],
   "colisoes-blocos/bloco-quebra": [
     "bloco-quebra-v1",
     "bloco-quebra-v3",
@@ -45,5 +48,6 @@
   "carregamento/cura-refrigerante": "cura-refrigerante-v1",
   "carregamento/cura-plin": "cura-plin-v5",
   "carregamento/cura-bolhas": "cura-bolhas-c1",
-  "carregamento/cura-bolha-fim": "cura-bolha-fim-c1"
+  "carregamento/cura-bolha-fim": "cura-bolha-fim-c1",
+  "socos-impactos/espada-corta-ar": "espada-corta-ar-v2"
 }

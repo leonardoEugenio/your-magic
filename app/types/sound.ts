@@ -44,7 +44,8 @@ export const WORLD_SOUNDS = [
 ] as const;
 export type WorldSoundKey = (typeof WORLD_SOUNDS)[number];
 // be29: sons do próprio jogador — o navegador toca a partir da view (contador de acertos e vida).
-export const LOCAL_SOUNDS = ["acerto-jogador", "dano-recebido", "troca-item"] as const;
+// be44: a roda de construção fecha (`roda-fecha`) e escolhe uma peça (`roda-escolhe`).
+export const LOCAL_SOUNDS = ["acerto-jogador", "dano-recebido", "troca-item", "roda-fecha", "roda-escolhe"] as const;
 export type LocalSoundKey = (typeof LOCAL_SOUNDS)[number];
 // be34: sons contínuos — o navegador toca em loop enquanto a view traz a fonte (zumbido da mineradora ligada).
 export const LOOP_SOUNDS = ["mineradora-ligada"] as const;
