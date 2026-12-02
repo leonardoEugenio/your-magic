@@ -62,6 +62,16 @@ giro sirva para limpar inimigos em volta.
 - **Quando** o giro é desenhado
 - **Então** o rastro do giro tem o raio de 2 blocos (32 px), mostra a área atingida e gira mais rápido que antes (uma volta em menos de 340 ms)
 
+### US-156 — Arco mais forte e mais rápido de puxar
+
+Como jogador de arco, quero que a flecha tire mais vida e que a corda chegue mais rápido ao máximo, para o arco valer a pena.
+
+#### AC-480 — A flecha tira 35 e a corda fica pronta mais cedo
+
+- **Dado** um jogador com o Arco
+- **Quando** ele puxa a corda e solta a flecha num inimigo
+- **Então** a flecha tira 35 de vida; a corda fica meio puxada a partir de 250 ms (era 350) e no máximo a partir de 650 ms (era 900)
+
 ## Fora de escopo
 
 - Mudar o preço, o alcance do golpe normal, a espera do dash ou a espera entre giros (8 s).
@@ -76,6 +86,7 @@ giro sirva para limpar inimigos em volta.
 | ASM-328 | "Velocidade 1.5" é um multiplicador: girando, o boneco anda 1,5× a velocidade normal (antes andava 1×). | aberta | — |
 | ASM-329 | O dano do dash vira um campo próprio da arma (`dashPlayerDamage`); sem ele, o dash usa o dano do golpe como antes. | aberta | — |
 | ASM-330 | "Hitbox de 2 unidades" é o alcance do giro medido do centro do boneco (2 blocos, mais metade do corpo do inimigo, como já era com 1,5). | aberta | — |
+| ASM-336 | "Aumentar um pouco a velocidade de puxar a corda" = cerca de 30% mais rápido: meio puxado em 250 ms e no máximo em 650 ms (alcance e velocidade de cada nível iguais). | aberta | — |
 
 ## Perguntas em aberto
 

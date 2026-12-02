@@ -6,12 +6,12 @@ import type { CavePlayer } from "@/app/types/cave";
 // mede o tempo é o servidor, do "começou a puxar" até o tiro.
 
 // Os 3 níveis do arco: clique rápido (metade do alcance, velocidade de sempre),
-// meio puxado a partir de 350 ms (alcance de sempre, 25% mais rápida) e no máximo
-// a partir de 900 ms (50% mais longe e 50% mais rápida). A tela usa os mesmos tempos.
+// meio puxado a partir de 250 ms (alcance de sempre, 25% mais rápida) e no máximo
+// a partir de 650 ms (50% mais longe e 50% mais rápida). A tela usa os mesmos tempos.
 export const BOW_DRAW: DrawLevel[] = [
   { ms: 0, range: 0.5, speed: 1 },
-  { ms: 350, range: 1, speed: 1.25 },
-  { ms: 900, range: 1.5, speed: 1.5 },
+  { ms: 250, range: 1, speed: 1.25 },
+  { ms: 650, range: 1.5, speed: 1.5 },
 ];
 
 function heldDraw(player: CavePlayer): DrawLevel[] | undefined {

@@ -89,7 +89,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("arco", "arma", {
     name: "Arco",
-    description: "Segure o clique para puxar a corda e solte para atirar (33,4 de dano). Clique rápido: metade do alcance. Meio puxado: alcance normal e 25% mais rápida. Puxada no máximo (a mão treme): 50% mais longe e 50% mais rápida. A flecha volta sozinha em 600 ms por 1 de matéria.",
+    description: "Segure o clique para puxar a corda e solte para atirar (35 de dano). Clique rápido: metade do alcance. Meio puxado: alcance normal e 25% mais rápida. Puxada no máximo (a mão treme): 50% mais longe e 50% mais rápida. A flecha volta sozinha em 600 ms por 1 de matéria.",
     price: 10,
     weapon_type: "projetil",
     damage: 1,
@@ -99,7 +99,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     projectileWidth: 0.5,
     // be22: atirava rápido demais; 600 ms entre flechas, e ela volta junto.
     cooldown: 600,
-    playerDamage: 33.4,
+    playerDamage: 35,
     ammo_capacity: 1,
     ammo_cost: 1,
     reloadMs: 600,
