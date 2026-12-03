@@ -1,7 +1,7 @@
 {
   "feature": "be32-c4-quebra-casa-recarga",
-  "timestamp": "2026-12-02T22:09:04.725Z",
-  "gitRev": "d62d752",
+  "timestamp": "2026-12-03T00:53:49.199Z",
+  "gitRev": "ffe7391",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
@@ -28,7 +28,7 @@
       "method": "jest-json"
     },
     "AC-327": {
-      "status": "fail",
+      "status": "pass",
       "testName": "be32 — C4 custa matéria e material industrial @spec:AC-327 a loja vende o C4 por 20 de matéria mais 5 industrial @spec:AC-327 a loja vende o C4 por 20 de matéria mais 5 industrial",
       "method": "jest-json"
     },
@@ -38,7 +38,7 @@
       "method": "jest-json"
     },
     "AC-329": {
-      "status": "fail",
+      "status": "pass",
       "testName": "be32 — C4 custa matéria e material industrial @spec:AC-329 sem material industrial, a recarga do C4 é recusada @spec:AC-329 sem material industrial, a recarga do C4 é recusada",
       "method": "jest-json"
     },
