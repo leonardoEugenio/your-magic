@@ -10,6 +10,7 @@ import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
 import { usePlayerSounds } from "@/app/hooks/use-hurt-sound";
 import { useMinerHum } from "@/app/hooks/use-miner-hum";
+import { useHitFeel } from "@/app/hooks/use-hit-feel";
 import { shakeClass, useHurtFlash } from "@/app/hooks/use-hurt-flash";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { buildCells, canBuildAt, cellUnderMouse, type BuildMode } from "@/app/hooks/use-build-mode";
@@ -89,7 +90,9 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   useMinerHum(view.minerHum);
   // be22: levou dano → a tela treme e os cantos ficam vermelhos.
   const hurt = useHurtFlash(view.self.health);
-  const shake = shakeClass(hurt, shaking);
+  // Acertou alguém: pausa curtinha e tremida leve (se a tela já treme por dano ou explosão, vale essa).
+  const hitShake = useHitFeel(view.hitsLanded);
+  const shake = shakeClass(hurt, shaking) || hitShake;
   // Modo construção (fase A): o clique constrói em vez de atacar.
   const attackHandlers = useHeldMouseAttack(aimAngle, onAim, onAttack, scope.start, bow.begin);
   usePointerAim({ frame, building, view, selfMotion, onAim });

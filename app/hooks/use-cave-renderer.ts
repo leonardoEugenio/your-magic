@@ -1,5 +1,6 @@
 "use client";
 
+import { hitStopped } from "@/app/lib/hit-stop";
 import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 import { createCaveScene, type SceneInput } from "@/app/lib/cave-scene";
 import type { Explored } from "@/app/lib/explored";
@@ -143,6 +144,8 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
         // O horário do quadro pode vir antes do último lido: nunca anda para trás.
         const elapsed = Math.max(0, now - last);
         last = Math.max(last, now);
+        // Pausa do acerto: a tela segura o mesmo quadro por um instante (só o desenho espera).
+        if (hitStopped(now)) return;
         watchQuality(elapsed);
         advance(camera.current, elapsed);
         zoom.current = approachZoom(zoom.current, zoomFor(scoped.current), elapsed, scoped.current?.scope.zoomMs);

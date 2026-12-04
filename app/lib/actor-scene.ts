@@ -5,6 +5,7 @@ import { createDashFx, DASH_FX_MS, destroyDashFx, placeDashFx, type DashFx } fro
 import { placeBanner } from "@/app/lib/carried-flag";
 import { bodyFrame, DASH_MS, FORGE_MS, gunTip, HAND, MUZZLE_MS, PUNCH_MS, SWING_MS, weaponPose } from "@/app/lib/actor-pose";
 import { nextComboMove, swingLunge } from "@/app/lib/swing-pose";
+import { createHurtParts, placeHurt } from "@/app/lib/hurt-effects";
 import { createMeleeEffects, placePunch, placeSwordSlash } from "@/app/lib/melee-effects";
 import { lookDirection } from "@/app/lib/look-direction";
 import { TILE_PX } from "@/app/lib/map-chunks";
@@ -41,6 +42,9 @@ type Actor = {
   pop: InstanceType<Pixi["Sprite"]>;
   flash: InstanceType<Pixi["Graphics"]>;
   slash: InstanceType<Pixi["Sprite"]>;
+  // Levando dano: o brilho branco por cima do corpo e o estalo.
+  hurtGlow: InstanceType<Pixi["Sprite"]>;
+  hurtSpark: InstanceType<Pixi["Sprite"]>;
   // Efeito do dash da Espada (criado no primeiro dash deste boneco).
   dashFx?: DashFx;
   // Qual golpe do combo da espada este boneco está dando (0 a 3).
@@ -81,6 +85,8 @@ function showTomb(actor: Actor, frames: Frames, at: Point, snap: (value: number)
   actor.weapon.visible = false;
   actor.fist.visible = false;
   actor.pop.visible = false;
+  actor.hurtGlow.visible = false;
+  actor.hurtSpark.visible = false;
   actor.flash.visible = false;
   actor.slash.visible = false;
   actor.whirl.visible = false;
@@ -107,6 +113,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     body.anchor.set(0.5, 1);
     const weapon = new PIXI.Sprite();
     const { slash, fist, pop } = createMeleeEffects(PIXI);
+    const { hurtGlow, hurtSpark } = createHurtParts(PIXI);
     const flash = new PIXI.Graphics().circle(0, 0, 3).fill({ color: 0xffc43a, alpha: 0.7 }).circle(0, 0, 1.5).fill(0xfff6c0);
     const whirl = createWhirl(PIXI);
     const { axeSlash, axeDust } = createAxeSwing(PIXI);
@@ -117,12 +124,12 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     bubbles.anchor.set(0.5, 1);
     bubbles.visible = false;
     bubbles.zIndex = 4;
-    box.addChild(roofShadow, body, weapon, fist, pop, flash, slash, whirl, axeSlash, axeDust, banner, bubbles);
+    box.addChild(roofShadow, body, hurtGlow, hurtSpark, weapon, fist, pop, flash, slash, whirl, axeSlash, axeDust, banner, bubbles);
     layer.addChild(box);
     const now = performance.now();
     const { steps, punches, dashes, forges } = sprite;
     return {
-      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, pop, flash, slash, combo: 0, whirl, axeSlash, axeDust, banner, roofShadow, bubbles, animating: false,
+      self, name: sprite.username, floor: 0, sprite, box, body, hurtGlow, hurtSpark, weapon, fist, pop, flash, slash, combo: 0, whirl, axeSlash, axeDust, banner, roofShadow, bubbles, animating: false,
       seen: { steps, punches, dashes, forges, heals: sprite.heals ?? 0, health: sprite.health },
       at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS, heal: -Infinity, hurt: -Infinity },
     };
@@ -223,6 +230,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         body.tint = forging ? 0xd9b8ff : 0xffffff;
         body.alpha = dashing ? 0.85 : 1;
         body.scale.x = dashing ? 1.15 : 1;
+        const hurting = placeHurt(actor, frames, body, now - actor.at.hurt);
 
         const hand = HAND[look];
         // Correndo com a bandeira: o mastro na mão, o pano tremulando e inclinado para trás.
@@ -265,7 +273,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         const bubbleTexture = bubbleFrame ? frames(SHEETS.bolhasCura, bubbleFrame) : null;
         actor.bubbles.visible = bubbleTexture !== null;
         if (bubbleTexture) actor.bubbles.texture = bubbleTexture;
-        const animating = punching || dashing || forging || spin !== null || bow !== null || sprite.carryingFlag !== undefined || bubbleFrame !== null;
+        const animating = hurting || punching || dashing || forging || spin !== null || bow !== null || sprite.carryingFlag !== undefined || bubbleFrame !== null;
         changed ||= animating || actor.animating;
         actor.animating = animating;
       }

@@ -32,8 +32,8 @@ export function PlayerSprite({ sprite, self = false, lookAngle, lift = 0 }: Spri
         className="pointer-events-none absolute bottom-full z-10 flex w-full flex-col items-center gap-px"
         style={{ marginBottom: "calc(var(--cell) * 0.72)" }}
       >
-        {/* be47: o espantalho de teste mostra o dano que levou, em cima do nome. */}
-        {sprite.dummy && <DamageNumbers health={sprite.health} />}
+        {/* O dano que os outros levaram salta em cima do nome (be47: começou no espantalho de teste). */}
+        {!self && <DamageNumbers health={sprite.health} />}
         <span className="whitespace-nowrap rounded bg-black/60 px-1 text-[10px] leading-tight text-white">{sprite.username}</span>
         {!sprite.dead && (
           <span className="block w-4/5">
