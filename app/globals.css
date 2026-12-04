@@ -216,6 +216,8 @@ body {
   background: radial-gradient(ellipse at center, transparent 45%, rgba(220, 38, 38, 0.35) 75%, rgba(185, 28, 28, 0.75) 100%);
   animation: hurt-vignette 400ms ease-out forwards;
 }
+/* Morto: as bordas da tela ficam escuras e avermelhadas enquanto espera para renascer. */
+.death-vignette { background: radial-gradient(ellipse at center, transparent 40%, rgba(69, 10, 10, 0.4) 72%, rgba(40, 6, 12, 0.8) 100%); }
 .forge-reveal { animation: forge-reveal 350ms ease-out; }
 
 /* Partículas da arma revelada (be10): saem do centro do cartão e desbotam. */
