@@ -2,7 +2,9 @@ import { directionForAngle } from "@/app/game/grid";
 import { AXE_SWING_MS, drawPose, spinPose } from "@/app/lib/actor-pose";
 import { createAxeSwing, createWhirl, placeAxeSwing, placeWhirl } from "@/app/lib/axe-whirl";
 import { placeBanner } from "@/app/lib/carried-flag";
-import { bodyFrame, DASH_MS, FORGE_MS, fistReach, gunTip, HAND, MUZZLE_MS, PUNCH_MS, slashAlpha, SWING_MS, swingLunge, weaponPose } from "@/app/lib/actor-pose";
+import { bodyFrame, DASH_MS, FORGE_MS, gunTip, HAND, MUZZLE_MS, PUNCH_MS, SWING_MS, weaponPose } from "@/app/lib/actor-pose";
+import { nextComboMove, swingLunge } from "@/app/lib/swing-pose";
+import { createMeleeEffects, placePunch, placeSwordSlash } from "@/app/lib/melee-effects";
 import { lookDirection } from "@/app/lib/look-direction";
 import { TILE_PX } from "@/app/lib/map-chunks";
 import type { Frames } from "@/app/lib/pixi-textures";
@@ -33,9 +35,13 @@ type Actor = {
   box: InstanceType<Pixi["Container"]>;
   body: InstanceType<Pixi["Sprite"]>;
   weapon: InstanceType<Pixi["Sprite"]>;
-  fist: InstanceType<Pixi["Graphics"]>;
+  fist: InstanceType<Pixi["Sprite"]>;
+  // Estalo do soco.
+  pop: InstanceType<Pixi["Sprite"]>;
   flash: InstanceType<Pixi["Graphics"]>;
-  slash: InstanceType<Pixi["Graphics"]>;
+  slash: InstanceType<Pixi["Sprite"]>;
+  // Qual golpe do combo da espada este boneco está dando (0 a 3).
+  combo: number;
   whirl: InstanceType<Pixi["Sprite"]>;
   // Golpe do machado: o corte em meia-lua (girado para a mira) e a poeira da pancada no chão.
   axeSlash: InstanceType<Pixi["Sprite"]>;
@@ -71,6 +77,7 @@ function showTomb(actor: Actor, frames: Frames, at: Point, snap: (value: number)
   body.scale.set(1);
   actor.weapon.visible = false;
   actor.fist.visible = false;
+  actor.pop.visible = false;
   actor.flash.visible = false;
   actor.slash.visible = false;
   actor.whirl.visible = false;
@@ -96,14 +103,8 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     const body = new PIXI.Sprite();
     body.anchor.set(0.5, 1);
     const weapon = new PIXI.Sprite();
-    const fist = new PIXI.Graphics().circle(0, 0, 2.4).fill(0xf2ac7c).stroke({ width: 0.8, color: 0x2a1820 });
+    const { slash, fist, pop } = createMeleeEffects(PIXI);
     const flash = new PIXI.Graphics().circle(0, 0, 3).fill({ color: 0xffc43a, alpha: 0.7 }).circle(0, 0, 1.5).fill(0xfff6c0);
-    // Rastro do golpe de espada: um arco claro à frente da mão, girado para a mira.
-    const slash = new PIXI.Graphics()
-      .arc(0, 0, 13, -1.15, 1.15).stroke({ width: 4, color: 0x9fd8ff, alpha: 0.55 })
-      .arc(0, 0, 13, -1.0, 1.0).stroke({ width: 2, color: 0xffffff, alpha: 0.95 });
-    slash.visible = false;
-    slash.zIndex = 3;
     const whirl = createWhirl(PIXI);
     const { axeSlash, axeDust } = createAxeSwing(PIXI);
     const banner = new PIXI.Sprite();
@@ -113,12 +114,12 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     bubbles.anchor.set(0.5, 1);
     bubbles.visible = false;
     bubbles.zIndex = 4;
-    box.addChild(roofShadow, body, weapon, fist, flash, slash, whirl, axeSlash, axeDust, banner, bubbles);
+    box.addChild(roofShadow, body, weapon, fist, pop, flash, slash, whirl, axeSlash, axeDust, banner, bubbles);
     layer.addChild(box);
     const now = performance.now();
     const { steps, punches, dashes, forges } = sprite;
     return {
-      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, flash, slash, whirl, axeSlash, axeDust, banner, roofShadow, bubbles, animating: false,
+      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, pop, flash, slash, combo: 0, whirl, axeSlash, axeDust, banner, roofShadow, bubbles, animating: false,
       seen: { steps, punches, dashes, forges, heals: sprite.heals ?? 0, health: sprite.health },
       at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS, heal: -Infinity, hurt: -Infinity },
     };
@@ -140,7 +141,10 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         actors.set(sprite.username, actor);
         const { seen, at } = actor;
         if (sprite.steps !== seen.steps) at.step = now;
-        if (sprite.punches !== seen.punches) at.punch = now;
+        if (sprite.punches !== seen.punches) {
+          actor.combo = nextComboMove(actor.combo, now - at.punch);
+          at.punch = now;
+        }
         if (sprite.dashes !== seen.dashes) at.dash = now;
         if (sprite.forges !== seen.forges) at.forge = now;
         if ((sprite.heals ?? 0) !== seen.heals) at.heal = now;
@@ -156,7 +160,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
       const snap = (value: number) => Math.round(value / pixel) * pixel;
       let changed = false;
       for (const actor of actors.values()) {
-        const { sprite, box, body, weapon, fist, flash } = actor;
+        const { sprite, box, body, weapon, flash } = actor;
         const at = actor.self ? frame.self : frame.others.get(actor.name);
         box.visible = at !== null && at !== undefined;
         if (!at) continue;
@@ -208,17 +212,11 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         // Correndo com a bandeira: o mastro na mão, o pano tremulando e inclinado para trás.
         placeBanner(actor.banner, frames, sprite.carryingFlag, hand, look, now);
         weapon.visible = art !== null && !sprite.carryingFlag;
-        fist.visible = art === null && u !== null;
         flash.visible = false;
-        const trail = art?.frame === "espada" && u !== null && !dashing ? slashAlpha(u) : 0;
+        placeSwordSlash(actor.slash, frames, art?.frame === "espada" && !dashing ? u : null, actor.combo, hand, lungeRad);
+        placePunch(actor, frames, art === null ? u : null, hand, lungeRad);
         placeWhirl(actor.whirl, frames, spin);
         placeAxeSwing(actor, frames, heavy && u !== null && !dashing && !spin ? u : null, hand, lungeRad);
-        actor.slash.visible = trail > 0;
-        if (trail > 0) {
-          actor.slash.position.set(hand.x, hand.y);
-          actor.slash.rotation = (aim * Math.PI) / 180;
-          actor.slash.alpha = trail;
-        }
         // Arco puxando: o quadro da corda, a mão vindo para trás e, no máximo, tremendo.
         if (!sprite.drawing) actor.drawSeen = undefined;
         else actor.drawSeen ??= now;
@@ -228,7 +226,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           const itemTexture = frames(SHEETS.itens, bow?.frame ?? art.frame);
           if (itemTexture) weapon.texture = itemTexture;
           weapon.anchor.set(art.grip.x / 16, art.grip.y / 16);
-          const pose = weaponPose(art, aim, spin ? null : u);
+          const pose = weaponPose(art, aim, spin ? null : u, actor.combo);
           // No giro o machado vai esticado para fora, na ponta do braço.
           const reach = spin ? 5 : 0;
           // Puxando o arco, o braço estica: o arco vai para a frente do corpo (a corda em "V" fica à mostra).
@@ -245,10 +243,6 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
             flash.scale.set(art.frame === "shotgun" ? 2.2 : 1);
             flash.visible = true;
           }
-        } else if (u !== null) {
-          const rad = (aim * Math.PI) / 180;
-          fist.position.set(hand.x + Math.cos(rad) * fistReach(u), hand.y + Math.sin(rad) * fistReach(u));
-          fist.zIndex = 2;
         }
         // be40: curado há pouco: as bolhas verdes sobem em volta do boneco.
         const bubbleFrame = healBubbleFrame(now - actor.at.heal);

@@ -1,4 +1,4 @@
-import { AXE_DUST_GROUND, AXE_DUST_REACH, axeDustFrame, axeSlashFrame } from "@/app/lib/actor-pose";
+import { AXE_DUST_GROUND, AXE_DUST_REACH, axeDustFrame, axeSlashFrame } from "@/app/lib/swing-pose";
 import { TILE_PX } from "@/app/lib/map-chunks";
 import type { Frames } from "@/app/lib/pixi-textures";
 import { SHEETS } from "@/app/lib/sprites";

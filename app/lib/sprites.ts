@@ -24,6 +24,7 @@ import espantalho from "@/public/sprites/personagens/espantalho.json";
 import tiles from "@/public/sprites/tiles/caverna.json";
 import bolhasCura from "@/public/sprites/efeitos/bolhas-cura.json";
 import areaExtracao from "@/public/sprites/efeitos/area-extracao.json";
+import golpes from "@/public/sprites/efeitos/golpes.json";
 import efeitoMachado from "@/public/sprites/efeitos/machado.json";
 import sucata from "@/public/sprites/tiles/sucata.json";
 import hudPlacar from "@/public/sprites/hud/placar.json";
@@ -62,6 +63,8 @@ export const SHEETS = {
   // be51: o círculo azul do evento da mineradora (144 × 144, anel de raio 64 px, 4 quadros a 8 fps).
   areaExtracao: sheet("/sprites/efeitos/area-extracao.png", areaExtracao as RawSheet),
   // Rastros do machado: o redemoinho do giro (8 quadros, um a cada 45°), o corte do golpe (4) e a poeira da pancada (4).
+  // Golpes de perto: os cortes do combo da espada (lua, varrida e estocada), o punho do soco e o estalo dele.
+  golpes: sheet("/sprites/efeitos/golpes.png", golpes as RawSheet),
   efeitoMachado: sheet("/sprites/efeitos/machado.png", efeitoMachado as RawSheet),
   casaVermelho: sheet("/sprites/construcoes/casa-vermelho.png", casaVermelho as RawSheet),
   casaAzul: sheet("/sprites/construcoes/casa-azul.png", casaAzul as RawSheet),
