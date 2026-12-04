@@ -39,7 +39,7 @@ export type AttackResult = "healing" | "health-full" | "broke" | "cracked" | "sw
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 // `capturesToWin` (be42): quantas bandeiras um time captura para vencer (a sala escolhe).
 export function createCave(map: CaveMap, capturesToWin = 1): Cave {
-  const cave: Cave = { map, flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, score: { vermelho: 0, azul: 0 }, capturesToWin, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), warehouses: noWarehouses(), groundItems: [], houses: [], notices: [] };
+  const cave: Cave = { map, flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, score: { vermelho: 0, azul: 0 }, capturesToWin, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), warehouses: noWarehouses(), groundItems: [], graves: [], houses: [], notices: [] };
   buildHouses(cave);
   // be47: um espantalho de teste ao lado de cada casa.
   for (const { id, username, team, home } of dummiesFor(cave)) pinDummy(spawnPlayer(cave, id, username, team), home);

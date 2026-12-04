@@ -212,11 +212,12 @@ ilumine onde estoura e solte partículas, para a explosão ter impacto e risco.
 - **E** o aliado não perde vida e é empurrado para cima só até a célula antes da parede
 
 #### AC-203 — Dono colado ou em cima do C4 morre na explosão
+<!-- Alterado por be54-saque-lapide: ao morrer, os itens e metade da matéria ficam na lápide (era "renasce mantendo armas e matéria") -->
 
 - **Dado** o dono parado em cima do próprio C4 (ou a 1 bloco dele), com armas e pontos de matéria
 - **Quando** ele detona
 - **Então** ele leva 100 de dano e fica na lápide onde caiu, sem ser empurrado
-- **E** depois renasce na base com 100 de vida, mantendo armas e matéria (tela de morte, e92d4cc)
+- **E** depois renasce na base com 100 de vida, só com o soco e metade da matéria; as armas e a outra metade ficam na lápide (tela de morte, e92d4cc; be54)
 
 #### AC-204 — A explosão ilumina onde estourou
 

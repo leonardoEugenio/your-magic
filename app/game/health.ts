@@ -5,6 +5,7 @@ import { type Cave, type CavePlayer, type DeathCause, type DeathView, type Posit
 import type { Weapon } from "@/app/types/weapon";
 import { countDeath } from "@/app/game/roster";
 import { DUMMY_REVIVE_MS } from "@/app/game/dummy";
+import { buryPlayer } from "@/app/game/grave";
 
 // Tempo na lápide antes de poder renascer.
 export const RESPAWN_MS = 20_000;
@@ -35,7 +36,8 @@ export function enemyAt(cave: Cave, attacker: CavePlayer | undefined, position: 
 // dano, e quem já está morto não leva mais. A armadura vestida (be37) tira a
 // resistência do tipo (`kind`; C4 e mina são explosão) e a absorção, e gasta a
 // durabilidade com o que segurou. Vida zerada: o jogador morre e fica
-// parado onde caiu (lápide) até renascer, com `cause` dizendo como morreu.
+// parado onde caiu (lápide) até renascer, com `cause` dizendo como morreu. be54: os itens e metade dos
+// materiais ficam na lápide (app/game/grave.ts).
 export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, target: CavePlayer, amount: number, cause: DeathCause, kind: HitKind = hitKindOf(cause)): DamageResult {
   if (target.dead) return "died";
   if (attacker && (attacker.id === target.id || attacker.team === target.team)) return "ally";
@@ -52,15 +54,20 @@ export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, targe
   if (target.health > 0) return "hurt";
 
   // be47: o espantalho volta sozinho em DUMMY_REVIVE_MS e não conta no placar.
-  target.dead = { cause, killer: attacker?.username, until: Date.now() + (target.dummy ? DUMMY_REVIVE_MS : RESPAWN_MS) };
+  const now = Date.now();
+  target.dead = { cause, killer: attacker?.username, until: now + (target.dummy ? DUMMY_REVIVE_MS : RESPAWN_MS) };
+  target.looting = undefined;
   if (target.dummy) return "died";
   countDeath(target, attacker);
+  // be54: o que ele levava (itens e metade dos materiais) fica na lápide onde caiu.
+  buryPlayer(cave, target, now);
   // Cheat de teste: renasce na hora, sem esperar a lápide.
   if (cheatOn(target, "autoRespawn")) respawnPlayer(cave, target, Infinity);
   return "died";
 }
 
-// Renasce na base do time com a vida cheia, mantendo armas e pontos de matéria.
+// Renasce na base do time com a vida cheia. be54: só com o soco e o que sobrou dos materiais (o resto ficou
+// na lápide); o material industrial e a munição continuam com ele.
 // Só vale depois do tempo na lápide. Devolve true se renasceu.
 export function respawnPlayer(cave: Cave, player: CavePlayer, now = Date.now()): boolean {
   if (!player.dead || now < player.dead.until - RESPAWN_GRACE_MS) return false;

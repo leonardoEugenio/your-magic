@@ -45,6 +45,10 @@ export function handleGameMessage(game: Game, socket: WebSocket, playerId: strin
     if (result === "not-sellable") send(socket, { type: "error", code: "NAO_VENDE", message: SELL_ERROR_MESSAGES.NAO_VENDE });
     return;
   }
+  if (message.type === "lootItem") {
+    if (cave.lootItem(playerId, message.graveId, message.from, message.to)) views.now();
+    return;
+  }
   if (message.type === "discardItem") {
     if (cave.discardItem(playerId, message.from)) views.now();
     return;

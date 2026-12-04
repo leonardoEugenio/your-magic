@@ -181,7 +181,7 @@ describe("a armadura protege", () => {
     expect(resistedPushCells(3, testArmor({ knockbackResistance: 50 }).weapon.armor)).toBe(2);
   });
 
-  it("@spec:AC-359 vida extra sobe o máximo sem curar; tirar corta ao máximo de 100; renascer volta cheio", () => {
+  it("@spec:AC-359 vida extra sobe o máximo sem curar; tirar corta ao máximo de 100; morrer leva a armadura e renasce com 100", () => {
     const { cave, p1 } = setup();
     p1.health = 80;
     const extra = testArmor({ extraHealth: 30 });
@@ -196,10 +196,13 @@ describe("a armadura protege", () => {
     expect(maxHealthOf(p1)).toBe(MAX_HEALTH);
     expect(p1.health).toBe(MAX_HEALTH);
 
-    p1.armor = extra;
-    p1.dead = { cause: SWORD, until: 0 };
-    expect(respawnPlayer(cave, p1, 1)).toBe(true);
-    expect(p1.health).toBe(130);
+    // be54: a armadura vai para a lápide; renasce sem ela, com a vida máxima de 100.
+    const enemy = enemyOf(cave);
+    enemy.armor = extra;
+    expect(damagePlayer(cave, p1, enemy, 500, SWORD)).toBe("died");
+    expect(respawnPlayer(cave, enemy, Infinity)).toBe(true);
+    expect(enemy.armor).toBeNull();
+    expect(enemy.health).toBe(MAX_HEALTH);
   });
 
   it("@spec:AC-360 a durabilidade cai com o dano segurado e, zerada, a armadura quebra", () => {
@@ -224,7 +227,7 @@ describe("a armadura protege", () => {
     expect(enemy.armor?.weapon.name).toBe("Armadura de Pedra Pesada");
   });
 
-  it("@spec:AC-361 a armadura continua vestida depois de morrer e renascer", () => {
+  it("@spec:AC-361 a armadura vai para a lápide ao morrer e ele renasce sem ela", () => {
     const { cave, p1 } = setup();
     const enemy = enemyOf(cave);
     wear(enemy, "armadura-leve");
@@ -232,6 +235,7 @@ describe("a armadura protege", () => {
     expect(damagePlayer(cave, p1, enemy, 500, SWORD)).toBe("died");
     expect(respawnPlayer(cave, enemy, Infinity)).toBe(true);
 
-    expect(enemy.armor?.weapon.name).toBe("Armadura de Pedra Leve");
+    expect(enemy.armor).toBeNull();
+    expect(cave.graves.at(-1)?.armor?.weapon.name).toBe("Armadura de Pedra Leve");
   });
 });

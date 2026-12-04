@@ -197,6 +197,8 @@ export type CavePlayer = {
   healing?: { slot: WeaponSlot; targetId: string; endsAt: number };
   // be40: quantas vezes foi curado (a tela solta as bolhas verdes a cada mudança).
   heals?: number;
+  // be54: saqueando uma lápide (tecla F): os materiais vêm em `endsAt`; `done` = completou e pode tirar itens.
+  looting?: { graveId: number; endsAt: number; done: boolean };
 };
 
 // Dash em andamento (be22): passo de 8 direções, células que faltam, ritmo e
@@ -293,6 +295,8 @@ export type Cave = {
   warehouses: Record<Team, Warehouse | null>;
   // Itens largados no chão com a tecla G (app/game/ground-items.ts).
   groundItems: GroundItem[];
+  // be54: lápides de quem morreu, com o que ele levava (app/game/grave.ts). A mais antiga primeiro.
+  graves: Grave[];
   // Casa inicial de cada time, em volta da bandeira (app/game/house.ts).
   houses: House[];
   // Mineradora da terra de ninguém (be19), se o mapa tiver uma.
@@ -306,6 +310,26 @@ export type Cave = {
 // Item solto no chão: a arma (ou o que for) como estava no espaço, onde caiu, quem soltou
 // (só ele espera um instante para pegar de novo) e quando some sozinho.
 export type GroundItem = { id: number; slot: WeaponSlot; at: Position; dropperId: string; pickableAt: number; expiresAt: number };
+
+// be54: lápide de quem morreu (app/game/grave.ts): onde caiu (posição contínua), de quem era, os itens e os
+// materiais que ficaram nela e quando some.
+export type Grave = {
+  id: number;
+  at: { x: number; y: number };
+  ownerId: string;
+  ownerName: string;
+  slots: (WeaponSlot | null)[];
+  backpack: (WeaponSlot | null)[];
+  armor: WeaponSlot | null;
+  points: number;
+  expiresAt: number;
+};
+
+// be54: lápide à vista (coordenadas da view) e o que a tela precisa do saque: o convite do F (com os
+// segundos que faltam, saqueando) e o painel da lápide aberta (os itens dela).
+export type VisibleGrave = { id: number; x: number; y: number; owner: string };
+export type LootHintView = { at: Position; remainingMs?: number };
+export type GravePanelView = { graveId: number; owner: string; slots: (SlotView | null)[]; backpack: (SlotView | null)[]; armor: SlotView | null };
 
 // Casa (fase B): quadrado de `size` células com canto em (x, y), paredes na
 // borda, porta e escada para o andar de cima (o telhado).
@@ -460,6 +484,11 @@ export type PlayerView = {
   canSell?: boolean;
   // Itens no chão em células visíveis (coordenadas da view).
   groundItems?: VisibleGroundItem[];
+  // be54: lápides à vista (só as de quem já renasceu: a do morto é o próprio boneco caído), o convite
+  // "F: Saquear corpo" e o painel da lápide que o jogador terminou de saquear.
+  graves?: VisibleGrave[];
+  lootHint?: LootHintView;
+  gravePanel?: GravePanelView;
   team: Team;
   aimAngle?: number;
   projectiles: VisibleProjectile[];

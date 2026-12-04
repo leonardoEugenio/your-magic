@@ -80,6 +80,13 @@ export function removeItem(player: CavePlayer, ref: ItemRef): WeaponSlot | null 
   return slot;
 }
 
+// be54: põe um item que veio de fora (a lápide) num espaço VAZIO onde ele cabe. Devolve false se não coube.
+export function placeItem(player: CavePlayer, to: ItemRef, slot: WeaponSlot): boolean {
+  if (read(player, to) !== null || !fits(slot, to.area)) return false;
+  write(player, to, slot);
+  return true;
+}
+
 // Primeiro espaço vazio da mochila (-1 se cheia).
 export function freeBackpackSlot(player: CavePlayer): number {
   return player.backpack.findIndex((slot) => slot === null);

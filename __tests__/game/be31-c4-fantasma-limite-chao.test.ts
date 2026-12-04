@@ -3,7 +3,7 @@ import { GROUND_ITEM_LIMIT, detonate } from "@/app/game/charge";
 import { buildView } from "@/app/game/vision";
 import { normalizeWeapon } from "@/app/game/weapon";
 import { punchValues } from "@/app/lib/weapon-schema";
-import type { Cave } from "@/app/types/cave";
+import type { Cave, CavePlayer } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
 import { setup } from "@/test-utils/cave-fixture";
 
@@ -69,14 +69,21 @@ describe("be31 — limite de itens no chão", () => {
   });
 
   it("@spec:AC-320 explodir libera espaço no chão", () => {
-    const { cave } = withC4();
+    const { cave, p1 } = withC4();
     fillGround(cave, 20);
     expect(attack(cave, "p1", 1000)).toBe("ground-full");
     detonate(cave, "outro", 1000);
+    takeBackFromGrave(cave, p1);
     expect(attack(cave, "p1", 5000)).toBe("planted");
     expect(cave.charges).toHaveLength(1);
   });
 });
+
+// be54: quem morre na explosão deixa a barra na lápide; estes testes só querem o C4 de volta na mão.
+function takeBackFromGrave(cave: Cave, player: CavePlayer): void {
+  const grave = cave.graves.find((candidate) => candidate.ownerId === player.id);
+  if (grave) player.slots = grave.slots;
+}
 
 describe("be31 — no máximo 2 C4 empilhados", () => {
   it("@spec:AC-321 o terceiro C4 na mesma célula é recusado sem gastar carga e avisa", () => {
@@ -104,6 +111,7 @@ describe("be31 — no máximo 2 C4 empilhados", () => {
     detonate(cave, "p1", 6000);
     p1.health = 100;
     p1.dead = undefined;
+    takeBackFromGrave(cave, p1);
     expect(attack(cave, "p1", 9000)).toBe("planted");
     expect(attack(cave, "p1", 13000)).toBe("planted");
     expect(cave.charges).toHaveLength(2);

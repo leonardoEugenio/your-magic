@@ -194,6 +194,8 @@ para sentir o golpe.
 
 ## Suposições
 
+<!-- Hoje (be54-saque-lapide): ASM-093 não vale mais para armas e matéria. Ao morrer, os itens e metade dos pontos de matéria ficam na lápide; ele renasce só com o soco e a outra metade. -->
+
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-093 | Vida zerada renasce na hora na base do time com 100 de vida, mantendo armas e pontos de matéria | confirmada | Usuário escolheu "Renasce na base" em 2026-11-28 |

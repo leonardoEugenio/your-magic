@@ -80,7 +80,7 @@ describe("C4 empurra quem sobrevive", () => {
     expect(ally.position).toEqual({ x: 8, y: 2 });
   });
 
-  it("@spec:AC-203 dono em cima ou colado no C4 morre sem ser empurrado e renasce na base com armas e matéria", () => {
+  it("@spec:AC-203 dono em cima ou colado no C4 morre sem ser empurrado e renasce na base só com o soco e metade da matéria", () => {
     for (const start of [{ x: 8, y: 2 }, { x: 9, y: 2 }]) {
       const { cave, p1 } = openCave();
       p1.position = { ...start };
@@ -93,8 +93,10 @@ describe("C4 empurra quem sobrevive", () => {
       expect(p1.position).toEqual(start);
       expect(respawnPlayer(cave, p1, p1.dead!.until)).toBe(true);
       expect(p1.health).toBe(100);
-      expect(p1.points).toBe(7);
-      expect(p1.slots[1]?.weapon.name).toBe("C4");
+      // be54: a arma e metade da matéria (3 de 7) ficaram na lápide.
+      expect(p1.points).toBe(4);
+      expect(p1.slots[1]).toBeNull();
+      expect(cave.graves.at(-1)?.slots[1]?.weapon.name).toBe("C4");
       // Renasceu na base vermelha (em volta de 4,4) e ficou onde renasceu.
       expect(Math.abs(p1.position.x - 4)).toBeLessThanOrEqual(2);
       expect(Math.abs(p1.position.y - 4)).toBeLessThanOrEqual(2);

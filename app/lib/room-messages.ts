@@ -44,6 +44,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   // be45: arrastar um item para a área "Vender" (perto da própria loja) ou "Jogar fora" (cai no chão, como o G).
   z.object({ type: z.literal("sellItem"), from: itemRefSchema }),
   z.object({ type: z.literal("discardItem"), from: itemRefSchema }),
+  // be54: arrastar um item do painel da lápide saqueada (`from`, na lápide) para um espaço do próprio inventário (`to`).
+  z.object({ type: z.literal("lootItem"), graveId: z.number().int().min(1), from: itemRefSchema, to: itemRefSchema }),
   // Arco: começa a puxar a corda (o tiro sai no "attack", ao soltar) ou desiste.
   z.object({ type: z.literal("draw"), on: z.boolean() }),
   z.object({ type: z.literal("selectSlot"), slot: z.number().int().min(0).max(SLOT_COUNT - 1) }),

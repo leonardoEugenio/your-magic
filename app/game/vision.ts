@@ -10,6 +10,7 @@ import type {
   SpriteState,
   VisiblePlayer,
   VisibleProjectile,
+  VisibleGrave,
 } from "@/app/types/cave";
 import { MAX_HEALTH, VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import { sightBlockers, structureView } from "@/app/game/structures";
@@ -37,6 +38,7 @@ import { nearOwnShop, shopIsNearest } from "@/app/game/shop-counter";
 import { sellValue } from "@/app/game/shop";
 import { healHintView } from "@/app/game/potion";
 import { groundItemsView } from "@/app/game/ground-items";
+import { graveInReach, openGrave } from "@/app/game/grave";
 
 const HIDDEN = " ";
 const keyOf = ({ x, y }: Position): string => `${x},${y}`;
@@ -183,6 +185,33 @@ function withFKeyTargets(cave: Cave, me: CavePlayer, now: number) {
   return { ...(flag && { flagPickup: { x: Math.round(flag.at.x), y: Math.round(flag.at.y) } }), ...(dock && { batteryDock: dock }) };
 }
 
+// be54: lápides à vista, em coordenadas da view. A de quem ainda está morto fica de fora: o boneco caído já é a lápide.
+function gravesView(cave: Cave, originX: number, originY: number, seen: (cell: Position) => boolean): VisibleGrave[] {
+  const graves: VisibleGrave[] = [];
+  for (const { id, at, ownerId, ownerName } of cave.graves) {
+    if (cave.players.get(ownerId)?.dead) continue;
+    const cell = { x: Math.round(at.x) - originX, y: Math.round(at.y) - originY };
+    if (seen(cell)) graves.push({ id, x: at.x - originX, y: at.y - originY, owner: ownerName });
+  }
+  return graves;
+}
+
+// be54: o convite "F: Saquear corpo" (com os segundos que faltam, saqueando) e o painel da lápide aberta.
+function withLoot(cave: Cave, me: CavePlayer, now: number) {
+  const open = openGrave(cave, me);
+  if (open) {
+    const panel = { graveId: open.id, owner: open.ownerName, slots: open.slots.map(slotViewOrNull), backpack: open.backpack.map(slotViewOrNull), armor: slotViewOrNull(open.armor) };
+    return { gravePanel: panel };
+  }
+  const looting = me.looting;
+  const grave = looting ? cave.graves.find((candidate) => candidate.id === looting.graveId) : graveInReach(cave, me);
+  if (!grave) return {};
+  const at = { x: Math.round(grave.at.x), y: Math.round(grave.at.y) };
+  return { lootHint: looting ? { at, remainingMs: Math.max(0, looting.endsAt - now) } : { at } };
+}
+
+const slotViewOrNull = (slot: WeaponSlot | null): SlotView | null => (slot ? slotView(slot) : null);
+
 export function buildView(cave: Cave, playerId: string, now = Date.now()): PlayerView {
   const me = cave.players.get(playerId);
   if (!me) throw new Error(`Jogador ${playerId} não está na caverna`);
@@ -300,7 +329,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     plantedCharges: cave.charges.filter((charge) => charge.ownerId === playerId).length,
     team: me.team,
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, groundItems: groundItemsView(cave, originX, originY, seenFrom), ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), ...withHealHint(cave, me), ...withFKeyTargets(cave, me, now), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
+    ...{ projectiles, cracks, charges, explosions, groundItems: groundItemsView(cave, originX, originY, seenFrom), graves: gravesView(cave, originX, originY, seenFrom), ...withLoot(cave, me, now), ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), ...withHealHint(cave, me), ...withFKeyTargets(cave, me, now), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
     lit: litInView,
     roster: rosterView(cave),
     ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),

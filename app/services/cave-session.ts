@@ -21,6 +21,7 @@ import { setDrawing } from "@/app/game/draw";
 import { dropFlag, grabFlag, MATCH_RESTART_MS, stepFlags } from "@/app/game/ctf";
 import { dockBattery } from "@/app/game/battery-dock";
 import { discardItem, dropHeldItem, stepGroundItems } from "@/app/game/ground-items";
+import { lootItem, startLooting, stepGraves } from "@/app/game/grave";
 import { transfer, type TransferResult } from "@/app/game/warehouse";
 import type { ResourceId, TransferAmount, TransferDirection } from "@/app/types/resources";
 import { moveItem, quickMove, type ItemRef } from "@/app/game/inventory";
@@ -91,8 +92,11 @@ export type CaveSession = {
   detonate(playerId: string): boolean;
   // Tecla F perto da torreta do próprio time (be39): recarrega. "far" = não há torreta por perto (aí F detona o C4).
   reloadTurret(playerId: string): TurretReloadResult;
-  // be44, tecla F: pega a bandeira inimiga ao alcance ou, sem ela, encaixa a bateria na mineradora. Devolve true se fez algo.
+  // be44, tecla F: pega a bandeira inimiga ao alcance ou, sem ela, encaixa a bateria na mineradora; be54: sem
+  // nada disso, começa a saquear a lápide ao alcance. Devolve true se fez algo.
   interact(playerId: string): boolean;
+  // be54: tira um item da lápide saqueada para um espaço vazio do próprio inventário. Devolve true se tirou.
+  lootItem(playerId: string, graveId: number, from: ItemRef, to: ItemRef): boolean;
   // be40: tecla F com poção na mão e aliado ferido colado: começa a curar ele. Devolve true se começou.
   healAlly(playerId: string): boolean;
   // Está na lápide? Morto não anda, não ataca nem compra.
@@ -222,7 +226,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       const grounded = stepGroundItems(cave, now());
       const healed = stepPotions(cave, now());
       const revived = stepDummies(cave, now());
-      return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined || turrets || grounded || healed || revived;
+      const graves = stepGraves(cave, now());
+      return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined || turrets || grounded || healed || revived || graves;
     },
 
     // Devolve true se a seleção mudou.
@@ -327,7 +332,12 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       const player = cave.players.get(playerId);
       if (!player) return false;
       const at = now();
-      return grabFlag(cave, player, at) || dockBattery(cave, player, at);
+      return grabFlag(cave, player, at) || dockBattery(cave, player, at) || startLooting(cave, player, at);
+    },
+
+    lootItem(playerId, graveId, from, to) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && lootItem(cave, player, graveId, from, to);
     },
 
     viewFor(playerId) {
