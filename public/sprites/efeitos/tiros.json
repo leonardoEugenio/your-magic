@@ -1,0 +1,172 @@
+{
+ "frames": {
+  "clarao-pistola-0": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0.5
+   }
+  },
+  "clarao-pistola-1": {
+   "frame": {
+    "x": 37,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0.5
+   }
+  },
+  "clarao-shotgun-0": {
+   "frame": {
+    "x": 0,
+    "y": 29,
+    "w": 28,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 28
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0.5
+   }
+  },
+  "clarao-shotgun-1": {
+   "frame": {
+    "x": 37,
+    "y": 29,
+    "w": 28,
+    "h": 28
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 28,
+    "h": 28
+   },
+   "sourceSize": {
+    "w": 28,
+    "h": 28
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0.5
+   }
+  },
+  "clarao-sniper-0": {
+   "frame": {
+    "x": 0,
+    "y": 58,
+    "w": 36,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 36,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 36,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0.5
+   }
+  },
+  "clarao-sniper-1": {
+   "frame": {
+    "x": 37,
+    "y": 58,
+    "w": 36,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 36,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 36,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0.5
+   }
+  }
+ },
+ "animations": {
+  "clarao-pistola": [
+   "clarao-pistola-0",
+   "clarao-pistola-1"
+  ],
+  "clarao-shotgun": [
+   "clarao-shotgun-0",
+   "clarao-shotgun-1"
+  ],
+  "clarao-sniper": [
+   "clarao-sniper-0",
+   "clarao-sniper-1"
+  ]
+ },
+ "meta": {
+  "app": "your-magic pixel-art",
+  "image": "tiros.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 73,
+   "h": 86
+  },
+  "scale": "1"
+ }
+}

@@ -243,6 +243,16 @@ body {
   background-repeat: no-repeat;
   animation: projectile-frames 166ms steps(2) infinite;
 }
+/* Faísca onde o tiro bate: 4 quadros da folha efeitos/impactos, uma vez só, e some. */
+@keyframes shot-impact-hide {
+  0%, 99% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.shot-impact {
+  image-rendering: pixelated;
+  background-repeat: no-repeat;
+  animation: projectile-frames 220ms steps(4) forwards, shot-impact-hide 220ms linear forwards;
+}
 
 /* Boneco em cima do telhado (fase B): um pouco maior, com sombra no chão. */
 .on-roof { transform-origin: center; scale: 1.12; filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.6)); }

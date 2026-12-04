@@ -3,6 +3,7 @@ import type { CSSProperties, ReactNode, RefObject } from "react";
 import { C4Sprite } from "@/app/components/cave/c4-sprite";
 import { GroundItems } from "@/app/components/cave/ground-items";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
+import { ShotImpacts } from "@/app/components/cave/shot-impacts";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { WallDebris } from "@/app/components/cave/wall-debris";
 import type { BreakingCell } from "@/app/hooks/use-cave-motion";
@@ -60,6 +61,7 @@ export function CameraLayer({ layerRef, view, username, breaking, children }: Pr
           <ProjectileSprite projectile={projectile} />
         </div>
       ))}
+      <ShotImpacts view={view} />
       {others.map((other) => (
         <OtherPlayer key={other.username} player={other} lift={towerLiftCells(view, other.floor ?? 0, other.at?.x ?? origin.x + other.x, other.at?.y ?? origin.y + other.y)} />
       ))}

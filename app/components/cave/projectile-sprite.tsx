@@ -11,7 +11,7 @@ const SHEET_URL = "/sprites/efeitos/projeteis.png";
 const TILE_PX = 16;
 const DEFAULT_WIDTH = 0.35;
 
-function spriteFor(projectile: VisibleProjectile): SpriteName {
+export function spriteFor(projectile: VisibleProjectile): SpriteName {
   if (["Pistola", "Sniper", "Shotgun", "Torreta"].includes(projectile.weapon ?? "")) return "bala";
   if (projectile.weapon === "Arco") return "flecha";
   return "tiro";

@@ -41,6 +41,16 @@ export type WeaponPose = { rotation: number; dx: number; dy: number; scale: numb
 // Espada e picareta varrem um arco; pistola e arco recuam; a bomba pula.
 // `comboMove`: qual golpe do combo da espada está sendo dado (0 a 3).
 const radians = (degrees: number) => (degrees * Math.PI) / 180;
+// Quanto o cano levanta no coice do tiro, em graus (a shotgun é a que mais chuta).
+const DEFAULT_KICK = 10;
+const GUN_KICK: Record<string, number> = { shotgun: 16, sniper: 7 };
+
+// Quadro do clarão do tiro (folha efeitos/tiros): cada arma tem o seu; `sinceMs` desde o disparo.
+export function muzzleFrame(weaponFrame: string, sinceMs: number): string {
+  const gun = weaponFrame === "shotgun" || weaponFrame === "sniper" ? weaponFrame : "pistola";
+  return `clarao-${gun}-${sinceMs < MUZZLE_MS / 2 ? 0 : 1}`;
+}
+
 export function weaponPose(art: WeaponArt, aimDegrees: number, u: number | null, comboMove = 0): WeaponPose {
   const aim = radians(aimDegrees);
   let rotation = art.motion === "toss" ? 0 : aim - radians(art.baseAngle);
@@ -54,6 +64,8 @@ export function weaponPose(art: WeaponArt, aimDegrees: number, u: number | null,
       scale = 1 + 0.3 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - windupEnd(art.frame === "machado")) / 0.4)));
     } else if (art.motion === "recoil") {
       push = -3 * (1 - u);
+      // Arma de fogo dá um coice: o cano levanta e volta (mirando para a esquerda, o desenho está espelhado).
+      if (art.muzzle) rotation += radians(GUN_KICK[art.frame] ?? DEFAULT_KICK) * (1 - u) ** 2 * (Math.cos(aim) < 0 ? 1 : -1);
     } else {
       scale = 1 + 0.35 * Math.sin(Math.PI * u);
     }

@@ -25,6 +25,7 @@ import tiles from "@/public/sprites/tiles/caverna.json";
 import bolhasCura from "@/public/sprites/efeitos/bolhas-cura.json";
 import areaExtracao from "@/public/sprites/efeitos/area-extracao.json";
 import dashEspada from "@/public/sprites/efeitos/dash-espada.json";
+import tiros from "@/public/sprites/efeitos/tiros.json";
 import golpes from "@/public/sprites/efeitos/golpes.json";
 import efeitoMachado from "@/public/sprites/efeitos/machado.json";
 import sucata from "@/public/sprites/tiles/sucata.json";
@@ -66,6 +67,8 @@ export const SHEETS = {
   // Rastros do machado: o redemoinho do giro (8 quadros, um a cada 45°), o corte do golpe (4) e a poeira da pancada (4).
   // Dash da Espada (clique direito): o risco de lâmina, o corte da chegada e as faíscas.
   dashEspada: sheet("/sprites/efeitos/dash-espada.png", dashEspada as RawSheet),
+  // Clarão na boca do cano de cada arma de fogo (2 quadros: o estouro e o resto apagando).
+  tiros: sheet("/sprites/efeitos/tiros.png", tiros as RawSheet),
   // Golpes de perto: os cortes do combo da espada (lua, varrida e estocada), o punho do soco e o estalo dele.
   golpes: sheet("/sprites/efeitos/golpes.png", golpes as RawSheet),
   efeitoMachado: sheet("/sprites/efeitos/machado.png", efeitoMachado as RawSheet),

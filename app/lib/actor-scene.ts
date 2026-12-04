@@ -3,7 +3,7 @@ import { AXE_SWING_MS, drawPose, spinPose } from "@/app/lib/actor-pose";
 import { createAxeSwing, createWhirl, placeAxeSwing, placeWhirl } from "@/app/lib/axe-whirl";
 import { createDashFx, DASH_FX_MS, destroyDashFx, placeDashFx, type DashFx } from "@/app/lib/dash-scene";
 import { placeBanner } from "@/app/lib/carried-flag";
-import { bodyFrame, DASH_MS, FORGE_MS, gunTip, HAND, MUZZLE_MS, PUNCH_MS, SWING_MS, weaponPose } from "@/app/lib/actor-pose";
+import { bodyFrame, DASH_MS, FORGE_MS, gunTip, HAND, MUZZLE_MS, muzzleFrame, PUNCH_MS, SWING_MS, weaponPose } from "@/app/lib/actor-pose";
 import { nextComboMove, swingLunge } from "@/app/lib/swing-pose";
 import { createHurtParts, placeHurt } from "@/app/lib/hurt-effects";
 import { createMeleeEffects, placePunch, placeSwordSlash } from "@/app/lib/melee-effects";
@@ -40,7 +40,7 @@ type Actor = {
   fist: InstanceType<Pixi["Sprite"]>;
   // Estalo do soco.
   pop: InstanceType<Pixi["Sprite"]>;
-  flash: InstanceType<Pixi["Graphics"]>;
+  flash: InstanceType<Pixi["Sprite"]>;
   slash: InstanceType<Pixi["Sprite"]>;
   // Levando dano: o brilho branco por cima do corpo e o estalo.
   hurtGlow: InstanceType<Pixi["Sprite"]>;
@@ -114,7 +114,10 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     const weapon = new PIXI.Sprite();
     const { slash, fist, pop } = createMeleeEffects(PIXI);
     const { hurtGlow, hurtSpark } = createHurtParts(PIXI);
-    const flash = new PIXI.Graphics().circle(0, 0, 3).fill({ color: 0xffc43a, alpha: 0.7 }).circle(0, 0, 1.5).fill(0xfff6c0);
+    // Clarão do tiro: o desenho sai da boca do cano, virado para a mira.
+    const flash = new PIXI.Sprite();
+    flash.anchor.set(0, 0.5);
+    flash.zIndex = 2;
     const whirl = createWhirl(PIXI);
     const { axeSlash, axeDust } = createAxeSwing(PIXI);
     const banner = new PIXI.Sprite();
@@ -262,9 +265,9 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           weapon.zIndex = look === "up" ? -1 : 1;
           const tip = gunTip(art, aim, u, look);
           if (tip && u !== null && u * PUNCH_MS < MUZZLE_MS) {
+            flash.texture = frames(SHEETS.tiros, muzzleFrame(art.frame, u * PUNCH_MS)) ?? flash.texture;
             flash.position.set(tip.x, tip.y);
-            // A shotgun solta um clarão bem maior (são 5 chumbos de uma vez).
-            flash.scale.set(art.frame === "shotgun" ? 2.2 : 1);
+            flash.rotation = pose.rotation;
             flash.visible = true;
           }
         }
