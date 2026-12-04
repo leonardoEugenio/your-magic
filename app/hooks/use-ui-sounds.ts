@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { playHeardSounds, playLocalSound } from "@/app/lib/sound-player";
+import { playHeardSounds, playLocalSound, preloadSounds } from "@/app/lib/sound-player";
+import { loadSprites } from "@/app/lib/sprites";
 import type { PlayerView, Position } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 
@@ -47,4 +48,14 @@ export function useChargeSound(view: PlayerView): void {
     known.current = new Set(cells.map((cell) => `${cell.x},${cell.y}`));
     if (self) playHeardSounds(fresh.map((cell) => ({ key: "c4-planta" as const, dx: cell.x + 0.5 - self.x, dy: cell.y + 0.5 - self.y })));
   }, [view]);
+}
+
+// Na sala, enquanto todos esperam o começo: baixa o que a partida vai usar, na ordem em que a tela
+// precisa (o motor e a arte primeiro, que a caverna espera para aparecer; os sons depois, que não
+// seguram nada). Assim a partida abre na hora, e a tela inicial continua leve.
+export function useMatchPrefetch(inRoom: boolean): void {
+  useEffect(() => {
+    if (!inRoom) return;
+    void Promise.all([import("pixi.js"), loadSprites()]).then(preloadSounds);
+  }, [inRoom]);
 }

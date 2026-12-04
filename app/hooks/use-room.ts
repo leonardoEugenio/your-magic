@@ -1,6 +1,7 @@
 "use client";
 
 import { preloadSounds } from "@/app/lib/sound-player";
+import { loadSprites } from "@/app/lib/sprites";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { towerSideVeto } from "@/app/lib/tower-lift";
 import { useScopeState } from "@/app/hooks/use-scope";
@@ -79,7 +80,9 @@ export function useRoom() {
         return;
       }
       if (message.type === "view") {
-        if (!viewRef.current) preloadSounds(); // primeira view: baixa os sons antes do primeiro toque
+        // Primeira view: baixa os sons antes do primeiro toque, mas só depois da arte, que a caverna
+        // espera para aparecer (quem passou pela sala já tem tudo; isto cobre quem chega direto).
+        if (!viewRef.current) void loadSprites().then(preloadSounds);
         viewRef.current = decodeView(message.view, viewRef.current);
         reconcile(selfMotion, viewRef.current, performance.now());
         setView(viewRef.current);

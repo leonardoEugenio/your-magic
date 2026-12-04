@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { HomeScreen } from "@/app/components/menu/home-screen";
 import { LobbyScreen } from "@/app/components/menu/lobby-screen";
-import { useMenuClickSound } from "@/app/hooks/use-ui-sounds";
+import { useMatchPrefetch, useMenuClickSound } from "@/app/hooks/use-ui-sounds";
 import type { CaptureGoal, LobbyView, RoomSummary } from "@/app/game/lobby";
 import type { Team } from "@/app/types/room";
 
@@ -30,6 +30,7 @@ type Props = {
 // vai direto para ela.
 export function MenuFlow({ lobby, connected, error, rooms, onRefresh, onCreate, onJoin, onTeam, onStart, onLeave }: Props) {
   useMenuClickSound();
+  useMatchPrefetch(lobby !== null);
   const [outside, setOutside] = useState(() => lobby !== null);
   const inRoom = lobby !== null;
 
