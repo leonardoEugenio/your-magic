@@ -1,6 +1,6 @@
 import { directionForAngle } from "@/app/game/grid";
 import { AXE_SWING_MS, drawPose, spinPose } from "@/app/lib/actor-pose";
-import { createWhirl, placeWhirl } from "@/app/lib/axe-whirl";
+import { createAxeSwing, createWhirl, placeAxeSwing, placeWhirl } from "@/app/lib/axe-whirl";
 import { placeBanner } from "@/app/lib/carried-flag";
 import { bodyFrame, DASH_MS, FORGE_MS, fistReach, gunTip, HAND, MUZZLE_MS, PUNCH_MS, slashAlpha, SWING_MS, swingLunge, weaponPose } from "@/app/lib/actor-pose";
 import { lookDirection } from "@/app/lib/look-direction";
@@ -36,7 +36,10 @@ type Actor = {
   fist: InstanceType<Pixi["Graphics"]>;
   flash: InstanceType<Pixi["Graphics"]>;
   slash: InstanceType<Pixi["Graphics"]>;
-  whirl: InstanceType<Pixi["Graphics"]>;
+  whirl: InstanceType<Pixi["Sprite"]>;
+  // Golpe do machado: o corte em meia-lua (girado para a mira) e a poeira da pancada no chão.
+  axeSlash: InstanceType<Pixi["Sprite"]>;
+  axeDust: InstanceType<Pixi["Sprite"]>;
   // Bandeira inimiga na mão (pique bandeira).
   banner: InstanceType<Pixi["Sprite"]>;
   roofShadow: InstanceType<Pixi["Graphics"]>;
@@ -70,6 +73,9 @@ function showTomb(actor: Actor, frames: Frames, at: Point, snap: (value: number)
   actor.fist.visible = false;
   actor.flash.visible = false;
   actor.slash.visible = false;
+  actor.whirl.visible = false;
+  actor.axeSlash.visible = false;
+  actor.axeDust.visible = false;
   actor.bubbles.visible = false;
   box.position.set(snap((at.x + 0.5) * TILE_PX), snap((at.y + 0.8) * TILE_PX));
   box.zIndex = actor.floor * 10_000 + box.position.y;
@@ -99,6 +105,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     slash.visible = false;
     slash.zIndex = 3;
     const whirl = createWhirl(PIXI);
+    const { axeSlash, axeDust } = createAxeSwing(PIXI);
     const banner = new PIXI.Sprite();
     banner.anchor.set(0.3, 1);
     banner.visible = false;
@@ -106,12 +113,12 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     bubbles.anchor.set(0.5, 1);
     bubbles.visible = false;
     bubbles.zIndex = 4;
-    box.addChild(roofShadow, body, weapon, fist, flash, slash, whirl, banner, bubbles);
+    box.addChild(roofShadow, body, weapon, fist, flash, slash, whirl, axeSlash, axeDust, banner, bubbles);
     layer.addChild(box);
     const now = performance.now();
     const { steps, punches, dashes, forges } = sprite;
     return {
-      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, flash, slash, whirl, banner, roofShadow, bubbles, animating: false,
+      self, name: sprite.username, floor: 0, sprite, box, body, weapon, fist, flash, slash, whirl, axeSlash, axeDust, banner, roofShadow, bubbles, animating: false,
       seen: { steps, punches, dashes, forges, heals: sprite.heals ?? 0, health: sprite.health },
       at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS, heal: -Infinity, hurt: -Infinity },
     };
@@ -184,7 +191,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           changed = true;
         }
         // Golpe de espada: o boneco avança um pouco na direção do golpe.
-        const lunge = swinging && u !== null && !dashing ? swingLunge(u) : 0;
+        const lunge = swinging && u !== null && !dashing ? swingLunge(u, heavy) : 0;
         const lungeRad = (aim * Math.PI) / 180;
         // No pixel da TELA, não no da arte (~3 px na tela): anda liso como a câmera, sem tremer na diagonal.
         const x = snap((at.x + 0.5) * TILE_PX + Math.cos(lungeRad) * lunge);
@@ -203,8 +210,9 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         weapon.visible = art !== null && !sprite.carryingFlag;
         fist.visible = art === null && u !== null;
         flash.visible = false;
-        const trail = (art?.frame === "espada" || heavy) && u !== null && !dashing && !spin ? slashAlpha(u) : 0;
-        placeWhirl(actor.whirl, spin);
+        const trail = art?.frame === "espada" && u !== null && !dashing ? slashAlpha(u) : 0;
+        placeWhirl(actor.whirl, frames, spin);
+        placeAxeSwing(actor, frames, heavy && u !== null && !dashing && !spin ? u : null, hand, lungeRad);
         actor.slash.visible = trail > 0;
         if (trail > 0) {
           actor.slash.position.set(hand.x, hand.y);

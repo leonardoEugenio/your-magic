@@ -59,9 +59,54 @@ export function swingPhase(u: number): { angle: number; push: number } {
   return { angle: lerp(60, 0, easeOut(t)), push: lerp(5, 0, t) };
 }
 
-// Quanto o boneco avança com o golpe (pixels), forte no impacto.
-export function swingLunge(u: number): number {
-  return 3.5 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - WINDUP_END) / (1 - WINDUP_END))));
+// Golpe do machado, pesado, em quatro tempos: levanta bem alto e segura (preparo longo),
+// desce seco, passa um pouco do ponto com o peso (pancada) e volta devagar.
+const AXE_WINDUP_END = 0.36;
+const AXE_IMPACT_END = 0.54;
+const AXE_HOLD_END = 0.7;
+
+export function axeSwingPhase(u: number): { angle: number; push: number } {
+  if (u < AXE_WINDUP_END) {
+    const t = u / AXE_WINDUP_END;
+    return { angle: lerp(0, -118, easeOut(t)), push: -3 * t };
+  }
+  if (u < AXE_IMPACT_END) {
+    const t = (u - AXE_WINDUP_END) / (AXE_IMPACT_END - AXE_WINDUP_END);
+    return { angle: lerp(-118, 72, t ** 2.4), push: lerp(-3, 6, t) };
+  }
+  if (u < AXE_HOLD_END) {
+    const t = (u - AXE_IMPACT_END) / (AXE_HOLD_END - AXE_IMPACT_END);
+    return { angle: 72 + 4 * Math.sin(Math.PI * t), push: 6 };
+  }
+  const t = (u - AXE_HOLD_END) / (1 - AXE_HOLD_END);
+  return { angle: lerp(72, 0, easeOut(t)), push: lerp(6, 0, t) };
+}
+
+// Quadro do corte do machado (folha efeitos/machado) em cada momento do golpe; null = sem corte.
+// Nasce quando a arma começa a descer e some antes de o golpe acabar.
+const AXE_SLASH_STARTS = [0.4, 0.47, 0.6, 0.74];
+const AXE_SLASH_END = 0.9;
+
+export function axeSlashFrame(u: number): string | null {
+  if (u < AXE_SLASH_STARTS[0] || u >= AXE_SLASH_END) return null;
+  return `golpe-${AXE_SLASH_STARTS.filter((start) => u >= start).length - 1}`;
+}
+
+// Quadro da poeira da pancada no chão: começa no impacto, 4 quadros; null = sem poeira.
+const AXE_DUST_STEP = 0.11;
+// Onde o machado bate, a partir da mão: tantos pixels na direção da mira, e a altura do chão.
+export const AXE_DUST_REACH = 22;
+export const AXE_DUST_GROUND = 11;
+
+export function axeDustFrame(u: number): string | null {
+  const frame = Math.floor((u - AXE_IMPACT_END) / AXE_DUST_STEP);
+  return frame >= 0 && frame < 4 ? `poeira-${frame}` : null;
+}
+
+// Quanto o boneco avança com o golpe (pixels), forte no impacto. `heavy`: o machado, que demora mais a descer.
+export function swingLunge(u: number, heavy = false): number {
+  const windupEnd = heavy ? AXE_WINDUP_END : WINDUP_END;
+  return 3.5 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - windupEnd) / (1 - windupEnd))));
 }
 
 // Quanto do rastro do golpe aparece (0 a 1): nasce no impacto e some até o fim.
@@ -79,10 +124,11 @@ export function weaponPose(art: WeaponArt, aimDegrees: number, u: number | null)
   let scale = 1;
   if (u !== null) {
     if (art.motion === "swing") {
-      const swing = swingPhase(u);
+      const heavy = art.frame === "machado";
+      const swing = heavy ? axeSwingPhase(u) : swingPhase(u);
       rotation += radians(swing.angle);
       push = swing.push;
-      scale = 1 + 0.3 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - WINDUP_END) / 0.4)));
+      scale = 1 + 0.3 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - (heavy ? AXE_WINDUP_END : WINDUP_END)) / 0.4)));
     } else if (art.motion === "recoil") {
       push = -3 * (1 - u);
     } else {

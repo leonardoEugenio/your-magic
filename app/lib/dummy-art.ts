@@ -11,7 +11,7 @@ type DummyActor = {
   at: { hurt: number };
   box: InstanceType<Pixi["Container"]>;
   body: InstanceType<Pixi["Sprite"]>;
-  weapon: Part; fist: Part; flash: Part; slash: Part; whirl: Part; banner: Part; bubbles: Part; roofShadow: Part;
+  weapon: Part; fist: Part; flash: Part; slash: Part; whirl: Part; axeSlash: Part; axeDust: Part; banner: Part; bubbles: Part; roofShadow: Part;
 };
 
 // be47: desenho do espantalho de teste (folha personagens/espantalho, skill pixel-art).
@@ -45,7 +45,7 @@ export function showDummy(actor: DummyActor, frames: Frames, at: { x: number; y:
   body.tint = tint;
   body.alpha = 1;
   body.scale.set(1);
-  for (const part of [actor.weapon, actor.fist, actor.flash, actor.slash, actor.whirl, actor.banner, actor.bubbles, actor.roofShadow]) part.visible = false;
+  for (const part of [actor.weapon, actor.fist, actor.flash, actor.slash, actor.whirl, actor.axeSlash, actor.axeDust, actor.banner, actor.bubbles, actor.roofShadow]) part.visible = false;
   box.position.set(snap((at.x + 0.5) * TILE_PX), snap((at.y + 0.8) * TILE_PX));
   box.zIndex = actor.floor * 10_000 + box.position.y;
   return changed || actor.sprite.dead === true || now - actor.at.hurt < DUMMY_SHAKE_MS;
