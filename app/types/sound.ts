@@ -45,12 +45,21 @@ export const WORLD_SOUNDS = [
 export type WorldSoundKey = (typeof WORLD_SOUNDS)[number];
 // be29: sons do próprio jogador — o navegador toca a partir da view (contador de acertos e vida).
 // be44: a roda de construção fecha (`roda-fecha`) e escolhe uma peça (`roda-escolhe`).
-export const LOCAL_SOUNDS = ["acerto-jogador", "dano-recebido", "troca-item", "roda-fecha", "roda-escolhe"] as const;
+// Renascer, cliques e painéis do menu, avisos, bandeira e começo e fim da partida: sons de interface, no centro.
+export const LOCAL_SOUNDS = [
+  "acerto-jogador", "dano-recebido", "troca-item", "roda-fecha", "roda-escolhe",
+  "renascer", "menu-clique", "menu-abre", "menu-fecha", "aviso-bom", "aviso-alarme", "bandeira-pega", "bandeira-captura", "partida-comeca", "vitoria", "derrota",
+] as const;
 export type LocalSoundKey = (typeof LOCAL_SOUNDS)[number];
 // be34: sons contínuos — o navegador toca em loop enquanto a view traz a fonte (zumbido da mineradora ligada).
 export const LOOP_SOUNDS = ["mineradora-ligada"] as const;
 export type LoopSoundKey = (typeof LOOP_SOUNDS)[number];
-export type SoundKey = WorldSoundKey | LocalSoundKey | LoopSoundKey;
+// Sons do mundo que a própria tela percebe e toca na posição de quem fez (o servidor não manda nada
+// novo): o que cada boneco acabou de fazer (app/lib/actor-sounds.ts) e o som do servidor trocado
+// pela arma de quem atirou ou golpeou (app/lib/heard-sounds.ts).
+export const SEEN_SOUNDS = ["machado-golpe", "machado-giro", "picareta-pedra", "morte", "c4-planta", "tiro-shotgun", "tiro-sniper", "arco-puxa"] as const;
+export type SeenSoundKey = (typeof SEEN_SOUNDS)[number];
+export type SoundKey = WorldSoundKey | LocalSoundKey | LoopSoundKey | SeenSoundKey;
 
 // Parâmetros de cada som carregado (app/lib/sound-catalog.ts).
 export type SoundSpec = {
@@ -66,3 +75,5 @@ export type SoundSpec = {
 export type SoundEvent = { id: number; key: WorldSoundKey; position: { x: number; y: number }; listenerId?: string };
 // O que um jogador recebe: o som e onde ele está em relação ao jogador, em células.
 export type HeardSound = { id: number; key: WorldSoundKey; dx: number; dy: number };
+// Um som pronto para tocar: qual e onde, em células a partir do jogador.
+export type PlacedSound = { key: SoundKey; dx: number; dy: number };

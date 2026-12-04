@@ -1,51 +1,23 @@
 import { playLocalSound } from "@/app/lib/sound-player";
+import type { LocalSoundKey } from "@/app/types/sound";
 
-// Sons feitos na hora com o Web Audio (sem arquivo de áudio): a sirene de duas
-// notas é para o time que sofreu o alerta e o toque suave confirma. O som de
-// acerto (be22) agora é o arquivo aprovado `acerto-jogador` (be29).
+// Sons dos avisos do jogo (mineradora, bateria, bandeira) e do acerto: arquivos aprovados, no
+// centro. `alarm` é para o time que sofreu o alerta, `chime` confirma uma boa notícia, e a
+// bandeira tem os dela: `flag-taken` (seu time pegou a inimiga) e `flag-scored` (marcou ponto).
+export type NoticeSound = "alarm" | "chime" | "flag-taken" | "flag-scored";
 
-export type NoticeSound = "alarm" | "chime";
-type Sound = NoticeSound;
-
-type Note = { frequency: number; start: number; length: number; wave: OscillatorType; volume: number };
-
-const SOUNDS: Record<Sound, Note[]> = {
-  alarm: Array.from({ length: 6 }, (_, i) => ({ frequency: i % 2 === 0 ? 880 : 620, start: i * 0.28, length: 0.26, wave: "square" as const, volume: 0.12 })),
-  chime: [
-    { frequency: 660, start: 0, length: 0.18, wave: "sine", volume: 0.14 },
-    { frequency: 990, start: 0.16, length: 0.3, wave: "sine", volume: 0.14 },
-  ],
+const NOTICE_SOUNDS: Record<NoticeSound, LocalSoundKey> = {
+  alarm: "aviso-alarme",
+  chime: "aviso-bom",
+  "flag-taken": "bandeira-pega",
+  "flag-scored": "bandeira-captura",
 };
 
-let context: AudioContext | null = null;
-
 export function playNoticeSound(sound: NoticeSound): void {
-  play(sound);
+  playLocalSound(NOTICE_SOUNDS[sound]);
 }
 
 // Acertou alguém (be22; be29: o arquivo aprovado, no centro).
 export function playHitSound(): void {
   playLocalSound("acerto-jogador");
-}
-
-function play(sound: Sound): void {
-  try {
-    context ??= new AudioContext();
-    const audio = context;
-    void audio.resume();
-    for (const note of SOUNDS[sound]) {
-      const oscillator = audio.createOscillator();
-      const gain = audio.createGain();
-      const begin = audio.currentTime + note.start;
-      oscillator.type = note.wave;
-      oscillator.frequency.value = note.frequency;
-      gain.gain.setValueAtTime(note.volume, begin);
-      gain.gain.exponentialRampToValueAtTime(0.001, begin + note.length);
-      oscillator.connect(gain).connect(audio.destination);
-      oscillator.start(begin);
-      oscillator.stop(begin + note.length);
-    }
-  } catch {
-    // Sem áudio (navegador bloqueou): o aviso na tela basta.
-  }
 }

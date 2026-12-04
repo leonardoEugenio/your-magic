@@ -27,6 +27,7 @@ import { VIEW_WIDTH } from "@/app/types/cave";
 import { useMapToggle } from "@/app/hooks/use-map-toggle";
 import { useInventory } from "@/app/hooks/use-inventory";
 import { useBuildMode } from "@/app/hooks/use-build-mode";
+import { useOpenSound } from "@/app/hooks/use-ui-sounds";
 import { useShop } from "@/app/hooks/use-shop";
 import type { ShopItemId } from "@/app/types/shop";
 import { BaseStock } from "@/app/components/cave/base-stock";
@@ -89,11 +90,13 @@ export default function Home() {
   // O catálogo da loja abre de qualquer lugar (botão da barra ou B), mas só compra perto dela (use-shop.ts); o modo construção vive aqui porque comprar o armazém o liga.
   const shop = useShop(view);
   const shopOpen = shop.open;
+  useOpenSound(shopOpen);
   const building = useBuildMode(!menu.open, view?.slots ?? []);
   const [cheatsOpen, setCheatsOpen] = useState(false);
   // Com a lista de times ou a loja aberta, as teclas do jogo ficam paradas.
   // Inventário (Tab): com ele aberto, as teclas do jogo também ficam paradas.
   const inventory = useInventory(view === null || view.death !== undefined || teamsOpen || shopOpen || menu.open);
+  useOpenSound(inventory.open);
   // Mapa inteiro (M): aberto, as teclas do jogo também param.
   const worldMap = useMapToggle(view === null || teamsOpen || shopOpen || inventory.open || menu.open);
   // Esc fecha primeiro o que estiver aberto; só abre o menu quando nada está (be44).

@@ -1,3 +1,4 @@
+import type { NoticeSound } from "@/app/lib/alarm-sound";
 import type { NoticeCode } from "@/app/types/notice";
 
 // Texto de cada aviso do servidor (mineradora, bateria e pique bandeira). Nenhum diz
@@ -7,7 +8,7 @@ import type { NoticeCode } from "@/app/types/notice";
 export type NoticeTone = "alarm" | "good" | "info";
 export type NoticeIcon = { item: string } | { flag: "mine" | "enemy" };
 
-export const NOTICE_INFO: Record<NoticeCode, { title: string; message: string; sound: "alarm" | "chime" | null; tone: NoticeTone; icon: NoticeIcon }> = {
+export const NOTICE_INFO: Record<NoticeCode, { title: string; message: string; sound: NoticeSound | null; tone: NoticeTone; icon: NoticeIcon }> = {
   MINER_ON_ENEMY: { title: "Alerta!", message: "O time inimigo ligou a mineradora. Derrube eles do círculo azul antes de 30 segundos!", sound: "alarm", tone: "alarm", icon: { item: "bateria" } },
   MINER_ON_OWN: { title: "Evento da mineradora", message: "Fique 30 segundos no círculo azul. No fim, ganhe 100 de industrial e 200 materiais!", sound: "chime", tone: "good", icon: { item: "bateria" } },
   MINER_HOLDER: { title: "Você está no controle", message: "Fique no círculo azul até o fim do evento.", sound: "chime", tone: "good", icon: { item: "bateria" } },
@@ -19,9 +20,9 @@ export const NOTICE_INFO: Record<NoticeCode, { title: string; message: string; s
   GROUND_FULL: { title: "Chão cheio", message: "Limite de 20 itens no chão. Exploda um C4 para plantar outro.", sound: null, tone: "info", icon: { item: "c4" } },
   CELL_FULL: { title: "C4", message: "Só cabem 2 C4 no mesmo lugar.", sound: null, tone: "info", icon: { item: "c4" } },
   FLAG_STOLEN: { title: "Bandeira roubada!", message: "O time inimigo pegou a sua bandeira. Derrube quem está com ela!", sound: "alarm", tone: "alarm", icon: { flag: "mine" } },
-  FLAG_TAKEN: { title: "Bandeira inimiga!", message: "Seu time pegou a bandeira inimiga. Leve ela para dentro da sua casa!", sound: "chime", tone: "good", icon: { flag: "enemy" } },
+  FLAG_TAKEN: { title: "Bandeira inimiga!", message: "Seu time pegou a bandeira inimiga. Leve ela para dentro da sua casa!", sound: "flag-taken", tone: "good", icon: { flag: "enemy" } },
   HEALTH_FULL: { title: "Poção de vida", message: "Sua vida já está cheia.", sound: null, tone: "info", icon: { item: "pocao-vida-media" } },
-  FLAG_SCORED: { title: "Ponto!", message: "Seu time capturou a bandeira inimiga. Ela voltou para a casa deles.", sound: "chime", tone: "good", icon: { flag: "enemy" } },
+  FLAG_SCORED: { title: "Ponto!", message: "Seu time capturou a bandeira inimiga. Ela voltou para a casa deles.", sound: "flag-scored", tone: "good", icon: { flag: "enemy" } },
   FLAG_CAPTURED: { title: "Bandeira capturada", message: "O time inimigo marcou um ponto com a sua bandeira. Ela voltou para a sua casa.", sound: "alarm", tone: "alarm", icon: { flag: "mine" } },
   FLAG_RETURNED: { title: "Bandeira de volta", message: "A sua bandeira voltou para a casa.", sound: "chime", tone: "good", icon: { flag: "mine" } },
 };

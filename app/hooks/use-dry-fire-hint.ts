@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useState } from "react";
 import { playHeardSounds } from "@/app/lib/sound-player";
+import { refineHeardSounds } from "@/app/lib/heard-sounds";
+import type { PlayerView } from "@/app/types/cave";
 import type { HeardSound } from "@/app/types/sound";
 
 // Quanto tempo o aviso "Sem munição" fica na tela depois de uma tentativa de atirar sem munição.
@@ -12,9 +14,10 @@ export const DRY_FIRE_HINT_MS = 5000;
 export function useDryFire() {
   const [dryFireId, setDryFireId] = useState(0);
   // Toca os sons do mundo (be29); se algum for o "plin" de quem tentou atirar sem munição, mostra o aviso.
-  const playSounds = useCallback((sounds: HeardSound[]) => {
+  // `view`: a view atual, para trocar o som comum pelo som próprio da arma de quem fez (heard-sounds.ts).
+  const playSounds = useCallback((sounds: HeardSound[], view: PlayerView | null = null) => {
     if (sounds.some((sound) => sound.key === "sem-municao")) setDryFireId((previous) => previous + 1);
-    playHeardSounds(sounds);
+    playHeardSounds(refineHeardSounds(sounds, view));
   }, []);
   return { dryFireId, playSounds };
 }

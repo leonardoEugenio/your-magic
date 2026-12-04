@@ -1,6 +1,6 @@
 import { hearingAt } from "@/app/game/sound";
 import { MASTER_VOLUME, SOUND_CATALOG, soundUrl } from "@/app/lib/sound-catalog";
-import type { HeardSound, LocalSoundKey, LoopSoundKey, SoundKey, SoundSpec } from "@/app/types/sound";
+import type { LocalSoundKey, LoopSoundKey, PlacedSound, SoundKey, SoundSpec } from "@/app/types/sound";
 
 // be29: tocador de sons do jogo (Web Audio), pensado para não pesar. Cada arquivo é baixado e
 // decodificado uma vez só (cache de AudioBuffer). Tocam no máximo MAX_VOICES sons ao mesmo tempo
@@ -94,8 +94,9 @@ export function playSound(key: SoundKey, { volume, pan }: Playback, now: number 
   });
 }
 
-// Sons do mundo que chegaram do servidor (já filtrados pelo alcance).
-export function playHeardSounds(sounds: HeardSound[]): void {
+// Sons do mundo, cada um na sua posição: os que chegaram do servidor (já filtrados pelo alcance)
+// e os que a própria tela percebeu.
+export function playHeardSounds(sounds: readonly PlacedSound[]): void {
   for (const { key, dx, dy } of sounds) playSound(key, playbackOf(key, dx, dy));
 }
 

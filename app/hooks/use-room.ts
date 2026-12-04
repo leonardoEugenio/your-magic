@@ -66,7 +66,7 @@ export function useRoom() {
         return;
       }
       // be29: sons do mundo ao alcance: tocam direto, sem passar pelo estado do React.
-      if (message.type === "sounds") return playSounds(message.sounds);
+      if (message.type === "sounds") return playSounds(message.sounds, viewRef.current);
       if (message.type === "notice") return showNotice(message.code);
       if (message.type === "error") return setError(message.message);
       setError(null);

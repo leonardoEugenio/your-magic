@@ -2,6 +2,7 @@ import { directionForAngle } from "@/app/game/grid";
 import { AXE_SWING_MS, drawPose, spinPose } from "@/app/lib/actor-pose";
 import { createAxeSwing, createWhirl, placeAxeSwing, placeWhirl } from "@/app/lib/axe-whirl";
 import { createDashFx, DASH_FX_MS, destroyDashFx, placeDashFx, type DashFx } from "@/app/lib/dash-scene";
+import { playActorSounds, playSpinSound, SPIN_SOUND_MS } from "@/app/lib/actor-sounds";
 import { placeBanner } from "@/app/lib/carried-flag";
 import { bodyFrame, DASH_MS, FORGE_MS, gunTip, HAND, MUZZLE_MS, muzzleFrame, PUNCH_MS, SWING_MS, weaponPose } from "@/app/lib/actor-pose";
 import { nextComboMove, swingLunge } from "@/app/lib/swing-pose";
@@ -43,6 +44,9 @@ type Actor = {
   pop: InstanceType<Pixi["Sprite"]>;
   flash: InstanceType<Pixi["Sprite"]>;
   slash: InstanceType<Pixi["Sprite"]>;
+  // Quando o som do giro do machado tocou pela última vez, e onde o boneco está em relação ao jogador (células).
+  spinSoundAt: number;
+  rel: { dx: number; dy: number };
   // Morte: a nuvem de fumaça, e quando a tela viu este boneco morrer.
   deathPuff: InstanceType<Pixi["Sprite"]>;
   diedAt: number;
@@ -137,7 +141,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     const now = performance.now();
     const { steps, punches, dashes, forges } = sprite;
     return {
-      self, name: sprite.username, floor: 0, sprite, box, body, deathPuff, diedAt: -Infinity, hurtGlow, hurtSpark, weapon, fist, pop, flash, slash, combo: 0, whirl, axeSlash, axeDust, banner, roofShadow, bubbles, animating: false,
+      self, name: sprite.username, floor: 0, sprite, box, body, deathPuff, diedAt: -Infinity, spinSoundAt: -Infinity, rel: { dx: 0, dy: 0 }, hurtGlow, hurtSpark, weapon, fist, pop, flash, slash, combo: 0, whirl, axeSlash, axeDust, banner, roofShadow, bubbles, animating: false,
       seen: { steps, punches, dashes, forges, heals: sprite.heals ?? 0, health: sprite.health },
       at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS, heal: -Infinity, hurt: -Infinity },
     };
@@ -157,7 +161,9 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
   return {
     // Uma view nova: quem apareceu, quem saiu e o que cada um acabou de fazer.
     sync(view: PlayerView, now: number) {
-      const present = [{ sprite: view.self, self: true, floor: view.selfFloor ?? 0 }, ...view.players.map((p) => ({ sprite: p, self: false, floor: p.floor ?? 0 }))];
+      const me = view.selfAt;
+      const relOf = (at?: Point) => (me && at ? { dx: at.x - me.x, dy: at.y - me.y } : { dx: 0, dy: 0 });
+      const present = [{ sprite: view.self, self: true, floor: view.selfFloor ?? 0, rel: relOf() }, ...view.players.map((p) => ({ sprite: p, self: false, floor: p.floor ?? 0, rel: relOf(p.at) }))];
       const names = new Set(present.map(({ sprite }) => sprite.username));
       for (const [name, actor] of actors) {
         if (names.has(name)) continue;
@@ -166,7 +172,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         actors.delete(name);
       }
       pairs = towerPairs(view);
-      for (const { sprite, self, floor } of present) {
+      for (const { sprite, self, floor, rel } of present) {
         const actor = actors.get(sprite.username) ?? make(sprite, self);
         actors.set(sprite.username, actor);
         const { seen, at } = actor;
@@ -180,8 +186,13 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         if ((sprite.heals ?? 0) !== seen.heals) at.heal = now;
         if (sprite.health < seen.health) at.hurt = now;
         if (sprite.dead && !actor.sprite.dead) actor.diedAt = now;
+        playActorSounds(actor.sprite, sprite, self, rel);
+        if (sprite.spinning && now - actor.spinSoundAt >= SPIN_SOUND_MS) {
+          actor.spinSoundAt = now;
+          playSpinSound(rel);
+        }
         actor.seen = { steps: sprite.steps, punches: sprite.punches, dashes: sprite.dashes, forges: sprite.forges, heals: sprite.heals ?? 0, health: sprite.health };
-        Object.assign(actor, { sprite, floor, self });
+        Object.assign(actor, { sprite, floor, self, rel });
       }
     },
 

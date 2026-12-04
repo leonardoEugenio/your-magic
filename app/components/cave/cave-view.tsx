@@ -8,6 +8,7 @@ import { DropFlagHint, HelpHints } from "@/app/components/cave/help-hints";
 import { BuildWheel } from "@/app/components/cave/build-wheel";
 import { CaveGrid } from "@/app/components/cave/cave-grid";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
+import { useChargeSound, useMatchSounds } from "@/app/hooks/use-ui-sounds";
 import { usePlayerSounds } from "@/app/hooks/use-hurt-sound";
 import { useMinerHum } from "@/app/hooks/use-miner-hum";
 import { useHitFeel } from "@/app/hooks/use-hit-feel";
@@ -86,6 +87,9 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   // C4 explodiu perto (be16): o canvas e o quadro tremem juntos.
   const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
   usePlayerSounds(view.hitsLanded, view.self.health, view.selectedSlot);
+  // Começo e fim da partida, e C4 plantado à vista.
+  useMatchSounds(view.match?.winner, view.team);
+  useChargeSound(view);
   // be34: zumbido da mineradora ligada, em loop enquanto a view o trouxer.
   useMinerHum(view.minerHum);
   // be22: levou dano → a tela treme e os cantos ficam vermelhos.

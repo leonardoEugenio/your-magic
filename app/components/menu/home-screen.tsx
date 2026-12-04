@@ -9,6 +9,7 @@ import { RoomList } from "@/app/components/menu/room-list";
 import { SceneHero, ScenePiece, Torch } from "@/app/components/menu/scene-parts";
 import type { CaptureGoal, RoomSummary } from "@/app/game/lobby";
 import { useHouseScene, type HouseScene, type Spot } from "@/app/hooks/use-house-scene";
+import { useOpenSound } from "@/app/hooks/use-ui-sounds";
 import { useSavedName } from "@/app/hooks/use-saved-name";
 import { useTilePattern } from "@/app/hooks/use-tile-pattern";
 import { SHEETS } from "@/app/lib/sprites";
@@ -39,6 +40,7 @@ export function HomeScreen({ connected, error, rooms, leaving = false, onRefresh
   const valid = NAME_PATTERN.test(name.trim()) && connected;
   const username = name.trim();
   const { room, register, ...scene } = useHouseScene(leaving);
+  useOpenSound(scene.open !== null);
   // Sala privada pedindo senha: o campo de senha aparece no painel do código.
   const needsPassword = error === "Senha errada";
 
