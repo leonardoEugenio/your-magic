@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { HAND, weaponPose } from "@/app/lib/actor-pose";
-import { heroSheet, loadSprites, SHEETS, type Team } from "@/app/lib/sprites";
+import { heroSheet, loadSheet, SHEETS, type Team } from "@/app/lib/sprites";
 import { weaponArt } from "@/app/lib/weapon-art";
 import type { ArmorLook, WeaponType } from "@/app/types/weapon";
 
@@ -44,7 +44,8 @@ export function InventoryHero({ team, weapon, weaponType, armor }: { team: Team;
       ctx.drawImage(body.image, bodyFrame.x, bodyFrame.y, bodyFrame.w, bodyFrame.h, FEET.x - bodyFrame.w / 2, FEET.y - bodyFrame.h, bodyFrame.w, bodyFrame.h);
       drawWeapon(ctx, weapon, weaponType);
     };
-    void loadSprites().then(draw);
+    // Só o corpo do boneco e os itens (a arma na mão).
+    void Promise.all([loadSheet(heroSheet(team, armor)), loadSheet(SHEETS.itens)]).then(draw);
     timer = window.setInterval(() => {
       frame = (frame + 1) % 2;
       draw();

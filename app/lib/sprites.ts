@@ -135,25 +135,30 @@ export const heroSheet = (team: Team, armor?: ArmorLook): Sheet => {
   return team === "vermelho" ? SHEETS.aventureiroVermelho : SHEETS.aventureiroAzul;
 };
 
-let loading: Promise<boolean> | null = null;
+const loadingSheet = new Map<Sheet, Promise<boolean>>();
 
-// Carrega todas as imagens (uma vez só). Devolve true se todas carregaram.
-export function loadSprites(): Promise<boolean> {
-  loading ??= Promise.all(
-    Object.values(SHEETS).map(
-      (entry) =>
-        new Promise<boolean>((resolve) => {
-          const image = new Image();
-          image.onload = () => {
-            entry.image = image;
-            resolve(true);
-          };
-          image.onerror = () => resolve(false);
-          image.src = entry.url;
-        }),
-    ),
-  ).then((results) => results.every(Boolean));
+// Carrega a imagem de UMA folha (uma vez só). Devolve true se carregou. As telas do menu esperam
+// só as folhas que mostram; a caverna espera todas (loadSprites).
+export function loadSheet(entry: Sheet): Promise<boolean> {
+  let loading = loadingSheet.get(entry);
+  if (!loading) {
+    loading = new Promise<boolean>((resolve) => {
+      const image = new Image();
+      image.onload = () => {
+        entry.image = image;
+        resolve(true);
+      };
+      image.onerror = () => resolve(false);
+      image.src = entry.url;
+    });
+    loadingSheet.set(entry, loading);
+  }
   return loading;
+}
+
+// Carrega todas as folhas. Devolve true se todas carregaram.
+export function loadSprites(): Promise<boolean> {
+  return Promise.all(Object.values(SHEETS).map(loadSheet)).then((results) => results.every(Boolean));
 }
 
 // As imagens já carregaram? Sem elas, quem desenha usa o desenho de reserva.

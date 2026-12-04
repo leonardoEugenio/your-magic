@@ -43,13 +43,18 @@ import { isForgeEnabled } from "@/app/lib/forge-flag";
 import { reserveOf } from "@/app/lib/resource-view";
 
 // Forja por IA desligada por padrão (be14); ver app/lib/forge-flag.ts.
+// Quanto esperar, depois da tela inicial abrir, para baixar o motor da partida.
+const PIXI_PREFETCH_MS = 1500;
+
 const FORGE_ENABLED = isForgeEnabled(process.env.NEXT_PUBLIC_WEAPON_FORGE);
 
 export default function Home() {
   // Baixa o PixiJS já na tela de entrada (be15): ao entrar na caverna ele está
-  // pronto, sem engasgo no primeiro passo.
+  // pronto, sem engasgo no primeiro passo. Espera a tela inicial aparecer, para não
+  // disputar a rede e o processador com ela.
   useEffect(() => {
-    void import("pixi.js");
+    const timer = window.setTimeout(() => void import("pixi.js"), PIXI_PREFETCH_MS);
+    return () => window.clearTimeout(timer);
   }, []);
 
   const {

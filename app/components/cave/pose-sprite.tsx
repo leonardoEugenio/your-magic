@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { loadSprites, posesSheet, type Team } from "@/app/lib/sprites";
+import { loadSheet, posesSheet, type Team } from "@/app/lib/sprites";
 
 // Boneco numa pose de vitória ou derrota, da folha de poses do time (quadros de
 // 24 por 30), alternando os 2 quadros dela a 4 por segundo, ampliado sem borrar.
@@ -25,7 +25,7 @@ export function PoseSprite({ team, kind, pose, delay = 0 }: { team: Team; kind: 
       ctx.clearRect(0, 0, W * SCALE, H * SCALE);
       ctx.drawImage(sheet.image, rect.x, rect.y, rect.w, rect.h, 0, 0, W * SCALE, H * SCALE);
     };
-    void loadSprites().then(draw);
+    void loadSheet(posesSheet(team)).then(draw);
     // Cada boneco começa num tempo diferente: o time não pisca todo junto.
     let timer = 0;
     const start = window.setTimeout(() => {

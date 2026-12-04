@@ -1,16 +1,16 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { playHeardSounds, playLocalSound, preloadSounds } from "@/app/lib/sound-player";
+import { playHeardSounds, playLocalSound } from "@/app/lib/sound-player";
 import type { PlayerView, Position } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 
 // Sons de interface e de partida que a tela toca sozinha (só aparência, nada vem do servidor).
 
-// Clique em qualquer botão das telas de menu. Também baixa os sons antes do primeiro toque.
+// Clique em qualquer botão das telas de menu. Só os 3 sons do menu baixam aqui, e só no primeiro
+// toque: os sons da partida (3,5 MB) baixam quando a partida começa (use-room.ts).
 export function useMenuClickSound(): void {
   useEffect(() => {
-    preloadSounds();
     const onClick = (event: MouseEvent) => {
       if (event.target instanceof Element && event.target.closest("button")) playLocalSound("menu-clique");
     };
