@@ -1,7 +1,7 @@
 "use client";
 
 import { fKeyAction } from "@/app/lib/f-key";
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { CaveHud } from "@/app/components/cave/cave-hud";
 import { GameMenu } from "@/app/components/cave/game-menu";
 import { useGameMenu, useGameMenuKey } from "@/app/hooks/use-game-menu";
@@ -94,6 +94,12 @@ export default function Home() {
   // Inventário (Tab): com ele aberto, as teclas do jogo também ficam paradas.
   const inventory = useInventory(view === null || view.death !== undefined || teamsOpen || shopOpen || menu.open);
   useOpenSound(inventory.open);
+  // be54: terminou os 3 s do saque: o inventário abre sozinho com o painel da lápide.
+  const openGraveId = view?.gravePanel?.graveId;
+  const openInventory = inventory.setOpen;
+  useEffect(() => {
+    if (openGraveId !== undefined) openInventory(true);
+  }, [openGraveId, openInventory]);
   // Mapa inteiro (M): aberto, as teclas do jogo também param.
   const worldMap = useMapToggle(view === null || teamsOpen || shopOpen || inventory.open || menu.open);
   // Esc fecha primeiro o que estiver aberto; só abre o menu quando nada está (be44).
@@ -114,8 +120,8 @@ export default function Home() {
     const action = fKeyAction(view);
     if (action === "heal") healAlly();
     else if (action === "shop") shop.show();
-    else if (action === "warehouse") inventory.setOpen(true);
-    else detonate();
+    else if (action === "warehouse" || action === "grave") inventory.setOpen(true);
+    else if (action === "server") detonate();
   };
   // Comprar o armazém só libera colocá-lo: a loja fecha e o modo construção liga com ele na mão.
   const buyShopItem = (item: ShopItemId) => {
@@ -202,7 +208,7 @@ export default function Home() {
 
       {worldMap.open && <WorldMap view={view} onClose={() => worldMap.setOpen(false)} />}
       {inventory.open && (
-        <InventoryScreen view={view} onMove={(from, to) => send({ type: "moveItem", from, to })} onQuick={(from) => send({ type: "quickMove", from })} onSell={(from) => send({ type: "sellItem", from })} onDiscard={(from) => send({ type: "discardItem", from })}onTransfer={(resource, amount, direction) => send({ type: "transfer", resource, amount, direction })} onSelect={selectSlot} onClose={() => inventory.setOpen(false)} />
+        <InventoryScreen view={view} onMove={(from, to) => send({ type: "moveItem", from, to })} onQuick={(from) => send({ type: "quickMove", from })} onSell={(from) => send({ type: "sellItem", from })} onDiscard={(from) => send({ type: "discardItem", from })} onLoot={(graveId, from, to) => send({ type: "lootItem", graveId, from, to })} onTransfer={(resource, amount, direction) => send({ type: "transfer", resource, amount, direction })} onSelect={selectSlot} onClose={() => inventory.setOpen(false)} />
       )}
 
       {shopOpen && (

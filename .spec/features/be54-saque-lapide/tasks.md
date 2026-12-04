@@ -9,5 +9,5 @@
 
 ## T-203 — Tela: balão, painel da lápide no inventário e desenho da lápide [pendente]
 - Refs: AC-516, AC-517, AC-518, AC-520, AC-521
-- Arquivos: app/components/cave/help-hints.tsx, app/components/cave/graves.tsx, app/components/cave/grave-panel.tsx, app/components/cave/inventory-screen.tsx, app/components/cave/cave-view.tsx, app/lib/f-key.ts, app/page.tsx, __tests__/components/be54-saque-lapide.test.tsx
+- Arquivos: app/components/cave/help-hints.tsx, app/components/cave/loot-hint.tsx, app/components/cave/graves.tsx, app/components/cave/grave-panel.tsx, app/components/cave/inventory-screen.tsx, app/components/cave/inventory-slot.tsx, app/components/cave/camera-layer.tsx, app/lib/f-key.ts, app/page.tsx, __tests__/components/be54-saque-lapide.test.tsx, __tests__/components/be45-areas-inventario.test.tsx
 - Notas: o balão usa `HelpBalloon`. O painel da lápide entra no inventário (como o armazém) e o arrasto reaproveita `useItemDrag`: soltar um item da lápide num espaço próprio manda `lootItem`. Terminado o saque, o inventário abre sozinho.

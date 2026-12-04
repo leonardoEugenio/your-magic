@@ -1,5 +1,6 @@
 "use client";
 
+import { GravePanel } from "@/app/components/cave/grave-panel";
 import { InventoryHero } from "@/app/components/cave/inventory-hero";
 import { InventorySlot } from "@/app/components/cave/inventory-slot";
 import { ItemDropZones } from "@/app/components/cave/item-drop-zones";
@@ -21,6 +22,8 @@ type Props = {
   // be45: soltou o item na área "Vender" ou "Jogar fora" (o servidor decide).
   onSell: (from: ItemRef) => void;
   onDiscard: (from: ItemRef) => void;
+  // be54: arrastou um item do painel da lápide para um espaço do próprio inventário.
+  onLoot: (graveId: number, from: ItemRef, to: ItemRef) => void;
   // Armazém: passa um recurso (um, metade ou tudo) do jogador para o armazém ou de volta.
   onTransfer: (resource: ResourceId, amount: TransferAmount, direction: TransferDirection) => void;
   // Clique num atalho da barra: ele vai para a mão (o boneco do lado mostra na hora).
@@ -39,7 +42,7 @@ function itemAt(view: PlayerView, at: ItemRef): SlotView | null {
 // espaço da armadura. Arrastar troca de lugar; botão direito manda para o outro lado.
 type SlotProps = (area: ItemArea, index: number) => React.ComponentProps<typeof InventorySlot>;
 
-export function InventoryScreen({ view, onMove, onQuick, onSell, onDiscard, onTransfer, onSelect, onClose }: Props) {
+export function InventoryScreen({ view, onMove, onQuick, onSell, onDiscard, onLoot, onTransfer, onSelect, onClose }: Props) {
   const onZone = (zone: ItemZone, from: ItemRef) => (zone === "vender" ? onSell(from) : onDiscard(from));
   const { dragging, begin } = useItemDrag(onMove, (at) => at.area === "barra" && onSelect(at.index), onZone);
   const lifted = (at: ItemRef) => dragging?.from.area === at.area && dragging.from.index === at.index;
@@ -53,6 +56,7 @@ export function InventoryScreen({ view, onMove, onQuick, onSell, onDiscard, onTr
     <div className="fixed inset-0 z-30 flex items-center justify-center overflow-auto bg-cave-void/85 p-3 sm:p-6" onContextMenu={(event) => event.preventDefault()}>
       <ShopFrame label="Inventário">
         <InventoryHeader onClose={onClose} />
+        {view.gravePanel && <GravePanel panel={view.gravePanel} onLoot={onLoot} />}
         <div className="flex flex-col-reverse gap-4 md:flex-row md:items-stretch">
           <LeftColumn view={view} slotProps={slotProps} dragging={dragging} onTransfer={onTransfer} />
           <CharacterPanel view={view} slotProps={slotProps} />

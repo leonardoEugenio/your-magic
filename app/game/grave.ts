@@ -112,7 +112,8 @@ export function lootItem(cave: Cave, player: CavePlayer, graveId: number, from: 
   const grave = openGrave(cave, player);
   if (!grave || grave.id !== graveId) return false;
   const list = graveList(grave, from.area);
-  const slot = list ? list[from.index] : from.index === 0 ? grave.armor : null;
+  const armor = from.index === 0 ? grave.armor : null;
+  const slot = list ? list[from.index] : armor;
   if (!slot || !placeItem(player, to, slot)) return false;
   if (list) list[from.index] = null;
   else grave.armor = null;

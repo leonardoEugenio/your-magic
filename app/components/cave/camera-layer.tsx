@@ -2,6 +2,7 @@ import { shotLiftCells, towerLiftCells } from "@/app/lib/tower-lift";
 import type { CSSProperties, ReactNode, RefObject } from "react";
 import { C4Sprite } from "@/app/components/cave/c4-sprite";
 import { GroundItems } from "@/app/components/cave/ground-items";
+import { Graves } from "@/app/components/cave/graves";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import { ShotImpacts } from "@/app/components/cave/shot-impacts";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
@@ -55,6 +56,7 @@ export function CameraLayer({ layerRef, view, username, breaking, children }: Pr
           <C4Sprite />
         </div>
       ))}
+      <Graves view={view} />
       <GroundItems view={view} />
       {view.projectiles.map((projectile, index) => (
         <div key={`shot-${projectile.id ?? index}`} data-at={`${origin.x + projectile.x},${origin.y + projectile.y}`} className="projectile-slide absolute" style={shotPlacement(view, projectile)}>

@@ -44,7 +44,7 @@ function makeView(extra: Partial<PlayerView> = {}): PlayerView {
 }
 
 function renderInventory(view: PlayerView = makeView()) {
-  const handlers = { onMove: jest.fn(), onQuick: jest.fn(), onSell: jest.fn(), onDiscard: jest.fn(), onTransfer: jest.fn(), onSelect: jest.fn(), onClose: jest.fn() };
+  const handlers = { onMove: jest.fn(), onQuick: jest.fn(), onSell: jest.fn(), onDiscard: jest.fn(), onLoot: jest.fn(), onTransfer: jest.fn(), onSelect: jest.fn(), onClose: jest.fn() };
   render(<InventoryScreen view={view} {...handlers} />);
   return handlers;
 }
