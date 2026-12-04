@@ -14,7 +14,7 @@ export const TURRETS: Record<TurretType, TurretStats> = {
     hitRate: 0.75,
     acquireMs: 200,
     rotationSpeed: 180,
-    cost: { matter: 100, industrial: 20 },
+    cost: { matter: 120, industrial: 25 },
     startAmmo: 50,
     maxAmmo: 200,
     reload: { amount: 50 },

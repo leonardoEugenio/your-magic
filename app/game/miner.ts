@@ -13,7 +13,8 @@ import type { NoticeCode } from "@/app/types/notice";
 
 export const BATTERY_MS = 30_000;
 export const GRACE_MS = 3_000;
-export const REWARD = { industrial: 100, points: 200 };
+// Balanceamento geral: 100 + 200 → 50 + 120 (a bateria rendia 5× o que custa).
+export const REWARD = { industrial: 50, points: 120 };
 // Raio do círculo do evento, em células, a partir do meio da mineradora (cabe no ferro-velho 8 × 8).
 export const CIRCLE_RADIUS = 4;
 // A máquina trabalhando clica a cada PRODUCE_MS (só som).

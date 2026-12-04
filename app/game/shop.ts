@@ -75,6 +75,8 @@ function buyArmor(cave: Cave, player: CavePlayer, weapon: Weapon, shopId: ShopIt
   const bag = player.armor ? freeBackpackSlot(player) : -1;
   if (player.armor && bag === -1) return "no-slot";
   player.points -= weapon.price;
+  // Balanceamento geral: a armadura pesada custa também material industrial.
+  player.industrial -= weapon.industrialPrice ?? 0;
   emitSound(cave, "moeda-compra", player.exact, player.id);
   if (player.armor) player.backpack[bag] = player.armor;
   player.armor = { weapon, progress: weapon.price, ammo: 0, durability: weapon.armor?.durability, shopId };

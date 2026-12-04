@@ -7,7 +7,7 @@ import { isOpenGround } from "@/app/game/blocks";
 import { emitSound } from "@/app/game/sound";
 import type { Cave, CavePlayer, CellChar } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
-import { BASE_BUILD_RADIUS, BUILD_REACH, inBuildArea, isWallPiece, passes, STRUCTURES, TOWER_STEP, type BuildableType, type TowerDirection, type VisibleStructure } from "@/app/types/structure";
+import { BASE_BUILD_RADIUS, BUILD_REACH, inBuildArea, isWallPiece, passes, STRUCTURES, atTeamLimit, TOWER_STEP, type BuildableType, type TowerDirection, type VisibleStructure } from "@/app/types/structure";
 import { newTurret } from "@/app/game/turret-catalog";
 import { blocksDoorway, dismantleWarehouse, loseWarehouse, newWarehouse } from "@/app/game/warehouse";
 
@@ -78,7 +78,7 @@ export function removeStructure(cave: Cave, index: number): void {
 // "no-industrial" (be39): falta material industrial (a torreta cobra também).
 // "no-warehouse": só se constrói com o armazém do time de pé · "has-warehouse": o time já tem um armazém ·
 // "door-blocked": o armazém não pode tapar a passagem da porta da casa · "no-permit": o armazém se compra na loja da casa antes de colocar.
-export type BuildResult = "built" | "no-matter" | "no-industrial" | "out-of-base" | "too-far" | "occupied" | "on-roof" | "in-house" | "behind-wall" | "no-warehouse" | "has-warehouse" | "door-blocked" | "no-permit" | "unknown-player";
+export type BuildResult = "built" | "no-matter" | "no-industrial" | "out-of-base" | "too-far" | "occupied" | "on-roof" | "in-house" | "behind-wall" | "no-warehouse" | "has-warehouse" | "door-blocked" | "no-permit" | "limit" | "unknown-player";
 
 // Cobra a peça. O armazém sai dos materiais do jogador; as outras saem do armazém do time (nunca dos
 // materiais do jogador). Devolve o motivo da recusa, ou null com a peça já paga.
@@ -121,6 +121,7 @@ export function build(cave: Cave, playerId: string, type: BuildableType, x: numb
   }
   // A torre fica no lugar de um muro, não atrás dele: se atrás da plataforma já há uma parede, não vale.
   if (type === "torre" && isWallPiece(structureAt(cave, cells[1].x + step.x, cells[1].y + step.y)?.type ?? "torre")) return "behind-wall";
+  if (!free && atTeamLimit(cave.structures.values(), player.team, type)) return "limit";
   const refusal = free ? null : charge(cave, player, type);
   if (refusal) return refusal;
   const { health } = STRUCTURES[type];

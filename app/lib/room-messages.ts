@@ -6,7 +6,7 @@ import { CHEAT_IDS } from "@/app/types/cheats";
 import type { NoticeCode } from "@/app/types/notice";
 import { SHOP_ITEM_IDS } from "@/app/types/shop";
 import { RESOURCE_IDS, TRANSFER_AMOUNTS, TRANSFER_DIRECTIONS } from "@/app/types/resources";
-import { BUILDABLE_TYPES, TOWER_DIRECTIONS } from "@/app/types/structure";
+import { BUILDABLE_TYPES, TEAM_LIMITS, TOWER_DIRECTIONS } from "@/app/types/structure";
 import type { BuildResult } from "@/app/game/structures";
 import type { SlotStatus } from "@/app/types/weapon";
 import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "@/app/lib/weapon-schema";
@@ -129,7 +129,7 @@ export const SELL_ERROR_MESSAGES: Record<SellErrorCode, string> = {
 };
 
 // Construção recusada (a peça não é colocada nem cobrada).
-export type BuildErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "FORA_DA_BASE" | "LONGE_DEMAIS" | "CELULA_OCUPADA" | "NO_TELHADO" | "DENTRO_DA_CASA" | "TORRE_ATRAS_DO_MURO" | "SEM_ARMAZEM" | "JA_TEM_ARMAZEM" | "PORTA_BLOQUEADA" | "COMPRE_ARMAZEM";
+export type BuildErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "FORA_DA_BASE" | "LONGE_DEMAIS" | "CELULA_OCUPADA" | "NO_TELHADO" | "DENTRO_DA_CASA" | "TORRE_ATRAS_DO_MURO" | "SEM_ARMAZEM" | "JA_TEM_ARMAZEM" | "PORTA_BLOQUEADA" | "COMPRE_ARMAZEM" | "LIMITE_DE_PECAS";
 
 export const BUILD_ERROR_MESSAGES: Record<BuildErrorCode, string> = {
   MATERIA_INSUFICIENTE: "Faltam materiais no armazém para construir",
@@ -144,6 +144,7 @@ export const BUILD_ERROR_MESSAGES: Record<BuildErrorCode, string> = {
   JA_TEM_ARMAZEM: "Seu time já tem um armazém",
   PORTA_BLOQUEADA: "O armazém não pode tapar a porta nem a bandeira",
   COMPRE_ARMAZEM: "Compre o armazém na loja da sua casa (F perto dela)",
+  LIMITE_DE_PECAS: `Seu time chegou ao limite: ${TEAM_LIMITS[0].max} muros e portões e ${TEAM_LIMITS[1].max} torretas`,
 };
 
 // Resultado da construção que vira aviso na tela.
@@ -160,6 +161,7 @@ export const BUILD_ERROR_CODE: Partial<Record<BuildResult, BuildErrorCode>> = {
   "has-warehouse": "JA_TEM_ARMAZEM",
   "door-blocked": "PORTA_BLOQUEADA",
   "no-permit": "COMPRE_ARMAZEM",
+  limit: "LIMITE_DE_PECAS",
 };
 
 export type ServerErrorCode = RoomError | LobbyError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | SellErrorCode | BuildErrorCode | WarehouseErrorCode | "MENSAGEM_INVALIDA";

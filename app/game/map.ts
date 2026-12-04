@@ -14,7 +14,8 @@ export const NEAR_FLAG_DISTANCE = 20;
 // A mineradora (canto de cima e da esquerda) fica nestas colunas, longe das
 // bases, protegida por MINE_COUNT minas na faixa de MINE_RADIUS células em
 // volta da área aberta dela (be19).
-export const MINER_COLUMNS = { min: 61, max: 98 };
+// Balanceamento geral: 61–98 → 75–83, para ficar à mesma distância das duas bases.
+export const MINER_COLUMNS = { min: 75, max: 83 };
 export const MINE_COUNT = 4;
 export const MINE_RADIUS = 2;
 // Fração do mapa que deve virar bolsão (o spec aceita de 3% a 7%).
@@ -37,7 +38,7 @@ export function cellIndex(map: Pick<CaveMap, "width">, x: number, y: number): nu
   return y * map.width + x;
 }
 
-// Ordem: borda → zonas → bases → bolsões → minério → mineradora e minas.
+// Ordem: borda → zonas → bases → bolsões → minério → espelho → mineradora e minas.
 export function generateMap(seed: number): CaveMap {
   const random = mulberry32(seed);
   const map: CaveMap = {
@@ -54,8 +55,20 @@ export function generateMap(seed: number): CaveMap {
   for (const team of TEAMS) carveBase(map, team);
   carvePockets(map, random);
   scatterOre(map, random);
+  mirrorHalves(map);
   placeMiner(map, random);
   return map;
+}
+
+// Balanceamento geral: a metade azul vira o espelho da vermelha (bolsões, blocos e minério). Sorteado
+// lado a lado, um time chegava a ter 36 minérios a mais na base. A mineradora vem depois, no meio.
+function mirrorHalves(map: CaveMap) {
+  for (let y = 0; y < map.height; y++) {
+    for (let x = Math.ceil(map.width / 2); x < map.width; x++) {
+      const cell = map.cells[cellIndex(map, map.width - 1 - x, y)];
+      map.cells[cellIndex(map, x, y)] = cell === FLAG_CHARS.vermelho ? FLAG_CHARS.azul : cell;
+    }
+  }
 }
 
 function forEachInterior(map: CaveMap, visit: (x: number, y: number) => void) {
