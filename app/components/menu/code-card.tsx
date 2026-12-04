@@ -12,7 +12,7 @@ export function CodeCard({ disabled, needsPassword, onJoin }: { disabled: boolea
   const [password, setPassword] = useState("");
   const ready = code.length === CODE_LENGTH && !disabled;
   return (
-    <MenuPanel icon="chave" title="Entrar com código">
+    <MenuPanel icon="chave" title="Entrar com código" order={1}>
       <input
         value={code}
         onChange={(event) => setCode(event.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, CODE_LENGTH))}

@@ -12,8 +12,7 @@ import { CheatMenu } from "@/app/components/cave/cheat-menu";
 import { WeaponBar } from "@/app/components/cave/weapon-bar";
 import { InventoryScreen } from "@/app/components/cave/inventory-screen";
 import { MatchResult } from "@/app/components/cave/match-result";
-import { HomeScreen } from "@/app/components/menu/home-screen";
-import { LobbyScreen } from "@/app/components/menu/lobby-screen";
+import { MenuFlow } from "@/app/components/menu/menu-flow";
 import { TeamSwitch } from "@/app/components/menu/team-switch";
 import { FlagArrow } from "@/app/components/cave/flag-arrow";
 import { GameAlert } from "@/app/components/cave/game-alert";
@@ -137,9 +136,8 @@ export default function Home() {
 
   // Fora de sala: tela inicial (criar, código, salas abertas). Na sala sem partida: lobby.
   const lobby = rooms.lobby;
-  if (!lobby) return <HomeScreen connected={connected} error={error} rooms={rooms.rooms} onRefresh={rooms.listRooms} onCreate={rooms.createRoom} onJoin={rooms.joinRoom} />;
-  if (lobby.phase === "lobby" || !view) {
-    return <LobbyScreen lobby={lobby} error={error} onTeam={rooms.setTeam} onStart={rooms.startMatch} onLeave={rooms.leaveRoom} />;
+  if (!lobby || lobby.phase === "lobby" || !view) {
+    return <MenuFlow lobby={lobby} connected={connected} error={error} rooms={rooms.rooms} onRefresh={rooms.listRooms} onCreate={rooms.createRoom} onJoin={rooms.joinRoom} onTeam={rooms.setTeam} onStart={rooms.startMatch} onLeave={rooms.leaveRoom} />;
   }
 
   // Com time: tela cheia em três faixas — HUD superior, caverna e HUD inferior.

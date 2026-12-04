@@ -14,7 +14,7 @@ export function CreateRoomCard({ name, disabled, onCreate }: { name: string; dis
   const [password, setPassword] = useState("");
   const blocked = disabled || (isPrivate && password.trim() === "");
   return (
-    <MenuPanel icon="coroa" title="Criar sala">
+    <MenuPanel icon="coroa" title="Criar sala" order={0}>
       <input value={room} onChange={(event) => setRoom(event.target.value)} maxLength={24} placeholder={`Sala de ${name || "..."}`} aria-label="Nome da sala" className="border-4 border-[#3b2a4f] bg-[#0b0710] px-3 py-2 text-white outline-none placeholder:text-violet-300/40 focus:border-[#c084fc]" />
       <div role="radiogroup" aria-label="Quem pode entrar" className="grid grid-cols-2 gap-2">
         <PrivacyOption icon="cadeado-aberto" label="Pública" chosen={!isPrivate} onPick={() => setPrivate(false)} />

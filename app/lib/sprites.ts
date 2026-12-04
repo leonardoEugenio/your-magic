@@ -34,6 +34,8 @@ import hudPlacar from "@/public/sprites/hud/placar.json";
 import hudBalao from "@/public/sprites/hud/balao.json";
 import hudRoda from "@/public/sprites/hud/roda.json";
 import hudConstrucao from "@/public/sprites/hud/construcao.json";
+import cenariosMenu from "@/public/sprites/cenarios/menu.json";
+import hudLogo from "@/public/sprites/hud/logo.json";
 import hudTopo from "@/public/sprites/hud/topo.json";
 import type { ArmorLook } from "@/app/types/weapon";
 
@@ -103,6 +105,10 @@ export const SHEETS = {
   hudBalao: sheet("/sprites/hud/balao.png", hudBalao as RawSheet),
   hudRoda: sheet("/sprites/hud/roda.png", hudRoda as RawSheet),
   hudConstrucao: sheet("/sprites/hud/construcao.png", hudConstrucao as RawSheet),
+  // Cenários do menu: a casa por dentro (parede, piso, mesa, quadro, porta, tocha) e por fora (fachada, poste).
+  cenariosMenu: sheet("/sprites/cenarios/menu.png", cenariosMenu as RawSheet),
+  // Logo do jogo em pixel art (menu principal): as palavras "your" e "magic".
+  hudLogo: sheet("/sprites/hud/logo.png", hudLogo as RawSheet),
   hudTopo: sheet("/sprites/hud/topo.png", hudTopo as RawSheet),
 };
 

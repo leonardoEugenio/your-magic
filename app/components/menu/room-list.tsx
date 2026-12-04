@@ -8,7 +8,7 @@ import type { RoomSummary } from "@/app/game/lobby";
 // cada time (bolinhas vermelhas e azuis) e se já estão jogando. Clicar entra.
 export function RoomList({ rooms, disabled, onJoin }: { rooms: RoomSummary[]; disabled: boolean; onJoin: (code: string) => void }) {
   return (
-    <MenuPanel icon="cadeado-aberto" title="Salas abertas" className="md:col-span-2 lg:col-span-1">
+    <MenuPanel icon="cadeado-aberto" title="Salas abertas" className="md:col-span-2 lg:col-span-1" order={2}>
       {rooms.length === 0 ? (
         <p className="flex flex-1 flex-col items-center justify-center gap-2 py-6 text-center text-sm text-violet-300/80">
           <ItemIcon frame="coroa" className="h-10 w-10 opacity-40" />

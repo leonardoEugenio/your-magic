@@ -350,10 +350,48 @@ body {
 @keyframes miner-timer-in { from { transform: translateY(48px) scale(2.2); opacity: 0; } 60% { opacity: 1; } to { transform: translateY(0) scale(1); opacity: 1; } }
 
 /* Telas de sala (menu e lobby). */
-.game-title { text-shadow: 0 4px 0 #3b2a4f, 0 8px 0 #1c1326, 0 0 30px rgba(192, 132, 252, 0.7); animation: game-title 4s ease-in-out infinite; }
+/* Logo em pixel art: flutua de leve, com um brilho roxo atrás. `--logo-px`: quanto vale um pixel da arte. */
+.game-logo { --logo-px: 3px; filter: drop-shadow(0 0 14px rgba(192, 132, 252, 0.55)); animation: game-title 4s ease-in-out infinite; }
+@media (min-width: 640px) { .game-logo { --logo-px: 4px; } }
+@media (min-width: 1024px) { .game-logo { --logo-px: 5px; } }
 @keyframes game-title { 50% { transform: translateY(-4px); } }
-.menu-spark { position: absolute; bottom: -10px; width: 4px; height: 4px; background: #c084fc; box-shadow: 0 0 8px #c084fc; opacity: 0; animation: menu-spark linear infinite; }
-@keyframes menu-spark { 10% { opacity: 0.8; } 90% { opacity: 0.6; } to { transform: translateY(-105vh); opacity: 0; } }
+/* Fundo: uma luz roxa vinda do alto e as bordas escurecidas. */
+.menu-glow { background: radial-gradient(ellipse 70% 45% at 50% 0%, rgba(168, 85, 247, 0.28) 0%, transparent 70%), radial-gradient(circle at 50% 40%, transparent 0%, rgba(11, 7, 16, 0.5) 55%, rgba(11, 7, 16, 0.92) 100%); }
+/* Cenas do menu (a casa e a sala): `--px` é quanto vale um pixel da arte na tela. */
+.menu-scene { --px: 2px; }
+@media (min-width: 640px) { .menu-scene { --px: 3px; } }
+@media (min-width: 1024px) { .menu-scene { --px: 4px; } }
+@media (min-width: 1536px) { .menu-scene { --px: 5px; } }
+.menu-fade-in { animation: menu-fade-in 350ms ease-out both; }
+@keyframes menu-fade-in { from { opacity: 0; } to { opacity: 1; } }
+/* Dentro da casa: o alto da parede no escuro e a luz quente das tochas embaixo. */
+.menu-house-light { background: linear-gradient(to bottom, rgba(14, 9, 20, 0.85) 0%, rgba(14, 9, 20, 0.45) 45%, rgba(255, 196, 58, 0.08) 100%); }
+/* O boneco anda de lado até onde foi chamado (o tempo é o WALK_MS de home-screen.tsx). */
+.menu-hero { transform: translateX(-50%); transition: left 420ms linear; }
+.menu-hero-leaving { animation: menu-hero-leaving 250ms linear 520ms both; }
+@keyframes menu-hero-leaving { to { opacity: 0; } }
+/* Coisas clicáveis da casa: sobem um pouco e ganham contorno dourado quando o mouse passa. */
+.menu-spot-art { transition: transform 140ms, filter 140ms; }
+.menu-spot:hover .menu-spot-art, .menu-spot:focus-visible .menu-spot-art { transform: translateY(calc(var(--px) * -2)); filter: drop-shadow(0 0 0 #fde68a) drop-shadow(0 0 calc(var(--px) * 2) rgba(253, 230, 138, 0.9)); }
+.menu-spot-label { animation: menu-spot-label 1.8s ease-in-out infinite; }
+@keyframes menu-spot-label { 50% { transform: translateY(-3px); } }
+.menu-overlay { animation: menu-fade-in 180ms ease-out both; }
+/* Saída da casa: a luz de fora nasce na porta e toma a tela. */
+.menu-door-light { background: radial-gradient(circle at var(--door-x) 70%, #ffffff 0%, #fff6c0 35%, #ffc43a 100%); clip-path: circle(0 at var(--door-x) 70%); animation: menu-door-light 480ms cubic-bezier(0.6, 0, 0.9, 0.4) 520ms both; }
+@keyframes menu-door-light { to { clip-path: circle(150% at var(--door-x) 70%); } }
+/* Chegada na sala: a mesma luz fecha em volta da porta da casa, lá embaixo à esquerda, e some. */
+.menu-door-light-in { background: radial-gradient(circle at 8% 85%, #ffffff 0%, #fff6c0 35%, #ffc43a 100%); animation: menu-door-light-in 650ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes menu-door-light-in { from { clip-path: circle(150% at 8% 85%); } to { clip-path: circle(0 at 8% 85%); } }
+/* O boneco sai da porta da casa e anda até o lado do painel. */
+.menu-step-out { animation: menu-step-out 700ms linear both; }
+@keyframes menu-step-out { from { transform: translateX(calc(var(--px) * -58)); opacity: 0; } 25% { opacity: 1; } to { transform: translateX(0); } }
+/* O painel da sala: a moldura de madeira (cenarios/moldura) esticada como borda. */
+.menu-board { border: 16px solid #a46c3a; border-image: url("/sprites/cenarios/moldura.png") 8 / 16px stretch; background: #1c1326; background-clip: padding-box; padding: 12px; image-rendering: pixelated; box-shadow: 0 10px 0 rgba(0, 0, 0, 0.35); }
+@media (min-width: 640px) { .menu-board { border-width: 24px; border-image-width: 24px; padding: 16px; } }
+/* Cartões: entram um depois do outro, subindo; rebites dourados nos cantos da moldura. */
+.menu-card { animation: menu-card-in 420ms cubic-bezier(0.2, 1.3, 0.4, 1) both; }
+@keyframes menu-card-in { from { transform: translateY(24px) scale(0.96); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+.menu-rivet { background: #fbbf24; box-shadow: inset -1px -1px 0 #a16207, 0 0 0 1px #0e0914; }
 .menu-button { box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.35), 0 0 0 3px #0e0914; transition: transform 120ms, filter 120ms; }
 .menu-button:hover:not(:disabled) { filter: brightness(1.15); transform: translateY(-2px); }
 .menu-button:active:not(:disabled) { transform: translateY(1px); }
@@ -388,3 +426,4 @@ body {
   animation: damage-number-rise 800ms ease-out forwards;
   text-shadow: 0 1px 0 #000, 1px 0 0 #000, -1px 0 0 #000, 0 -1px 0 #000;
 }
+
