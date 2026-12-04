@@ -5,6 +5,7 @@ import { createDashFx, DASH_FX_MS, destroyDashFx, placeDashFx, type DashFx } fro
 import { placeBanner } from "@/app/lib/carried-flag";
 import { bodyFrame, DASH_MS, FORGE_MS, gunTip, HAND, MUZZLE_MS, muzzleFrame, PUNCH_MS, SWING_MS, weaponPose } from "@/app/lib/actor-pose";
 import { nextComboMove, swingLunge } from "@/app/lib/swing-pose";
+import { createDeathPuff, placeDeath } from "@/app/lib/death-effects";
 import { createHurtParts, placeHurt } from "@/app/lib/hurt-effects";
 import { createMeleeEffects, placePunch, placeSwordSlash } from "@/app/lib/melee-effects";
 import { lookDirection } from "@/app/lib/look-direction";
@@ -42,6 +43,9 @@ type Actor = {
   pop: InstanceType<Pixi["Sprite"]>;
   flash: InstanceType<Pixi["Sprite"]>;
   slash: InstanceType<Pixi["Sprite"]>;
+  // Morte: a nuvem de fumaça, e quando a tela viu este boneco morrer.
+  deathPuff: InstanceType<Pixi["Sprite"]>;
+  diedAt: number;
   // Levando dano: o brilho branco por cima do corpo e o estalo.
   hurtGlow: InstanceType<Pixi["Sprite"]>;
   hurtSpark: InstanceType<Pixi["Sprite"]>;
@@ -74,14 +78,14 @@ function aimOf(actor: Actor, frame: ActorFrame): number {
 }
 
 // Morto: no lugar do boneco, uma lápide (sem arma, soco nem brilho).
-function showTomb(actor: Actor, frames: Frames, at: Point, snap: (value: number) => number): boolean {
+function showTomb(actor: Actor, frames: Frames, at: Point, snap: (value: number) => number, now: number): boolean {
   const { box, body } = actor;
-  const texture = frames(SHEETS.itens, "lapide");
+  // Acabou de morrer: o corpo ainda é o boneco, achatando atrás da fumaça; depois, a lápide caindo.
+  const death = placeDeath(body, actor.deathPuff, frames, now - actor.diedAt);
+  const texture = death.tomb ? frames(SHEETS.itens, "lapide") : null;
   const changed = texture !== null && body.texture !== texture;
   if (texture) body.texture = texture;
   body.tint = 0xffffff;
-  body.alpha = 1;
-  body.scale.set(1);
   actor.weapon.visible = false;
   actor.fist.visible = false;
   actor.pop.visible = false;
@@ -96,7 +100,7 @@ function showTomb(actor: Actor, frames: Frames, at: Point, snap: (value: number)
   box.position.set(snap((at.x + 0.5) * TILE_PX), snap((at.y + 0.8) * TILE_PX));
   box.zIndex = actor.floor * 10_000 + box.position.y;
   actor.roofShadow.visible = false;
-  return changed;
+  return changed || death.animating;
 }
 
 export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
@@ -114,6 +118,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     const weapon = new PIXI.Sprite();
     const { slash, fist, pop } = createMeleeEffects(PIXI);
     const { hurtGlow, hurtSpark } = createHurtParts(PIXI);
+    const deathPuff = createDeathPuff(PIXI);
     // Clarão do tiro: o desenho sai da boca do cano, virado para a mira.
     const flash = new PIXI.Sprite();
     flash.anchor.set(0, 0.5);
@@ -127,12 +132,12 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     bubbles.anchor.set(0.5, 1);
     bubbles.visible = false;
     bubbles.zIndex = 4;
-    box.addChild(roofShadow, body, hurtGlow, hurtSpark, weapon, fist, pop, flash, slash, whirl, axeSlash, axeDust, banner, bubbles);
+    box.addChild(roofShadow, body, deathPuff, hurtGlow, hurtSpark, weapon, fist, pop, flash, slash, whirl, axeSlash, axeDust, banner, bubbles);
     layer.addChild(box);
     const now = performance.now();
     const { steps, punches, dashes, forges } = sprite;
     return {
-      self, name: sprite.username, floor: 0, sprite, box, body, hurtGlow, hurtSpark, weapon, fist, pop, flash, slash, combo: 0, whirl, axeSlash, axeDust, banner, roofShadow, bubbles, animating: false,
+      self, name: sprite.username, floor: 0, sprite, box, body, deathPuff, diedAt: -Infinity, hurtGlow, hurtSpark, weapon, fist, pop, flash, slash, combo: 0, whirl, axeSlash, axeDust, banner, roofShadow, bubbles, animating: false,
       seen: { steps, punches, dashes, forges, heals: sprite.heals ?? 0, health: sprite.health },
       at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS, heal: -Infinity, hurt: -Infinity },
     };
@@ -174,6 +179,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         if (sprite.forges !== seen.forges) at.forge = now;
         if ((sprite.heals ?? 0) !== seen.heals) at.heal = now;
         if (sprite.health < seen.health) at.hurt = now;
+        if (sprite.dead && !actor.sprite.dead) actor.diedAt = now;
         actor.seen = { steps: sprite.steps, punches: sprite.punches, dashes: sprite.dashes, forges: sprite.forges, heals: sprite.heals ?? 0, health: sprite.health };
         Object.assign(actor, { sprite, floor, self });
       }
@@ -196,7 +202,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           continue;
         }
         if (sprite.dead) {
-          changed = showTomb(actor, frames, at, snap) || changed;
+          changed = showTomb(actor, frames, at, snap, now) || changed;
           continue;
         }
         const art = weaponArt(sprite.weapon, sprite.weaponType);
@@ -232,7 +238,9 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         actor.roofShadow.visible = actor.floor === 1;
         body.tint = forging ? 0xd9b8ff : 0xffffff;
         body.alpha = dashing ? 0.85 : 1;
-        body.scale.x = dashing ? 1.15 : 1;
+        body.scale.set(dashing ? 1.15 : 1, 1);
+        body.position.y = 0;
+        actor.deathPuff.visible = false;
         const hurting = placeHurt(actor, frames, body, now - actor.at.hurt);
 
         const hand = HAND[look];
