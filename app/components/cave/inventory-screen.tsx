@@ -40,6 +40,7 @@ function itemAt(view: PlayerView, at: ItemRef): SlotView | null {
 // Inventário (Tab), no jeito do Minecraft: a mochila em 3 fileiras de 9 em cima, a
 // barra de atalhos (1 a 9) embaixo e, à direita, o boneco com a arma da mão e o
 // espaço da armadura. Arrastar troca de lugar; botão direito manda para o outro lado.
+// No saque (be55), a janela larga mostra o próprio inventário e a lápide lado a lado.
 type SlotProps = (area: ItemArea, index: number) => React.ComponentProps<typeof InventorySlot>;
 
 export function InventoryScreen({ view, onMove, onQuick, onSell, onDiscard, onLoot, onTransfer, onSelect, onClose }: Props) {
@@ -54,13 +55,20 @@ export function InventoryScreen({ view, onMove, onQuick, onSell, onDiscard, onLo
 
   return (
     <div className="fixed inset-0 z-30 flex items-center justify-center overflow-auto bg-cave-void/85 p-3 sm:p-6" onContextMenu={(event) => event.preventDefault()}>
-      <ShopFrame label="Inventário">
+      <ShopFrame label="Inventário" wide={view.gravePanel !== undefined}>
         <InventoryHeader onClose={onClose} />
-        {view.gravePanel && <GravePanel panel={view.gravePanel} onLoot={onLoot} />}
-        <div className="flex flex-col-reverse gap-4 md:flex-row md:items-stretch">
-          <LeftColumn view={view} slotProps={slotProps} dragging={dragging} onTransfer={onTransfer} />
-          <CharacterPanel view={view} slotProps={slotProps} />
-        </div>
+        {view.gravePanel ? (
+          // be55: no saque, o próprio inventário à esquerda e a lápide à direita (embaixo, em tela estreita).
+          <div className="grid gap-3 md:grid-cols-2 md:items-start">
+            <LootOwnColumn view={view} slotProps={slotProps} dragging={dragging} />
+            <GravePanel panel={view.gravePanel} onLoot={onLoot} />
+          </div>
+        ) : (
+          <div className="flex flex-col-reverse gap-4 md:flex-row md:items-stretch">
+            <LeftColumn view={view} slotProps={slotProps} dragging={dragging} onTransfer={onTransfer} />
+            <CharacterPanel view={view} slotProps={slotProps} />
+          </div>
+        )}
       </ShopFrame>
       {ghost && (
         <span aria-hidden="true" className="pointer-events-none fixed z-50 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center" style={{ left: dragging.x, top: dragging.y }}>
@@ -83,6 +91,27 @@ function LeftColumn({ view, slotProps, dragging, onTransfer }: LeftColumnProps) 
   );
 }
 
+// be55: a coluna do próprio jogador no saque, com o nome em cima (como "Lápide de {nome}" ao lado).
+// Sem o boneco grande e sem o painel de recursos, para caber na tela; a armadura fica ao lado da mochila.
+function LootOwnColumn({ view, slotProps, dragging }: Omit<LeftColumnProps, "onTransfer">) {
+  return (
+    <section aria-label={`Mochila de ${view.self.username}`} data-own-panel className="flex flex-col gap-3 bg-black/30 p-1.5">
+      <header className="flex items-center gap-2 px-1">
+        <ItemIcon frame="mochila" className="h-6 w-6" />
+        <h3 className="text-sm font-extrabold uppercase tracking-widest text-white">Mochila de {view.self.username}</h3>
+      </header>
+      <div className="flex gap-1">
+        <div className="min-w-0 flex-1">
+          <ItemGrids view={view} slotProps={slotProps} dragging={dragging} />
+        </div>
+        <ol aria-label="Armadura" className="w-14 shrink-0 self-start pt-1.5">
+          <InventorySlot {...slotProps("armadura", 0)} />
+        </ol>
+      </div>
+    </section>
+  );
+}
+
 function InventoryHeader({ onClose }: { onClose: () => void }) {
   return (
     <header className="flex items-center gap-3 bg-cave-void/80 px-3 py-2">
@@ -96,8 +125,8 @@ function InventoryHeader({ onClose }: { onClose: () => void }) {
   );
 }
 
-// A mochila (3 × 9) em cima e a barra de atalhos (1 a 9) embaixo, separada por uma faixa escura;
-// logo abaixo da barra, as áreas de vender e jogar fora (be45).
+// A mochila, em 3 fileiras de 9, em cima e a barra de atalhos embaixo, separada por uma faixa escura.
+// Logo abaixo da barra ficam as áreas de vender e jogar fora (be45).
 function ItemGrids({ view, slotProps, dragging }: { view: PlayerView; slotProps: SlotProps; dragging: Dragging | null }) {
   return (
     <div className="flex w-full flex-col justify-between gap-3">
