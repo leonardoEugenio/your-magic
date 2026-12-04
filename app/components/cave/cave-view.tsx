@@ -23,7 +23,7 @@ import { HOLD_REPEAT_MS } from "@/app/hooks/use-move-keys";
 import type { SelfMotion } from "@/app/lib/self-prediction";
 import type { ClientMessage } from "@/app/lib/room-messages";
 import { VIEW_CELL_CSS } from "@/app/lib/view-box";
-import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type Position, type SpriteState } from "@/app/types/cave";
+import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type SpriteState } from "@/app/types/cave";
 
 export { cellPlacement };
 
@@ -148,7 +148,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           {building.active && building.hover && <BuildGhosts cells={buildCells(building.item, building.hover, building.direction)} valid={canBuildAt(view, building.item, building.hover, selfMotion, building.direction)} />}
         </CameraLayer>
         <DropFlagHint carrying={view.self.carryingFlag !== undefined} at={{ x: CENTER_X, y: CENTER_Y }} />
-        <SelfSprite sprite={view.self} lookAngle={aimAngle} at={view.selfAt} lift={view.selfAt ? towerLiftCells(view, view.selfFloor ?? 0, view.selfAt.x, view.selfAt.y) : 0} />
+        <SelfSprite sprite={view.self} lookAngle={aimAngle} lift={view.selfAt ? towerLiftCells(view, view.selfFloor ?? 0, view.selfAt.x, view.selfAt.y) : 0} />
       </div>
       </div>
       {building.active && !building.wheelOpen && <BuildBar item={building.item} team={view.team} warehouse={view.warehouse} points={view.points} />}
@@ -220,10 +220,10 @@ function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, on
 }
 
 // O próprio boneco fica preso ao centro da tela; quem anda é a câmera.
-function SelfSprite({ sprite, lookAngle, at, lift }: { sprite: SpriteState; lookAngle: number; at?: Position; lift: number }) {
+function SelfSprite({ sprite, lookAngle, lift }: { sprite: SpriteState; lookAngle: number; lift: number }) {
   return (
     <div data-self-slot className="pointer-events-none absolute" style={cellPlacement(CENTER_X, CENTER_Y)}>
-      <PlayerSprite sprite={sprite} self lookAngle={lookAngle} at={at} lift={lift} />
+      <PlayerSprite sprite={sprite} self lookAngle={lookAngle} lift={lift} />
     </div>
   );
 }

@@ -90,7 +90,7 @@ function Debris({ x, y, char }: { x: number; y: number; char: CellChar }) {
 function OtherPlayer({ player, lift }: { player: VisiblePlayer; lift: number }) {
   return (
     <div data-sprite-of={player.username} data-floor={player.floor ?? 0} className="absolute left-0 top-0" style={{ width: "var(--cell)", height: "var(--cell)" }}>
-      <PlayerSprite sprite={player} at={player.at} lift={lift} />
+      <PlayerSprite sprite={player} lift={lift} />
     </div>
   );
 }

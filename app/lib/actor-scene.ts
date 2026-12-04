@@ -1,6 +1,7 @@
 import { directionForAngle } from "@/app/game/grid";
 import { AXE_SWING_MS, drawPose, spinPose } from "@/app/lib/actor-pose";
 import { createAxeSwing, createWhirl, placeAxeSwing, placeWhirl } from "@/app/lib/axe-whirl";
+import { createDashFx, DASH_FX_MS, destroyDashFx, placeDashFx, type DashFx } from "@/app/lib/dash-scene";
 import { placeBanner } from "@/app/lib/carried-flag";
 import { bodyFrame, DASH_MS, FORGE_MS, gunTip, HAND, MUZZLE_MS, PUNCH_MS, SWING_MS, weaponPose } from "@/app/lib/actor-pose";
 import { nextComboMove, swingLunge } from "@/app/lib/swing-pose";
@@ -40,6 +41,8 @@ type Actor = {
   pop: InstanceType<Pixi["Sprite"]>;
   flash: InstanceType<Pixi["Graphics"]>;
   slash: InstanceType<Pixi["Sprite"]>;
+  // Efeito do dash da Espada (criado no primeiro dash deste boneco).
+  dashFx?: DashFx;
   // Qual golpe do combo da espada este boneco está dando (0 a 3).
   combo: number;
   whirl: InstanceType<Pixi["Sprite"]>;
@@ -125,6 +128,17 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     };
   }
 
+  // Dash da Espada: o risco, as sombras e o corte da chegada (dash-scene.ts). Devolve true enquanto anima.
+  function showDash(actor: Actor, at: Point, now: number): boolean {
+    const from = actor.sprite.dashFrom;
+    const fresh = now - actor.at.dash < DASH_FX_MS && from !== undefined && !actor.sprite.dummy;
+    if (!fresh && !actor.dashFx) return false;
+    actor.dashFx ??= createDashFx(PIXI, layer);
+    const feet = (cell: Point) => ({ x: (cell.x + 0.5) * TILE_PX, y: (cell.y + 0.8) * TILE_PX });
+    const hero = feet(at);
+    return placeDashFx(actor.dashFx, frames, now, actor.at.dash, feet(from ?? at), hero, actor.sprite.dashAngle ?? 0, actor.body.texture, actor.floor * 10_000 + hero.y);
+  }
+
   return {
     // Uma view nova: quem apareceu, quem saiu e o que cada um acabou de fazer.
     sync(view: PlayerView, now: number) {
@@ -133,6 +147,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
       for (const [name, actor] of actors) {
         if (names.has(name)) continue;
         actor.box.destroy({ children: true });
+        if (actor.dashFx) destroyDashFx(actor.dashFx);
         actors.delete(name);
       }
       pairs = towerPairs(view);
@@ -164,6 +179,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         const at = actor.self ? frame.self : frame.others.get(actor.name);
         box.visible = at !== null && at !== undefined;
         if (!at) continue;
+        changed = showDash(actor, at, now) || changed;
 
         if (sprite.dummy) {
           changed = showDummy(actor, frames, at, now, snap) || changed;
