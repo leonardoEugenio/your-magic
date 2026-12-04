@@ -82,6 +82,8 @@ export default function Home() {
   const [teamsOpen, setTeamsOpen] = useState(false);
   // Menu do jogo (Esc ou o ícone do topo): aberto, as teclas do jogo e os outros atalhos param.
   const menu = useGameMenu();
+  // Mesmos sons da loja ao abrir e ao fechar o menu (be53, AC-512).
+  useOpenSound(menu.open);
   // O catálogo da loja abre de qualquer lugar (botão da barra ou B), mas só compra perto dela (use-shop.ts); o modo construção vive aqui porque comprar o armazém o liga.
   const shop = useShop(view);
   const shopOpen = shop.open;
