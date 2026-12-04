@@ -1,0 +1,14 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "golpe-acerta-corpo",
+  "variacao": "e5",
+  "prompt": "blade hitting flesh and leather armor, short sharp slice with a dull thud, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 0.48,
+  "sample_rate": 44100,
+  "sha256": "f913ab586c41dd330e2c240e4af4399985e62510b0b45f2064606ccfb18a99bd",
+  "gerado_em": "2026-12-04T20:23:55.165Z"
+}

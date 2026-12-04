@@ -1,0 +1,14 @@
+{
+  "categoria": "maquinas",
+  "efeito": "recarga-torreta",
+  "variacao": "e2",
+  "prompt": "ammunition belt being loaded into a metal turret, rattling bullet links sliding in, then a heavy mechanical latch click locking, dry, close mic, no music, no voice, video game reload sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 1.2,
+  "sample_rate": 44100,
+  "sha256": "1ac4881dc5f488a3f8352387f99db3ba66b0c08eb0e5094734fd84ee885fc637",
+  "gerado_em": "2026-12-04T20:24:40.549Z"
+}

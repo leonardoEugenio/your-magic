@@ -1,0 +1,14 @@
+{
+  "categoria": "disparos-projeteis",
+  "efeito": "tiro-sniper",
+  "variacao": "e5",
+  "prompt": "single high caliber sniper rifle shot, very sharp powerful crack with a short low tail, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 1,
+  "sample_rate": 44100,
+  "sha256": "97d9a642a3ba700becd54737921609ef8e6e5846d2721df5469413badee21ece",
+  "gerado_em": "2026-12-04T20:24:24.249Z"
+}

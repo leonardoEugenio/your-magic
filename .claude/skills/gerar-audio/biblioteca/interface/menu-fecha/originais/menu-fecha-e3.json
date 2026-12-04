@@ -1,0 +1,14 @@
+{
+  "categoria": "interface",
+  "efeito": "menu-fecha",
+  "variacao": "e3",
+  "prompt": "small wooden panel closing with a soft thunk, short, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 0.48,
+  "sample_rate": 44100,
+  "sha256": "231bbfc3e62a6e3b480a8d3c6837dd9ffa1887b97917c79155fcebd85b6374a9",
+  "gerado_em": "2026-12-04T20:25:18.000Z"
+}

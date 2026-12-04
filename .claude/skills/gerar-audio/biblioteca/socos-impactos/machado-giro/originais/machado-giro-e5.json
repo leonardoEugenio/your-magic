@@ -1,0 +1,14 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "machado-giro",
+  "variacao": "e5",
+  "prompt": "spinning heavy blade whirlwind, three quick deep air swishes in a row, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 1,
+  "sample_rate": 44100,
+  "sha256": "3598dea08c7ac8fc1307886adc4e5013f1f5f9b909c8d2504d3ae43acc01e57d",
+  "gerado_em": "2026-12-04T20:23:42.117Z"
+}

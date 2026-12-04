@@ -1,0 +1,14 @@
+{
+  "categoria": "explosoes",
+  "efeito": "c4-planta",
+  "variacao": "e3",
+  "prompt": "small explosive charge pressed onto a surface, short sticky thud followed by one tiny electronic beep, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 0.6,
+  "sample_rate": 44100,
+  "sha256": "aad8e06cf7c67018fede81fead396d1b050bae3d92e4c74197ad0bf728ea4541",
+  "gerado_em": "2026-12-04T20:24:49.075Z"
+}

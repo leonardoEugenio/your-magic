@@ -1,0 +1,14 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "morte",
+  "variacao": "e1",
+  "prompt": "body collapsing to the ground, low thump followed by a short soft airy puff of smoke, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 0.88,
+  "sample_rate": 44100,
+  "sha256": "4ee95e247b6ea53ef4ca5475f7c91a3f43c476d425dd15f62836e646c703ddc6",
+  "gerado_em": "2026-12-04T20:23:57.103Z"
+}

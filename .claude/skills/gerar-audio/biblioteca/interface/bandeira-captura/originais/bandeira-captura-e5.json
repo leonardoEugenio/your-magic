@@ -1,0 +1,14 @@
+{
+  "categoria": "interface",
+  "efeito": "bandeira-captura",
+  "variacao": "e5",
+  "prompt": "short point scored jingle, three bright rising notes with a bell sparkle, close mic, dry, no reverb, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 1.48,
+  "sample_rate": 44100,
+  "sha256": "f1aab0e4c38eccff089c9e091993d3f2e0ebe6ccf6c4df8a9397d7a4025a37e4",
+  "gerado_em": "2026-12-04T20:25:54.540Z"
+}

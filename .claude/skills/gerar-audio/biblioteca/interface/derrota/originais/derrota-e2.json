@@ -1,0 +1,14 @@
+{
+  "categoria": "interface",
+  "efeito": "derrota",
+  "variacao": "e2",
+  "prompt": "short sad defeat jingle, slow descending low brass notes, clear ending, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 2.48,
+  "sample_rate": 44100,
+  "sha256": "5dab6bdcf9e8cd80ac59c4b429854ca282e39f99244c9ac591ef6d8706fbfb7d",
+  "gerado_em": "2026-12-04T20:26:12.607Z"
+}

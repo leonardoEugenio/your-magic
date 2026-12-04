@@ -1,0 +1,14 @@
+{
+  "categoria": "disparos-projeteis",
+  "efeito": "arco-puxa",
+  "variacao": "e3",
+  "prompt": "wooden bow string being drawn back slowly, creaking tension stretch, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 0.8,
+  "sample_rate": 44100,
+  "sha256": "49921f4b7c70b6feed0a492d97c9b7e8c61b88eba4bb92277cb4028c7d0abcdb",
+  "gerado_em": "2026-12-04T20:24:28.360Z"
+}
