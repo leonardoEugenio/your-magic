@@ -16,6 +16,8 @@ papel de reconhecimento e ao jogador escondido um risco novo.
 
 ### Catálogo (o que muda em relação à be16)
 
+<!-- Tabela da época da be17. Depois: Pistola a 450 ms entre balas (be22); Picareta de 1 bloco por golpe (be21); a Espada não racha bloco (commit cb6ac7e). -->
+
 | Item | Antes (be16) | Agora |
 |---|---|---|
 | Espada | dash de 2; dano só na célula da frente; racha um quadrado 3×3 de parede | mantém o dash; o dano pega uma faixa de 3 células de largura; racha só a parede da frente |
@@ -87,17 +89,20 @@ quebre pouca parede, para ela ser arma de combate e não de cavar.
 <!-- be22 (AC-249): a faixa de 3 vale no caminho todo, não só no fim do dash. -->
 
 - **Dado** um jogador com a Espada e um inimigo com 100 de vida na célula ao lado da célula da frente do fim do dash (uma célula para o lado da linha da mira)
+<!-- Alterado por be46-balanco-espada-machado: o dash tira 33 (AC-467). -->
+
 - **Quando** ele dá o dash
-- **Então** o inimigo fica com 90 de vida
+- **Então** o inimigo fica com 67 de vida
 - **E** um inimigo a 2 células para o lado não leva dano
 
-#### AC-191 — A Espada racha só a parede da frente
+#### AC-191 — A Espada não racha parede
 
 <!-- be22 (AC-248): o golpe na parede sai quando o dash termina. -->
+<!-- Alterado pelo commit cb6ac7e (sniper, binóculo, machado e shotgun): a Espada não racha mais bloco; só soco, Picareta e C4 quebram. -->
 
 - **Dado** um jogador com a Espada, de frente para uma parede inteira com paredes inteiras dos dois lados dela
 - **Quando** ele dá o dash até a parede
-- **Então** só a parede da frente leva o golpe (fica rachada)
+- **Então** o dash para antes da parede e nenhuma parede leva golpe
 - **E** as paredes vizinhas continuam inteiras
 
 ### US-059 — Picareta que cava em área

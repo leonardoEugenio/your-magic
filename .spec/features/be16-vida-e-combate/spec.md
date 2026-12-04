@@ -17,6 +17,8 @@ separado do dano em jogador (novo).
 
 ### Catálogo (o que muda)
 
+<!-- Tabela da época da be16. Hoje: Espada com golpe de 28 e dash de 3 células que tira 33 (be46, commit cb6ac7e); Arco com 35 (be46 AC-480); Pistola a 450 ms entre balas (be22). -->
+
 | Item | Dano em jogador | Outras mudanças |
 |---|---|---|
 | Picareta | 10 (15 desde a be17) | dash de 2 células, como a Espada (sem dash e cavando 4×4 desde a be17); intervalo 500 ms; continua quebrando parede num golpe |
@@ -70,19 +72,23 @@ atacar e quando fugir.
 Como jogador, quero que a Espada e a Picareta deem um avanço rápido para a
 frente, para alcançar e ferir o inimigo.
 
-#### AC-172 — Espada avança até 2 células na mira
+#### AC-172 — Espada avança até 3 células na mira
+
+<!-- Alterado pelo commit cb6ac7e (sniper, binóculo, machado e shotgun): o dash vai ao clique direito, anda 3 células e espera 3 s entre um e outro. -->
 
 - **Dado** um jogador com a Espada na mão e caminho livre à frente
-- **Quando** ele aperta Espaço
-- **Então** o boneco avança 2 células na direção da mira, em uma das 8 direções (retas ou diagonais)
+- **Quando** ele aperta o clique direito
+- **Então** o boneco avança 3 células na direção da mira, em uma das 8 direções (retas ou diagonais)
 - **E** na diagonal ele não passa espremido entre duas paredes que se tocam pela quina
 - **E** se houver parede, rocha, bandeira ou jogador antes disso, ele para na última célula livre
 
 #### AC-173 — Dash da Espada fere o inimigo no caminho
 
+<!-- Alterado por be46-balanco-espada-machado: o dash tira 33 (AC-467); desde a be22 ele atravessa o inimigo em vez de parar nele. -->
+
 - **Dado** um jogador com a Espada e um inimigo com 100 de vida a 2 células, na mira
-- **Quando** ele aperta Espaço
-- **Então** o boneco para colado no inimigo e o inimigo fica com 90 de vida
+- **Quando** ele dá o dash (clique direito)
+- **Então** o inimigo fica com 67 de vida
 
 #### AC-174 — Picareta fere quem ela bate e quebra parede num golpe
 
@@ -96,11 +102,13 @@ frente, para alcançar e ferir o inimigo.
 Como jogador, quero que flechas e balas firam o inimigo, para lutar à
 distância.
 
-#### AC-175 — Arco: flecha tira 33,4 e atira a cada 300 ms
+#### AC-175 — Arco: flecha tira 35 e atira a cada 600 ms
+
+<!-- Alterado por be46-balanco-espada-machado: a flecha tira 35 (AC-480; era 33,4). -->
 
 - **Dado** um jogador com o Arco e um inimigo com 100 de vida na mira
 - **Quando** ele dispara e a flecha chega ao inimigo
-- **Então** a flecha para no inimigo e ele fica com 66,6 de vida (a tela mostra 67)
+- **Então** a flecha para no inimigo e ele fica com 65 de vida
 - **E** um novo disparo só sai 600 ms depois do anterior (be22, AC-260; era 300 ms), e a terceira flecha que acerta faz o inimigo renascer
 
 #### AC-184 — Arco tem 1 flecha, que volta sozinha em 300 ms

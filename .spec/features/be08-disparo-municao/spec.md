@@ -33,7 +33,8 @@ sentir que a arma de disparo funciona.
 
 - **Dado** um projétil voando para uma parede dentro do alcance da arma
 - **Quando** ele chega à parede
-- **Então** a parede quebra, quem atirou ganha 1 ponto de matéria (ou enche a arma em construção) e o projétil some
+<!-- Alterado pelo commit cb6ac7e (sniper, binóculo, machado e shotgun): tiro não quebra bloco; só soco, Picareta e C4 quebram. -->
+- **Então** o projétil some na parede, que fica inteira, e quem atirou não ganha matéria
 
 #### AC-075 — O projétil some no alcance máximo ou em rocha, bandeira e borda
 

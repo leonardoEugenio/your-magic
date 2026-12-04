@@ -19,8 +19,9 @@ export type BuildableType = (typeof BUILDABLE_TYPES)[number];
 export type Passable = "none" | "team" | "all";
 
 // Vida das construções contada em C4 (be32): o C4 colado tira 100 de cada vez
-// (app/game/charge.ts) e cabem 2 por célula (be31). Muro, portão e porta (200)
-// caem com 2 C4 juntos; a parede da casa e a escada (300), com 3.
+// (app/game/charge.ts) e cabem 2 por célula (be31). Portão e porta (200) caem com
+// 2 C4 juntos; o muro (200) cai com 1, porque leva o dobro (be52, C4_WALL_FACTOR);
+// a parede da casa e a escada (300), com 3.
 // O soco tira 0,5 por golpe e a picareta 6.
 export type StructureInfo = {
   name: string;

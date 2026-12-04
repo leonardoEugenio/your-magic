@@ -191,7 +191,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   healthPotion("pocao-vida-grande", "Poção de Vida Grande", 30, 100),
   item("bateria", "mundo", {
     name: "Bateria",
-    description: "Encaixada na mineradora, liga ela por 5 minutos (1 minério industrial a cada 5 s). Não dá para tirar de volta.",
+    description: "Encaixada na mineradora, começa um evento de 30 s: fique no círculo azul em volta dela e, no fim, quem estiver no controle ganha 100 de material industrial e 200 de matéria. Não dá para tirar de volta.",
     price: 50,
     industrialPrice: 10,
     battery: true,

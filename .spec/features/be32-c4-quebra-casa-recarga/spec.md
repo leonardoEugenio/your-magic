@@ -64,9 +64,11 @@ industrial, tanto na loja quanto na recarga, para que ele não seja spammado.
 
 #### AC-329 — Sem material industrial, a recarga do C4 é recusada
 
+<!-- Alterado pelo commit f1537be (baú da base e três munições): o aviso passou de "Sem material industrial para munição" para "Sem material industrial para a recarga". -->
+
 - **Dado** um jogador com o C4 sem carga, 20 de matéria e 4 de material industrial
 - **Quando** ele aperta R
-- **Então** o C4 continua vazio, nada é cobrado e ele recebe o aviso "Sem material industrial para munição"
+- **Então** o C4 continua vazio, nada é cobrado e ele recebe o aviso "Sem material industrial para a recarga"
 
 #### AC-330 — A tela mostra o custo da recarga com o material industrial
 

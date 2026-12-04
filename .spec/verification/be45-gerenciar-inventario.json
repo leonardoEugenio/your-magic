@@ -1,11 +1,11 @@
 {
   "feature": "be45-gerenciar-inventario",
-  "timestamp": "2026-12-02T03:54:15.223Z",
-  "gitRev": "a9d32dd",
+  "timestamp": "2026-12-02T22:23:27.381Z",
+  "gitRev": "ffe7391",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 781,
+  "testsParsed": 833,
   "results": {
     "AC-457": {
       "status": "pass",
