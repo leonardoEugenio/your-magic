@@ -50,12 +50,22 @@ export function useChargeSound(view: PlayerView): void {
   }, [view]);
 }
 
-// Na sala, enquanto todos esperam o começo: baixa o que a partida vai usar, na ordem em que a tela
-// precisa (o motor e a arte primeiro, que a caverna espera para aparecer; os sons depois, que não
-// seguram nada). Assim a partida abre na hora, e a tela inicial continua leve.
-export function useMatchPrefetch(inRoom: boolean): void {
+// Quanto esperar, depois de a tela da sala aparecer, para começar a baixar a partida: a chegada
+// (a luz da porta fechando e o boneco saindo da casa) roda liso, sem disputar o processador.
+const PREFETCH_AFTER_MS = 900;
+
+// Na sala, enquanto todos esperam o começo, baixa o que a partida vai usar, um pedaço de cada vez e
+// na ordem em que a tela precisa. Primeiro o motor e a arte, que a caverna espera para aparecer, e
+// depois os sons, que não seguram nada. Assim a partida abre na hora, a tela inicial continua leve
+// e a passagem pela porta não engasga. O parâmetro diz se a tela da sala já está à vista.
+export function useMatchPrefetch(ready: boolean): void {
   useEffect(() => {
-    if (!inRoom) return;
-    void Promise.all([import("pixi.js"), loadSprites()]).then(preloadSounds);
-  }, [inRoom]);
+    if (!ready) return;
+    const timer = window.setTimeout(() => {
+      void import("pixi.js")
+        .then(() => loadSprites())
+        .then(() => preloadSounds());
+    }, PREFETCH_AFTER_MS);
+    return () => window.clearTimeout(timer);
+  }, [ready]);
 }

@@ -144,7 +144,7 @@ describe("be44 — roda de construção", () => {
     for (const key of ["roda-fecha", "roda-escolhe"] as const) {
       expect(SOUND_CATALOG[key].profile.pan).toBe(0);
       for (const file of SOUND_CATALOG[key].files) {
-        expect(fs.existsSync(path.resolve(__dirname, `../../public/sounds/${file}.wav`))).toBe(true);
+        expect(fs.existsSync(path.resolve(__dirname, `../../public/sounds/${file}.mp3`))).toBe(true);
         expect(approved).toContain(file);
       }
     }

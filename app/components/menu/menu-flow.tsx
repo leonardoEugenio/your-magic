@@ -30,9 +30,10 @@ type Props = {
 // vai direto para ela.
 export function MenuFlow({ lobby, connected, error, rooms, onRefresh, onCreate, onJoin, onTeam, onStart, onLeave }: Props) {
   useMenuClickSound();
-  useMatchPrefetch(lobby !== null);
   const [outside, setOutside] = useState(() => lobby !== null);
   const inRoom = lobby !== null;
+  // A partida começa a baixar só com a sala já na tela (depois da passagem pela porta).
+  useMatchPrefetch(inRoom && outside);
 
   // Saiu da sala: volta para dentro da casa na hora (ajuste de estado durante a renderização).
   if (!inRoom && outside) setOutside(false);

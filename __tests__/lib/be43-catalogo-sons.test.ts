@@ -1,4 +1,5 @@
 /** @jest-environment node */
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { SOUND_CATALOG, effectiveDb } from "@/app/lib/sound-catalog";
@@ -10,7 +11,8 @@ const aprovados: Record<string, string | string[]> = JSON.parse(
   fs.readFileSync(path.join(RAIZ, ".claude/skills/gerar-audio/biblioteca/aprovados.json"), "utf8"),
 );
 const db = (key: SoundKey) => effectiveDb(SOUND_CATALOG[key]);
-const canais = (file: string) => fs.readFileSync(path.join(RAIZ, "public/sounds", `${file}.wav`)).readUInt16LE(22);
+// Quantos canais o arquivo tem (os sons do jogo são MP3 mono).
+const canais = (file: string) => Number(spawnSync("ffprobe", ["-v", "error", "-show_entries", "stream=channels", "-of", "csv=p=0", path.join(RAIZ, "public/sounds", `${file}.mp3`)], { encoding: "utf8" }).stdout.trim());
 
 describe("be43 — sons da cura, da munição e do passo", () => {
   it("@spec:AC-425 o passo fica a cerca de −46 dB, o único fora dos 15 dB do catálogo", () => {
@@ -32,7 +34,7 @@ describe("be43 — sons da cura, da munição e do passo", () => {
       expect(spec.profile.range).toBe(6);
       expect(db(key)).toBeCloseTo(-27, 0);
     }
-    expect(fs.existsSync(path.join(RAIZ, "public/sounds/cura-refrigerante-v1.wav"))).toBe(false);
+    expect(fs.existsSync(path.join(RAIZ, "public/sounds/cura-refrigerante-v1.mp3"))).toBe(false);
   });
 
   it("@spec:AC-428 o plin da munição é a cura-plin-v5 aprovada, em mono, no centro, a −25 dB", () => {

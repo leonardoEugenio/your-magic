@@ -6,8 +6,8 @@
 //    2. corta o começo e o fim onde só sobra chiado: fica o trecho entre o primeiro e o último
 //       pedaço de 5 ms que passa de (pico - CORTE_DB)
 //    3. entrada de 3 ms e saída suave (sem estalo no corte)
-//    4. mono e pico em -1 dB (a distância e o lado quem dá é o jogo)
-//  Lê de prontos/ (o aprovado, intocado) e escreve em public/sounds/<nome>.wav.
+//    4. mono e pico em -1 dB (a distância e o lado quem dá é o jogo), em MP3 de 96 kbps
+//  Lê de prontos/ (o aprovado, intocado) e escreve em public/sounds/<nome>.mp3.
 //
 //  Uso (da raiz do jogo): node .claude/skills/gerar-audio/kit/limpar.mjs <nome> [...]
 //  Ex.:  node .claude/skills/gerar-audio/kit/limpar.mjs menu-clique-e4 menu-abre-e3
@@ -68,14 +68,14 @@ for (const nome of process.argv.slice(2)) {
   const fim = (vivos[vivos.length - 1] + 1) * BLOCO / TAXA;
   const duracao = fim - inicio;
   const saida = Math.min(SAIDA_MAX_S, Math.max(SAIDA_MIN_S, duracao * 0.25));
-  const destino = path.join(RAIZ, "public/sounds", `${nome}.wav`);
+  const destino = path.join(RAIZ, "public/sounds", `${nome}.mp3`);
   const recorte = `${filtro},atrim=start=${inicio.toFixed(4)}:end=${fim.toFixed(4)},asetpts=PTS-STARTPTS,afade=t=in:d=${ENTRADA_S},afade=t=out:st=${(duracao - saida).toFixed(4)}:d=${saida.toFixed(4)}`;
   // Primeiro passa sem ganho para medir o pico; depois grava com o pico em -1 dB.
   const medido = amostras(origem, recorte);
   let maximo = 0;
   for (const x of medido) maximo = Math.max(maximo, Math.abs(x));
   const ganho = -1 - 20 * Math.log10(Math.max(1, maximo) / 32768);
-  const gravou = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", origem, "-af", `${recorte},volume=${ganho.toFixed(2)}dB`, "-ac", "1", "-ar", String(TAXA), destino]);
+  const gravou = spawnSync("ffmpeg", ["-v", "error", "-y", "-i", origem, "-af", `${recorte},volume=${ganho.toFixed(2)}dB`, "-ac", "1", "-ar", String(TAXA), "-c:a", "libmp3lame", "-b:a", "96k", destino]);
   if (gravou.status !== 0) throw new Error(`${nome}: ffmpeg falhou`);
   const final = amostras(destino);
   const original = amostras(origem);

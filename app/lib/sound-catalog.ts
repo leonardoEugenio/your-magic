@@ -4,7 +4,8 @@ import type { SoundKey, SoundSpec } from "@/app/types/sound";
 // Os sons novos (sufixo -eN) passam por kit/limpar.mjs da skill gerar-audio: sem chiado, sem sobra no começo
 // e no fim, mono e pico em -1 dB; o rmsDb é o que o limpar.mjs mede. Exceção, a pedido do usuário: morte,
 // picareta, renascer, sem munição, shotgun, sniper e vitória ficaram com o arquivo inteiro (sem o corte).
-// Arquivos: variações aprovadas na be24, em WAV mono em public/sounds/ (skill gerar-audio).
+// Arquivos: variações aprovadas, em MP3 mono de 96 kbps em public/sounds/ (skill gerar-audio). O MP3 tem
+// um quinto do tamanho do WAV e o navegador o abre com o mesmo início e a mesma duração (sem atraso no golpe).
 //
 // Balanceamento (ASM-193): `rmsDb` é o volume médio medido dos arquivos; o volume do perfil leva cada som ao
 // alvo do tipo. A explosão é a referência (volume 1); o resto fica abaixo dela:
@@ -356,7 +357,7 @@ export const SOUND_CATALOG: Record<SoundKey, SoundSpec> = {
 export const MASTER_VOLUME = 0.8;
 
 export function soundUrl(file: string): string {
-  return `/sounds/${file}.wav`;
+  return `/sounds/${file}.mp3`;
 }
 
 // Volume efetivo do som (dB) depois do volume do catálogo: base do equilíbrio entre os sons.

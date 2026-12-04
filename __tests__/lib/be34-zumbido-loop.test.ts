@@ -61,13 +61,13 @@ describe("be34 — zumbido da mineradora em loop no navegador", () => {
   it("@spec:AC-339 começa ao aparecer e emenda v1 e v2 alternando enquanto continua", async () => {
     updateLoopSound("mineradora-ligada", { dx: 3, dy: 0 });
     await esperar();
-    expect(fontes.map((f) => f.arquivo)).toEqual(["/sounds/mineradora-ligada-v1.wav"]);
+    expect(fontes.map((f) => f.arquivo)).toEqual(["/sounds/mineradora-ligada-v1.mp3"]);
     await terminar(fontes[0]);
     await terminar(fontes[1]);
     expect(fontes.map((f) => f.arquivo)).toEqual([
-      "/sounds/mineradora-ligada-v1.wav",
-      "/sounds/mineradora-ligada-v2.wav",
-      "/sounds/mineradora-ligada-v1.wav",
+      "/sounds/mineradora-ligada-v1.mp3",
+      "/sounds/mineradora-ligada-v2.mp3",
+      "/sounds/mineradora-ligada-v1.mp3",
     ]);
   });
 

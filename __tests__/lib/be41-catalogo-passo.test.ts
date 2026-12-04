@@ -18,7 +18,7 @@ describe("be41 — passo no catálogo", () => {
     expect(spec.files.length).toBeGreaterThan(0);
     for (const file of spec.files) {
       expect(aprovadosPasso).toContain(file);
-      const arquivo = path.join(RAIZ, "public/sounds", `${file}.wav`);
+      const arquivo = path.join(RAIZ, "public/sounds", `${file}.mp3`);
       expect(fs.readFileSync(arquivo).readUInt16LE(22)).toBe(1); // canais
     }
     expect(spec.pitchVariance).toBeGreaterThan(0);

@@ -78,7 +78,7 @@ describe("be29 — o som não pesa no jogo", () => {
     await esperar();
     expect(tocados).toHaveLength(5);
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect(decodificados).toEqual(["/sounds/bomba-v4.wav"]);
+    expect(decodificados).toEqual(["/sounds/bomba-v4.mp3"]);
   });
 
   it("@spec:AC-297 acima de 12 sons ao mesmo tempo o novo é ignorado", async () => {
@@ -117,7 +117,7 @@ describe("be29 — altura e variações", () => {
     await esperar();
     // 4 toques com 3 variações: cada uma toca antes de alguma repetir (a ordem de início depende do download).
     expect(tocados.map(({ buffer }) => (buffer as { url: string }).url).sort()).toEqual(
-      [files[0], files[0], files[1], files[2]].map((file) => `/sounds/${file}.wav`).sort(),
+      [files[0], files[0], files[1], files[2]].map((file) => `/sounds/${file}.mp3`).sort(),
     );
     for (const { rate } of tocados) {
       expect(rate).toBeGreaterThanOrEqual(pitch * (1 - pitchVariance));

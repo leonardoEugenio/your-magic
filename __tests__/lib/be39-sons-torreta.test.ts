@@ -18,7 +18,7 @@ describe("be39 — sons da torreta no catálogo", () => {
       const spec = SOUND_CATALOG[key];
       expect(soundSpecSchema.safeParse(spec).success).toBe(true);
       for (const file of spec.files) {
-        const arquivo = path.join(RAIZ, "public/sounds", `${file}.wav`);
+        const arquivo = path.join(RAIZ, "public/sounds", `${file}.mp3`);
         expect(fs.readFileSync(arquivo).readUInt16LE(22)).toBe(1); // canais
       }
     }

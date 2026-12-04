@@ -76,4 +76,4 @@ export type SoundEvent = { id: number; key: WorldSoundKey; position: { x: number
 // O que um jogador recebe: o som e onde ele está em relação ao jogador, em células.
 export type HeardSound = { id: number; key: WorldSoundKey; dx: number; dy: number };
 // Um som pronto para tocar: qual e onde, em células a partir do jogador.
-export type PlacedSound = { key: SoundKey; dx: number; dy: number };
+export type PlacedSound = { key: SoundKey; dx: number; dy: number; id?: number };

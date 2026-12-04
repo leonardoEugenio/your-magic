@@ -376,12 +376,18 @@ body {
 .menu-spot-label { animation: menu-spot-label 1.8s ease-in-out infinite; }
 @keyframes menu-spot-label { 50% { transform: translateY(-3px); } }
 .menu-overlay { animation: menu-fade-in 180ms ease-out both; }
-/* Saída da casa: a luz de fora nasce na porta e toma a tela. */
-.menu-door-light { background: radial-gradient(circle at var(--door-x) 70%, #ffffff 0%, #fff6c0 35%, #ffc43a 100%); clip-path: circle(0 at var(--door-x) 70%); animation: menu-door-light 480ms cubic-bezier(0.6, 0, 0.9, 0.4) 520ms both; }
-@keyframes menu-door-light { to { clip-path: circle(150% at var(--door-x) 70%); } }
+/* Saída da casa: a luz de fora nasce na porta e toma a tela. A luz é um círculo que cresce por
+   escala (a placa de vídeo faz isso sozinha, sem redesenhar a tela a cada quadro). */
+.menu-door-light, .menu-door-light-in { overflow: hidden; }
+.menu-door-light::before, .menu-door-light-in::before {
+  content: ""; position: absolute; width: 300vmax; height: 300vmax; border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 0%, #fff6c0 20%, #ffc43a 45%); will-change: transform;
+}
+.menu-door-light::before { left: var(--door-x); top: 70%; transform: translate(-50%, -50%) scale(0); animation: menu-door-light 480ms cubic-bezier(0.6, 0, 0.9, 0.4) 520ms both; }
+@keyframes menu-door-light { to { transform: translate(-50%, -50%) scale(1); } }
 /* Chegada na sala: a mesma luz fecha em volta da porta da casa, lá embaixo à esquerda, e some. */
-.menu-door-light-in { background: radial-gradient(circle at 8% 85%, #ffffff 0%, #fff6c0 35%, #ffc43a 100%); animation: menu-door-light-in 650ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
-@keyframes menu-door-light-in { from { clip-path: circle(150% at 8% 85%); } to { clip-path: circle(0 at 8% 85%); } }
+.menu-door-light-in::before { left: 8%; top: 85%; animation: menu-door-light-in 650ms cubic-bezier(0.2, 0.7, 0.3, 1) both; }
+@keyframes menu-door-light-in { from { transform: translate(-50%, -50%) scale(1); } to { transform: translate(-50%, -50%) scale(0); } }
 /* O boneco sai da porta da casa e anda até o lado do painel. */
 .menu-step-out { animation: menu-step-out 700ms linear both; }
 @keyframes menu-step-out { from { transform: translateX(calc(var(--px) * -58)); opacity: 0; } 25% { opacity: 1; } to { transform: translateX(0); } }

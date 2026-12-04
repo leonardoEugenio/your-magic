@@ -25,7 +25,7 @@ describe("be34 — sons novos no catálogo", () => {
       const spec = SOUND_CATALOG[key];
       expect(soundSpecSchema.safeParse(spec).success).toBe(true);
       for (const file of spec.files) {
-        const arquivo = path.join(PUBLICO, `${file}.wav`);
+        const arquivo = path.join(PUBLICO, `${file}.mp3`);
         expect(fs.existsSync(arquivo)).toBe(true);
         expect(variacoesAprovadas.has(file)).toBe(true);
         expect(canais(arquivo)).toBe(1);
