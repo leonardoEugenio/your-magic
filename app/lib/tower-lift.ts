@@ -59,10 +59,10 @@ export function towerSideVeto(view: PlayerView): (x: number, y: number) => boole
 }
 
 // Tiro que sai do alto da torre: nasce na altura da arma (a do boneco lá em cima) e desce
-// até o nível do chão ao longo de DROP_CELLS células. `start` e `at` em células do mapa.
-const DROP_CELLS = 6;
+// até o nível do chão ao longo de SHOT_DROP_CELLS células (o laser da sniper desce no mesmo trecho). `start` e `at` em células do mapa.
+export const SHOT_DROP_CELLS = 6;
 export function shotLiftCells(view: PlayerView, start: Point | undefined, at: Point): number {
   if (!start) return 0;
   const lift = towerLiftCells(view, 1, start.x, start.y);
-  return lift * Math.max(0, 1 - Math.hypot(at.x - start.x, at.y - start.y) / DROP_CELLS);
+  return lift * Math.max(0, 1 - Math.hypot(at.x - start.x, at.y - start.y) / SHOT_DROP_CELLS);
 }
