@@ -14,7 +14,7 @@ export const EXPLOSION_MS = 600;
 const C4_DAMAGE = 100;
 const C4_STEP = 20;
 // be52: cada explosão tira o dobro de UM muro só (o mais perto, a até 1 bloco), que cai de primeira.
-// Os outros muros, o portão, a porta, a parede da casa e a torreta levam o dano normal (a metade).
+// Os outros muros, o portão e a torreta levam o dano normal (a metade). A casa não leva dano (indestrutível).
 const C4_WALL_FACTOR = 2;
 // Quantas células o C4 empurra quem sobrevive (be17, ASM-115).
 const C4_PUSH_CELLS = 3;

@@ -32,18 +32,9 @@ function place(cave: Cave, team: Team, at: Position, type: StructureType, indest
   cave.structures.set(index, { type, team, health: STRUCTURES[type].health, ownerId: "", ...(indestructible && { indestructible }) });
 }
 
-// Pilares da casa: o canto da parede e os dois blocos vizinhos dele, um "L" de 3
-// blocos em cada ponta. Seguram o telhado, que nunca cai: ninguém os quebra.
-const isPillar = (house: House, x: number, y: number) => {
-  const last = house.size - 1;
-  const dx = Math.min(x - house.x, house.x + last - x);
-  const dy = Math.min(y - house.y, house.y + last - y);
-  return (dx === 0 && dy <= 1) || (dy === 0 && dx <= 1);
-};
-
 // Ergue as duas casas (ao criar a caverna). A porta fica no lado que dá
-// para o meio do mapa; a escada, no canto de baixo do lado oposto. Os pilares
-// (os "L" das pontas) e a escada nunca quebram.
+// para o meio do mapa; a escada, no canto de baixo do lado oposto. A casa inteira (paredes,
+// porta, escada e loja) nunca quebra: o inimigo só entra pela porta, que fica aberta para ele.
 export function buildHouses(cave: Cave): void {
   cave.houses = (["vermelho", "azul"] as Team[]).map((team) => {
     const flag = cave.map.flags[team];
@@ -60,10 +51,10 @@ export function buildHouses(cave: Cave): void {
     };
     for (let y = house.y; y < house.y + house.size; y++) {
       for (let x = house.x; x < house.x + house.size; x++) {
-        if (!inRoom(house, x, y)) place(cave, team, { x, y }, "parede_casa", isPillar(house, x, y));
+        if (!inRoom(house, x, y)) place(cave, team, { x, y }, "parede_casa", true);
       }
     }
-    place(cave, team, house.door, "porta");
+    place(cave, team, house.door, "porta", true);
     place(cave, team, house.stairs, "escada", true);
     place(cave, team, house.shop, "loja", true);
     clearYard(cave, house);
