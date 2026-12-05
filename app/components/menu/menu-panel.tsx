@@ -3,12 +3,13 @@
 import type { CSSProperties, ReactNode } from "react";
 import { ItemIcon } from "@/app/components/cave/item-icon";
 import { useTilePattern } from "@/app/hooks/use-tile-pattern";
-import { SHEETS } from "@/app/lib/sprites";
+import { SHEETS, type Sheet } from "@/app/lib/sprites";
 
 // Cartão das telas de sala no estilo do jogo: moldura de pedra da caverna com rebites dourados
 // nos cantos, miolo escuro e uma faixa de título com o ícone em pixel art numa plaquinha,
 // para entender o cartão só de olhar. `order`: a vez do cartão na entrada (um depois do outro).
-export function MenuPanel({ icon, title, children, className = "", order = 0 }: { icon: string; title: string; children: ReactNode; className?: string; order?: number }) {
+// `iconSheet`: o ícone vem de outra folha (o manual usa a estante da casa, que é mais alta que larga).
+export function MenuPanel({ icon, iconSheet, title, children, className = "", order = 0 }: { icon: string; iconSheet?: Sheet; title: string; children: ReactNode; className?: string; order?: number }) {
   const wall = useTilePattern(SHEETS.tiles, [["parede-frente"]]);
   return (
     <section
@@ -20,7 +21,7 @@ export function MenuPanel({ icon, title, children, className = "", order = 0 }: 
         <span key={corner} aria-hidden="true" className={`menu-rivet absolute h-2 w-2 ${corner}`} />
       ))}
       <div className="flex flex-1 flex-col gap-3 bg-[#140d1c]/95 p-4 shadow-[inset_0_0_0_3px_#0e0914]">
-        <PanelTitle icon={icon} title={title} />
+        <PanelTitle icon={icon} iconSheet={iconSheet} title={title} />
         {children}
       </div>
     </section>
@@ -28,11 +29,11 @@ export function MenuPanel({ icon, title, children, className = "", order = 0 }: 
 }
 
 // Faixa de título do cartão: o ícone numa plaquinha dourada e o nome.
-function PanelTitle({ icon, title }: { icon: string; title: string }) {
+function PanelTitle({ icon, iconSheet, title }: { icon: string; iconSheet?: Sheet; title: string }) {
   return (
     <h2 className="-mx-4 -mt-4 flex items-center gap-3 border-b-4 border-[#0e0914] bg-[#241833] px-3 py-2 text-lg font-black uppercase tracking-widest text-white">
       <span className="grid h-10 w-10 shrink-0 place-items-center border-2 border-[#fbbf24]/70 bg-[#0b0710]">
-        <ItemIcon frame={icon} className="h-8 w-8" />
+        <ItemIcon frame={icon} sheet={iconSheet} className={iconSheet ? "h-8 w-[1.333rem]" : "h-8 w-8"} />
       </span>
       {title}
     </h2>
