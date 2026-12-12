@@ -9,7 +9,8 @@ import type { Cave, CavePlayer, CellChar } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import { BASE_BUILD_RADIUS, BUILD_REACH, inBuildArea, isWallPiece, passes, STRUCTURES, atTeamLimit, TOWER_STEP, type BuildableType, type TowerDirection, type VisibleStructure } from "@/app/types/structure";
 import { newTurret } from "@/app/game/turret-catalog";
-import { blocksDoorway, dismantleWarehouse, loseWarehouse, newWarehouse } from "@/app/game/warehouse";
+import { loseWarehouse } from "@/app/game/warehouse";
+import { resetRepair } from "@/app/game/base-buildings";
 
 // Construções no motor do jogo. Ficam numa camada própria (cave.structures,
 // por índice da célula), em cima do chão. Para golpes, tiros e visão elas
@@ -67,8 +68,7 @@ export function removeStructure(cave: Cave, index: number): void {
   if (!structure) return;
   const cells = structure.mate === undefined ? [index] : [index, structure.mate];
   for (const cell of cells) cave.structures.delete(cell);
-  // Sem o armazém, o time perde tudo o que havia nele.
-  if (structure.type === "armazem") loseWarehouse(cave, structure.team);
+  if (structure.type === "armazem") breakWarehouse(cave, index, structure.team);
   if (structure.mate === undefined) return;
   for (const player of cave.players.values()) {
     if (player.floor === 1 && cells.includes(indexOf(cave, player.position.x, player.position.y))) player.floor = 0;
@@ -76,19 +76,21 @@ export function removeStructure(cave: Cave, index: number): void {
 }
 
 // "no-industrial" (be39): falta material industrial (a torreta cobra também).
-// "no-warehouse": só se constrói com o armazém do time de pé · "has-warehouse": o time já tem um armazém ·
-// "door-blocked": o armazém não pode tapar a passagem da porta da casa · "no-permit": o armazém se compra na loja da casa antes de colocar.
-export type BuildResult = "built" | "no-matter" | "no-industrial" | "out-of-base" | "too-far" | "occupied" | "on-roof" | "in-house" | "behind-wall" | "no-warehouse" | "has-warehouse" | "door-blocked" | "no-permit" | "limit" | "unknown-player";
+// "no-warehouse": só se constrói com o armazém do time de pé.
+export type BuildResult = "built" | "no-matter" | "no-industrial" | "out-of-base" | "too-far" | "occupied" | "on-roof" | "in-house" | "behind-wall" | "no-warehouse" | "limit" | "unknown-player";
 
-// Cobra a peça. O armazém sai dos materiais do jogador; as outras saem do armazém do time (nunca dos
-// materiais do jogador). Devolve o motivo da recusa, ou null com a peça já paga.
+// O armazém destruído fica no lugar, quebrado: o time perde o estoque e o conserto começa do zero.
+function breakWarehouse(cave: Cave, index: number, team: Team) {
+  const { health } = STRUCTURES.armazem_quebrado;
+  cave.structures.set(index, { type: "armazem_quebrado", team, health, ownerId: "", indestructible: true });
+  loseWarehouse(cave, team);
+  resetRepair(cave, team, "armazem");
+}
+
+// Cobra a peça do armazém do time (nunca dos materiais do jogador). Devolve o motivo da recusa, ou
+// null com a peça já paga.
 function charge(cave: Cave, player: CavePlayer, type: BuildableType): BuildResult | null {
   const { cost, industrialCost = 0 } = STRUCTURES[type];
-  if (type === "armazem") {
-    if (player.points < cost) return "no-matter";
-    player.points -= cost;
-    return null;
-  }
   const warehouse = cave.warehouses[player.team];
   if (!warehouse) return "no-warehouse";
   if (warehouse.points < cost) return "no-matter";
@@ -108,13 +110,9 @@ export function build(cave: Cave, playerId: string, type: BuildableType, x: numb
   const free = cheatOn(player, "freeBuild");
   // A torre ocupa a célula clicada (a entrada) e a vizinha no lado escolhido (a plataforma).
   const step = TOWER_STEP[direction];
-  if (type === "armazem" && cave.warehouses[player.team]) return "has-warehouse";
-  if (type === "armazem" && !free && !player.warehousePermit) return "no-permit";
   const cells = type === "torre" ? [{ x, y }, { x: x + step.x, y: y + step.y }] : [{ x, y }];
   for (const cell of cells) {
-    // Dentro do cômodo só se põe o armazém, e nunca na bandeira nem na frente da porta.
-    if (type !== "armazem" && cave.houses.some((house) => inRoom(house, cell.x, cell.y))) return "in-house";
-    if (type === "armazem" && blocksDoorway(cave, cell.x, cell.y)) return "door-blocked";
+    if (cave.houses.some((house) => inRoom(house, cell.x, cell.y))) return "in-house";
     if (!free && !inBuildArea(flag, cell.x, cell.y)) return "out-of-base";
     if (!free && Math.hypot(cell.x - player.exact.x, cell.y - player.exact.y) > BUILD_REACH) return "too-far";
     if (cellAt(cave.map, cell.x, cell.y) !== "." || structureAt(cave, cell.x, cell.y) || someoneOn(cave, cell.x, cell.y)) return "occupied";
@@ -133,10 +131,6 @@ export function build(cave: Cave, playerId: string, type: BuildableType, x: numb
   }
   if (type !== "torre") {
     cave.structures.set(indexOf(cave, x, y), { type, ...base });
-    if (type === "armazem") {
-      cave.warehouses[player.team] = newWarehouse({ x, y });
-      player.warehousePermit = false;
-    }
     return "built";
   }
   const [entrance, platform] = cells.map((cell) => indexOf(cave, cell.x, cell.y));
@@ -155,15 +149,13 @@ export function dismantle(cave: Cave, playerId: string, x: number, y: number): D
   const structure = structureAt(cave, x, y);
   if (!structure) return "empty";
   if (structure.team !== player.team) return "not-yours";
-  if (structure.indestructible) return "indestructible";
+  // O armazém não se desmonta (nem quebrado, nem consertado).
+  if (structure.indestructible || structure.type === "armazem") return "indestructible";
   if (Math.hypot(x - player.exact.x, y - player.exact.y) > BUILD_REACH) return "too-far";
-  // O armazém desmontado leva metade de tudo o que guardava; a outra metade fica com quem desmontou.
-  if (structure.type === "armazem") dismantleWarehouse(cave, player);
   // A torre sai inteira (as duas células) e devolve metade do preço dela.
   const refund = structure.mate === undefined ? STRUCTURES[structure.type].cost : STRUCTURES.torre.cost;
   removeStructure(cave, indexOf(cave, x, y));
   // A metade do preço volta para o armazém do time (de onde saiu); sem armazém de pé, fica com quem desmontou.
-  if (structure.type === "armazem") return "dismantled";
   (cave.warehouses[player.team] ?? player).points += Math.floor(refund / 2);
   return "dismantled";
 }

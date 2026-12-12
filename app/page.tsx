@@ -31,7 +31,6 @@ import { useInventory } from "@/app/hooks/use-inventory";
 import { useBuildMode } from "@/app/hooks/use-build-mode";
 import { useOpenSound } from "@/app/hooks/use-ui-sounds";
 import { useShop } from "@/app/hooks/use-shop";
-import type { ShopItemId } from "@/app/types/shop";
 import { BaseStock } from "@/app/components/cave/base-stock";
 import { StatusBars } from "@/app/components/cave/status-bars";
 import { WeaponForge } from "@/app/components/cave/weapon-forge";
@@ -86,7 +85,7 @@ export default function Home() {
   const menu = useGameMenu();
   // Mesmos sons da loja ao abrir e ao fechar o menu (be53, AC-512).
   useOpenSound(menu.open);
-  // O catálogo da loja abre de qualquer lugar (botão da barra ou B), mas só compra perto dela (use-shop.ts); o modo construção vive aqui porque comprar o armazém o liga.
+  // O catálogo da loja abre de qualquer lugar (botão da barra ou B), mas só compra perto dela (use-shop.ts).
   const shop = useShop(view);
   const shopOpen = shop.open;
   useOpenSound(shopOpen);
@@ -126,13 +125,6 @@ export default function Home() {
     else if (action === "shop") shop.show();
     else if (action === "warehouse" || action === "grave") inventory.setOpen(true);
     else if (action === "server") detonate();
-  };
-  // Comprar o armazém só libera colocá-lo: a loja fecha e o modo construção liga com ele na mão.
-  const buyShopItem = (item: ShopItemId) => {
-    buyItem(item);
-    if (item !== "armazem") return;
-    shop.hide();
-    building.placeWarehouse();
   };
   useMoveKeys(view !== null && !view.death && !teamsOpen && !shopOpen && !inventory.open && !worldMap.open && !menu.open && !chatBox.open, {
     onMove: move,
@@ -217,7 +209,7 @@ export default function Home() {
       )}
 
       {shopOpen && (
-        <WeaponShop points={view.points} industrial={view.industrial ?? 0} slotsFull={[...view.slots, ...(view.backpack ?? [])].every((slot) => slot !== null)} nextSlot={view.slots.findIndex((slot) => slot === null)} warehouseBuilt={view.warehouse !== undefined} canBuy={shop.canBuy} onBuy={buyShopItem} onClose={shop.hide} />
+        <WeaponShop points={view.points} industrial={view.industrial ?? 0} slotsFull={[...view.slots, ...(view.backpack ?? [])].every((slot) => slot !== null)} nextSlot={view.slots.findIndex((slot) => slot === null)} canBuy={shop.canBuy} onBuy={buyItem} onClose={shop.hide} />
       )}
 
       {menu.open && (

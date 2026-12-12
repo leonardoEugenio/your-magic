@@ -15,8 +15,6 @@ type WeaponShopProps = {
   points: number;
   // Material industrial (a bateria custa também).
   industrial?: number;
-  // O time já tem armazém: só se compra um (o do time).
-  warehouseBuilt?: boolean;
   // Perto da loja da própria casa: só aí o catálogo compra; longe, é só consulta.
   canBuy: boolean;
   // Barra e mochila sem espaço livre: nada pode ser comprado.
@@ -29,10 +27,9 @@ type WeaponShopProps = {
 };
 
 // Por que o item não pode ser comprado agora (null = pode).
-function blockedReason(item: ShopItem, points: number, industrial: number, slotsFull: boolean, warehouseBuilt: boolean, canBuy: boolean): string | null {
-  if (item.build && warehouseBuilt) return "Seu time já tem um armazém";
-  // Munição e o armazém não ocupam espaço: só precisam de materiais.
-  if (slotsFull && !item.pack && !item.build) return "Barra e mochila cheias";
+function blockedReason(item: ShopItem, points: number, industrial: number, slotsFull: boolean, canBuy: boolean): string | null {
+  // Munição não ocupa espaço: só precisa de materiais.
+  if (slotsFull && !item.pack) return "Barra e mochila cheias";
   if (points < item.weapon.price) return `Faltam ${item.weapon.price - points} de materiais`;
   const lacking = item.weapon.industrialPrice ?? 0;
   if (industrial < lacking) return `Faltam ${lacking - industrial} de industrial`;
@@ -43,7 +40,7 @@ function blockedReason(item: ShopItem, points: number, industrial: number, slots
 // Loja (be14): armas e equipamentos prontos, pagos com materiais. O visual
 // imita o mapa: moldura de parede e fundo de chão da caverna. Quem decide a compra
 // é o servidor; aqui o botão só evita pedidos inúteis.
-export function WeaponShop({ points, industrial = 0, warehouseBuilt = false, canBuy, slotsFull, nextSlot = -1, onBuy, onClose }: WeaponShopProps) {
+export function WeaponShop({ points, industrial = 0, canBuy, slotsFull, nextSlot = -1, onBuy, onClose }: WeaponShopProps) {
   const [tab, setTab] = useState<ShopTab>("todos");
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<ShopItemId | null>(null);
@@ -66,7 +63,7 @@ export function WeaponShop({ points, industrial = 0, warehouseBuilt = false, can
     const icon = document.querySelector<HTMLElement>("[data-shop-icon] [data-item-icon]");
     const bought = SHOP_ITEMS.find((item) => item.id === id);
     if (icon && bought?.pack) flyToAmmo(icon, bought.pack.kind, bought.pack.amount);
-    else if (icon && !slotsFull && !bought?.build) flyToSlot(icon, nextSlot + 1);
+    else if (icon && !slotsFull) flyToSlot(icon, nextSlot + 1);
     onBuy(id);
   }
 
@@ -83,7 +80,7 @@ export function WeaponShop({ points, industrial = 0, warehouseBuilt = false, can
           <ShopGrid items={items} selectedId={selected?.id ?? null} onPick={setSelectedId} query={query} onQuery={setQuery} />
           <ShopDetails
             item={selected}
-            reason={selected ? blockedReason(selected, points, industrial, slotsFull, warehouseBuilt, canBuy) : null}
+            reason={selected ? blockedReason(selected, points, industrial, slotsFull, canBuy) : null}
             onBuy={handleBuy}
           />
         </div>

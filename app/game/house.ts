@@ -11,6 +11,7 @@ import { damagePlayer, playerDamageOf } from "@/app/game/health";
 import { meleeTarget } from "@/app/game/melee-target";
 import { blocksBody, structureAt } from "@/app/game/structures";
 import { setCell } from "@/app/game/grid";
+import { buildingSpot } from "@/app/game/base-buildings";
 
 // Casa inicial (fase B): um cômodo de HOUSE_SIZE × HOUSE_SIZE com a bandeira
 // no meio, paredes na borda, porta virada para o meio do mapa e uma escada
@@ -34,7 +35,8 @@ function place(cave: Cave, team: Team, at: Position, type: StructureType, indest
 
 // Ergue as duas casas (ao criar a caverna). A porta fica no lado que dá
 // para o meio do mapa; a escada, no canto de baixo do lado oposto. A casa inteira (paredes,
-// porta, escada e loja) nunca quebra: o inimigo só entra pela porta, que fica aberta para ele.
+// porta, escada e loja) nunca quebra: o inimigo só entra pela porta, que fica aberta para ele. O armazém
+// já está lá dentro, quebrado, no canto de cima do lado da porta.
 export function buildHouses(cave: Cave): void {
   cave.houses = (["vermelho", "azul"] as Team[]).map((team) => {
     const flag = cave.map.flags[team];
@@ -57,6 +59,7 @@ export function buildHouses(cave: Cave): void {
     place(cave, team, house.door, "porta", true);
     place(cave, team, house.stairs, "escada", true);
     place(cave, team, house.shop, "loja", true);
+    place(cave, team, buildingSpot(house, "armazem"), "armazem_quebrado", true);
     clearYard(cave, house);
     return house;
   });

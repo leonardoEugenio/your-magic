@@ -3,6 +3,7 @@ import type { LootRule } from "@/app/types/loot";
 import { punchValues } from "@/app/lib/weapon-schema";
 import type { CheatId } from "@/app/types/cheats";
 import type { NoticeCode } from "@/app/types/notice";
+import type { BaseBuildingId, RepairMaterials } from "@/app/types/base-building";
 import type { Warehouse, WarehouseView, AmmoKind, VisibleGroundItem } from "@/app/types/resources";
 import type { Team } from "@/app/types/room";
 import type { Structure, VisibleStructure } from "@/app/types/structure";
@@ -128,8 +129,6 @@ export type CavePlayer = {
   points: number;
   // Saldo de material industrial (be19): fica ao trocar de time; ao morrer, segue a regra da sala (be56).
   industrial: number;
-  // Comprou o armazém na loja e ainda não o colocou no mapa: só com isso o servidor aceita colocá-lo.
-  warehousePermit?: boolean;
   // Munição que o jogador leva (leve, média e pesada): a recarga (R) gasta dela.
   ammoStock: Record<AmmoKind, number>;
   facing: Direction;
@@ -296,8 +295,10 @@ export type Cave = {
   // Construções, por índice da célula (app/game/structures.ts).
   structures: Map<number, Structure>;
   // Armazém de cada time (app/game/warehouse.ts): os materiais e as munições da base. Nulo até o time
-  // comprar e colocar um, e de novo se ele for quebrado ou desmontado.
+  // consertar o da casa, e de novo se ele for quebrado.
   warehouses: Record<Team, Warehouse | null>;
+  // O que cada time já entregou para o conserto de cada construção da base (app/game/base-buildings.ts).
+  repairs: Record<Team, Record<BaseBuildingId, RepairMaterials>>;
   // Itens largados no chão com a tecla G (app/game/ground-items.ts).
   groundItems: GroundItem[];
   // be54: lápides de quem morreu, com o que ele levava (app/game/grave.ts). A mais antiga primeiro.
@@ -486,6 +487,8 @@ export type PlayerView = {
   plantedCharges?: number;
   // Perto da loja da própria casa (e ela é o que está mais perto: F abre a loja). Só então a loja compra.
   shopNear?: boolean;
+  // be61: a construção quebrada que o F conserta agora, o que ainda falta e onde ela fica (célula do mapa).
+  repairHint?: { building: BaseBuildingId; missing: RepairMaterials; at: Position };
   // be45: perto da loja da própria casa (mesma distância da compra): o inventário deixa vender.
   canSell?: boolean;
   // Itens no chão em células visíveis (coordenadas da view).

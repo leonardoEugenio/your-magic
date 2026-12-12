@@ -111,14 +111,13 @@ export const WAREHOUSE_ERROR_MESSAGES: Record<WarehouseErrorCode, string> = {
 };
 
 // Compra na loja recusada: saldo menor que o preço ou barra cheia.
-export type ShopErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "SEM_ESPACO" | "LOJA_LONGE" | "JA_TEM_ARMAZEM";
+export type ShopErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "SEM_ESPACO" | "LOJA_LONGE";
 
 export const SHOP_ERROR_MESSAGES: Record<ShopErrorCode, string> = {
   MATERIA_INSUFICIENTE: "Materiais insuficientes para comprar",
   INDUSTRIAL_INSUFICIENTE: "Material industrial insuficiente para comprar",
   SEM_ESPACO: FORGE_ERROR_MESSAGES.SEM_ESPACO,
   LOJA_LONGE: "Só dá para comprar na loja da sua casa (aperte F perto dela)",
-  JA_TEM_ARMAZEM: "Seu time já tem um armazém",
 };
 
 // be45: venda recusada (longe da loja da própria casa, ou arma criada pela IA, que só se joga fora).
@@ -130,7 +129,7 @@ export const SELL_ERROR_MESSAGES: Record<SellErrorCode, string> = {
 };
 
 // Construção recusada (a peça não é colocada nem cobrada).
-export type BuildErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "FORA_DA_BASE" | "LONGE_DEMAIS" | "CELULA_OCUPADA" | "NO_TELHADO" | "DENTRO_DA_CASA" | "TORRE_ATRAS_DO_MURO" | "SEM_ARMAZEM" | "JA_TEM_ARMAZEM" | "PORTA_BLOQUEADA" | "COMPRE_ARMAZEM" | "LIMITE_DE_PECAS";
+export type BuildErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" | "FORA_DA_BASE" | "LONGE_DEMAIS" | "CELULA_OCUPADA" | "NO_TELHADO" | "DENTRO_DA_CASA" | "TORRE_ATRAS_DO_MURO" | "SEM_ARMAZEM" | "LIMITE_DE_PECAS";
 
 export const BUILD_ERROR_MESSAGES: Record<BuildErrorCode, string> = {
   MATERIA_INSUFICIENTE: "Faltam materiais no armazém para construir",
@@ -141,10 +140,7 @@ export const BUILD_ERROR_MESSAGES: Record<BuildErrorCode, string> = {
   NO_TELHADO: "Do telhado não dá para construir",
   DENTRO_DA_CASA: "Não dá para construir dentro da casa",
   TORRE_ATRAS_DO_MURO: "A torre de vigia fica no lugar de um muro, não atrás dele",
-  SEM_ARMAZEM: "Sem armazém não dá para construir: compre um na loja da sua casa",
-  JA_TEM_ARMAZEM: "Seu time já tem um armazém",
-  PORTA_BLOQUEADA: "O armazém não pode tapar a porta nem a bandeira",
-  COMPRE_ARMAZEM: "Compre o armazém na loja da sua casa (F perto dela)",
+  SEM_ARMAZEM: "Sem armazém não dá para construir: conserte o da sua casa",
   LIMITE_DE_PECAS: `Seu time chegou ao limite: ${TEAM_LIMITS[0].max} muros e portões e ${TEAM_LIMITS[1].max} torretas`,
 };
 
@@ -159,9 +155,6 @@ export const BUILD_ERROR_CODE: Partial<Record<BuildResult, BuildErrorCode>> = {
   "in-house": "DENTRO_DA_CASA",
   "behind-wall": "TORRE_ATRAS_DO_MURO",
   "no-warehouse": "SEM_ARMAZEM",
-  "has-warehouse": "JA_TEM_ARMAZEM",
-  "door-blocked": "PORTA_BLOQUEADA",
-  "no-permit": "COMPRE_ARMAZEM",
   limit: "LIMITE_DE_PECAS",
 };
 

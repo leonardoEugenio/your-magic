@@ -26,12 +26,11 @@ export function buyItem(cave: Cave, playerId: string, itemId: ShopItemId): BuyRe
   const player = cave.players.get(playerId);
   if (!player) return "unknown-player";
 
-  // Só se compra perto da loja da própria casa; peça de construção (o armazém) é colocada no mapa, não comprada.
+  // Só se compra perto da loja da própria casa.
   if (!nearOwnShop(cave, player)) return "far";
   const found = shopItem(itemId);
   const { weapon } = found;
   if (player.points < weapon.price) return "no-matter";
-  if (found.build) return permitWarehouse(cave, player);
   if (found.pack) return buyAmmoPack(cave, player, found.pack, weapon.price);
   if (player.industrial < (weapon.industrialPrice ?? 0)) return "no-industrial";
   if (weapon.armor) return buyArmor(cave, player, weapon, itemId);
@@ -51,13 +50,6 @@ export function buyItem(cave: Cave, playerId: string, itemId: ShopItemId): BuyRe
   player.slots[slot] = bought;
   player.selectedSlot = slot;
   player.forges += 1;
-  return "bought";
-}
-
-// Armazém: comprar só libera colocá-lo (o preço sai ao colocar). Um por time.
-function permitWarehouse(cave: Cave, player: CavePlayer): BuyResult {
-  if (cave.warehouses[player.team]) return "has-warehouse";
-  player.warehousePermit = true;
   return "bought";
 }
 

@@ -34,7 +34,8 @@ import { weaponWait } from "@/app/game/weapon-wait";
 import { projectileWidthOf } from "@/app/game/projectile";
 import { turretReloadView } from "@/app/game/turret";
 import { warehouseView } from "@/app/game/warehouse";
-import { nearOwnShop, shopIsNearest } from "@/app/game/shop-counter";
+import { nearOwnShop, shopDistance, shopIsNearest } from "@/app/game/shop-counter";
+import { missingFor, repairTarget } from "@/app/game/base-buildings";
 import { sellValue } from "@/app/game/shop";
 import { healHintView } from "@/app/game/potion";
 import { groundItemsView } from "@/app/game/ground-items";
@@ -167,9 +168,14 @@ function withWarehouse(cave: Cave, me: CavePlayer) {
   return warehouse ? { warehouse } : {};
 }
 
-// Perto da loja da própria casa (e ela é o mais perto): a tela abre a loja com F e deixa comprar.
-function withShopNear(cave: Cave, me: CavePlayer) {
-  return shopIsNearest(cave, me) ? { shopNear: true } : {};
+// F vale para o que estiver mais perto (no empate, a loja): abrir a loja (`shopNear`, que também deixa
+// comprar) ou consertar uma construção quebrada (`repairHint`).
+function withShopOrRepair(cave: Cave, me: CavePlayer) {
+  const target = repairTarget(cave, me);
+  const shop = shopDistance(cave, me);
+  if (shop !== null && shopIsNearest(cave, me) && (!target || shop <= target.distance)) return { shopNear: true };
+  if (!target) return {};
+  return { repairHint: { building: target.building, missing: missingFor(cave, me.team, target.building), at: target.at } };
 }
 
 // be40: o convite de cura entra na view só com poção na mão e aliado ferido colado.
@@ -324,7 +330,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     industrial: me.industrial,
     ammoStock: { ...me.ammoStock },
     ...withWarehouse(cave, me),
-    ...withShopNear(cave, me),
+    ...withShopOrRepair(cave, me),
     ...withCanSell(cave, me),
     plantedCharges: cave.charges.filter((charge) => charge.ownerId === playerId).length,
     team: me.team,

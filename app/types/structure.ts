@@ -5,13 +5,13 @@ import type { TurretState, VisibleTurret } from "@/app/types/turret";
 // base. Cada tipo tem uma chave de arte própria. Hoje o desenho é genérico, e
 // depois cada chave ganha a sua textura, sem mexer nas regras.
 
-export const STRUCTURE_TYPES = ["muro", "portao", "parede_casa", "porta", "escada", "torre", "torre_entrada", "torre_plataforma", "torreta", "armazem", "loja"] as const;
+export const STRUCTURE_TYPES = ["muro", "portao", "parede_casa", "porta", "escada", "torre", "torre_entrada", "torre_plataforma", "torreta", "armazem", "armazem_quebrado", "loja"] as const;
 export type StructureType = (typeof STRUCTURE_TYPES)[number];
 // O que o jogador pode construir (as peças da casa já vêm prontas).
 // be39: a torreta entrou no menu de construção (antes era item da loja).
-// O armazém não está no menu (C): compra-se na loja da casa e coloca-se no mapa (um por time).
+// O armazém não se constrói: já está quebrado na casa e se conserta (app/game/base-buildings.ts).
 export const MENU_BUILD_TYPES = ["muro", "portao", "torre", "torreta"] as const satisfies readonly StructureType[];
-export const BUILDABLE_TYPES = [...MENU_BUILD_TYPES, "armazem"] as const satisfies readonly StructureType[];
+export const BUILDABLE_TYPES = MENU_BUILD_TYPES;
 export type BuildableType = (typeof BUILDABLE_TYPES)[number];
 
 // Quem atravessa a peça: ninguém, só o próprio time (portão) ou todos (escada e a porta da
@@ -27,7 +27,7 @@ export type Passable = "none" | "team" | "all";
 // Balanceamento geral: derrubar uma peça com C4 custa de 1× a 2× o preço dela (contando 1 industrial como ~3 materiais).
 export type StructureInfo = {
   name: string;
-  // Materiais cobrados ao construir (saem do armazém do time; o armazém em si sai dos materiais do jogador); desmontar devolve metade (para baixo) ao armazém.
+  // Materiais cobrados ao construir (saem do armazém do time); desmontar devolve metade (para baixo) ao armazém.
   cost: number;
   // Material industrial cobrado ao construir (be39, a torreta); desmontar não devolve.
   industrialCost?: number;
@@ -54,10 +54,12 @@ export const STRUCTURES: Record<StructureType, StructureInfo> = {
   torre_plataforma: { name: "Torre de Vigia", cost: 0, health: 300, passable: "none", blocksSight: true, art: "structure/torre_plataforma" },
   // be39: a torreta custa materiais + industrial (do armazém); desmontar devolve metade dos materiais (ASM-277).
   // Balanceamento geral: 100 + 20 → 120 + 25 e vida 200 → 300 (cai com 3 C4). Não tapa a visão (ASM-279).
-  // Armazém (um por time): guarda os materiais e as munições da base. Compra-se na loja, paga com os
-  // materiais do jogador, e coloca-se em qualquer célula livre da área da base (também dentro da casa).
-  // Quebrado por inimigo, o time perde tudo o que havia nele; desmontado, perde metade.
-  armazem: { name: "Armazém", cost: 60, health: 500, passable: "none", blocksSight: false, art: "structure/armazem" },
+  // Armazém (um por time): guarda os materiais e as munições da base. Já está quebrado dentro da casa e se
+  // conserta com F (o preço fica em app/game/base-buildings.ts). Quebrado por inimigo, o time perde tudo o
+  // que havia nele e ele volta a quebrado.
+  armazem: { name: "Armazém", cost: 0, health: 500, passable: "none", blocksSight: false, art: "structure/armazem" },
+  // O armazém por consertar: não guarda nada e ninguém o quebra.
+  armazem_quebrado: { name: "Armazém quebrado", cost: 0, health: 500, passable: "none", blocksSight: false, art: "structure/armazem_quebrado" },
   // Loja da casa: já nasce pronta no cômodo, ninguém a constrói nem a quebra. F perto dela abre a loja.
   loja: { name: "Loja", cost: 0, health: 300, passable: "none", blocksSight: false, art: "structure/loja" },
   torreta: { name: "Torreta", cost: 120, industrialCost: 25, health: 300, passable: "none", blocksSight: false, art: "structure/torreta" },

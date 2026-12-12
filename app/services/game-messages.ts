@@ -102,9 +102,6 @@ export function handleGameMessage(game: Game, socket: WebSocket, playerId: strin
     if (result === "far") {
       send(socket, { type: "error", code: "LOJA_LONGE", message: SHOP_ERROR_MESSAGES.LOJA_LONGE });
     }
-    if (result === "has-warehouse") {
-      send(socket, { type: "error", code: "JA_TEM_ARMAZEM", message: SHOP_ERROR_MESSAGES.JA_TEM_ARMAZEM });
-    }
     return;
   }
   if (message.type === "cheat") {

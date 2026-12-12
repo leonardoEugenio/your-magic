@@ -101,16 +101,9 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   const attackHandlers = useHeldMouseAttack(aimAngle, onAim, onAttack, scope.start, bow.begin);
   usePointerAim({ frame, building, view, selfMotion, onAim });
 
-  // Clique no modo construção. O armazém só é colocado numa célula válida (o ghost verde) e o modo
-  // acaba ao colocar: assim um clique errado não gasta a compra.
+  // Clique no modo construção.
   function clickBuild(event: React.MouseEvent<HTMLElement>) {
     const cell = cellUnderMouse(event, view, selfMotion, frame.current);
-    if (building.item === "armazem") {
-      if (!canBuildAt(view, "armazem", cell, selfMotion)) return;
-      onSend({ type: "build", item: "armazem", ...cell });
-      building.stop();
-      return;
-    }
     onSend({ type: "build", item: building.item, ...cell, ...(building.item === "torre" && { direction: building.direction }) });
   }
 
@@ -158,7 +151,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
         <SelfSprite sprite={view.self} lookAngle={aimAngle} lift={view.selfAt ? towerLiftCells(view, view.selfFloor ?? 0, view.selfAt.x, view.selfAt.y) : 0} />
       </div>
       </div>
-      {building.active && !building.wheelOpen && <BuildBar item={building.item} team={view.team} warehouse={view.warehouse} points={view.points} />}
+      {building.active && !building.wheelOpen && <BuildBar item={building.item} team={view.team} warehouse={view.warehouse} />}
       {building.wheelOpen && <BuildWheel team={view.team} item={building.item} warehouse={view.warehouse} onPick={building.pick} onLeave={() => building.closeWheel(true)} onDismiss={() => building.closeWheel(false)} />}
     </>
   );

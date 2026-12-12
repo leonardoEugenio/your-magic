@@ -24,6 +24,7 @@ import { transfer, type TransferResult } from "@/app/game/warehouse";
 import type { ResourceId, TransferAmount, TransferDirection } from "@/app/types/resources";
 import { moveItem, quickMove, type ItemRef } from "@/app/game/inventory";
 import { generateMap } from "@/app/game/map";
+import { repair } from "@/app/game/base-buildings";
 import { buildView } from "@/app/game/vision";
 import type { BuyResult, SellResult, ShopItemId } from "@/app/types/shop";
 import type { Cave, Notice, PlayerView } from "@/app/types/cave";
@@ -93,7 +94,8 @@ export type CaveSession = {
   // Tecla F perto da torreta do próprio time (be39): recarrega. "far" = não há torreta por perto (aí F detona o C4).
   reloadTurret(playerId: string): TurretReloadResult;
   // be44, tecla F: pega a bandeira inimiga ao alcance ou, sem ela, encaixa a bateria na mineradora; be54: sem
-  // nada disso, começa a saquear a lápide ao alcance. Devolve true se fez algo.
+  // nada disso, começa a saquear a lápide ao alcance; be61: por último, conserta a construção da base.
+  // Devolve true se fez algo (ou avisou que falta material).
   interact(playerId: string): boolean;
   // be54: tira um item da lápide saqueada para um espaço vazio do próprio inventário. Devolve true se tirou.
   lootItem(playerId: string, graveId: number, from: ItemRef, to: ItemRef): boolean;
@@ -319,7 +321,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       const player = cave.players.get(playerId);
       if (!player) return false;
       const at = now();
-      return grabFlag(cave, player, at) || dockBattery(cave, player, at) || startLooting(cave, player, at);
+      return grabFlag(cave, player, at) || dockBattery(cave, player, at) || startLooting(cave, player, at) || repair(cave, player);
     },
 
     lootItem(playerId, graveId, from, to) {

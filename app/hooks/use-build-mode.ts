@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { playLocalSound } from "@/app/lib/sound-player";
-import { inFrontOfDoor, inRoom } from "@/app/game/house-area";
+import { inRoom } from "@/app/game/house-area";
 import { selfPosition, type SelfMotion } from "@/app/lib/self-prediction";
 import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView } from "@/app/types/cave";
 import { BUILD_REACH, inBuildArea, MENU_BUILD_TYPES, isWallPiece, STRUCTURES, TOWER_DIRECTIONS, TOWER_STEP, type BuildableType, type TowerDirection } from "@/app/types/structure";
@@ -20,7 +20,6 @@ export const TAP_MS = 250;
 export type Cell = { x: number; y: number };
 
 const isTyping = (target: EventTarget | null) => target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement;
-const notWarehouse = (current: BuildableType): BuildableType => (current === "armazem" ? "muro" : current);
 
 // O que o modo construção entrega (o retorno de useBuildMode).
 export type BuildMode = ReturnType<typeof useBuildMode>;
@@ -40,8 +39,6 @@ export function useBuildMode(enabled: boolean, slots: readonly unknown[] = []) {
   const setActive = (on: boolean) => {
     now.current.active = on;
     setActiveState(on);
-    // Sair do modo também desfaz a escolha do armazém (ele só entra no modo pela loja).
-    if (!on) setItem(notWarehouse);
   };
   const setWheel = (open: boolean) => {
     now.current.wheel = open;
@@ -112,14 +109,6 @@ export function useBuildMode(enabled: boolean, slots: readonly unknown[] = []) {
     };
   }, [enabled]);
 
-  // Compra do armazém na loja: o modo liga já com ele na mão (o preço sai ao colocar).
-  const placeWarehouse = () => {
-    setItem("armazem");
-    setActive(true);
-  };
-  // Colocou (ou desistiu): sai do modo.
-  const stop = () => setActive(false);
-
   return {
     active: active && enabled,
     wheelOpen: wheelOpen && enabled,
@@ -130,8 +119,6 @@ export function useBuildMode(enabled: boolean, slots: readonly unknown[] = []) {
     hover,
     setHover,
     direction: TOWER_DIRECTIONS[turn],
-    placeWarehouse,
-    stop,
   };
 }
 
@@ -166,11 +153,9 @@ export function canBuildAt(view: PlayerView, item: BuildableType, at: Cell, moti
   const cellFree = (cell: Cell) =>
     view.rows[cell.y - view.origin.y]?.[cell.x - view.origin.x] === "." &&
     !(view.structures ?? []).some((s) => view.origin.x + s.x === cell.x && view.origin.y + s.y === cell.y);
-  const warehouse = item === "armazem";
   const cellOk = (cell: Cell) => {
-    // Dentro do cômodo só o armazém, e nunca na bandeira nem na frente da porta.
-    if (!warehouse && (view.houses ?? []).some((house) => inRoom(house, cell.x, cell.y))) return false;
-    if (warehouse && ((view.houses ?? []).some((house) => inFrontOfDoor(house, cell.x, cell.y)) || (cell.x === base.x && cell.y === base.y))) return false;
+    // Dentro do cômodo ninguém constrói.
+    if ((view.houses ?? []).some((house) => inRoom(house, cell.x, cell.y))) return false;
     if (!free && !inBuildArea(base, cell.x, cell.y, base.radius)) return false;
     if (!free && Math.hypot(cell.x - self.x, cell.y - self.y) > BUILD_REACH) return false;
     return cellFree(cell);
@@ -184,7 +169,7 @@ export function canBuildAt(view: PlayerView, item: BuildableType, at: Cell, moti
     if (there && isWallPiece(there.type)) return false;
   }
   const { cost, industrialCost = 0 } = STRUCTURES[item];
-  // O armazém sai dos materiais do jogador; as outras peças, do armazém do time (sem armazém, não se constrói).
-  const stock = warehouse ? { points: view.points, industrial: view.industrial ?? 0 } : view.warehouse;
+  // As peças saem do armazém do time (sem armazém, não se constrói).
+  const stock = view.warehouse;
   return cells.every(cellOk) && (free || (stock !== undefined && stock.points >= cost && stock.industrial >= industrialCost));
 }

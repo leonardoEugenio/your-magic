@@ -29,10 +29,10 @@ function PackInfo({ amount }: { amount: number }) {
   );
 }
 
-// O que o item mostra além da descrição: balas do pacote, nada para o armazém (só descrição) ou as características da arma.
+// O que o item mostra além da descrição: balas do pacote ou as características da arma.
 function ItemInfo({ item }: { item: ShopItem }) {
   if (item.pack) return <PackInfo amount={item.pack.amount} />;
-  return item.build ? null : <StatList weapon={item.weapon} />;
+  return <StatList weapon={item.weapon} />;
 }
 
 type Props = { item: ShopItem | null; reason: string | null; onBuy: (item: ShopItemId) => void };
@@ -83,7 +83,7 @@ export function ShopDetails({ item, reason, onBuy }: Props) {
         }}
         className="h-12 shrink-0 border-4 border-amber-300 bg-amber-600 px-3 text-base font-extrabold uppercase tracking-wide text-white shadow-[inset_0_-4px_0_rgba(0,0,0,0.35)] hover:brightness-110 active:translate-y-0.5 disabled:cursor-not-allowed disabled:border-cave-stone-dark disabled:bg-cave-stone-dark disabled:text-violet-300 disabled:hover:brightness-100"
       >
-        {reason ?? (item.build ? "Comprar e colocar" : "Comprar")}
+        {reason ?? "Comprar"}
       </button>
     </aside>
   );

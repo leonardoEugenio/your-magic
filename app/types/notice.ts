@@ -22,6 +22,8 @@ export const NOTICE_CODES = [
   "FLAG_CAPTURED",
   // be40: clicou com a poção na mão e a vida já está cheia (nada é gasto).
   "HEALTH_FULL",
+  // be61: apertou F para consertar sem nada do que falta.
+  "NO_REPAIR_MATERIAL",
 ] as const;
 
 export type NoticeCode = (typeof NOTICE_CODES)[number];
