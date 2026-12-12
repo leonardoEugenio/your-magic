@@ -33,6 +33,7 @@ import { stepMiner } from "@/app/game/miner";
 import { drainSounds, soundsHeardBy } from "@/app/game/sound";
 import type { HeardSound, SoundEvent } from "@/app/types/sound";
 import type { Team } from "@/app/types/room";
+import type { LootRule } from "@/app/types/loot";
 import { reportPing } from "@/app/game/roster";
 import { realPlayers, stepDummies } from "@/app/game/dummy";
 
@@ -45,6 +46,8 @@ export type CaveSessionOptions = {
   generateWeapon?: WeaponGenerator;
   // be42: bandeiras que um time captura para vencer (a sala escolhe; sem ela, a primeira vence).
   capturesToWin?: number;
+  // be56: o que se perde ao morrer (a sala escolhe; sem ela, saque completo com materiais).
+  lootRule?: LootRule;
 };
 
 // `detail`: o erro da API da IA, para o toast do jogador (sem a chave).
@@ -130,7 +133,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
   const fixedSeed = options.seed ?? seedFromEnvironment();
   const now = options.now ?? Date.now;
   const newMap = () => generateMap(fixedSeed ?? Math.floor(Math.random() * 2 ** 32));
-  let cave: Cave = createCave(newMap(), options.capturesToWin);
+  let cave: Cave = createCave(newMap(), options.capturesToWin, options.lootRule);
   // Número da partida: muda a cada mapa novo (a tela esquece o mapa antigo quando ele muda).
   let round = 1;
   let over = false;
@@ -150,7 +153,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       removePlayer(cave, playerId);
       // be47: os espantalhos não seguram a partida: sem jogador de verdade, ela recomeça.
       if (realPlayers(cave).length === 0) {
-        cave = createCave(newMap(), options.capturesToWin);
+        cave = createCave(newMap(), options.capturesToWin, options.lootRule);
         round += 1;
       }
     },

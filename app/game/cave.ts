@@ -29,6 +29,7 @@ import { dummiesFor, pinDummy } from "@/app/game/dummy";
 import { isRanged, isReady, type WeaponSlot } from "@/app/types/weapon";
 import { emitSound } from "@/app/game/sound";
 import type { Team } from "@/app/types/room";
+import { DEFAULT_LOOT_RULE, type LootRule } from "@/app/types/loot";
 
 export type MoveResult = "moved" | "blocked" | "too-soon" | "unknown-player";
 // "shot": a arma de distância soltou um projétil · "no-ammo": sem munição.
@@ -38,8 +39,9 @@ export type AttackResult = "healing" | "health-full" | "broke" | "cracked" | "sw
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
 // `capturesToWin` (be42): quantas bandeiras um time captura para vencer (a sala escolhe).
-export function createCave(map: CaveMap, capturesToWin = 1): Cave {
-  const cave: Cave = { map, flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, score: { vermelho: 0, azul: 0 }, capturesToWin, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), warehouses: noWarehouses(), groundItems: [], graves: [], houses: [], notices: [] };
+// `lootRule` (be56): o que se perde ao morrer (a sala também escolhe).
+export function createCave(map: CaveMap, capturesToWin = 1, lootRule: LootRule = DEFAULT_LOOT_RULE): Cave {
+  const cave: Cave = { map, flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, score: { vermelho: 0, azul: 0 }, capturesToWin, lootRule, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), warehouses: noWarehouses(), groundItems: [], graves: [], houses: [], notices: [] };
   buildHouses(cave);
   // be47: um espantalho de teste ao lado de cada casa.
   for (const { id, username, team, home } of dummiesFor(cave)) pinDummy(spawnPlayer(cave, id, username, team), home);
