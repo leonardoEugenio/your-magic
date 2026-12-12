@@ -27,7 +27,7 @@ Como quem cria a sala, quero escolher quanto se perde ao morrer, para jogar do j
 
 - **Dado** o cartão "Criar sala"
 - **Quando** o anfitrião escolhe "Saque parcial"
-- **Então** aparece logo abaixo o campo "% dos itens perdidos", já com 50, que aceita de 1 a 100; com o campo vazio ou fora dessa faixa, o botão "Criar" fica desligado; nos outros modos o campo não aparece
+- **Então** aparece na mesma linha, à frente de "Saque parcial", o campo da porcentagem de itens perdidos, já com 50 e seguido do símbolo "%", que aceita de 1 a 100; com o campo vazio ou fora dessa faixa, o botão "Criar" fica desligado; nos outros modos o campo não aparece
 
 #### AC-527 — Sem saque esconde a caixa de materiais
 

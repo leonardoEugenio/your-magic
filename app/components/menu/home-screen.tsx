@@ -13,6 +13,7 @@ import { useOpenSound } from "@/app/hooks/use-ui-sounds";
 import { useSavedName } from "@/app/hooks/use-saved-name";
 import { useTilePattern } from "@/app/hooks/use-tile-pattern";
 import { SHEETS } from "@/app/lib/sprites";
+import type { LootRule } from "@/app/types/loot";
 
 type Props = {
   connected: boolean;
@@ -21,7 +22,7 @@ type Props = {
   // Entrou numa sala: o boneco corre até a porta, ela abre e a luz de fora toma a tela.
   leaving?: boolean;
   onRefresh: () => void;
-  onCreate: (username: string, name: string, isPrivate: boolean, password: string | undefined, capturesToWin: CaptureGoal) => void;
+  onCreate: (username: string, name: string, isPrivate: boolean, password: string | undefined, capturesToWin: CaptureGoal, lootRule: LootRule) => void;
   onJoin: (username: string, code: string, password?: string) => void;
 };
 
@@ -52,7 +53,7 @@ export function HomeScreen({ connected, error, rooms, leaving = false, onRefresh
   }, [connected, onRefresh]);
 
   const panels: Record<Spot, ReactNode> = {
-    mesa: <CreateRoomCard name={username} disabled={!valid} onCreate={(room, isPrivate, password, capturesToWin) => onCreate(username, room, isPrivate, password, capturesToWin)} />,
+    mesa: <CreateRoomCard name={username} disabled={!valid} onCreate={(room, isPrivate, password, capturesToWin, lootRule) => onCreate(username, room, isPrivate, password, capturesToWin, lootRule)} />,
     quadro: <RoomList rooms={rooms} disabled={!valid} onJoin={(code) => onJoin(username, code)} />,
     porta: <CodeCard disabled={!valid} needsPassword={needsPassword} onJoin={(code, password) => onJoin(username, code, password)} />,
   };
