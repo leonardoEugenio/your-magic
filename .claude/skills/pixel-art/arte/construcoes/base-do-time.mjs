@@ -231,6 +231,30 @@ function armazemDoTime(time) {
   } });
 }
 
+// armazém antes do conserto (be61): o caixote grande arrombado, com o X partido e a faixa rasgada, o
+// caixote pequeno caído de lado e o barril tombado, com as tábuas soltas no chão.
+function armazemQuebrado(time) {
+  return sprite(S, S, (t) => {
+    t.r(1, 8, 9, 7, base('madeira'));                       // caixote grande
+    t.apagar(1, 8, 2, 1); t.apagar(6, 8, 2, 2);             // beirada de cima quebrada
+    t.poli([[1, 6], [4, 2], [7, 5], [4, 9]], base('madeira'));   // caixote pequeno, caído de lado
+    t.e(12.5, 12.2, 3, 2.8, base('metal'));                 // barril tombado
+    t.r(1, 11, 3, 2, base(time)); t.r(7, 11, 3, 2, base(time));   // faixa do time rasgada no meio
+  }, { tintaContorno: '#1c1326', depois: (t) => {
+    t.r(3, 9, 1, 1, tom('madeira', 0)); t.r(8, 10, 2, 1, tom('madeira', 0));          // o que sobrou do topo claro
+    t.r(1, 14, 9, 1, tom('madeira', 3));
+    t.r(4, 10, 3, 3, TINTA); t.p(5, 9, TINTA); t.p(5, 13, TINTA); t.p(7, 11, TINTA);  // rombo
+    t.p(4, 10, tom('madeira', 2)); t.p(6, 12, tom('madeira', 2));                      // lascas na borda do rombo
+    t.linha(2, 9, 3, 10, tom('madeira', 2)); t.linha(8, 13, 9, 14, tom('madeira', 2)); // restos do X
+    t.linha(3, 5, 5, 7, tom('madeira', 3)); t.p(4, 4, TINTA);                          // tampa rachada
+    t.r(11, 10, 1, 5, tom('metal', 2)); t.r(14, 10, 1, 2, tom('metal', 2));            // aros, um deles partido
+    t.p(12, 11, TINTA); t.p(13, 12, TINTA); t.p(12, 13, TINTA);                        // amassado
+    t.linha(10, 7, 14, 4, tom('madeira', 1)); t.linha(10, 8, 14, 5, tom('madeira', 3));   // tábua solta
+    t.p(9, 4, tom('madeira', 0)); t.p(15, 8, tom('metal', 1));                          // farpas
+    sombraChao(t, 8, 15.2, 7.5, 1);
+  } });
+}
+
 // loja da casa (uma por time, já nasce pronta no cômodo): um balcão de madeira com toldo listrado nas cores do
 // time, uma moeda de ouro e uma poção em cima. Visto em 3/4 (o resto do tile fica transparente).
 function lojaDaCasa(time) {
@@ -271,7 +295,7 @@ export default function () {
     const quadros = {
       muro: muro(time, false), 'muro-rachado': muro(time, true), portao: portao(time, false), 'portao-rachado': portao(time, true),
       'parede-casa': paredeCasa(time, false), 'parede-casa-rachada': paredeCasa(time, true), porta: porta(time, false), 'porta-rachada': porta(time, true),
-      escada: escada(), armazem: armazemDoTime(time), loja: lojaDaCasa(time), tapete: tapete(time, time === 'vermelho' ? 'esquerda' : 'direita'), telhado: telhado(time),
+      escada: escada(), armazem: armazemDoTime(time), 'armazem-quebrado': armazemQuebrado(time), loja: lojaDaCasa(time), tapete: tapete(time, time === 'vermelho' ? 'esquerda' : 'direita'), telhado: telhado(time),
     };
     // a bandeira é mais alta: entra numa tela 16x24 junto com as outras pra a folha ficar arrumada
     const ancoras = {};
