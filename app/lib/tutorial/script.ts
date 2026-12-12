@@ -14,8 +14,6 @@ export type Step = {
   ms?: number;
   setup?: (world: World) => void;
   acts?: Act[];
-  // O convite da tecla F do jogo aparece neste passo (o balão da explicação sobe para não cobri-lo).
-  hints?: boolean;
   // Quantas células o balão sobe acima de quem fala, para não cobrir o que o passo mostra.
   lift?: number;
 };

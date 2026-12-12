@@ -28,7 +28,7 @@ export const bandeira: Scene = {
   setup: inEnemyHouse,
   steps: [
     { who: "eu", say: "Entre pela porta da casa inimiga e chegue perto da bandeira.", acts: walk("eu", 1, 0, 300, 400) },
-    { who: [0, 0], hints: true, say: "Aperte F para pegar. Encostar não basta!", setup: (w) => void w.place("eu", "vermelho", 0, 0), acts: run(2200, (w, now) => void grabFlag(w.cave, w.player("eu"), now)) },
+    { who: [0, 0], say: "Aperte F para pegar. Encostar não basta!", setup: (w) => void w.place("eu", "vermelho", 0, 0), acts: run(2200, (w, now) => void grabFlag(w.cave, w.player("eu"), now)) },
     { who: "eu", say: "Com ela você não usa arma nem item. Peça cobertura ao time!", setup: carrying, acts: walk("eu", -1, 0, 300, 1200) },
     { who: "eu", say: "G solta a bandeira um pouco à frente, para passar a um parceiro.", setup: carrying, acts: run(1200, (w, now) => void dropFlag(w.cave, w.player("eu"), now)) },
     { who: "eu", say: `Se morrer com ela, a bandeira cai. Depois de ${seconds(FLAG_DROP_MS)} no chão, volta para casa.`, setup: carrying, acts: run(1200, (w) => void damagePlayer(w.cave, undefined, w.player("eu"), 999, { how: "mine" })) },

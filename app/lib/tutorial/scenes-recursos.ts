@@ -23,7 +23,7 @@ export const loja: Scene = {
   setup: (w) => void w.place("eu", "vermelho", -1, -1),
   steps: [
     { who: "eu", say: "A loja fica dentro da sua casa. Chegue perto dela.", acts: walk("eu", -1, -1, 400, 200) },
-    { who: "eu", hints: true, lift: 3, say: "Aperte F para abrir a loja." },
+    { who: "eu", say: "Aperte F para abrir a loja." },
     { who: "eu", say: `Comece pela picareta (${shopWeapon("picareta").price} materiais): ela minera muito mais rápido.`, setup: (w) => w.give("eu", "picareta"), acts: hit("eu", 800, 180) },
     { who: "eu", say: "Depois vêm espada, machado e arco. As de fogo pedem também material industrial.", setup: (w) => w.give("eu", "shotgun") },
     { who: "eu", say: "Troque de item com 1 a 9 ou a rodinha. Tab abre a mochila.", setup: (w) => w.give("eu", "espada"), acts: hit("eu", 800) },

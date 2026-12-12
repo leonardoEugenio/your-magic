@@ -24,11 +24,13 @@ antes de entrar numa partida.
 - **E** cada cena é o próprio jogo rodando: as mesmas regras, o mesmo desenho, as mesmas animações e o mesmo balão
 
 #### AC-548 — Os balões contam a regra passo a passo
+<!-- Alterado por ajuste direto em 2026-12-12: os convites de ação do jogo deixaram de aparecer nas cenas (apareciam junto do balão do tutorial) -->
 
 - **Dado** uma cena aberta
 - **Quando** o tempo passa, ou o jogador usa os botões
 - **Então** o balão mostra o texto do passo, apontando para quem a cena está mostrando
 - **E** o jogador pode pausar, voltar e avançar um passo
+- **E** esse é o único balão da cena: os convites de ação do jogo ("F: …") não aparecem
 
 #### AC-549 — Os números do tutorial são os do jogo
 

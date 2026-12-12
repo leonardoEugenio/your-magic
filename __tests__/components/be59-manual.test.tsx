@@ -26,6 +26,14 @@ describe("be59: manual animado", () => {
     expect(balloon()).toBe(textOfStep(steps[1].say));
   });
 
+  it("@spec:AC-548 nas cenas só aparece o balão do tutorial, sem o convite de ação do jogo", () => {
+    render(<GameManual />);
+    fireEvent.click(screen.getByRole("button", { name: /Loja/ }));
+    fireEvent.click(screen.getByRole("button", { name: "Próximo passo" }));
+    act(() => jest.advanceTimersByTime(1000));
+    expect([...document.querySelectorAll("[data-hud]")].map((node) => node.getAttribute("data-hud"))).toEqual(["tutorial"]);
+  });
+
   it("@spec:AC-547 cada página do manual abre a sua cena, e a última mostra as teclas", () => {
     const { container } = render(<GameManual />);
     TUTORIAL_PAGES.forEach((page) => {
