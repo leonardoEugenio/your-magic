@@ -55,6 +55,7 @@ export function HomeScreen({ connected, error, rooms, leaving = false, onRefresh
   }, [connected, onRefresh]);
 
   const panels: Record<Spot, ReactNode> = {
+    estante: <GameManual />,
     mesa: <CreateRoomCard name={username} disabled={!valid} onCreate={(room, isPrivate, password, capturesToWin, lootRule) => onCreate(username, room, isPrivate, password, capturesToWin, lootRule)} />,
     quadro: <RoomList rooms={rooms} disabled={!valid} onJoin={(code) => onJoin(username, code)} />,
     porta: <CodeCard disabled={!valid} needsPassword={needsPassword} onJoin={(code, password) => onJoin(username, code, password)} />,
