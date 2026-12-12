@@ -22,7 +22,9 @@ export function dummySpot(house: House): Position {
 
 // Os espantalhos a criar (um por casa): quem, de que time e onde fica. A caverna os cria
 // com spawnPlayer (app/game/cave.ts) e os prende no lugar com `pinDummy`.
+// be61: em produção não há espantalho.
 export function dummiesFor(cave: Cave): { id: string; username: string; team: Team; home: Position }[] {
+  if (process.env.NODE_ENV === "production") return [];
   return cave.houses.map((house) => {
     const home = dummySpot(house);
     cave.map.cells[home.y * cave.map.width + home.x] = ".";
