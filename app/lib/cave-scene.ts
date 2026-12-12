@@ -9,6 +9,7 @@ import { createLamps } from "@/app/lib/lamp-scene";
 import { createMiner } from "@/app/lib/miner-scene";
 import { createFrames } from "@/app/lib/pixi-textures";
 import { createRoofs } from "@/app/lib/roof-scene";
+import { createStations } from "@/app/lib/station-scene";
 import { createTowers } from "@/app/lib/tower-scene";
 import { createTurrets } from "@/app/lib/turret-scene";
 import { createLightPixels, LIGHT_HEIGHT, LIGHT_WIDTH, writeLightAlphas } from "@/app/lib/light-map";
@@ -43,6 +44,10 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   world.addChild(terrain, flagLayer, shade, overlay);
   stage.addChild(world);
   const frames = createFrames(PIXI);
+  // be61: a estação de cura é chão: fica por baixo de tudo desta camada.
+  const stationLayer = new PIXI.Container();
+  flagLayer.addChild(stationLayer);
+  const stations = createStations(PIXI, stationLayer, frames);
   const flags = createFlags(PIXI, flagLayer, frames);
   const minerLayer = new PIXI.Container();
   const lampLayer = new PIXI.Container();
@@ -133,6 +138,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
         ground = groundChanged(input);
         if (ground) for (const key of chunks.sync(input.view, input.explored, painted === null)) sources.get(key)?.update();
         const { known, visibility } = knowledge(input.view, input.explored);
+        stations.sync(input.view);
         flags.sync(input.view, known);
         miner.sync(input.view.miner, performance.now());
         lamps.sync(input.view, known, visibility);
@@ -154,13 +160,14 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
     // `spread`: a dispersão da arma na mão (be49: o cone branco), se ela espalha.
     update(now: number, frame: ActorFrame, aim?: LaserAim, spread?: number): boolean {
       const flagMoved = flags.update(now);
+      const healing = stations.update(now);
       const minerMoved = miner.update(now) || turrets.update(now);
       const lampsMoved = lamps.update(now);
       const exploding = explosions.update(now);
       const flagged = ctf.update(now);
       const coned = cone.update(now, frame.self, frame.lookAngle, spread);
       const lasing = laser.update(frame.self, frame.lookAngle, aim) || flagged || coned;
-      return actors.update(now, frame, pixel) || flagMoved || minerMoved || lampsMoved || exploding || lasing;
+      return actors.update(now, frame, pixel) || flagMoved || healing || minerMoved || lampsMoved || exploding || lasing;
     },
     // Câmera: `cell` px por célula; o canto da janela em (frameLeft, frameTop).
     place(cameraX: number, cameraY: number, cell: number, frameLeft: number, frameTop: number, resolution: number) {

@@ -131,6 +131,17 @@ const warehouse: Painter = (team) => [
   rect(12, 7, 2, 7, "#b8c4d8"),
 ];
 
+// be61: o armazém por consertar (reserva): o caixote aberto, tábuas soltas e o barril tombado.
+const brokenWarehouse: Painter = (team) => [
+  rect(1, 10, 9, 5, INK),
+  rect(2, 11, 7, 3, "#6e4f30"),
+  rect(2, 12, 3, 1, TEAM_COLOR[team]),
+  rect(3, 7, 2, 3, "#a46c3a"),
+  rect(7, 8, 4, 1, "#a46c3a"),
+  rect(9, 12, 6, 3, INK),
+  rect(10, 13, 4, 1, "#7d8799"),
+];
+
 // Loja da casa (reserva até a arte carregar): balcão de madeira com o toldo na cor do time.
 const shop: Painter = (team) => [
   rect(1, 1, 14, 14, INK),
@@ -142,6 +153,7 @@ const shop: Painter = (team) => [
 
 const ART: Record<string, Painter> = {
   "structure/armazem": warehouse,
+  "structure/armazem_quebrado": brokenWarehouse,
   "structure/loja": shop,
   "structure/muro": wall,
   "structure/portao": gate,

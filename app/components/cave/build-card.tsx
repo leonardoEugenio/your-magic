@@ -54,7 +54,7 @@ function CardPrice({ type, warehouse }: { type: MenuPiece; warehouse?: Stock }) 
 
 // O estoque do armazém, que paga as peças (ou o aviso de que sem ele não se constrói).
 function CardStock({ warehouse }: { warehouse?: Stock }) {
-  if (!warehouse) return <p className="text-red-300">Sem armazém não dá para construir: compre um na loja da sua casa</p>;
+  if (!warehouse) return <p className="text-red-300">Sem armazém não dá para construir: conserte o da sua casa (F perto dele)</p>;
   return (
     <p className="flex items-center gap-1 text-cyan-200">
       Armazém: <ItemIcon frame="material" className="size-4" />

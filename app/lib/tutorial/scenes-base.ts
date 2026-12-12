@@ -1,3 +1,4 @@
+import { BASE_BUILDINGS, buildingSpot, HEALING_STATION, repair } from "@/app/game/base-buildings";
 import { dockBattery } from "@/app/game/battery-dock";
 import { BATTERY_MS, REWARD } from "@/app/game/miner";
 import { dockPoint } from "@/app/game/scrap-yard";
@@ -5,6 +6,7 @@ import { build } from "@/app/game/structures";
 import { newWarehouse } from "@/app/game/warehouse";
 import { hit, run, seconds, walk, type Scene } from "@/app/lib/tutorial/script";
 import type { World } from "@/app/lib/tutorial/world";
+import type { BaseBuildingId } from "@/app/types/base-building";
 import { STRUCTURES, TEAM_LIMITS, type BuildableType } from "@/app/types/structure";
 
 // Para construir: a base do time passa a ser o meio da cena, com um armazém cheio.
@@ -26,15 +28,47 @@ const wall = (w: World) => {
   put(w, "muro", 1, 2);
 };
 
+// be61: o conserto é na casa de verdade: o boneco começa colado na construção, com o que ela pede no bolso.
+// `dy`: de que lado dela ele fica (dentro do cômodo).
+function besideBuilding(w: World, building: BaseBuildingId, dy: number) {
+  const house = w.cave.houses.find((candidate) => candidate.team === "vermelho")!;
+  const spot = buildingSpot(house, building);
+  const me = w.player("eu");
+  me.position = { x: spot.x, y: spot.y + dy };
+  me.exact = { x: spot.x, y: spot.y + dy };
+  me.points = BASE_BUILDINGS[building].cost.materiais;
+  me.industrial = BASE_BUILDINGS[building].cost.industrial;
+}
+
+// O armazém da casa ainda quebrado: sai o armazém cheio que os outros passos usam.
+function brokenWarehouse(w: World) {
+  const { at } = w.cave.warehouses.vermelho!;
+  w.cave.structures.delete(at.y * w.cave.map.width + at.x);
+  w.cave.warehouses.vermelho = null;
+  besideBuilding(w, "armazem", 1);
+}
+
+// A estação já consertada e o boneco ferido, para a cura aparecer.
+function healing(w: World) {
+  besideBuilding(w, "estacao_cura", -1);
+  repair(w.cave, w.player("eu"));
+  w.player("eu").health = 60;
+}
+
+const fix = (at: number) => run(at, (w) => void repair(w.cave, w.player("eu")));
+const { armazem, estacao_cura: station } = BASE_BUILDINGS;
+
 export const base: Scene = {
   setup: baseHere,
   steps: [
-    { who: [-3, 1], say: `Compre o armazém (${STRUCTURES.armazem.cost}) e coloque perto de casa: ele guarda os materiais do time.` },
+    { who: "eu", lift: 2.2, say: `O armazém da casa vem quebrado. F conserta (${armazem.cost.materiais} materiais): ele guarda os materiais do time.`, ms: 4000, setup: brokenWarehouse, acts: fix(1800) },
     { who: "eu", say: "Aperte C, escolha a peça e clique onde quer pôr. O custo sai do armazém.", acts: [...run(700, (w) => put(w, "muro", 1, 0)), ...run(1400, (w) => put(w, "portao", 1, 1)), ...run(2100, (w) => put(w, "muro", 1, 2))] },
     { who: "eu", say: "Muro segura todo mundo; no portão só o seu time passa.", setup: wall, acts: [...walk("eu", 1, 0, 500, 1000), ...walk("eu", -1, 0, 1900, 1000)] },
     { who: "eu", say: "A torreta atira sozinha nos inimigos. F recarrega com a munição média do armazém.", ms: 4000, setup: (w) => { wall(w); put(w, "torreta", 2, 2); w.place("Inimigo", "azul", 6, 2); }, acts: walk("Inimigo", -1, 0, 800, 600) },
     { who: "eu", say: `Limite do time: ${TEAM_LIMITS[0].max} muros e portões e ${TEAM_LIMITS[1].max} torretas. Clique direito desmonta.`, setup: wall },
-    { who: [-3, 1], say: "Proteja o armazém: se o inimigo quebrar, o time perde tudo que estava nele." },
+    { who: [-3, 1], say: "Proteja o armazém: se o inimigo quebrar, o time perde o que estava nele e tem que consertar de novo." },
+    { who: "eu", say: `Embaixo, na casa, fica a estação de cura. F conserta: ${station.cost.materiais} materiais e ${station.cost.industrial} industriais.`, ms: 4000, setup: (w) => besideBuilding(w, "estacao_cura", -1), acts: fix(1800) },
+    { who: "eu", say: `Pronta, cura ${HEALING_STATION.amount} de vida a cada ${seconds(HEALING_STATION.everyMs)} quem está em casa. Levou dano? Ela espera ${seconds(HEALING_STATION.delayAfterDamageMs)}.`, ms: 4500, setup: healing },
   ],
 };
 

@@ -31,6 +31,7 @@ const STRUCTURE_FRAME: Partial<Record<StructureType, [string, string]>> = {
   porta: ["porta", "porta-rachada"],
   escada: ["escada", "escada"],
   armazem: ["armazem", "armazem"],
+  armazem_quebrado: ["armazem-quebrado", "armazem-quebrado"],
   loja: ["loja", "loja"],
 };
 

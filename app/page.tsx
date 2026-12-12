@@ -117,8 +117,9 @@ export default function Home() {
     action();
   };
   // Tecla F (app/lib/f-key.ts): com o convite de cura, cura o aliado (be40); senão, perto da torreta
-  // recarrega (servidor), perto da loja abre a loja, perto do armazém sem C4 plantado abre o armazém
-  // (o inventário o mostra quando se está perto); senão detona os C4 (servidor).
+  // recarrega (servidor), perto de uma construção quebrada conserta (servidor, be61), perto da loja abre a
+  // loja, e perto do armazém sem C4 plantado abre o armazém (o inventário o mostra quando se está perto).
+  // Senão detona os C4 (servidor).
   const interact = () => {
     const action = fKeyAction(view);
     if (action === "heal") healAlly();

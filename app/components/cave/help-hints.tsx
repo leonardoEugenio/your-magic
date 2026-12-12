@@ -4,6 +4,7 @@ import { InteractHint } from "@/app/components/cave/interact-hint";
 import { TurretReloadHint } from "@/app/components/cave/turret-reload-hint";
 import { HelpBalloon } from "@/app/components/cave/help-balloon";
 import { LootHint } from "@/app/components/cave/loot-hint";
+import { RepairHint } from "@/app/components/cave/repair-hint";
 import { BATTERY_MS, REWARD } from "@/app/game/miner";
 
 // be51: o convite da mineradora explica o evento (quanto tempo ficar e o que se ganha), em letra menor.
@@ -16,13 +17,15 @@ function playerCell(view: PlayerView, username?: string): Position | undefined {
 }
 
 // Os convites da tecla F, presos ao mapa (be44: num balão em cima do alvo), na ordem do F (AC-455): curar o
-// aliado, recarregar a torreta, pegar a bandeira, ligar a mineradora, saquear a lápide (be54), e só então a loja e o armazém.
+// aliado, recarregar a torreta, pegar a bandeira, ligar a mineradora, saquear a lápide (be54), e só então a loja, o conserto (be61) e o armazém.
 export function HelpHints({ view }: { view: PlayerView }) {
   if (view.healHint) return <HealHint hint={view.healHint} at={playerCell(view, view.healHint.username)} />;
   if (view.turretReload) return <TurretReloadHint reload={view.turretReload} />;
   if (view.flagPickup) return <HelpBalloon hud="flag-hint" tone="action" text="F: Para pegar a bandeira" at={view.flagPickup} />;
   if (view.batteryDock) return <HelpBalloon hud="battery-hint" tone="action" text="F: ligar a mineradora" detail={BATTERY_HINT_DETAIL} at={view.batteryDock} />;
   if (view.lootHint) return <LootHint hint={view.lootHint} />;
+  // be61: o servidor manda o conserto ou a loja, nunca os dois.
+  if (view.repairHint && !view.gravePanel) return <RepairHint hint={view.repairHint} />;
   return <InteractHint view={view} />;
 }
 

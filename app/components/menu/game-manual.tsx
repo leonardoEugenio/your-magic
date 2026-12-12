@@ -14,7 +14,7 @@ const KEYS: [string, string][] = [
   ["W A S D", "andar"],
   ["Espaço", "bater, minerar e atirar"],
   ["Clique direito", "dash, giro ou mira (conforme a arma)"],
-  ["F", "loja, bandeira, bateria, saque, curar, detonar C4"],
+  ["F", "loja, bandeira, bateria, saque, curar, consertar, detonar C4"],
   ["1 a 9", "trocar de item"],
   ["R", "recarregar"],
   ["C", "construir"],

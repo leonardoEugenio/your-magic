@@ -1,7 +1,7 @@
 "use client";
 
 import { HealthBar } from "@/app/components/cave/health-bar";
-import { DamageNumbers } from "@/app/components/cave/damage-numbers";
+import { DamageNumbers, HealNumbers } from "@/app/components/cave/damage-numbers";
 import { lookDirection } from "@/app/lib/look-direction";
 import type { SpriteState } from "@/app/types/cave";
 
@@ -34,6 +34,8 @@ export function PlayerSprite({ sprite, self = false, lookAngle, lift = 0 }: Spri
       >
         {/* O dano que os outros levaram salta em cima do nome (be47: começou no espantalho de teste). */}
         {!self && <DamageNumbers health={sprite.health} />}
+        {/* be61: quanto foi curado, em verde (vale também para o próprio boneco). */}
+        <HealNumbers health={sprite.health} heals={sprite.heals} />
         <span className="whitespace-nowrap rounded bg-black/60 px-1 text-[10px] leading-tight text-white">{sprite.username}</span>
         {!sprite.dead && (
           <span className="block w-4/5">
