@@ -1,0 +1,27 @@
+{
+  "feature": "be59-tutorial-no-manual",
+  "timestamp": "2026-12-12T21:12:15.534Z",
+  "gitRev": "2f40f5a",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 904,
+  "results": {
+    "AC-547": {
+      "status": "pass",
+      "testName": "be59: manual animado @spec:AC-547 cada página do manual abre a sua cena, e a última mostra as teclas @spec:AC-547 cada página do manual abre a sua cena, e a última mostra as teclas",
+      "method": "jest-json"
+    },
+    "AC-548": {
+      "status": "pass",
+      "testName": "be59: manual animado @spec:AC-548 o balão avança sozinho, pausa e anda pelos botões @spec:AC-548 o balão avança sozinho, pausa e anda pelos botões",
+      "method": "jest-json"
+    },
+    "AC-549": {
+      "status": "pass",
+      "testName": "be59: tutorial do manual @spec:AC-549 os balões trazem os valores das regras do jogo @spec:AC-549 os balões trazem os valores das regras do jogo",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
