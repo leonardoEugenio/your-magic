@@ -64,7 +64,7 @@ describe("be61 — arte das construções da base", () => {
     for (const x of [5, 12, 19]) expect(verde(desenho[8][x])).toBe(false);
   });
 
-  it("@spec:AC-562 a área pronta cobre o cômodo de 5 × 5 sem passar por cima dos cantos", () => {
+  it("@spec:AC-562 a área pronta cobre o cômodo de 5 × 5 e contorna as construções dos cantos", () => {
     const nomes = ["area-cura-0", "area-cura-1", "area-cura-2", "area-cura-3"] as const;
     expect(area.animations["area-cura"]).toEqual(nomes);
     for (const nome of nomes) {
@@ -72,7 +72,11 @@ describe("be61 — arte das construções da base", () => {
       const desenho = pixels("efeitos/area-cura", area.frames[nome].frame);
       // o fio verde nos quatro lados, o chão tingido e a cruz do meio
       for (const [x, y] of [[40, 3], [40, 76], [3, 40], [76, 40], [40, 40], [25, 25]]) expect(verde(desenho[y][x])).toBe(true);
-      for (const [x, y] of [[3, 3], [76, 3], [3, 76], [76, 76]]) expect(desenho[y][x][3]).toBe(0);
+      // o contorno dá a volta em cada canto (16 × 16), sem entrar nele
+      for (const [x, y] of [[19, 10], [10, 19], [60, 10], [69, 19], [19, 69], [10, 60], [60, 69], [69, 60]]) expect(verde(desenho[y][x])).toBe(true);
+      for (const [x, y] of [[0, 0], [64, 0], [0, 64], [64, 64]]) {
+        expect(desenho.slice(y, y + 16).flatMap((linha) => linha.slice(x, x + 16)).every(([, , , a]) => a === 0)).toBe(true);
+      }
     }
   });
 

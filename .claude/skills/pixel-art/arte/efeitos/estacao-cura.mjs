@@ -5,7 +5,7 @@
 //      estacao-cura-0..3 -> tampo vermelho, pano com a cruz e três poções (um brilho passa de frasco em frasco)
 //    efeitos/area-cura (80 x 80 = o cômodo de 5 x 5 células, âncora no canto de cima à esquerda)
 //      area-cura-0..3    -> contorno verde arredondado no chão, com cruzinhas pulsando (é luz: sem contorno)
-//  Os quatro cantos da área ficam vazios: é onde moram as construções (loja, armazém, escada e o balcão).
+//  Nos quatro cantos o contorno dá a volta nas construções (loja, armazém, escada e o balcão).
 // =====================================================================
 import { sprite, Tela, base, tom, TINTA } from '../../kit/pixel.mjs';
 
@@ -69,13 +69,34 @@ function quebrada() {
 }
 
 // ---- a área no chão
-const LADO = 80, CANTO = 16, RECUO = 3, RAIO = 14;
+// O contorno é o quadrado do cômodo (recuado 3 px) com um recorte em cada canto: a linha dá a volta nas
+// construções em vez de passar por cima delas. RAIO arredonda as quinas, para fora e para dentro.
+const LADO = 80, RECUO = 3, RECORTE = 19, RAIO = 6;
 
-// Distância (negativa por dentro) até a borda do quadrado arredondado.
-function borda(x, y) {
-  const meio = LADO / 2, alcance = meio - RECUO - RAIO;
-  const dx = Math.max(Math.abs(x + 0.5 - meio) - alcance, 0), dy = Math.max(Math.abs(y + 0.5 - meio) - alcance, 0);
-  return Math.hypot(dx, dy) - RAIO;
+const noRecorte = (v) => v < RECORTE || v >= LADO - RECORTE;
+const noMolde = (x, y) => x >= RECUO && y >= RECUO && x < LADO - RECUO && y < LADO - RECUO && !(noRecorte(x) && noRecorte(y));
+
+// Os vizinhos de um disco de raio `r`.
+const disco = (r) => {
+  const d = [];
+  for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) if (Math.hypot(dx, dy) <= r + 0.3) d.push([dx, dy]);
+  return d;
+};
+const crescer = (dentro, r) => (x, y) => disco(r).some(([dx, dy]) => dentro(x + dx, y + dy));
+const encolher = (dentro, r) => (x, y) => disco(r).every(([dx, dy]) => dentro(x + dx, y + dy));
+
+// Guarda a forma num mapa, para as contas seguintes não se repetirem. A folga em volta da arte deixa o
+// arredondamento crescer para fora e voltar sem comer a beirada.
+function mapa(dentro) {
+  const cheio = new Set(), chave = (x, y) => `${x},${y}`;
+  for (let y = -RAIO; y < LADO + RAIO; y++) for (let x = -RAIO; x < LADO + RAIO; x++) if (dentro(x, y)) cheio.add(chave(x, y));
+  return (x, y) => cheio.has(chave(x, y));
+}
+
+// encolher e crescer arredonda as quinas de fora; crescer e encolher, as de dentro
+function forma() {
+  const porFora = mapa(crescer(mapa(encolher(noMolde, RAIO)), RAIO));
+  return mapa(encolher(mapa(crescer(porFora, RAIO)), RAIO));
 }
 
 function cruzinha(t, cx, cy, braco, cor) {
@@ -84,22 +105,24 @@ function cruzinha(t, cx, cy, braco, cor) {
 }
 
 function area(q) {
-  const t = new Tela(LADO, LADO), pulso = [0, 1, 2, 1][q];
+  const t = new Tela(LADO, LADO), pulso = [0, 1, 2, 1][q], dentro = forma();
+  // a que distância (em pixels) o ponto está da borda da forma, até 3
+  const fundura = (x, y) => [1, 2, 3].find((r) => !encolher(dentro, r)(x, y)) ?? 4;
   for (let y = 0; y < LADO; y++) {
     for (let x = 0; x < LADO; x++) {
-      const d = borda(x, y);
-      if (d >= 1) continue;
-      if (d >= 0) t.p(x, y, rgba(V(2), 0.35 + pulso * 0.1));             // brilho de fora
-      else if (d >= -1) t.p(x, y, rgba(V(1), 0.95));                      // o fio verde
-      else if (d >= -3) t.p(x, y, rgba(V(1), 0.22 + pulso * 0.08));      // brilho de dentro
-      else t.p(x, y, rgba(V(1), 0.07));                                   // o chão curado
+      if (!dentro(x, y)) {
+        if (crescer(dentro, 1)(x, y)) t.p(x, y, rgba(V(2), 0.35 + pulso * 0.1));   // brilho de fora
+        continue;
+      }
+      const d = fundura(x, y);
+      if (d === 1) t.p(x, y, rgba(V(1), 0.95));                                  // o fio verde
+      else if (d <= 3) t.p(x, y, rgba(V(1), 0.22 + pulso * 0.08));               // brilho de dentro
+      else t.p(x, y, rgba(V(1), 0.07));                                          // o chão curado
     }
   }
   const forte = rgba(V(1), 0.55 + pulso * 0.15);
   cruzinha(t, 40, 40, 6, forte);
   for (const [x, y] of [[40, 10], [40, 70], [10, 40], [70, 40]]) cruzinha(t, x, y, 3, forte);
-  // os cantos ficam para as construções
-  for (const x of [0, LADO - CANTO]) for (const y of [0, LADO - CANTO]) t.apagar(x, y, CANTO, CANTO);
   return t;
 }
 
