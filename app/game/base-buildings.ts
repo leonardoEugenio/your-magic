@@ -26,6 +26,10 @@ export const BASE_BUILDINGS: Record<BaseBuildingId, BaseBuilding> = {
 // Até onde o jogador alcança para consertar, do centro do boneco ao centro da célula.
 export const REPAIR_REACH = 2;
 
+// Estação de cura consertada: `amount` de vida a cada `everyMs` para o time dentro do cômodo. Levar dano
+// segura a cura por `delayAfterDamageMs`.
+export const HEALING_STATION = { amount: 5, everyMs: 1000, delayAfterDamageMs: 3000 };
+
 // A célula da construção na casa.
 export function buildingSpot(house: House, building: BaseBuildingId): Position {
   const half = Math.floor(house.size / 2);
@@ -55,15 +59,24 @@ export function resetRepair(cave: Cave, team: Team, building: BaseBuildingId): v
 
 export type RepairTarget = { building: BaseBuildingId; at: Position; distance: number };
 
-// O que o jogador pode consertar agora: vivo, no chão, dentro do cômodo da própria casa e ao alcance.
+// A construção do time ainda precisa de conserto?
+function isBroken(cave: Cave, team: Team, building: BaseBuildingId, at: Position): boolean {
+  // A estação é chão (não é estrutura): quem diz se está pronta é o campo dela.
+  if (building === "estacao_cura") return cave.stations.some((station) => station.team === team && !station.built);
+  return cave.structures.get(at.y * cave.map.width + at.x)?.type === "armazem_quebrado";
+}
+
+// O que o jogador pode consertar agora (o mais perto): vivo, no chão, dentro do cômodo da própria casa e ao alcance.
 export function repairTarget(cave: Cave, player: CavePlayer): RepairTarget | null {
   if (player.dead || player.floor !== 0) return null;
   const house = cave.houses.find((candidate) => candidate.team === player.team);
   if (!house || !inRoom(house, player.position.x, player.position.y)) return null;
-  const at = buildingSpot(house, "armazem");
-  if (cave.structures.get(at.y * cave.map.width + at.x)?.type !== "armazem_quebrado") return null;
-  const distance = Math.hypot(at.x - player.exact.x, at.y - player.exact.y);
-  return distance <= REPAIR_REACH ? { building: "armazem", at, distance } : null;
+  const targets = (Object.keys(BASE_BUILDINGS) as BaseBuildingId[]).flatMap((building) => {
+    const at = buildingSpot(house, building);
+    const distance = Math.hypot(at.x - player.exact.x, at.y - player.exact.y);
+    return distance <= REPAIR_REACH && isBroken(cave, player.team, building, at) ? [{ building, at, distance }] : [];
+  });
+  return targets.sort((a, b) => a.distance - b.distance)[0] ?? null;
 }
 
 // Tecla F: entrega o que o jogador tem do que ainda falta; completando, a construção fica pronta.
@@ -83,12 +96,16 @@ export function repair(cave: Cave, player: CavePlayer): boolean {
   const delivered = cave.repairs[player.team][target.building];
   delivered.materiais += materiais;
   delivered.industrial += industrial;
-  if (materiais === missing.materiais && industrial === missing.industrial) finishWarehouse(cave, player.team, target.at);
+  if (materiais === missing.materiais && industrial === missing.industrial) finishRepair(cave, player.team, target);
   return true;
 }
 
-// O armazém consertado: inteiro e vazio.
-function finishWarehouse(cave: Cave, team: Team, at: Position) {
+// Conserto completo: a estação passa a curar; o armazém fica inteiro e vazio.
+function finishRepair(cave: Cave, team: Team, { building, at }: RepairTarget) {
+  if (building === "estacao_cura") {
+    for (const station of cave.stations) if (station.team === team) station.built = true;
+    return;
+  }
   const { health } = STRUCTURES.armazem;
   cave.structures.set(at.y * cave.map.width + at.x, { type: "armazem", team, health, ownerId: "" });
   cave.warehouses[team] = newWarehouse(at);

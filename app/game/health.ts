@@ -49,6 +49,8 @@ export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, targe
   const armored = armoredDamage(amount, kind, wornArmor(target));
   wearArmor(target, amount - armored);
   amount = armored;
+  // be61: dano recente segura a cura da estação (app/game/healing-station.ts marca o relógio).
+  target.hurt = true;
   // Descarta resíduo de ponto flutuante (100 − 33,4 × 3 não fica em 1e-14).
   target.health = Number(Math.max(0, target.health - amount).toFixed(6));
   if (target.health > 0) return "hurt";

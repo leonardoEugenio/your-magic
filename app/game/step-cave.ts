@@ -4,6 +4,7 @@ import { stepDashes } from "@/app/game/dash";
 import { stepDummies } from "@/app/game/dummy";
 import { stepGraves } from "@/app/game/grave";
 import { stepGroundItems } from "@/app/game/ground-items";
+import { stepHealingStations } from "@/app/game/healing-station";
 import { stepKnockbacks } from "@/app/game/knockback";
 import { stepMiner } from "@/app/game/miner";
 import { stepPotions } from "@/app/game/potion";
@@ -28,5 +29,7 @@ export function stepCave(cave: Cave, now: () => number): boolean {
   const healed = stepPotions(cave, now());
   const revived = stepDummies(cave, now());
   const graves = stepGraves(cave, now());
-  return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined || turrets || grounded || healed || revived || graves;
+  // be61: depois de tudo o que causa dano.
+  const stationHealed = stepHealingStations(cave, now());
+  return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined || turrets || grounded || healed || revived || graves || stationHealed;
 }

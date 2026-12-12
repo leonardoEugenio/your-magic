@@ -3,7 +3,7 @@ import type { LootRule } from "@/app/types/loot";
 import { punchValues } from "@/app/lib/weapon-schema";
 import type { CheatId } from "@/app/types/cheats";
 import type { NoticeCode } from "@/app/types/notice";
-import type { BaseBuildingId, RepairMaterials } from "@/app/types/base-building";
+import type { BaseBuildingId, HealingStation, RepairMaterials, VisibleStation } from "@/app/types/base-building";
 import type { Warehouse, WarehouseView, AmmoKind, VisibleGroundItem } from "@/app/types/resources";
 import type { Team } from "@/app/types/room";
 import type { Structure, VisibleStructure } from "@/app/types/structure";
@@ -197,6 +197,10 @@ export type CavePlayer = {
   healing?: { slot: WeaponSlot; targetId: string; endsAt: number };
   // be40: quantas vezes foi curado (a tela solta as bolhas verdes a cada mudança).
   heals?: number;
+  // be61: levou dano desde o último tique; até quando a estação de cura espera; quando cai o próximo pulso.
+  hurt?: boolean;
+  noHealUntil?: number;
+  nextHealAt?: number;
   // be54: saqueando uma lápide (tecla F): os materiais vêm em `endsAt`; `done` = completou e pode tirar itens.
   looting?: { graveId: number; endsAt: number; done: boolean };
 };
@@ -299,6 +303,8 @@ export type Cave = {
   warehouses: Record<Team, Warehouse | null>;
   // O que cada time já entregou para o conserto de cada construção da base (app/game/base-buildings.ts).
   repairs: Record<Team, Record<BaseBuildingId, RepairMaterials>>;
+  // be61: a estação de cura de cada casa (é chão, não estrutura: não bloqueia e não apanha).
+  stations: HealingStation[];
   // Itens largados no chão com a tecla G (app/game/ground-items.ts).
   groundItems: GroundItem[];
   // be54: lápides de quem morreu, com o que ele levava (app/game/grave.ts). A mais antiga primeiro.
@@ -489,6 +495,8 @@ export type PlayerView = {
   shopNear?: boolean;
   // be61: a construção quebrada que o F conserta agora, o que ainda falta e onde ela fica (célula do mapa).
   repairHint?: { building: BaseBuildingId; missing: RepairMaterials; at: Position };
+  // be61: estações de cura em células visíveis (coordenadas da view).
+  stations?: VisibleStation[];
   // be45: perto da loja da própria casa (mesma distância da compra): o inventário deixa vender.
   canSell?: boolean;
   // Itens no chão em células visíveis (coordenadas da view).

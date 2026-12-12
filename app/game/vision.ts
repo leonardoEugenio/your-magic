@@ -38,6 +38,7 @@ import { nearOwnShop, shopDistance, shopIsNearest } from "@/app/game/shop-counte
 import { missingFor, repairTarget } from "@/app/game/base-buildings";
 import { sellValue } from "@/app/game/shop";
 import { healHintView } from "@/app/game/potion";
+import { stationsView } from "@/app/game/healing-station";
 import { groundItemsView } from "@/app/game/ground-items";
 import { graveInReach, openGrave } from "@/app/game/grave";
 
@@ -335,7 +336,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     plantedCharges: cave.charges.filter((charge) => charge.ownerId === playerId).length,
     team: me.team,
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, groundItems: groundItemsView(cave, originX, originY, seenFrom), graves: gravesView(cave, originX, originY, seenFrom), ...withLoot(cave, me, now), ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), ...withHealHint(cave, me), ...withFKeyTargets(cave, me, now), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
+    ...{ projectiles, cracks, charges, explosions, groundItems: groundItemsView(cave, originX, originY, seenFrom), graves: gravesView(cave, originX, originY, seenFrom), ...withLoot(cave, me, now), ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), ...stationsView(cave, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), ...withHealHint(cave, me), ...withFKeyTargets(cave, me, now), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
     lit: litInView,
     roster: rosterView(cave),
     ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),

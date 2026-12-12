@@ -42,7 +42,7 @@ export type AttackResult = "healing" | "health-full" | "broke" | "cracked" | "sw
 // `capturesToWin` (be42): quantas bandeiras um time captura para vencer (a sala escolhe).
 // `lootRule` (be56): o que se perde ao morrer (a sala também escolhe).
 export function createCave(map: CaveMap, capturesToWin = 1, lootRule: LootRule = DEFAULT_LOOT_RULE): Cave {
-  const cave: Cave = { map, startCells: [], flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, score: { vermelho: 0, azul: 0 }, capturesToWin, lootRule, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), warehouses: noWarehouses(), repairs: noRepairs(),groundItems: [], graves: [], houses: [], notices: [] };
+  const cave: Cave = { map, startCells: [], flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, score: { vermelho: 0, azul: 0 }, capturesToWin, lootRule, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), warehouses: noWarehouses(), repairs: noRepairs(), stations: [], groundItems: [], graves: [], houses: [], notices: [] };
   buildHouses(cave);
   // be57: o mapa do começo (já com os quintais limpos), para refazer o que for minerado.
   cave.startCells = [...map.cells];

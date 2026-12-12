@@ -63,6 +63,8 @@ export function buildHouses(cave: Cave): void {
     clearYard(cave, house);
     return house;
   });
+  // A estação de cura também já está lá, quebrada, no meio da parede de baixo.
+  cave.stations = cave.houses.map((house) => ({ team: house.team, at: buildingSpot(house, "estacao_cura"), built: false }));
 }
 
 // Quintal vazio em volta da casa, sem nada para quebrar (a rocha da borda
