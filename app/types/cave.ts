@@ -278,6 +278,8 @@ export type Cave = {
   // be48: sorteio da dispersão dos tiros (os testes fixam; sem ele, Math.random).
   random?: () => number;
   map: CaveMap;
+  // be57: as células do começo da partida: a cada ponto, o que foi minerado volta por elas.
+  startCells: CellChar[];
   flagStates: Record<Team, FlagState>;
   // be42: bandeiras capturadas por cada time e quantas vencem a partida.
   score: Record<Team, number>;

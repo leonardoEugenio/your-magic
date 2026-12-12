@@ -5,13 +5,15 @@ import { terrainAt } from "@/app/game/structures";
 import type { Cave, CavePlayer, VisibleFlag } from "@/app/types/cave";
 import { TEAMS, type Team } from "@/app/types/room";
 import { countStat } from "@/app/game/roster";
+import { resetRound } from "@/app/game/round-reset";
 
 // Pique bandeira. A bandeira de cada time fica no meio da casa dele. Um inimigo pega
 // apertando F perto dela (be44: só encostar não pega mais); com ela na mão não usa arma nem item. Soltar (G) joga a
 // bandeira meio bloco à frente; morrer derruba ela onde caiu. Caída, ela fica 10 s no
 // chão (qualquer inimigo pode pegar de novo) e depois volta sozinha para a casa. Quem
 // leva a bandeira inimiga para dentro da própria casa faz o ponto e ela volta para a
-// casa do dono (be42); o time que chega à meta da sala (`capturesToWin`) vence.
+// casa do dono (be42); o time que chega à meta da sala (`capturesToWin`) vence. Antes da meta, o ponto
+// reinicia a rodada (be57, round-reset.ts).
 
 export const FLAG_DROP_MS = 10_000;
 // Tempo da tela de vitória e derrota antes da próxima partida (mapa novo, mesmos times).
@@ -40,7 +42,7 @@ function grab(cave: Cave, player: CavePlayer, team: Team) {
 }
 
 // be42: a bandeira de `team` entrou na casa de quem a levava. Ponto; na meta, a partida acaba.
-// Antes da meta, a bandeira volta para a casa do dono e quem a levava fica sem ela.
+// Antes da meta, as duas bandeiras voltam para casa e a rodada recomeça (be57).
 function capture(cave: Cave, carrier: CavePlayer, team: Team, now: number) {
   cave.score[carrier.team] += 1;
   countStat(carrier, "captures");
@@ -48,8 +50,10 @@ function capture(cave: Cave, carrier: CavePlayer, team: Team, now: number) {
     cave.winner = { team: carrier.team, scorer: carrier.username, at: now, position: { ...carrier.exact } };
     return;
   }
-  cave.flagStates[team] = { status: "base" };
-  carrier.carrying = undefined;
+  // As duas: quem estivesse com a outra pontuaria na hora ao ser levado para a base.
+  for (const each of TEAMS) cave.flagStates[each] = { status: "base" };
+  for (const player of cave.players.values()) player.carrying = undefined;
+  resetRound(cave);
   notify(cave, "FLAG_SCORED", carrier.team);
   notify(cave, "FLAG_CAPTURED", team);
 }

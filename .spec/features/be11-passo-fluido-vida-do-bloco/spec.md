@@ -102,6 +102,8 @@ caras ou mais lentas.
 
 ## Suposições
 
+> Hoje (be57-reinicio-ao-pontuar): a parede rachada ou quebrada volta inteira quando um time marca um ponto.
+
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-068 | O servidor aceita um passo até 20 ms antes dos 100 ms e desconta esse adiantamento do próximo, então a média continua 10 passos por segundo | confirmada | Usuário confirmou em 2026-11-28 |

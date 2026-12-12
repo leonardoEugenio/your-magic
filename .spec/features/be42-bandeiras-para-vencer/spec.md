@@ -36,6 +36,7 @@ Como jogador, quero que cada bandeira capturada conte um ponto e que a partida s
 de virar o jogo.
 
 #### AC-422 — Captura antes da meta vale um ponto e a partida continua
+<!-- Alterado por be57-reinicio-ao-pontuar: o ponto agora reinicia a rodada (as duas bandeiras voltam, todos vão para as bases e os blocos minerados voltam) -->
 
 - **Dado** uma partida com meta de 3 bandeiras e o placar 0 a 0
 - **Quando** um jogador leva a bandeira inimiga para dentro da própria casa
@@ -63,6 +64,8 @@ de virar o jogo.
 - Mostrar a meta na lista de salas abertas.
 
 ## Suposições
+
+> Hoje a ASM-298 não vale mais (be57-reinicio-ao-pontuar): o ponto devolve as duas bandeiras, leva todos às bases e refaz os blocos minerados.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
