@@ -16,6 +16,7 @@ O boneco tem a cara de um espantalho (arte da skill pixel-art, `public/sprites/p
 Como jogador, quero um espantalho parado ao lado da minha casa, para testar o dano das minhas armas quando quiser.
 
 #### AC-473 — Cada casa tem um espantalho no quintal
+<!-- Alterado por be61-construcoes-da-base: os espantalhos só existem fora da produção (NODE_ENV diferente de production); antes existiam sempre. -->
 
 - **Dado** uma partida nova
 - **Quando** a caverna é criada

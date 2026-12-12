@@ -88,12 +88,14 @@ Como jogador, quero que a ajuda de interação apareça bem destacada em cima da
 deixar passar que dá para apertar F ali.
 
 #### AC-439 — A ajuda aparece num balão em cima do que se vai usar
+<!-- Alterado por be61-construcoes-da-base: o armazém não é mais comprado na loja: a casa nasce com ele quebrado. Entra o convite "F: Para consertar (...)" (armazém e estação de cura), na mesma vez da loja e do armazém, ganhando o que estiver mais perto. -->
 
 - **Dado** um jogador perto da loja, do armazém, de uma torreta do time ou com uma poção na mão colado num aliado ferido
 - **Quando** a tela mostra o convite da tecla F
 - **Então** o convite aparece num balão de pixel art (folha `hud/balao`, com a tecla F desenhada) preso ao mapa em cima da loja, do armazém, da torreta ou do aliado; a faixa de texto embaixo do boneco não aparece mais
 
 #### AC-449 — Os textos de ajuda e de evento são grandes e chamam atenção
+<!-- Alterado por be61-construcoes-da-base: o armazém não é mais comprado na loja: a casa nasce com ele quebrado. Entra o convite "F: Para consertar (...)" (armazém e estação de cura), na mesma vez da loja e do armazém, ganhando o que estiver mais perto. -->
 
 - **Dado** qualquer texto de ajuda ou de evento na tela (F para abrir a loja ou o armazém, F para recarregar a torreta, F para curar, "Sem munição: aperte R", o aviso de quem está com a sua bandeira e o tempo da mineradora)
 - **Quando** ele aparece
@@ -205,6 +207,7 @@ ações do jogo, para não pegar a bandeira sem querer e saber o que fazer quand
 - **Então** a view diz onde está a bandeira ou o encaixe, a tela mostra o balão "F: Para pegar a bandeira" ou "F: ligar a mineradora" em cima dele, e F vai para o servidor; com a bandeira na mão, um balão menor que os outros fica em cima do próprio boneco com "Leve a bandeira para sua base / G Para soltar" (a faixa que ficava embaixo da área do jogo sai)
 
 #### AC-455 — A ordem do F
+<!-- Alterado por be61-construcoes-da-base: o armazém não é mais comprado na loja: a casa nasce com ele quebrado. Entra o convite "F: Para consertar (...)" (armazém e estação de cura), na mesma vez da loja e do armazém, ganhando o que estiver mais perto. -->
 
 - **Dado** mais de uma ação do F ao alcance
 - **Quando** o jogador aperta F
@@ -213,7 +216,7 @@ ações do jogo, para não pegar a bandeira sem querer e saber o que fazer quand
 ## Fora de escopo
 
 - Trocar os botões do mouse no modo construção (ver ASM-306).
-- Colocar o armazém comprado na loja: continua com a barra de colocar de hoje, sem roda.
+- Colocar o armazém comprado na loja: continua com a barra de colocar de hoje, sem roda. (be61: o armazém não é mais comprado nem colocado; ele se conserta na casa.)
 - Mudar regras do jogo (preços, alcance, placar): só a tela muda; o servidor só passa a dizer onde ficam o armazém e a torreta.
 
 ## Suposições
