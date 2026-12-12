@@ -1,0 +1,37 @@
+{
+  "feature": "be57-reinicio-ao-pontuar",
+  "timestamp": "2026-12-12T18:51:53.363Z",
+  "gitRev": "e879392",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 859,
+  "results": {
+    "AC-539": {
+      "status": "pass",
+      "testName": "be57 — reinício ao pontuar @spec:AC-539 os blocos minerados voltam inteiros e as construções ficam como estavam @spec:AC-539 os blocos minerados voltam inteiros e as construções ficam como estavam",
+      "method": "jest-json"
+    },
+    "AC-540": {
+      "status": "pass",
+      "testName": "be57 — reinício ao pontuar @spec:AC-540 cada jogador vai para a base, o morto renascido, e nada o arrasta de lá @spec:AC-540 cada jogador vai para a base, o morto renascido, e nada o arrasta de lá",
+      "method": "jest-json"
+    },
+    "AC-541": {
+      "status": "pass",
+      "testName": "be57 — reinício ao pontuar @spec:AC-541 o ponto fica no placar e a outra bandeira volta para casa sem dar ponto @spec:AC-541 o ponto fica no placar e a outra bandeira volta para casa sem dar ponto",
+      "method": "jest-json"
+    },
+    "AC-542": {
+      "status": "pass",
+      "testName": "be57 — reinício ao pontuar @spec:AC-542 o ponto que encerra a partida não mexe no mapa nem nos jogadores @spec:AC-542 o ponto que encerra a partida não mexe no mapa nem nos jogadores",
+      "method": "jest-json"
+    },
+    "AC-543": {
+      "status": "pass",
+      "testName": "be57 — reinício ao pontuar @spec:AC-543 os avisos do ponto dizem que todos voltaram e os blocos também @spec:AC-543 os avisos do ponto dizem que todos voltaram e os blocos também",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
