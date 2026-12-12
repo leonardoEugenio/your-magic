@@ -1,0 +1,154 @@
+{
+  "runId": "your-magic-be61-construcoes-da-base-mxkzpbr8",
+  "feature": "be61-construcoes-da-base",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-12-12 22:31",
+  "branchTrabalho": "spec/be61-construcoes-da-base",
+  "baseDir": ".spec/features/be61-construcoes-da-base",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be61-construcoes-da-base-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2",
+      "faixa-3"
+    ],
+    [
+      "faixa-4"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be61-construcoes-da-base-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be61-construcoes-da-base-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-212",
+          "titulo": "Espantalho só fora da produção",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/game/dummy.ts",
+            "__tests__/game/be61-espantalho-producao.test.ts"
+          ],
+          "refs": [
+            "US-183",
+            "AC-566"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be61-construcoes-da-base-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be61-construcoes-da-base-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-213",
+          "titulo": "Arte: armazém quebrado, estação quebrada e círculo de cura",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            ".claude/skills/pixel-art/arte/construcoes/base-do-time.mjs",
+            "public/sprites/construcoes",
+            ".claude/skills/pixel-art/arte/efeitos/estacao-cura.mjs",
+            "public/sprites/efeitos/estacao-cura.png",
+            "public/sprites/efeitos/estacao-cura.json",
+            "__tests__/lib/be61-arte.test.ts"
+          ],
+          "refs": [
+            "AC-557",
+            "AC-562"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-3",
+      "branch": "spec/be61-construcoes-da-base-faixa-3",
+      "worktree": "../onp-worktrees/your-magic-be61-construcoes-da-base-faixa-3",
+      "tarefas": [
+        {
+          "id": "T-214",
+          "titulo": "Motor: armazém quebrado e conserto com F, fora da loja",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/game/base-buildings.ts",
+            "app/game/structures.ts",
+            "app/game/warehouse.ts",
+            "app/game/house.ts",
+            "app/game/vision.ts",
+            "app/game/shop.ts",
+            "app/game/shop-catalog.ts",
+            "app/types",
+            "app/services",
+            "app/lib/room-messages.ts",
+            "__tests__/game/be61-armazem.test.ts"
+          ],
+          "refs": [
+            "US-181",
+            "AC-557",
+            "AC-558",
+            "AC-559",
+            "AC-560"
+          ]
+        },
+        {
+          "id": "T-215",
+          "titulo": "Motor: estação de cura",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/game/base-buildings.ts",
+            "app/game/healing-station.ts",
+            "app/game/health.ts",
+            "app/game/step-cave.ts",
+            "__tests__/game/be61-estacao-cura.test.ts"
+          ],
+          "refs": [
+            "US-182",
+            "AC-561",
+            "AC-563",
+            "AC-564"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-4",
+      "branch": "spec/be61-construcoes-da-base-faixa-4",
+      "worktree": "../onp-worktrees/your-magic-be61-construcoes-da-base-faixa-4",
+      "tarefas": [
+        {
+          "id": "T-216",
+          "titulo": "Tela: balões, F, círculo, +N, textos, manual e tutorial",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/components",
+            "app/lib",
+            "app/hooks",
+            "app/page.tsx",
+            "__tests__/components/be61-tela.test.tsx"
+          ],
+          "refs": [
+            "AC-558",
+            "AC-561",
+            "AC-562",
+            "AC-565"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [],
+  "concluidas": [],
+  "avisos": []
+}
