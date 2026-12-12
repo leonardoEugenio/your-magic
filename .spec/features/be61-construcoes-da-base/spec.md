@@ -63,7 +63,7 @@ Como jogador, quero uma estação de cura na minha casa, para recuperar vida sem
 <!-- Alterado por ajuste direto depois da be61: era uma laje rachada que virava um círculo verde com cruz numa célula só. -->
 - **Dado** uma casa com a estação de cura
 - **Quando** ela está quebrada e depois de consertada
-- **Então** quebrada é um balcão rachado com os frascos caídos; pronta é um balcão de tampo vermelho com o pano de cruz vermelha e três poções em cima, e uma área verde animada cobre o piso do cômodo inteiro (5 × 5), sem passar pelas paredes; nos cantos o contorno dá a volta nas construções
+- **Então** quebrada é um balcão rachado com os frascos caídos; pronta é um balcão de tampo vermelho com o pano de cruz vermelha e três poções em cima, e uma área verde animada cobre o piso do cômodo inteiro (5 × 5), sem passar pelas paredes; nos cantos a linha passa por baixo das construções
 
 #### AC-567 — As casas têm piso de pedra
 <!-- Criado por ajuste direto depois da be61. -->

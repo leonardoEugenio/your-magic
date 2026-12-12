@@ -24,7 +24,7 @@ function stoneFrame(prefix: string, front: boolean, rim: boolean): string {
 const STONE_PREFIX: Partial<Record<TileKind, string>> = { wall: "parede", rock: "rocha", dark: "escuro" };
 
 // A Torre de Vigia não vira tile: é um sprite alto, desenhado pela cena da torre (tower-scene.ts).
-const STRUCTURE_FRAME: Partial<Record<StructureType, [string, string]>> = {
+export const STRUCTURE_FRAME: Partial<Record<StructureType, [string, string]>> = {
   muro: ["muro", "muro-rachado"],
   portao: ["portao", "portao-rachado"],
   parede_casa: ["parede-casa", "parede-casa-rachada"],

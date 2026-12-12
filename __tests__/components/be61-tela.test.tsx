@@ -113,6 +113,9 @@ describe("be61 — a estação no chão", () => {
     const house = world.cave.houses.find((candidate) => candidate.team === "vermelho")!;
     const area = spriteAt(floor, house.x + 1, house.y + 1);
     expect([area.visible, area.texture]).toEqual([true, "area-cura-0"]);
+    // A loja, o armazém e a escada são redesenhados por cima: a área passa por baixo deles.
+    const above = floor.children[floor.children.indexOf(area) + 1];
+    expect(textures(above)).toEqual(expect.arrayContaining(["loja", "armazem-quebrado", "escada"]));
     expect(stations.update(200)).toBe(true);
     expect(ours().texture).toBe("estacao-cura-1");
     // Fora de vista, a já vista continua lá.
