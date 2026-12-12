@@ -1,5 +1,6 @@
 import { MAX_PLAYERS_PER_TEAM, usernameSchema } from "@/app/game/room";
 import { TEAMS, type Team } from "@/app/types/room";
+import { DEFAULT_LOOT_RULE, type LootRule } from "@/app/types/loot";
 
 // Salas (lobby). Cada sala tem um código de 5 letras para chamar os amigos, um nome,
 // um anfitrião (quem criou; se ele sair, passa para o próximo) e pode ser pública
@@ -26,6 +27,8 @@ export type Lobby = {
   isPrivate: boolean;
   password?: string;
   capturesToWin: CaptureGoal;
+  // be56: o que se perde ao morrer; vale a sala inteira.
+  lootRule: LootRule;
   players: Map<string, LobbyPlayer>;
   phase: "lobby" | "playing";
 };
@@ -56,12 +59,12 @@ const lighterTeam = (lobby: Lobby): Team => (count(lobby, "azul") < count(lobby,
 
 type Result<T> = { ok: true; value: T } | { ok: false; error: LobbyError };
 
-export function createLobby(code: string, host: { id: string; username: string }, options: { name: string; isPrivate: boolean; password?: string; capturesToWin?: CaptureGoal }): Result<Lobby> {
+export function createLobby(code: string, host: { id: string; username: string }, options: { name: string; isPrivate: boolean; password?: string; capturesToWin?: CaptureGoal; lootRule?: LootRule }): Result<Lobby> {
   if (!usernameSchema.safeParse(host.username).success) return { ok: false, error: "USERNAME_INVALIDO" };
   const password = options.password?.trim();
   if (options.isPrivate && !password) return { ok: false, error: "SENHA_OBRIGATORIA" };
   const name = options.name.trim().slice(0, ROOM_NAME_MAX) || `Sala de ${host.username}`;
-  const lobby: Lobby = { code, name, hostId: host.id, isPrivate: options.isPrivate, ...(options.isPrivate && { password }), capturesToWin: options.capturesToWin ?? DEFAULT_CAPTURE_GOAL, players: new Map(), phase: "lobby" };
+  const lobby: Lobby = { code, name, hostId: host.id, isPrivate: options.isPrivate, ...(options.isPrivate && { password }), capturesToWin: options.capturesToWin ?? DEFAULT_CAPTURE_GOAL, lootRule: options.lootRule ?? DEFAULT_LOOT_RULE, players: new Map(), phase: "lobby" };
   lobby.players.set(host.id, { ...host, team: "vermelho" });
   return { ok: true, value: lobby };
 }
@@ -106,6 +109,7 @@ export function lobbyView(lobby: Lobby, you: string) {
     name: lobby.name,
     isPrivate: lobby.isPrivate,
     capturesToWin: lobby.capturesToWin,
+    lootRule: lobby.lootRule,
     phase: lobby.phase,
     you,
     hostId: lobby.hostId,

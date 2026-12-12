@@ -1,4 +1,5 @@
 import type { SoundEvent } from "@/app/types/sound";
+import type { LootRule } from "@/app/types/loot";
 import { punchValues } from "@/app/lib/weapon-schema";
 import type { CheatId } from "@/app/types/cheats";
 import type { NoticeCode } from "@/app/types/notice";
@@ -125,7 +126,7 @@ export type CavePlayer = {
   // be47: espantalho de teste (app/game/dummy.ts): não anda e volta sozinho para `home`.
   dummy?: { home: Position };
   points: number;
-  // Saldo de material industrial (be19): fica ao morrer e ao trocar de time.
+  // Saldo de material industrial (be19): fica ao trocar de time; ao morrer, segue a regra da sala (be56).
   industrial: number;
   // Comprou o armazém na loja e ainda não o colocou no mapa: só com isso o servidor aceita colocá-lo.
   warehousePermit?: boolean;
@@ -281,6 +282,8 @@ export type Cave = {
   // be42: bandeiras capturadas por cada time e quantas vencem a partida.
   score: Record<Team, number>;
   capturesToWin: number;
+  // be56: o que se perde ao morrer nesta sala.
+  lootRule: LootRule;
   winner?: MatchEnd;
   players: Map<string, CavePlayer>;
   projectiles: Projectile[];
@@ -312,7 +315,7 @@ export type Cave = {
 export type GroundItem = { id: number; slot: WeaponSlot; at: Position; dropperId: string; pickableAt: number; expiresAt: number };
 
 // be54: lápide de quem morreu (app/game/grave.ts): onde caiu (posição contínua), de quem era, os itens e os
-// materiais que ficaram nela e quando some.
+// materiais (comuns e industriais) que ficaram nela e quando some.
 export type Grave = {
   id: number;
   at: { x: number; y: number };
@@ -322,6 +325,7 @@ export type Grave = {
   backpack: (WeaponSlot | null)[];
   armor: WeaponSlot | null;
   points: number;
+  industrial: number;
   expiresAt: number;
 };
 

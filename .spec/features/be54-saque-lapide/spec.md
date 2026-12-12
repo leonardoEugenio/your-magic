@@ -21,9 +21,11 @@ Como jogador, quero que a morte do inimigo deixe o que ele levava numa lápide, 
 
 #### AC-513 — Ao morrer, os itens e metade dos materiais vão para a lápide
 
+> be56: vale a regra de saque da sala; este critério descreve o padrão (Saque completo com "Perder materiais").
+
 - **Dado** um jogador com itens na barra, na mochila e na armadura, e 101 materiais
 - **Quando** ele morre
-- **Então** uma lápide aparece onde ele caiu com todos esses itens e 50 materiais (metade, arredondada para baixo); ele fica com 51 materiais, o material industrial e a munição, e renasce só com o soco (barra, mochila e armadura vazias)
+- **Então** uma lápide aparece onde ele caiu com todos esses itens, 50 materiais e metade do material industrial (cada um arredondado para baixo); ele fica com 51 materiais, o resto do industrial e a munição, e renasce só com o soco (barra, mochila e armadura vazias)
 
 #### AC-514 — A lápide some 1 minuto depois de cair
 
@@ -57,7 +59,7 @@ Como jogador, quero saquear a lápide de quem morreu, para levar os materiais e 
 
 - **Dado** um jogador perto de uma lápide com 50 materiais
 - **Quando** ele aperta F e continua perto por 3 s
-- **Então** durante os 3 s o balão diz "Saqueando…" com os segundos que faltam; no fim ele ganha os 50 materiais (a lápide fica com 0) e o inventário abre com o painel "Lápide de {nome}" mostrando os itens dela
+- **Então** durante os 3 s o balão diz "Saqueando…" com os segundos que faltam; no fim ele ganha os 50 materiais e o material industrial da lápide (ela fica com 0 de cada) e o inventário abre com o painel "Lápide de {nome}" mostrando os itens dela
 
 #### AC-519 — Afastar, morrer ou pegar a bandeira cancela o saque
 
@@ -95,8 +97,8 @@ Como jogador, quero saquear a lápide de quem morreu, para levar os materiais e 
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-364 | O "2" do usuário escolheu a ideia de perder parte dos materiais ao morrer, na opção "metade". Os "materiais" são o saldo da loja (`points`); o material industrial e a munição ficam com o jogador (como o be19 já diz do industrial). | aberta | — |
-| ASM-365 | Como a lápide fica 1 minuto mesmo depois de o dono renascer, os itens têm que estar dentro dela: ao morrer, a barra, a mochila e a armadura inteiras vão para a lápide, e ele renasce só com o soco. Isso troca a ideia anterior de "ficar com as armas". | aberta | — |
+| ASM-364 | O "2" do usuário escolheu a ideia de perder parte dos materiais ao morrer, na opção "metade". Os "materiais" são o saldo da loja (`points`); o material industrial e a munição ficam com o jogador (como o be19 já diz do industrial). Hoje (be56) vale a regra da sala: no padrão, metade do industrial também vai para a lápide; a munição continua com o jogador. | aberta | — |
+| ASM-365 | Como a lápide fica 1 minuto mesmo depois de o dono renascer, os itens têm que estar dentro dela: ao morrer, a barra, a mochila e a armadura inteiras vão para a lápide, e ele renasce só com o soco. Isso troca a ideia anterior de "ficar com as armas". Hoje (be56) isso vale no Saque completo, o padrão; no parcial só parte dos itens vai, e no Sem saque não há lápide. | aberta | — |
 | ASM-366 | Qualquer jogador saqueia: o inimigo, o aliado e o próprio dono, que pode voltar para buscar o que deixou. | aberta | — |
 | ASM-367 | O texto do balão segue o padrão dos convites que já existem ("F: Saquear corpo", como "F: Para pegar a bandeira"), em vez de "[F] Saquear corpo". | aberta | — |
 | ASM-368 | Os materiais vão todos para o primeiro que termina os 3 s. Depois disso, quem fizer os 3 s de novo só ganha o painel dos itens. Mais de um jogador pode estar com o painel aberto ao mesmo tempo, e quem pede o item primeiro leva. | aberta | — |

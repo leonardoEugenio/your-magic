@@ -3,10 +3,11 @@ import { BACKPACK_SIZE, placeItem, type ItemRef } from "@/app/game/inventory";
 import { SLOT_COUNT, type Cave, type CavePlayer, type Grave } from "@/app/types/cave";
 import type { WeaponSlot } from "@/app/types/weapon";
 
-// be54: a lápide. Ao morrer, a barra, a mochila, a armadura e metade dos materiais do jogador ficam numa lápide
-// onde ele caiu; ele renasce só com o soco. Qualquer jogador perto aperta F e, depois de 3 s ainda perto,
-// leva os materiais e abre o painel da lápide no inventário, de onde tira os itens um por um (arrastando).
-// A lápide some 1 minuto depois de cair, e o mapa guarda no máximo 10 (a mais antiga sai primeiro).
+// be54: a lápide. Ao morrer, o que a regra da sala manda perder (be56, app/types/loot.ts) fica numa lápide
+// onde o jogador caiu: itens da barra, da mochila e a armadura e, se a regra pedir, parte dos materiais e do
+// material industrial. Ele renasce com o que sobrou. Qualquer jogador perto aperta F e, depois de 3 s ainda
+// perto, leva os materiais e abre o painel da lápide no inventário, de onde tira os itens um por um
+// (arrastando). A lápide some 1 minuto depois de cair, e o mapa guarda no máximo 10 (a mais antiga sai primeiro).
 
 export const GRAVE_LIFE_MS = 60_000;
 export const GRAVE_MAX = 10;
@@ -16,36 +17,66 @@ export const LOOT_REACH = 1.5;
 
 let nextGraveId = 1;
 
-// Morreu: tudo o que ele leva no inventário e metade dos materiais (arredondada para baixo) vão para a lápide.
-export function buryPlayer(cave: Cave, player: CavePlayer, now: number): Grave {
-  const points = Math.floor(player.points / 2);
+const emptySpaces = (size: number) => Array<WeaponSlot | null>(size).fill(null);
+
+// Passa para a lápide `percent`% dos itens do jogador (arredondado para o inteiro mais próximo, 0,5 sobe),
+// sorteados entre barra, mochila e armadura. Cada item fica na lápide no mesmo espaço em que estava.
+function buryItems(cave: Cave, player: CavePlayer, grave: Grave, percent: number): void {
+  const carried: ItemRef[] = [
+    ...player.slots.flatMap((slot, index) => (slot ? [{ area: "barra" as const, index }] : [])),
+    ...player.backpack.flatMap((slot, index) => (slot ? [{ area: "mochila" as const, index }] : [])),
+    ...(player.armor ? [{ area: "armadura" as const, index: 0 }] : []),
+  ];
+  const random = cave.random ?? Math.random;
+  for (let left = Math.round((carried.length * percent) / 100); left > 0; left--) {
+    const [{ area, index }] = carried.splice(Math.floor(random() * carried.length), 1);
+    if (area === "barra") {
+      grave.slots[index] = player.slots[index];
+      player.slots[index] = null;
+    } else if (area === "mochila") {
+      grave.backpack[index] = player.backpack[index];
+      player.backpack[index] = null;
+    } else {
+      grave.armor = player.armor;
+      player.armor = null;
+    }
+  }
+}
+
+// Morreu: o que a regra da sala manda perder vai para a lápide. Sem saque não há lápide.
+export function buryPlayer(cave: Cave, player: CavePlayer, now: number): void {
+  const rule = cave.lootRule;
+  if (rule.mode === "sem-saque") return;
   const grave: Grave = {
     id: nextGraveId++,
     at: { ...player.exact },
     ownerId: player.id,
     ownerName: player.username,
-    slots: player.slots,
-    backpack: player.backpack,
-    armor: player.armor,
-    points,
+    slots: emptySpaces(SLOT_COUNT),
+    backpack: emptySpaces(BACKPACK_SIZE),
+    armor: null,
+    points: 0,
+    industrial: 0,
     expiresAt: now + GRAVE_LIFE_MS,
   };
-  player.points -= points;
-  player.slots = Array<WeaponSlot | null>(SLOT_COUNT).fill(null);
-  player.backpack = Array<WeaponSlot | null>(BACKPACK_SIZE).fill(null);
-  player.armor = null;
-  player.aiming = false;
-  player.drawingSince = undefined;
-  player.spinning = undefined;
+  buryItems(cave, player, grave, rule.mode === "completo" ? 100 : rule.percent);
+  if (rule.loseMaterials) {
+    // No saque completo vai metade dos materiais; no parcial, a mesma porcentagem dos itens.
+    const percent = rule.mode === "completo" ? 50 : rule.percent;
+    grave.points = Math.floor((player.points * percent) / 100);
+    grave.industrial = Math.floor((player.industrial * percent) / 100);
+    player.points -= grave.points;
+    player.industrial -= grave.industrial;
+  }
+  // Sem a armadura, a vida máxima volta ao normal.
   capHealth(player);
   cave.graves.push(grave);
   if (cave.graves.length > GRAVE_MAX) cave.graves.shift();
-  return grave;
 }
 
 // Ainda há algo para levar: materiais ou algum item.
 function hasLoot(grave: Grave): boolean {
-  return grave.points > 0 || grave.armor !== null || grave.slots.some(Boolean) || grave.backpack.some(Boolean);
+  return grave.points > 0 || grave.industrial > 0 || grave.armor !== null || grave.slots.some(Boolean) || grave.backpack.some(Boolean);
 }
 
 function canReach(player: CavePlayer, grave: Grave): boolean {
@@ -94,7 +125,9 @@ export function stepGraves(cave: Cave, now: number): boolean {
     if (looting.done || now < looting.endsAt) continue;
     looting.done = true;
     player.points += grave.points;
+    player.industrial += grave.industrial;
     grave.points = 0;
+    grave.industrial = 0;
     changed = true;
   }
   return changed;

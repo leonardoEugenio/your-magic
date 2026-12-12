@@ -9,6 +9,7 @@ import type { WeaponSlot } from "@/app/types/weapon";
 import { place, setup } from "@/test-utils/cave-fixture";
 
 // be54: ao morrer, os itens e metade dos materiais ficam numa lápide que qualquer um saqueia (F, 3 s).
+// be56: quanto se perde é a regra da sala; aqui vale o padrão (saque completo, com materiais e industrial).
 
 const SWORD = { how: "weapon", weapon: "Espada" } as const;
 
@@ -53,7 +54,8 @@ describe("be54 lápide ao morrer", () => {
     expect(grave.armor?.weapon.name).toBe("Armadura de Pedra Leve");
     expect(grave.points).toBe(50);
     expect(victim.points).toBe(51);
-    expect(victim.industrial).toBe(7);
+    expect(grave.industrial).toBe(3);
+    expect(victim.industrial).toBe(4);
 
     expect(respawnPlayer(cave, victim, Infinity)).toBe(true);
     expect(victim.slots.every((slot) => slot === null)).toBe(true);
@@ -120,10 +122,13 @@ describe("be54 saquear a lápide", () => {
     stepGraves(cave, 2_000);
     expect(buildView(cave, "p1", 2_000).lootHint).toEqual({ at: { x: 4, y: 3 }, remainingMs: 2_000 });
     expect(p1.points).toBe(0);
+    expect(p1.industrial).toBe(0);
 
     stepGraves(cave, 1_000 + LOOT_MS);
     expect(p1.points).toBe(50);
     expect(grave.points).toBe(0);
+    expect(p1.industrial).toBe(3);
+    expect(grave.industrial).toBe(0);
     const panel = buildView(cave, "p1", 1_000 + LOOT_MS).gravePanel;
     expect(panel?.owner).toBe("morgana");
     expect(panel?.slots[0]?.name).toBe(item("espada").weapon.name);
@@ -146,6 +151,7 @@ describe("be54 saquear a lápide", () => {
       expect(p1.looting).toBeUndefined();
       // Mesmo voltando a tempo, o saque recomeça do zero (nada foi entregue).
       expect(grave.points).toBe(50);
+      expect(grave.industrial).toBe(3);
     }
   });
 
