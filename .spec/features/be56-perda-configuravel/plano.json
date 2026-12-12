@@ -1,0 +1,121 @@
+{
+  "runId": "your-magic-be56-perda-configuravel-mxko8ltj",
+  "feature": "be56-perda-configuravel",
+  "agent": "claude",
+  "modo": "paralelo",
+  "paralelizar": [
+    "T-205",
+    "T-206"
+  ],
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-12-12 17:11",
+  "branchTrabalho": "spec/be56-perda-configuravel",
+  "baseDir": ".spec/features/be56-perda-configuravel",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be56-perda-configuravel-logs",
+  "ondas": [
+    [
+      "faixa-1",
+      "faixa-2"
+    ]
+  ],
+  "faixas": [
+    {
+      "id": "faixa-1",
+      "branch": "spec/be56-perda-configuravel-faixa-1",
+      "worktree": "../onp-worktrees/your-magic-be56-perda-configuravel-faixa-1",
+      "tarefas": [
+        {
+          "id": "T-205",
+          "titulo": "Corrigir o balão da contagem do saque piscando",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/components/cave/loot-hint.tsx",
+            "app/game/vision.ts",
+            "__tests__/components/be56-balao-saque.test.tsx",
+            "__tests__/game/be56-tempo-saque.test.ts"
+          ],
+          "refs": [
+            "US-176",
+            "AC-537",
+            "AC-538"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "faixa-2",
+      "branch": "spec/be56-perda-configuravel-faixa-2",
+      "worktree": "../onp-worktrees/your-magic-be56-perda-configuravel-faixa-2",
+      "tarefas": [
+        {
+          "id": "T-206",
+          "titulo": "Regra de saque no motor e no servidor",
+          "modelo": "claude-sonnet-5-5",
+          "esforco": "medium",
+          "arquivos": [
+            "app/types/loot.ts",
+            "app/types/cave.ts",
+            "app/game/cave.ts",
+            "app/game/grave.ts",
+            "app/game/health.ts",
+            "app/game/lobby.ts",
+            "app/lib/room-messages.ts",
+            "app/services/cave-session.ts",
+            "app/services/room-socket.ts",
+            "__tests__/game/be56-regra-saque.test.ts",
+            "__tests__/services/be56-sala-saque.test.ts",
+            "__tests__/game/be54-saque-lapide.test.ts",
+            ".spec/features/be54-saque-lapide/spec.md",
+            ".spec/features/be19-mapa-zonas/spec.md"
+          ],
+          "refs": [
+            "US-174",
+            "US-175",
+            "AC-529",
+            "AC-530",
+            "AC-531",
+            "AC-532",
+            "AC-533",
+            "AC-534",
+            "AC-535",
+            "AC-536",
+            "AC-513",
+            "AC-518"
+          ]
+        }
+      ]
+    }
+  ],
+  "sequenciais": [
+    {
+      "id": "T-207",
+      "titulo": "Tela: escolher a regra, tooltips e lobby",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/components/menu/create-room-card.tsx",
+        "app/components/menu/loot-rule-field.tsx",
+        "app/components/menu/info-tip.tsx",
+        "app/components/menu/home-screen.tsx",
+        "app/components/menu/lobby-screen.tsx",
+        "app/hooks/use-lobby.ts",
+        "__tests__/components/be56-criar-sala-saque.test.tsx",
+        "__tests__/components/be42-criar-sala-meta.test.tsx"
+      ],
+      "refs": [
+        "US-174",
+        "AC-525",
+        "AC-526",
+        "AC-527",
+        "AC-528",
+        "AC-529"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}
