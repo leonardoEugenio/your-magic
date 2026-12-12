@@ -6,6 +6,7 @@ import { createCaveSession, type CaveSession } from "@/app/services/cave-session
 import { handleGameMessage, type Game } from "@/app/services/game-messages";
 import { createViewSender, send } from "@/app/services/view-sender";
 import { acceptsViewDelta } from "@/app/lib/view-delta";
+import type { LootRule } from "@/app/types/loot";
 
 export const TICK_MS = 50;
 
@@ -15,8 +16,8 @@ export const TICK_MS = 50;
 
 type Room = { lobby: Lobby; sockets: Map<string, WebSocket>; game?: Game };
 
-// `newSession` recebe a meta de bandeiras da sala (be42).
-export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWin: number) => CaveSession = (capturesToWin) => createCaveSession({ capturesToWin })) {
+// `newSession` recebe a meta de bandeiras (be42) e a regra de saque (be56) da sala.
+export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWin: number, lootRule: LootRule) => CaveSession = (capturesToWin, lootRule) => createCaveSession({ capturesToWin, lootRule })) {
   const rooms = new Map<string, Room>();
   const roomOf = new Map<string, Room>();
   // Jogadores cujo navegador pediu a tela em pedaços (view-delta.ts).
@@ -27,7 +28,7 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWi
   const broadcastLobby = (room: Room) => room.sockets.forEach((socket, id) => send(socket, { type: "lobby", lobby: lobbyView(room.lobby, id) }));
 
   function startGame(room: Room) {
-    const cave = newSession(room.lobby.capturesToWin);
+    const cave = newSession(room.lobby.capturesToWin, room.lobby.lootRule);
     room.game = { cave, views: createViewSender(room.sockets, cave, (id) => inPieces.has(id)), aimPending: false };
     room.lobby.phase = "playing";
     for (const player of room.lobby.players.values()) cave.enter(player.id, player.username, player.team);
@@ -76,7 +77,7 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWi
     if (message.type === "createRoom") {
       leave(playerId);
       const code = newCode((candidate) => rooms.has(candidate));
-      const result = createLobby(code, { id: playerId, username: message.username.trim() }, { name: message.name, isPrivate: message.isPrivate, password: message.password, capturesToWin: message.capturesToWin });
+      const result = createLobby(code, { id: playerId, username: message.username.trim() }, { name: message.name, isPrivate: message.isPrivate, password: message.password, capturesToWin: message.capturesToWin, lootRule: message.lootRule });
       if (!result.ok) return fail(socket, result.error), true;
       const room: Room = { lobby: result.value, sockets: new Map() };
       rooms.set(code, room);

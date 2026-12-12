@@ -3,6 +3,7 @@ import { z } from "zod";
 import { BACKPACK_SIZE, ITEM_AREAS } from "@/app/game/inventory";
 import { SLOT_COUNT, type PlayerView } from "@/app/types/cave";
 import { CHEAT_IDS } from "@/app/types/cheats";
+import { lootRuleSchema } from "@/app/types/loot";
 import type { NoticeCode } from "@/app/types/notice";
 import { SHOP_ITEM_IDS } from "@/app/types/shop";
 import { RESOURCE_IDS, TRANSFER_AMOUNTS, TRANSFER_DIRECTIONS } from "@/app/types/resources";
@@ -14,24 +15,19 @@ import { TEAMS, type RoomError } from "@/app/types/room";
 import type { SentView } from "@/app/lib/view-delta";
 import { CAPTURE_GOALS, CODE_LENGTH, PASSWORD_MAX, ROOM_NAME_MAX, type LobbyError, type LobbyView, type RoomSummary } from "@/app/game/lobby";
 
-const itemRefSchema = z.object({ area: z.enum(ITEM_AREAS), index: z.number().int().min(0).max(BACKPACK_SIZE - 1) });
+const itemRefSchema =z.object({ area: z.enum(ITEM_AREAS), index: z.number().int().min(0).max(BACKPACK_SIZE - 1) });
 
 export const clientMessageSchema = z.discriminatedUnion("type", [
   // Salas: lista das abertas, criar (pública ou privada com senha), entrar pelo código
   // (ou pela lista), sair, trocar de time no lobby (ou na partida) e o anfitrião começar.
   z.object({ type: z.literal("listRooms") }),
-  z.object({ type: z.literal("createRoom"), username: z.string(), name: z.string().max(ROOM_NAME_MAX), isPrivate: z.boolean(), password: z.string().max(PASSWORD_MAX).optional(), capturesToWin: z.union(CAPTURE_GOALS.map((goal) => z.literal(goal)) as [z.ZodLiteral<1>, z.ZodLiteral<3>, z.ZodLiteral<5>]).optional() }),
+  z.object({ type: z.literal("createRoom"), username: z.string(), name: z.string().max(ROOM_NAME_MAX), isPrivate: z.boolean(), password: z.string().max(PASSWORD_MAX).optional(), capturesToWin: z.union(CAPTURE_GOALS.map((goal) => z.literal(goal)) as [z.ZodLiteral<1>, z.ZodLiteral<3>, z.ZodLiteral<5>]).optional(), lootRule: lootRuleSchema.optional() }),
   z.object({ type: z.literal("joinRoom"), username: z.string(), code: z.string().trim().toUpperCase().length(CODE_LENGTH), password: z.string().max(PASSWORD_MAX).optional() }),
   z.object({ type: z.literal("leaveRoom") }),
   z.object({ type: z.literal("lobbyTeam"), team: z.enum(TEAMS) }),
   z.object({ type: z.literal("startMatch") }),
   // Um passo de movimento livre (be15): direção em cada eixo e o número do pedido.
-  z.object({
-    type: z.literal("move"),
-    dx: z.number().int().min(-1).max(1),
-    dy: z.number().int().min(-1).max(1),
-    seq: z.number().int().min(0),
-  }),
+  z.object({ type: z.literal("move"), dx: z.number().int().min(-1).max(1), dy: z.number().int().min(-1).max(1), seq: z.number().int().min(0) }),
   z.object({ type: z.literal("attack"), angle: z.number().finite().min(-180).max(180), special: z.boolean().optional() }),
   // Mira do mouse (be15): só vira o rosto do boneco, para os outros verem.
   z.object({ type: z.literal("aim"), angle: z.number().finite().min(-180).max(180) }),

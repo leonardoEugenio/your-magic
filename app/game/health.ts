@@ -36,8 +36,8 @@ export function enemyAt(cave: Cave, attacker: CavePlayer | undefined, position: 
 // dano, e quem já está morto não leva mais. A armadura vestida (be37) tira a
 // resistência do tipo (`kind`; C4 e mina são explosão) e a absorção, e gasta a
 // durabilidade com o que segurou. Vida zerada: o jogador morre e fica
-// parado onde caiu (lápide) até renascer, com `cause` dizendo como morreu. be54: os itens e metade dos
-// materiais ficam na lápide (app/game/grave.ts).
+// parado onde caiu (lápide) até renascer, com `cause` dizendo como morreu. be54: o que a regra da sala
+// manda perder (be56) fica na lápide (app/game/grave.ts).
 export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, target: CavePlayer, amount: number, cause: DeathCause, kind: HitKind = hitKindOf(cause)): DamageResult {
   if (target.dead) return "died";
   if (attacker && (attacker.id === target.id || attacker.team === target.team)) return "ally";
@@ -57,17 +57,21 @@ export function damagePlayer(cave: Cave, attacker: CavePlayer | undefined, targe
   const now = Date.now();
   target.dead = { cause, killer: attacker?.username, until: now + (target.dummy ? DUMMY_REVIVE_MS : RESPAWN_MS) };
   target.looting = undefined;
+  // Morto não mira, não puxa a corda do arco nem gira o machado (mesmo ficando com os itens).
+  target.aiming = false;
+  target.drawingSince = undefined;
+  target.spinning = undefined;
   if (target.dummy) return "died";
   countDeath(target, attacker);
-  // be54: o que ele levava (itens e metade dos materiais) fica na lápide onde caiu.
+  // be54: o que a regra da sala manda perder fica na lápide onde caiu.
   buryPlayer(cave, target, now);
   // Cheat de teste: renasce na hora, sem esperar a lápide.
   if (cheatOn(target, "autoRespawn")) respawnPlayer(cave, target, Infinity);
   return "died";
 }
 
-// Renasce na base do time com a vida cheia. be54: só com o soco e o que sobrou dos materiais (o resto ficou
-// na lápide); o material industrial e a munição continuam com ele.
+// Renasce na base do time com a vida cheia e com o que não ficou na lápide (be56: depende da regra da sala).
+// A munição sempre continua com ele.
 // Só vale depois do tempo na lápide. Devolve true se renasceu.
 export function respawnPlayer(cave: Cave, player: CavePlayer, now = Date.now()): boolean {
   if (!player.dead || now < player.dead.until - RESPAWN_GRACE_MS) return false;

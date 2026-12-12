@@ -17,7 +17,7 @@ import { sightBlockers, structureView } from "@/app/game/structures";
 import { aimingScope } from "@/app/game/scope";
 import { flagInReach, flagView } from "@/app/game/ctf";
 import { rememberForTeam } from "@/app/game/team-memory";
-import { minerTimer } from "@/app/game/miner";
+import { minerTimer, remainingSeconds } from "@/app/game/miner";
 import { elevatedRadius, inRoom, roofSeenFromGround, seenFromRoof, seesPlayer } from "@/app/game/house";
 import type { Team } from "@/app/types/room";
 import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
@@ -207,7 +207,7 @@ function withLoot(cave: Cave, me: CavePlayer, now: number) {
   const grave = looting ? cave.graves.find((candidate) => candidate.id === looting.graveId) : graveInReach(cave, me);
   if (!grave) return {};
   const at = { x: Math.round(grave.at.x), y: Math.round(grave.at.y) };
-  return { lootHint: looting ? { at, remainingMs: Math.max(0, looting.endsAt - now) } : { at } };
+  return { lootHint: looting ? { at, remainingMs: remainingSeconds(looting.endsAt, now) } : { at } };
 }
 
 const slotViewOrNull = (slot: WeaponSlot | null): SlotView | null => (slot ? slotView(slot) : null);

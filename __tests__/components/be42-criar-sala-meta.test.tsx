@@ -18,6 +18,6 @@ describe("be42 — escolher as bandeiras ao criar a sala", () => {
     await userEvent.click(screen.getByRole("radio", { name: "5" }));
     expect(screen.getByRole("radio", { name: "5" })).toHaveAttribute("aria-checked", "true");
     await userEvent.click(screen.getByRole("button", { name: "Criar" }));
-    expect(onCreate).toHaveBeenCalledWith("", false, undefined, 5);
+    expect(onCreate).toHaveBeenCalledWith("", false, undefined, 5, { mode: "completo", loseMaterials: true });
   });
 });

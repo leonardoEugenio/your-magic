@@ -2,17 +2,21 @@
 
 import { useState } from "react";
 import { ItemIcon } from "@/app/components/cave/item-icon";
+import { DEFAULT_LOOT_CHOICE, LootRuleField, toLootRule } from "@/app/components/menu/loot-rule-field";
 import { MenuPanel } from "@/app/components/menu/menu-panel";
 import { CAPTURE_GOALS, DEFAULT_CAPTURE_GOAL, type CaptureGoal } from "@/app/game/lobby";
+import type { LootRule } from "@/app/types/loot";
 
-// Criar sala: o nome (opcional), pública ou privada (cadeado), a senha se for privada
-// e quantas bandeiras um time captura para vencer (be42).
-export function CreateRoomCard({ name, disabled, onCreate }: { name: string; disabled: boolean; onCreate: (room: string, isPrivate: boolean, password: string | undefined, capturesToWin: CaptureGoal) => void }) {
+// Criar sala: o nome (opcional), pública ou privada (cadeado), a senha se for privada,
+// quantas bandeiras um time captura para vencer (be42) e o que se perde ao morrer (be56).
+export function CreateRoomCard({ name, disabled, onCreate }: { name: string; disabled: boolean; onCreate: (room: string, isPrivate: boolean, password: string | undefined, capturesToWin: CaptureGoal, lootRule: LootRule) => void }) {
   const [room, setRoom] = useState("");
   const [goal, setGoal] = useState<CaptureGoal>(DEFAULT_CAPTURE_GOAL);
   const [isPrivate, setPrivate] = useState(false);
   const [password, setPassword] = useState("");
-  const blocked = disabled || (isPrivate && password.trim() === "");
+  const [loot, setLoot] = useState(DEFAULT_LOOT_CHOICE);
+  const lootRule = toLootRule(loot);
+  const blocked = disabled || (isPrivate && password.trim() === "") || lootRule === null;
   return (
     <MenuPanel icon="coroa" title="Criar sala" order={0}>
       <input value={room} onChange={(event) => setRoom(event.target.value)} maxLength={24} placeholder={`Sala de ${name || "..."}`} aria-label="Nome da sala" className="border-4 border-[#3b2a4f] bg-[#0b0710] px-3 py-2 text-white outline-none placeholder:text-violet-300/40 focus:border-[#c084fc]" />
@@ -31,7 +35,8 @@ export function CreateRoomCard({ name, disabled, onCreate }: { name: string; dis
           ))}
         </div>
       </div>
-      <button type="button" disabled={blocked} onClick={() => onCreate(room, isPrivate, isPrivate ? password : undefined, goal)} className="menu-button mt-auto bg-[#7c3aed] px-4 py-3 text-lg font-black uppercase tracking-widest text-white">
+      <LootRuleField choice={loot} onChange={setLoot} />
+      <button type="button" disabled={blocked} onClick={() => lootRule && onCreate(room, isPrivate, isPrivate ? password : undefined, goal, lootRule)} className="menu-button mt-auto bg-[#7c3aed] px-4 py-3 text-lg font-black uppercase tracking-widest text-white">
         Criar
       </button>
     </MenuPanel>

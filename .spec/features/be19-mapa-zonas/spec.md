@@ -188,7 +188,7 @@ que cavar até ela seja arriscado.
 | ASM-127 | São 4 minas, a até 3 células da mineradora. A explosão tem raio de 2, mata quem estiver dentro (de qualquer time, inclusive quem minerou) e quebra paredes sem dar matéria | confirmada | Confirmado pelo dono do produto |
 | ASM-128 | O mapa maior (160 × 60) não pesa na tela nem na rede, porque a view continua mandando só a janela e a visão | confirmada | Confirmado pelo dono do produto |
 | ASM-130 | "Quebrar 2 unidades quadradas respeitando a resistência da mão" = área 2×2 à frente (reta: as 2 colunas à frente, na linha do jogador e na de baixo; diagonal: o quadrado do canto) e dano 1 em cada bloco, igual ao soco | aberta | — |
-| ASM-129 | O saldo de material industrial fica com o jogador ao morrer e ao trocar de time, como os pontos de matéria | confirmada | Confirmado pelo dono do produto |
+| ASM-129 | O saldo de material industrial fica com o jogador ao morrer e ao trocar de time, como os pontos de matéria. Nota histórica: hoje, ao morrer, vale a regra de saque da sala (be56); no padrão, metade do industrial vai para a lápide | confirmada | Confirmado pelo dono do produto |
 
 ## Perguntas em aberto
 

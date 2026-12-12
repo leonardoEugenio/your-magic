@@ -2,7 +2,9 @@
 
 import { useEffect, useState, type ReactNode } from "react";
 import { ItemIcon } from "@/app/components/cave/item-icon";
+import { InfoTip } from "@/app/components/menu/info-tip";
 import { LobbyTeam } from "@/app/components/menu/lobby-team";
+import { lootRuleHelp, lootRuleSummary } from "@/app/components/menu/loot-rule-field";
 import { SceneHero, ScenePiece } from "@/app/components/menu/scene-parts";
 import type { LobbyView } from "@/app/game/lobby";
 import { useTilePattern } from "@/app/hooks/use-tile-pattern";
@@ -33,9 +35,7 @@ export function LobbyScreen({ lobby, error, onTeam, onStart, onLeave }: Props) {
         </div>
         <footer className="flex w-full flex-wrap items-center justify-between gap-3">
           <button type="button" onClick={onLeave} className="menu-button bg-[#3b2a4f] px-5 py-3 font-black uppercase tracking-widest text-violet-100">← Sair</button>
-          <p className="order-last w-full text-center text-sm font-bold text-[#fde68a] sm:order-none sm:w-auto">
-            Vence quem capturar {lobby.capturesToWin} {lobby.capturesToWin === 1 ? "bandeira" : "bandeiras"}
-          </p>
+          <MatchRules lobby={lobby} />
           {isHost ? (
             <button type="button" onClick={onStart} className="menu-button menu-start flex items-center gap-3 bg-[#d97706] px-6 py-3 text-lg font-black uppercase tracking-widest text-white">
               <ItemIcon frame="espadas" className="h-8 w-8" />
@@ -47,6 +47,21 @@ export function LobbyScreen({ lobby, error, onTeam, onStart, onLeave }: Props) {
         </footer>
       </section>
     </Yard>
+  );
+}
+
+// No rodapé: a meta de bandeiras e, embaixo, a regra de saque da sala com o "?" que a explica (be56).
+function MatchRules({ lobby }: { lobby: LobbyView }) {
+  return (
+    <div className="order-last flex w-full flex-col items-center gap-1 text-center text-sm font-bold text-[#fde68a] sm:order-none sm:w-auto">
+      <p>
+        Vence quem capturar {lobby.capturesToWin} {lobby.capturesToWin === 1 ? "bandeira" : "bandeiras"}
+      </p>
+      <div className="flex items-center gap-2">
+        <p>{lootRuleSummary(lobby.lootRule)}</p>
+        <InfoTip label="Regra de saque" text={lootRuleHelp(lobby.lootRule)} />
+      </div>
+    </div>
   );
 }
 

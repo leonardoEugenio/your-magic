@@ -10,20 +10,21 @@ export const LOOTING_TEXT = "Saqueando…";
 // be54: o convite do F em cima da lápide. Saqueando, o balão conta os segundos que faltam.
 export function LootHint({ hint }: { hint: LootHintView }) {
   if (hint.remainingMs === undefined) return <HelpBalloon hud="loot-hint" tone="action" text={LOOT_TEXT} at={hint.at} />;
-  // Cada valor novo do servidor recomeça a conta (o `key` remonta o contador).
-  return <LootCountdown key={hint.remainingMs} remainingMs={hint.remainingMs} at={hint.at} />;
+  return <LootCountdown remainingMs={hint.remainingMs} at={hint.at} />;
 }
 
-// A conta corre na tela a partir do que o servidor mandou, como a tela de morte; quem entrega os materiais é o servidor.
+// A conta corre na tela a partir do que o servidor mandou; quem entrega os materiais é o servidor.
+// O balão é o mesmo o saque inteiro: um valor novo só recomeça a conta (remontar faria ele piscar).
 function LootCountdown({ remainingMs, at }: { remainingMs: number; at: Position }) {
-  const [endsAt] = useState(() => performance.now() + remainingMs);
-  const [now, setNow] = useState(() => performance.now());
+  const [left, setLeft] = useState(remainingMs);
 
   useEffect(() => {
-    const timer = setInterval(() => setNow(performance.now()), 100);
+    const endsAt = performance.now() + remainingMs;
+    const timer = setInterval(() => setLeft(endsAt - performance.now()), 100);
     return () => clearInterval(timer);
-  }, []);
+  }, [remainingMs]);
 
-  const seconds = Math.max(1, Math.ceil((endsAt - now) / 1000));
+  // O `min` cobre o instante entre o valor novo chegar e o relógio andar.
+  const seconds = Math.max(1, Math.ceil(Math.min(left, remainingMs) / 1000));
   return <HelpBalloon hud="loot-hint" tone="action" text={LOOTING_TEXT} detail={`${seconds} s`} at={at} />;
 }

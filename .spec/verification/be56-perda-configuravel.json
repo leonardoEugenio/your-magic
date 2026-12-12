@@ -1,0 +1,82 @@
+{
+  "feature": "be56-perda-configuravel",
+  "timestamp": "2026-12-12T17:58:20.465Z",
+  "gitRev": "7dc6fb5",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 890,
+  "results": {
+    "AC-525": {
+      "status": "pass",
+      "testName": "be56 — escolher a regra de saque ao criar a sala @spec:AC-525 há os três modos, com Saque completo e Perder materiais já marcados @spec:AC-525 há os três modos, com Saque completo e Perder materiais já marcados",
+      "method": "jest-json"
+    },
+    "AC-526": {
+      "status": "pass",
+      "testName": "be56 — escolher a regra de saque ao criar a sala @spec:AC-526 Saque parcial mostra a porcentagem já com 50; nos outros modos ela não aparece @spec:AC-526 Saque parcial mostra a porcentagem já com 50; nos outros modos ela não aparece",
+      "method": "jest-json"
+    },
+    "AC-527": {
+      "status": "pass",
+      "testName": "be56 — escolher a regra de saque ao criar a sala @spec:AC-527 Sem saque esconde a caixa de materiais @spec:AC-527 Sem saque esconde a caixa de materiais",
+      "method": "jest-json"
+    },
+    "AC-528": {
+      "status": "pass",
+      "testName": "be56 — escolher a regra de saque ao criar a sala @spec:AC-528 o ? de Saque completo abre o tooltip no mouse, no foco e no toque @spec:AC-528 o ? de Saque completo abre o tooltip no mouse, no foco e no toque",
+      "method": "jest-json"
+    },
+    "AC-529": {
+      "status": "pass",
+      "testName": "be56 regra de saque na sala @spec:AC-529 quem está no lobby recebe a regra da sala e a partida usa ela @spec:AC-529 quem está no lobby recebe a regra da sala e a partida usa ela",
+      "method": "jest-json"
+    },
+    "AC-530": {
+      "status": "pass",
+      "testName": "be56 regra de saque na sala @spec:AC-530 o servidor recusa modo ou porcentagem inválidos e não cria a sala @spec:AC-530 o servidor recusa modo ou porcentagem inválidos e não cria a sala",
+      "method": "jest-json"
+    },
+    "AC-531": {
+      "status": "pass",
+      "testName": "be56 regra de saque na morte @spec:AC-531 saque completo leva todos os itens e metade dos materiais e do industrial @spec:AC-531 saque completo leva todos os itens e metade dos materiais e do industrial",
+      "method": "jest-json"
+    },
+    "AC-532": {
+      "status": "pass",
+      "testName": "be56 regra de saque na morte @spec:AC-532 saque parcial leva a porcentagem dos itens, sorteados, e os outros ficam no mesmo lugar @spec:AC-532 saque parcial leva a porcentagem dos itens, sorteados, e os outros ficam no mesmo lugar",
+      "method": "jest-json"
+    },
+    "AC-533": {
+      "status": "pass",
+      "testName": "be56 regra de saque na morte @spec:AC-533 no saque parcial, materiais e industrial perdem a mesma porcentagem, arredondada para baixo @spec:AC-533 no saque parcial, materiais e industrial perdem a mesma porcentagem, arredondada para baixo",
+      "method": "jest-json"
+    },
+    "AC-534": {
+      "status": "pass",
+      "testName": "be56 regra de saque na morte @spec:AC-534 sem 'Perder materiais', materiais e industrial ficam com o jogador e só os itens vão para a lápide @spec:AC-534 sem 'Perder materiais', materiais e industrial ficam com o jogador e só os itens vão para a lápide",
+      "method": "jest-json"
+    },
+    "AC-535": {
+      "status": "pass",
+      "testName": "be56 regra de saque na morte @spec:AC-535 sem saque não há lápide e o jogador renasce com tudo @spec:AC-535 sem saque não há lápide e o jogador renasce com tudo",
+      "method": "jest-json"
+    },
+    "AC-536": {
+      "status": "pass",
+      "testName": "be56 regra de saque na morte @spec:AC-536 quem completa o saque recebe o material industrial junto e a lápide fica zerada @spec:AC-536 quem completa o saque recebe o material industrial junto e a lápide fica zerada",
+      "method": "jest-json"
+    },
+    "AC-537": {
+      "status": "pass",
+      "testName": "be56 balão da contagem do saque @spec:AC-537 com telas novas do servidor, o balão é o mesmo e só os segundos mudam @spec:AC-537 com telas novas do servidor, o balão é o mesmo e só os segundos mudam",
+      "method": "jest-json"
+    },
+    "AC-538": {
+      "status": "pass",
+      "testName": "be56 tempo do saque em segundos @spec:AC-538 duas telas no mesmo segundo trazem o mesmo tempo restante @spec:AC-538 duas telas no mesmo segundo trazem o mesmo tempo restante",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}
