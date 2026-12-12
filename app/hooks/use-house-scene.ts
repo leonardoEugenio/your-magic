@@ -5,8 +5,8 @@ import { useCallback, useEffect, useRef, useState, type RefObject } from "react"
 // A cena da casa (tela inicial do menu): onde o boneco está, se está andando, qual painel está
 // aberto e o quanto a porta abriu. Só aparência: quem cria ou entra em sala é a tela.
 
-// As três coisas da casa em que se clica: a mesa (criar sala), o quadro (salas abertas) e a porta (código).
-export type Spot = "mesa" | "quadro" | "porta";
+// As coisas da casa em que se clica: a estante (manual), a mesa (criar sala), o quadro (salas abertas) e a porta (código).
+export type Spot = "estante" | "mesa" | "quadro" | "porta";
 
 // Quanto o boneco leva para andar até onde foi chamado (o mesmo tempo está no CSS, em `.menu-hero`).
 export const WALK_MS = 420;

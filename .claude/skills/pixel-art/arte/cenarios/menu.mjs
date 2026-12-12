@@ -114,6 +114,39 @@ function porta(q) {
   } });
 }
 
+// Estante de livros com o manual do jogo aberto em cima (um livro grande, de capa roxa e fecho de ouro): MANUAL.
+const estante = () => sprite(32, 48, (t) => {
+  t.r(2, 10, 28, 37, base('madeira'));                      // corpo da estante
+  t.r(4, 6, 24, 6, base('roxo'));                           // o livro aberto em cima (capa)
+  t.r(5, 2, 11, 6, base('osso')); t.r(16, 2, 11, 6, base('osso'));   // as duas páginas abertas
+}, { depois: (t) => {
+  t.r(4, 13, 24, 32, M(3));                                 // fundo escuro das prateleiras
+  for (const y of [22, 32, 44]) { t.r(3, y, 26, 2, M(1)); t.r(3, y, 26, 1, M(0)); }   // tábuas das prateleiras
+  // Lombadas dos livros: [cor, largura, altura], uma fila por prateleira (o chão de cada uma em y = fila).
+  const filas = {
+    22: [['vermelho', 3, 8], ['azul', 3, 7], ['verde', 2, 8], ['ouro', 3, 6], ['roxo', 4, 8], ['vermelho', 3, 7], ['azul', 3, 8]],
+    32: [['verde', 3, 7], ['roxo', 3, 8], ['vermelho', 4, 8], ['azul', 2, 6], ['ouro', 3, 8], ['verde', 3, 7], ['roxo', 3, 6]],
+    44: [['azul', 4, 10], ['ouro', 2, 8], ['vermelho', 3, 10], ['roxo', 3, 9], ['verde', 4, 10], ['azul', 3, 8]],
+  };
+  for (const [fila, livros] of Object.entries(filas)) {
+    let x = 5;
+    for (const [cor, w, h] of livros) {
+      if (x + w > 27) break;
+      const topo = Number(fila) - h;
+      t.r(x, topo, w, h, tom(cor, 1)); t.r(x, topo, w, 1, tom(cor, 0)); t.r(x + w - 1, topo + 1, 1, h - 1, tom(cor, 2));
+      t.r(x, topo + 2, w, 1, tom('ouro', 1));                 // faixa dourada na lombada
+      x += w;
+    }
+  }
+  t.r(16, 2, 1, 6, tom('osso', 2));                         // vinco do meio do livro
+  for (const y of [3, 5]) { t.r(6, y, 8, 1, tom('calca', 1)); t.r(18, y, 7, 1, tom('calca', 1)); }   // linhas escritas
+  t.r(6, 7, 5, 1, tom('calca', 1));
+  t.r(20, 6, 4, 1, tom('vermelho', 1)); t.p(22, 5, tom('vermelho', 1));   // desenho da bandeira na página
+  t.r(15, 7, 3, 3, tom('ouro', 1)); t.p(15, 7, '#ffffff');  // fecho de ouro
+  t.p(9, 1, F(0)); t.p(24, 0, F(0)); t.p(27, 2, '#ffffff'); // brilhinho mágico do manual
+  sombraChao(t, 16, 47, 14, 1.2);
+} });
+
 function tocha(q) {
   return sprite(16, 32, (t) => {
     t.r(7, 17, 2, 12, base('madeira'));                      // cabo
@@ -184,14 +217,15 @@ function cenaCasa(P) {
   preencher(t, P.rodape, 0, CHAO - 3, W, CHAO + 3);
   t.r(0, 0, W, 10, 'rgba(20,14,28,0.55)');                                    // sombra no alto da parede
   const noChao = (q, x) => t.colar(q, x, CHAO + 6 - q.h);
-  t.colar(P['tocha-0'], 14, 40); t.colar(P['tocha-2'], 150, 40);
-  noChao(P.mesa, 34);
-  t.colar(P.quadro, 104, 38);
-  noChao(P['porta-0'], 204);
+  t.colar(P['tocha-0'], 4, 40); t.colar(P['tocha-2'], 236, 40);
+  noChao(P.estante, 22);
+  noChao(P.mesa, 64);
+  t.colar(P.quadro, 124, 38);
+  noChao(P['porta-0'], 200);
   const heroi = quadrosDe({ ...LOOK, time: 'vermelho' }).quadros['direita-parado-0'];
-  t.colar(heroi, 176, CHAO + 8 - heroi.h);
+  t.colar(heroi, 178, CHAO + 8 - heroi.h);
   // plaquinhas (no jogo são texto de verdade)
-  for (const [s, x, y] of [['CRIAR SALA', 28, 60], ['SALAS ABERTAS', 89, 28], ['CODIGO', 201, 50]]) { t.r(x - 2, y - 2, s.length * 6 + 3, 11, TINTA); texto(t, s, x, y, tom('ouro', 0)); }
+  for (const [s, x, y] of [['MANUAL', 20, 50], ['CRIAR SALA', 58, 60], ['SALAS ABERTAS', 109, 28], ['CODIGO', 197, 50]]) { t.r(x - 2, y - 2, s.length * 6 + 3, 11, TINTA); texto(t, s, x, y, tom('ouro', 0)); }
   return t;
 }
 
@@ -275,7 +309,7 @@ function cenaSala(P) {
 }
 
 export default function () {
-  const P = { piso: piso(), parede: parede(), rodape: rodape(), mesa: mesa(), quadro: quadro(), fachada: fachada(), moldura: moldura(), poste: poste() };
+  const P = { piso: piso(), parede: parede(), rodape: rodape(), mesa: mesa(), quadro: quadro(), estante: estante(), fachada: fachada(), moldura: moldura(), poste: poste() };
   for (let q = 0; q < 4; q++) { P[`porta-${q}`] = porta(q); P[`tocha-${q}`] = tocha(q); }
   const n = (nome) => [0, 1, 2, 3].map((q) => `${nome}-${q}`);
   return [

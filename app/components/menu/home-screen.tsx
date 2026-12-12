@@ -3,6 +3,7 @@
 import { useEffect, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { CodeCard } from "@/app/components/menu/code-card";
 import { CreateRoomCard } from "@/app/components/menu/create-room-card";
+import { GameManual } from "@/app/components/menu/game-manual";
 import { GameTitle } from "@/app/components/menu/menu-panel";
 import { NAME_PATTERN, NameCard } from "@/app/components/menu/name-card";
 import { RoomList } from "@/app/components/menu/room-list";
@@ -28,14 +29,15 @@ type Props = {
 
 const REFRESH_MS = 3000;
 const SPOTS: Record<Spot, { label: string; frame: string }> = {
+  estante: { label: "Manual", frame: "estante" },
   mesa: { label: "Criar sala", frame: "mesa" },
   quadro: { label: "Salas abertas", frame: "quadro" },
   porta: { label: "Entrar com código", frame: "porta-0" },
 };
-const SPOT_ORDER: Spot[] = ["mesa", "quadro", "porta"];
+const SPOT_ORDER: Spot[] = ["estante", "mesa", "quadro", "porta"];
 
-// Tela inicial: o seu boneco dentro da casa. Cada coisa da casa abre uma das três portas para
-// jogar; ao clicar, o boneco anda até ela e o painel abre por cima da cena.
+// Tela inicial: o seu boneco dentro da casa. A estante abre o manual e as outras três coisas abrem
+// as portas para jogar. Ao clicar, o boneco anda até ela e o painel abre por cima da cena.
 export function HomeScreen({ connected, error, rooms, leaving = false, onRefresh, onCreate, onJoin }: Props) {
   const [name, setName] = useSavedName();
   const valid = NAME_PATTERN.test(name.trim()) && connected;

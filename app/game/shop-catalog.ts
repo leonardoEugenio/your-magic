@@ -204,7 +204,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("c4", "explosivo", {
     name: "C4",
-    description: "Planta com Espaço, detona com F: perto mata, empilhado explode mais, empurra quem sobra; 1 C4 colado derruba um muro (os outros por perto só racham), 2 a porta ou o portão, 3 a parede da casa, a torre de vigia ou a torreta, 5 o armazém.",
+    description: "Planta com Espaço, detona com F: perto mata, empilhado explode mais, empurra quem sobra; 1 C4 colado derruba um muro (os outros por perto só racham), 2 o portão, 3 a torre de vigia ou a torreta, 5 o armazém. A casa do time não quebra.",
     // be32: matéria + material industrial, na loja e na recarga; balanceamento geral: 20 + 5 → 60 + 10 (3 cargas).
     price: 60,
     industrialPrice: 10,

@@ -19,9 +19,10 @@ export type BuildableType = (typeof BUILDABLE_TYPES)[number];
 export type Passable = "none" | "team" | "all";
 
 // Vida das construções contada em C4 (be32): o C4 colado tira 100 de cada vez
-// (app/game/charge.ts) e cabem 2 por célula (be31). Portão e porta (200) caem com
-// 2 C4 juntos; o muro (200) cai com 1, porque leva o dobro (be52, C4_WALL_FACTOR);
-// a parede da casa, a escada, a torre de vigia e a torreta (300), com 3; o armazém (500), com 5.
+// (app/game/charge.ts) e cabem 2 por célula (be31). O portão (200) cai com
+// 2 C4 juntos; o muro (200) cai com 1, porque leva o dobro (be52, C4_WALL_FACTOR).
+// a torre de vigia e a torreta (300), com 3; o armazém (500), com 5. A casa do time
+// (paredes, porta, escada e loja) é indestrutível: a vida delas nunca baixa.
 // O soco tira 0,5 por golpe e a picareta 2 (balanceamento geral: um muro leva 30 s de picareta).
 // Balanceamento geral: derrubar uma peça com C4 custa de 1× a 2× o preço dela (contando 1 industrial como ~3 materiais).
 export type StructureInfo = {
