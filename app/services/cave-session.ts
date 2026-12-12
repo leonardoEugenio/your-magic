@@ -1,27 +1,25 @@
 import { addForgedWeapon, freeSlot, hasPendingWeapon, type ForgeOutcome } from "@/app/game/forge";
-import { reload, stepAutoReloads, stepProjectiles, type ReloadResult } from "@/app/game/projectile";
-import { stepDashes } from "@/app/game/dash";
-import { stepSpins } from "@/app/game/spin";
-import { stepKnockbacks } from "@/app/game/knockback";
+import { reload, type ReloadResult } from "@/app/game/projectile";
 import { normalizeWeapon } from "@/app/game/weapon";
 import type { ForgeErrorCode } from "@/app/lib/room-messages";
 import { defaultWeaponGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
-import { clearOldExplosions, detonate } from "@/app/game/charge";
+import { detonate } from "@/app/game/charge";
 import { buyItem, sellItem } from "@/app/game/shop";
 import { setCheat, topUp } from "@/app/game/cheats";
 import type { CheatId } from "@/app/types/cheats";
+import { stepCave } from "@/app/game/step-cave";
 import { build, dismantle, type BuildResult, type DismantleResult } from "@/app/game/structures";
 import type { BuildableType, TowerDirection } from "@/app/types/structure";
-import { reloadTurret, stepTurrets, type TurretReloadResult } from "@/app/game/turret";
-import { healAlly, stepPotions } from "@/app/game/potion";
+import { reloadTurret, type TurretReloadResult } from "@/app/game/turret";
+import { healAlly } from "@/app/game/potion";
 import { attack, createCave, cycleSlot, look, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
 import { respawnPlayer } from "@/app/game/health";
 import { setAiming } from "@/app/game/scope";
 import { setDrawing } from "@/app/game/draw";
-import { dropFlag, grabFlag, MATCH_RESTART_MS, stepFlags } from "@/app/game/ctf";
+import { dropFlag, grabFlag, MATCH_RESTART_MS } from "@/app/game/ctf";
 import { dockBattery } from "@/app/game/battery-dock";
-import { discardItem, dropHeldItem, stepGroundItems } from "@/app/game/ground-items";
-import { lootItem, startLooting, stepGraves } from "@/app/game/grave";
+import { discardItem, dropHeldItem } from "@/app/game/ground-items";
+import { lootItem, startLooting } from "@/app/game/grave";
 import { transfer, type TransferResult } from "@/app/game/warehouse";
 import type { ResourceId, TransferAmount, TransferDirection } from "@/app/types/resources";
 import { moveItem, quickMove, type ItemRef } from "@/app/game/inventory";
@@ -29,13 +27,12 @@ import { generateMap } from "@/app/game/map";
 import { buildView } from "@/app/game/vision";
 import type { BuyResult, SellResult, ShopItemId } from "@/app/types/shop";
 import type { Cave, Notice, PlayerView } from "@/app/types/cave";
-import { stepMiner } from "@/app/game/miner";
 import { drainSounds, soundsHeardBy } from "@/app/game/sound";
 import type { HeardSound, SoundEvent } from "@/app/types/sound";
 import type { Team } from "@/app/types/room";
 import type { LootRule } from "@/app/types/loot";
 import { reportPing } from "@/app/game/roster";
-import { realPlayers, stepDummies } from "@/app/game/dummy";
+import { realPlayers } from "@/app/game/dummy";
 
 export type CaveSessionOptions = {
   // Semente do mapa. Sem ela, usa MAP_SEED (ambiente) ou uma semente aleatória.
@@ -217,20 +214,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
         over = true;
         return false;
       }
-      const flagged = stepFlags(cave, now());
-      const moved = stepProjectiles(cave, now());
-      const dashed = stepDashes(cave, now());
-      const spun = stepSpins(cave, now());
-      const pushed = stepKnockbacks(cave, now());
-      const cleared = clearOldExplosions(cave, now());
-      const reloaded = stepAutoReloads(cave, now());
-      const mined = stepMiner(cave, now());
-      const turrets = stepTurrets(cave, now());
-      const grounded = stepGroundItems(cave, now());
-      const healed = stepPotions(cave, now());
-      const revived = stepDummies(cave, now());
-      const graves = stepGraves(cave, now());
-      return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined || turrets || grounded || healed || revived || graves;
+      return stepCave(cave, now);
     },
 
     // Devolve true se a seleção mudou.

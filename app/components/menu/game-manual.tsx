@@ -1,22 +1,20 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { ItemIcon } from "@/app/components/cave/item-icon";
+import { useState } from "react";
 import { MenuPanel } from "@/app/components/menu/menu-panel";
-import { SHEETS, type Sheet } from "@/app/lib/sprites";
-import { REWARD } from "@/app/game/miner";
-import { TEAM_LIMITS } from "@/app/types/structure";
+import { TutorialPlayer } from "@/app/components/menu/tutorial-player";
+import { SHEETS } from "@/app/lib/sprites";
+import { TUTORIAL_PAGES } from "@/app/lib/tutorial/pages";
+import type { Scene } from "@/app/lib/tutorial/script";
 
-// Manual do jogo (a estante da casa): um livro curto, uma página por vez, com "anterior" e "próxima".
-// Os prints ficam em public/manual em WebP pequeno e só baixam quando o manual abre (nada pesa na tela inicial).
-
-type Art = { frame: string; sheet: Sheet };
-type Page = { tab: string; title: string; text: ReactNode[]; shots?: string[]; art?: Art[] };
+// Manual do jogo (a estante da casa): uma regra por página, encenada com balões (app/lib/tutorial), com
+// "anterior" e "próxima". As folhas de arte só baixam quando a página que as usa abre.
 
 const KEYS: [string, string][] = [
   ["W A S D", "andar"],
   ["Espaço", "bater, minerar e atirar"],
-  ["F", "loja, pegar bandeira, encaixar bateria"],
+  ["Clique direito", "dash, giro ou mira (conforme a arma)"],
+  ["F", "loja, bandeira, bateria, saque, curar, detonar C4"],
   ["1 a 9", "trocar de item"],
   ["R", "recarregar"],
   ["C", "construir"],
@@ -26,78 +24,26 @@ const KEYS: [string, string][] = [
   ["Esc", "menu"],
 ];
 
+type Page = { tab: string; title: string; scene?: Scene; shot?: string };
+
+// A página da loja mostra também a foto da loja aberta.
 const PAGES: Page[] = [
-  {
-    tab: "Objetivo",
-    title: "Capture a bandeira",
-    shots: ["objetivo"],
-    text: [
-      "São dois times, vermelho e azul, cada um com uma casa e uma bandeira dentro dela.",
-      "Pegue a bandeira do inimigo e leve até a sua casa. Ganha quem fizer os pontos da sala primeiro.",
-    ],
-  },
-  {
-    tab: "Minerar",
-    title: "Junte materiais",
-    shots: ["minerar"],
-    text: [
-      "Todo mundo começa sem nada. Bata nas paredes de pedra (Espaço) e cada bloco vira 1 material.",
-      "O minério azul só quebra com a picareta e dá material industrial, que compra as coisas mais fortes.",
-    ],
-  },
-  {
-    tab: "Loja",
-    title: "Compre na loja da casa",
-    shots: ["loja-f", "loja"],
-    text: [
-      "Dentro da sua casa, chegue perto da loja e aperte F.",
-      "Comece pela picareta. Depois vêm espada, machado, arco, pistola e, por último, shotgun e sniper.",
-    ],
-  },
-  {
-    tab: "Base",
-    title: "Monte a sua base",
-    art: [
-      { frame: "armazem", sheet: SHEETS.vermelho },
-      { frame: "muro", sheet: SHEETS.vermelho },
-      { frame: "portao", sheet: SHEETS.vermelho },
-      { frame: "torreta", sheet: SHEETS.torretaVermelho },
-    ],
-    text: [
-      "Compre o armazém na loja e coloque perto da casa: ele guarda os materiais do time.",
-      "Aperte C para escolher muro, portão, torre ou torreta e clique onde quer pôr.",
-      `Cada time pode ter até ${TEAM_LIMITS[0].max} muros e portões e ${TEAM_LIMITS[1].max} torretas.`,
-    ],
-  },
-  {
-    tab: "Mineradora",
-    title: "Ligue a mineradora",
-    art: [
-      { frame: "bateria", sheet: SHEETS.itens },
-      { frame: "off", sheet: SHEETS.mineradora },
-    ],
-    text: [
-      "A mineradora fica no meio do mapa. Compre a bateria na loja, leve até ela e aperte F no encaixe.",
-      `Fique 30 segundos no círculo azul. Quem estiver no controle no fim ganha ${REWARD.industrial} de industrial e ${REWARD.points} materiais.`,
-      "O outro time recebe um alerta e vai tentar te tirar de lá.",
-    ],
-  },
-  {
-    tab: "Bandeira",
-    title: "Leve a bandeira para casa",
-    art: [
-      { frame: "bandeira-1", sheet: SHEETS.azul },
-      { frame: "porta", sheet: SHEETS.vermelho },
-      { frame: "bandeira-1", sheet: SHEETS.vermelho },
-    ],
-    text: [
-      "Ache a casa inimiga, entre pela porta e aperte F perto da bandeira.",
-      "Com ela na mão você não usa armas. Leve até dentro da sua casa para fazer o ponto.",
-      "Se você morrer, a bandeira cai. Depois de 10 segundos no chão, ela volta para a casa do dono.",
-    ],
-  },
-  { tab: "Teclas", title: "Teclas", text: [] },
+  ...TUTORIAL_PAGES.map((page) => (page.tab === "Loja" ? { ...page, shot: "loja" } : page)),
+  { tab: "Teclas", title: "Teclas" },
 ];
+
+function KeyList() {
+  return (
+    <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-sm">
+      {KEYS.map(([key, what]) => (
+        <div key={key} className="contents">
+          <dt className="justify-self-start border-2 border-[#fbbf24]/70 bg-[#0b0710] px-1.5 text-xs font-black text-[#fde68a]">{key}</dt>
+          <dd className="text-violet-100">{what}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 export function GameManual() {
   const [index, setIndex] = useState(0);
@@ -120,29 +66,10 @@ export function GameManual() {
       </nav>
       <article className="flex min-h-[18rem] flex-col gap-3">
         <h3 className="text-lg font-black text-white">{page.title}</h3>
-        {page.shots?.map((name) => (
+        {page.scene ? <TutorialPlayer key={page.tab} scene={page.scene} /> : <KeyList />}
+        {page.shot && (
           // eslint-disable-next-line @next/next/no-img-element -- print pequeno em WebP, baixado só com o manual aberto
-          <img key={name} src={`/manual/${name}.webp`} alt="" loading="lazy" className="w-full border-2 border-[#3b2a4f]" style={{ imageRendering: "pixelated" }} />
-        ))}
-        {page.art && (
-          <div className="flex items-end justify-center gap-4 border-2 border-[#3b2a4f] bg-[#0b0710] p-3">
-            {page.art.map((art, i) => (
-              <ItemIcon key={i} frame={art.frame} sheet={art.sheet} style={{ width: art.sheet.frames[art.frame].w * 3, height: art.sheet.frames[art.frame].h * 3 }} />
-            ))}
-          </div>
-        )}
-        {page.text.map((line) => (
-          <p key={line as string} className="text-sm leading-relaxed text-violet-100">{line}</p>
-        ))}
-        {page.tab === "Teclas" && (
-          <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1.5 text-sm">
-            {KEYS.map(([key, what]) => (
-              <div key={key} className="contents">
-                <dt className="justify-self-start border-2 border-[#fbbf24]/70 bg-[#0b0710] px-1.5 text-xs font-black text-[#fde68a]">{key}</dt>
-                <dd className="text-violet-100">{what}</dd>
-              </div>
-            ))}
-          </dl>
+          <img src={`/manual/${page.shot}.webp`} alt="A loja aberta" loading="lazy" className="w-full border-2 border-[#3b2a4f]" style={{ imageRendering: "pixelated" }} />
         )}
       </article>
       <div className="flex items-center justify-between gap-2">
