@@ -5,6 +5,7 @@ import { parseClientMessage, type ClientMessage } from "@/app/lib/room-messages"
 import { createCaveSession, type CaveSession } from "@/app/services/cave-session";
 import { handleGameMessage, type Game } from "@/app/services/game-messages";
 import { createViewSender, send } from "@/app/services/view-sender";
+import { sendChat } from "@/app/services/chat-sender";
 import { acceptsViewDelta } from "@/app/lib/view-delta";
 import type { LootRule } from "@/app/types/loot";
 
@@ -100,6 +101,11 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWi
       return true;
     }
     const room = roomOf.get(playerId);
+    if (message.type === "chat") {
+      // Só durante a partida.
+      if (room?.game) sendChat(room, playerId, message.channel, message.text);
+      return true;
+    }
     if (message.type === "lobbyTeam" && room) {
       const result = setLobbyTeam(room.lobby, playerId, message.team);
       if (!result.ok) return fail(socket, result.error), true;

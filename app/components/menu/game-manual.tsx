@@ -20,6 +20,7 @@ const KEYS: [string, string][] = [
   ["C", "construir"],
   ["Tab", "mochila"],
   ["M", "mapa"],
+  ["Enter", "chat (Tab troca entre todos e equipe)"],
   ["G", "soltar a bandeira"],
   ["Esc", "menu"],
 ];

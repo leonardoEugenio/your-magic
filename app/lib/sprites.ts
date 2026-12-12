@@ -37,6 +37,7 @@ import hudConstrucao from "@/public/sprites/hud/construcao.json";
 import cenariosMenu from "@/public/sprites/cenarios/menu.json";
 import hudLogo from "@/public/sprites/hud/logo.json";
 import hudTopo from "@/public/sprites/hud/topo.json";
+import hudChat from "@/public/sprites/hud/chat.json";
 import type { ArmorLook } from "@/app/types/weapon";
 
 // Arte pronta em PNG (spritesheets gerados pela skill pixel-art, em
@@ -110,6 +111,8 @@ export const SHEETS = {
   // Logo do jogo em pixel art (menu principal): as palavras "your" e "magic".
   hudLogo: sheet("/sprites/hud/logo.png", hudLogo as RawSheet),
   hudTopo: sheet("/sprites/hud/topo.png", hudTopo as RawSheet),
+  // be60: a moldura e os ícones do chat.
+  hudChat: sheet("/sprites/hud/chat.png", hudChat as RawSheet),
 };
 
 export type SheetName = keyof typeof SHEETS;

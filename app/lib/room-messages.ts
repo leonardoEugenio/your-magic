@@ -12,6 +12,7 @@ import type { BuildResult } from "@/app/game/structures";
 import type { SlotStatus } from "@/app/types/weapon";
 import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "@/app/lib/weapon-schema";
 import { TEAMS, type RoomError } from "@/app/types/room";
+import { CHAT_CHANNELS, CHAT_MAX_LENGTH, type ChatEntry } from "@/app/types/chat";
 import type { SentView } from "@/app/lib/view-delta";
 import { CAPTURE_GOALS, CODE_LENGTH, PASSWORD_MAX, ROOM_NAME_MAX, type LobbyError, type LobbyView, type RoomSummary } from "@/app/game/lobby";
 
@@ -26,6 +27,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("leaveRoom") }),
   z.object({ type: z.literal("lobbyTeam"), team: z.enum(TEAMS) }),
   z.object({ type: z.literal("startMatch") }),
+  // be60: chat da partida, para todos ou só para o time.
+  z.object({ type: z.literal("chat"), channel: z.enum(CHAT_CHANNELS), text: z.string().trim().min(1).max(CHAT_MAX_LENGTH) }),
   // Um passo de movimento livre (be15): direção em cada eixo e o número do pedido.
   z.object({ type: z.literal("move"), dx: z.number().int().min(-1).max(1), dy: z.number().int().min(-1).max(1), seq: z.number().int().min(0) }),
   z.object({ type: z.literal("attack"), angle: z.number().finite().min(-180).max(180), special: z.boolean().optional() }),
@@ -169,6 +172,8 @@ export type ServerMessage =
   | { type: "lobby"; lobby: LobbyView }
   // Saiu da sala (pediu, ou a conexão da sala acabou): volta para a tela inicial.
   | { type: "left" }
+  // be60: mensagem de chat (o servidor só a manda a quem pode ler).
+  | { type: "chat"; entry: ChatEntry }
   // A tela em pedaços (só o que mudou): o navegador a remonta com decodeView (view-delta.ts).
   | { type: "view"; view: SentView }
   | { type: "pong"; t: number }

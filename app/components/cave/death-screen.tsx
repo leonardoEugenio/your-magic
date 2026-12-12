@@ -26,7 +26,8 @@ export function DeathScreen({ death, onRespawn }: DeathScreenProps) {
   useEffect(() => {
     if (!ready) return;
     function onKey(event: KeyboardEvent) {
-      if (event.key !== " " && event.key !== "Enter") return;
+      // be60: o Enter é do chat, e o espaço escrito nele não renasce.
+      if (event.key !== " " || event.target instanceof HTMLInputElement) return;
       event.preventDefault();
       if (!event.repeat) onRespawn();
     }
@@ -69,7 +70,10 @@ function DeathText({ reason, ready, seconds, onRespawn }: { reason: string; read
         {ready ? (
           <button
             type="button"
-            autoFocus
+            // Sem roubar o foco de quem está escrevendo no chat.
+            ref={(button) => {
+              if (!(document.activeElement instanceof HTMLInputElement)) button?.focus();
+            }}
             onClick={(event) => {
               event.currentTarget.blur();
               onRespawn();

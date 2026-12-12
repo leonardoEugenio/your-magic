@@ -8,6 +8,7 @@ import { useScopeState } from "@/app/hooks/use-scope";
 import { useLobby } from "@/app/hooks/use-lobby";
 import { createSelfMotion, predictStep, reconcile, speedOf, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
 import { useNotice } from "@/app/hooks/use-notice";
+import { useChatLog } from "@/app/hooks/use-chat";
 import { useDryFire } from "@/app/hooks/use-dry-fire-hint";
 import { connectSocket, socketUrl } from "@/app/lib/reconnecting-socket";
 import { angleDifference, createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
@@ -42,6 +43,7 @@ export function useRoom() {
   // Erro da API da IA para o toast; `id` muda a cada erro (reinicia o tempo).
   const { notice, showNotice, dismissNotice } = useNotice();
   const { dryFireId, playSounds } = useDryFire();
+  const { messages: chat, receive: receiveChat, clear: clearChat } = useChatLog();
   const [apiError, setApiError] = useState<{ id: number; text: string } | null>(null);
 
   const send = useCallback((message: ClientMessage) => {
@@ -69,6 +71,7 @@ export function useRoom() {
       // be29: sons do mundo ao alcance: tocam direto, sem passar pelo estado do React.
       if (message.type === "sounds") return playSounds(message.sounds, viewRef.current);
       if (message.type === "notice") return showNotice(message.code);
+      if (message.type === "chat") return receiveChat(message.entry);
       if (message.type === "error") return setError(message.message);
       setError(null);
       if (handleRoom(message)) {
@@ -76,6 +79,7 @@ export function useRoom() {
         if (message.type === "left" || (message.type === "lobby" && message.lobby.phase === "lobby")) {
           viewRef.current = null;
           setView(null);
+          clearChat();
         }
         return;
       }
@@ -105,7 +109,7 @@ export function useRoom() {
       // Mesmo caminho de "saiu da sala": tela inicial, sem caverna.
       onClose: () => (setConnected(false), onMessage(new MessageEvent("message", { data: JSON.stringify({ type: "left" }) }))),
     });
-  }, [selfMotion, showNotice, playSounds, handleRoom]);
+  }, [selfMotion, showNotice, playSounds, handleRoom, receiveChat, clearChat]);
 
 
   // Botão direito segurado com arma de luneta: mirando (a tela se afasta, anda a 1/3).
@@ -179,7 +183,7 @@ export function useRoom() {
   const dismissApiError = useCallback(() => setApiError(null), []);
 
   return {
-    selfMotion, send, scoping, scope, draw,
+    selfMotion, send, chat, scoping, scope, draw,
     connected,
     rooms,
     view,

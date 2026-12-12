@@ -3,6 +3,8 @@
 import { fKeyAction } from "@/app/lib/f-key";
 import { useCallback, useEffect, useState } from "react";
 import { CaveHud } from "@/app/components/cave/cave-hud";
+import { ChatBox } from "@/app/components/cave/chat-box";
+import { useChatOpen } from "@/app/hooks/use-chat";
 import { GameMenu } from "@/app/components/cave/game-menu";
 import { useGameMenu, useGameMenuKey } from "@/app/hooks/use-game-menu";
 import { DeathScreen } from "@/app/components/cave/death-screen";
@@ -48,7 +50,7 @@ const FORGE_ENABLED = isForgeEnabled(process.env.NEXT_PUBLIC_WEAPON_FORGE);
 export default function Home() {
 
   const {
-    selfMotion, send,
+    selfMotion, send, chat,
     connected,
     rooms,
     view,
@@ -108,6 +110,8 @@ export default function Home() {
     setCheatsOpen(false);
   }, []);
   useGameMenuKey(menu, view === null || teamsOpen || cheatsOpen || shopOpen || inventory.open || worldMap.open || building.active || building.wheelOpen, closeTeamsAndCheats);
+  // Chat (Enter): não abre com outra janela na frente; aberto, as teclas do jogo param.
+  const chatBox = useChatOpen(view === null || teamsOpen || cheatsOpen || shopOpen || inventory.open || worldMap.open || menu.open);
   // Cada botão do menu fecha o menu e faz o que diz.
   const fromMenu = (action: () => void) => () => {
     menu.setOpen(false);
@@ -130,7 +134,7 @@ export default function Home() {
     shop.hide();
     building.placeWarehouse();
   };
-  useMoveKeys(view !== null && !view.death && !teamsOpen && !shopOpen && !inventory.open && !worldMap.open && !menu.open, {
+  useMoveKeys(view !== null && !view.death && !teamsOpen && !shopOpen && !inventory.open && !worldMap.open && !menu.open && !chatBox.open, {
     onMove: move,
     onAttack: attack,
     onSelectSlot: selectSlot,
@@ -171,6 +175,7 @@ export default function Home() {
           {view.minerGrace && <MinerGraceAlert view={view} />}
           <FlagArrow view={view} hidden={notice !== null} />
         </div>
+        <ChatBox messages={chat} open={chatBox.open} team={view.team} onSend={(channel, text) => send({ type: "chat", channel, text })} onClose={chatBox.close} />
         {view.match && <MatchResult match={view.match} team={view.team} />}
         {view.death && <DeathScreen key={view.death.remainingMs} death={view.death} onRespawn={respawn} />}
         {revealed && <ForgeReveal key={revealed.id} slot={revealed.slot} onClose={dismissReveal} />}
