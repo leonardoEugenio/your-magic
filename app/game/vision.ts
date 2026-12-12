@@ -16,7 +16,7 @@ import { MAX_HEALTH, VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import { sightBlockers, structureView } from "@/app/game/structures";
 import { aimingScope } from "@/app/game/scope";
 import { flagInReach, flagView } from "@/app/game/ctf";
-import { rememberForTeam } from "@/app/game/team-memory";
+import { rememberForPlayer } from "@/app/game/player-memory";
 import { minerTimer, remainingSeconds } from "@/app/game/miner";
 import { elevatedRadius, inRoom, roofSeenFromGround, seenFromRoof, seesPlayer } from "@/app/game/house";
 import type { Team } from "@/app/types/room";
@@ -335,13 +335,13 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),
     ...(minerGrace(cave, me.team) && { minerGrace: minerGrace(cave, me.team) }),
     allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead && !other.dummy).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),
-    // Memória do time (o "ver tudo" não conta como explorado).
-    ...(!reveal && teamMemoryView(cave, me.team, playerId, sightRows)),
+    // Memória do próprio jogador (o "ver tudo" não conta como explorado).
+    ...(!reveal && memoryView(cave, me.team, playerId, sightRows)),
     ...flagView(cave, now, (x, y) => reveal || (sightRows[y]?.[x] ?? HIDDEN) !== HIDDEN, me.exact),
   };
 }
 
-function teamMemoryView(cave: Cave, team: Team, playerId: string, sightRows: string[]) {
-  const { rows, version } = rememberForTeam(cave, team, playerId, sightRows);
-  return { teamRows: rows, teamVersion: version };
+function memoryView(cave: Cave, team: Team, playerId: string, sightRows: string[]) {
+  const { rows, version } = rememberForPlayer(cave, team, playerId, sightRows);
+  return { memoryRows: rows, memoryVersion: version };
 }

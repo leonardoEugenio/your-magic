@@ -40,7 +40,7 @@ export function rememberView(explored: Explored, view: PlayerView, sightKnown = 
   return next ?? explored;
 }
 
-// A memória do time como chega do servidor: uma linha por fileira do mapa, espaço = nunca visto.
+// A memória do mapa como chega do servidor: uma linha por fileira do mapa, espaço = nunca visto.
 export function exploredFromRows(rows: string[]): Explored {
   const explored = new Map<string, CellChar>();
   rows.forEach((row, y) => {

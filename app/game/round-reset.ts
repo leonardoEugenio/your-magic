@@ -1,6 +1,7 @@
 import { isBreakable } from "@/app/game/blocks";
 import { setCell } from "@/app/game/grid";
 import { respawnPlayer } from "@/app/game/health";
+import { refreshMemories } from "@/app/game/player-memory";
 import { findSpawn } from "@/app/game/spawn";
 import type { Cave, CavePlayer } from "@/app/types/cave";
 
@@ -18,10 +19,15 @@ export function resetRound(cave: Cave): void {
 
 // Volta cada bloco quebrável do começo da partida e apaga as rachaduras. Onde há construção, o buraco fica.
 function restoreMinedBlocks(cave: Cave) {
+  const restored: number[] = [];
   cave.startCells.forEach((cell, index) => {
-    if (isBreakable(cell) && !cave.structures.has(index)) setCell(cave.map, index, cell);
+    if (!isBreakable(cell) || cave.structures.has(index)) return;
+    setCell(cave.map, index, cell);
+    restored.push(index);
   });
   cave.wallDamage.clear();
+  // be58: a penumbra de quem já viu esses blocos também volta.
+  refreshMemories(cave, restored);
 }
 
 function sendToBase(cave: Cave, player: CavePlayer) {

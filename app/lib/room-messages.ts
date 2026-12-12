@@ -190,10 +190,10 @@ export function omitUnchangedSight(view: PlayerView, lastSent: string[] | undefi
   return { ...view, sightRows: undefined };
 }
 
-// Tela (be20): view sem a visão do mapa reaproveita a última recebida (e a memória do time também).
-export function withLastSight(view: PlayerView, lastReceived: string[] | undefined, lastTeam?: string[]): PlayerView {
+// Tela (be20): view sem a visão do mapa reaproveita a última recebida (e a memória do mapa também).
+export function withLastSight(view: PlayerView, lastReceived: string[] | undefined, lastMemory?: string[]): PlayerView {
   const sight = view.sightRows || !lastReceived ? view : { ...view, sightRows: lastReceived };
-  return sight.teamRows || !lastTeam || view.teamVersion === undefined ? sight : { ...sight, teamRows: lastTeam };
+  return sight.memoryRows || !lastMemory || view.memoryVersion === undefined ? sight : { ...sight, memoryRows: lastMemory };
 }
 
 export function parseClientMessage(raw: string): ClientMessage | null {

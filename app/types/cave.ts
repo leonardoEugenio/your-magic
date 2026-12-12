@@ -454,10 +454,10 @@ export type PlayerView = {
   // Parceiros de time vivos, onde estiverem no mapa (o minimapa e as setas da borda
   // da tela mostram). Inimigo nunca vem aqui.
   allies?: { username: string; x: number; y: number }[];
-  // Memória do mapa do time (o que alguém do time já viu; espaço = nunca visto) e a
+  // Memória do mapa do jogador (o que ele já viu; espaço = nunca visto) e a
   // versão dela. As linhas só vêm quando a versão muda; sem elas, vale a última recebida.
-  teamRows?: string[];
-  teamVersion?: number;
+  memoryRows?: string[];
+  memoryVersion?: number;
   // Número da partida (muda a cada mapa novo): a tela esquece o mapa lembrado quando ele muda.
   round?: number;
   // Pique bandeira: onde está a bandeira de cada time. Caída só vem se estiver à vista;

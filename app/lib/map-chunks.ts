@@ -72,16 +72,17 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
   // cujas bordas dependem delas). Visão igual: nenhuma. Antes, toda célula à vista
   // era conferida a cada view (o mapa inteiro, com o "ver tudo" ligado).
   let lastSight: string[] | undefined;
-  // Células da memória já conferidas: o que um parceiro explora longe aparece pintado.
-  const remembered = new Set<string>();
+  // Como cada célula da memória estava da última vez: nova ou mudada (be58: os blocos
+  // que voltam depois de um ponto) é conferida, mesmo longe da janela.
+  const remembered = new Map<string, string>();
   let lastExplored: Explored | undefined;
   function newlyExplored(explored: Explored): [number, number][] {
     const cells: [number, number][] = [];
     if (explored === lastExplored) return cells;
     lastExplored = explored;
-    for (const key of explored.keys()) {
-      if (remembered.has(key)) continue;
-      remembered.add(key);
+    for (const [key, char] of explored) {
+      if (remembered.get(key) === char) continue;
+      remembered.set(key, char);
       const [x, y] = key.split(",").map(Number);
       cells.push([x, y - 1], [x, y], [x, y + 1]);
     }

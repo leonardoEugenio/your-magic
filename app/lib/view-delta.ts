@@ -4,16 +4,16 @@ import type { PlayerView } from "@/app/types/cave";
 // remontada no navegador é igual à que o servidor montou).
 // - `same`: partes iguais às da tela anterior; o navegador reaproveita as dele (o mesmo objeto, então o
 //   React nem redesenha o que depende só delas).
-// - `sightPatch` / `teamPatch`: só as linhas da visão do mapa / da memória do time que mudaram.
-// - Visão ou memória do time ausentes (sem patch): continuam as últimas recebidas, como antes (be20).
+// - `sightPatch` / `memoryPatch`: só as linhas da visão do mapa / da memória do mapa que mudaram.
+// - Visão ou memória do mapa ausentes (sem patch): continuam as últimas recebidas, como antes (be20).
 export type SentView = Partial<PlayerView> & {
   same?: string[];
   sightPatch?: Record<number, string>;
-  teamPatch?: Record<number, string>;
+  memoryPatch?: Record<number, string>;
 };
 
 // O que já foi enviado a um jogador (no servidor). `lastText`: a última tela inteira (formato antigo).
-export type DeltaMemory = { fields: Map<string, string>; sight?: string[]; team?: string[]; teamVersion?: number; lastText?: string };
+export type DeltaMemory = { fields: Map<string, string>; sight?: string[]; explored?: string[]; memoryVersion?: number; lastText?: string };
 
 // O navegador que sabe remontar a tela em pedaços pede o formato novo ao conectar (`?v=2`). Quem não pede
 // (uma aba aberta com o código anterior, durante um deploy) continua recebendo a tela inteira.
@@ -45,7 +45,7 @@ export function encodeView(view: PlayerView, memory: DeltaMemory): string | null
   const fields = new Map<string, string>();
   let changed = false;
   for (const [key, value] of Object.entries(view)) {
-    if (value === undefined || key === "sightRows" || key === "teamRows") continue;
+    if (value === undefined || key === "sightRows" || key === "memoryRows") continue;
     const json = JSON.stringify(value);
     fields.set(key, json);
     if (memory.fields.get(key) === json) same.push(key);
@@ -62,11 +62,11 @@ export function encodeView(view: PlayerView, memory: DeltaMemory): string | null
     memory.sight = view.sightRows;
     changed = true;
   }
-  if (view.teamRows && view.teamVersion !== memory.teamVersion) {
-    const patch = rowPatch(view.teamRows, memory.team);
-    if (!patch || Object.keys(patch).length > 0) parts.push(patch ? `"teamPatch":${JSON.stringify(patch)}` : `"teamRows":${JSON.stringify(view.teamRows)}`);
-    memory.team = view.teamRows;
-    memory.teamVersion = view.teamVersion;
+  if (view.memoryRows && view.memoryVersion !== memory.memoryVersion) {
+    const patch = rowPatch(view.memoryRows, memory.explored);
+    if (!patch || Object.keys(patch).length > 0) parts.push(patch ? `"memoryPatch":${JSON.stringify(patch)}` : `"memoryRows":${JSON.stringify(view.memoryRows)}`);
+    memory.explored = view.memoryRows;
+    memory.memoryVersion = view.memoryVersion;
   }
   if (!changed) return null;
   if (same.length > 0) parts.push(`"same":${JSON.stringify(same)}`);
@@ -77,10 +77,10 @@ export function encodeView(view: PlayerView, memory: DeltaMemory): string | null
 // do time quando a versão é a mesma; null se o texto é igual ao da última enviada.
 export function encodeFullView(view: PlayerView, memory: DeltaMemory): string | null {
   const sameSight = view.sightRows !== undefined && memory.sight !== undefined && sameRows(view.sightRows, memory.sight);
-  const sameTeam = view.teamVersion !== undefined && memory.teamVersion === view.teamVersion;
-  const text = JSON.stringify({ type: "view", view: { ...view, ...(sameSight && { sightRows: undefined }), ...(sameTeam && { teamRows: undefined }) } });
+  const sameMemory = view.memoryVersion !== undefined && memory.memoryVersion === view.memoryVersion;
+  const text = JSON.stringify({ type: "view", view: { ...view, ...(sameSight && { sightRows: undefined }), ...(sameMemory && { memoryRows: undefined }) } });
   if (view.sightRows) memory.sight = view.sightRows;
-  if (view.teamVersion !== undefined) memory.teamVersion = view.teamVersion;
+  if (view.memoryVersion !== undefined) memory.memoryVersion = view.memoryVersion;
   if (text === memory.lastText) return null;
   memory.lastText = text;
   return text;
@@ -94,11 +94,11 @@ function applyPatch(rows: string[], patch: Record<number, string>): string[] {
 
 // Navegador: a tela inteira, a partir dos pedaços e da tela anterior.
 export function decodeView(sent: SentView, previous: PlayerView | null): PlayerView {
-  const { same, sightPatch, teamPatch, ...rest } = sent;
+  const { same, sightPatch, memoryPatch, ...rest } = sent;
   const view = rest as Record<string, unknown>;
   if (previous && same) for (const key of same) view[key] = (previous as Record<string, unknown>)[key];
   const merged = view as PlayerView;
   if (!merged.sightRows && previous?.sightRows) merged.sightRows = sightPatch ? applyPatch(previous.sightRows, sightPatch) : previous.sightRows;
-  if (!merged.teamRows && previous?.teamRows && merged.teamVersion !== undefined) merged.teamRows = teamPatch ? applyPatch(previous.teamRows, teamPatch) : previous.teamRows;
+  if (!merged.memoryRows && previous?.memoryRows && merged.memoryVersion !== undefined) merged.memoryRows = memoryPatch ? applyPatch(previous.memoryRows, memoryPatch) : previous.memoryRows;
   return merged;
 }

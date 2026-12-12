@@ -4,9 +4,9 @@ import type { CellChar, PlayerView } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 
 // Desenho do mapa (minimapa e mapa do M), só aparência: uma célula = um quadradinho.
-// O que o seu time nunca viu fica preto; o explorado aparece apagado (memória) e o
+// O que você nunca viu fica preto; o explorado aparece apagado (memória) e o
 // que você enxerga agora, mais claro. Por cima: você, os parceiros, a sua bandeira e
-// a bandeira inimiga, essa só se alguém do seu time já viu a casa dela.
+// a bandeira inimiga, essa só se você já viu a casa dela.
 
 export type MapArea = { x: number; y: number; w: number; h: number };
 
@@ -53,7 +53,7 @@ export function drawMap(ctx: CanvasRenderingContext2D, view: PlayerView, explore
   const at = (point: { x: number; y: number }) => [(point.x - area.x + 0.5) * cell, (point.y - area.y + 0.5) * cell] as const;
   const enemy: Team = view.team === "vermelho" ? "azul" : "vermelho";
   const flags = flagsOf(view);
-  // A bandeira inimiga só aparece se a casa dela já foi vista pelo seu time.
+  // A bandeira inimiga só aparece se você já viu a casa dela.
   const enemyFlag = flags[enemy];
   if (flags[view.team]) drawFlag(ctx, ...at(flags[view.team]!), cell, TEAM_COLOR[view.team]);
   if (enemyFlag && known(enemyFlag.x, enemyFlag.y)) drawFlag(ctx, ...at(enemyFlag), cell, TEAM_COLOR[enemy]);
