@@ -1,4 +1,4 @@
-import type { CSSProperties } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { ItemIcon } from "@/app/components/cave/item-icon";
 import { HIGHLIGHT, KeyedText, type HighlightTone } from "@/app/components/cave/highlight";
 import { SHEETS } from "@/app/lib/sprites";
@@ -48,9 +48,14 @@ function ParchmentBack({ px }: { px: number }) {
   );
 }
 
-// O pergaminho com o texto (cada "\n" é uma linha, centrada) e a tecla dourada. `detail` (be51): linhas de
-// explicação embaixo, em letra menor.
-function Parchment({ text, detail, size }: { text: string; detail?: string; size: BalloonSize }) {
+const detailLines = (detail: ReactNode): ReactNode[] => {
+  if (typeof detail === "string") return detail.split("\n");
+  return detail ? [detail] : [];
+};
+
+// O pergaminho com o texto (cada "\n" é uma linha, centrada) e a tecla dourada. `detail` (be51): o que vai
+// embaixo, em letra menor: linhas de explicação ou um conteúdo pronto, como o preço com ícones (be61).
+function Parchment({ text, detail, size }: { text: string; detail?: ReactNode; size: BalloonSize }) {
   const { px, text: textSize, detail: detailSize } = SIZES[size];
   return (
     <div className="relative flex items-center justify-center" style={{ minHeight: ART_H * px, padding: `${4 * px}px ${7 * px}px` }}>
@@ -61,8 +66,8 @@ function Parchment({ text, detail, size }: { text: string; detail?: string; size
             <KeyedText text={line} />
           </span>
         ))}
-        {detail?.split("\n").map((line) => (
-          <span key={line} data-line data-detail className={`font-bold ${detailSize}`}>
+        {detailLines(detail).map((line, index) => (
+          <span key={index} data-line data-detail className={`font-bold ${detailSize}`}>
             {line}
           </span>
         ))}
@@ -80,7 +85,7 @@ type Props = {
   at?: Position;
   size?: BalloonSize;
   // be51: explicação embaixo do convite, em letra menor.
-  detail?: string;
+  detail?: ReactNode;
 };
 
 export function HelpBalloon({ text, detail, tone, hud, at, size = "normal" }: Props) {

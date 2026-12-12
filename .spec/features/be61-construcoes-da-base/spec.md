@@ -25,10 +25,11 @@ pela loja.
 - **E** o time não tem estoque, não constrói peças e o armazém não é vendido na loja nem aparece no modo construir
 
 #### AC-558 — Perto dele, o balão diz o que falta
+<!-- Alterado por ajuste direto depois da be61: o preço saiu do título e virou uma segunda linha menor, com ícones (era "F: Para consertar (60 materiais) o Armazém"). -->
 
 - **Dado** um jogador dentro da própria casa, ao alcance do armazém quebrado
 - **Quando** a tela desenha os convites
-- **Então** o balão sobre o armazém diz "F: Para consertar (60 materiais) o Armazém", só com o que ainda falta
+- **Então** o balão sobre o armazém diz "F: Para consertar o Armazém" e, na linha de baixo, em letra menor, a quantidade que falta de cada material ao lado do ícone dele (60 materiais)
 - **E** quem está fora da casa, ou é do outro time, não recebe o convite
 
 #### AC-559 — F entrega o que o jogador tem, até completar
@@ -50,10 +51,11 @@ pela loja.
 Como jogador, quero uma estação de cura na minha casa, para recuperar vida sem gastar poção.
 
 #### AC-561 — A estação nasce quebrada no meio da parede oposta à loja e é consertada com F
+<!-- Alterado por ajuste direto depois da be61: o preço saiu do título e virou uma segunda linha menor, com ícones. -->
 
 - **Dado** uma partida nova
 - **Quando** um jogador do time chega perto dela (meio da parede de baixo, dentro do cômodo) e aperta F
-- **Então** o balão diz "F: Para consertar (50 materiais e 20 industriais) a Estação de Cura" e o F entrega o que ele tem, até completar 50 materiais e 20 industriais
+- **Então** o balão diz "F: Para consertar a Estação de Cura", com o que falta embaixo (50 materiais e 20 industriais, cada um com o ícone), e o F entrega o que ele tem, até completar 50 materiais e 20 industriais
 
 #### AC-562 — Pronta, ela é um círculo verde no chão com a cruz médica
 

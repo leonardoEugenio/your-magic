@@ -15,7 +15,6 @@ import { base } from "@/app/lib/tutorial/scenes-base";
 import { createWorld, HOMES, type World } from "@/app/lib/tutorial/world";
 import type { BaseBuildingId } from "@/app/types/base-building";
 import type { Team } from "@/app/types/room";
-
 // be61 na tela: os balões de conserto, a estação no chão e o "+5" de quem se cura. A view vem do motor de
 // verdade (a mesma que o servidor manda).
 
@@ -30,19 +29,17 @@ function besideBuilding(building: BaseBuildingId, team: Team = "vermelho") {
 }
 
 const viewOf = (world: World) => buildView(world.cave, "eu", 0);
-const balloonText = () => screen.getByRole("status").textContent;
+const balloonLines = () => [...screen.getByRole("status").querySelectorAll("[data-line]")].map((line) => line.textContent);
+const balloonIcons = () => [...screen.getByRole("status").querySelectorAll("[data-detail] [data-item-icon]")].map((icon) => icon.getAttribute("data-item-icon"));
 // Um PIXI de mentira: os sprites só guardam o que a cena põe neles (a textura é o nome do quadro).
 class FakeNode {
   children: FakeNode[] = [];
   texture: string | null = null;
   visible = true;
-  anchor = { set: () => {} };
-  scale = { set: () => {} };
+  anchor = { set: () => {} }; scale = { set: () => {} };
   position = { x: 0, y: 0, set: (x: number, y: number) => Object.assign(this.position, { x, y }) };
   addChild = (...children: FakeNode[]) => this.children.push(...children);
-  ellipse = () => this;
-  rect = () => this;
-  fill = () => this;
+  ellipse = () => this; rect = () => this; fill = () => this;
 }
 const PIXI = { Sprite: FakeNode, Container: FakeNode, Graphics: FakeNode } as unknown as Parameters<typeof createActors>[0];
 const frames = ((_sheet: unknown, name: string) => name) as unknown as Parameters<typeof createActors>[2];
@@ -57,13 +54,14 @@ describe("be61 — balões de conserto", () => {
     const balloon = screen.getByRole("status");
     expect(balloon).toHaveAttribute("data-hud", "repair-hint");
     expect(balloon).toHaveAttribute("data-at", `${spot.x},${spot.y}`);
-    expect(balloonText()).toBe("F: Para consertar (60 materiais) o Armazém");
+    expect(balloonLines()).toEqual(["F: Para consertar o Armazém", "60materiais"]);
+    expect(balloonIcons()).toEqual(["material"]);
     expect(balloon.querySelector("[data-key='F']")).not.toBeNull();
     expect(fKeyAction(viewOf(world))).toBe("server");
 
     repair(world.cave, Object.assign(me, { points: 25 }));
     rerender(<HelpHints view={viewOf(world)} />);
-    expect(balloonText()).toBe("F: Para consertar (35 materiais) o Armazém");
+    expect(balloonLines()).toEqual(["F: Para consertar o Armazém", "35materiais"]);
   });
 
   it("@spec:AC-558 fora do alcance ou sendo do outro time, não há convite", () => {
@@ -80,12 +78,13 @@ describe("be61 — balões de conserto", () => {
     const { world, me, spot } = besideBuilding("estacao_cura");
     const { rerender } = render(<HelpHints view={viewOf(world)} />);
     expect(screen.getByRole("status")).toHaveAttribute("data-at", `${spot.x},${spot.y}`);
-    expect(balloonText()).toBe("F: Para consertar (50 materiais e 20 industriais) a Estação de Cura");
+    expect(balloonLines()).toEqual(["F: Para consertar a Estação de Cura", "50materiais20industriais"]);
+    expect(balloonIcons()).toEqual(["material", "industrial"]);
     expect(fKeyAction(viewOf(world))).toBe("server");
 
     repair(world.cave, Object.assign(me, { points: 50 }));
     rerender(<HelpHints view={viewOf(world)} />);
-    expect(balloonText()).toBe("F: Para consertar (20 industriais) a Estação de Cura");
+    expect(balloonLines()).toEqual(["F: Para consertar a Estação de Cura", "20industriais"]);
 
     repair(world.cave, Object.assign(me, { industrial: 20 }));
     rerender(<HelpHints view={viewOf(world)} />);
