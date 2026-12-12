@@ -51,7 +51,8 @@ function blockedIn(view: PlayerView): (x: number, y: number) => boolean {
       return char === " " || char === "X";
     };
   }
-  const built = new Set((view.structures ?? []).map((s) => `${view.origin.x + s.x},${view.origin.y + s.y}`));
+  // Construções e o balcão da estação de cura (be61) seguram o tiro.
+  const built = new Set([...(view.structures ?? []), ...(view.stations ?? [])].map((s) => `${view.origin.x + s.x},${view.origin.y + s.y}`));
   return (x, y) => {
     if (built.has(`${x},${y}`)) return true;
     const char = charAt(x, y);

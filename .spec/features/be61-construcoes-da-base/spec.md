@@ -54,9 +54,10 @@ Como jogador, quero uma estação de cura na minha casa, para recuperar vida sem
 <!-- Alterado por ajuste direto depois da be61: a estação saiu do meio da parede de baixo para o canto de baixo do lado da porta, como na imagem de referência. -->
 <!-- Alterado por ajuste direto depois da be61: o preço saiu do título e virou uma segunda linha menor, com ícones. -->
 
+<!-- Alterado por ajuste direto depois da be61: o balcão passou a bloquear a passagem (antes dava para andar por cima). -->
 - **Dado** uma partida nova
 - **Quando** um jogador do time chega perto dela (canto de baixo do lado da porta, dentro do cômodo) e aperta F
-- **Então** o balão diz "F: Para consertar a Estação de Cura", com o que falta embaixo (50 materiais e 20 industriais, cada um com o ícone), e o F entrega o que ele tem, até completar 50 materiais e 20 industriais
+- **Então** o balão diz "F: Para consertar a Estação de Cura", com o que falta embaixo (50 materiais e 20 industriais, cada um com o ícone), e o F entrega o que ele tem, até completar 50 materiais e 20 industriais; quebrada ou pronta, o balcão barra o corpo (andar, dash e nascimento), os tiros e os golpes como a loja, sem tapar a visão, e não quebra
 
 #### AC-562 — A estação aparece no jogo: balcão quebrado, depois balcão com poções e a área no chão
 <!-- Alterado por ajuste direto depois da be61: era uma laje rachada que virava um círculo verde com cruz numa célula só. -->
@@ -118,7 +119,7 @@ Como dono do jogo, quero o espantalho de teste fora do ambiente de produção, p
 | ASM-389 | O conserto do armazém custa os 60 materiais que ele custava na loja | aberta | — |
 | ASM-390 | O material do conserto sai do bolso de quem aperta F; o que já foi entregue fica valendo para o time todo | aberta | — |
 | ASM-391 | O armazém consertado continua quebrável pelo inimigo (500 de vida, 5 C4) e não se desmonta | aberta | — |
-| ASM-392 | A estação de cura não bloqueia e não pode ser destruída: consertada, vale até o fim da partida | aberta | — |
+| ASM-392 | A estação de cura bloqueia como a loja (até o ajuste do balcão, não bloqueava) e não pode ser destruída: consertada, vale até o fim da partida | aberta | — |
 | ASM-393 | O alcance do conserto é 2 células, só de dentro do cômodo | aberta | — |
 | ASM-394 | A cura cai em pulsos de 5 a cada segundo; o primeiro vem 1 s depois de o jogador poder se curar | aberta | — |
 | ASM-395 | O "+N" verde aparece em qualquer cura (também na poção) e os aliados à vista também o veem | aberta | — |

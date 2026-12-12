@@ -3,7 +3,7 @@ import { BASE_BUILDINGS, buildingSpot, HEALING_STATION, repair } from "@/app/gam
 import { damagePlayer } from "@/app/game/health";
 import { generateMap } from "@/app/game/map";
 import { stepCave } from "@/app/game/step-cave";
-import { blocksBody, blocksSightAt, structureAt } from "@/app/game/structures";
+import { blocksBody, blocksSightAt, structureAt, terrainAt } from "@/app/game/structures";
 import { buildView } from "@/app/game/vision";
 import type { Cave, CavePlayer } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
@@ -36,7 +36,7 @@ function hurtAtStation() {
 const tick = (cave: Cave, at: number) => stepCave(cave, () => at);
 
 describe("be61 — estação de cura: conserto", () => {
-  it("@spec:AC-561 nasce quebrada no canto de baixo do lado da porta de cada casa, sem bloquear a célula", () => {
+  it("@spec:AC-561 nasce quebrada no canto de baixo do lado da porta de cada casa, bloqueando a passagem", () => {
     const { cave } = setup();
     for (const team of ["vermelho", "azul"] as const) {
       const flag = cave.map.flags[team];
@@ -45,7 +45,9 @@ describe("be61 — estação de cura: conserto", () => {
       expect({ x, y }).toEqual({ x: flag.x + 2 * towardDoor, y: flag.y + 2 });
       expect(stationOf(cave, team)).toEqual({ team, at: { x, y }, built: false });
       expect(structureAt(cave, x, y)).toBeUndefined();
-      expect(blocksBody(cave, x, y, team)).toBe(false);
+      // como a loja: barra o corpo dos dois times e o dash ou o tiro, sem tapar a visão
+      expect(["vermelho", "azul"].map((side) => blocksBody(cave, x, y, side as Team))).toEqual([true, true]);
+      expect(terrainAt(cave, x, y)).toBe("#");
       expect(blocksSightAt(cave, x, y)).toBe(false);
     }
   });

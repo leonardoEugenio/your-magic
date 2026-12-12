@@ -20,9 +20,12 @@ const indexOf = (cave: Cave, x: number, y: number) => y * cave.map.width + x;
 
 export const structureAt = (cave: Cave, x: number, y: number) => cave.structures.get(indexOf(cave, x, y));
 
-// Como golpes, tiros e visão enxergam a célula: construção conta como parede.
+// be61: o balcão da estação de cura ocupa a célula dele, quebrado ou pronto. Não é estrutura: nunca quebra.
+const stationOn = (cave: Cave, x: number, y: number) => cave.stations.some(({ at }) => at.x === x && at.y === y);
+
+// Como golpes, tiros e visão enxergam a célula: construção (e o balcão da estação) conta como parede.
 export function terrainAt(cave: Cave, x: number, y: number): CellChar | undefined {
-  return structureAt(cave, x, y) ? "#" : cellAt(cave.map, x, y);
+  return structureAt(cave, x, y) || stationOn(cave, x, y) ? "#" : cellAt(cave.map, x, y);
 }
 
 // A construção na célula bloqueia a visão? (A escada não.)
@@ -43,7 +46,7 @@ export function sightBlockers(cave: Cave): string {
 export function blocksBody(cave: Cave, x: number, y: number, team: Team): boolean {
   const structure = structureAt(cave, x, y);
   if (structure) return !passes(structure.type, structure.team, team);
-  return !isOpenGround(cellAt(cave.map, x, y));
+  return !isOpenGround(terrainAt(cave, x, y));
 }
 
 // Um golpe de `attacker` nesta célula machuca a construção (só inimigo; quina

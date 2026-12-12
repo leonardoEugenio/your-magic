@@ -1,4 +1,4 @@
-import { cellAt } from "@/app/game/grid";
+import { terrainAt } from "@/app/game/structures";
 import type { Cave, Position } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 
@@ -16,7 +16,7 @@ export function findSpawn(cave: Cave, team: Team, ignoreId?: string): Position {
   for (let y = flag.y - BASE_RADIUS; y <= flag.y + BASE_RADIUS; y++) {
     for (let offset = -BASE_RADIUS; offset <= BASE_RADIUS; offset++) {
       const x = flag.x + offset * step;
-      if (cellAt(cave.map, x, y) === "." && !cave.structures.has(y * cave.map.width + x)) free.push({ x, y });
+      if (terrainAt(cave, x, y) === ".") free.push({ x, y });
     }
   }
   const others = [...cave.players.values()].filter((p) => p.id !== ignoreId);

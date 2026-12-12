@@ -9,6 +9,7 @@ import { buildStep } from "@/app/hooks/use-tutorial-arena";
 import { createActors } from "@/app/lib/actor-scene";
 import { asLayer, FakeNode, frames, PIXI, spriteAt, textures } from "@/__tests__/helpers/fake-pixi";
 import { fKeyAction } from "@/app/lib/f-key";
+import { viewSolid } from "@/app/lib/self-prediction";
 import { createStations } from "@/app/lib/station-scene";
 import { structureArt } from "@/app/lib/structure-art";
 import { base } from "@/app/lib/tutorial/scenes-base";
@@ -100,6 +101,8 @@ describe("be61 — a estação no chão", () => {
     stations.sync(viewOf(world));
     const ours = () => spriteAt(floor, spot.x + 0.5, spot.y + 0.5);
     expect(ours().texture).toBe("estacao-quebrada");
+    // O navegador também não deixa o boneco entrar no balcão (senão ele iria e voltaria).
+    expect(viewSolid(viewOf(world))(spot.x, spot.y)).toBe(true);
     expect(stations.update(500)).toBe(false);
 
     Object.assign(me, { points: 50, industrial: 20 });

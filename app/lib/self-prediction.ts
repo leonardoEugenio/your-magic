@@ -47,7 +47,10 @@ export function viewSolid(view: PlayerView): Solid {
     return (x, y) => !(towers.has(`${x},${y}`) || houses.some((h) => x >= h.x && y >= h.y && x < h.x + h.size && y < h.y + h.size));
   }
   const built = new Map((view.structures ?? []).map((s) => [`${view.origin.x + s.x},${view.origin.y + s.y}`, s]));
+  // be61: o balcão da estação de cura também barra.
+  const stations = new Set((view.stations ?? []).map((s) => `${view.origin.x + s.x},${view.origin.y + s.y}`));
   return (x, y) => {
+    if (stations.has(`${x},${y}`)) return true;
     const structure = built.get(`${x},${y}`);
     // Portão do próprio time deixa passar; o resto das construções bloqueia.
     if (structure) return !passes(structure.type, structure.team, view.team);

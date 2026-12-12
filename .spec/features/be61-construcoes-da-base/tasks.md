@@ -15,7 +15,7 @@ Os arquivos listados são o principal; ajuste também o que o `design.md` atribu
 
 ## T-214 — Motor: armazém quebrado e conserto com F, fora da loja [concluida]
 - Refs: US-181, AC-557, AC-558, AC-559, AC-560
-- Arquivos: app/game/base-buildings.ts, app/game/structures.ts, app/game/warehouse.ts, app/game/house.ts, app/game/vision.ts, app/game/shop.ts, app/game/shop-catalog.ts, app/types, app/services, app/lib/room-messages.ts, app/types/base-building.ts, __tests__/game/be61-armazem.test.ts
+- Arquivos: app/game/base-buildings.ts, app/game/structures.ts, app/game/warehouse.ts, app/game/house.ts, app/game/vision.ts, app/game/shop.ts, app/game/shop-catalog.ts, app/types, app/services, app/lib/room-messages.ts, app/types/base-building.ts, app/game/spawn.ts, app/lib/self-prediction.ts, app/lib/aim-laser.ts, __tests__/game/be61-armazem.test.ts
 
 ## T-215 — Motor: estação de cura [concluida]
 - Refs: US-182, AC-561, AC-563, AC-564

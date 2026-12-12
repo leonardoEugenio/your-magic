@@ -303,7 +303,7 @@ export type Cave = {
   warehouses: Record<Team, Warehouse | null>;
   // O que cada time já entregou para o conserto de cada construção da base (app/game/base-buildings.ts).
   repairs: Record<Team, Record<BaseBuildingId, RepairMaterials>>;
-  // be61: a estação de cura de cada casa (é chão, não estrutura: não bloqueia e não apanha).
+  // be61: a estação de cura de cada casa (não é estrutura: o balcão ocupa a célula e não apanha).
   stations: HealingStation[];
   // Itens largados no chão com a tecla G (app/game/ground-items.ts).
   groundItems: GroundItem[];
