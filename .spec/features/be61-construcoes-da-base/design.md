@@ -9,7 +9,7 @@ Vale para todas as tarefas. Priorize legibilidade; nada de abstração nova alé
 
 ## Parâmetros — `app/game/base-buildings.ts` (um só lugar)
 - `BASE_BUILDINGS.armazem`: nome "o Armazém", custo 60 materiais e 0 industrial, posição na casa: canto de cima do LADO DA PORTA (a loja usa o outro): `x = flag.x + toCenter * 2`, `y = flag.y - 2`.
-- `BASE_BUILDINGS.estacao_cura`: nome "a Estação de Cura", custo 50 materiais e 20 industriais, posição: meio da parede de baixo: `x = flag.x`, `y = flag.y + 2`.
+- `BASE_BUILDINGS.estacao_cura`: nome "a Estação de Cura", custo 50 materiais e 20 industriais, posição: canto de baixo do lado da porta (era o meio da parede de baixo; mudou no ajuste do balcão): `x = flag.x ± 2`, `y = flag.y + 2`.
 - `REPAIR_REACH = 2`.
 - `HEALING_STATION = { amount: 5, everyMs: 1000, delayAfterDamageMs: 3000 }`.
 A tela importa daqui; nenhum número repetido em outro arquivo.

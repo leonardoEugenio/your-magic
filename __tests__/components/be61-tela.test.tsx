@@ -7,16 +7,15 @@ import { stepCave } from "@/app/game/step-cave";
 import { buildView } from "@/app/game/vision";
 import { buildStep } from "@/app/hooks/use-tutorial-arena";
 import { createActors } from "@/app/lib/actor-scene";
+import { asLayer, FakeNode, frames, PIXI, spriteAt, textures } from "@/__tests__/helpers/fake-pixi";
 import { fKeyAction } from "@/app/lib/f-key";
-import { TILE_PX } from "@/app/lib/map-chunks";
 import { createStations } from "@/app/lib/station-scene";
 import { structureArt } from "@/app/lib/structure-art";
 import { base } from "@/app/lib/tutorial/scenes-base";
 import { createWorld, HOMES, type World } from "@/app/lib/tutorial/world";
 import type { BaseBuildingId } from "@/app/types/base-building";
 import type { Team } from "@/app/types/room";
-// be61 na tela: os balões de conserto, a estação no chão e o "+5" de quem se cura. A view vem do motor de
-// verdade (a mesma que o servidor manda).
+// be61 na tela: os balões de conserto, a estação e o "+5" de quem se cura. A view é a do motor de verdade.
 
 // O boneco "eu" colado na construção da casa vermelha, dentro do cômodo.
 function besideBuilding(building: BaseBuildingId, team: Team = "vermelho") {
@@ -31,20 +30,6 @@ function besideBuilding(building: BaseBuildingId, team: Team = "vermelho") {
 const viewOf = (world: World) => buildView(world.cave, "eu", 0);
 const balloonLines = () => [...screen.getByRole("status").querySelectorAll("[data-line]")].map((line) => line.textContent);
 const balloonIcons = () => [...screen.getByRole("status").querySelectorAll("[data-detail] [data-item-icon]")].map((icon) => icon.getAttribute("data-item-icon"));
-// Um PIXI de mentira: os sprites só guardam o que a cena põe neles (a textura é o nome do quadro).
-class FakeNode {
-  children: FakeNode[] = [];
-  texture: string | null = null;
-  visible = true;
-  anchor = { set: () => {} }; scale = { set: () => {} };
-  position = { x: 0, y: 0, set: (x: number, y: number) => Object.assign(this.position, { x, y }) };
-  addChild = (...children: FakeNode[]) => this.children.push(...children);
-  ellipse = () => this; rect = () => this; fill = () => this;
-}
-const PIXI = { Sprite: FakeNode, Container: FakeNode, Graphics: FakeNode } as unknown as Parameters<typeof createActors>[0];
-const frames = ((_sheet: unknown, name: string) => name) as unknown as Parameters<typeof createActors>[2];
-const asLayer = (node: FakeNode) => node as unknown as Parameters<typeof createActors>[1];
-const textures = (node: FakeNode): string[] => [...(node.visible && node.texture ? [node.texture] : []), ...node.children.flatMap(textures)];
 const healNumbers = (container: HTMLElement) => [...container.querySelectorAll("[data-heal-number]")].map((node) => node.textContent);
 
 describe("be61 — balões de conserto", () => {
@@ -56,6 +41,7 @@ describe("be61 — balões de conserto", () => {
     expect(balloon).toHaveAttribute("data-at", `${spot.x},${spot.y}`);
     expect(balloonLines()).toEqual(["F: Para consertar o Armazém", "60materiais"]);
     expect(balloonIcons()).toEqual(["material"]);
+    expect(screen.getByRole("status").querySelector("[data-detail] [data-item-icon]")!.nextSibling!.textContent).toBe("60");
     expect(balloon.querySelector("[data-key='F']")).not.toBeNull();
     expect(fKeyAction(viewOf(world))).toBe("server");
 
@@ -112,7 +98,7 @@ describe("be61 — a estação no chão", () => {
     const floor = new FakeNode();
     const stations = createStations(PIXI, asLayer(floor), frames);
     stations.sync(viewOf(world));
-    const ours = () => floor.children.find((sprite) => sprite.position.x === (spot.x + 0.5) * TILE_PX && sprite.position.y === (spot.y + 0.5) * TILE_PX)!;
+    const ours = () => spriteAt(floor, spot.x + 0.5, spot.y + 0.5);
     expect(ours().texture).toBe("estacao-quebrada");
     expect(stations.update(500)).toBe(false);
 
@@ -120,6 +106,10 @@ describe("be61 — a estação no chão", () => {
     repair(world.cave, me);
     stations.sync(viewOf(world));
     expect(ours().texture).toBe("estacao-cura-0");
+    // A área cobre o cômodo: começa na primeira célula de dentro da casa.
+    const house = world.cave.houses.find((candidate) => candidate.team === "vermelho")!;
+    const area = spriteAt(floor, house.x + 1, house.y + 1);
+    expect([area.visible, area.texture]).toEqual([true, "area-cura-0"]);
     expect(stations.update(200)).toBe(true);
     expect(ours().texture).toBe("estacao-cura-1");
     // Fora de vista, a já vista continua lá.

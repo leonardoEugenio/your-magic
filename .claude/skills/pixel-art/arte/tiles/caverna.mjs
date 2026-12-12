@@ -80,6 +80,31 @@ function parede({ frente = false, borda = false, P = 'pedra', semente = 5 } = {}
   return t;
 }
 
+// piso de pedra das casas (be61): lajes cinza-azuladas de tamanhos diferentes. O rejunte fica em cima e à
+// esquerda de cada laje, então um tile emenda no outro sem costura.
+novaRampa('lajeCasa', ['#3a3848', '#2f2d3b', '#282633', '#1c1a26']);
+const LAJES = [
+  [[0, 0, 9, 8], [9, 0, 7, 8], [0, 8, 6, 8], [6, 8, 10, 8]],
+  [[0, 0, 7, 8], [7, 0, 9, 8], [0, 8, 11, 8], [11, 8, 5, 8]],
+  [[0, 0, 16, 5], [0, 5, 8, 11], [8, 5, 8, 6], [8, 11, 8, 5]],
+  [[0, 0, 10, 11], [10, 0, 6, 6], [10, 6, 6, 5], [0, 11, 16, 5]],
+];
+function pisoCasa(n) {
+  const t = new Tela(S, S), r = sorte(101 + n);
+  t.r(0, 0, S, S, tom('lajeCasa', 3));
+  for (const [x, y, w, h] of LAJES[n]) {
+    t.r(x + 1, y + 1, w - 1, h - 1, tom('lajeCasa', r() < 0.5 ? 1 : 2));
+    t.r(x + 1, y + 1, w - 2, 1, tom('lajeCasa', 0));                       // quina que a luz pega
+    if (w > 4 && h > 4) { const px = x + 2 + Math.floor(r() * (w - 4)), py = y + 3 + Math.floor(r() * (h - 4)); t.p(px, py, tom('lajeCasa', 3)); }
+  }
+  return t;
+}
+function pisoCasaSombra() {
+  const t = pisoCasa(0);
+  for (let x = 0; x < S; x++) { t.p(x, 0, 'rgba(8,4,16,0.55)'); t.p(x, 1, 'rgba(8,4,16,0.45)'); t.p(x, 2, 'rgba(8,4,16,0.3)'); if (x % 2) t.p(x, 3, 'rgba(8,4,16,0.2)'); }
+  return t;
+}
+
 function chaoSombra() {
   const t = chao(91);
   for (let x = 0; x < S; x++) { t.p(x, 0, 'rgba(14,6,24,0.55)'); t.p(x, 1, 'rgba(14,6,24,0.45)'); t.p(x, 2, 'rgba(14,6,24,0.3)'); if (x % 2) t.p(x, 3, 'rgba(14,6,24,0.2)'); }
@@ -176,6 +201,7 @@ function minerador() {
 
 export const TILES = () => ({
   'chao-0': chao(11), 'chao-1': chao(23), 'chao-2': chao(37), 'chao-3': chao(53), 'chao-sombra': chaoSombra(),
+  'piso-casa-0': pisoCasa(0), 'piso-casa-1': pisoCasa(1), 'piso-casa-2': pisoCasa(2), 'piso-casa-3': pisoCasa(3), 'piso-casa-sombra': pisoCasaSombra(),
   parede: parede(), 'parede-frente': parede({ frente: true }), 'parede-borda': parede({ borda: true }), 'parede-borda-frente': parede({ frente: true, borda: true }),
   rocha: parede({ P: 'rocha', semente: 9 }), 'rocha-frente': parede({ P: 'rocha', frente: true, semente: 9 }),
   'parede-rachada': rachadura(),

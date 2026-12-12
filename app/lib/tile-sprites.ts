@@ -37,7 +37,9 @@ const STRUCTURE_FRAME: Partial<Record<StructureType, [string, string]>> = {
 
 function paintFloor(ctx: CanvasRenderingContext2D, props: TileArtProps, left: number, top: number) {
   const { x, y, shadow, flag, mat, structure, bare } = props;
-  drawFrame(ctx, SHEETS.tiles, shadow ? "chao-sombra" : `chao-${cellHash(x, y, 7) % 4}`, left, top);
+  // Dentro da casa o piso é de pedra (be61); fora, o chão da caverna.
+  const ground = bare ? "piso-casa" : "chao";
+  drawFrame(ctx, SHEETS.tiles, shadow ? `${ground}-sombra` : `${ground}-${cellHash(x, y, 7) % 4}`, left, top);
   const plain = !shadow && !flag && !mat && !structure && !bare;
   if (plain && cellHash(x, y, 31) % 100 < DECOR_PERCENT) drawFrame(ctx, SHEETS.tiles, DECOR[cellHash(x, y, 32) % DECOR.length], left, top);
 }

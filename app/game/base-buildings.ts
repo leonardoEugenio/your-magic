@@ -19,8 +19,8 @@ type BaseBuilding = {
 export const BASE_BUILDINGS: Record<BaseBuildingId, BaseBuilding> = {
   // Canto de cima do lado da porta (a loja usa o outro).
   armazem: { name: "o Armazém", cost: { materiais: 60, industrial: 0 }, offset: { x: 2, y: -2 } },
-  // Meio da parede de baixo.
-  estacao_cura: { name: "a Estação de Cura", cost: { materiais: 50, industrial: 20 }, offset: { x: 0, y: 2 } },
+  // Canto de baixo do lado da porta (a escada usa o outro).
+  estacao_cura: { name: "a Estação de Cura", cost: { materiais: 50, industrial: 20 }, offset: { x: 2, y: 2 } },
 };
 
 // Até onde o jogador alcança para consertar, do centro do boneco ao centro da célula.

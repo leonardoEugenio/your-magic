@@ -5,7 +5,7 @@ import type { PlayerView } from "@/app/types/cave";
 
 type Hint = NonNullable<PlayerView["repairHint"]>;
 
-// O que falta, um material ao lado do outro: a quantidade e o ícone dele (o nome fica para o leitor de tela).
+// O que falta, um material ao lado do outro: o ícone dele e a quantidade (o nome fica para o leitor de tela).
 function MissingMaterials({ missing }: { missing: Hint["missing"] }) {
   const parts = [
     { amount: missing.materiais, frame: "material", name: missing.materiais === 1 ? "material" : "materiais" },
@@ -15,8 +15,8 @@ function MissingMaterials({ missing }: { missing: Hint["missing"] }) {
     <span className="flex items-center gap-3 text-sm sm:text-base">
       {parts.map((part) => (
         <span key={part.frame} className="flex items-center gap-1">
-          {part.amount}
           <ItemIcon frame={part.frame} className="size-5" />
+          {part.amount}
           <span className="sr-only">{part.name}</span>
         </span>
       ))}

@@ -10,8 +10,8 @@ Os arquivos listados são o principal; ajuste também o que o `design.md` atribu
 - Arquivos: app/game/dummy.ts, __tests__/game/be61-espantalho-producao.test.ts
 
 ## T-213 — Arte: armazém quebrado, estação quebrada e círculo de cura [concluida]
-- Refs: AC-557, AC-562
-- Arquivos: .claude/skills/pixel-art/arte/construcoes/base-do-time.mjs, public/sprites/construcoes, .claude/skills/pixel-art/arte/efeitos/estacao-cura.mjs, public/sprites/efeitos/estacao-cura.png, public/sprites/efeitos/estacao-cura.json, __tests__/lib/be61-arte.test.ts
+- Refs: AC-557, AC-562, AC-567
+- Arquivos: .claude/skills/pixel-art/arte/construcoes/base-do-time.mjs, public/sprites/construcoes, .claude/skills/pixel-art/arte/efeitos/estacao-cura.mjs, public/sprites/efeitos/estacao-cura.png, public/sprites/efeitos/estacao-cura.json, __tests__/lib/be61-arte.test.ts, .claude/skills/pixel-art/arte/tiles/caverna.mjs, public/sprites/tiles/caverna.png, public/sprites/tiles/caverna.json, public/sprites/efeitos/area-cura.png, public/sprites/efeitos/area-cura.json, app/lib/tile-sprites.ts
 
 ## T-214 — Motor: armazém quebrado e conserto com F, fora da loja [concluida]
 - Refs: US-181, AC-557, AC-558, AC-559, AC-560
@@ -23,4 +23,4 @@ Os arquivos listados são o principal; ajuste também o que o `design.md` atribu
 
 ## T-216 — Tela: balões, F, círculo, +N, textos, manual e tutorial [concluida]
 - Refs: AC-558, AC-561, AC-562, AC-565
-- Arquivos: app/components, app/lib, app/hooks, app/page.tsx, app/components/cave/repair-hint.tsx, app/lib/station-scene.ts, __tests__/components/be61-tela.test.tsx
+- Arquivos: app/components, app/lib, app/hooks, app/page.tsx, app/components/cave/repair-hint.tsx, app/lib/station-scene.ts, __tests__/components/be61-tela.test.tsx, __tests__/helpers/fake-pixi.ts

@@ -24,6 +24,7 @@ import espantalho from "@/public/sprites/personagens/espantalho.json";
 import tiles from "@/public/sprites/tiles/caverna.json";
 import bolhasCura from "@/public/sprites/efeitos/bolhas-cura.json";
 import areaExtracao from "@/public/sprites/efeitos/area-extracao.json";
+import areaCura from "@/public/sprites/efeitos/area-cura.json";
 import estacaoCura from "@/public/sprites/efeitos/estacao-cura.json";
 import dashEspada from "@/public/sprites/efeitos/dash-espada.json";
 import morte from "@/public/sprites/efeitos/morte.json";
@@ -69,8 +70,10 @@ export const SHEETS = {
   bolhasCura: sheet("/sprites/efeitos/bolhas-cura.png", bolhasCura as RawSheet),
   // be51: o círculo azul do evento da mineradora (144 × 144, anel de raio 64 px, 4 quadros a 8 fps).
   areaExtracao: sheet("/sprites/efeitos/area-extracao.png", areaExtracao as RawSheet),
-  // be61: a estação de cura no chão: quebrada e o círculo verde com a cruz (4 quadros), 24 × 24, âncora no meio.
+  // be61: a estação de cura: o balcão (quebrado e pronto em 4 quadros, 24 × 24, âncora no meio) e a área
+  // verde que cobre o cômodo (4 quadros, 80 × 80, âncora no canto).
   estacaoCura: sheet("/sprites/efeitos/estacao-cura.png", estacaoCura as RawSheet),
+  areaCura: sheet("/sprites/efeitos/area-cura.png", areaCura as RawSheet),
   // Rastros do machado: o redemoinho do giro (8 quadros, um a cada 45°), o corte do golpe (4) e a poeira da pancada (4).
   // Dash da Espada (clique direito): o risco de lâmina, o corte da chegada e as faíscas.
   dashEspada: sheet("/sprites/efeitos/dash-espada.png", dashEspada as RawSheet),

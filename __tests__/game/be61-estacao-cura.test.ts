@@ -36,12 +36,13 @@ function hurtAtStation() {
 const tick = (cave: Cave, at: number) => stepCave(cave, () => at);
 
 describe("be61 — estação de cura: conserto", () => {
-  it("@spec:AC-561 nasce quebrada no meio da parede de baixo de cada casa, sem bloquear a célula", () => {
+  it("@spec:AC-561 nasce quebrada no canto de baixo do lado da porta de cada casa, sem bloquear a célula", () => {
     const { cave } = setup();
     for (const team of ["vermelho", "azul"] as const) {
       const flag = cave.map.flags[team];
       const { x, y } = spotOf(cave, team);
-      expect({ x, y }).toEqual({ x: flag.x, y: flag.y + 2 });
+      const towardDoor = flag.x < cave.map.width / 2 ? 1 : -1;
+      expect({ x, y }).toEqual({ x: flag.x + 2 * towardDoor, y: flag.y + 2 });
       expect(stationOf(cave, team)).toEqual({ team, at: { x, y }, built: false });
       expect(structureAt(cave, x, y)).toBeUndefined();
       expect(blocksBody(cave, x, y, team)).toBe(false);

@@ -67,7 +67,7 @@ export const base: Scene = {
     { who: "eu", say: "A torreta atira sozinha nos inimigos. F recarrega com a munição média do armazém.", ms: 4000, setup: (w) => { wall(w); put(w, "torreta", 2, 2); w.place("Inimigo", "azul", 6, 2); }, acts: walk("Inimigo", -1, 0, 800, 600) },
     { who: "eu", say: `Limite do time: ${TEAM_LIMITS[0].max} muros e portões e ${TEAM_LIMITS[1].max} torretas. Clique direito desmonta.`, setup: wall },
     { who: [-3, 1], say: "Proteja o armazém: se o inimigo quebrar, o time perde o que estava nele e tem que consertar de novo." },
-    { who: "eu", say: `Embaixo, na casa, fica a estação de cura. F conserta: ${station.cost.materiais} materiais e ${station.cost.industrial} industriais.`, ms: 4000, setup: (w) => besideBuilding(w, "estacao_cura", -1), acts: fix(1800) },
+    { who: "eu", say: `No canto de baixo da casa fica a estação de cura. F conserta: ${station.cost.materiais} materiais e ${station.cost.industrial} industriais.`, ms: 4000, setup: (w) => besideBuilding(w, "estacao_cura", -1), acts: fix(1800) },
     { who: "eu", say: `Pronta, cura ${HEALING_STATION.amount} de vida a cada ${seconds(HEALING_STATION.everyMs)} quem está em casa. Levou dano? Ela espera ${seconds(HEALING_STATION.delayAfterDamageMs)}.`, ms: 4500, setup: healing },
   ],
 };

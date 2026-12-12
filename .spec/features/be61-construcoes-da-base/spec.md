@@ -50,18 +50,25 @@ pela loja.
 
 Como jogador, quero uma estação de cura na minha casa, para recuperar vida sem gastar poção.
 
-#### AC-561 — A estação nasce quebrada no meio da parede oposta à loja e é consertada com F
+#### AC-561 — A estação nasce quebrada no canto oposto à loja e é consertada com F
+<!-- Alterado por ajuste direto depois da be61: a estação saiu do meio da parede de baixo para o canto de baixo do lado da porta, como na imagem de referência. -->
 <!-- Alterado por ajuste direto depois da be61: o preço saiu do título e virou uma segunda linha menor, com ícones. -->
 
 - **Dado** uma partida nova
-- **Quando** um jogador do time chega perto dela (meio da parede de baixo, dentro do cômodo) e aperta F
+- **Quando** um jogador do time chega perto dela (canto de baixo do lado da porta, dentro do cômodo) e aperta F
 - **Então** o balão diz "F: Para consertar a Estação de Cura", com o que falta embaixo (50 materiais e 20 industriais, cada um com o ícone), e o F entrega o que ele tem, até completar 50 materiais e 20 industriais
 
-#### AC-562 — Pronta, ela é um círculo verde no chão com a cruz médica
+#### AC-562 — A estação aparece no jogo: balcão quebrado, depois balcão com poções e a área no chão
+<!-- Alterado por ajuste direto depois da be61: era uma laje rachada que virava um círculo verde com cruz numa célula só. -->
+- **Dado** uma casa com a estação de cura
+- **Quando** ela está quebrada e depois de consertada
+- **Então** quebrada é um balcão rachado com os frascos caídos; pronta é um balcão de tampo vermelho com o pano de cruz vermelha e três poções em cima, e uma área verde animada cobre o piso do cômodo inteiro (5 × 5), sem passar pelas paredes nem por cima das construções dos cantos
 
-- **Dado** uma estação consertada
-- **Quando** a tela desenha o chão
-- **Então** no lugar da peça quebrada aparece o círculo verde com a cruz médica, que não bloqueia passo, tiro nem visão
+#### AC-567 — As casas têm piso de pedra
+<!-- Criado por ajuste direto depois da be61. -->
+- **Dado** o interior de uma casa
+- **Quando** ele é desenhado
+- **Então** o piso é de lajes de pedra cinza-azuladas, diferente do chão roxo da caverna
 
 #### AC-563 — Cura 5 por segundo quem está dentro da casa
 

@@ -5,7 +5,9 @@ import { readFileSync } from "node:fs";
 import { inflateSync } from "node:zlib";
 import baseAzul from "@/public/sprites/construcoes/base-azul.json";
 import baseVermelho from "@/public/sprites/construcoes/base-vermelho.json";
+import area from "@/public/sprites/efeitos/area-cura.json";
 import estacao from "@/public/sprites/efeitos/estacao-cura.json";
+import tiles from "@/public/sprites/tiles/caverna.json";
 
 type Quadro = { x: number; y: number; w: number; h: number };
 type Pixel = [number, number, number, number];
@@ -25,7 +27,7 @@ function pixels(arquivo: string, { x, y, w, h }: Quadro): Pixel[][] {
 }
 
 const verde = ([r, g, b, a]: Pixel) => a > 0 && g > r && g > b;
-const branco = ([r, g, b, a]: Pixel) => r === 255 && g === 255 && b === 255 && a === 255;
+const vermelho = ([r, g, b, a]: Pixel) => a === 255 && r > 150 && g < 100 && b < 100;
 
 describe("be61 — arte das construções da base", () => {
   it.each([
@@ -41,26 +43,46 @@ describe("be61 — arte das construções da base", () => {
     expect(desenho).not.toEqual(pixels(`construcoes/base-${time}`, inteiro));
   });
 
-  it("@spec:AC-562 pronta, a estação é um círculo verde com a cruz médica no meio, animado", () => {
+  it("@spec:AC-562 pronta, a estação é o balcão com o pano de cruz vermelha e as poções, animado", () => {
     const nomes = ["estacao-cura-0", "estacao-cura-1", "estacao-cura-2", "estacao-cura-3"] as const;
     expect(estacao.animations["estacao-cura"]).toEqual(nomes);
     for (const nome of nomes) {
       expect(estacao.frames[nome].frame).toMatchObject({ w: 24, h: 24 });
       expect(estacao.frames[nome].anchor).toEqual({ x: 0.5, y: 0.5 });
       const desenho = pixels("efeitos/estacao-cura", estacao.frames[nome].frame);
-      // a cruz branca: o centro e as pontas dos quatro braços
-      for (const [x, y] of [[12, 12], [12, 6], [12, 17], [6, 12], [17, 12]]) expect(branco(desenho[y][x])).toBe(true);
-      // o anel verde em volta, e os cantos do quadro vazios (é um círculo)
-      for (const [x, y] of [[5, 5], [18, 5], [5, 18], [18, 18]]) expect(verde(desenho[y][x])).toBe(true);
-      for (const [x, y] of [[0, 0], [23, 0], [0, 23], [23, 23]]) expect(desenho[y][x][3]).toBe(0);
+      // a cruz vermelha no pano e três frascos com líquido verde em cima do tampo
+      for (const [x, y] of [[11, 15], [9, 16], [14, 16]]) expect(vermelho(desenho[y][x])).toBe(true);
+      for (const x of [5, 12, 19]) expect(verde(desenho[8][x])).toBe(true);
     }
   });
 
-  it("@spec:AC-562 antes do conserto a estação é outra peça, sem a cruz acesa", () => {
+  it("@spec:AC-562 antes do conserto é o balcão rachado, sem as poções", () => {
     const quadro = estacao.frames["estacao-quebrada"].frame;
     expect(quadro).toMatchObject({ w: 24, h: 24 });
     const desenho = pixels("efeitos/estacao-cura", quadro);
     expect(desenho.flat().some(([, , , a]) => a > 0)).toBe(true);
-    expect(desenho.flat().some(branco)).toBe(false);
+    for (const x of [5, 12, 19]) expect(verde(desenho[8][x])).toBe(false);
+  });
+
+  it("@spec:AC-562 a área pronta cobre o cômodo de 5 × 5 sem passar por cima dos cantos", () => {
+    const nomes = ["area-cura-0", "area-cura-1", "area-cura-2", "area-cura-3"] as const;
+    expect(area.animations["area-cura"]).toEqual(nomes);
+    for (const nome of nomes) {
+      expect(area.frames[nome].frame).toMatchObject({ w: 80, h: 80 });
+      const desenho = pixels("efeitos/area-cura", area.frames[nome].frame);
+      // o fio verde nos quatro lados, o chão tingido e a cruz do meio
+      for (const [x, y] of [[40, 3], [40, 76], [3, 40], [76, 40], [40, 40], [25, 25]]) expect(verde(desenho[y][x])).toBe(true);
+      for (const [x, y] of [[3, 3], [76, 3], [3, 76], [76, 76]]) expect(desenho[y][x][3]).toBe(0);
+    }
+  });
+
+  it("@spec:AC-567 o piso das casas é de lajes de pedra, diferente do chão da caverna", () => {
+    for (const nome of ["piso-casa-0", "piso-casa-1", "piso-casa-2", "piso-casa-3", "piso-casa-sombra"] as const) {
+      expect(tiles.frames[nome].frame).toMatchObject({ w: 16, h: 16 });
+      const desenho = pixels("tiles/caverna", tiles.frames[nome].frame);
+      // opaco no tile inteiro: nada do chão de baixo aparece
+      expect(desenho.flat().every(([, , , a]) => a === 255)).toBe(true);
+    }
+    expect(pixels("tiles/caverna", tiles.frames["piso-casa-0"].frame)).not.toEqual(pixels("tiles/caverna", tiles.frames["chao-0"].frame));
   });
 });
