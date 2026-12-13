@@ -20,6 +20,7 @@ import { FlagArrow } from "@/app/components/cave/flag-arrow";
 import { GameAlert } from "@/app/components/cave/game-alert";
 import { MinerTimer } from "@/app/components/cave/miner-timer";
 import { MinerGraceAlert } from "@/app/components/cave/miner-grace-alert";
+import { MinerReload } from "@/app/components/cave/miner-reload";
 import { Minimap } from "@/app/components/cave/minimap";
 import { ViewportMask } from "@/app/components/cave/viewport-mask";
 import { WorldMap } from "@/app/components/cave/world-map";
@@ -166,6 +167,7 @@ export default function Home() {
         <div className="pointer-events-none absolute inset-x-0 top-2 z-20 flex flex-col items-center gap-2 md:top-16">
           <MinerTimer view={view} hidden={notice?.code === "MINER_ON_ENEMY" || notice?.code === "MINER_ON_OWN"} />
           {view.minerGrace && <MinerGraceAlert view={view} />}
+          {view.minerReload && <MinerReload view={view} />}
           <FlagArrow view={view} hidden={notice !== null} />
         </div>
         <ChatBox messages={chat} open={chatBox.open} team={view.team} onSend={(channel, text) => send({ type: "chat", channel, text })} onClose={chatBox.close} />
@@ -198,7 +200,7 @@ export default function Home() {
         )}
       </footer>
       {notice && (
-        <GameAlert key={notice.id} code={notice.code} team={view.team} onClose={dismissNotice} />
+        <GameAlert key={notice.id} code={notice.code} balance={notice.balance} team={view.team} onClose={dismissNotice} />
       )}
       {apiError && (
         <Toast key={apiError.id} title="Erro da API da IA" message={apiError.text} onClose={dismissApiError} />

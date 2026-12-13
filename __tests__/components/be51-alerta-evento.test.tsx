@@ -32,7 +32,7 @@ describe("be51 — tela do evento da mineradora", () => {
     render(<GameAlert code="MINER_ON_OWN" team="vermelho" onClose={() => {}} />);
     const alert = screen.getByRole("alert");
     expect(alert).toHaveTextContent("Evento da mineradora");
-    expect(alert).toHaveTextContent("Fique 30 segundos no círculo azul. No fim, ganhe 100 de industrial e 200 materiais!");
+    expect(alert).toHaveTextContent("Fique 30 segundos no círculo azul. O prêmio de 60 de industrial e 160 materiais é dividido pelo tempo de cada um no círculo.");
   });
 
   it("@spec:AC-502 fora do círculo, o alerta mostra o contador para voltar e conta sozinho", () => {
@@ -53,9 +53,9 @@ describe("be51 — tela do evento da mineradora", () => {
   it("@spec:AC-503 o balão do F diz quanto tempo ficar e o que se ganha, em letra menor", () => {
     render(<HelpHints view={view({ batteryDock: { x: 60, y: 5 } })} />);
     const balloon = screen.getByRole("status");
-    expect(balloon.textContent).toBe("F: ligar a mineradoraPermaneça na área por 30 segundos e receba:100 Matéria industrial200 de matéria");
+    expect(balloon.textContent).toBe("F: ligar a mineradoraFique 30 segundos na área e divida pelo tempo:60 Matéria industrial160 de matéria");
     const detail = Array.from(balloon.querySelectorAll("[data-detail]"));
-    expect(detail.map((line) => line.textContent)).toEqual(["Permaneça na área por 30 segundos e receba:", "100 Matéria industrial", "200 de matéria"]);
+    expect(detail.map((line) => line.textContent)).toEqual(["Fique 30 segundos na área e divida pelo tempo:", "60 Matéria industrial", "160 de matéria"]);
     // A explicação usa letra menor que o convite (text-lg no balão normal).
     expect(detail.every((line) => line.className.includes("text-xs"))).toBe(true);
     expect(balloon.querySelector("[data-line]:not([data-detail])")?.textContent).toBe("F: ligar a mineradora");

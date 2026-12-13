@@ -1,20 +1,20 @@
 {
   "feature": "be51-evento-mineradora",
-  "timestamp": "2026-12-02T20:03:30.682Z",
-  "gitRev": "4b574d8",
+  "timestamp": "2026-12-13T02:07:50.080Z",
+  "gitRev": "fe88f5e",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 747,
+  "testsParsed": 964,
   "results": {
     "AC-494": {
       "status": "pass",
-      "testName": "be51 — evento de permanência da mineradora @spec:AC-494 encaixar a bateria liga por 30 s com quem encaixou no controle, e ninguém ganha nada antes do fim @spec:AC-494 encaixar a bateria liga por 30 s com quem encaixou no controle, e ninguém ganha nada antes do fim",
+      "testName": "be51 — evento de permanência da mineradora @spec:AC-494 encaixar a bateria liga por 30 s no time de quem encaixou, e ninguém ganha nada antes do fim @spec:AC-494 encaixar a bateria liga por 30 s no time de quem encaixou, e ninguém ganha nada antes do fim",
       "method": "jest-json"
     },
     "AC-495": {
       "status": "pass",
-      "testName": "be51 — evento de permanência da mineradora @spec:AC-495 no fim, quem está no controle ganha 100 de industrial e 200 materiais e a mineradora desliga @spec:AC-495 no fim, quem está no controle ganha 100 de industrial e 200 materiais e a mineradora desliga",
+      "testName": "be51 — evento de permanência da mineradora @spec:AC-495 no fim, quem ficou sozinho no círculo ganha 60 de industrial e 160 materiais e a mineradora desliga @spec:AC-495 no fim, quem ficou sozinho no círculo ganha 60 de industrial e 160 materiais e a mineradora desliga",
       "method": "jest-json"
     },
     "AC-496": {
@@ -24,12 +24,12 @@
     },
     "AC-497": {
       "status": "pass",
-      "testName": "be51 — evento de permanência da mineradora @spec:AC-497 o do controle morre (ou sai) com aliado no círculo: o aliado assume e recebe o aviso @spec:AC-497 o do controle morre (ou sai) com aliado no círculo: o aliado assume e recebe o aviso",
+      "testName": "be51 — evento de permanência da mineradora @spec:AC-497 quem encaixou morre (ou sai) com aliado no círculo: o evento continua sem prazo de 3 s @spec:AC-497 quem encaixou morre (ou sai) com aliado no círculo: o evento continua sem prazo de 3 s",
       "method": "jest-json"
     },
     "AC-498": {
       "status": "pass",
-      "testName": "be51 — evento de permanência da mineradora @spec:AC-498 inimigo no círculo não pega o controle nem o prêmio @spec:AC-498 inimigo no círculo não pega o controle nem o prêmio",
+      "testName": "be51 — evento de permanência da mineradora @spec:AC-498 com o inimigo sozinho no círculo a missão continua e só o time dele recebe @spec:AC-498 com o inimigo sozinho no círculo a missão continua e só o time dele recebe",
       "method": "jest-json"
     },
     "AC-499": {
@@ -54,7 +54,7 @@
     },
     "AC-503": {
       "status": "pass",
-      "testName": "be51 — tela do evento da mineradora @spec:AC-503 o balão do F diz quanto tempo ficar e o que se ganha @spec:AC-503 o balão do F diz quanto tempo ficar e o que se ganha",
+      "testName": "be51 — tela do evento da mineradora @spec:AC-503 o balão do F diz quanto tempo ficar e o que se ganha, em letra menor @spec:AC-503 o balão do F diz quanto tempo ficar e o que se ganha, em letra menor",
       "method": "jest-json"
     }
   },

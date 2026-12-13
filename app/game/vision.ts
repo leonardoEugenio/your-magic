@@ -27,7 +27,7 @@ import { litCells } from "@/app/game/vision-light";
 import { cheatOn, enabledCheats } from "@/app/game/cheats";
 import { deathView } from "@/app/game/health";
 import { batteryDockInReach } from "@/app/game/battery-dock";
-import { minerGrace, minerHumFor, minerView } from "@/app/game/miner";
+import { minerGrace, minerHumFor, minerReload, minerView } from "@/app/game/miner";
 import { fullMapRows, revealedWindow } from "@/app/game/reveal";
 import { heldSlot } from "@/app/game/inventory";
 import { weaponWait } from "@/app/game/weapon-wait";
@@ -343,6 +343,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     roster: rosterView(cave),
     ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),
     ...(minerGrace(cave, me.team) && { minerGrace: minerGrace(cave, me.team) }),
+    ...(minerReload(cave) && { minerReload: minerReload(cave) }),
     allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead && !other.dummy).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),
     // Memória do próprio jogador (o "ver tudo" não conta como explorado).
     ...(!reveal && memoryView(cave, me.team, playerId, sightRows)),

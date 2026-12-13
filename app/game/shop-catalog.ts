@@ -190,7 +190,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   healthPotion("pocao-vida-grande", "Poção de Vida Grande", 50, 100),
   item("bateria", "mundo", {
     name: "Bateria",
-    description: "Encaixada na mineradora, começa um evento de 30 s: fique no círculo azul em volta dela e, no fim, quem estiver no controle ganha 50 de material industrial e 120 de matéria. Não dá para tirar de volta.",
+    description: "Encaixada na mineradora, começa um evento de 30 s: fique no círculo azul em volta dela e, no fim, 60 de material industrial e 160 de matéria são divididos pelo tempo de cada um do time nele. O inimigo só ganha se terminar com mais gente nele que o seu time: leva a parte dele por fora, com 50% a menos. Não dá para tirar de volta.",
     // Balanceamento geral: 50 + 10 → 80 + 15 industrial (rendia 5× o custo).
     price: 80,
     industrialPrice: 15,

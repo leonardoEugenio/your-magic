@@ -4,7 +4,7 @@ import { BACKPACK_SIZE, ITEM_AREAS } from "@/app/game/inventory";
 import { SLOT_COUNT, type PlayerView } from "@/app/types/cave";
 import { CHEAT_IDS } from "@/app/types/cheats";
 import { lootRuleSchema } from "@/app/types/loot";
-import type { NoticeCode } from "@/app/types/notice";
+import type { MinerBalance, NoticeCode } from "@/app/types/notice";
 import { SHOP_ITEM_IDS } from "@/app/types/shop";
 import { RESOURCE_IDS, TRANSFER_AMOUNTS, TRANSFER_DIRECTIONS } from "@/app/types/resources";
 import { BUILDABLE_TYPES, TEAM_LIMITS, TOWER_DIRECTIONS } from "@/app/types/structure";
@@ -171,7 +171,7 @@ export type ServerMessage =
   | { type: "view"; view: SentView }
   | { type: "pong"; t: number }
   // Aviso da mineradora e da bateria (o texto e o som ficam na tela).
-  | { type: "notice"; code: NoticeCode }
+  | { type: "notice"; code: NoticeCode; balance?: MinerBalance }
   // be29: sons do mundo que o jogador ouve (já filtrados pelo alcance), com a posição relativa a ele.
   | { type: "sounds"; sounds: HeardSound[] }
   | { type: "forgeResult"; slot: number; status: SlotStatus }

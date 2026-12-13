@@ -1,3 +1,4 @@
+import { payReward } from "@/app/game/miner-reward";
 import { dockPoint, MINER_SIZE } from "@/app/game/scrap-yard";
 import { emitSound } from "@/app/game/sound";
 import { SOUND_CATALOG } from "@/app/lib/sound-catalog";
@@ -5,20 +6,22 @@ import type { Cave, CavePlayer, Miner, MinerHum, MinerView } from "@/app/types/c
 import type { Team } from "@/app/types/room";
 import type { NoticeCode } from "@/app/types/notice";
 
-// A mineradora (be19) com bateria liga o evento de permanência (be51): quem encaixou fica no
-// controle e precisa ficar BATTERY_MS no círculo em volta dela. No fim, quem está no controle
-// ganha REWARD. Se ele morre ou sai, o controle passa para o aliado que está há mais tempo no
-// círculo; sem ninguém do time nele, há GRACE_MS para voltar, senão a missão é perdida (a
-// bateria já foi gasta). Lógica pura, sem React.
+// A mineradora (be19) com bateria liga o evento de permanência (be51): o time de quem encaixou
+// disputa o círculo em volta dela por BATTERY_MS. No fim, REWARD é dividido pelo tempo que
+// cada jogador passou no círculo (be63, miner-reward.ts); o inimigo só recebe se
+// termina com mais gente nele que o time da bateria. Com o círculo vazio há GRACE_MS para alguém entrar, senão a
+// missão é perdida (a bateria já foi gasta). Lógica pura, sem React.
 
 export const BATTERY_MS = 30_000;
 export const GRACE_MS = 3_000;
 // Balanceamento geral: 100 + 200 → 50 + 120 (a bateria rendia 5× o que custa).
-export const REWARD = { industrial: 50, points: 120 };
+export { ENEMY_PENALTY, REWARD } from "@/app/game/miner-reward";
 // Raio do círculo do evento, em células, a partir do meio da mineradora (cabe no ferro-velho 8 × 8).
 export const CIRCLE_RADIUS = 4;
 // A máquina trabalhando clica a cada PRODUCE_MS (só som).
 export const PRODUCE_MS = 5_000;
+// be63: depois de uma extração (cumprida ou perdida), quanto esperar para encaixar outra bateria.
+export const RELOAD_MS = 10_000;
 // Até onde o jogador alcança o encaixe da bateria, em células.
 export const DOCK_REACH = 1.6;
 
@@ -40,11 +43,12 @@ export function inCircle(miner: Miner, player: CavePlayer): boolean {
   return Math.hypot(player.exact.x - center.x, player.exact.y - center.y) <= CIRCLE_RADIUS;
 }
 
-export type PlaceResult = "placed" | "far" | "busy" | "no-miner";
+export type PlaceResult = "placed" | "far" | "busy" | "reloading" | "no-miner";
 
 const FAILURE_NOTICE: Record<Exclude<PlaceResult, "placed">, NoticeCode> = {
   far: "BATTERY_FAR",
   busy: "BATTERY_BUSY",
+  reloading: "BATTERY_RELOADING",
   "no-miner": "BATTERY_NO_MINER",
 };
 
@@ -55,6 +59,7 @@ export function placeBattery(cave: Cave, player: CavePlayer, now: number): Place
   let result: PlaceResult = "placed";
   if (!miner) result = "no-miner";
   else if (miner.battery) result = "busy";
+  else if (miner.readyAt !== undefined && now < miner.readyAt) result = "reloading";
   else {
     const dock = dockPoint(miner.position);
     if (Math.hypot(player.exact.x - dock.x, player.exact.y - dock.y) > DOCK_REACH) result = "far";
@@ -63,7 +68,7 @@ export function placeBattery(cave: Cave, player: CavePlayer, now: number): Place
     if (result !== "placed") cave.notices.push({ code: FAILURE_NOTICE[result], playerId: player.id });
     return result;
   }
-  miner.battery = { team: player.team, ownerId: player.id, holderId: player.id, startedAt: now, endsAt: now + BATTERY_MS };
+  miner.battery = { team: player.team, ownerId: player.id, startedAt: now, endsAt: now + BATTERY_MS, time: new Map() };
   miner.nextAt = now + PRODUCE_MS;
   miner.humming = false;
   // be34: a partida com alarme, ouvida até 50 células.
@@ -72,63 +77,55 @@ export function placeBattery(cave: Cave, player: CavePlayer, now: number): Place
   return "placed";
 }
 
-// Quem fica no controle agora: o do controle, se segue no círculo; senão o aliado que está há
-// mais tempo nele; senão ninguém (começa ou segue o prazo de GRACE_MS).
-function holderNow(cave: Cave, miner: Miner, team: Team, holderId: string): CavePlayer | undefined {
-  const current = cave.players.get(holderId);
-  if (current && miner.inside.has(current.id)) return current;
-  const allies = [...cave.players.values()].filter((player) => player.team === team && miner.inside.has(player.id));
-  return allies.sort((a, b) => (miner.inside.get(a.id) ?? 0) - (miner.inside.get(b.id) ?? 0))[0];
-}
-
-function switchOff(miner: Miner) {
+function switchOff(miner: Miner, now: number) {
+  miner.readyAt = now + RELOAD_MS;
   miner.battery = null;
   miner.humming = false;
 }
 
-// Um tick do jogo: quem está no círculo, o controle, o prazo de 3 s, o fim do evento e o som.
+// Um tick do jogo: o tempo de cada um no círculo, o prazo de 3 s, o fim do evento e o som.
 // Devolve true se algo mudou (a tela precisa de uma view nova).
 export function stepMiner(cave: Cave, now: number): boolean {
   const miner = cave.miner;
   if (!miner) return false;
+  const previousTick = miner.lastTick;
   miner.lastTick = now;
 
-  const present = new Set<string>();
+  const battery = miner.battery;
+  if (!battery) {
+    if (miner.readyAt === undefined || now < miner.readyAt) return false;
+    delete miner.readyAt;
+    return true; // a contagem some da tela
+  }
+  // Conta o tempo deste tick só dentro do evento (do encaixe até o fim dos 30 s).
+  const elapsed = Math.max(0, Math.min(now, battery.endsAt) - Math.max(previousTick, battery.startedAt));
+  let allies = 0;
+  let enemies = 0;
   for (const player of cave.players.values()) {
     if (!inCircle(miner, player)) continue;
-    present.add(player.id);
-    if (!miner.inside.has(player.id)) miner.inside.set(player.id, now);
+    battery.time.set(player.id, (battery.time.get(player.id) ?? 0) + elapsed);
+    if (player.team === battery.team) allies++;
+    else enemies++;
   }
-  for (const id of miner.inside.keys()) if (!present.has(id)) miner.inside.delete(id);
 
-  const battery = miner.battery;
-  if (!battery) return false;
-  const holder = holderNow(cave, miner, battery.team, battery.holderId);
+  const anyoneInside = allies + enemies > 0;
   let changed = false;
-  if (holder && holder.id !== battery.holderId) {
-    battery.holderId = holder.id;
-    cave.notices.push({ code: "MINER_HOLDER", playerId: holder.id });
-    changed = true;
-  }
-  if (holder && battery.graceUntil !== undefined) {
+  if (anyoneInside && battery.graceUntil !== undefined) {
     delete battery.graceUntil;
     changed = true;
   }
-  if (!holder && battery.graceUntil === undefined) {
+  if (!anyoneInside && battery.graceUntil === undefined) {
     battery.graceUntil = now + GRACE_MS;
     changed = true;
   }
-  const lost = !holder && (now >= (battery.graceUntil ?? Infinity) || now >= battery.endsAt);
-  if (lost) {
-    switchOff(miner);
+  if (!anyoneInside && (now >= (battery.graceUntil ?? Infinity) || now >= battery.endsAt)) {
+    switchOff(miner, now);
     cave.notices.push({ code: "MINER_LOST", team: battery.team });
     return true;
   }
-  if (holder && now >= battery.endsAt) {
-    holder.industrial += REWARD.industrial;
-    holder.points += REWARD.points;
-    switchOff(miner);
-    cave.notices.push({ code: "MINER_DONE", playerId: holder.id });
+  if (anyoneInside && now >= battery.endsAt) {
+    payReward(cave, battery, allies > 0, enemies > allies);
+    switchOff(miner, now);
     return true;
   }
   // be34: o zumbido começa agora: as views precisam levá-lo.
@@ -179,6 +176,13 @@ export function minerView(cave: Cave, sightRows: string[], reveal: boolean): Min
   const view: MinerView = { x: miner.position.x, y: miner.position.y, area: yard, on: miner.battery !== null, remainingMs: remaining };
   if (!miner.battery) return view;
   return { ...view, circle: { ...circleCenter(miner), radius: CIRCLE_RADIUS }, ...(miner.battery.graceUntil !== undefined && { grace: true }) };
+}
+
+// be63: quanto falta para a mineradora aceitar outra bateria (vai para todo mundo).
+export function minerReload(cave: Cave): { remainingMs: number; totalMs: number } | undefined {
+  const miner = cave.miner;
+  if (miner?.readyAt === undefined) return undefined;
+  return { remainingMs: remainingSeconds(miner.readyAt, miner.lastTick), totalMs: RELOAD_MS };
 }
 
 // be51: o contador para voltar ao círculo, só para o time da bateria e só durante o prazo.

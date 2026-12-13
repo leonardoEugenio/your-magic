@@ -15,7 +15,7 @@ describe("be51 — avisos do evento da mineradora", () => {
       { code: "MINER_ON_ENEMY", team: "azul" },
     ]);
     expect(NOTICE_INFO.MINER_ON_OWN.title).toBe("Evento da mineradora");
-    expect(NOTICE_INFO.MINER_ON_OWN.message).toBe("Fique 30 segundos no círculo azul. No fim, ganhe 100 de industrial e 200 materiais!");
+    expect(NOTICE_INFO.MINER_ON_OWN.message).toBe("Fique 30 segundos no círculo azul. O prêmio de 60 de industrial e 160 materiais é dividido pelo tempo de cada um no círculo.");
     expect(NOTICE_INFO.MINER_ON_ENEMY.message).toMatch(/círculo azul/);
   });
 

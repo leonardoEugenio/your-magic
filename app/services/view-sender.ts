@@ -52,10 +52,10 @@ export function createViewSender(sockets: Map<string, WebSocket>, cave: CaveSess
 
   // Entrega os avisos da mineradora e da bateria: a um jogador ou ao time todo.
   function flushNotices() {
-    for (const { code, team, playerId } of cave.drainNotices()) {
+    for (const { code, team, playerId, balance } of cave.drainNotices()) {
       for (const id of cave.playerIds()) {
         const target = sockets.get(id);
-        if (target && (id === playerId || (team !== undefined && cave.teamOf(id) === team))) send(target, { type: "notice", code });
+        if (target && (id === playerId || (team !== undefined && cave.teamOf(id) === team))) send(target, { type: "notice", code, balance });
       }
     }
   }

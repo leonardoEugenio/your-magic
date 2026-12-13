@@ -11,7 +11,7 @@ import { CHAT_MAX_LENGTH, type ChatChannel, type ChatEntry } from "@/app/types/c
 export const CHAT_IDLE_MS = 60_000;
 
 const CHANNEL_LABEL: Record<ChatChannel, string> = { todos: "Todos", equipe: "Equipe" };
-const TEAM_COLOR: Record<ChatEntry["team"], string> = { vermelho: "text-[#fca5a5]", azul: "text-[#93c5fd]" };
+export const TEAM_COLOR: Record<ChatEntry["team"], string> = { vermelho: "text-[#fca5a5]", azul: "text-[#93c5fd]" };
 
 // A moldura (16 × 16 na arte) fatiada em 9: os cantos ficam do tamanho da arte e o meio estica.
 const PX = 2;

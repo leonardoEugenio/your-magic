@@ -94,7 +94,7 @@ const miner = (w: World) => {
   w.cave.map.miner = position;
   // O ferro-velho em volta: sem ele a máquina não é desenhada.
   w.cave.map.yard = { x: position.x - 3, y: position.y - 3, w: 8, h: 8 };
-  w.cave.miner = { position, battery: null, nextAt: 0, lastTick: 0, inside: new Map() };
+  w.cave.miner = { position, battery: null, nextAt: 0, lastTick: 0 };
   const dock = dockPoint(position);
   // À esquerda da máquina, ao alcance do encaixe: o balão não a cobre.
   const me = w.place("eu", "vermelho", 0, 0);
@@ -110,6 +110,6 @@ export const mineradora: Scene = {
     { who: "eu", say: "Aperte F no encaixe para ligar. A bateria é gasta.", acts: plug(2200) },
     { who: "eu", say: `Fique ${seconds(BATTERY_MS)} dentro do círculo azul.`, acts: plug(0) },
     { who: "eu", say: "O outro time recebe um alerta e vai tentar te tirar de lá.", setup: (w) => { w.place("Inimigo", "azul", 6, 1); }, acts: [...plug(0), ...walk("Inimigo", -1, 0, 500, 700)] },
-    { who: "eu", say: `No fim, quem estiver no controle leva ${REWARD.industrial} de industrial e ${REWARD.points} materiais.`, acts: plug(0) },
+    { who: "eu", say: `No fim, ${REWARD.industrial} de industrial e ${REWARD.points} materiais são divididos pelo tempo de cada um no círculo.`, acts: plug(0) },
   ],
 };

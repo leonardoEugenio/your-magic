@@ -34,7 +34,7 @@ function shuffleResources(cave: Cave) {
   for (const house of cave.houses) clearYard(fresh, house);
   cave.startCells = fresh.cells;
   Object.assign(cave.map, { miner: fresh.miner, yard: fresh.yard, lamps: fresh.lamps });
-  if (cave.miner && fresh.miner) cave.miner = { position: { ...fresh.miner }, battery: null, nextAt: 0, lastTick: cave.miner.lastTick, inside: new Map() };
+  if (cave.miner && fresh.miner) cave.miner = { position: { ...fresh.miner }, battery: null, nextAt: 0, lastTick: cave.miner.lastTick };
 }
 
 // Põe cada célula como no começo da rodada e apaga as rachaduras. Onde há construção, o buraco fica.

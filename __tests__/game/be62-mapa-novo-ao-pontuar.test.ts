@@ -69,13 +69,11 @@ describe("be62 — mapa novo ao pontuar", () => {
 
   it("@spec:AC-570 a mineradora ligada desliga no lugar novo, sem prêmio", () => {
     const { cave, red } = match();
-    cave.miner!.battery = { team: "vermelho", ownerId: red.id, holderId: red.id, startedAt: 0, endsAt: 30_000 };
-    cave.miner!.inside.set(red.id, 0);
+    cave.miner!.battery = { team: "vermelho", ownerId: red.id, startedAt: 0, endsAt: 30_000, time: new Map() };
 
     resetRound(cave);
 
     expect(cave.miner!.battery).toBeNull();
-    expect(cave.miner!.inside.size).toBe(0);
     expect(red.industrial).toBe(0);
   });
 

@@ -7,8 +7,8 @@ import { LootHint } from "@/app/components/cave/loot-hint";
 import { RepairHint } from "@/app/components/cave/repair-hint";
 import { BATTERY_MS, REWARD } from "@/app/game/miner";
 
-// be51: o convite da mineradora explica o evento (quanto tempo ficar e o que se ganha), em letra menor.
-export const BATTERY_HINT_DETAIL = `Permaneça na área por ${BATTERY_MS / 1000} segundos e receba:\n${REWARD.industrial} Matéria industrial\n${REWARD.points} de matéria`;
+// be51: o convite da mineradora explica o evento (quanto tempo ficar e o que se divide, be63), em letra menor.
+export const BATTERY_HINT_DETAIL = `Fique ${BATTERY_MS / 1000} segundos na área e divida pelo tempo:\n${REWARD.industrial} Matéria industrial\n${REWARD.points} de matéria`;
 
 // Célula do mapa de um jogador à vista (o aliado do convite de cura).
 function playerCell(view: PlayerView, username?: string): Position | undefined {
