@@ -1,11 +1,10 @@
-import { viewChar } from "@/app/game/blocks";
 import type { Cave } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 
 // Memória do mapa de cada jogador (o que aparece em penumbra fora da visão): cada
 // célula que ele mesmo já viu, do jeito que estava quando viu. Ninguém recebe o que
 // outro jogador viu, e quem troca de time começa outra memória (be58). Some com a
-// caverna (partida nova = mapa novo = memória vazia).
+// caverna (partida nova = mapa novo = memória vazia) e a cada ponto (be62).
 
 type Memory = {
   cells: string[];
@@ -68,17 +67,7 @@ export function rememberForPlayer(cave: Cave, team: Team, playerId: string, sigh
   return { rows: memory.rows, version: memory.version };
 }
 
-// Células que o jogo refez para todos (reinício da rodada): quem já as conhecia passa a
-// lembrar delas como estão agora. O que nunca foi visto continua desconhecido.
-export function refreshMemories(cave: Cave, indexes: number[]): void {
-  for (const memory of memoriesOf(cave).values()) {
-    let changed = false;
-    for (const index of indexes) {
-      const char = viewChar(cave.map.cells[index]);
-      if (memory.cells[index] === HIDDEN || memory.cells[index] === char) continue;
-      memory.cells[index] = char;
-      changed = true;
-    }
-    if (changed) markChanged(memory);
-  }
+// be62: depois de um ponto ninguém lembra de nada: o mapa volta à sombra total.
+export function forgetMemories(cave: Cave): void {
+  memories.delete(cave);
 }

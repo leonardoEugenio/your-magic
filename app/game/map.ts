@@ -39,13 +39,15 @@ export function cellIndex(map: Pick<CaveMap, "width">, x: number, y: number): nu
 }
 
 // Ordem: borda → zonas → bases → bolsões → minério → espelho → mineradora e minas.
-export function generateMap(seed: number): CaveMap {
-  const random = mulberry32(seed);
+// be62: com `resourceSeed`, o minério e a mineradora saem de outro sorteio e o resto (bolsões) é o mesmo.
+export function generateMap(seed: number, resourceSeed?: number): CaveMap {
+  let random = mulberry32(seed);
   const map: CaveMap = {
     width: MAP_WIDTH,
     height: MAP_HEIGHT,
     cells: new Array<CellChar>(MAP_WIDTH * MAP_HEIGHT).fill("#"),
     flags: { vermelho: { ...FLAG_POSITIONS.vermelho }, azul: { ...FLAG_POSITIONS.azul } },
+    seed,
   };
 
   carveBorder(map);
@@ -54,6 +56,7 @@ export function generateMap(seed: number): CaveMap {
   });
   for (const team of TEAMS) carveBase(map, team);
   carvePockets(map, random);
+  if (resourceSeed !== undefined) random = mulberry32(resourceSeed);
   scatterOre(map, random);
   mirrorHalves(map);
   placeMiner(map, random);

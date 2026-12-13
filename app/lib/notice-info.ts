@@ -24,7 +24,7 @@ export const NOTICE_INFO: Record<NoticeCode, { title: string; message: string; s
   FLAG_TAKEN: { title: "Bandeira inimiga!", message: "Seu time pegou a bandeira inimiga. Leve ela para dentro da sua casa!", sound: "flag-taken", tone: "good", icon: { flag: "enemy" } },
   HEALTH_FULL: { title: "Poção de vida", message: "Sua vida já está cheia.", sound: null, tone: "info", icon: { item: "pocao-vida-media" } },
   NO_REPAIR_MATERIAL: { title: "Conserto", message: "Você não tem o material que falta para o conserto", sound: null, tone: "info", icon: { item: "industrial" } },
-  FLAG_SCORED: { title: "Ponto!", message: "Seu time capturou a bandeira inimiga. Todos voltaram para as bases e os blocos minerados voltaram.", sound: "flag-scored", tone: "good", icon: { flag: "enemy" } },
-  FLAG_CAPTURED: { title: "Bandeira capturada", message: "O time inimigo marcou um ponto. Todos voltaram para as bases e os blocos minerados voltaram.", sound: "alarm", tone: "alarm", icon: { flag: "mine" } },
+  FLAG_SCORED: { title: "Ponto!", message: "Seu time capturou a bandeira inimiga. Todos voltaram para as bases e o mapa voltou à sombra, com minério e mineradora em outros lugares.", sound: "flag-scored", tone: "good", icon: { flag: "enemy" } },
+  FLAG_CAPTURED: { title: "Bandeira capturada", message: "O time inimigo marcou um ponto. Todos voltaram para as bases e o mapa voltou à sombra, com minério e mineradora em outros lugares.", sound: "alarm", tone: "alarm", icon: { flag: "mine" } },
   FLAG_RETURNED: { title: "Bandeira de volta", message: "A sua bandeira voltou para a casa.", sound: "chime", tone: "good", icon: { flag: "mine" } },
 };

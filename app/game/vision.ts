@@ -344,6 +344,7 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead && !other.dummy).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),
     // Memória do próprio jogador (o "ver tudo" não conta como explorado).
     ...(!reveal && memoryView(cave, me.team, playerId, sightRows)),
+    ...(cave.map.resets && { mapResets: cave.map.resets }),
     ...flagView(cave, now, (x, y) => reveal || (sightRows[y]?.[x] ?? HIDDEN) !== HIDDEN, me.exact),
   };
 }

@@ -24,9 +24,11 @@ para que eu não enxergue pelos outros nem jogue com um mapa velho.
 
 #### AC-545 — Depois do ponto, a memória mostra os blocos de volta
 
+<!-- Alterado por be62-mapa-novo-ao-pontuar: a memória é apagada (antes mostrava os blocos de volta). -->
+
 - **Dado** um jogador que viu um bloco já quebrado e depois saiu de perto
 - **Quando** um time marca um ponto que não encerra a partida
-- **Então** a memória dele mostra o bloco de volta (a mina, como bloco escuro)
+- **Então** esse lugar volta a ser sombra total para ele, até ser visto de novo
 - **E** ele não ganha nenhum lugar que nunca tinha visto
 
 #### AC-546 — A tela repinta o que mudou fora da visão
@@ -47,6 +49,8 @@ para que eu não enxergue pelos outros nem jogue com um mapa velho.
 - O que o servidor mostra ao vivo (visão, lâmpadas, telhado) não muda.
 
 ## Suposições
+
+> Hoje (be62-mapa-novo-ao-pontuar) a memória inteira é apagada a cada ponto, o que substitui a ASM-381.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|

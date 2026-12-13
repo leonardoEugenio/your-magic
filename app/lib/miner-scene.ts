@@ -63,6 +63,13 @@ export function createMiner(PIXI: Pixi, layer: InstanceType<Pixi["Container"]>, 
   }
 
   return {
+    // be62: rodada nova: a mineradora mudou de lugar, a desenhada some até ser vista de novo.
+    reset() {
+      state = null;
+      sprite.visible = false;
+      bar.visible = false;
+      ring.visible = false;
+    },
     // Uma view nova: onde está, se está ligada e quanto falta.
     sync(miner: MinerView | undefined, now: number) {
       if (!miner) return;

@@ -66,6 +66,9 @@ export type CaveMap = {
   // guardada de um jogador olha só as que mudaram desde a dela.
   changes?: number[];
   flags: Record<Team, Position>;
+  // be62: a semente do mapa gerado e quantos pontos já reiniciaram a rodada.
+  seed?: number;
+  resets?: number;
   // Canto de cima e da esquerda da mineradora de 2 × 2 (be19); ausente = sem mineradora.
   miner?: Position;
   // Área aberta de 8 × 8 em volta dela e os postes de luz que a iluminam.
@@ -464,6 +467,8 @@ export type PlayerView = {
   // Memória do mapa do jogador (o que ele já viu; espaço = nunca visto) e a
   // versão dela. As linhas só vêm quando a versão muda; sem elas, vale a última recebida.
   memoryRows?: string[];
+  // be62: quantos pontos já refizeram o mapa nesta partida. Mudou: a tela apaga o desenho do mapa antigo.
+  mapResets?: number;
   memoryVersion?: number;
   // Número da partida (muda a cada mapa novo): a tela esquece o mapa lembrado quando ele muda.
   round?: number;

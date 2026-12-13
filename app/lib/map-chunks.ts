@@ -1,4 +1,5 @@
 import type { Explored } from "@/app/lib/explored";
+import { createMapChanges } from "@/app/lib/map-changes";
 import type { StructureLook } from "@/app/lib/structure-art";
 import type { FlagTeam } from "@/app/lib/tile-art";
 import { tileArt, type TileArtProps } from "@/app/lib/tile-art";
@@ -68,39 +69,20 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
     return changed;
   }
 
-  // Células da visão do mapa que mudaram desde a última (e as de cima e de baixo,
-  // cujas bordas dependem delas). Visão igual: nenhuma. Antes, toda célula à vista
-  // era conferida a cada view (o mapa inteiro, com o "ver tudo" ligado).
-  let lastSight: string[] | undefined;
-  // Como cada célula da memória estava da última vez: nova ou mudada (be58: os blocos
-  // que voltam depois de um ponto) é conferida, mesmo longe da janela.
-  const remembered = new Map<string, string>();
-  let lastExplored: Explored | undefined;
-  function newlyExplored(explored: Explored): [number, number][] {
-    const cells: [number, number][] = [];
-    if (explored === lastExplored) return cells;
-    lastExplored = explored;
-    for (const [key, char] of explored) {
-      if (remembered.get(key) === char) continue;
-      remembered.set(key, char);
-      const [x, y] = key.split(",").map(Number);
-      cells.push([x, y - 1], [x, y], [x, y + 1]);
-    }
-    return cells;
-  }
-  function changedSight(sightRows: string[] | undefined): [number, number][] {
-    const cells: [number, number][] = [];
-    if (sightRows === lastSight) return cells;
-    sightRows?.forEach((row, y) => {
-      const before = lastSight?.[y];
-      if (row === before) return;
-      for (let x = 0; x < row.length; x++) {
-        if (row[x] === before?.[x] || (row[x] === " " && before === undefined)) continue;
-        cells.push([x, y - 1], [x, y], [x, y + 1]);
-      }
-    });
-    lastSight = sightRows;
-    return cells;
+  let changes = createMapChanges();
+
+  // be62: rodada nova, mapa desconhecido: apaga o desenho inteiro (também longe da janela) e tudo o que
+  // foi guardado dele. Devolve os pedaços apagados.
+  let resets: number | undefined;
+  function forgetOldRound(view: PlayerView): Set<string> {
+    if (view.mapResets === resets) return new Set();
+    resets = view.mapResets;
+    for (const { ctx } of chunks.values()) ctx.clearRect(0, 0, CHUNK_CELLS * TILE_PX, CHUNK_CELLS * TILE_PX);
+    painted.clear();
+    structures.clear();
+    yard = null;
+    changes = createMapChanges();
+    return new Set(chunks.keys());
   }
 
   function surfaceFor(x: number, y: number) {
@@ -140,6 +122,7 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
     // (as bordas delas dependem das células da janela). Com `everything`,
     // confere também toda a memória (ao montar a tela no meio da partida).
     sync(view: PlayerView, explored: Explored, everything = false): Set<string> {
+      const forgotten = forgetOldRound(view);
       const { known } = knowledge(view, explored);
       const cracked = new Map(view.cracks.map((crack) => [`${view.origin.x + crack.x},${view.origin.y + crack.y}`, crack.stage]));
       const cells: [number, number][] = rememberStructures(view);
@@ -149,8 +132,8 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
       for (let y = -1; y <= height; y++) {
         for (let x = 0; x < width; x++) cells.push([view.origin.x + x, view.origin.y + y]);
       }
-      for (const cell of changedSight(view.sightRows)) cells.push(cell);
-      for (const cell of newlyExplored(explored)) cells.push(cell);
+      for (const cell of changes.sight(view.sightRows)) cells.push(cell);
+      for (const cell of changes.explored(explored)) cells.push(cell);
       // Cheat "ver tudo": ao ligar, pinta o mapa inteiro; ao desligar, repinta de novo só o que o jogador conhece.
       if ((view.reveal === true) !== wasReveal) {
         for (let y = 0; y < MAP_HEIGHT; y++) for (let x = 0; x < MAP_WIDTH; x++) cells.push([x, y]);
@@ -166,7 +149,7 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
           cells.push([x, y]);
         }
       }
-      return paintCells(cells, (x, y) => {
+      const repainted = paintCells(cells, (x, y) => {
         const props = tilePropsAt(known, x, y, cracked.get(`${x},${y}`));
         const structure = structures.get(`${x},${y}`);
         const mat = mats.get(`${x},${y}`);
@@ -174,6 +157,7 @@ export function createMapChunks(createSurface: (cx: number, cy: number) => Chunk
         const bare = (view.houses ?? []).some((house) => inHouse(house, x, y));
         return props && (structure || mat || inside || bare) ? { ...props, structure, mat, yard: inside, bare } : props;
       });
+      return new Set([...forgotten, ...repainted]);
     },
   };
 }

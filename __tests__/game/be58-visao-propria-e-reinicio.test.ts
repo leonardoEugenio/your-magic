@@ -40,7 +40,7 @@ describe("be58 — visão própria e reinício", () => {
     expect(remembered(cave, cave.players.get(one.id)!, home.x, home.y)).toBe(" ");
   });
 
-  it("@spec:AC-545 a memória de quem viu o buraco mostra o bloco de volta depois do ponto, e nada a mais", () => {
+  it("@spec:AC-545 a memória de quem viu o buraco é apagada depois do ponto", () => {
     const { cave, one, two } = match();
     const flag = cave.map.flags.azul;
     // Um bloco cavado ao lado da base inimiga, visto só pelo primeiro jogador.
@@ -55,7 +55,7 @@ describe("be58 — visão própria e reinício", () => {
 
     resetRound(cave);
 
-    expect(remembered(cave, one, x, y)).toBe("#");
+    expect(remembered(cave, one, x, y)).toBe(" ");
     expect(remembered(cave, two, x, y)).toBe(" ");
   });
 

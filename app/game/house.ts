@@ -1,4 +1,4 @@
-import type { Cave, CavePlayer, House, Position } from "@/app/types/cave";
+import type { Cave, CaveMap, CavePlayer, House, Position } from "@/app/types/cave";
 import { VISION_RADIUS } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import type { StructureType } from "@/app/types/structure";
@@ -60,7 +60,7 @@ export function buildHouses(cave: Cave): void {
     place(cave, team, house.stairs, "escada", true);
     place(cave, team, house.shop, "loja", true);
     place(cave, team, buildingSpot(house, "armazem"), "armazem_quebrado", true);
-    clearYard(cave, house);
+    clearYard(cave.map, house);
     return house;
   });
   // A estação de cura também já está lá, quebrada, no canto de baixo do lado da porta.
@@ -88,16 +88,16 @@ export function yardBounds(house: House): { x0: number; x1: number; y0: number; 
 
 // Limpa o quintal e fecha uma moldura de YARD_WALL células de parede em volta
 // dele: nenhum bolsão da caverna encosta no quintal; para sair, só minerando.
-function clearYard(cave: Cave, house: House) {
+export function clearYard(map: CaveMap, house: House) {
   const { x0, x1, y0, y1 } = yardBounds(house);
-  const { width, height } = cave.map;
+  const { width, height } = map;
   for (let y = y0 - YARD_WALL; y <= y1 + YARD_WALL; y++) {
     for (let x = x0 - YARD_WALL; x <= x1 + YARD_WALL; x++) {
       if (x <= 0 || y <= 0 || x >= width - 1 || y >= height - 1) continue;
       const index = y * width + x;
       const inside = x >= x0 && x <= x1 && y >= y0 && y <= y1;
-      if (inside && (cave.map.cells[index] === "#" || cave.map.cells[index] === "i")) setCell(cave.map, index, ".");
-      if (!inside && cave.map.cells[index] === ".") setCell(cave.map, index, "#");
+      if (inside && (map.cells[index] === "#" || map.cells[index] === "i")) setCell(map, index, ".");
+      if (!inside && map.cells[index] === ".") setCell(map, index, "#");
     }
   }
 }

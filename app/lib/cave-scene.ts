@@ -140,6 +140,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
         const { known, visibility } = knowledge(input.view, input.explored);
         stations.sync(input.view);
         flags.sync(input.view, known);
+        if (painted && input.view.mapResets !== painted.view.mapResets) miner.reset();
         miner.sync(input.view.miner, performance.now());
         lamps.sync(input.view, known, visibility);
         roofs.sync(input.view);

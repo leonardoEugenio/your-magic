@@ -33,9 +33,8 @@ const indexesOf = (cave: Cave, char: string, count: number) =>
   cave.map.cells.flatMap((cell, index) => (cell === char ? [index] : [])).slice(0, count);
 
 describe("be57 — reinício ao pontuar", () => {
-  it("@spec:AC-539 os blocos minerados voltam inteiros e as construções ficam como estavam", () => {
+  it("@spec:AC-539 os blocos minerados não continuam cavados e as construções ficam como estavam", () => {
     const { cave, red } = match();
-    const start = [...cave.map.cells];
     const mined = [...indexesOf(cave, "#", 2), ...indexesOf(cave, "D", 2), ...indexesOf(cave, "i", 1), ...indexesOf(cave, "m", 1)];
     expect(mined).toHaveLength(6);
     for (const index of mined) setCell(cave.map, index, ".");
@@ -48,7 +47,7 @@ describe("be57 — reinício ao pontuar", () => {
 
     redScores(cave, red);
 
-    expect(cave.map.cells.filter((_, index) => index !== built)).toEqual(start.filter((_, index) => index !== built));
+    expect(cave.map.cells.filter((_, index) => index !== built)).toEqual(cave.startCells.filter((_, index) => index !== built));
     expect(cave.map.cells[built]).toBe(".");
     expect(cave.wallDamage.size).toBe(0);
     expect(cave.structures.size).toBe(structures);
@@ -112,10 +111,10 @@ describe("be57 — reinício ao pontuar", () => {
     expect(blue.position).toEqual({ x: 80, y: 30 });
   });
 
-  it("@spec:AC-543 os avisos do ponto dizem que todos voltaram e os blocos também", () => {
+  it("@spec:AC-543 os avisos do ponto dizem que todos voltaram e o mapa voltou à sombra", () => {
     for (const code of ["FLAG_SCORED", "FLAG_CAPTURED"] as const) {
       expect(NOTICE_INFO[code].message).toMatch(/voltaram para as bases/);
-      expect(NOTICE_INFO[code].message).toMatch(/blocos minerados/);
+      expect(NOTICE_INFO[code].message).toMatch(/voltou à sombra/);
     }
   });
 });

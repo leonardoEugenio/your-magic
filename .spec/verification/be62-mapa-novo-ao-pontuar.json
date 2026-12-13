@@ -1,0 +1,37 @@
+{
+  "feature": "be62-mapa-novo-ao-pontuar",
+  "timestamp": "2026-12-12T23:59:48.037Z",
+  "gitRev": "a2752ff",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 874,
+  "results": {
+    "AC-568": {
+      "status": "pass",
+      "testName": "be62 — mapa novo ao pontuar @spec:AC-568 a memória de todos fica só com o que se enxerga da base @spec:AC-568 a memória de todos fica só com o que se enxerga da base",
+      "method": "jest-json"
+    },
+    "AC-569": {
+      "status": "pass",
+      "testName": "be62 — mapa novo ao pontuar @spec:AC-569 minério e mineradora são sorteados de novo, sem sobras, a cada ponto @spec:AC-569 minério e mineradora são sorteados de novo, sem sobras, a cada ponto",
+      "method": "jest-json"
+    },
+    "AC-570": {
+      "status": "pass",
+      "testName": "be62 — mapa novo ao pontuar @spec:AC-570 a mineradora ligada desliga no lugar novo, sem prêmio @spec:AC-570 a mineradora ligada desliga no lugar novo, sem prêmio",
+      "method": "jest-json"
+    },
+    "AC-571": {
+      "status": "pass",
+      "testName": "be62 — mapa novo ao pontuar @spec:AC-571 itens, materiais, placar e construções continuam @spec:AC-571 itens, materiais, placar e construções continuam",
+      "method": "jest-json"
+    },
+    "AC-572": {
+      "status": "pass",
+      "testName": "be62 — mapa novo ao pontuar @spec:AC-572 a tela limpa o desenho inteiro quando a rodada muda @spec:AC-572 a tela limpa o desenho inteiro quando a rodada muda",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

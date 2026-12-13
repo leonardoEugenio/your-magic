@@ -18,9 +18,11 @@ cada ponto seja disputado desde o começo, sem perder o placar nem o que o time 
 
 #### AC-539 — Os blocos minerados voltam e as construções ficam
 
+<!-- Alterado por be62-mapa-novo-ao-pontuar: minério e mineradora passam a nascer em outros lugares (antes tudo voltava como no começo da partida). -->
+
 - **Dado** uma partida com blocos quebrados, blocos rachados, uma mina terrestre já explodida e construções dos times
 - **Quando** um time marca um ponto que não encerra a partida
-- **Então** os blocos quebrados (parede, bloco escuro, minério e mina) voltam como no começo da partida e os rachados voltam inteiros
+- **Então** nada continua cavado (os bolsões são os mesmos, com minério, mineradora e minas sorteados de novo) e os rachados voltam inteiros
 - **E** as construções continuam onde estão, com a vida que tinham, e nenhum bloco volta em cima de uma delas
 
 #### AC-540 — Todos vão para a própria base
@@ -45,9 +47,11 @@ cada ponto seja disputado desde o começo, sem perder o placar nem o que o time 
 
 #### AC-543 — O aviso do ponto conta o que aconteceu
 
+<!-- Alterado por be62-mapa-novo-ao-pontuar: o texto falava em blocos minerados que voltaram. -->
+
 - **Dado** um time que acabou de marcar um ponto sem encerrar a partida
 - **Quando** os jogadores recebem o aviso
-- **Então** o texto diz que todos voltaram para as bases e que os blocos minerados voltaram
+- **Então** o texto diz que todos voltaram para as bases e que o mapa voltou à sombra, com os recursos em outros lugares
 
 ## Documentação que muda
 
@@ -56,6 +60,9 @@ cada ponto seja disputado desde o começo, sem perder o placar nem o que o time 
 - `app/lib/notice-info.ts` (textos dos avisos do ponto) e o comentário do topo de `app/game/ctf.ts`.
 
 ## Fora de escopo
+
+> Hoje (be62-mapa-novo-ao-pontuar) a mineradora muda de lugar e desliga a cada ponto, o que substitui o segundo
+> item abaixo e a ASM-379.
 
 - Reiniciar construções, armazém, materiais, inventário, vida de quem está vivo, lápides ou itens no chão.
 - Mexer na missão da mineradora ou nos C4 plantados.
