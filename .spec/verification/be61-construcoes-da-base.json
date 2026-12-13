@@ -1,11 +1,11 @@
 {
   "feature": "be61-construcoes-da-base",
-  "timestamp": "2026-12-12T23:12:45.456Z",
-  "gitRev": "00cae1a",
+  "timestamp": "2026-12-13T00:11:27.081Z",
+  "gitRev": "a2752ff",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 943,
+  "testsParsed": 946,
   "results": {
     "AC-557": {
       "status": "pass",
@@ -35,6 +35,11 @@
     "AC-562": {
       "status": "pass",
       "testName": "be61 — a estação no chão @spec:AC-562 quebrada é a base rachada; pronta, o círculo verde animado, no meio da célula dela @spec:AC-562 quebrada é a base rachada; pronta, o círculo verde animado, no meio da célula dela",
+      "method": "jest-json"
+    },
+    "AC-567": {
+      "status": "pass",
+      "testName": "be61 — arte das construções da base @spec:AC-567 o piso das casas é de lajes de pedra, diferente do chão da caverna @spec:AC-567 o piso das casas é de lajes de pedra, diferente do chão da caverna",
       "method": "jest-json"
     },
     "AC-563": {
