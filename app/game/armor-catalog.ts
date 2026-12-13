@@ -24,7 +24,8 @@ function stoneArmor(id: ShopItemId, name: string, price: number, stats: Pick<Arm
 export const STONE_ARMORS: readonly ShopItem[] = [
   // Balanceamento geral: leve 10 → 35 (5% → 10%), média 20 → 80 (10% → 20%, −2% → −5%), pesada 30 → 140 + 10 industrial
   // (20% → 30%, −5% → −12%): cada uma protege mais e a pesada pesa de verdade.
-  stoneArmor("armadura-leve", "Armadura de Pedra Leve", 35, { look: "leve", absorption: 10, speed: 0 }),
-  stoneArmor("armadura-media", "Armadura de Pedra Média", 80, { look: "media", absorption: 20, speed: -5 }),
-  stoneArmor("armadura-pesada", "Armadura de Pedra Pesada", 140, { look: "pesada", absorption: 30, speed: -12 }, 10),
+  // Economia de ataque: leve 35 → 25, média 80 → 60 e pesada 140 → 120, que ficou mais lenta (−12% → −15%).
+  stoneArmor("armadura-leve", "Armadura de Pedra Leve", 25, { look: "leve", absorption: 10, speed: 0 }),
+  stoneArmor("armadura-media", "Armadura de Pedra Média", 60, { look: "media", absorption: 20, speed: -5 }),
+  stoneArmor("armadura-pesada", "Armadura de Pedra Pesada", 120, { look: "pesada", absorption: 30, speed: -15 }, 10),
 ];

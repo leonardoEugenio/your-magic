@@ -2,16 +2,17 @@ import type { Projectile } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
 
 // Shotgun: um disparo solta `count` chumbos num leque de `spread` graus em volta da
-// mira. O dano de TODOS os chumbos juntos cai com a distância percorrida: colado
+// mira (`aimedSpread` mirando). O dano de TODOS os chumbos juntos cai com a distância percorrida: colado
 // vale `near` (metade da vida) ou, mirando, `aimedNear` (70%); no fim do alcance, `far`.
 // Cada chumbo leva uma parte igual: quanto mais perto, mais chumbos acertam e
 // mais forte cada um bate.
 
 // Ângulos dos tiros de um disparo (arma sem chumbos: só a mira).
-export function pelletAngles(weapon: Weapon, aim: number): number[] {
+export function pelletAngles(weapon: Weapon, aim: number, aimed = false): number[] {
   const pellets = weapon.pellets;
   if (!pellets || pellets.count <= 1) return [aim];
-  return Array.from({ length: pellets.count }, (_, index) => aim - pellets.spread / 2 + (pellets.spread * index) / (pellets.count - 1));
+  const spread = aimed ? pellets.aimedSpread : pellets.spread;
+  return Array.from({ length: pellets.count }, (_, index) => aim - spread / 2 + (spread * index) / (pellets.count - 1));
 }
 
 // Dano de um chumbo pela distância até a boca da arma; arma sem chumbos: `base`.

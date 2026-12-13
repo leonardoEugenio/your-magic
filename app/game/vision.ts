@@ -61,6 +61,8 @@ function slotView(slot: WeaponSlot): SlotView {
     ...(slot.weapon.scope && { scope: slot.weapon.scope, range: slot.weapon.max_range }),
     ...(slot.weapon.draw && { draw: true }),
     ...(slot.weapon.inaccuracy && { inaccuracy: slot.weapon.inaccuracy }),
+    // Chumbos: a abertura para cada lado é metade do leque.
+    ...(slot.weapon.pellets && { inaccuracy: slot.weapon.pellets.spread / 2, aimedInaccuracy: slot.weapon.pellets.aimedSpread / 2 }),
     ...withSellValue(slot),
   };
 }

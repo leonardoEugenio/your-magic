@@ -5,7 +5,7 @@ import { explodeMine } from "@/app/game/landmine";
 import { STEP, cellAt, setCell } from "@/app/game/grid";
 import { canBreakWith, isBreakable, wallHealthAt } from "@/app/game/blocks";
 import { hitStructure, structureAt } from "@/app/game/structures";
-import type { Cave, CavePlayer, Direction, Position } from "@/app/types/cave";
+import { DARK_BLOCK_MATTER, type Cave, type CavePlayer, type Direction, type Position } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
 
 type Shape = Weapon["explosion_shape"];
@@ -69,7 +69,8 @@ export function breakArea(
 
 // Tira o dano da arma das paredes em `cells` (cada parede conta uma vez,
 // mesmo repetida). Rocha, bandeira e caminho não mudam. A parede que chega a
-// vida do bloco (wallHealthAt: 2 na base, 5 no meio, be19) quebra e dá 1 ponto de matéria a `owner` (se ele ainda
+// vida do bloco (wallHealthAt: 2 na base, 5 no meio, be19) quebra e dá 1 ponto de matéria (o bloco escuro,
+// DARK_BLOCK_MATTER) a `owner` (se ele ainda
 // estiver na caverna), até `matterCap` pontos no golpe (be17, Picareta).
 // Exceções (be19): o minério industrial só quebra com a Picareta (canBreakWith) e dá 1 de
 // material industrial em vez de matéria; a mina terrestre não dá nada e explode (ver explodeMine).
@@ -117,7 +118,8 @@ export function damageWalls(
     } else if (cell === "i") {
       if (owner) owner.industrial += 1;
     } else if (owner && broken <= matterCap) {
-      gainMatter(owner);
+      const matter = cell === "D" ? DARK_BLOCK_MATTER : 1;
+      for (let i = 0; i < matter; i++) gainMatter(owner);
     }
   }
   // be29: bloco quebrado por golpe ou tiro faz "toc"; o da explosão (skipStructures, só o C4) já tem o som dela.

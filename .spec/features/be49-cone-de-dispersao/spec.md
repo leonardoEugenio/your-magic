@@ -17,9 +17,11 @@ Como jogador de Pistola ou Sniper, quero ver um cone branco na frente da arma co
 
 #### AC-485 — O cone sai da ponta da arma, abre andando e fecha parado
 
+<!-- Alterado por ajuste direto de 2026-12-12: a Shotgun ganhou o cone e, mirando, o leque dela fecha de 30° para 15° (antes não tinha cone). -->
+
 - **Dado** um jogador com a Pistola (6°) ou a Sniper (10°) pronta na mão
 - **Quando** ele anda e depois para
-- **Então** o cone sai da boca do cano desenhada da arma (Pistola: pixel x 15, y 6; Sniper: x 16, y 8,5 do quadro de 16 × 16), girada e espelhada junto com a arma, o mesmo lugar do clarão do tiro e aponta para a mira; andando, abre até a dispersão da arma (6° ou 10° para cada lado); parado, mirando ou não, o alvo da abertura é 0°; conta como andando por 150 ms depois do último passo (a mesma regra do servidor)
+- **Então** o cone sai da boca do cano desenhada da arma (Pistola: pixel x 15, y 6; Sniper: x 16, y 8,5 do quadro de 16 × 16), girada e espelhada junto com a arma, o mesmo lugar do clarão do tiro e aponta para a mira; andando, abre até a dispersão da arma (6° ou 10° para cada lado); parado, mirando ou não, o alvo da abertura é 0°; conta como andando por 150 ms depois do último passo (a mesma regra do servidor); a Shotgun (leque de 30°, 15° para cada lado) segue a mesma regra sem mirar e, mirando, fica em 7,5° para cada lado, andando ou parado, que é o leque em que os chumbos saem
 
 #### AC-486 — A abertura muda animada, sem pulo
 
@@ -29,8 +31,10 @@ Como jogador de Pistola ou Sniper, quero ver um cone branco na frente da arma co
 
 #### AC-487 — Só o próprio jogador vê, e só com arma que espalha
 
+<!-- Alterado por ajuste direto de 2026-12-12: a Shotgun ganhou o cone e, mirando, o leque dela fecha de 30° para 15° (antes não tinha cone). -->
+
 - **Dado** a tela do jogo
-- **Quando** o jogador segura uma arma sem dispersão (Arco, Shotgun, Espada, soco) ou nenhuma arma pronta
+- **Quando** o jogador segura uma arma sem dispersão (Arco, Espada, soco) ou nenhuma arma pronta
 - **Então** não há cone; o cone nunca é desenhado para os outros jogadores (a view só traz a dispersão das armas do próprio jogador)
 
 ## Fora de escopo

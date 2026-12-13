@@ -151,6 +151,8 @@ paredes, para que explorar a caverna seja parte do jogo.
 
 ## Suposições
 
+<!-- Valores de hoje (ajuste direto de 2026-12-12, economia de ataque): a parede roxa quebrada vale 1 ponto de matéria e o bloco escuro vale 2. -->
+
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-006 | A caverna fica sempre aberta: escolher um time coloca o jogador direto no mapa, sem botão de iniciar partida | confirmada | Usuário respondeu "Sempre aberto" em 2026-11-28 |

@@ -27,3 +27,9 @@ export function heldInaccuracyOf(view: PlayerView): number | undefined {
   const slot = view.slotDetails[view.selectedSlot];
   return slot?.status === "pronta" ? slot.inaccuracy : undefined;
 }
+
+// A abertura mirando, na arma que a tem (shotgun).
+export function heldAimedInaccuracyOf(view: PlayerView): number | undefined {
+  const slot = view.slotDetails[view.selectedSlot];
+  return slot?.status === "pronta" ? slot.aimedInaccuracy : undefined;
+}

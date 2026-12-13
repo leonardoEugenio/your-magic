@@ -159,14 +159,14 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
     // A cada quadro: animações (bandeira, bonecos). Devolve true se algo mudou na tela.
     // `aim`: a mira com luneta do próprio jogador (o laser), se estiver mirando.
     // `spread`: a dispersão da arma na mão (be49: o cone branco), se ela espalha.
-    update(now: number, frame: ActorFrame, aim?: LaserAim, spread?: number): boolean {
+    update(now: number, frame: ActorFrame, aim?: LaserAim, spread?: number, aimedSpread?: number): boolean {
       const flagMoved = flags.update(now);
       const healing = stations.update(now);
       const minerMoved = miner.update(now) || turrets.update(now);
       const lampsMoved = lamps.update(now);
       const exploding = explosions.update(now);
       const flagged = ctf.update(now);
-      const coned = cone.update(now, frame.self, frame.lookAngle, spread);
+      const coned = cone.update(now, frame.self, frame.lookAngle, spread, aimedSpread);
       const lasing = laser.update(frame.self, frame.lookAngle, aim) || flagged || coned;
       return actors.update(now, frame, pixel) || flagMoved || healing || minerMoved || lampsMoved || exploding || lasing;
     },

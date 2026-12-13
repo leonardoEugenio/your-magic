@@ -28,9 +28,11 @@ Como jogador, quero comprar poções de vida de três tamanhos, para ter como me
 
 #### AC-405 — A loja vende as três poções com os números da tabela
 
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): preços 12, 25 e 50 (eram 20, 40 e 75 no código). -->
+
 - **Dado** o catálogo da loja
 - **Quando** se olha a aba "Poções"
-- **Então** estão lá a Poção de Vida Pequena (10 materiais, cura 25), a Média (20, cura 50) e a Grande (30, cura 100), todas com aplicação de 800 ms e ganho de velocidade e de dano 0, e cada uma com uma descrição que diz esses números
+- **Então** estão lá a Poção de Vida Pequena (12 materiais, cura 25), a Média (25, cura 50) e a Grande (50, cura 100), todas com aplicação de 800 ms e ganho de velocidade e de dano 0, e cada uma com uma descrição que diz esses números
 
 #### AC-406 — Comprar uma poção põe ela na barra e cobra os materiais
 

@@ -5,9 +5,9 @@ import { TILE_PX } from "@/app/lib/map-chunks";
 import { weaponArt, type WeaponArt } from "@/app/lib/weapon-art";
 import type { PlayerView } from "@/app/types/cave";
 
-// be49: cone branco na ponta da Pistola e da Sniper (só aparência, só para quem segura):
+// be49: cone branco na ponta da Pistola, da Sniper e da Shotgun (só aparência, só para quem segura):
 // mostra a dispersão do tiro (app/game/spread.ts). Abre até a dispersão da arma andando
-// e fecha parado, sempre aos poucos.
+// e fecha parado, sempre aos poucos. Mirando, a Shotgun fica na abertura de mira.
 
 type Pixi = typeof import("pixi.js");
 type Point = { x: number; y: number };
@@ -65,8 +65,9 @@ export function createSpreadCone(PIXI: Pixi, layer: InstanceType<Pixi["Container
       art = weaponArt(view.self.weapon, view.self.weaponType);
     },
     // A cada quadro. `limit`: a dispersão da arma na mão (undefined: sem cone).
+    // `aimed`: a abertura mirando, passada só enquanto se mira com a arma que a tem.
     // Devolve true se o cone está (ou estava) na tela.
-    update(now: number, self: Point | null, angle: number, limit: number | undefined): boolean {
+    update(now: number, self: Point | null, angle: number, limit: number | undefined, aimed?: number): boolean {
       const elapsed = Number.isFinite(lastAt) ? now - lastAt : 0;
       lastAt = now;
       if (self && last && (self.x !== last.x || self.y !== last.y)) movedAt = now;
@@ -77,7 +78,7 @@ export function createSpreadCone(PIXI: Pixi, layer: InstanceType<Pixi["Container
         cone.visible = false;
         return wasVisible;
       }
-      open = approachSpread(open, coneTarget(limit, now - movedAt < MOVING_MS), elapsed);
+      open = approachSpread(open, aimed ?? coneTarget(limit, now - movedAt < MOVING_MS), elapsed);
       cone.visible = open >= HIDDEN_BELOW;
       if (!cone.visible) return wasVisible;
       const muzzle = art && gunTipPx(self, angle, art);

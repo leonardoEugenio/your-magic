@@ -19,7 +19,7 @@ diferenciam pelo jeito de cavar (dano, alcance, tiros e explosão).
 
 ### Catálogo
 
-<!-- Tabela da época da be14. Valores de hoje: Picareta 6 (dano 2 em bloco, 15 em jogador, 300 ms; be17/be21); Espada 12 (be52; golpe 28 e dash 33, be46); Arco 10 (35 de dano, 1 flecha, 600 ms; be22/be46); Pistola 14 + 5 industrial (6 balas de 25, 450 ms; be17/be22/be48); C4 20 + 5 industrial (be32). A fonte dos números é app/game/shop-catalog.ts. -->
+<!-- Tabela da época da be14. Valores de hoje (ajuste direto de 2026-12-12, economia de ataque): Picareta 10; Espada 25; Machado 40; Shotgun 90 + 15 industrial (alcance 8); C4 40 + 5 industrial (recarga igual). Arco 55; Pistola 100 + 10 industrial. A fonte dos números é app/game/shop-catalog.ts. -->
 
 | Item | Categoria | Tipo | Preço | Atributos |
 |---|---|---|---|---|
@@ -45,15 +45,19 @@ matéria, para saber exatamente o que vou ganhar e quanto custa.
 
 #### AC-137 — Comprar com saldo põe o item pronto na barra
 
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): a Picareta custa 10 (era 15 no código). -->
+
 - **Dado** um jogador com 8 pontos de matéria e espaço livre na barra
-- **Quando** ele compra a Picareta (preço 6)
+- **Quando** ele compra a Picareta (preço 10)
 - **Então** a Picareta aparece pronta no primeiro espaço livre e já fica na mão
 - **E** o saldo passa a 2 pontos de matéria
 
 #### AC-138 — Sem saldo ou sem espaço a compra é recusada
 
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): a Picareta custa 10 (era 15 no código). -->
+
 - **Dado** um jogador com 5 pontos de matéria, ou com a barra cheia
-- **Quando** ele tenta comprar a Picareta (preço 6)
+- **Quando** ele tenta comprar a Picareta (preço 10)
 - **Então** o botão "Comprar" da Picareta fica desabilitado e explica o motivo ("Faltam 1 de matéria" ou "Barra cheia")
 - **E** se o pedido chegar mesmo assim ao servidor, ele recusa com o aviso "Matéria insuficiente para comprar" ou "Sem espaço livre na barra", e saldo e barra não mudam
 
@@ -150,6 +154,8 @@ saber o que proteger e o que capturar.
 - Apagar o código da forja por IA: ele fica no repositório, desligado.
 
 ## Suposições
+
+<!-- Valores de hoje (ajuste direto de 2026-12-12, economia de ataque): Picareta 10, Espada 25, C4 40 + 5 industrial, Arco 55, Pistola 100 + 10 industrial. -->
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|

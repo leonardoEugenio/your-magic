@@ -149,6 +149,8 @@ bazuca exploda, para que a arma faça no mapa o que eu pedi.
 
 ## Suposições
 
+<!-- Valores de hoje (ajuste direto de 2026-12-12, economia de ataque): a parede roxa quebrada vale 1 ponto de matéria e o bloco escuro vale 2. -->
+
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-045 | O disparo é um projétil visível simulado no servidor, em linha reta, que quebra a primeira parede | confirmada | Usuário em 2026-11-28 |

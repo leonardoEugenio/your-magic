@@ -1,11 +1,12 @@
-import { attack, selectSlot } from "@/app/game/cave";
+import { attack, selectSlot, spawnPlayer } from "@/app/game/cave";
 import { pelletAngles } from "@/app/game/pellets";
 import { setAiming } from "@/app/game/scope";
 import { SHOP_ITEMS } from "@/app/game/shop";
 import { MOVING_MS } from "@/app/game/spread";
+import { stepCave } from "@/app/game/step-cave";
 import type { ShopItemId } from "@/app/types/shop";
 import type { Weapon } from "@/app/types/weapon";
-import { setCell, setup } from "@/test-utils/cave-fixture";
+import { place, setCell, setup } from "@/test-utils/cave-fixture";
 
 const NOW = 10_000;
 const shopWeapon = (id: ShopItemId): Weapon => SHOP_ITEMS.find((item) => item.id === id)!.weapon;
@@ -51,5 +52,18 @@ describe("be48 — Pistola e Sniper espalham andando", () => {
     expect(shoot(shooter("arco", 1), { aiming: false, moving: true })).toEqual([0]);
     const shotgun = shooter("shotgun", 1);
     expect(shoot(shotgun, { aiming: false, moving: true })).toEqual(pelletAngles(shopWeapon("shotgun"), 0));
+    // Mirando, o leque fecha pela metade: de ±15° para ±7,5°.
+    const aimed = shoot(shooter("shotgun", 1), { aiming: true, moving: true });
+    expect([Math.min(...aimed), Math.max(...aimed)]).toEqual([-7.5, 7.5]);
+  });
+
+  it("a Shotgun empurra 1 bloco para trás, uma vez por disparo, mesmo com vários chumbos", () => {
+    const ctx = shooter("shotgun", 0.5);
+    const enemy = spawnPlayer(ctx.cave, "p2", "morgana", "azul");
+    place(enemy, 8, 3);
+    shoot(ctx, { aiming: true, moving: false });
+    for (let now = NOW; now <= NOW + 2000; now += 10) stepCave(ctx.cave, () => now);
+    expect(enemy.health).toBeLessThan(100);
+    expect(enemy.position).toEqual({ x: 9, y: 3 });
   });
 });

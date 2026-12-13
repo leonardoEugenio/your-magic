@@ -25,6 +25,7 @@ export type Passable = "none" | "team" | "all";
 // (paredes, porta, escada e loja) é indestrutível: a vida delas nunca baixa.
 // O soco tira 0,5 por golpe e a picareta 2 (balanceamento geral: um muro leva 30 s de picareta).
 // Balanceamento geral: derrubar uma peça com C4 custa de 1× a 2× o preço dela (contando 1 industrial como ~3 materiais).
+// Na economia de ataque o C4 ficou mais barato (40 + 5 por 3 cargas) e a vida não mudou: invadir custa menos que isso.
 export type StructureInfo = {
   name: string;
   // Materiais cobrados ao construir (saem do armazém do time); desmontar devolve metade (para baixo) ao armazém.

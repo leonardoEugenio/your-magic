@@ -22,11 +22,13 @@ minério industrial.
 - **Quando** ele compra a Espada ou o Machado
 - **Então** a compra sai, gasta só a matéria do preço e o material industrial continua em 0
 
-#### AC-505 — A Espada custa 12 de matéria
+#### AC-505 — A Espada custa 25 de matéria
 
-- **Dado** um jogador na loja com 11 de matéria
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): a Espada custa 25 (era 40 no código). -->
+
+- **Dado** um jogador na loja com 24 de matéria
 - **Quando** ele tenta comprar a Espada
-- **Então** a compra é recusada por falta de matéria; com 12 ela sai e a matéria vai a 0
+- **Então** a compra é recusada por falta de matéria; com 25 ela sai e a matéria vai a 0
 
 ### US-167 — O card da loja mostra o material industrial
 
@@ -35,9 +37,11 @@ sem abrir os detalhes.
 
 #### AC-506 — O card mostra a matéria e o industrial
 
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): valores de hoje da Pistola. -->
+
 - **Dado** a grade da loja aberta
-- **Quando** o jogador olha o card da Pistola (14 de matéria e 5 de industrial)
-- **Então** o card mostra o 14 com o ícone de matéria e o 5 com o ícone de industrial; o card da Espada
+- **Quando** o jogador olha o card da Pistola (100 de matéria e 10 de industrial)
+- **Então** o card mostra o 100 com o ícone de matéria e o 10 com o ícone de industrial; o card da Espada
   (sem industrial) mostra só a matéria
 
 ### US-168 — Muro e Portão mais caros
@@ -70,6 +74,8 @@ C4 limpe vários muros de uma vez.
 - O AC-481 do be48 deixa de valer para a Espada e o Machado (só Pistola, Shotgun e Sniper custam industrial).
 
 ## Suposições
+
+<!-- Valores de hoje (ajuste direto de 2026-12-12, economia de ataque): o Machado custa 40 de matéria. -->
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|

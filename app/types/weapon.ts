@@ -55,8 +55,9 @@ export type Spin = { ms: number; everyMs: number; range: number; cooldown: numbe
 
 // Chumbos da shotgun: `count` tiros de uma vez num leque de `spread` graus. O dano
 // de todos juntos cai com a distância: `near` colado, `far` no fim do alcance, e
-// `aimedNear` colado mirando (botão direito).
-export type Pellets = { count: number; spread: number; near: number; aimedNear: number; far: number };
+// `aimedNear` colado mirando (botão direito). `push`: quantas células o disparo empurra quem
+// acerta (uma vez por inimigo, não por chumbo).
+export type Pellets = { count: number; spread: number; aimedSpread: number; near: number; aimedNear: number; far: number; push: number };
 
 // Arco: segurar o clique puxa a corda. Cada nível vale a partir de `ms` segurando e
 // multiplica o alcance (`range`) e a velocidade (`speed`) da flecha. O dano não muda.
@@ -159,6 +160,8 @@ export type SlotView = {
   draw?: boolean;
   // be48/be49: dispersão da arma (graus para cada lado), para o cone na frente da arma.
   inaccuracy?: number;
+  // O mesmo, mirando: só a arma de chumbos (o cone fica nessa abertura enquanto se mira).
+  aimedInaccuracy?: number;
   // be45: quanto a venda devolve (metade do preço). Sem ele, o item não se vende (arma da IA).
   sellValue?: SellValue;
 };

@@ -25,6 +25,8 @@ export const VISION_RADIUS = 9;
 export const WALL_HEALTH = 2;
 // Vida do bloco escuro da terra de ninguém (be19): 5 socos ou 2 golpes de Picareta.
 export const DARK_WALL_HEALTH = 5;
+// Matéria que o bloco escuro dá ao quebrar (a parede roxa dá 1).
+export const DARK_BLOCK_MATTER = 2;
 // Colunas de cada lado que são da base (parede roxa); o meio é terra de ninguém (be19).
 export const ZONE_COLUMNS = 50;
 // Vida de cada jogador (be15). Chegou a 0, renasce na base com a vida cheia.
@@ -250,6 +252,8 @@ export type Projectile = {
   stepMs: number;
   nextStepAt: number;
   weaponType: WeaponType;
+  // Shotgun: quem este disparo já empurrou (o mesmo conjunto em todos os chumbos dele).
+  pushed?: Set<string>;
   // A arma que disparou: alcance, impacto e explosão ao parar.
   weapon: Weapon;
   // Disparado do telhado: passa por cima das paredes e não quebra blocos.

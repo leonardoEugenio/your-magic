@@ -4,6 +4,8 @@ import { cornerWall } from "@/app/game/corner";
 import { pelletAngles, pelletDamage } from "@/app/game/pellets";
 import { aimingScope } from "@/app/game/scope";
 import { shotAngle } from "@/app/game/spread";
+import { startKnockback } from "@/app/game/knockback";
+import { snapStep } from "@/app/game/slide";
 import { terrainAt } from "@/app/game/structures";
 import { directionForAngle } from "@/app/game/grid";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
@@ -112,8 +114,18 @@ function hitWith(cave: Cave, projectile: Projectile, owner: CavePlayer | undefin
     }
     return;
   }
-  damagePlayer(cave, owner, enemy, shotDamage(projectile, enemy), cause, "projetil");
+  const result = damagePlayer(cave, owner, enemy, shotDamage(projectile, enemy), cause, "projetil");
+  if (result !== "died") pushBack(projectile, enemy);
   arrowHit(cave, projectile, enemy.exact);
+}
+
+// Shotgun: empurra o inimigo na direção do chumbo, uma vez só por disparo.
+function pushBack(projectile: Projectile, enemy: CavePlayer): void {
+  const cells = projectile.weapon.pellets?.push;
+  if (!cells || projectile.pushed?.has(enemy.id)) return;
+  projectile.pushed?.add(enemy.id);
+  // O relógio do tiro: o passo em que o chumbo chegou.
+  startKnockback(enemy, snapStep(projectile.angle), cells, projectile.nextStepAt);
 }
 
 // O Arco solta flecha (o resto, tiro): o mesmo critério da tela para o desenho (ASM-194).
@@ -192,12 +204,14 @@ export function fire(cave: Cave, player: CavePlayer, now: number, boost?: { rang
   const start = muzzleOf(player);
   // Shotgun: vários chumbos em leque (pellets.ts); o resto, um tiro só na mira.
   // be48: Pistola e Sniper espalham andando (spread.ts).
-  for (const angle of pelletAngles(slot.weapon, shotAngle(cave, player, slot.weapon, player.aimAngle, now))) {
+  const aimed = aimingScope(player) !== undefined;
+  const pushed = new Set<string>();
+  for (const angle of pelletAngles(slot.weapon, shotAngle(cave, player, slot.weapon, player.aimAngle, now), aimed)) {
     const projectile: Projectile = {
       id: nextProjectileId++,
       ownerId: player.id,
       position: { ...start },
-      ...{ start, aimed: aimingScope(player) !== undefined },
+      ...{ start, aimed, pushed },
       fromRoof: player.floor === 1,
       from: { ...player.position },
       direction: directionForAngle(angle),

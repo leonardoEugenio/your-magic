@@ -9,6 +9,8 @@ O inventário (Tab) já tem um espaço de armadura e a loja já tem a aba "Armad
 (`armor?: boolean` em `app/types/weapon.ts` só reserva o lugar). O usuário pediu o sistema de armaduras com sete
 parâmetros e as três primeiras armaduras, simples, feitas de pedra (no futuro virão armaduras mais fortes):
 
+<!-- Tabela da época da be37. Valores de hoje: custo 25 / 60 / 120 + 10 industrial; absorção 10% / 20% / 30%; velocidade 0 / −5% / −15% (balanceamento geral e ajuste direto de 2026-12-12). A fonte é app/game/armor-catalog.ts. -->
+
 | Parâmetro | Leve | Média | Pesada |
 |---|---|---|---|
 | Custo (matéria) | 10 | 20 | 30 |
@@ -35,9 +37,11 @@ me proteger sem ocupar a barra de armas.
 
 #### AC-353 — A loja vende as três armaduras de pedra com os números da tabela
 
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): leve 25 (era 35), média 60 (era 80) e pesada 120 (era 140), com −15% de velocidade (era −12%). -->
+
 - **Dado** o catálogo da loja
 - **Quando** se olha a categoria "armadura"
-- **Então** estão lá a Armadura de Pedra Leve (10 de matéria, absorve 5%), a Média (20, absorve 10%, −2% de velocidade) e a Pesada (30, absorve 20%, −5% de velocidade), todas com vida extra, resistências a empurrão, projéteis e explosões em 0 e sem durabilidade, e cada uma com uma descrição que diz esses números
+- **Então** estão lá a Armadura de Pedra Leve (25 de matéria, absorve 10%), a Média (60, absorve 20%, −5% de velocidade) e a Pesada (120 + 10 industrial, absorve 30%, −15% de velocidade), todas com vida extra, resistências a empurrão, projéteis e explosões em 0 e sem durabilidade, e cada uma com uma descrição que diz esses números
 
 #### AC-354 — Comprar armadura sem nenhuma vestida põe ela no espaço de armadura
 

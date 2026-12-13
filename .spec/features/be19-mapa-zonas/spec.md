@@ -52,13 +52,15 @@ atravessar até a bandeira inimiga custe esforço.
 
 #### AC-212 — O bloco escuro aguenta 5 socos ou 3 golpes de Picareta
 
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): o bloco escuro passou a dar 2 de matéria (era 1). -->
+
 <!-- Alterado depois do merge: a Picareta voltou a bater com a força do soco (1 de dano), numa área de 2×2 (ASM-130). -->
 <!-- Alterado por be21-golpe-no-bloco: a Picareta quebra um bloco por golpe (o da frente), como o soco, com o dobro do dano (2). -->
 
 - **Dado** um jogador colado num bloco escuro
 - **Quando** ele dá 4 socos no bloco
 - **Então** o bloco continua de pé (rachado)
-- **E** o 5º soco quebra o bloco e dá 1 ponto de matéria
+- **E** o 5º soco quebra o bloco e dá 2 pontos de matéria
 - **E** com a Picareta (dano 2) o bloco escuro cai no 3º golpe e a parede roxa no 1º, um bloco por golpe
 
 #### AC-213 — Cavernas mais largas perto do spawn

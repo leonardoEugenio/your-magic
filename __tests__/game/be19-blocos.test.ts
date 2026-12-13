@@ -12,7 +12,7 @@ function atBaseEdge() {
 }
 
 describe("be19 — bloco escuro", () => {
-  it("@spec:AC-212 o bloco escuro aguenta 4 socos e cai no 5º, dando 1 ponto de matéria", () => {
+  it("@spec:AC-212 o bloco escuro aguenta 4 socos e cai no 5º, dando 2 pontos de matéria", () => {
     const { cave, p1 } = atBaseEdge();
     setCell(cave.map, 7, 4, "D");
 
@@ -23,7 +23,7 @@ describe("be19 — bloco escuro", () => {
     expect(p1.points).toBe(0);
     expect(attack(cave, "p1", 5000, 0)).toBe("broke");
     expect(getCell(cave.map, 7, 4)).toBe(".");
-    expect(p1.points).toBe(1);
+    expect(p1.points).toBe(2);
   });
 
   it("@spec:AC-212 com a Picareta (dano 2) o bloco escuro cai no 3º golpe e a parede roxa no 1º", () => {

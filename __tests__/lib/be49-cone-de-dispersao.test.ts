@@ -2,7 +2,7 @@ import { selectSlot } from "@/app/game/cave";
 import { SHOP_ITEMS } from "@/app/game/shop";
 import { MOVING_MS } from "@/app/game/spread";
 import { buildView } from "@/app/game/vision";
-import { heldInaccuracyOf } from "@/app/lib/scope-view";
+import { heldAimedInaccuracyOf, heldInaccuracyOf } from "@/app/lib/scope-view";
 import { gunTip } from "@/app/lib/actor-pose";
 import { weaponArt } from "@/app/lib/weapon-art";
 import { TILE_PX } from "@/app/lib/map-chunks";
@@ -25,6 +25,9 @@ describe("be49 — cone branco da dispersão", () => {
   it("@spec:AC-485 o cone sai da ponta da arma, abre andando e fecha parado", () => {
     expect(heldInaccuracyOf(holding("pistola").view)).toBe(6);
     expect(heldInaccuracyOf(holding("sniper").view)).toBe(10);
+    expect(heldInaccuracyOf(holding("shotgun").view)).toBe(15);
+    expect(heldAimedInaccuracyOf(holding("shotgun").view)).toBe(7.5);
+    expect(heldAimedInaccuracyOf(holding("sniper").view)).toBeUndefined();
 
     expect(coneTarget(10, true)).toBe(10);
     expect(coneTarget(10, false)).toBe(0);
@@ -69,7 +72,7 @@ describe("be49 — cone branco da dispersão", () => {
   });
 
   it("@spec:AC-487 sem cone com arma que não espalha, sem arma pronta, e nunca para os outros", () => {
-    for (const id of ["arco", "shotgun", "espada", null] as const) expect(heldInaccuracyOf(holding(id).view)).toBeUndefined();
+    for (const id of ["arco", "espada", null] as const) expect(heldInaccuracyOf(holding(id).view)).toBeUndefined();
     const building = holding("sniper");
     building.p1.slots[1]!.progress = 0;
     expect(heldInaccuracyOf(buildView(building.cave, "p1", 1000))).toBeUndefined();

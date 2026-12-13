@@ -33,7 +33,8 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     name: "Picareta",
     description: "Quebra a parede da frente num golpe, com o dobro da força do soco; é a única que quebra o minério industrial. Tira 10 de quem ela bate; muros e portões demoram (30 s por muro).",
     // Balanceamento geral: 6 → 15 de preço, 15 → 10 em jogador e 6 → 2 em construção (o C4 é a ferramenta de invasão).
-    price: 15,
+    // Economia de ataque: 15 → 10.
+    price: 10,
     // be21: o dobro do soco (a parede roxa cai num golpe), no mesmo intervalo dele em bloco.
     damage: 2,
     structureDamage: 2,
@@ -56,7 +57,8 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     name: "Espada",
     description: "Clique esquerdo: golpe de 28 de vida em quem estiver a até 1,5 bloco. Clique direito: dash de 3 células (espera de 3 s) que tira 33 de vida de quem estiver numa faixa de 3 pelo caminho todo, atravessa até 3 inimigos, empurrando cada um 3 células.",
     // be52: 8 → 12 de matéria, e sem material industrial; balanceamento geral: 12 → 40.
-    price: 40,
+    // Economia de ataque: 40 → 25.
+    price: 25,
     damage: 1,
     // Golpe normal: um bloco e meio (o dash tem o alcance dele).
     max_range: 1.5,
@@ -79,7 +81,8 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     name: "Machado",
     description: "Clique esquerdo: golpe de 45 de vida a até 1,5 bloco, com metade da velocidade da espada. Clique direito: gira por 3 s, tirando 6 de vida a cada 0,2 s de quem estiver a até 2 blocos, e anda 1,5 vez mais rápido girando (espera de 8 s entre giros). Não quebra blocos.",
     // Balanceamento geral: 12 → 60 e o giro 10 → 6 (sozinho tirava até 150 em 3 s).
-    price: 60,
+    // Economia de ataque: 60 → 40.
+    price: 40,
     // be52: o Machado não custa material industrial.
     damage: 1,
     max_range: 1.5,
@@ -137,13 +140,14 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   }),
   item("shotgun", "arma", {
     name: "Shotgun",
-    description: "Cano duplo: 6 chumbos em leque até 6 células. Quanto mais perto, mais dano: colado, todos juntos tiram 90 de vida; mirando (botão direito, a tela se aproxima 2 blocos), até 100. De longe, os chumbos das pontas erram. 2 tiros por carga (recarga com munição média).",
+    description: "Cano duplo: 6 chumbos em leque até 8 células. Mirando (botão direito), o leque fecha pela metade e a tela se aproxima 2 blocos. Quanto mais perto, mais dano: colado, todos juntos tiram 90 de vida; mirando, até 100. Quem leva o tiro é empurrado 1 bloco para trás. De longe, os chumbos das pontas erram. 2 tiros por carga (recarga com munição média).",
     // Balanceamento geral: 16 + 5 → 120 + 25 industrial; 6 chumbos em 30°, alcance 6 e colado 90 (perdia da pistola de perto).
-    price: 120,
-    industrialPrice: 25,
+    // Economia de ataque: 120 + 25 → 90 + 15 industrial, e alcance 6 → 8.
+    price: 90,
+    industrialPrice: 15,
     weapon_type: "projetil",
     damage: 2,
-    max_range: 6,
+    max_range: 8,
     projectile_speed: 14,
     projectileWidth: 0.3,
     cooldown: 900,
@@ -152,7 +156,7 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     ammoType: "media",
     playerDamage: 10,
     reloadMs: 1200,
-    pellets: { count: 6, spread: 30, near: 90, aimedNear: 100, far: 10 },
+    pellets: { count: 6, spread: 30, aimedSpread: 15, near: 90, aimedNear: 100, far: 10, push: 1 },
     scope: { cells: -2, laser: "nenhum" },
   }),
   item("sniper", "arma", {
@@ -181,9 +185,9 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
   ammoPack("leve", "Munição leve", 12, 12, "12 balas leves, para a pistola. Recarregar (R) gasta uma por tiro que falta."),
   ammoPack("media", "Munição média", 15, 10, "10 balas médias, para as armas de munição média (a shotgun, a torreta do armazém e as que vierem). Recarregar (R) gasta uma por tiro que falta."),
   ammoPack("pesada", "Munição pesada", 25, 8, "8 balas pesadas, para a sniper. Recarregar (R) gasta uma por tiro que falta."),
-  healthPotion("pocao-vida-pequena", "Poção de Vida Pequena", 20, 25),
-  healthPotion("pocao-vida-media", "Poção de Vida Média", 40, 50),
-  healthPotion("pocao-vida-grande", "Poção de Vida Grande", 75, 100),
+  healthPotion("pocao-vida-pequena", "Poção de Vida Pequena", 12, 25),
+  healthPotion("pocao-vida-media", "Poção de Vida Média", 25, 50),
+  healthPotion("pocao-vida-grande", "Poção de Vida Grande", 50, 100),
   item("bateria", "mundo", {
     name: "Bateria",
     description: "Encaixada na mineradora, começa um evento de 30 s: fique no círculo azul em volta dela e, no fim, quem estiver no controle ganha 50 de material industrial e 120 de matéria. Não dá para tirar de volta.",
@@ -198,8 +202,9 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     name: "C4",
     description: "Planta com Espaço, detona com F: perto mata, empilhado explode mais, empurra quem sobra; 1 C4 colado derruba um muro (os outros por perto só racham), 2 o portão, 3 a torre de vigia ou a torreta, 5 o armazém. A casa do time não quebra.",
     // be32: matéria + material industrial, na loja e na recarga; balanceamento geral: 20 + 5 → 60 + 10 (3 cargas).
-    price: 60,
-    industrialPrice: 10,
+    // na economia de ataque a compra e a recarga caíram um terço na matéria e metade no industrial.
+    price: 40,
+    industrialPrice: 5,
     weapon_type: "explosiva",
     damage: 2,
     structureDamage: 100,
@@ -209,8 +214,8 @@ export const SHOP_ITEMS: readonly ShopItem[] = [
     explosion_damage: 2,
     explosion_shape: "circulo",
     ammo_capacity: 3,
-    ammo_cost: 60,
-    ammoIndustrialCost: 10,
+    ammo_cost: 40,
+    ammoIndustrialCost: 5,
     plantable: true,
   }),
 ];
