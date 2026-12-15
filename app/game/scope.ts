@@ -1,4 +1,3 @@
-import { isReady } from "@/app/types/weapon";
 import type { CavePlayer } from "@/app/types/cave";
 import type { Scope } from "@/app/types/weapon";
 
@@ -7,10 +6,10 @@ import type { Scope } from "@/app/types/weapon";
 // mais longe (só o que já enxergaria: a sombra continua valendo).
 export const AIM_SPEED = 1 / 3;
 
-// A mira da arma pronta na mão, se ela tiver.
+// A mira da arma na mão, se ela tiver.
 export function heldScope(player: CavePlayer): Scope | undefined {
   const slot = player.slots[player.selectedSlot];
-  return slot && isReady(slot) ? slot.weapon.scope : undefined;
+  return slot?.weapon.scope;
 }
 
 // Liga ou desliga a mira. Só liga com arma de mira na mão e vivo. Devolve true se mudou.

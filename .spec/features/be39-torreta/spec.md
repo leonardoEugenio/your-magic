@@ -145,7 +145,7 @@ de longe que há uma defesa ali e onde ela mira.
 ## Fora de escopo
 
 - Outras torretas (só existe uma, mas os nove parâmetros já ficam no catálogo).
-- Torreta gerada pela IA, upgrades de torreta e trocar os números durante a partida.
+- Upgrades de torreta e trocar os números durante a partida.
 - Torreta atirando em construções, em quem está no telhado ou em quem está dentro da torre de vigia por cima do muro.
 - Recarregar a torreta do time inimigo, vender a torreta na loja ou movê-la depois de construída.
 - Mostrar o cone de alcance da torreta na tela.

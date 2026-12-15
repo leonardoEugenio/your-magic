@@ -15,7 +15,7 @@ function holding(id: ShopItemId | null) {
   const ctx = setup();
   if (id) {
     const weapon = SHOP_ITEMS.find((item) => item.id === id)!.weapon;
-    ctx.p1.slots[1] = { weapon, progress: weapon.price, ammo: weapon.ammo_capacity };
+    ctx.p1.slots[1] = { weapon, ammo: weapon.ammo_capacity };
     selectSlot(ctx.cave, "p1", 1);
   }
   return { ...ctx, view: buildView(ctx.cave, "p1", 1000) };
@@ -71,11 +71,8 @@ describe("be49 — cone branco da dispersão", () => {
     expect(approachSpread(5.995, 6, 16)).toBe(6);
   });
 
-  it("@spec:AC-487 sem cone com arma que não espalha, sem arma pronta, e nunca para os outros", () => {
+  it("@spec:AC-487 sem cone com arma que não espalha, e nunca para os outros", () => {
     for (const id of ["arco", "espada", null] as const) expect(heldInaccuracyOf(holding(id).view)).toBeUndefined();
-    const building = holding("sniper");
-    building.p1.slots[1]!.progress = 0;
-    expect(heldInaccuracyOf(buildView(building.cave, "p1", 1000))).toBeUndefined();
     // Os outros jogadores chegam como sprites: nada de dispersão na view deles.
     const { view } = holding("sniper");
     for (const other of view.players) expect(other).not.toHaveProperty("inaccuracy");

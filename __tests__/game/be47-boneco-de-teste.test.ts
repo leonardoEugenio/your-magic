@@ -27,7 +27,7 @@ function hitter(cave: Cave, id: string, team: Team, target: CavePlayer): { playe
   player.position = { ...at };
   player.exact = { ...at };
   const weapon = espada();
-  player.slots[1] = { weapon, progress: weapon.price, ammo: 0 };
+  player.slots[1] = { weapon, ammo: 0 };
   selectSlot(cave, id, 1);
   return { player, angle: 0 };
 }
@@ -56,7 +56,7 @@ describe("be47 — espantalho de teste ao lado da casa", () => {
     expect(match && match.players).toEqual([{ username: "merlin", team: "vermelho" }]);
 
     // A sessão: só espantalhos não seguram a partida, e eles não recebem view.
-    const session = createCaveSession({ seed: 42, now: () => START, generateWeapon: async () => espada() });
+    const session = createCaveSession({ seed: 42, now: () => START });
     session.enter("p1", "merlin", "vermelho");
     expect(session.playerIds()).toEqual(["p1"]);
     const before = session.viewFor("p1")!.round;

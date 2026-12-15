@@ -1,13 +1,11 @@
 /** @jest-environment node */
 import type { WebSocket } from "ws";
-import { addForgedWeapon } from "@/app/game/forge";
 import { discardItem, GROUND_ITEM_REPICK_MS, stepGroundItems } from "@/app/game/ground-items";
 import { buyItem, sellItem } from "@/app/game/shop";
 import { drainSounds } from "@/app/game/sound";
 import { spawnPlayer } from "@/app/game/cave";
 import { buildView } from "@/app/game/vision";
-import { normalizeWeapon } from "@/app/game/weapon";
-import { punchValues } from "@/app/lib/weapon-schema";
+import { testWeapon } from "@/test-utils/weapon";
 import { SELL_ERROR_MESSAGES } from "@/app/lib/room-messages";
 import { handleGameMessage, type Game } from "@/app/services/game-messages";
 import type { CaveSession } from "@/app/services/cave-session";
@@ -30,8 +28,9 @@ function nearShop() {
   return ctx;
 }
 
-function forgedSword() {
-  return { ...normalizeWeapon({ ...punchValues(), name: "Lâmina de Fogo", damage: 2 }), price: 4 } as Weapon;
+// Item que não veio da loja (sem `shopId`): não tem valor de venda.
+function unsellable() {
+  return { weapon: { ...testWeapon({ name: "Lâmina de Fogo", damage: 2 }), price: 4 } as Weapon, ammo: 0 };
 }
 
 function fakeSocket() {
@@ -89,7 +88,7 @@ describe("be45 — vender um espaço do inventário", () => {
     p1.points = 20;
     p1.industrial = 5;
     buyItem(cave, "p1", "c4");
-    addForgedWeapon(cave, "p1", forgedSword());
+    p1.slots[1] = unsellable();
 
     const view = buildView(cave, "p1", 0);
     expect(view.canSell).toBe(true);
@@ -126,23 +125,22 @@ describe("be45 — vender um espaço do inventário", () => {
     expect(viewsNow).not.toHaveBeenCalled();
   });
 
-  it("@spec:AC-459 arma criada pela IA não se vende, mesmo perto da própria loja", () => {
+  it("@spec:AC-459 item que não veio da loja não se vende, mesmo perto da própria loja", () => {
     const { cave, p1 } = nearShop();
-    p1.points = 4;
-    addForgedWeapon(cave, "p1", forgedSword());
-    const forged = p1.slots[0];
-    expect(forged?.shopId).toBeUndefined();
+    p1.slots[0] = unsellable();
+    const item = p1.slots[0];
+    expect(item.shopId).toBeUndefined();
 
     expect(sellItem(cave, p1, { area: "barra", index: 0 })).toBe("not-sellable");
-    expect(p1.slots[0]).toBe(forged);
+    expect(p1.slots[0]).toBe(item);
     expect(p1.points).toBe(0);
   });
 
-  it("@spec:AC-459 a tela avisa \"Arma criada pela IA não pode ser vendida: jogue fora\"", () => {
+  it("@spec:AC-459 a tela avisa \"Este item não pode ser vendido: jogue fora\"", () => {
     const { socket, sent } = fakeSocket();
     const { game } = gameWith({ sellItem: () => "not-sellable" });
     handleGameMessage(game, socket, "p1", { type: "sellItem", from: { area: "barra", index: 0 } });
-    expect(sent).toEqual([{ type: "error", code: "NAO_VENDE", message: "Arma criada pela IA não pode ser vendida: jogue fora" }]);
+    expect(sent).toEqual([{ type: "error", code: "NAO_VENDE", message: "Este item não pode ser vendido: jogue fora" }]);
   });
 });
 

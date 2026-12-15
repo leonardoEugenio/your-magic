@@ -9,7 +9,7 @@
 //
 //  Impactos (folha separada, efeitos/impactos), 16 x 16, âncora no centro, 4 quadros (estalo, raios e estilhaços, estilhaços longe, resto):
 //    impacto-bala-0..3     fogo (bala de pistola, shotgun, sniper e torreta)
-//    impacto-magia-0..3    ciano (tiro das armas criadas pela IA)
+//    impacto-magia-0..3    ciano (tiro genérico)
 //    impacto-flecha-0..3   branco e madeira (flecha batendo)
 // =====================================================================
 import { Tela, tom, BAYER4 } from '../../kit/pixel.mjs';

@@ -1,5 +1,5 @@
 // =====================================================================
-//  PROJÉTEIS (be22): flecha do Arco, bala da Pistola e tiro genérico (armas da IA).
+//  PROJÉTEIS (be22): flecha do Arco, bala da Pistola e tiro genérico (armas sem desenho próprio).
 //  Quadros de 16 x 8 apontando pra DIREITA (o jogo gira pra direção do voo), âncora no centro.
 //  2 quadros cada, em loop a 12 fps. Uma linha da folha por projétil (colunas: 2).
 //  A flecha é objeto (contorno e volume); bala e tiro são luz (sem contorno, tons à mão).

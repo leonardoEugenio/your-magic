@@ -9,7 +9,7 @@ import { inNoMansLand } from "@/test-utils/no-mans-land";
 // Põe a arma da loja na mão do jogador com `ammo` de munição.
 function hold(player: CavePlayer, id: ShopItemId, ammo: number) {
   const { weapon } = shopItem(id);
-  player.slots[1] = { weapon, progress: weapon.price, ammo };
+  player.slots[1] = { weapon, ammo };
   player.selectedSlot = 1;
   return weapon;
 }

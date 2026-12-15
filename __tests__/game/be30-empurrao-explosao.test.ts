@@ -31,7 +31,7 @@ function join(ctx: ReturnType<typeof arena>, id: string, x: number, y: number, t
 
 function armWithSword(ctx: ReturnType<typeof arena>, player: CavePlayer) {
   const sword = item("espada");
-  player.slots[1] = { weapon: sword, progress: sword.price, ammo: 0 };
+  player.slots[1] = { weapon: sword, ammo: 0 };
   selectSlot(ctx.cave, player.id, 1);
 }
 

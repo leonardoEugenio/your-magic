@@ -28,17 +28,17 @@ recuperar parte dos materiais que gastei nele.
 - **Quando** ele pede para vender o item
 - **Então** nada muda (o item fica e os materiais não mudam) e a tela avisa "Só dá para vender na loja da sua casa (chegue perto dela)"
 
-#### AC-459 — Arma criada pela IA não se vende
+#### AC-459 — Item que não veio da loja não se vende
 
-- **Dado** um jogador perto da própria loja com uma arma criada na forja (pela IA) no inventário
-- **Quando** ele pede para vender essa arma
-- **Então** nada muda e a tela avisa "Arma criada pela IA não pode ser vendida: jogue fora"
+- **Dado** um jogador perto da própria loja com um item que não veio da loja no inventário
+- **Quando** ele pede para vender esse item
+- **Então** nada muda e a tela avisa "Este item não pode ser vendido: jogue fora"
 
 #### AC-460 — A área "Vender" mostra o valor e o lugar certo para vender
 
 - **Dado** o inventário aberto
 - **Quando** o jogador arrasta um item da loja por cima da área "Vender" estando perto da própria loja
-- **Então** a área mostra "Vender por" com os materiais (e o industrial, se houver) que ele vai receber; arrastando uma arma da IA ela mostra "Não vende"; longe da loja ela aparece apagada com o texto "Só na loja da sua casa"
+- **Então** a área mostra "Vender por" com os materiais (e o industrial, se houver) que ele vai receber; arrastando um item que não veio da loja ela mostra "Não vende"; longe da loja ela aparece apagada com o texto "Só na loja da sua casa"
 
 #### AC-461 — Soltar na área "Vender" pede a venda
 
@@ -91,7 +91,7 @@ pô-lo na mão e apertar G.
 | ASM-319 | A venda devolve metade do preço (materiais e industrial), arredondado para baixo. | confirmada | Usuário escolheu "Metade do preço" (02/12/2026). |
 | ASM-320 | Só se vende perto da loja da própria casa (mesma distância da compra). | confirmada | Usuário escolheu "Perto da própria loja" (02/12/2026). |
 | ASM-321 | Jogar fora larga o item no chão, igual à tecla G. | confirmada | Usuário escolheu "Cai no chão" (02/12/2026). |
-| ASM-322 | Armas criadas pela IA não se vendem; só podem ser jogadas fora. | confirmada | Usuário escolheu "Não, só jogar fora" (02/12/2026). |
+| ASM-322 | Itens que não vieram da loja não se vendem; só podem ser jogados fora. | confirmada | Usuário escolheu "Não, só jogar fora" (02/12/2026). |
 | ASM-323 | O item lembra de que item da loja ele veio (marca no espaço); por isso um item da loja largado no chão e pego por outro jogador continua vendável por quem pegou. | aberta | — |
 | ASM-324 | Armadura gasta (com a durabilidade menor) e arma descarregada valem o mesmo na venda: metade do preço cheio. A munição carregada na arma se perde. | aberta | — |
 | ASM-325 | Vender usa o mesmo som de moeda da compra ("moeda-compra"). | aberta | — |
@@ -106,4 +106,4 @@ pô-lo na mão e apertar G.
 | Q-064 | Quanto o jogador recebe ao vender? | respondida | Metade do preço (ASM-319). |
 | Q-065 | Onde se pode vender? | respondida | Só perto da loja da própria casa (ASM-320). |
 | Q-066 | Jogar fora destrói o item ou o larga no chão? | respondida | Larga no chão (ASM-321). |
-| Q-067 | Armas da IA podem ser vendidas? | respondida | Não, só jogar fora (ASM-322). |
+| Q-067 | Itens que não vieram da loja podem ser vendidos? | respondida | Não, só jogar fora (ASM-322). |

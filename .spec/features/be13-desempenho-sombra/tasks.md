@@ -38,7 +38,7 @@
 
 ## T-057 — Câmera contínua: blocos presos ao mapa, só a câmera desliza [concluida]
 - Refs: US-046, AC-149, AC-150, AC-151, AC-130, AC-038
-- Arquivos: app/components/cave/cave-world.tsx, app/components/cave/known-tile.tsx, app/components/cave/cave-light-layer.tsx, app/components/cave/cave-view.tsx, app/hooks/use-cave-motion.ts, __tests__/features/be13-desempenho.test.tsx, __tests__/features/be13-camera.test.tsx, app/tests/be13-camera.spec.ts, app/tests/animacoes-caverna.spec.ts, app/tests/self-on-cell.ts, app/tests/forja.spec.ts, app/tests/caverna.spec.ts, app/tests/controles.spec.ts, app/tests/golpe-automatico.spec.ts, app/tests/interface-visao.spec.ts
+- Arquivos: app/components/cave/cave-world.tsx, app/components/cave/known-tile.tsx, app/components/cave/cave-light-layer.tsx, app/components/cave/cave-view.tsx, app/hooks/use-cave-motion.ts, __tests__/features/be13-desempenho.test.tsx, __tests__/features/be13-camera.test.tsx, app/tests/be13-camera.spec.ts, app/tests/animacoes-caverna.spec.ts, app/tests/self-on-cell.ts, app/tests/caverna.spec.ts, app/tests/controles.spec.ts, app/tests/golpe-automatico.spec.ts, app/tests/interface-visao.spec.ts
 - Esforço: alto
 - Notas: pedido depois de testar a T-050: ainda travava ao andar. As células
   ficam na posição do mapa (chave = célula do mapa) e a câmera é um único

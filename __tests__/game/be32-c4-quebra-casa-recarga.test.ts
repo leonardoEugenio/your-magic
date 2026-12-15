@@ -35,7 +35,7 @@ function plantC4(cave: Cave, count: number, x = 6, y = 3) {
 // p1 com o C4 vazio na mão.
 function withEmptyC4(points: number, industrial: number) {
   const ctx = arena();
-  ctx.p1.slots[1] = { weapon: C4, progress: C4.price, ammo: 0 };
+  ctx.p1.slots[1] = { weapon: C4, ammo: 0 };
   selectSlot(ctx.cave, "p1", 1);
   ctx.p1.points = points;
   ctx.p1.industrial = industrial;

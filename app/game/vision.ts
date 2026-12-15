@@ -20,7 +20,7 @@ import { rememberForPlayer } from "@/app/game/player-memory";
 import { minerTimer, remainingSeconds } from "@/app/game/miner";
 import { elevatedRadius, inRoom, roofSeenFromGround, seenFromRoof, seesPlayer } from "@/app/game/house";
 import type { Team } from "@/app/types/room";
-import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
+import { isRanged, type SlotView, type WeaponSlot } from "@/app/types/weapon";
 import { crackStage, isBreakable, viewChar, wallHealthAt } from "@/app/game/blocks";
 import { mapCell, visibleMapRows } from "@/app/game/line-of-sight";
 import { litCells } from "@/app/game/vision-light";
@@ -51,8 +51,6 @@ function slotView(slot: WeaponSlot): SlotView {
     weaponType: slot.weapon.weapon_type,
     description: slot.weapon.description,
     price: slot.weapon.price,
-    progress: Math.min(slot.progress, slot.weapon.price),
-    status: isReady(slot) ? "pronta" : "construindo",
     ammo: isRanged(slot.weapon) ? slot.ammo : null,
     ammoCapacity: isRanged(slot.weapon) ? slot.weapon.ammo_capacity : null,
     ammoCost: isRanged(slot.weapon) ? slot.weapon.ammo_cost : null,
@@ -67,7 +65,7 @@ function slotView(slot: WeaponSlot): SlotView {
   };
 }
 
-// be45: só o item que veio da loja leva o valor de venda (arma da IA, não).
+// be45: só o item que veio da loja leva o valor de venda.
 function withSellValue(slot: WeaponSlot) {
   const value = sellValue(slot);
   return value ? { sellValue: value } : {};
@@ -80,7 +78,7 @@ function withCanSell(cave: Cave, me: CavePlayer) {
 
 function spriteOf(player: CavePlayer): SpriteState {
   const slot = heldSlot(player);
-  const inHand = isReady(slot) ? slot.weapon : null;
+  const inHand = slot.weapon;
   return {
     username: player.username,
     team: player.team,
@@ -90,7 +88,7 @@ function spriteOf(player: CavePlayer): SpriteState {
     weaponType: inHand?.weapon_type ?? null,
     steps: player.steps,
     punches: player.punches,
-    forges: player.forges,
+    purchases: player.purchases,
     health: player.health, dashes: player.dashes, dashAngle: player.dashAngle, dashFrom: player.dashFrom,
     hitAngle: player.hitAngle,
     dead: player.dead !== undefined,

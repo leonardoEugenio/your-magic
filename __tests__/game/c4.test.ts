@@ -1,15 +1,12 @@
 import { attack, removePlayer, selectSlot, spawnPlayer } from "@/app/game/cave";
 import { detonate } from "@/app/game/charge";
 import { buildView } from "@/app/game/vision";
-import { normalizeWeapon } from "@/app/game/weapon";
-import { punchValues } from "@/app/lib/weapon-schema";
+import { testWeapon } from "@/test-utils/weapon";
 import type { Weapon } from "@/app/types/weapon";
 import { getCell, setCell, setup } from "@/test-utils/cave-fixture";
 
 function c4(): Weapon {
-  const weapon = normalizeWeapon({
-    ...punchValues(),
-    name: "C4",
+  const weapon = testWeapon({ name: "C4",
     weapon_type: "projetil",
     damage: 2,
     explosion_enabled: true,
@@ -25,7 +22,7 @@ function withC4() {
   const ctx = setup();
   ctx.p1.position = { x: 6, y: 3 };
   const weapon = c4();
-  ctx.p1.slots[1] = { weapon, progress: weapon.price, ammo: 3 };
+  ctx.p1.slots[1] = { weapon, ammo: 3 };
   selectSlot(ctx.cave, "p1", 1);
   return ctx;
 }

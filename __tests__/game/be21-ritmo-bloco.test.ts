@@ -2,7 +2,6 @@ import { attack, move } from "@/app/game/cave";
 import { PUNCH_BLOCK_COOLDOWN_MS } from "@/app/game/melee";
 import { SHOP_ITEMS } from "@/app/game/shop";
 import { getCell, setCell, setup } from "@/test-utils/cave-fixture";
-import { isReady } from "@/app/types/weapon";
 import { STARTING_PUNCH } from "@/app/types/cave";
 
 const picareta = SHOP_ITEMS.find((item) => item.id === "picareta")!.weapon;
@@ -49,8 +48,7 @@ describe("ritmo em bloco (be21)", () => {
     expect(picareta.cooldown).toBe(300);
     expect(picareta.damage).toBe(2 * STARTING_PUNCH.damage);
     const { cave, p1 } = setup();
-    p1.slots[1] = { weapon: picareta, progress: picareta.price, ammo: 0 };
-    expect(isReady(p1.slots[1]!)).toBe(true);
+    p1.slots[1] = { weapon: picareta, ammo: 0 };
     p1.selectedSlot = 1;
     p1.position = { x: 6, y: 4 };
     p1.exact = { x: 6, y: 4 };

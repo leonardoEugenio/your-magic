@@ -10,8 +10,7 @@ repete a última tecla apertada, então ou o boneco anda ou bate. Além disso, o
 jogador quer que armas corpo a corpo quebrem a parede sozinhas quando ele anda
 contra ela. Esta feature altera AC-025 de be03-controles-armas-boneco (andar
 contra a parede só bloqueia) — agora isso vale só sem arma corpo a corpo.
-Depende do contrato de armas da be05-armas-ia (`weapon_type`, `cooldown`,
-`gainMatter`).
+Depende do contrato de armas (`weapon_type`, `cooldown`).
 
 ## Histórias
 
@@ -71,7 +70,7 @@ enquanto ando.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-037 | Só armas do tipo corpo a corpo (`weapon_type = corpo_a_corpo`) quebram ao encostar; espaço vazio, arma em construção ou à distância só bloqueiam | confirmada | Usuário em 2026-11-28 |
+| ASM-037 | Só armas do tipo corpo a corpo (`weapon_type = corpo_a_corpo`) quebram ao encostar; espaço vazio ou arma à distância só bloqueiam | confirmada | Usuário em 2026-11-28 |
 | ASM-038 | O golpe automático usa o dobro do intervalo da arma, contado desde o último golpe (automático ou Espaço); o Espaço segue no intervalo normal | confirmada | Usuário escolheu "cava, mas mais devagar" em 2026-11-28 |
 | ASM-039 | Quebrar encostando dá o ponto e a animação iguais ao Espaço | confirmada | Usuário em 2026-11-28 |
 | ASM-040 | Com as teclas seguradas, o navegador envia a intenção a cada 50 ms; o servidor continua aplicando os intervalos | confirmada | Detalhe técnico; o servidor é a autoridade (CLAUDE.md) |

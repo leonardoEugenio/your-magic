@@ -126,7 +126,7 @@ describe("be61 — armazém quebrado", () => {
 
   it("@spec:AC-559 o F do servidor (interact) conserta quem está ao alcance", () => {
     let clock = 0;
-    const game = createCaveSession({ seed: 7, now: () => clock, generateWeapon: jest.fn() });
+    const game = createCaveSession({ seed: 7, now: () => clock });
     game.enter("p1", "merlin", "vermelho");
     // Nasce na fileira de cima do cômodo, ao lado da loja e longe do armazém: o F não faz nada.
     expect(game.interact("p1")).toBe(false);

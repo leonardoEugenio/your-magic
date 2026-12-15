@@ -14,7 +14,7 @@ describe("be46 — Arco mais forte e mais rápido de puxar", () => {
     p1.position = { x: 6, y: 3 };
     p1.exact = { x: 6, y: 3 };
     for (let x = 7; x < 19; x++) setCell(cave.map, x, 3, ".");
-    p1.slots[1] = { weapon: bow(), progress: bow().price, ammo: 1 };
+    p1.slots[1] = { weapon: bow(), ammo: 1 };
     selectSlot(cave, "p1", 1);
     const target = spawnPlayer(cave, "a", "a", "azul");
     target.position = { x: 9, y: 3 };

@@ -16,7 +16,6 @@ import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
 import { decodeView, withViewDelta } from "@/app/lib/view-delta";
 import type { PlayerView } from "@/app/types/cave";
 import type { ShopItemId } from "@/app/types/shop";
-import type { SlotView } from "@/app/types/weapon";
 
 
 export function useRoom() {
@@ -32,19 +31,9 @@ export function useRoom() {
   const [view, setView] = useState<PlayerView | null>(null);
   const [aimAngle, setAimAngle] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  // Forja: pedido à IA em andamento e o último erro dela (fica na própria forja).
-  const forgingRef = useRef(false);
-  const [forging, setForging] = useState(false);
-  const [forgeError, setForgeError] = useState<string | null>(null);
-  // Espaço (índice) da arma criada que ainda espera ficar pronta para ser revelada (be10).
-  const [awaitingSlot, setAwaitingSlot] = useState<number | null>(null);
-  // Arma revelada no cartão; `id` muda a cada revelação (reinicia o tremor e o tempo).
-  const [revealed, setRevealed] = useState<{ id: number; slot: SlotView } | null>(null);
-  // Erro da API da IA para o toast; `id` muda a cada erro (reinicia o tempo).
   const { notice, showNotice, dismissNotice } = useNotice();
   const { dryFireId, playSounds } = useDryFire();
   const { messages: chat, receive: receiveChat, clear: clearChat } = useChatLog();
-  const [apiError, setApiError] = useState<{ id: number; text: string } | null>(null);
 
   const send = useCallback((message: ClientMessage) => {
     // Sem a conexão aberta (ainda abrindo ou já caída) a mensagem é descartada: enviar
@@ -59,15 +48,6 @@ export function useRoom() {
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       const message = JSON.parse(event.data) as ServerMessage;
-      if (forgingRef.current && (message.type === "error" || message.type === "forgeResult")) {
-        forgingRef.current = false;
-        setForging(false);
-        setForgeError(message.type === "error" ? message.message : null);
-        if (message.type === "forgeResult") setAwaitingSlot(message.slot);
-        const detail = message.type === "error" ? message.detail : undefined;
-        if (detail) setApiError((previous) => ({ id: (previous?.id ?? 0) + 1, text: detail }));
-        return;
-      }
       // be29: sons do mundo ao alcance: tocam direto, sem passar pelo estado do React.
       if (message.type === "sounds") return playSounds(message.sounds, viewRef.current);
       if (message.type === "notice") return showNotice(message.code, message.balance);
@@ -162,26 +142,6 @@ export function useRoom() {
   // be40: F com o convite de cura: cura o aliado ferido colado.
   const healAlly = useCallback(() => send({ type: "healAlly" }), [send]);
 
-  const forgeWeapon = useCallback(
-    (prompt: string) => {
-      forgingRef.current = true;
-      setForging(true);
-      setForgeError(null);
-      send({ type: "forgeWeapon", prompt });
-    },
-    [send],
-  );
-
-  // A arma pedida é revelada quando fica pronta: na hora, ou quando a construção termina.
-  const awaited = awaitingSlot === null ? null : view?.slotDetails[awaitingSlot];
-  if (awaited?.status === "pronta") {
-    setAwaitingSlot(null);
-    setRevealed({ id: (revealed?.id ?? 0) + 1, slot: awaited });
-  }
-  const dismissReveal = useCallback(() => setRevealed(null), []);
-
-  const dismissApiError = useCallback(() => setApiError(null), []);
-
   return {
     selfMotion, send, chat, scoping, scope, draw,
     connected,
@@ -189,11 +149,7 @@ export function useRoom() {
     view,
     aimAngle, setAimAngle: setAim,
     error,
-    forging,
-    forgeError,
-    revealed,
-    dismissReveal,
-    apiError, dismissApiError, notice, dismissNotice, dryFireId,
-    move, attack, selectSlot, cycleSlot, reload, buyItem, detonate, healAlly, respawn, forgeWeapon,
+    notice, dismissNotice, dryFireId,
+    move, attack, selectSlot, cycleSlot, reload, buyItem, detonate, healAlly, respawn,
   };
 }

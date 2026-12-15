@@ -2,15 +2,12 @@ import { spawnPlayer } from "@/app/game/cave";
 import { detonate } from "@/app/game/charge";
 import { stepKnockbacks } from "@/app/game/knockback";
 import { respawnPlayer } from "@/app/game/health";
-import { normalizeWeapon } from "@/app/game/weapon";
-import { punchValues } from "@/app/lib/weapon-schema";
+import { testWeapon } from "@/test-utils/weapon";
 import type { Weapon } from "@/app/types/weapon";
 import { setCell, setup } from "@/test-utils/cave-fixture";
 
 function c4(): Weapon {
-  const weapon = normalizeWeapon({
-    ...punchValues(),
-    name: "C4",
+  const weapon = testWeapon({ name: "C4",
     weapon_type: "projetil",
     damage: 2,
     explosion_enabled: true,
@@ -86,7 +83,7 @@ describe("C4 empurra quem sobrevive", () => {
       p1.position = { ...start };
       p1.aimAngle = 90;
       p1.points = 7;
-      p1.slots[1] = { weapon: c4(), progress: 1, ammo: 2 };
+      p1.slots[1] = { weapon: c4(), ammo: 2 };
       plantAt(cave, 8, 2);
       detonate(cave, "p1");
       expect(p1.dead).toBeDefined();

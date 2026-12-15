@@ -87,16 +87,3 @@
   `node node_modules/typescript/bin/tsc --noEmit`. Não mexa em app/page.tsx
   (a T-035 liga as props novas).
 
-## T-042 — Forja com carregamento, erro e sucesso com custo [em-andamento]
-- Refs: US-032, AC-104, AC-105, AC-106
-- Arquivos: app/components/cave/weapon-forge.tsx, app/hooks/use-room.ts, __tests__/components/weapon-forge.test.tsx, app/tests/interface-forja.spec.ts
-- Esforço: medio
-- Notas: `use-room` guarda o último `forgeResult`; a forja recebe a
-  mensagem pronta. Área de mensagem com tamanho fixo.
-  Faixa paralela: siga a paleta e as decisões de
-  `.spec/features/be09-interface-caverna/design.md`. NÃO rode Playwright nem
-  `node scripts/verify-tests.mjs` (porta 3100 compartilhada, o E2E roda no
-  gate da árvore principal): escreva o teste E2E e valide com
-  `node node_modules/.bin/jest <arquivos>` e
-  `node node_modules/typescript/bin/tsc --noEmit`. Não mexa em app/page.tsx
-  (a T-035 liga as props novas).

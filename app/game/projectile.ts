@@ -13,7 +13,7 @@ import { houseAt, roomOf } from "@/app/game/house";
 import { emitSound } from "@/app/game/sound";
 import type { Cave, CavePlayer, Position, Projectile } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
-import { isRanged, isReady, type Weapon, type WeaponSlot } from "@/app/types/weapon";
+import { isRanged, type Weapon, type WeaponSlot } from "@/app/types/weapon";
 import { countStat } from "@/app/game/roster";
 
 // Velocidade do projétil em células por segundo (ASM-050; be22: no máximo 16).
@@ -297,7 +297,7 @@ export function stepProjectiles(cave: Cave, now: number): boolean {
 export function reload(cave: Cave, id: string, now = 0): ReloadResult {
   const player = cave.players.get(id);
   const slot = player?.slots[player.selectedSlot];
-  if (!player || !slot || !isReady(slot) || !isRanged(slot.weapon)) return "not-ranged";
+  if (!player || !slot || !isRanged(slot.weapon)) return "not-ranged";
   if (slot.ammo >= slot.weapon.ammo_capacity) return "full";
   const paid = payReload(player, slot);
   if (paid !== "ok") return paid;

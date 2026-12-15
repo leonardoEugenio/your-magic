@@ -1,8 +1,4 @@
-import { addForgedWeapon, freeSlot, hasPendingWeapon, type ForgeOutcome } from "@/app/game/forge";
 import { reload, type ReloadResult } from "@/app/game/projectile";
-import { normalizeWeapon } from "@/app/game/weapon";
-import type { ForgeErrorCode } from "@/app/lib/room-messages";
-import { defaultWeaponGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
 import { detonate } from "@/app/game/charge";
 import { buyItem, sellItem } from "@/app/game/shop";
 import { setCheat, topUp } from "@/app/game/cheats";
@@ -40,18 +36,11 @@ export type CaveSessionOptions = {
   seed?: number;
   // Relógio injetável para os testes (milissegundos).
   now?: () => number;
-  // IA que cria as armas. Sem ela, usa o Gemini (ou a IA falsa com WEAPON_AI=fake).
-  generateWeapon?: WeaponGenerator;
   // be42: bandeiras que um time captura para vencer (a sala escolhe; sem ela, a primeira vence).
   capturesToWin?: number;
   // be56: o que se perde ao morrer (a sala escolhe; sem ela, saque completo com materiais).
   lootRule?: LootRule;
 };
-
-// `detail`: o erro da API da IA, para o toast do jogador (sem a chave).
-export type ForgeReply = ({ ok: true } & ForgeOutcome) | { ok: false; code: ForgeErrorCode; detail?: string };
-
-const DETAIL_MAX_LENGTH = 300;
 
 // A caverna atual e o ciclo de vida dos jogadores nela:
 // entra ao escolher time, renasce ao trocar, sai ao desconectar,
@@ -80,7 +69,6 @@ export type CaveSession = {
   step(): boolean;
   selectSlot(playerId: string, slot: number): boolean;
   cycleSlot(playerId: string, delta: 1 | -1): boolean;
-  forgeWeapon(playerId: string, prompt: string): Promise<ForgeReply>;
   // Loja: o servidor decide preço e atributos pelo catálogo.
   buyItem(playerId: string, itemId: ShopItemId): BuyResult;
   // A partida acabou e a tela de resultado já passou: a sala volta para o lobby.
@@ -136,9 +124,6 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
   // Número da partida: muda a cada mapa novo (a tela esquece o mapa antigo quando ele muda).
   let round = 1;
   let over = false;
-  const generateWeapon = options.generateWeapon ?? defaultWeaponGenerator();
-  // Jogadores com um pedido à IA em andamento (um por vez).
-  const forging = new Set<string>();
 
   return {
     enter(playerId, username, team) {
@@ -226,32 +211,6 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     cycleSlot(playerId, delta) {
       return cycleSlot(cave, playerId, delta);
-    },
-
-    // Pede a arma à IA e a põe na barra. Sem espaço livre a IA nem é chamada.
-    // Se a IA falhar, nada muda (nem pontos nem barra).
-    async forgeWeapon(playerId, prompt) {
-      const player = cave.players.get(playerId);
-      if (!player) return { ok: false, code: "FORJA_FALHOU" };
-      if (hasPendingWeapon(player)) return { ok: false, code: "CONSTRUCAO_EM_ANDAMENTO" };
-      if (freeSlot(player) === -1) return { ok: false, code: "SEM_ESPACO" };
-      if (forging.has(playerId)) return { ok: false, code: "FORJA_OCUPADA" };
-
-      forging.add(playerId);
-      try {
-        const weapon = normalizeWeapon(await generateWeapon(prompt));
-        // A caverna pode ter sido refeita enquanto a IA pensava.
-        if (!cave.players.has(playerId)) return { ok: false, code: "FORJA_FALHOU" };
-        const outcome = addForgedWeapon(cave, playerId, weapon);
-        if (outcome) return { ok: true, ...outcome };
-        return { ok: false, code: hasPendingWeapon(player) ? "CONSTRUCAO_EM_ANDAMENTO" : "SEM_ESPACO" };
-      } catch (error) {
-        const detail = (error instanceof Error ? error.message : String(error)).slice(0, DETAIL_MAX_LENGTH);
-        console.warn("Falha ao gerar arma:", detail);
-        return { ok: false, code: "FORJA_FALHOU", detail };
-      } finally {
-        forging.delete(playerId);
-      }
     },
 
     build(playerId, item, x, y, direction) {

@@ -8,7 +8,7 @@ import { inNoMansLand } from "@/test-utils/no-mans-land";
 function ligada() {
   const ctx = inNoMansLand();
   place(ctx.p1, 60, 6);
-  ctx.p1.slots[1] = { weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, progress: 0, ammo: 0 };
+  ctx.p1.slots[1] = { weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, ammo: 0 };
   expect(placeBattery(ctx.cave, ctx.p1, 1000)).toBe("placed");
   return ctx;
 }

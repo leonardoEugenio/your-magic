@@ -10,8 +10,6 @@ const PISTOL: SlotView = {
   weaponType: "projetil",
   description: "",
   price: 6,
-  progress: 6,
-  status: "pronta",
   ammo: 4,
   ammoCapacity: 6,
   ammoCost: 3,

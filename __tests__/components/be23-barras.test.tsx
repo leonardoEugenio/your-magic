@@ -9,8 +9,6 @@ const PISTOL: SlotView = {
   weaponType: "projetil",
   description: "",
   price: 6,
-  progress: 6,
-  status: "pronta",
   ammo: 4,
   ammoCapacity: 6,
   ammoCost: 3,
@@ -78,7 +76,7 @@ describe("barras de status (be23)", () => {
 
   it("@spec:AC-264 o HUD de cima não tem a vida e o texto de munição não aparece", () => {
     const view = {
-      self: { username: "a", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps: 0, punches: 0, forges: 0, health: 50, dashes: 0 },
+      self: { username: "a", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps: 0, punches: 0, purchases: 0, health: 50, dashes: 0 },
       points: 0,
     } as unknown as PlayerView;
     const { container } = render(<CaveHud view={view} onSwitchTeam={() => {}} />);

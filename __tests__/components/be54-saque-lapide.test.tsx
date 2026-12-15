@@ -9,7 +9,7 @@ import type { SlotView } from "@/app/types/weapon";
 // be54: a lápide no mapa, o balão "F: Saquear corpo" e o painel da lápide no inventário (T-203).
 
 function slot(name: string): SlotView {
-  return { name, weaponType: "corpo_a_corpo", description: "", price: 0, progress: 0, status: "pronta", ammo: null, ammoCapacity: null, ammoCost: null } as unknown as SlotView;
+  return { name, weaponType: "corpo_a_corpo", description: "", price: 0, ammo: null, ammoCapacity: null, ammoCost: null } as unknown as SlotView;
 }
 
 // jsdom não tem PointerEvent: sem ele o evento perde clientX/button e o arrasto não começa (como no be45).

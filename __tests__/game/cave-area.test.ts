@@ -1,13 +1,12 @@
 import { attack, selectSlot } from "@/app/game/cave";
 import { stepProjectiles } from "@/app/game/projectile";
-import { normalizeWeapon } from "@/app/game/weapon";
-import { punchValues } from "@/app/lib/weapon-schema";
+import { testWeapon } from "@/test-utils/weapon";
 import type { Weapon } from "@/app/types/weapon";
 import { getCell, place, setCell, setup, step } from "@/test-utils/cave-fixture";
 
 // Dano 2: cada parede atingida quebra num golpe só (vida 2, be11).
 function weapon(overrides: Record<string, unknown>): Weapon {
-  return { ...normalizeWeapon({ ...punchValues(), name: "Teste", damage: 2, ...overrides }), price: 1 } as Weapon;
+  return { ...testWeapon({ name: "Teste", damage: 2, ...overrides }), price: 1 } as Weapon;
 }
 
 // Jogador em (6,3) virado para a direita, parede logo à frente (7,3) ou, com
@@ -18,7 +17,7 @@ function arena(selected: Weapon, wallAt = 7) {
   ctx.p1.facing = "right";
   for (let x = 7; x < wallAt; x++) setCell(ctx.cave.map, x, 3, ".");
   setCell(ctx.cave.map, wallAt, 3, "#");
-  ctx.p1.slots[1] = { weapon: selected, progress: 1, ammo: selected.ammo_capacity };
+  ctx.p1.slots[1] = { weapon: selected, ammo: selected.ammo_capacity };
   selectSlot(ctx.cave, "p1", 1);
   return ctx;
 }

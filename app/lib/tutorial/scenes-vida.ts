@@ -21,8 +21,8 @@ export const vida: Scene = {
     { who: "eu", say: `Poções curam ${small.potion?.health}, ${medium.potion?.health} ou ${large.potion?.health} de vida e servem uma vez.` },
     { who: "eu", say: `Com a poção na mão, clique para beber. Leva ${seconds(small.potion?.applyMs ?? 0)}.`, acts: run(900, (w, now) => void drinkPotion(w.cave, w.player("eu"), now)) },
     { who: "eu", say: "F perto de um aliado ferido cura ele.", acts: [...walk("eu", 1, 0, 300, 200), ...run(2200, (w, now) => void healAlly(w.cave, w.player("eu"), now))] },
-    { who: "eu", say: `Armadura vai no espaço dela (Tab) e absorve ${absorption} do dano.`, setup: (w) => { w.player("eu").armor = { weapon: shopWeapon("armadura-pesada"), progress: 0, ammo: 0 }; } },
-    { who: "eu", say: "As armaduras mais pesadas deixam você mais lento.", setup: (w) => { w.player("eu").armor = { weapon: shopWeapon("armadura-pesada"), progress: 0, ammo: 0 }; }, acts: [...walk("eu", -1, 0, 300, 900), ...walk("eu", 1, 0, 1500, 900)] },
+    { who: "eu", say: `Armadura vai no espaço dela (Tab) e absorve ${absorption} do dano.`, setup: (w) => { w.player("eu").armor = { weapon: shopWeapon("armadura-pesada"), ammo: 0 }; } },
+    { who: "eu", say: "As armaduras mais pesadas deixam você mais lento.", setup: (w) => { w.player("eu").armor = { weapon: shopWeapon("armadura-pesada"), ammo: 0 }; }, acts: [...walk("eu", -1, 0, 300, 900), ...walk("eu", 1, 0, 1500, 900)] },
   ],
 };
 

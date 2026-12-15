@@ -9,8 +9,6 @@ import { SHOP_ITEM_IDS } from "@/app/types/shop";
 import { RESOURCE_IDS, TRANSFER_AMOUNTS, TRANSFER_DIRECTIONS } from "@/app/types/resources";
 import { BUILDABLE_TYPES, TEAM_LIMITS, TOWER_DIRECTIONS } from "@/app/types/structure";
 import type { BuildResult } from "@/app/game/structures";
-import type { SlotStatus } from "@/app/types/weapon";
-import { PROMPT_MAX_LENGTH, PROMPT_MIN_LENGTH } from "@/app/lib/weapon-schema";
 import { TEAMS, type RoomError } from "@/app/types/room";
 import { CHAT_CHANNELS, CHAT_MAX_LENGTH, type ChatEntry } from "@/app/types/chat";
 import type { SentView } from "@/app/lib/view-delta";
@@ -71,25 +69,9 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("healAlly") }),
   // Renascer depois do tempo na lápide.
   z.object({ type: z.literal("respawn") }),
-  z.object({
-    type: z.literal("forgeWeapon"),
-    prompt: z.string().trim().min(PROMPT_MIN_LENGTH).max(PROMPT_MAX_LENGTH),
-  }),
 ]);
 
 export type ClientMessage = z.infer<typeof clientMessageSchema>;
-
-// Erros da forja: barra sem espaço livre, pedido anterior ainda em andamento
-// ou IA que falhou (erro, demora, resposta inválida, sem chave).
-// CONSTRUCAO_EM_ANDAMENTO: só uma arma em construção por vez (be08).
-export type ForgeErrorCode = "SEM_ESPACO" | "FORJA_OCUPADA" | "FORJA_FALHOU" | "CONSTRUCAO_EM_ANDAMENTO";
-
-export const FORGE_ERROR_MESSAGES: Record<ForgeErrorCode, string> = {
-  SEM_ESPACO: "Sem espaço livre na barra",
-  FORJA_OCUPADA: "Espere a IA terminar a arma anterior",
-  FORJA_FALHOU: "Não foi possível criar a arma. Tente de novo.",
-  CONSTRUCAO_EM_ANDAMENTO: "Termine a arma em construção primeiro",
-};
 
 // Recarga (tecla R) sem o que ela gasta: munição (pistola, shotgun e sniper) ou materiais (arco e C4).
 // be39: SEM_MUNICAO_NO_ARMAZEM é a recarga da torreta (tecla F), que tira a munição média do armazém do time.
@@ -116,16 +98,16 @@ export type ShopErrorCode = "MATERIA_INSUFICIENTE" | "INDUSTRIAL_INSUFICIENTE" |
 export const SHOP_ERROR_MESSAGES: Record<ShopErrorCode, string> = {
   MATERIA_INSUFICIENTE: "Materiais insuficientes para comprar",
   INDUSTRIAL_INSUFICIENTE: "Material industrial insuficiente para comprar",
-  SEM_ESPACO: FORGE_ERROR_MESSAGES.SEM_ESPACO,
+  SEM_ESPACO: "Sem espaço livre na barra",
   LOJA_LONGE: "Só dá para comprar na loja da sua casa (aperte F perto dela)",
 };
 
-// be45: venda recusada (longe da loja da própria casa, ou arma criada pela IA, que só se joga fora).
+// be45: venda recusada (longe da loja da própria casa, ou item que não veio da loja, que só se joga fora).
 export type SellErrorCode = "VENDA_LONGE" | "NAO_VENDE";
 
 export const SELL_ERROR_MESSAGES: Record<SellErrorCode, string> = {
   VENDA_LONGE: "Só dá para vender na loja da sua casa (chegue perto dela)",
-  NAO_VENDE: "Arma criada pela IA não pode ser vendida: jogue fora",
+  NAO_VENDE: "Este item não pode ser vendido: jogue fora",
 };
 
 // Construção recusada (a peça não é colocada nem cobrada).
@@ -158,7 +140,7 @@ export const BUILD_ERROR_CODE: Partial<Record<BuildResult, BuildErrorCode>> = {
   limit: "LIMITE_DE_PECAS",
 };
 
-export type ServerErrorCode = RoomError | LobbyError | ForgeErrorCode | AmmoErrorCode | ShopErrorCode | SellErrorCode | BuildErrorCode | WarehouseErrorCode | "MENSAGEM_INVALIDA";
+export type ServerErrorCode = RoomError | LobbyError | AmmoErrorCode | ShopErrorCode | SellErrorCode | BuildErrorCode | WarehouseErrorCode | "MENSAGEM_INVALIDA";
 
 export type ServerMessage =
   | { type: "rooms"; rooms: RoomSummary[] }
@@ -174,9 +156,7 @@ export type ServerMessage =
   | { type: "notice"; code: NoticeCode; balance?: MinerBalance }
   // be29: sons do mundo que o jogador ouve (já filtrados pelo alcance), com a posição relativa a ele.
   | { type: "sounds"; sounds: HeardSound[] }
-  | { type: "forgeResult"; slot: number; status: SlotStatus }
-  // `detail`: erro da API da IA (só em FORJA_FALHOU), mostrado num toast.
-  | { type: "error"; code: ServerErrorCode; message: string; detail?: string };
+  | { type: "error"; code: ServerErrorCode; message: string };
 
 function sameSight(a: string[], b: string[]) {
   return a === b || (a.length === b.length && a.every((row, y) => row === b[y]));

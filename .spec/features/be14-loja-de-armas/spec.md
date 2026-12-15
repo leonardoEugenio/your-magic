@@ -5,9 +5,7 @@
 
 ## Contexto
 
-Por enquanto saímos da ideia de criar armas por IA (be05/be08/be10): o pedido
-livre é imprevisível e depende de uma API externa. No lugar dela entra uma
-**loja** com armas e equipamentos prontos — picareta, espada, arco, pistola e
+As armas vêm de uma **loja** com armas e equipamentos prontos — picareta, espada, arco, pistola e
 explosivo C4 — comprados com **pontos de matéria** (ganhos ao quebrar
 paredes). Preço e atributos de cada item são fixos e decididos pelo servidor.
 
@@ -67,13 +65,6 @@ matéria, para saber exatamente o que vou ganhar e quanto custa.
 - **Quando** o cliente pede a compra de um item que não existe no catálogo, ou manda preço/atributos junto do pedido
 - **Então** um item desconhecido é recusado como mensagem inválida
 - **E** o preço e os atributos enviados são ignorados: vale o catálogo do servidor
-
-#### AC-140 — A forja por IA sai da tela
-
-- **Dado** o jogo rodando com a configuração padrão
-- **Quando** o jogador entra na caverna
-- **Então** o campo "Descreva sua arma" e o botão "Criar arma" não aparecem
-- **E** a loja é o único jeito de conseguir armas novas
 
 ### US-044 — Cavar com cada item do jeito dele
 
@@ -150,8 +141,7 @@ saber o que proteger e o que capturar.
 - Vida e dano em jogadores (as armas continuam só quebrando paredes).
 - Captura da bandeira (pegar, carregar, pontuar).
 - Vender, trocar ou largar itens da barra.
-- Arma "em construção" pela loja: só compra com saldo inteiro.
-- Apagar o código da forja por IA: ele fica no repositório, desligado.
+- Comprar a prazo: só compra com saldo inteiro.
 
 ## Suposições
 
@@ -160,7 +150,6 @@ saber o que proteger e o que capturar.
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-080 | A nova branch parte do trabalho da be13 commitado como "wip" | confirmada | Usuário escolheu "Commitar be13 antes" em 2026-11-28 |
-| ASM-081 | A forja por IA sai da tela mas o código fica; ela só aparece com `NEXT_PUBLIC_WEAPON_FORGE=on` (o servidor dos testes E2E liga, para os testes antigos da forja continuarem valendo) | aberta | Usuário escolheu "Tirar da tela, manter código" em 2026-11-28; a chave de ambiente é palpite |
 | ASM-082 | A compra só acontece com saldo inteiro; o item entra pronto e vai para a mão | confirmada | Usuário escolheu "Só compra com saldo" em 2026-11-28 |
 | ASM-083 | C4: Espaço planta na célula do próprio jogador (vários seguidos, até a carga acabar); a tecla F detona todos os C4 dele, com qualquer item na mão | confirmada | Usuário escolheu "Planta e detona" e "Espaço planta, tecla F detona" em 2026-11-28 |
 | ASM-084 | Preços da tabela do Catálogo (picareta 6, espada 8, arco 10, pistola 14, C4 20); os outros atributos são palpite. Depois: Espada 12 (be52), Pistola e C4 + 5 industrial (be48, be32) | confirmada | Usuário escolheu "Mais caros (x2)" em 2026-11-28 |

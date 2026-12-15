@@ -6,7 +6,7 @@
 ## Contexto
 
 Hoje a caverna é uma grade de quadrados coloridos numa coluna estreita, com o
-painel, a barra de armas e a forja empilhados por cima e por baixo dela. O
+painel e a barra de armas empilhados por cima e por baixo dela. O
 jogador não sente que está numa caverna mágica, e a visão termina num preto
 duro. Esta feature leva o jogo para a tela cheia, no estilo de pixel art de
 caverna roxa das referências visuais: chão com pedrinhas, paredes de pedra com
@@ -46,12 +46,12 @@ controles nas bordas, para me concentrar na caverna.
 - **Então** o topo mostra o ícone de matéria, "Pontos de matéria: 3" e o botão do menu (com "Trocar de time" dentro) numa única faixa (be44: a seta para a bandeira inimiga saiu do jogo)
 - **E** essa faixa tem no máximo 64 px de altura, tem fundo translúcido (a caverna aparece por trás) e não cobre nenhuma célula da janela 21 × 15
 
-#### AC-091 — HUD inferior com barra de armas e forja, também no celular
+#### AC-091 — HUD inferior com a barra de armas, também no celular
 
 - **Dado** um jogador na caverna
 - **Quando** a tela é exibida em 1920 × 1080 ou em 390 × 844
-- **Então** a barra de armas e a forja aparecem abaixo da caverna, inteiras e clicáveis
-- **E** nenhuma delas cobre células da caverna (no celular a forja vai para a linha de baixo)
+- **Então** a barra de armas aparece abaixo da caverna, inteira e clicável
+- **E** ela não cobre células da caverna
 
 #### AC-092 — Respeita a área segura do celular
 
@@ -157,10 +157,10 @@ para o personagem parecer vivo.
 - **E** o próprio boneco tem também uma pequena luz roxa ao redor
 - **E** o nome de cada jogador fica acima do boneco num pequeno painel escuro
 
-### US-032 — Escolher e criar armas pelo HUD
+### US-032 — Escolher armas pelo HUD
 
-Como jogador, quero uma barra de armas e uma forja claras e com estados
-visíveis, para saber sempre o que tenho na mão e o que aconteceu com o pedido.
+Como jogador, quero uma barra de armas clara e com estados visíveis, para
+saber sempre o que tenho na mão.
 
 #### AC-103 — Barra de 9 espaços: dourado no selecionado, "+" no vazio
 
@@ -170,25 +170,6 @@ visíveis, para saber sempre o que tenho na mão e o que aconteceu com o pedido.
 - **E** o espaço 1 tem borda dourada e mostra o ícone e o nome "soco"
 - **E** os espaços vazios mostram um ícone de "+"
 - **E** apertar 2 move o destaque dourado para o espaço 2
-
-#### AC-104 — Erro e carregamento da forja não mexem no layout
-
-- **Dado** um jogador com a forja exibida
-- **Quando** o pedido está carregando e depois falha
-- **Então** enquanto carrega só a barra de carregamento aparece (revisto na be10, AC-107)
-- **E** o erro aparece numa área de mensagem fixa, abaixo do campo, sem mudar a posição da barra de armas, do campo nem do botão
-
-#### AC-105 — Sucesso da forja mostra o custo
-
-- **Dado** um jogador que pediu uma arma
-- **Quando** a IA cria a arma
-- **Então** o cartão de revelação mostra o nome e "custa <preço> pontos de matéria" (revisto na be10, AC-109)
-
-#### AC-106 — Controles com estados visuais claros
-
-- **Dado** os botões "Trocar de time" e "Criar arma"
-- **Quando** o mouse passa por cima, o botão é pressionado ou está desativado
-- **Então** cada estado tem uma aparência diferente: por cima clareia, pressionado afunda, desativado fica apagado e com cursor de bloqueio
 
 ## Fora de escopo
 
@@ -209,7 +190,6 @@ visíveis, para saber sempre o que tenho na mão e o que aconteceu com o pedido.
 | ASM-060 | Raio de visão de 7 células (distância euclidiana do centro do jogador), calculado no servidor, somado ao bloqueio por paredes que já existe | confirmada | Usuário escolheu 7 células em 2026-11-28 |
 | ASM-061 | A memória da área explorada fica só no navegador do jogador (some ao recarregar) e mostra cada célula como ela estava da última vez que foi vista | confirmada | Usuário escolheu "Só no navegador" em 2026-11-28 |
 | ASM-062 | O círculo mágico fica sob todos os bonecos, sempre na cor do time de cada um (inclusive o próprio) | confirmada | Usuário escolheu "Cor do time em todos" em 2026-11-28 |
-| ASM-063 | A mensagem de sucesso da forja é "<nome> criada — custa <preço> pontos de matéria", mesmo quando a arma ainda vai ser construída | confirmada | Usuário confirmou em 2026-11-28 |
 
 ## Perguntas em aberto
 

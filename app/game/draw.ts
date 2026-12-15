@@ -1,4 +1,4 @@
-import { isReady, type DrawLevel, type Weapon } from "@/app/types/weapon";
+import type { DrawLevel, Weapon } from "@/app/types/weapon";
 import type { CavePlayer } from "@/app/types/cave";
 
 // Arco: apertar o clique começa a puxar a corda; soltar atira. Quanto mais tempo
@@ -16,7 +16,7 @@ export const BOW_DRAW: DrawLevel[] = [
 
 function heldDraw(player: CavePlayer): DrawLevel[] | undefined {
   const slot = player.slots[player.selectedSlot];
-  return slot && isReady(slot) ? slot.weapon.draw : undefined;
+  return slot?.weapon.draw;
 }
 
 // Começa ou para de puxar (parar sem atirar: trocou de arma, saiu da janela).

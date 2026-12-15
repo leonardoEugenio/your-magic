@@ -52,7 +52,7 @@ export type VisibleCrack = Position & { stage: number };
 export const STARTING_PUNCH: Weapon = { ...(punchValues() as Omit<Weapon, "price">), price: 0 };
 
 export function punchSlot(): WeaponSlot {
-  return { weapon: STARTING_PUNCH, progress: 0, ammo: 0 };
+  return { weapon: STARTING_PUNCH, ammo: 0 };
 }
 
 export const SLOT_COUNT = 9;
@@ -151,7 +151,7 @@ export type CavePlayer = {
   selectedSlot: number;
   steps: number;
   // Quantas armas ficaram prontas (na compra ou ao terminar de construir).
-  forges: number;
+  purchases: number;
   punches: number;
   lastMoveAt: number;
   // Passos guardados (até MOVE_BURST_STEPS), repostos com o tempo.
@@ -388,7 +388,7 @@ export type SpriteState = {
   steps: number;
   punches: number;
   // Cresce a cada arma pronta: a tela faz o brilho roxo.
-  forges: number;
+  purchases: number;
   // Vida atual (0 a MAX_HEALTH) e nº de dashes (a tela anima a cada mudança).
   health: number;
   dashes: number;
@@ -458,7 +458,7 @@ export type PlayerView = {
   inputSeq?: number;
   // Nome da arma de cada espaço (vazio = null).
   slots: (string | null)[];
-  // Detalhes de cada espaço: progresso, preço, tipo e descrição.
+  // Detalhes de cada espaço: preço, tipo e descrição.
   slotDetails: (SlotView | null)[];
   // Mineradora ligada (bateria de algum time): de quem é e quanto falta para desligar.
   minerTimer?: { team: Team; remainingMs: number; totalMs: number };

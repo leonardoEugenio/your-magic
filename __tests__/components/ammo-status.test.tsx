@@ -9,8 +9,6 @@ const BOW: SlotView = {
   weaponType: "projetil",
   description: "",
   price: 6,
-  progress: 6,
-  status: "pronta",
   ammo: 5,
   ammoCapacity: 6,
   ammoCost: 3,

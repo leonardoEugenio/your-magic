@@ -15,7 +15,7 @@ const SWORD = { how: "weapon", weapon: "Espada" } as const;
 
 function item(id: ShopItemId): WeaponSlot {
   const { weapon } = shopItem(id);
-  return { weapon, progress: weapon.price, ammo: 0 };
+  return { weapon, ammo: 0 };
 }
 
 // p1 (vermelho) em (3,3) e a vítima azul colada em (4,3), com espada, picareta na mochila, armadura e 101 materiais.

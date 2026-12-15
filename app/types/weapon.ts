@@ -25,7 +25,7 @@ export type WeaponSpec = { [K in WeaponFieldName]: FieldValue<(typeof WEAPON_FIE
   weapon_type: WeaponType;
 };
 
-// Arma montada pelo servidor: parâmetros + preço cobrado (o soco custa 0).
+// Arma do catálogo: parâmetros + preço cobrado (o soco custa 0).
 // `plantable` (C4 da loja, be14): Espaço planta o explosivo em vez de disparar.
 // be15 — `playerDamage`: dano em jogador (sem ele vale `damage`; o dano em
 // parede continua sendo `damage`) · `dash`: células que o boneco avança no
@@ -128,14 +128,12 @@ export type Weapon = WeaponSpec & {
   ammoType?: AmmoKind;
 };
 
-// Um espaço ocupado da barra. Fica pronta quando `progress` chega a `weapon.price`.
+// Um espaço ocupado da barra.
 // `ammo`: tiros na carga (só armas de distância; corpo a corpo fica em 0).
 // `reloadAt`: quando termina a recarga automática em andamento (Arco, be15).
 // `durability`: o que resta da armadura com durabilidade (be37).
-// `shopId` (be45): o item da loja de onde ele veio; só com ele o item se vende. Arma da IA não tem.
-export type WeaponSlot = { weapon: Weapon; progress: number; ammo: number; reloadAt?: number; durability?: number; shopId?: ShopItemId };
-
-export type SlotStatus = "pronta" | "construindo";
+// `shopId` (be45): o item da loja de onde ele veio; só com ele o item se vende.
+export type WeaponSlot = { weapon: Weapon; ammo: number; reloadAt?: number; durability?: number; shopId?: ShopItemId };
 
 // O que a barra mostra de cada espaço ocupado.
 export type SlotView = {
@@ -143,8 +141,6 @@ export type SlotView = {
   weaponType: WeaponType;
   description: string;
   price: number;
-  progress: number;
-  status: SlotStatus;
   // Munição (null para soco e corpo a corpo): tiros, tiros por carga, custo da recarga.
   ammo: number | null;
   ammoCapacity: number | null;
@@ -162,7 +158,7 @@ export type SlotView = {
   inaccuracy?: number;
   // O mesmo, mirando: só a arma de chumbos (o cone fica nessa abertura enquanto se mira).
   aimedInaccuracy?: number;
-  // be45: quanto a venda devolve (metade do preço). Sem ele, o item não se vende (arma da IA).
+  // be45: quanto a venda devolve (metade do preço). Sem ele, o item não se vende.
   sellValue?: SellValue;
 };
 
@@ -172,8 +168,4 @@ export type SellValue = { matter: number; industrial: number };
 // Armas de distância soltam projétil e gastam munição; corpo a corpo, não.
 export function isRanged(weapon: Pick<WeaponSpec, "weapon_type">): boolean {
   return weapon.weapon_type !== "corpo_a_corpo";
-}
-
-export function isReady(slot: WeaponSlot): boolean {
-  return slot.progress >= slot.weapon.price;
 }

@@ -63,7 +63,7 @@ describe("be34 — partida da mineradora", () => {
   it("@spec:AC-337 encaixar a bateria registra mineradora-liga na mineradora, ouvida até 50 células; recusado não registra", () => {
     const { cave, p1 } = inNoMansLand();
     place(p1, 60, 6);
-    p1.slots[1] = { weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, progress: 0, ammo: 0 };
+    p1.slots[1] = { weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, ammo: 0 };
     expect(placeBattery(cave, p1, 1000)).toBe("placed");
     const eventos = drainSounds(cave);
     expect(eventos).toEqual([expect.objectContaining({ key: "mineradora-liga", position: cave.miner?.position })]);

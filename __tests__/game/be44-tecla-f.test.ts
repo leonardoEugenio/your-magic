@@ -10,7 +10,7 @@ import { inNoMansLand } from "@/test-utils/no-mans-land";
 
 // be44: F pega a bandeira e encaixa a bateria na mineradora.
 
-const battery = () => ({ weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, progress: 0, ammo: 0 });
+const battery = () => ({ weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, ammo: 0 });
 
 describe("be44 — tecla F na bandeira e na mineradora", () => {
   it("@spec:AC-452 encostar na bandeira inimiga não pega; F pega", () => {

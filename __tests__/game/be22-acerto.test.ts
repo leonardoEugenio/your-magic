@@ -1,8 +1,7 @@
 import { attack, selectSlot, spawnPlayer } from "@/app/game/cave";
 import { stepProjectiles } from "@/app/game/projectile";
 import { buildView } from "@/app/game/vision";
-import { normalizeWeapon } from "@/app/game/weapon";
-import { punchValues } from "@/app/lib/weapon-schema";
+import { testWeapon } from "@/test-utils/weapon";
 import type { Team } from "@/app/types/room";
 import type { Weapon } from "@/app/types/weapon";
 import { setCell, setup } from "@/test-utils/cave-fixture";
@@ -15,8 +14,8 @@ function range() {
   for (let y = 2; y <= 6; y++) for (let x = 2; x <= 17; x++) if (ctx.cave.map.cells[y * 20 + x] === "#") setCell(ctx.cave.map, x, y, ".");
   ctx.p1.position = { x: 3, y: 3 };
   ctx.p1.exact = { x: 3, y: 3 };
-  const weapon = { ...normalizeWeapon({ ...punchValues(), name: "Arco", weapon_type: "projetil", damage: 1, max_range: 10, projectile_speed: 10, ammo_capacity: 6, ammo_cost: 1 }), price: 1, playerDamage: 10 } as Weapon;
-  ctx.p1.slots[1] = { weapon, progress: 1, ammo: 6 };
+  const weapon = { ...testWeapon({ name: "Arco", weapon_type: "projetil", damage: 1, max_range: 10, projectile_speed: 10, ammo_capacity: 6, ammo_cost: 1 }), price: 1, playerDamage: 10 } as Weapon;
+  ctx.p1.slots[1] = { weapon, ammo: 6 };
   selectSlot(ctx.cave, "p1", 1);
   return ctx;
 }

@@ -25,7 +25,7 @@ function arena(weaponId: string) {
   for (let y = 1; y <= 7; y++) for (let x = 1; x <= 18; x++) setCell(ctx.cave.map, x, y, ".");
   place(ctx.p1, 5, 3);
   const weapon = shopWeapon(weaponId);
-  ctx.p1.slots[1] = { weapon, progress: weapon.price, ammo: 0 };
+  ctx.p1.slots[1] = { weapon, ammo: 0 };
   selectSlot(ctx.cave, "p1", 1);
   return ctx;
 }
