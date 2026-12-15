@@ -30,12 +30,10 @@ describe("be19 — bloco escuro e minério da terra de ninguém", () => {
 
   it("@spec:AC-216 quebrar o minério do meio (5 socos) dá 1 de material industrial e nenhuma matéria", () => {
     const { cave, p1 } = inNoMansLand("i");
-    p1.slots[1] = { weapon: { ...p1.slots[0]!.weapon, price: 5 }, progress: 0, ammo: 0 }; // arma em construção
     expect(punches(cave, 5)).toEqual([...FOUR_CRACKS, "broke"]);
     expect(getCell(cave.map, 60, 4)).toBe(".");
     expect(p1.industrial).toBe(1);
     expect(p1.points).toBe(0);
-    expect(p1.slots[1]?.progress).toBe(0);
   });
 });
 

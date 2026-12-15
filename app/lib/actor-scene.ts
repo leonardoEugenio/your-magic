@@ -4,7 +4,7 @@ import { createAxeSwing, createWhirl, placeAxeSwing, placeWhirl } from "@/app/li
 import { createDashFx, DASH_FX_MS, destroyDashFx, placeDashFx, type DashFx } from "@/app/lib/dash-scene";
 import { playActorSounds, playSpinSound, SPIN_SOUND_MS } from "@/app/lib/actor-sounds";
 import { placeBanner } from "@/app/lib/carried-flag";
-import { bodyFrame, DASH_MS, FORGE_MS, gunTip, HAND, MUZZLE_MS, muzzleFrame, PUNCH_MS, SWING_MS, weaponPose } from "@/app/lib/actor-pose";
+import { bodyFrame, DASH_MS, PURCHASE_GLOW_MS, gunTip, HAND, MUZZLE_MS, muzzleFrame, PUNCH_MS, SWING_MS, weaponPose } from "@/app/lib/actor-pose";
 import { nextComboMove, swingLunge } from "@/app/lib/swing-pose";
 import { createDeathPuff, placeDeath } from "@/app/lib/death-effects";
 import { createHurtParts, placeHurt } from "@/app/lib/hurt-effects";
@@ -66,8 +66,8 @@ type Actor = {
   roofShadow: InstanceType<Pixi["Graphics"]>;
   // be40: bolhas verdes de cura, por cima do boneco.
   bubbles: InstanceType<Pixi["Sprite"]>;
-  seen: { steps: number; punches: number; dashes: number; forges: number; heals: number; health: number };
-  at: { step: number; punch: number; dash: number; forge: number; heal: number; hurt: number };
+  seen: { steps: number; punches: number; dashes: number; purchases: number; heals: number; health: number };
+  at: { step: number; punch: number; dash: number; purchase: number; heal: number; hurt: number };
   animating: boolean;
   // Quando a tela viu este boneco começar a puxar a corda (os outros jogadores).
   drawSeen?: number;
@@ -139,11 +139,11 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
     box.addChild(roofShadow, body, deathPuff, hurtGlow, hurtSpark, weapon, fist, pop, flash, slash, whirl, axeSlash, axeDust, banner, bubbles);
     layer.addChild(box);
     const now = performance.now();
-    const { steps, punches, dashes, forges } = sprite;
+    const { steps, punches, dashes, purchases } = sprite;
     return {
       self, name: sprite.username, floor: 0, sprite, box, body, deathPuff, diedAt: -Infinity, spinSoundAt: -Infinity, rel: { dx: 0, dy: 0 }, hurtGlow, hurtSpark, weapon, fist, pop, flash, slash, combo: 0, whirl, axeSlash, axeDust, banner, roofShadow, bubbles, animating: false,
-      seen: { steps, punches, dashes, forges, heals: sprite.heals ?? 0, health: sprite.health },
-      at: { step: -Infinity, punch: -Infinity, dash: -Infinity, forge: now - FORGE_MS, heal: -Infinity, hurt: -Infinity },
+      seen: { steps, punches, dashes, purchases, heals: sprite.heals ?? 0, health: sprite.health },
+      at: { step: -Infinity, punch: -Infinity, dash: -Infinity, purchase: now - PURCHASE_GLOW_MS, heal: -Infinity, hurt: -Infinity },
     };
   }
 
@@ -182,7 +182,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           at.punch = now;
         }
         if (sprite.dashes !== seen.dashes) at.dash = now;
-        if (sprite.forges !== seen.forges) at.forge = now;
+        if (sprite.purchases !== seen.purchases) at.purchase = now;
         if ((sprite.heals ?? 0) !== seen.heals) at.heal = now;
         if (sprite.health < seen.health) at.hurt = now;
         if (sprite.dead && !actor.sprite.dead) actor.diedAt = now;
@@ -191,7 +191,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           actor.spinSoundAt = now;
           playSpinSound(rel);
         }
-        actor.seen = { steps: sprite.steps, punches: sprite.punches, dashes: sprite.dashes, forges: sprite.forges, heals: sprite.heals ?? 0, health: sprite.health };
+        actor.seen = { steps: sprite.steps, punches: sprite.punches, dashes: sprite.dashes, purchases: sprite.purchases, heals: sprite.heals ?? 0, health: sprite.health };
         Object.assign(actor, { sprite, floor, self, rel });
       }
     },
@@ -226,7 +226,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         const punching = now - actor.at.punch < punchMs;
         const u = punching ? (now - actor.at.punch) / punchMs : null;
         const dashing = now - actor.at.dash < DASH_MS;
-        const forging = now - actor.at.forge < FORGE_MS;
+        const glowing = now - actor.at.purchase < PURCHASE_GLOW_MS;
         // Durante o golpe o boneco olha para o bloco atingido; depois, para a mira.
         const hitAngle = punching ? sprite.hitAngle : undefined;
         const aim = spin?.angle ?? hitAngle ?? aimOf(actor, frame);
@@ -247,7 +247,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         box.zIndex = actor.floor * 10_000 + y;
         box.scale.set(actor.floor === 1 ? 1.12 : 1);
         actor.roofShadow.visible = actor.floor === 1;
-        body.tint = forging ? 0xd9b8ff : 0xffffff;
+        body.tint = glowing ? 0xd9b8ff : 0xffffff;
         body.alpha = dashing ? 0.85 : 1;
         body.scale.set(dashing ? 1.15 : 1, 1);
         body.position.y = 0;
@@ -280,7 +280,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
           weapon.position.set(hand.x + pose.dx - Math.cos(lungeRad) * back + (bow?.shake.x ?? 0), hand.y + pose.dy - Math.sin(lungeRad) * back + (bow?.shake.y ?? 0));
           weapon.rotation = pose.rotation;
           weapon.scale.set(pose.scale, pose.flipY ? -pose.scale : pose.scale);
-          weapon.tint = forging ? 0xd9b8ff : 0xffffff;
+          weapon.tint = glowing ? 0xd9b8ff : 0xffffff;
           weapon.zIndex = look === "up" ? -1 : 1;
           const tip = gunTip(art, aim, u, look);
           if (tip && u !== null && u * PUNCH_MS < MUZZLE_MS) {
@@ -295,7 +295,7 @@ export function createActors(PIXI: Pixi, layer: Container, frames: Frames) {
         const bubbleTexture = bubbleFrame ? frames(SHEETS.bolhasCura, bubbleFrame) : null;
         actor.bubbles.visible = bubbleTexture !== null;
         if (bubbleTexture) actor.bubbles.texture = bubbleTexture;
-        const animating = hurting || punching || dashing || forging || spin !== null || bow !== null || sprite.carryingFlag !== undefined || bubbleFrame !== null;
+        const animating = hurting || punching || dashing || glowing || spin !== null || bow !== null || sprite.carryingFlag !== undefined || bubbleFrame !== null;
         changed ||= animating || actor.animating;
         actor.animating = animating;
       }

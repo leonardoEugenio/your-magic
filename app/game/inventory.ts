@@ -87,6 +87,11 @@ export function placeItem(player: CavePlayer, to: ItemRef, slot: WeaponSlot): bo
   return true;
 }
 
+// Primeiro espaço vazio da barra (0 a 8), ou -1 se estiverem todos ocupados.
+export function freeSlot(player: CavePlayer): number {
+  return player.slots.findIndex((slot) => slot === null);
+}
+
 // Primeiro espaço vazio da mochila (-1 se cheia).
 export function freeBackpackSlot(player: CavePlayer): number {
   return player.backpack.findIndex((slot) => slot === null);

@@ -1,6 +1,5 @@
-import { freeSlot } from "@/app/game/forge";
 import { capHealth } from "@/app/game/armor";
-import { freeBackpackSlot, itemAt, removeItem, type ItemRef } from "@/app/game/inventory";
+import { freeBackpackSlot, freeSlot, itemAt, removeItem, type ItemRef } from "@/app/game/inventory";
 import { emitSound } from "@/app/game/sound";
 import { nearOwnShop } from "@/app/game/shop-counter";
 import { STONE_ARMORS } from "@/app/game/armor-catalog";
@@ -20,8 +19,8 @@ export function shopItem(id: ShopItemId): ShopItem {
   return found;
 }
 
-// Compra com saldo inteiro: o item entra pronto e carregado no primeiro espaço
-// livre, vai para a mão e conta como arma criada (brilho roxo).
+// Compra com saldo inteiro: o item entra carregado no primeiro espaço livre,
+// vai para a mão e o boneco brilha roxo.
 export function buyItem(cave: Cave, playerId: string, itemId: ShopItemId): BuyResult {
   const player = cave.players.get(playerId);
   if (!player) return "unknown-player";
@@ -42,14 +41,14 @@ export function buyItem(cave: Cave, playerId: string, itemId: ShopItemId): BuyRe
   player.points -= weapon.price;
   player.industrial -= weapon.industrialPrice ?? 0;
   emitSound(cave, "moeda-compra", player.exact, player.id); // be35: ka-ching só para quem comprou (mão ou mochila)
-  const bought = { weapon, progress: weapon.price, ammo: weapon.ammo_capacity, shopId: itemId };
+  const bought = { weapon, ammo: weapon.ammo_capacity, shopId: itemId };
   if (bag !== -1) {
     player.backpack[bag] = bought;
     return "bought";
   }
   player.slots[slot] = bought;
   player.selectedSlot = slot;
-  player.forges += 1;
+  player.purchases += 1;
   return "bought";
 }
 
@@ -71,13 +70,13 @@ function buyArmor(cave: Cave, player: CavePlayer, weapon: Weapon, shopId: ShopIt
   player.industrial -= weapon.industrialPrice ?? 0;
   emitSound(cave, "moeda-compra", player.exact, player.id);
   if (player.armor) player.backpack[bag] = player.armor;
-  player.armor = { weapon, progress: weapon.price, ammo: 0, durability: weapon.armor?.durability, shopId };
+  player.armor = { weapon, ammo: 0, durability: weapon.armor?.durability, shopId };
   capHealth(player);
   return "bought";
 }
 
 // be45: quanto a venda devolve: metade do preço cheio (materiais e industrial), arredondado para baixo.
-// Só o item que veio da loja se vende; arma criada pela IA (sem `shopId`) não tem valor de venda.
+// Só o item que veio da loja se vende: sem `shopId`, não tem valor de venda.
 export function sellValue(slot: WeaponSlot): SellValue | undefined {
   if (!slot.shopId) return undefined;
   const { weapon } = shopItem(slot.shopId);

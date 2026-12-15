@@ -16,7 +16,7 @@ const SWORD = { how: "weapon", weapon: "Espada" } as const;
 
 function wear(player: CavePlayer, id: "armadura-leve" | "armadura-media" | "armadura-pesada"): void {
   const { weapon } = shopItem(id);
-  player.armor = { weapon, progress: weapon.price, ammo: 0 };
+  player.armor = { weapon, ammo: 0 };
 }
 
 // Armadura de teste com os parâmetros que as de pedra deixam em 0.
@@ -24,7 +24,7 @@ function testArmor(stats: Partial<ArmorStats>): WeaponSlot {
   const base = shopItem("armadura-leve").weapon;
   const armor: ArmorStats = { ...base.armor!, absorption: 0, ...stats };
   const weapon: Weapon = { ...base, name: "Armadura de teste", armor };
-  return { weapon, progress: weapon.price, ammo: 0, durability: armor.durability };
+  return { weapon, ammo: 0, durability: armor.durability };
 }
 
 // Inimigo azul ao lado de p1, para levar dano.
@@ -87,7 +87,7 @@ describe("loja de armaduras", () => {
     p1.points = 50;
     buyItem(cave, "p1", "armadura-leve");
     const filler = shopItem("picareta").weapon;
-    p1.backpack = p1.backpack.map(() => ({ weapon: filler, progress: filler.price, ammo: 0 }));
+    p1.backpack = p1.backpack.map(() => ({ weapon: filler, ammo: 0 }));
 
     expect(buyItem(cave, "p1", "armadura-media")).toBe("no-slot");
 

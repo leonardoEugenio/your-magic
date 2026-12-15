@@ -21,5 +21,5 @@ export type ShopItem = { id: ShopItemId; category: ShopCategory; weapon: Weapon;
 export type BuyResult = "bought" | "no-matter" | "no-industrial" | "no-slot" | "far" | "unknown-player";
 
 // be45: "sold": o espaço ficou vazio e voltou metade do preço · "far": longe da loja da própria casa ·
-// "not-sellable": arma criada pela IA (não veio da loja) · "empty": espaço vazio ou que não existe.
+// "not-sellable": item que não veio da loja · "empty": espaço vazio ou que não existe.
 export type SellResult = "sold" | "far" | "not-sellable" | "empty";

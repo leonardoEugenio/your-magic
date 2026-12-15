@@ -20,7 +20,7 @@ function shooter(id: ShopItemId, roll: number) {
   ctx.p1.position = { x: 5, y: 3 };
   ctx.p1.exact = { x: 5, y: 3 };
   const weapon = shopWeapon(id);
-  ctx.p1.slots[1] = { weapon, progress: weapon.price, ammo: weapon.ammo_capacity };
+  ctx.p1.slots[1] = { weapon, ammo: weapon.ammo_capacity };
   selectSlot(ctx.cave, "p1", 1);
   ctx.cave.random = () => roll;
   return ctx;

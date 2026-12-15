@@ -27,7 +27,7 @@ tamanho, para não perder a noção de distância no meio do combate.
 ## Fora de escopo
 
 - Mudar o texto, a cor ou o momento do aviso (be23).
-- Outros elementos do rodapé que mudam de altura (ex.: mensagens de erro da forja).
+- Outros elementos do rodapé que mudam de altura.
 
 ## Suposições
 

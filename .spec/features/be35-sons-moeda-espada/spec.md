@@ -48,8 +48,8 @@ Como jogador, quero que os sons novos tenham volume parecido com os outros, para
 
 ## Fora de escopo
 
-- Som de moeda na forja ou ao ganhar matéria.
-- Som de corte para o soco, a Picareta ou armas forjadas.
+- Som de moeda ao ganhar matéria.
+- Som de corte para o soco ou a Picareta.
 - Som do giro do Machado (`machado-giro`, ainda em geração na skill).
 - Tirar o clique da troca de item que toca junto quando a compra põe o item na mão (ASM-228 da be34).
 

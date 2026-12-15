@@ -26,10 +26,10 @@ describe("catálogo da loja", () => {
     p1.points = 8;
 
     expect(buyItem(cave, "p1", "picareta")).toBe("bought");
-    expect(p1.slots[1]).toMatchObject({ progress: 6, weapon: { name: "Picareta", price: 6 } });
+    expect(p1.slots[1]).toMatchObject({ weapon: { name: "Picareta", price: 6 } });
     expect(p1.selectedSlot).toBe(1);
     expect(p1.points).toBe(2);
-    expect(p1.forges).toBe(1);
+    expect(p1.purchases).toBe(1);
   });
 
   it("recusa sem saldo, sem espaço e jogador desconhecido, sem mudar nada", () => {

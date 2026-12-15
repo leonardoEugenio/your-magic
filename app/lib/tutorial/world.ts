@@ -50,7 +50,7 @@ export function createWorld(center: Position = FIELD): World {
     },
     give(id, itemId, slot = 0) {
       const { weapon } = SHOP_ITEMS.find((item) => item.id === itemId)!;
-      player(id).slots[slot] = { weapon, progress: weapon.price, ammo: weapon.ammo_capacity };
+      player(id).slots[slot] = { weapon, ammo: weapon.ammo_capacity };
     },
     block(dx, dy, char) {
       const cell = at(dx, dy);

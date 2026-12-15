@@ -12,7 +12,6 @@
 | Boneco e animações | `player-sprite.tsx`, `sprite-face.tsx`, `weapon-glyph.tsx`, `globals.css` |
 | HUD | `cave-hud.tsx` |
 | Barra de armas | `weapon-bar.tsx` |
-| Criação de armas | `weapon-forge.tsx` + estado em `app/hooks/use-room.ts` |
 | Composição da tela | `app/page.tsx` |
 
 ## Decisões
@@ -59,10 +58,6 @@
    `data-facing`) e a respiração de idle. Círculo mágico em
    `magic-circle.tsx`, na cor do time de cada boneco (ASM-062). Os
    `data-part` e `data-pose` atuais continuam.
-10. **Forja** — `use-room` passa a guardar o último `forgeResult`
-    (`forgeSuccess: { slot }`); a forja monta a mensagem com o nome e o preço
-    de `view.slotDetails[slot]`. A área de mensagem tem tamanho fixo
-    (não empurra nada).
 
 ## Paleta
 
@@ -80,4 +75,4 @@ Novos: `app/lib/cave-art.ts`, `app/lib/cave-light.ts`, `app/lib/explored.ts`,
 
 Alterados: `app/game/vision.ts`, `app/types/cave.ts`, `app/page.tsx`,
 `app/layout.tsx`, `app/globals.css`, `app/components/cave/*` (view, hud,
-barra, forja, boneco), `app/hooks/use-room.ts`.
+barra, boneco), `app/hooks/use-room.ts`.

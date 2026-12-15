@@ -8,7 +8,7 @@ function viewWith(rows: string[], charges?: { x: number; y: number }[]): PlayerV
     rows,
     origin: { x: 0, y: 0 },
     players: [],
-    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps: 0, punches: 0, forges: 0 },
+    self: { username: "robin", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps: 0, punches: 0, purchases: 0 },
     slots: [],
     slotDetails: [],
     projectiles: [],

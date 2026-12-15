@@ -20,7 +20,7 @@ export function started() {
   place(p2, 40, 4);
   place(p3, 80, 4);
   place(p1, 60, 6);
-  p1.slots[1] = { weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, progress: 0, ammo: 0 };
+  p1.slots[1] = { weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, ammo: 0 };
   if (placeBattery(cave, p1, T0) !== "placed") throw new Error("a bateria não encaixou");
   stepMiner(cave, T0);
   return { cave, p1, p2, p3 };

@@ -52,21 +52,6 @@
       "testName": "disparo e munição no servidor @spec:AC-081 R sem matéria suficiente avisa e não recarrega @spec:AC-081 R sem matéria suficiente avisa e não recarrega",
       "method": "jest-json"
     },
-    "AC-082": {
-      "status": "pass",
-      "testName": "gerador de armas: Gemini @spec:AC-082 o esquema enviado à IA tem ammo_capacity e ammo_cost @spec:AC-082 o esquema enviado à IA tem ammo_capacity e ammo_cost",
-      "method": "jest-json"
-    },
-    "AC-083": {
-      "status": "pass",
-      "testName": "forja @spec:AC-045 @spec:AC-083 enquanto a IA trabalha o campo vira a barra Criando e não dá para pedir outra @spec:AC-045 @spec:AC-083 enquanto a IA trabalha o campo vira a barra Criando e não dá para pedir outra",
-      "method": "jest-json"
-    },
-    "AC-084": {
-      "status": "pass",
-      "testName": "forja com arma em construção @spec:AC-084 mostra o nome e o progresso da arma no lugar do campo, e o campo volta quando ela fica pronta @spec:AC-084 mostra o nome e o progresso da arma no lugar do campo, e o campo volta quando ela fica pronta",
-      "method": "jest-json"
-    },
     "AC-085": {
       "status": "pass",
       "testName": "quebra em área @spec:AC-085 picareta de raio 2 quebra o quadrado 5×5 em volta da parede atingida, 1 ponto por parede @spec:AC-085 picareta de raio 2 quebra o quadrado 5×5 em volta da parede atingida, 1 ponto por parede",
@@ -75,11 +60,6 @@
     "AC-086": {
       "status": "pass",
       "testName": "quebra em área @spec:AC-086 bazuca: o projétil explode em círculo onde bate @spec:AC-086 bazuca: o projétil explode em círculo onde bate",
-      "method": "jest-json"
-    },
-    "AC-087": {
-      "status": "pass",
-      "testName": "gerador de armas: área e munição nas instruções @spec:AC-087 as instruções explicam raio em células (5 por 5 = raio 2) e que a explosão quebra paredes @spec:AC-087 as instruções explicam raio em células (5 por 5 = raio 2) e que a explosão quebra paredes",
       "method": "jest-json"
     }
   },

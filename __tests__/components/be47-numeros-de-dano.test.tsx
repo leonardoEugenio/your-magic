@@ -3,7 +3,7 @@ import { PlayerSprite } from "@/app/components/cave/player-sprite";
 import type { SpriteState } from "@/app/types/cave";
 
 function dummy(health: number, extra: Partial<SpriteState> = {}): SpriteState {
-  return { username: "Espantalho vermelho", team: "azul", facing: "down", weapon: null, weaponType: null, steps: 0, punches: 0, forges: 0, health, dashes: 0, dummy: true, ...extra };
+  return { username: "Espantalho vermelho", team: "azul", facing: "down", weapon: null, weaponType: null, steps: 0, punches: 0, purchases: 0, health, dashes: 0, dummy: true, ...extra };
 }
 
 const numbers = (container: HTMLElement) => [...container.querySelectorAll("[data-damage-number]")].map((node) => node.textContent);

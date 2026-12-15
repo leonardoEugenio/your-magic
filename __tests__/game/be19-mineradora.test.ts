@@ -3,10 +3,7 @@ import { detonate } from "@/app/game/charge";
 import { placeBattery, PRODUCE_MS, stepMiner } from "@/app/game/miner";
 import { stepProjectiles } from "@/app/game/projectile";
 import { buyItem } from "@/app/game/shop";
-import { normalizeWeapon } from "@/app/game/weapon";
-import { punchValues } from "@/app/lib/weapon-schema";
-import { STARTING_PUNCH } from "@/app/types/cave";
-import type { Weapon } from "@/app/types/weapon";
+import { testWeapon } from "@/test-utils/weapon";
 import { getCell, place } from "@/test-utils/cave-fixture";
 import { inNoMansLand, punches } from "@/test-utils/no-mans-land";
 
@@ -40,10 +37,9 @@ describe("be19 — mineradora", () => {
 
   it("@spec:AC-221 tiro e C4 não quebram a mineradora", () => {
     const { cave, p1 } = inNoMansLand();
-    const explosive = { ...punchValues(), weapon_type: "projetil", damage: 5, explosion_enabled: true, explosion_radius: 2, ammo_capacity: 3 };
-    const gun = { ...normalizeWeapon({ ...explosive, name: "Canhão" }), price: 1 } as Weapon;
-    p1.slots[1] = { weapon: gun, progress: 1, ammo: 3 };
-    p1.slots[2] = { weapon: { ...gun, name: "C4", plantable: true }, progress: 1, ammo: 3 };
+    const gun = testWeapon({ name: "Canhão", weapon_type: "projetil", damage: 5, explosion_enabled: true, explosion_radius: 2, ammo_capacity: 3 });
+    p1.slots[1] = { weapon: gun, ammo: 3 };
+    p1.slots[2] = { weapon: { ...gun, name: "C4", plantable: true }, ammo: 3 };
 
     selectSlot(cave, "p1", 1);
     expect(attack(cave, "p1", 1000, 0)).toBe("shot");

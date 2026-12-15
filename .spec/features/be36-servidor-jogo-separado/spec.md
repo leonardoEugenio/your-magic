@@ -79,14 +79,14 @@ que configurar em cada lado (`docs/deploy.md`), para publicar sem adivinhar vari
 - Criar o app no Fly e configurar a Vercel (feito pelo usuário, seguindo `docs/deploy.md`).
 - Corrigir os tipos desatualizados dos testes antigos (dívida separada; ficam fora do build).
 - Guardar salas fora da memória (Redis) ou rodar mais de uma instância do servidor do jogo.
-- Mudar o protocolo de mensagens, a simulação ou a forja.
+- Mudar o protocolo de mensagens ou a simulação.
 
 ## Suposições
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-236 | O servidor do jogo roda no Fly.io, com Dockerfile (serve também para outro host) | confirmada | usuário: "vou usar o fly.io" (2026-11-30) |
-| ASM-237 | As chaves da IA (`GEMINI_API_KEY`, `GEMINI_MODEL`, `WEAPON_AI`) e `MAP_SEED` vão no host do jogo, não na Vercel: a forja e o mapa rodam no servidor do jogo | confirmada | `weapon-generator.ts` e `cave-session.ts` só rodam no processo do WebSocket |
+| ASM-237 | `MAP_SEED` vai no host do jogo, não na Vercel: o mapa roda no servidor do jogo | confirmada | `cave-session.ts` só roda no processo do WebSocket |
 | ASM-238 | `GAME_ALLOWED_ORIGINS` vazia libera qualquer origem (e o servidor avisa no log), para não travar quem testa | confirmada | escolha do usuário em 2026-11-30 |
 | ASM-239 | Só uma instância do servidor do jogo: todas as salas ficam no mesmo processo | confirmada | decorre de manter as salas na memória; no Fly: `fly scale count 1` e `--ha=false` |
 | ASM-240 | Executar as tarefas uma após a outra, na árvore principal | confirmada | a resposta marcou "nenhuma" e as três; seguido o recomendado (2026-11-30) |

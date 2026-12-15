@@ -75,7 +75,7 @@ Como jogador de arco, quero que a flecha tire mais vida e que a corda chegue mai
 ## Fora de escopo
 
 - Mudar o preço, o alcance do golpe normal, a espera do dash ou a espera entre giros (8 s).
-- Mudar outras armas ou as armas criadas pela IA.
+- Mudar outras armas.
 - Consertar os testes antigos que já estavam quebrados antes desta feature (be22 e outros em `__tests__/game`).
 
 ## Suposições

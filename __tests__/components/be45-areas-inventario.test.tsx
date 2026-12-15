@@ -11,8 +11,6 @@ function slot(name: string, extra: Partial<SlotView> = {}): SlotView {
     weaponType: "corpo-a-corpo",
     description: "",
     price: 0,
-    progress: 0,
-    status: "pronta",
     ammo: null,
     ammoCapacity: null,
     ammoCost: null,
@@ -93,7 +91,7 @@ describe("be45: áreas Vender e Jogar fora no inventário", () => {
     for (const handler of Object.values(handlers)) expect(handler).not.toHaveBeenCalled();
   });
 
-  it("@spec:AC-460 por cima de Vender mostra 'Vender por' com os materiais e o industrial; arma da IA 'Não vende'; longe da loja fica apagada com 'Só na loja da sua casa'", () => {
+  it("@spec:AC-460 por cima de Vender mostra 'Vender por' com os materiais e o industrial; item que não veio da loja 'Não vende'; longe da loja fica apagada com 'Só na loja da sua casa'", () => {
     renderInventory();
     drag(slotOf('[data-item-area="barra"][data-item-index="0"]'), zone("Vender"), false);
     const sell = within(zone("Vender"));

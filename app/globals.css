@@ -156,16 +156,7 @@ body {
   animation: ore-sparkle 650ms ease-out both;
 }
 
-/* Arma pronta (be05): o boneco brilha roxo por 600 ms. */
-@keyframes sprite-forge {
-  0% { filter: drop-shadow(0 0 0 #a855f7); }
-  40% { filter: drop-shadow(0 0 6px #a855f7) drop-shadow(0 0 10px #7e22ce); }
-  100% { filter: drop-shadow(0 0 0 #a855f7); }
-}
-
-.sprite-forging svg { animation: sprite-forge 600ms ease-out; }
-
-/* Arma revelada (be10): a tela treme por 400 ms e o cartão salta para a frente. */
+/* Dano e explosão: a tela treme por 400 ms. */
 @keyframes screen-shake {
   0%, 100% { transform: translate(0, 0); }
   15% { transform: translate(-8px, 3px); }
@@ -181,12 +172,6 @@ body {
   45% { transform: translate(-6px, -2px); }
   60% { transform: translate(5px, 3px); }
   80% { transform: translate(-2px, -1px); }
-}
-
-@keyframes forge-reveal {
-  0% { transform: scale(0.3); opacity: 0; }
-  60% { transform: scale(1.08); opacity: 1; }
-  100% { transform: scale(1); opacity: 1; }
 }
 
 .screen-shake { animation: screen-shake 400ms ease-out; }
@@ -218,19 +203,6 @@ body {
 }
 /* Morto: as bordas da tela ficam escuras e avermelhadas enquanto espera para renascer. */
 .death-vignette { background: radial-gradient(ellipse at center, transparent 40%, rgba(69, 10, 10, 0.4) 72%, rgba(40, 6, 12, 0.8) 100%); }
-.forge-reveal { animation: forge-reveal 350ms ease-out; }
-
-/* Partículas da arma revelada (be10): saem do centro do cartão e desbotam. */
-@keyframes reveal-particle {
-  0% { transform: translate(-50%, -50%) scale(1.4); opacity: 1; }
-  70% { opacity: 1; }
-  100% { transform: translate(calc(-50% + var(--particle-x)), calc(-50% + var(--particle-y))) scale(0.4); opacity: 0; }
-}
-
-.reveal-particle { opacity: 0; animation: reveal-particle 900ms ease-out both; }
-
-/* Gráficos leves (app/lib/quality.ts): sem brilho no boneco forjando. */
-[data-quality="leve"] .sprite-forging svg { animation: none; }
 
 /* Projétil (be17): desliza em linha reta entre uma view e a seguinte (TICK_MS = 50). */
 .projectile-slide { transition: transform 50ms linear; will-change: transform; }

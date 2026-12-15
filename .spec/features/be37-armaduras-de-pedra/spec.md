@@ -117,7 +117,7 @@ quem está protegido e com qual peso.
 
 ## Fora de escopo
 
-- Armaduras mais fortes (ferro, mágicas) e armaduras geradas pela IA.
+- Armaduras mais fortes (ferro, mágicas).
 - Mudar os números das armaduras durante a partida, ou consertar armadura.
 - Som de vestir, de bater na armadura ou de ela quebrar.
 - Mostrar a durabilidade restante na tela (nenhuma armadura de pedra tem durabilidade).

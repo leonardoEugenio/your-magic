@@ -33,7 +33,7 @@ describe("golpe automático corpo a corpo", () => {
     const { cave, p1 } = atWallAbove();
     // Arma corpo a corpo comum (não o soco, que tem a espera própria em bloco): intervalo de 100 ms, quebra num golpe.
     const hammer: Weapon = { ...STARTING_PUNCH, name: "Martelo", damage: 2 };
-    p1.slots[1] = { weapon: hammer, progress: 0, ammo: 0 };
+    p1.slots[1] = { weapon: hammer, ammo: 0 };
     selectSlot(cave, "p1", 1);
 
     expect(step(cave, "p1", "up", 1000)).toBe("punched");

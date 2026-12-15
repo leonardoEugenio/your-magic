@@ -47,7 +47,6 @@ Como jogador, quero que a Pistola e a Sniper só sejam precisas paradas, para qu
 
 ## Fora de escopo
 
-- Armas geradas pela IA na forja (o custo industrial vale para as armas da loja).
 - Mostrar na tela um círculo de dispersão em volta da mira.
 - Ferramentas (Picareta, Binóculo), C4 e Bateria: continuam com o preço de hoje.
 

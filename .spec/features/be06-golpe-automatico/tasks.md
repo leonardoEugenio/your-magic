@@ -5,8 +5,8 @@
 <!--
   Status: pendente | em-andamento | concluida
     (atalho: `onp-spec tarefa <feature> <T-xxx> <status>`)
-  Implementar a partir de spec/be05-armas-ia (contrato de armas da be05:
-  `weapon.weapon_type`, `weapon.cooldown`, `isReady(slot)`, `gainMatter`).
+  Implementar a partir do contrato de armas (`weapon.weapon_type`,
+  `weapon.cooldown`).
 -->
 
 ## T-023 — Regra: andar contra parede com arma corpo a corpo quebra [concluida]
@@ -14,7 +14,7 @@
 - Arquivos: app/game/cave.ts, app/game/melee.ts, __tests__/game/cave-auto-hit.test.ts, __tests__/game/cave.test.ts
 - Esforço: medio
 - Notas: Em `move()`, alvo `#` com arma pronta do tipo corpo a corpo e
-  `now - lastPunchAt >= 2 × weapon.cooldown` → quebra, `gainMatter`,
+  `now - lastPunchAt >= 2 × weapon.cooldown` → quebra, dá matéria,
   `punches += 1`, resultado "punched" (a sessão já reenvia as views a cada `move`). O teste de
   be03 AC-025 passa a usar um espaço vazio da barra.
 

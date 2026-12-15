@@ -117,7 +117,6 @@ Como jogador, quero ver e ouvir quando alguém é curado, para saber que a poç�
 - Poções de velocidade ou de dano: os campos existem no catálogo (em 0), mas o efeito deles não entra (falta a duração).
 - Curar inimigos, curar à distância ou curar vários aliados de uma vez.
 - Empilhar várias poções num espaço só.
-- Poções geradas pela IA da forja.
 
 ## Suposições
 

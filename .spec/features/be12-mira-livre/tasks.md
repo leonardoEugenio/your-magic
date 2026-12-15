@@ -20,7 +20,7 @@
 
 ## T-001 — Exibir a mira e enviar seu ângulo [concluida]
 - Refs: US-040, AC-125, AC-126
-- Arquivos: app/components/cave/cave-view.tsx, app/page.tsx, app/hooks/use-room.ts, app/lib/room-messages.ts, app/types/cave.ts, next.config.ts, playwright.config.ts, __tests__/features/be12-mira-livre.test.tsx, __tests__/services/cave-socket.test.ts, __tests__/services/cave-weapons-socket.test.ts, __tests__/services/forge-socket.test.ts, __tests__/services/projectile-socket.test.ts
+- Arquivos: app/components/cave/cave-view.tsx, app/page.tsx, app/hooks/use-room.ts, app/lib/room-messages.ts, app/types/cave.ts, next.config.ts, playwright.config.ts, __tests__/features/be12-mira-livre.test.tsx, __tests__/services/cave-socket.test.ts, __tests__/services/cave-weapons-socket.test.ts
 - Notas: O movimento de teclado permanece igual; o mouse controla somente o ângulo de ataque.
 
 ## T-002 — Orientar golpes corpo a corpo pelo ângulo validado [concluida]

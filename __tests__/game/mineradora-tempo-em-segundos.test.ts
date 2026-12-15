@@ -17,7 +17,7 @@ describe("tempo da mineradora em segundos", () => {
   it("duas views no mesmo segundo trazem o mesmo tempo da mineradora", () => {
     const { cave, p1 } = inNoMansLand();
     place(p1, 60, 6);
-    p1.slots[1] = { weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, progress: 0, ammo: 0 };
+    p1.slots[1] = { weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, ammo: 0 };
     expect(placeBattery(cave, p1, 1000)).toBe("placed");
 
     stepMiner(cave, 2050);

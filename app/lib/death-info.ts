@@ -1,7 +1,7 @@
 import type { DeathView } from "@/app/types/cave";
 
 // Texto da tela de morte: como o jogador morreu, com o nome de quem o matou.
-// Armas conhecidas têm frase própria; as criadas pela IA usam a frase geral.
+// Armas conhecidas têm frase própria; as outras usam a frase geral.
 
 const BY_WEAPON: Record<string, (killer: string) => string> = {
   soco: (killer) => `${killer} te derrubou a socos`,

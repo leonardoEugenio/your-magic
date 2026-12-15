@@ -10,7 +10,7 @@ const BASE: SpriteState = {
   weaponType: "corpo_a_corpo",
   steps: 0,
   punches: 0,
-  forges: 0,
+  purchases: 0,
 };
 
 const ANGLE_OF: Record<Direction, number> = { right: 0, down: 90, left: 180, up: -90 };

@@ -137,7 +137,7 @@ export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait, r
   // A vida pode ter casas decimais; a tela mostra arredondado para cima.
   const shownHealth = Math.ceil(Math.max(0, Math.min(maxHealth, health)));
   // Arma sem munição (soco e corpo a corpo): barra cheia, com "∞".
-  const ready = slot?.status === "pronta" ? slot : null;
+  const ready = slot ?? null;
   const hasAmmo = ready?.ammo != null && ready.ammoCapacity != null;
   const ammo = hasAmmo ? (ready?.ammo ?? 0) : 1;
   const capacity = hasAmmo ? (ready?.ammoCapacity ?? 1) : 1;

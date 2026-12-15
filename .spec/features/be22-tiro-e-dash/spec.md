@@ -38,7 +38,7 @@ tenha largura, para que eu consiga mirar, desviar e acertar.
 
 #### AC-246 — Velocidade e largura são campos editáveis da arma
 
-- **Dado** a tabela da loja e uma arma vinda da IA
+- **Dado** a tabela da loja e uma arma qualquer
 - **Quando** as armas são montadas
 - **Então** o Arco tem velocidade 8 e largura 0,5, a Pistola velocidade 14 e largura 0,35; arma sem largura usa 0,35; a velocidade de qualquer arma fica entre 4 e 16 células/s e a largura entre 0,2 e 1 célula
 
@@ -163,7 +163,7 @@ levo dano, para perceber na hora que fui atingido.
 
 - Som do dash, do golpe corpo a corpo e da explosão.
 - Mudar o dano, o alcance, o preço ou a munição das armas (só velocidade e largura do tiro, os parâmetros do dash e os intervalos do Arco e da Pistola).
-- Dash em armas geradas pela IA (só a Espada da loja tem dash).
+- Dash em outras armas (só a Espada da loja tem dash).
 - Mover o desenho dos projéteis para o PixiJS.
 
 ## Suposições
@@ -172,7 +172,7 @@ levo dano, para perceber na hora que fui atingido.
 |---|---|---|---|
 | ASM-140 | "O tiro deve ser uma entidade" = o projétil que já existe no servidor (`app/game/projectile.ts`) passa a andar pela velocidade × tempo, em sub-passos de no máximo 0,25 célula, e ganha largura; não vira uma classe ou sistema de entidades novo. | aberta | — |
 | ASM-141 | Valores do tiro: Arco 8 células/s com largura 0,5; Pistola 14 células/s com largura 0,35. | confirmada | Confirmado pelo usuário (opção recomendada). |
-| ASM-142 | A velocidade máxima cai de 30 para 16 células/s e vale também para as armas da IA; a largura é um campo opcional da arma (`projectileWidth`, padrão 0,35, de 0,2 a 1), fora do schema que a IA preenche. | aberta | — |
+| ASM-142 | A velocidade máxima cai de 30 para 16 células/s e vale para qualquer arma; a largura é um campo opcional da arma (`projectileWidth`, padrão 0,35, de 0,2 a 1). | aberta | — |
 | ASM-143 | O dash anda ao longo do tempo, com um estado "dash em andamento" no boneco que o tick do servidor avança; mira em 8 direções como hoje; durante o dash o boneco não anda nem ataca. | confirmada | Confirmado pelo usuário: "Dash com duração real". |
 | ASM-144 | (Valores trocados depois: 3 células em 108 ms, dano 33, empurrão de 3, espera de 3 s; ver AC-254.) Valores da Espada: 3 células em 180 ms, largura 3, empurrão de 1 célula, atravessa 3 inimigos, cooldown de 400 ms. A largura continua 3, mas agora vale no caminho todo, e por isso acerta muito mais que antes. | confirmada | Confirmado pelo usuário (opção recomendada). |
 | ASM-145 | Inimigo bloqueando o caminho leva o golpe e o empurrão; se continuar bloqueando, o dash para antes dele. Passado o limite de inimigos atravessados, o dash termina na hora. | aberta | — |

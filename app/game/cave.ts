@@ -27,7 +27,7 @@ import { drinkPotion } from "@/app/game/potion";
 import { fire } from "@/app/game/projectile";
 import { findSpawn } from "@/app/game/spawn";
 import { dummiesFor, pinDummy } from "@/app/game/dummy";
-import { isRanged, isReady, type WeaponSlot } from "@/app/types/weapon";
+import { isRanged, type WeaponSlot } from "@/app/types/weapon";
 import { emitSound } from "@/app/game/sound";
 import type { Team } from "@/app/types/room";
 import { DEFAULT_LOOT_RULE, type LootRule } from "@/app/types/loot";
@@ -75,7 +75,7 @@ export function spawnPlayer(cave: Cave, id: string, username: string, team: Team
     selectedSlot: 0,
     steps: 0,
     punches: 0,
-    forges: 0,
+    purchases: 0,
     lastMoveAt: -Infinity,
     moveTokens: MOVE_BURST_STEPS,
     walked: 0,
@@ -183,7 +183,6 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
 
   // Atalho vazio selecionado = mão vazia = soco.
   const slot = heldSlot(player);
-  if (!isReady(slot)) return "no-weapon";
   // Com a bandeira na mão não se usa arma nem item (solta com G); com a partida acabada, nada.
   if (player.carrying || cave.winner) return "no-weapon";
   // O binóculo só mira (botão direito): o clique não bate.

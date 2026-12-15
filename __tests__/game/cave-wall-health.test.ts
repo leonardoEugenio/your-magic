@@ -1,15 +1,14 @@
 import { attack, selectSlot } from "@/app/game/cave";
 import { stepProjectiles } from "@/app/game/projectile";
-import { normalizeWeapon, priceFloor } from "@/app/game/weapon";
 import { WEAPON_FIELDS } from "@/app/lib/weapon-fields";
-import { punchValues } from "@/app/lib/weapon-schema";
 import { STARTING_PUNCH } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
 import { PUNCH_BLOCK_COOLDOWN_MS } from "@/app/game/melee";
 import { getCell, place, setCell, setup, step } from "@/test-utils/cave-fixture";
+import { testWeapon } from "@/test-utils/weapon";
 
 function weapon(overrides: Record<string, unknown>): Weapon {
-  return { ...normalizeWeapon({ ...punchValues(), name: "Teste", ...overrides }), price: 1 } as Weapon;
+  return { ...testWeapon({ name: "Teste", ...overrides }), price: 1 } as Weapon;
 }
 
 // Jogador em (6,3) virado para a direita, com `selected` na mão e parede em (7,3).
@@ -19,7 +18,7 @@ function facingWall(selected?: Weapon) {
   ctx.p1.facing = "right";
   setCell(ctx.cave.map, 7, 3, "#");
   if (selected) {
-    ctx.p1.slots[1] = { weapon: selected, progress: 1, ammo: selected.ammo_capacity };
+    ctx.p1.slots[1] = { weapon: selected, ammo: selected.ammo_capacity };
     selectSlot(ctx.cave, "p1", 1);
   }
   return ctx;
@@ -29,11 +28,9 @@ const square3x3 = (cx: number, cy: number): [number, number][] =>
   [-1, 0, 1].flatMap((dy) => [-1, 0, 1].map((dx): [number, number] => [cx + dx, cy + dy]));
 
 describe("vida da parede", () => {
-  it("@spec:AC-114 o soco volta a ter intervalo de 100 ms, base do preço das armas", () => {
+  it("@spec:AC-114 o soco volta a ter intervalo de 100 ms", () => {
     expect(STARTING_PUNCH.cooldown).toBe(100);
     expect(WEAPON_FIELDS.cooldown.punch).toBe(100);
-    // Uma arma com o intervalo do soco não paga nada a mais por ele.
-    expect(priceFloor(normalizeWeapon({ ...punchValues(), cooldown: 100 }))).toBe(priceFloor(normalizeWeapon(punchValues())));
 
     const { cave } = setup();
     expect(attack(cave, "p1", 1000)).not.toBe("too-soon");

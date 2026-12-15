@@ -72,7 +72,7 @@ para saber de onde vem a ação sem ouvir o mapa inteiro.
 
 #### AC-272 — Perfil de audição inválido é recusado
 
-- **Dado** um perfil de audição vindo de catálogo ou de outra fonte (ex.: magia gerada por IA)
+- **Dado** um perfil de audição vindo do catálogo
 - **Quando** ele é validado
 - **Então** é recusado se o alcance não estiver entre 1 e 50 células (era 40; a be34 subiu para a mineradora), se o volume cheio passar do alcance, se o volume não estiver entre 0 e 1, se a curva for desconhecida ou se o `pan` não estiver entre 0 e 1
 

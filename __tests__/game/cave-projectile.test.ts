@@ -1,15 +1,12 @@
 import { attack, selectSlot, spawnPlayer } from "@/app/game/cave";
 import { reload, stepProjectiles } from "@/app/game/projectile";
 import { buildView } from "@/app/game/vision";
-import { normalizeWeapon } from "@/app/game/weapon";
-import { punchValues } from "@/app/lib/weapon-schema";
+import { testWeapon } from "@/test-utils/weapon";
 import type { Weapon } from "@/app/types/weapon";
 import { getCell, setCell, setCrackedWall, setup } from "@/test-utils/cave-fixture";
 
 export function rangedWeapon(overrides: Record<string, unknown> = {}): Weapon {
-  const weapon = normalizeWeapon({
-    ...punchValues(),
-    name: "Arco",
+  const weapon = testWeapon({ name: "Arco",
     weapon_type: "projetil",
     damage: 2, // quebra a parede num tiro só (vida 2, be11)
     max_range: 5,
@@ -28,7 +25,7 @@ function corridor(wallAt: number, weapon = rangedWeapon(), ammo = 6) {
   ctx.p1.facing = "right";
   for (let x = 7; x < wallAt; x++) setCell(ctx.cave.map, x, 3, ".");
   setCell(ctx.cave.map, wallAt, 3, "#");
-  ctx.p1.slots[1] = { weapon, progress: weapon.price, ammo };
+  ctx.p1.slots[1] = { weapon, ammo };
   selectSlot(ctx.cave, "p1", 1);
   return ctx;
 }

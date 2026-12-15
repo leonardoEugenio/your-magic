@@ -13,7 +13,7 @@ import { place, setup } from "@/test-utils/cave-fixture";
 
 function wear(player: CavePlayer, id: "armadura-leve" | "armadura-media" | "armadura-pesada", stats: Partial<ArmorStats> = {}): void {
   const { weapon } = shopItem(id);
-  player.armor = { weapon: { ...weapon, armor: { ...weapon.armor!, ...stats } }, progress: weapon.price, ammo: 0 };
+  player.armor = { weapon: { ...weapon, armor: { ...weapon.armor!, ...stats } }, ammo: 0 };
 }
 
 describe("armadura no boneco (be37)", () => {

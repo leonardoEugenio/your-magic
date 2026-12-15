@@ -235,7 +235,7 @@ ilumine onde estoura e solte partículas, para a explosão ter impacto e risco.
 
 ## Fora de escopo
 
-- Preços da loja e armas criadas por IA (continuam como estão).
+- Preços da loja (continuam como estão).
 - Empurrão por armas que não sejam o C4.
 - Animação própria do empurrão do C4 (o boneco desliza como no movimento normal).
 - Luz de outras fontes (tochas, magia): só bala, flecha e explosão de C4.
@@ -245,7 +245,7 @@ ilumine onde estoura e solte partículas, para a explosão ter impacto e risco.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-106 | Todo projétil (bala, flecha e projéteis das armas da IA) ilumina as células a até 1 célula dele (quadrado 3×3) e o rastro das até 3 células que acabou de percorrer | aberta | — |
+| ASM-106 | Todo projétil (bala, flecha e projéteis das outras armas) ilumina as células a até 1 célula dele (quadrado 3×3) e o rastro das até 3 células que acabou de percorrer | aberta | — |
 | ASM-107 | Célula iluminada é visível para qualquer jogador com linha de visão até ela (sem parede no meio), mesmo além das 7 células, desde que caiba na janela da tela | confirmada | Usuário escolheu "Quem tem linha de visão" em 2026-11-28 |
 | ASM-108 | A faixa de dano do dash da Espada é a célula da frente e as duas vizinhas perpendiculares à direção do dash (também na diagonal); cada inimigo nelas leva 10 | aberta | — |
 | ASM-109 | A Espada segue com o mesmo dano em parede: a parede da frente racha e quebra no segundo golpe | aberta | — |

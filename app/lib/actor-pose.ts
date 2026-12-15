@@ -14,7 +14,7 @@ export const SWING_MS = 300;
 // O machado é pesado: o golpe dele demora mais para subir e descer.
 export const AXE_SWING_MS = 420;
 export const DASH_MS = 220;
-export const FORGE_MS = 600;
+export const PURCHASE_GLOW_MS = 600;
 export const MUZZLE_MS = 90;
 
 const DIRECTION_NAME: Record<Direction, string> = { down: "baixo", up: "cima", right: "direita", left: "esquerda" };

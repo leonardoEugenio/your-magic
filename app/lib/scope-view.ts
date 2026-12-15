@@ -2,10 +2,10 @@ import { AIM_SPEED } from "@/app/game/scope";
 import type { PlayerView } from "@/app/types/cave";
 import type { Scope } from "@/app/types/weapon";
 
-// A luneta da arma pronta na mão, pelo que a view diz (a regra é do servidor: app/game/scope.ts).
+// A luneta da arma na mão, pelo que a view diz (a regra é do servidor: app/game/scope.ts).
 export function heldScopeOf(view: PlayerView): Scope | undefined {
   const slot = view.slotDetails[view.selectedSlot];
-  return slot?.status === "pronta" ? slot.scope : undefined;
+  return slot?.scope;
 }
 
 // Até onde o tiro da arma na mão chega (para o laser da sniper), em células. O
@@ -22,14 +22,14 @@ export function aimSpeed(view: PlayerView, scoping: boolean, drawing = false): n
   return (scoping && heldScopeOf(view)) || (drawing && bow) ? AIM_SPEED : 1;
 }
 
-// be49: a dispersão da arma pronta na mão (graus para cada lado), se ela espalha.
+// be49: a dispersão da arma na mão (graus para cada lado), se ela espalha.
 export function heldInaccuracyOf(view: PlayerView): number | undefined {
   const slot = view.slotDetails[view.selectedSlot];
-  return slot?.status === "pronta" ? slot.inaccuracy : undefined;
+  return slot?.inaccuracy;
 }
 
 // A abertura mirando, na arma que a tem (shotgun).
 export function heldAimedInaccuracyOf(view: PlayerView): number | undefined {
   const slot = view.slotDetails[view.selectedSlot];
-  return slot?.status === "pronta" ? slot.aimedInaccuracy : undefined;
+  return slot?.aimedInaccuracy;
 }

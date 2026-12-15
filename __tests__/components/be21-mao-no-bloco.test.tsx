@@ -10,7 +10,7 @@ const BASE: SpriteState = {
   weaponType: "corpo_a_corpo",
   steps: 0,
   punches: 0,
-  forges: 0,
+  purchases: 0,
   health: 100,
   dashes: 0,
 };

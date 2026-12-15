@@ -24,7 +24,7 @@
     },
     "AC-091": {
       "status": "skip",
-      "testName": "@spec:AC-091 barra de armas e forja ficam abaixo da caverna, inteiras, em 1920 × 1080 @spec:AC-091 barra de armas e forja ficam abaixo da caverna, inteiras, em 1920 × 1080",
+      "testName": "@spec:AC-091 a barra de armas fica abaixo da caverna, inteira, em 1920 × 1080 @spec:AC-091 a barra de armas fica abaixo da caverna, inteira, em 1920 × 1080",
       "method": "jest-json"
     },
     "AC-092": {
@@ -60,21 +60,6 @@
     "AC-103": {
       "status": "pass",
       "testName": "barra de armas @spec:AC-103 mostra 9 espaços numerados: dourado e nome no selecionado, + nos vazios @spec:AC-103 mostra 9 espaços numerados: dourado e nome no selecionado, + nos vazios",
-      "method": "jest-json"
-    },
-    "AC-104": {
-      "status": "pass",
-      "testName": "forja @spec:AC-104 @spec:AC-107 carregando só a barra aparece; a área de mensagem tem tamanho fixo @spec:AC-104 @spec:AC-107 carregando só a barra aparece; a área de mensagem tem tamanho fixo",
-      "method": "jest-json"
-    },
-    "AC-105": {
-      "status": "pass",
-      "testName": "revelação da arma criada @spec:AC-109 @spec:AC-105 o cartão mostra ícone, nome, tipo e custo @spec:AC-109 @spec:AC-105 o cartão mostra ícone, nome, tipo e custo",
-      "method": "jest-json"
-    },
-    "AC-106": {
-      "status": "pass",
-      "testName": "forja @spec:AC-106 o botão tem aparências distintas por cima, pressionado e desativado @spec:AC-106 o botão tem aparências distintas por cima, pressionado e desativado",
       "method": "jest-json"
     }
   },

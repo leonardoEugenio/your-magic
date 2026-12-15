@@ -27,7 +27,7 @@ export function useGameMenuKey(menu: GameMenu, blocked: boolean, closeOthers: ()
   useEffect(() => {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape" || event.repeat) return;
-      // Esc num campo de texto (a forja) só tira o foco dele.
+      // Esc num campo de texto só tira o foco dele.
       if (event.target instanceof HTMLInputElement || event.target instanceof HTMLTextAreaElement) return;
       if (open) setOpen(false);
       else if (blocked || freeSince.current > event.timeStamp) closeOthers();

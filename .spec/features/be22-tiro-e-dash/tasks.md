@@ -11,7 +11,7 @@
 
 ## T-094 — Motor: projétil com velocidade e largura [concluida]
 - Refs: US-074, AC-243, AC-244, AC-245, AC-246
-- Arquivos: app/game/projectile.ts, app/types/weapon.ts, app/types/cave.ts, app/game/shop.ts, app/lib/weapon-schema.ts, app/game/vision.ts, __tests__/game/be22-tiro.test.ts, __tests__/game/cave-projectile.test.ts, __tests__/game/be17-pistola-arco.test.ts, __tests__/game/shop.test.ts, __tests__/services/projectile-socket.test.ts
+- Arquivos: app/game/projectile.ts, app/types/weapon.ts, app/types/cave.ts, app/game/shop.ts, app/lib/weapon-schema.ts, app/game/vision.ts, __tests__/game/be22-tiro.test.ts, __tests__/game/cave-projectile.test.ts, __tests__/game/be17-pistola-arco.test.ts, __tests__/game/shop.test.ts
 - Esforço: medio
 
 ## T-095 — Arte: flecha e bala em pixel art [concluida]

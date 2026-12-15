@@ -4,7 +4,6 @@ import {
   BUILD_ERROR_CODE,
   BUILD_ERROR_MESSAGES,
   WAREHOUSE_ERROR_MESSAGES,
-  FORGE_ERROR_MESSAGES,
   SHOP_ERROR_MESSAGES,
   SELL_ERROR_MESSAGES,
   type ClientMessage,
@@ -142,17 +141,6 @@ export function handleGameMessage(game: Game, socket: WebSocket, playerId: strin
     if (turret === "no-ammo") send(socket, { type: "error", code: "SEM_MUNICAO_NO_ARMAZEM", message: AMMO_ERROR_MESSAGES.SEM_MUNICAO_NO_ARMAZEM });
     // be44: sem torreta, F pega a bandeira inimiga ou encaixa a bateria; sem nada disso, detona o C4.
     if (turret === "far" && (cave.interact(playerId) || cave.detonate(playerId))) views.now();
-    return;
-  }
-  if (message.type === "forgeWeapon") {
-    void cave.forgeWeapon(playerId, message.prompt).then((reply) => {
-      if (!reply.ok) {
-        send(socket, { type: "error", code: reply.code, message: FORGE_ERROR_MESSAGES[reply.code], detail: reply.detail });
-        return;
-      }
-      send(socket, { type: "forgeResult", slot: reply.slot, status: reply.status });
-      views.now();
-    });
     return;
   }
   if (message.type === "cycleSlot") {

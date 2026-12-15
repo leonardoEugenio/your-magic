@@ -8,7 +8,7 @@ import type { PlayerView } from "@/app/types/cave";
 // corda sem atirar. `drawStart` é o começo da puxada, para a animação daqui.
 export function useBowDraw(view: PlayerView, aimAngle: number, onDraw: (on: boolean) => void, onAttack: (angle: number) => void) {
   const slot = view.slotDetails[view.selectedSlot];
-  const hasBow = slot?.status === "pronta" && slot.draw === true;
+  const hasBow = slot?.draw === true;
   const drawStart = useRef<number | null>(null);
   const latest = useRef({ hasBow, aimAngle, onDraw, onAttack });
   useEffect(() => {

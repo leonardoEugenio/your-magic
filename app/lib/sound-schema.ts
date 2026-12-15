@@ -5,7 +5,7 @@ export const RANGE_MIN = 1;
 // be34: 50 (a mineradora é ouvida até 50 células, pedido do usuário).
 export const RANGE_MAX = 50;
 
-// Valida o perfil de audição vindo de catálogo ou de IA.
+// Valida o perfil de audição vindo do catálogo.
 export const soundProfileSchema = z
   .object({
     range: z.number().min(RANGE_MIN).max(RANGE_MAX),

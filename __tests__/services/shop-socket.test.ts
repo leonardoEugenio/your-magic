@@ -4,11 +4,9 @@
 import { AddressInfo } from "node:net";
 import { WebSocket, WebSocketServer } from "ws";
 import { createRoom } from "@/app/game/room";
-import { punchValues } from "@/app/lib/weapon-schema";
 import { createCaveSession } from "@/app/services/cave-session";
 import { attachRoomSocket } from "@/app/services/room-socket";
-import type { WeaponGenerator } from "@/app/services/weapon-generator";
-import { digUntil, earnPoints, step } from "@/test-utils/socket-walk";
+import { earnPoints, step } from "@/test-utils/socket-walk";
 import { connectTestClient, sendMessage, type TestClient } from "@/test-utils/ws-client";
 
 let wss: WebSocketServer;
@@ -20,17 +18,9 @@ function fakeClock() {
   return () => (time += 1000);
 }
 
-// IA de teste: arma barata (1 ponto) só para ocupar espaços da barra.
-const cheapWeapon: WeaponGenerator = async () => ({
-  ...punchValues(),
-  name: "Graveto",
-  description: "Arma de teste.",
-  price: 1,
-});
-
 beforeEach(async () => {
   wss = new WebSocketServer({ port: 0 });
-  attachRoomSocket(wss, createRoom(), createCaveSession({ seed: 42, now: fakeClock(), generateWeapon: cheapWeapon }));
+  attachRoomSocket(wss, createRoom(), createCaveSession({ seed: 42, now: fakeClock() }));
   await new Promise((resolve) => wss.on("listening", resolve));
   url = `ws://localhost:${(wss.address() as AddressInfo).port}`;
 });
@@ -76,26 +66,6 @@ describe("loja no servidor", () => {
     const view = await step(merlin, 0, 0);
     expect(view.points).toBe(5);
     expect(view.slots[1]).toBeNull();
-  });
-
-  it("@spec:AC-138 com a barra cheia o servidor recusa com 'Sem espaço livre na barra' e nada muda", async () => {
-    const merlin = await redPlayer("merlin");
-    await earnPoints(merlin, 8);
-    for (let i = 0; i < 8; i++) {
-      sendMessage(merlin, { type: "forgeWeapon", prompt: `graveto ${i}` });
-      await merlin.next("forgeResult");
-    }
-    const full = await merlin.viewWhere((view) => view.slots.every((slot) => slot !== null));
-    expect(full.points).toBe(0);
-    // Saldo de sobra: só a barra cheia impede a compra.
-    await digUntil(merlin, 6);
-
-    sendMessage(merlin, { type: "buyItem", item: "picareta" });
-
-    expect(await merlin.next("error")).toMatchObject({
-      code: "SEM_ESPACO",
-      message: "Sem espaço livre na barra",
-    });
   });
 
   it("@spec:AC-139 item fora do catálogo é recusado como mensagem inválida", async () => {

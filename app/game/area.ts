@@ -1,6 +1,5 @@
 import { cheatOn } from "@/app/game/cheats";
 import { emitSound } from "@/app/game/sound";
-import { gainMatter } from "@/app/game/forge";
 import { explodeMine } from "@/app/game/landmine";
 import { STEP, cellAt, setCell } from "@/app/game/grid";
 import { canBreakWith, isBreakable, wallHealthAt } from "@/app/game/blocks";
@@ -119,7 +118,7 @@ export function damageWalls(
       if (owner) owner.industrial += 1;
     } else if (owner && broken <= matterCap) {
       const matter = cell === "D" ? DARK_BLOCK_MATTER : 1;
-      for (let i = 0; i < matter; i++) gainMatter(owner);
+      owner.points += matter;
     }
   }
   // be29: bloco quebrado por golpe ou tiro faz "toc"; o da explosão (skipStructures, só o C4) já tem o som dela.

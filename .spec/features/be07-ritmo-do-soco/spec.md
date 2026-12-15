@@ -9,9 +9,7 @@ O boneco quebra blocos rápido demais: o soco tinha intervalo de 100 ms e, ao
 segurar Espaço e andar ao mesmo tempo, cavava um bloco a cada 100 ms. O soco
 passa a ter intervalo de 200 ms — o Espaço quebra no máximo um bloco a cada
 200 ms e o golpe automático ao encostar (o dobro do intervalo da arma, be06)
-um a cada 400 ms. Como o soco é a base de preço das armas criadas por IA
-(be05), uma arma mais rápida que 200 ms passa a contar como vantagem. Esta
-feature altera AC-016 (be02), AC-037 (be03) e AC-065 (be06).
+um a cada 400 ms. Esta feature altera AC-016 (be02), AC-037 (be03) e AC-065 (be06).
 
 ## Histórias
 
@@ -47,7 +45,7 @@ bandeira inimiga seja um esforço e não uma corrida.
 ## Fora de escopo
 
 - Mudar o intervalo de andar (continua 100 ms).
-- Mudar o ritmo de outras armas: cada arma criada por IA segue o próprio `cooldown`.
+- Mudar o ritmo de outras armas: cada arma segue o próprio `cooldown`.
 
 ## Suposições
 

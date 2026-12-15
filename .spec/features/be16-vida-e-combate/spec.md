@@ -188,7 +188,7 @@ para sentir o golpe.
 
 - Captura da bandeira e placar.
 - Cura, escudo ou regeneração de vida.
-- Dano em jogador das armas criadas por IA além do campo `damage` (ver ASM-100).
+- Dano em jogador além do campo `damage` (ver ASM-100).
 - Tempo de espera ou tela de morte: o renascimento é imediato.
 - Mudanças de preço da loja.
 
@@ -205,7 +205,7 @@ para sentir o golpe.
 | ASM-097 | Sem fogo amigo: só o time adversário leva dano (o dono do C4 também não — desde a be17 o dono se fere, ver ASM-120) | confirmada | Usuário escolheu "Não machuca aliado" em 2026-11-28 |
 | ASM-098 | Barra de vida no HUD de cima e sobre cada boneco visível | confirmada | Usuário escolheu "HUD + sobre os bonecos" em 2026-11-28 |
 | ASM-099 | Pistola: a recarga segue cobrando matéria e trava o disparo por 200 ms (depois mudou para 300 ms, ver ASM-105) | confirmada | Usuário escolheu "200 ms e custa matéria" em 2026-11-28 |
-| ASM-100 | Soco e armas da IA também ferem inimigos com o próprio `damage` (soco = 1), pelo mesmo golpe/projétil | aberta | — |
+| ASM-100 | Soco e as outras armas também ferem inimigos com o próprio `damage` (soco = 1), pelo mesmo golpe/projétil | aberta | — |
 | ASM-101 | "Perto" para tremer a tela = até 5 células do centro da explosão; partículas duram 600 ms | aberta | — |
 | ASM-102 | O golpe automático (andar contra a parede) com Espada/Picareta segue sem dash | aberta | — |
 | ASM-104 | Intervalos dobrados depois de jogar: Espada 400 ms, Picareta 500 ms, Arco 300 ms (o pedido era 150 ms), Pistola 500 ms entre balas; a trava de 200 ms da recarga não muda | confirmada | Usuário achou rápido demais e escolheu "O dobro do atual" em 2026-11-28 |

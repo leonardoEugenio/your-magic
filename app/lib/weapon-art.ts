@@ -60,7 +60,7 @@ const POCOES: Record<string, WeaponArt> = {
 };
 
 const BY_NAME: Record<string, WeaponArt> = { ...ARMADURAS, ...MUNICOES, ...POCOES, "Armazém": armorIcon("armazem"), Bateria: BATERIA, Espada: ESPADA, Picareta: PICARETA, Pistola: PISTOLA, Arco: ARCO, C4, Sniper: SNIPER, "Binóculo": BINOCULO, Machado: MACHADO, Shotgun: SHOTGUN };
-// Armas criadas pela IA: o desenho vem do tipo.
+// Armas sem desenho próprio: o desenho vem do tipo.
 const BY_TYPE: Record<WeaponType, WeaponArt> = { corpo_a_corpo: ESPADA, projetil: ARCO, explosiva: BOMBA, raio: PISTOLA, area: BOMBA };
 
 // Desenho da arma em mãos; `null` para o soco (punho) ou sem arma pronta.

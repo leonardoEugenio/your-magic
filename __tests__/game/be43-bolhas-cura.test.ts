@@ -27,7 +27,7 @@ function setup() {
 
 function holdPotion(player: CavePlayer) {
   const { weapon } = shopItem("pocao-vida-pequena");
-  player.slots[1] = { weapon, progress: weapon.price, ammo: 0 };
+  player.slots[1] = { weapon, ammo: 0 };
   player.selectedSlot = 1;
 }
 

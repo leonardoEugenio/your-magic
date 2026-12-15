@@ -2,13 +2,12 @@ import { attack, selectSlot, spawnPlayer } from "@/app/game/cave";
 import { PROJECTILE_DEFAULT_WIDTH, projectileWidthOf, stepProjectiles } from "@/app/game/projectile";
 import { buyItem, SHOP_ITEMS } from "@/app/game/shop";
 import { buildView } from "@/app/game/vision";
-import { normalizeWeapon } from "@/app/game/weapon";
-import { punchValues } from "@/app/lib/weapon-schema";
+import { testWeapon } from "@/test-utils/weapon";
 import type { Weapon } from "@/app/types/weapon";
 import { setCell, setup } from "@/test-utils/cave-fixture";
 
 function rangedWeapon(overrides: Record<string, unknown> = {}): Weapon {
-  const weapon = normalizeWeapon({ ...punchValues(), name: "Arco", weapon_type: "projetil", damage: 2, max_range: 5, projectile_speed: 10, ammo_capacity: 6, ammo_cost: 3 });
+  const weapon = testWeapon({ name: "Arco", weapon_type: "projetil", damage: 2, max_range: 5, projectile_speed: 10, ammo_capacity: 6, ammo_cost: 3 });
   return { ...weapon, price: 1, ...overrides } as Weapon;
 }
 
@@ -27,7 +26,7 @@ function openField() {
 function armed(overrides: Record<string, unknown>) {
   const ctx = openField();
   const weapon = rangedWeapon({ max_range: 10, ...overrides });
-  ctx.p1.slots[1] = { weapon, progress: weapon.price, ammo: 6 };
+  ctx.p1.slots[1] = { weapon, ammo: 6 };
   selectSlot(ctx.cave, "p1", 1);
   return ctx;
 }
@@ -94,7 +93,7 @@ describe("be22 — tiro com velocidade e largura", () => {
     expect(projectileWidthOf(rangedWeapon({ projectileWidth: 5 }))).toBe(1);
     expect(projectileWidthOf(rangedWeapon({ projectileWidth: 0 }))).toBe(0.2);
 
-    // Velocidade de arma da IA acima do limite anda a 16 células/s.
+    // Velocidade de arma acima do limite anda a 16 células/s.
     const { cave } = armed({ projectile_speed: 30 });
     attack(cave, "p1", 1000, 0);
     stepProjectiles(cave, 1400);

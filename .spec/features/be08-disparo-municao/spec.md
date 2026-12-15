@@ -1,4 +1,4 @@
-# Spec: Disparo, munição e progresso na forja
+# Spec: Disparo e munição
 
 > feature: be08-disparo-municao
 > status: rascunho
@@ -10,10 +10,7 @@ do alcance quebra, sem nada voando. Para o jogador, a arma de disparo parece nã
 funcionar. Esta feature cria projéteis de verdade para as armas de distância
 (projétil, explosiva, raio, área): o servidor os simula voando célula a célula,
 e todos que os enxergam os veem passar. Essas armas passam a ter munição, que
-se repõe com pontos de matéria pela tecla R. A forja também mostra o progresso
-no lugar do campo do prompt, enquanto a IA cria e enquanto a arma está em
-construção. Por isso passa a valer **uma arma em construção por vez**: o
-critério AC-053 da be05 é revisto.
+se repõe com pontos de matéria pela tecla R.
 
 ## Histórias
 
@@ -62,7 +59,7 @@ matéria para recarregar, para que tiro forte tenha custo.
 
 #### AC-078 — A arma nasce carregada e cada tiro gasta 1
 
-- **Dado** um jogador que acabou de criar uma arma de distância com 6 tiros por carga
+- **Dado** um jogador que acabou de conseguir uma arma de distância com 6 tiros por carga
 - **Quando** ele dispara uma vez
 - **Então** o espaço da arma na barra mostra 5/6 (antes do tiro mostrava 6/6)
 
@@ -85,31 +82,6 @@ matéria para recarregar, para que tiro forte tenha custo.
 - **Então** a tela mostra "Sem matéria para munição", a arma continua 0/6 e os pontos continuam 2
 - **E** com a carga cheia, R não faz nada nem cobra
 
-#### AC-082 — A IA define a munição dentro das regras
-
-- **Dado** uma resposta da IA para uma arma de distância sem tiros por carga (ou 0) e sem custo de recarga (ou 0)
-- **Quando** o servidor monta a arma
-- **Então** ela fica com pelo menos 1 tiro por carga e custo de recarga de pelo menos 1 ponto
-- **E** uma carga maior aumenta o piso de preço da arma; o esquema enviado à IA tem os campos ammo_capacity e ammo_cost
-
-### US-025 — Acompanhar a criação da arma na forja
-
-Como jogador, quero ver o progresso da arma que estou criando no lugar do
-campo de texto, para saber o que está acontecendo.
-
-#### AC-083 — Enquanto a IA cria, o campo vira uma barra "Criando…"
-
-- **Dado** um jogador que acabou de pedir a arma "arco de gelo"
-- **Quando** a IA ainda não respondeu
-- **Então** no lugar do campo do prompt aparece uma barra de progresso com "Criando “arco de gelo”…"
-
-#### AC-084 — Em construção, a forja mostra o nome e o progresso da arma
-
-- **Dado** um jogador cuja arma "Lança" ficou em construção em 1/3
-- **Quando** a tela da caverna é exibida
-- **Então** no lugar do campo do prompt aparece a barra "Lança 1/3", que avança a cada parede quebrada
-- **E** quando a arma fica pronta, o campo do prompt volta
-
 ### US-026 — Armas que quebram uma área
 
 Como jogador, quero que a picareta "5 por 5" quebre um quadrado inteiro e que a
@@ -122,18 +94,12 @@ bazuca exploda, para que a arma faça no mapa o que eu pedi.
 - **Então** todas as paredes do quadrado 5 × 5 centrado na parede atingida quebram, e ele ganha 1 ponto de matéria por parede quebrada
 - **E** rocha, bandeira e caminho dentro do quadrado não mudam
 
-#### AC-086 — A explosão quebra a área na forma escolhida pela IA
+#### AC-086 — A explosão quebra a área na forma da arma
 
 - **Dado** uma arma com explosão ligada e raio de explosão 2
 - **Quando** o golpe ou o projétil para (numa parede, em rocha, na borda ou no fim do alcance)
 - **Então** as paredes na área da explosão em volta desse ponto quebram (1 ponto de matéria cada): círculo = distância até 2; quadrado = 5 × 5; cone = só as células à frente, na direção do disparo
 - **E** sem explosão ligada, o raio de explosão não quebra nada
-
-#### AC-087 — A IA sabe traduzir "5 por 5" em raio
-
-- **Dado** o prompt "picareta que quebra 5 por 5"
-- **Quando** o servidor chama o Gemini
-- **Então** as instruções enviadas explicam que impact_radius e explosion_radius são raios em células (5 × 5 = raio 2) e que a explosão quebra paredes
 
 ## Fora de escopo
 
@@ -156,16 +122,15 @@ bazuca exploda, para que a arma faça no mapa o que eu pedi.
 | ASM-045 | O disparo é um projétil visível simulado no servidor, em linha reta, que quebra a primeira parede | confirmada | Usuário em 2026-11-28 |
 | ASM-046 | A munição é comprada com matéria pela tecla R: ammo_capacity tiros por carga, ammo_cost pontos por recarga completa | confirmada | Usuário em 2026-11-28 |
 | ASM-047 | Só armas de distância (projétil, explosiva, raio, área) usam munição; soco e corpo a corpo são infinitos | confirmada | Usuário em 2026-11-28 |
-| ASM-048 | A forja mostra "Criando…" enquanto a IA cria e a barra da arma em construção até ela ficar pronta, e passa a valer uma arma em construção por vez (revê be05 AC-053) | confirmada | Usuário em 2026-11-28 |
 | ASM-049 | Para mover os projéteis, o servidor ganha um relógio de jogo: a cada 50 ms avança os projéteis e reenvia as views a quem os enxerga | aberta | — |
 | ASM-050 | A velocidade do projétil é projectile_speed (células por segundo), com mínimo de 4 e máximo de 30; arma de distância com velocidade 0 usa o mínimo | aberta | — |
 | ASM-051 | Limites novos: ammo_capacity de 0 a 50 (o soco tem 0), ammo_cost de 0 a 50; arma de distância fica com no mínimo 1 em cada; a arma nasce carregada | aberta | — |
 | ASM-052 | O projétil atravessa outros jogadores (combate fica para outra feature) e a cadência continua limitada pelo cooldown da arma | aberta | — |
-| ASM-053 | A recarga gasta do saldo de pontos de matéria; ponto ganho com arma em construção continua indo primeiro para ela | aberta | — |
+| ASM-053 | A recarga gasta do saldo de pontos de matéria | aberta | — |
 | ASM-055 | Cada parede quebrada pela área (impacto ou explosão) vale 1 ponto de matéria | confirmada | Usuário em 2026-11-28 |
 | ASM-056 | Impacto quebra um quadrado de lado 2r + 1; a explosão usa explosion_shape (círculo pela distância, quadrado, cone de 90° à frente); as duas áreas somam | confirmada | Usuário em 2026-11-28 |
 | ASM-057 | A explosão acontece onde o golpe ou o projétil para, inclusive no fim do alcance; o raio de impacto só vale quando uma parede é atingida | aberta | — |
-| ASM-054 | Na tela, a be08 só acrescenta componentes (projétil, munição, progresso da forja), porque a be09 reestiliza os componentes da caverna ao mesmo tempo | aberta | — |
+| ASM-054 | Na tela, a be08 só acrescenta componentes (projétil, munição), porque a be09 reestiliza os componentes da caverna ao mesmo tempo | aberta | — |
 
 ## Perguntas em aberto
 
@@ -174,9 +139,7 @@ bazuca exploda, para que a arma faça no mapa o que eu pedi.
 | Q-029 | Como deve ser o disparo de uma arma de distância? | respondida | Projétil visível voando |
 | Q-030 | Como funciona a munição? | respondida | Comprada com matéria |
 | Q-031 | Quais armas usam munição? | respondida | Só as de distância |
-| Q-032 | Quando a forja vira barra de progresso? | respondida | Enquanto a IA cria e enquanto a arma está em construção |
 | Q-033 | Como o jogador repõe a munição? | respondida | Tecla R repõe a carga |
-| Q-034 | Uma ou várias armas em construção ao mesmo tempo? | respondida | Uma por vez (revê be05 AC-053) |
 | Q-035 | De onde parte a be08? | respondida | Da main com a be07 mesclada |
 | Q-036 | Quanto rende de matéria a quebra em área? | respondida | 1 ponto por parede quebrada |
-| Q-037 | Qual o formato da área quebrada? | respondida | Impacto quadrado; explosão pela forma da IA |
+| Q-037 | Qual o formato da área quebrada? | respondida | Impacto quadrado; explosão pela forma da arma |

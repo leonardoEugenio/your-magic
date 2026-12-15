@@ -34,18 +34,11 @@ import { useOpenSound } from "@/app/hooks/use-ui-sounds";
 import { useShop } from "@/app/hooks/use-shop";
 import { BaseStock } from "@/app/components/cave/base-stock";
 import { StatusBars } from "@/app/components/cave/status-bars";
-import { WeaponForge } from "@/app/components/cave/weapon-forge";
 import { WeaponShop } from "@/app/components/cave/weapon-shop";
-import { ForgeReveal } from "@/app/components/cave/forge-reveal";
-import { Toast } from "@/app/components/toast";
 import { useMoveKeys } from "@/app/hooks/use-move-keys";
 import { useRoom } from "@/app/hooks/use-room";
 import { useShadowSetting } from "@/app/hooks/use-shadow-setting";
-import { isForgeEnabled } from "@/app/lib/forge-flag";
 import { reserveOf } from "@/app/lib/resource-view";
-
-// Forja por IA desligada por padrão (be14); ver app/lib/forge-flag.ts.
-const FORGE_ENABLED = isForgeEnabled(process.env.NEXT_PUBLIC_WEAPON_FORGE);
 
 export default function Home() {
 
@@ -60,12 +53,6 @@ export default function Home() {
     scope,
     draw,
     error,
-    forging,
-    forgeError,
-    revealed,
-    dismissReveal,
-    apiError,
-    dismissApiError,
     notice,
     dismissNotice,
     dryFireId,
@@ -78,7 +65,6 @@ export default function Home() {
     detonate,
     healAlly,
     respawn,
-    forgeWeapon,
   } = useRoom();
   const { shadow, toggleShadow } = useShadowSetting();
   const [teamsOpen, setTeamsOpen] = useState(false);
@@ -146,12 +132,10 @@ export default function Home() {
 
   // Com time: tela cheia em três faixas — HUD superior, caverna e HUD inferior.
   // Os HUDs ficam fora da caverna: a câmera e a sombra da visão não os alcançam.
-  // Arma revelada (be10): a tela inteira treme e o cartão aparece no centro da caverna.
   return (
     <main
       data-screen="cave"
-      data-shaking={revealed ? "true" : undefined}
-      className={`fixed inset-0 flex h-dvh w-screen select-none flex-col overflow-hidden bg-cave-void text-violet-100 ${revealed ? "screen-shake" : ""}`}
+      className={`fixed inset-0 flex h-dvh w-screen select-none flex-col overflow-hidden bg-cave-void text-violet-100`}
     >
       <CaveHud view={view} menuOpen={menu.open} onOpenMenu={() => menu.setOpen(true)} />
       <div data-game-area className="relative min-h-0 flex-1">
@@ -173,7 +157,6 @@ export default function Home() {
         <ChatBox messages={chat} open={chatBox.open} team={view.team} onSend={(channel, text) => send({ type: "chat", channel, text })} onClose={chatBox.close} />
         {view.match && <MatchResult match={view.match} team={view.team} />}
         {view.death && <DeathScreen key={view.death.remainingMs} death={view.death} onRespawn={respawn} />}
-        {revealed && <ForgeReveal key={revealed.id} slot={revealed.slot} onClose={dismissReveal} />}
         {cheatsOpen && <CheatMenu enabled={view.cheats ?? []} shadow={shadow} onToggleShadow={toggleShadow} onToggle={(id, on) => send({ type: "cheat", id, on })} onClose={() => setCheatsOpen(false)} />}
       </div>
       <footer
@@ -190,20 +173,9 @@ export default function Home() {
           <StatusBars health={view.self.health} maxHealth={view.self.maxHealth} slot={view.slotDetails[view.selectedSlot]} weaponWait={view.weaponWait} reserve={reserveOf(view)} dryFireId={dryFireId} />
           <WeaponBar view={view} onOpenBackpack={() => inventory.setOpen(true)} />
         </div>
-        {FORGE_ENABLED && (
-          <WeaponForge
-            forging={forging}
-            error={forgeError}
-            onForge={forgeWeapon}
-            pending={view.slotDetails.find((slot) => slot?.status === "construindo") ?? null}
-          />
-        )}
       </footer>
       {notice && (
         <GameAlert key={notice.id} code={notice.code} balance={notice.balance} team={view.team} onClose={dismissNotice} />
-      )}
-      {apiError && (
-        <Toast key={apiError.id} title="Erro da API da IA" message={apiError.text} onClose={dismissApiError} />
       )}
 
       {worldMap.open && <WorldMap view={view} onClose={() => worldMap.setOpen(false)} />}

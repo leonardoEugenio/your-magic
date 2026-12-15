@@ -1,6 +1,5 @@
 import { BODY_HALF } from "@/app/game/body";
 import { cheatOn } from "@/app/game/cheats";
-import { gainMatter } from "@/app/game/forge";
 import { cellAt } from "@/app/game/grid";
 import { inRoom } from "@/app/game/house-area";
 import { isOpenGround } from "@/app/game/blocks";
@@ -59,7 +58,7 @@ export function hitStructure(cave: Cave, attacker: CavePlayer | undefined, x: nu
   structure.health -= cheatOn(attacker, "instantBreak") ? Infinity : damage;
   if (structure.health <= 0) {
     removeStructure(cave, indexOf(cave, x, y));
-    gainMatter(attacker);
+    attacker.points += 1;
   }
   return true;
 }

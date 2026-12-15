@@ -20,26 +20,6 @@ export const WEAPON_TYPE_LABEL: Record<WeaponType, string> = {
   area: "área",
 };
 
-// Barra de progresso da arma em construção: materiais já postos / preço.
-function SlotProgress({ slot }: { slot: SlotView }) {
-  const percent = Math.round((slot.progress / slot.price) * 100);
-  return (
-    <span
-      role="progressbar"
-      aria-label={`Construindo ${slot.name}`}
-      aria-valuemin={0}
-      aria-valuemax={slot.price}
-      aria-valuenow={slot.progress}
-      className="relative block h-3 w-full overflow-hidden bg-[#2a1f36] text-[9px] leading-3"
-    >
-      <span className="absolute inset-y-0 left-0 bg-[#a855f7]" style={{ width: `${percent}%` }} />
-      <span className="relative block text-center font-semibold text-white">
-        {slot.progress}/{slot.price}
-      </span>
-    </span>
-  );
-}
-
 function SlotDetails({ slot, id }: { slot: SlotView; id: string }) {
   return (
     <span
@@ -106,7 +86,6 @@ const SlotCell = memo(function SlotCell({ index, weapon, slot, selected, open, o
     "data-slot": index + 1,
     "data-selected": selected,
     "data-weapon": weapon ?? "",
-    "data-status": slot?.status ?? "",
   };
   return (
     <li
@@ -122,8 +101,7 @@ const SlotCell = memo(function SlotCell({ index, weapon, slot, selected, open, o
       <span className="self-start font-bold">{index + 1}</span>
       {weapon ? <SlotIcon slot={slot} weapon={weapon} /> : <EmptySlotIcon />}
       {weapon && <span className="w-full truncate text-center">{weapon}</span>}
-      {slot?.status === "construindo" && <SlotProgress slot={slot} />}
-      {slot?.status === "pronta" && slot.ammo !== null && (
+      {slot && slot.ammo !== null && (
         <span data-ammo className="text-[9px] font-semibold leading-3">{slot.ammo}/{slot.ammoCapacity}</span>
       )}
       {slot && open && <SlotDetails slot={slot} id={detailsId} />}
