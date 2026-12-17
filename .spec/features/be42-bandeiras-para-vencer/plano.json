@@ -1,0 +1,78 @@
+{
+  "runId": "your-magic-be42-bandeiras-para-vencer-mx55d7hz",
+  "feature": "be42-bandeiras-para-vencer",
+  "agent": "claude",
+  "modo": "sequencial",
+  "paralelizar": null,
+  "modeloForcado": null,
+  "esforcoForcado": null,
+  "geradoEm": "2026-12-01 20:26",
+  "branchTrabalho": "spec/be42-bandeiras-para-vencer",
+  "baseDir": ".spec/features/be42-bandeiras-para-vencer",
+  "specDir": ".spec",
+  "repoName": "your-magic",
+  "logsDir": "../onp-worktrees/your-magic-be42-bandeiras-para-vencer-logs",
+  "ondas": [],
+  "faixas": [],
+  "sequenciais": [
+    {
+      "id": "T-169",
+      "titulo": "Sala guarda a meta de bandeiras e o lobby mostra",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/game/lobby.ts",
+        "app/lib/room-messages.ts",
+        "app/services/room-socket.ts",
+        "app/components/menu/lobby-screen.tsx",
+        "__tests__/game/be42-meta-sala.test.ts"
+      ],
+      "refs": [
+        "US-139",
+        "AC-421"
+      ]
+    },
+    {
+      "id": "T-170",
+      "titulo": "Cartão \"Criar sala\" com a escolha de bandeiras",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/components/menu/create-room-card.tsx",
+        "app/components/menu/home-screen.tsx",
+        "app/hooks/use-lobby.ts",
+        "__tests__/components/be42-criar-sala-meta.test.tsx"
+      ],
+      "refs": [
+        "US-139",
+        "AC-420"
+      ]
+    },
+    {
+      "id": "T-171",
+      "titulo": "Captura vale ponto; partida acaba na meta; placar na tela",
+      "modelo": "claude-sonnet-5-5",
+      "esforco": "medium",
+      "arquivos": [
+        "app/game/ctf.ts",
+        "app/game/cave.ts",
+        "app/types/cave.ts",
+        "app/types/notice.ts",
+        "app/lib/notice-info.ts",
+        "app/services/cave-session.ts",
+        "app/components/cave/score-board.tsx",
+        "app/page.tsx",
+        "__tests__/game/be42-placar.test.ts",
+        "__tests__/components/be42-placar.test.tsx"
+      ],
+      "refs": [
+        "US-140",
+        "AC-422",
+        "AC-423",
+        "AC-424"
+      ]
+    }
+  ],
+  "concluidas": [],
+  "avisos": []
+}

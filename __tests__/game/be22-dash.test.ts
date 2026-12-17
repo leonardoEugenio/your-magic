@@ -16,7 +16,7 @@ function arena(weapon: Weapon = espada()) {
   ctx.cave.houses = [];
   for (let y = 1; y <= 7; y++) for (let x = 1; x <= 18; x++) if (ctx.cave.map.cells[y * 20 + x] === "#") setCell(ctx.cave.map, x, y, ".");
   place(ctx.p1, 3, 3);
-  ctx.p1.slots[1] = { weapon, progress: weapon.price, ammo: 0 };
+  ctx.p1.slots[1] = { weapon, ammo: 0 };
   selectSlot(ctx.cave, "p1", 1);
   return ctx;
 }

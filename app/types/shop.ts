@@ -1,18 +1,25 @@
+import type { AmmoKind } from "@/app/types/resources";
 import type { Weapon } from "@/app/types/weapon";
 
 // Itens da loja (be14): preço e atributos ficam no catálogo do servidor
 // (app/game/shop.ts) e o cliente só manda o id.
-export const SHOP_ITEM_IDS = ["picareta", "binoculo", "espada", "machado", "arco", "pistola", "shotgun", "sniper", "c4", "bateria", "armadura-leve", "armadura-media", "armadura-pesada"] as const;
+export const SHOP_ITEM_IDS = ["picareta", "binoculo", "espada", "machado", "arco", "pistola", "shotgun", "sniper", "c4", "bateria", "armadura-leve", "armadura-media", "armadura-pesada", "municao-leve", "municao-media", "municao-pesada","pocao-vida-pequena", "pocao-vida-media", "pocao-vida-grande"] as const;
 export type ShopItemId = (typeof SHOP_ITEM_IDS)[number];
 
 // Categorias da loja, na ordem das abas (a aba "Todos" mostra tudo).
-export const SHOP_CATEGORIES = ["ferramenta", "arma", "armadura", "explosivo", "mundo"] as const;
+export const SHOP_CATEGORIES = ["ferramenta", "arma", "municao", "armadura", "pocao", "explosivo", "mundo"] as const;
 export type ShopCategory = (typeof SHOP_CATEGORIES)[number];
 
-// `weapon.price` é o preço em pontos de matéria.
-export type ShopItem = { id: ShopItemId; category: ShopCategory; weapon: Weapon };
+// `weapon.price` é o preço em materiais. Pacote de munição (`pack`): não ocupa espaço, a munição
+// vai direto para o estoque do jogador (o `weapon` só dá nome, descrição e preço).
+export type ShopItem = { id: ShopItemId; category: ShopCategory; weapon: Weapon; pack?: { kind: AmmoKind; amount: number } };
 
 // "bought": item pronto na barra · "no-matter": saldo menor que o preço ·
 // "no-slot": barra cheia · "unknown-player": jogador fora da caverna.
 // "no-industrial": falta material industrial (a bateria custa também).
-export type BuyResult = "bought" | "no-matter" | "no-industrial" | "no-slot" | "unknown-player";
+// "far": longe da loja da própria casa.
+export type BuyResult = "bought" | "no-matter" | "no-industrial" | "no-slot" | "far" | "unknown-player";
+
+// be45: "sold": o espaço ficou vazio e voltou metade do preço · "far": longe da loja da própria casa ·
+// "not-sellable": item que não veio da loja · "empty": espaço vazio ou que não existe.
+export type SellResult = "sold" | "far" | "not-sellable" | "empty";

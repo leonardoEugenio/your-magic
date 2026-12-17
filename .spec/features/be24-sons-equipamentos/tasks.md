@@ -29,7 +29,7 @@
 - Refs: US-084, AC-271, AC-272
 - Arquivos: app/types/sound.ts, app/lib/sound-schema.ts, app/game/sound.ts, __tests__/game/be24-audicao.test.ts
 - Notas: função pura `hearingVolume(distance, profile)` e `hearingVolumeAt(listener, source, profile)`; tipo
-  `SoundProfile` em `app/types`; esquema Zod em `app/lib` (o mesmo que validará perfil vindo da IA). Nada toca som.
+  `SoundProfile` em `app/types`; esquema Zod em `app/lib`. Nada toca som.
 
 ## T-109 — Estéreo: o som vem do lado da fonte [concluida]
 - Refs: US-084, AC-274, AC-272

@@ -2,6 +2,7 @@ import { isBreakable, zoneAt } from "@/app/game/blocks";
 import { mulberry32, randomInt } from "@/app/lib/random";
 import { MAP_HEIGHT, MAP_WIDTH } from "@/app/types/cave";
 import type { CaveMap, CellChar, Position, Yard } from "@/app/types/cave";
+import { scatterOre } from "@/app/game/ore-veins";
 import { inYard, layoutYard, MINER_SIZE, YARD_MARGIN, yardAround } from "@/app/game/scrap-yard";
 import { TEAMS } from "@/app/types/room";
 import type { Team } from "@/app/types/room";
@@ -10,12 +11,11 @@ export const BASE_SIZE = 5;
 // Bolsão perto da bandeira (a até NEAR_FLAG_DISTANCE células) é largo; longe dela é pequeno.
 export const POCKET_CELLS = { perto: { min: 8, max: 16 }, longe: { min: 2, max: 6 } };
 export const NEAR_FLAG_DISTANCE = 20;
-// Fração das paredes de cada zona que vira minério industrial (be19).
-export const ORE_RATIO = { base: 0.005, meio: 0.02 };
 // A mineradora (canto de cima e da esquerda) fica nestas colunas, longe das
 // bases, protegida por MINE_COUNT minas na faixa de MINE_RADIUS células em
 // volta da área aberta dela (be19).
-export const MINER_COLUMNS = { min: 61, max: 98 };
+// Balanceamento geral: 61–98 → 75–83, para ficar à mesma distância das duas bases.
+export const MINER_COLUMNS = { min: 75, max: 83 };
 export const MINE_COUNT = 4;
 export const MINE_RADIUS = 2;
 // Fração do mapa que deve virar bolsão (o spec aceita de 3% a 7%).
@@ -38,14 +38,16 @@ export function cellIndex(map: Pick<CaveMap, "width">, x: number, y: number): nu
   return y * map.width + x;
 }
 
-// Ordem: borda → zonas → bases → bolsões → minério → mineradora e minas.
-export function generateMap(seed: number): CaveMap {
-  const random = mulberry32(seed);
+// Ordem: borda → zonas → bases → bolsões → minério → espelho → mineradora e minas.
+// be62: com `resourceSeed`, o minério e a mineradora saem de outro sorteio e o resto (bolsões) é o mesmo.
+export function generateMap(seed: number, resourceSeed?: number): CaveMap {
+  let random = mulberry32(seed);
   const map: CaveMap = {
     width: MAP_WIDTH,
     height: MAP_HEIGHT,
     cells: new Array<CellChar>(MAP_WIDTH * MAP_HEIGHT).fill("#"),
     flags: { vermelho: { ...FLAG_POSITIONS.vermelho }, azul: { ...FLAG_POSITIONS.azul } },
+    seed,
   };
 
   carveBorder(map);
@@ -54,9 +56,22 @@ export function generateMap(seed: number): CaveMap {
   });
   for (const team of TEAMS) carveBase(map, team);
   carvePockets(map, random);
+  if (resourceSeed !== undefined) random = mulberry32(resourceSeed);
   scatterOre(map, random);
+  mirrorHalves(map);
   placeMiner(map, random);
   return map;
+}
+
+// Balanceamento geral: a metade azul vira o espelho da vermelha (bolsões, blocos e minério). Sorteado
+// lado a lado, um time chegava a ter 36 minérios a mais na base. A mineradora vem depois, no meio.
+function mirrorHalves(map: CaveMap) {
+  for (let y = 0; y < map.height; y++) {
+    for (let x = Math.ceil(map.width / 2); x < map.width; x++) {
+      const cell = map.cells[cellIndex(map, map.width - 1 - x, y)];
+      map.cells[cellIndex(map, x, y)] = cell === FLAG_CHARS.vermelho ? FLAG_CHARS.azul : cell;
+    }
+  }
 }
 
 function forEachInterior(map: CaveMap, visit: (x: number, y: number) => void) {
@@ -145,14 +160,6 @@ function isIsolated(map: CaveMap, cell: Position, pocket: Position[]): boolean {
     }
   }
   return true;
-}
-
-// O minério industrial nasce no lugar de parede: raro na base, menos raro no meio.
-function scatterOre(map: CaveMap, random: () => number) {
-  forEachInterior(map, (x, y) => {
-    const index = cellIndex(map, x, y);
-    if (isBreakable(map.cells[index]) && random() < ORE_RATIO[zoneAt(map, x)]) map.cells[index] = "i";
-  });
 }
 
 // Blocos escuros numa faixa de MINE_RADIUS células em volta da área (fora dela).

@@ -1,0 +1,93 @@
+{
+ "frames": {
+  "espantalho": {
+   "frame": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 24
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 24
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 24
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "espantalho-balanca-esq": {
+   "frame": {
+    "x": 17,
+    "y": 0,
+    "w": 16,
+    "h": 24
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 24
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 24
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   }
+  },
+  "espantalho-balanca-dir": {
+   "frame": {
+    "x": 34,
+    "y": 0,
+    "w": 16,
+    "h": 24
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 24
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 24
+   },
+   "anchor": {
+    "x": 0.5,
+    "y": 1
+   }
+  }
+ },
+ "animations": {
+  "espantalho-atingido": [
+   "espantalho-balanca-esq",
+   "espantalho-balanca-dir",
+   "espantalho"
+  ]
+ },
+ "meta": {
+  "app": "your-magic pixel-art",
+  "image": "espantalho.png",
+  "format": "RGBA8888",
+  "size": {
+   "w": 50,
+   "h": 24
+  },
+  "scale": "1"
+ }
+}

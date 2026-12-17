@@ -1,0 +1,21 @@
+{
+  "categoria": "carregamento",
+  "efeito": "cura-bolhas",
+  "variacao": "c1",
+  "origem": "corte da referência (pedido do usuário)",
+  "referencia": "ref-1",
+  "trecho_s": [
+    0.1,
+    0.9
+  ],
+  "receita": "ffmpeg: corte + fade de entrada e saída, sem outra mudança",
+  "modelo": "ffmpeg (corte)",
+  "referencia_autor": "krnbeatz",
+  "licenca": "Pixabay Content License (presumida pela origem; não conferida)",
+  "uso_comercial": "yes",
+  "duracao_s": 0.8,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "ea1c9ae3d06b448e966e414cc161d477bc3aa414f059f68b87418437389c13b3",
+  "gerado_em": "2026-12-01T18:25:37.961348-03:00"
+}

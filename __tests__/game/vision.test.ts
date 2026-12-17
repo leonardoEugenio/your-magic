@@ -81,21 +81,6 @@ describe("visão do jogador", () => {
     expect(buildView(cave, "a").origin).toEqual({ x: 20, y: 11 });
   });
 
-  it("@spec:AC-020 jogador vermelho na base vê a seta apontando para a direita", () => {
-    const cave = makeCave(".", [makePlayer("a", "vermelho", 5, 20)]);
-    expect(buildView(cave, "a").arrowAngle).toBeCloseTo(0);
-  });
-
-  it("@spec:AC-020 a seta é recalculada a partir da nova posição e usa a bandeira do outro time", () => {
-    const azul = makeCave(".", [makePlayer("a", "azul", 54, 20)]);
-    expect(Math.abs(buildView(azul, "a").arrowAngle)).toBeCloseTo(180);
-
-    const vermelho = makeCave(".", [makePlayer("r", "vermelho", 54, 10)]);
-    expect(buildView(vermelho, "r").arrowAngle).toBeCloseTo(90);
-    vermelho.players.get("r")!.position = { x: 54, y: 30 };
-    expect(buildView(vermelho, "r").arrowAngle).toBeCloseTo(-90);
-  });
-
   it("@spec:AC-026 a view traz 9 espaços com o soco no primeiro, já selecionado, e os demais vazios", () => {
     const cave = makeCave(".", [makePlayer("a", "vermelho", 30, 20)]);
     const view = buildView(cave, "a");

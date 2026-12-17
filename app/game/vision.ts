@@ -1,4 +1,5 @@
 import { armorSpeedFactor, maxHealthOf, wornArmor } from "@/app/game/armor";
+import { rosterView } from "@/app/game/roster";
 import type {
   Cave,
   CellChar,
@@ -9,32 +10,40 @@ import type {
   SpriteState,
   VisiblePlayer,
   VisibleProjectile,
+  VisibleGrave,
 } from "@/app/types/cave";
 import { MAX_HEALTH, VIEW_HEIGHT, VIEW_WIDTH } from "@/app/types/cave";
 import { sightBlockers, structureView } from "@/app/game/structures";
 import { aimingScope } from "@/app/game/scope";
-import { flagView } from "@/app/game/ctf";
-import { rememberForTeam } from "@/app/game/team-memory";
-import { minerTimer } from "@/app/game/miner";
+import { flagInReach, flagView } from "@/app/game/ctf";
+import { rememberForPlayer } from "@/app/game/player-memory";
+import { minerTimer, remainingSeconds } from "@/app/game/miner";
 import { elevatedRadius, inRoom, roofSeenFromGround, seenFromRoof, seesPlayer } from "@/app/game/house";
 import type { Team } from "@/app/types/room";
-import { isRanged, isReady, type SlotView, type WeaponSlot } from "@/app/types/weapon";
+import { isRanged, type SlotView, type WeaponSlot } from "@/app/types/weapon";
 import { crackStage, isBreakable, viewChar, wallHealthAt } from "@/app/game/blocks";
 import { mapCell, visibleMapRows } from "@/app/game/line-of-sight";
 import { litCells } from "@/app/game/vision-light";
 import { cheatOn, enabledCheats } from "@/app/game/cheats";
 import { deathView } from "@/app/game/health";
-import { minerHumFor, minerView } from "@/app/game/miner";
+import { batteryDockInReach } from "@/app/game/battery-dock";
+import { minerGrace, minerHumFor, minerReload, minerView } from "@/app/game/miner";
 import { fullMapRows, revealedWindow } from "@/app/game/reveal";
+import { heldSlot } from "@/app/game/inventory";
 import { weaponWait } from "@/app/game/weapon-wait";
 import { projectileWidthOf } from "@/app/game/projectile";
+import { turretReloadView } from "@/app/game/turret";
+import { warehouseView } from "@/app/game/warehouse";
+import { nearOwnShop, shopDistance, shopIsNearest } from "@/app/game/shop-counter";
+import { missingFor, repairTarget } from "@/app/game/base-buildings";
+import { sellValue } from "@/app/game/shop";
+import { healHintView } from "@/app/game/potion";
+import { stationsView } from "@/app/game/healing-station";
+import { groundItemsView } from "@/app/game/ground-items";
+import { graveInReach, openGrave } from "@/app/game/grave";
 
 const HIDDEN = " ";
 const keyOf = ({ x, y }: Position): string => `${x},${y}`;
-
-export function arrowAngle(from: Position, to: Position): number {
-  return (Math.atan2(to.y - from.y, to.x - from.x) * 180) / Math.PI;
-}
 
 function slotView(slot: WeaponSlot): SlotView {
   return {
@@ -42,20 +51,34 @@ function slotView(slot: WeaponSlot): SlotView {
     weaponType: slot.weapon.weapon_type,
     description: slot.weapon.description,
     price: slot.weapon.price,
-    progress: Math.min(slot.progress, slot.weapon.price),
-    status: isReady(slot) ? "pronta" : "construindo",
     ammo: isRanged(slot.weapon) ? slot.ammo : null,
     ammoCapacity: isRanged(slot.weapon) ? slot.weapon.ammo_capacity : null,
     ammoCost: isRanged(slot.weapon) ? slot.weapon.ammo_cost : null,
+    ...(slot.weapon.ammoType && { ammoType: slot.weapon.ammoType }),
     ammoIndustrialCost: isRanged(slot.weapon) ? (slot.weapon.ammoIndustrialCost ?? 0) : 0,
     ...(slot.weapon.scope && { scope: slot.weapon.scope, range: slot.weapon.max_range }),
     ...(slot.weapon.draw && { draw: true }),
+    ...(slot.weapon.inaccuracy && { inaccuracy: slot.weapon.inaccuracy }),
+    // Chumbos: a abertura para cada lado é metade do leque.
+    ...(slot.weapon.pellets && { inaccuracy: slot.weapon.pellets.spread / 2, aimedInaccuracy: slot.weapon.pellets.aimedSpread / 2 }),
+    ...withSellValue(slot),
   };
 }
 
+// be45: só o item que veio da loja leva o valor de venda.
+function withSellValue(slot: WeaponSlot) {
+  const value = sellValue(slot);
+  return value ? { sellValue: value } : {};
+}
+
+// be45: perto da loja da própria casa (a mesma distância da compra), o inventário deixa vender.
+function withCanSell(cave: Cave, me: CavePlayer) {
+  return nearOwnShop(cave, me) ? { canSell: true } : {};
+}
+
 function spriteOf(player: CavePlayer): SpriteState {
-  const slot = player.slots[player.selectedSlot];
-  const inHand = slot && isReady(slot) ? slot.weapon : null;
+  const slot = heldSlot(player);
+  const inHand = slot.weapon;
   return {
     username: player.username,
     team: player.team,
@@ -65,13 +88,15 @@ function spriteOf(player: CavePlayer): SpriteState {
     weaponType: inHand?.weapon_type ?? null,
     steps: player.steps,
     punches: player.punches,
-    forges: player.forges,
+    purchases: player.purchases,
     health: player.health, dashes: player.dashes, dashAngle: player.dashAngle, dashFrom: player.dashFrom,
     hitAngle: player.hitAngle,
     dead: player.dead !== undefined,
     ...(player.spinning && { spinning: true }),
+    ...(player.dummy && { dummy: true }),
     ...(player.drawingSince !== undefined && { drawing: true }),
     ...(player.carrying && { carryingFlag: player.carrying }),
+    ...(player.heals && { heals: player.heals }),
     ...armorSprite(player),
   };
 }
@@ -85,7 +110,7 @@ function armorSprite(player: CavePlayer): Pick<SpriteState, "armor" | "maxHealth
 }
 
 // Visão do mapa guardada por jogador: vale até ele mudar de célula ou o mapa mudar (AC-228, AC-230).
-type SightMemory = { x: number; y: number; cells: CellChar[]; blockers: string; sightRows: string[] };
+type SightMemory = { x: number; y: number; mapVersion: number; blockers: string; sightRows: string[]; consulted: Uint8Array };
 const sightMemories = new WeakMap<Cave, Map<string, SightMemory>>();
 
 function sightRowsOf(cave: Cave, playerId: string, position: Position): string[] {
@@ -96,19 +121,34 @@ function sightRowsOf(cave: Cave, playerId: string, position: Position): string[]
   }
   // Quem saiu da caverna não precisa mais da visão guardada.
   for (const id of memories.keys()) if (!cave.players.has(id)) memories.delete(id);
-  const { cells } = cave.map;
   const memory = memories.get(playerId);
   const blockers = sightBlockers(cave);
+  const mapVersion = cave.map.version ?? 0;
   const sameCell = memory !== undefined && memory.x === position.x && memory.y === position.y && memory.blockers === blockers;
-  if (sameCell && memory.cells.length === cells.length && memory.cells.every((cell, i) => cell === cells[i])) {
+  if (sameCell && memory.mapVersion === mapVersion) return memory.sightRows;
+  // O mapa mudou, mas talvez longe: se nenhuma célula que mudou foi lida pelas linhas nem está à vista,
+  // a visão é a mesma (só a versão guardada anda).
+  if (sameCell && !sightChangedBy(cave, memory)) {
+    memory.mapVersion = mapVersion;
     return memory.sightRows;
   }
   // A mina vai para o jogador como bloco escuro (AC-224).
-  const sightRows = visibleMapRows(cave, position).map((row) =>
-    [...row].map((char) => (char === HIDDEN ? char : viewChar(char as CellChar))).join(""),
-  );
-  memories.set(playerId, { x: position.x, y: position.y, cells: [...cells], blockers, sightRows });
+  const consulted = new Uint8Array(cave.map.width * cave.map.height);
+  const sightRows = visibleMapRows(cave, position, viewChar, consulted);
+  memories.set(playerId, { x: position.x, y: position.y, mapVersion, blockers, sightRows, consulted });
   return sightRows;
+}
+
+// Alguma célula que mudou desde a visão guardada pesa nela? (lida pelas linhas, ou à vista.) Sem a lista
+// de mudanças (mapa de teste mexido direto), responde que sim: refaz.
+function sightChangedBy(cave: Cave, memory: SightMemory): boolean {
+  const { changes, width } = cave.map;
+  if (!changes || changes.length !== cave.map.version) return true;
+  for (let v = memory.mapVersion; v < changes.length; v++) {
+    const index = changes[v];
+    if (memory.consulted[index] === 1 || memory.sightRows[Math.floor(index / width)][index % width] !== HIDDEN) return true;
+  }
+  return false;
 }
 
 // be34: o zumbido entra na view só quando há (sem a chave, a view fica igual à de antes).
@@ -116,6 +156,68 @@ function withMinerHum(cave: Cave, me: CavePlayer, now: number) {
   const minerHum = minerHumFor(cave, me, now);
   return minerHum ? { minerHum } : {};
 }
+
+// be39: o convite de recarga entra na view só perto de uma torreta do próprio time.
+function withTurretReload(cave: Cave, me: CavePlayer) {
+  const turretReload = turretReloadView(cave, me);
+  return turretReload ? { turretReload } : {};
+}
+
+// O armazém do time entra na view só para quem está na área da base (a chave some fora dela).
+function withWarehouse(cave: Cave, me: CavePlayer) {
+  const warehouse = warehouseView(cave, me);
+  return warehouse ? { warehouse } : {};
+}
+
+// F vale para o que estiver mais perto (no empate, a loja): abrir a loja (`shopNear`, que também deixa
+// comprar) ou consertar uma construção quebrada (`repairHint`).
+function withShopOrRepair(cave: Cave, me: CavePlayer) {
+  const target = repairTarget(cave, me);
+  const shop = shopDistance(cave, me);
+  if (shop !== null && shopIsNearest(cave, me) && (!target || shop <= target.distance)) return { shopNear: true };
+  if (!target) return {};
+  return { repairHint: { building: target.building, missing: missingFor(cave, me.team, target.building), at: target.at } };
+}
+
+// be40: o convite de cura entra na view só com poção na mão e aliado ferido colado.
+function withHealHint(cave: Cave, me: CavePlayer) {
+  const healHint = healHintView(cave, me);
+  return healHint ? { healHint } : {};
+}
+
+// be44: o que a tecla F alcança agora (pegar a bandeira, encaixar a bateria), para o balão da tela.
+function withFKeyTargets(cave: Cave, me: CavePlayer, now: number) {
+  const flag = flagInReach(cave, me, now);
+  const dock = batteryDockInReach(cave, me);
+  return { ...(flag && { flagPickup: { x: Math.round(flag.at.x), y: Math.round(flag.at.y) } }), ...(dock && { batteryDock: dock }) };
+}
+
+// be54: lápides à vista, em coordenadas da view. A de quem ainda está morto fica de fora: o boneco caído já é a lápide.
+function gravesView(cave: Cave, originX: number, originY: number, seen: (cell: Position) => boolean): VisibleGrave[] {
+  const graves: VisibleGrave[] = [];
+  for (const { id, at, ownerId, ownerName } of cave.graves) {
+    if (cave.players.get(ownerId)?.dead) continue;
+    const cell = { x: Math.round(at.x) - originX, y: Math.round(at.y) - originY };
+    if (seen(cell)) graves.push({ id, x: at.x - originX, y: at.y - originY, owner: ownerName });
+  }
+  return graves;
+}
+
+// be54: o convite "F: Saquear corpo" (com os segundos que faltam, saqueando) e o painel da lápide aberta.
+function withLoot(cave: Cave, me: CavePlayer, now: number) {
+  const open = openGrave(cave, me);
+  if (open) {
+    const panel = { graveId: open.id, owner: open.ownerName, slots: open.slots.map(slotViewOrNull), backpack: open.backpack.map(slotViewOrNull), armor: slotViewOrNull(open.armor) };
+    return { gravePanel: panel };
+  }
+  const looting = me.looting;
+  const grave = looting ? cave.graves.find((candidate) => candidate.id === looting.graveId) : graveInReach(cave, me);
+  if (!grave) return {};
+  const at = { x: Math.round(grave.at.x), y: Math.round(grave.at.y) };
+  return { lootHint: looting ? { at, remainingMs: remainingSeconds(looting.endsAt, now) } : { at } };
+}
+
+const slotViewOrNull = (slot: WeaponSlot | null): SlotView | null => (slot ? slotView(slot) : null);
 
 export function buildView(cave: Cave, playerId: string, now = Date.now()): PlayerView {
   const me = cave.players.get(playerId);
@@ -213,7 +315,6 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
   const explosions = cave.explosions.map(({ id, position, radius }) => ({ id, x: position.x - originX, y: position.y - originY, radius })).filter(seenFrom);
 
   const wait = weaponWait(me, now);
-  const enemyTeam: Team = me.team === "vermelho" ? "azul" : "vermelho";
   return {
     rows,
     sightRows,
@@ -228,20 +329,28 @@ export function buildView(cave: Cave, playerId: string, now = Date.now()): Playe
     selectedSlot: me.selectedSlot,
     points: me.points,
     industrial: me.industrial,
+    ammoStock: { ...me.ammoStock },
+    ...withWarehouse(cave, me),
+    ...withShopOrRepair(cave, me),
+    ...withCanSell(cave, me),
+    plantedCharges: cave.charges.filter((charge) => charge.ownerId === playerId).length,
     team: me.team,
-    arrowAngle: arrowAngle(me.position, cave.map.flags[enemyTeam]),
     aimAngle: me.aimAngle,
-    ...{ projectiles, cracks, charges, explosions, ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
+    ...{ projectiles, cracks, charges, explosions, groundItems: groundItemsView(cave, originX, originY, seenFrom), graves: gravesView(cave, originX, originY, seenFrom), ...withLoot(cave, me, now), ...structureView(cave, me, originX, originY, rows, reveal, zoom && sightRows), ...stationsView(cave, originX, originY, rows, reveal, zoom && sightRows), reveal, cheats: enabledCheats(me), miner: minerView(cave, sightRows, reveal), ...withMinerHum(cave, me, now), ...withTurretReload(cave, me), ...withHealHint(cave, me), ...withFKeyTargets(cave, me, now), death: deathView(me), hitsLanded: me.hitsLanded ?? 0, ...(wait && { weaponWait: wait }) },
     lit: litInView,
+    roster: rosterView(cave),
     ...(minerTimer(cave, now) && { minerTimer: minerTimer(cave, now) }),
-    allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),
-    // Memória do time (o "ver tudo" não conta como explorado).
-    ...(!reveal && teamMemoryView(cave, me.team, playerId, sightRows)),
+    ...(minerGrace(cave, me.team) && { minerGrace: minerGrace(cave, me.team) }),
+    ...(minerReload(cave) && { minerReload: minerReload(cave) }),
+    allies: [...cave.players.values()].filter((other) => other.team === me.team && other.id !== playerId && !other.dead && !other.dummy).map((other) => ({ username: other.username, x: other.exact.x, y: other.exact.y })),
+    // Memória do próprio jogador (o "ver tudo" não conta como explorado).
+    ...(!reveal && memoryView(cave, me.team, playerId, sightRows)),
+    ...(cave.map.resets && { mapResets: cave.map.resets }),
     ...flagView(cave, now, (x, y) => reveal || (sightRows[y]?.[x] ?? HIDDEN) !== HIDDEN, me.exact),
   };
 }
 
-function teamMemoryView(cave: Cave, team: Team, playerId: string, sightRows: string[]) {
-  const { rows, version } = rememberForTeam(cave, team, playerId, sightRows);
-  return { teamRows: rows, teamVersion: version };
+function memoryView(cave: Cave, team: Team, playerId: string, sightRows: string[]) {
+  const { rows, version } = rememberForPlayer(cave, team, playerId, sightRows);
+  return { memoryRows: rows, memoryVersion: version };
 }

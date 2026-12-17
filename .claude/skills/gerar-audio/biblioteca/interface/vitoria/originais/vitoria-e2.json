@@ -1,0 +1,14 @@
+{
+  "categoria": "interface",
+  "efeito": "vitoria",
+  "variacao": "e2",
+  "prompt": "short triumphant victory fanfare, bright brass and drums, clear ending, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 3,
+  "sample_rate": 44100,
+  "sha256": "f4a6d318344c0ab095ece1f930044cb2f2ac69af9437ca05550366fcfd92ae03",
+  "gerado_em": "2026-12-04T20:26:05.202Z"
+}

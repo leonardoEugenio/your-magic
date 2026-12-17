@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { loadSprites, spritesReady, type Sheet } from "@/app/lib/sprites";
+import { loadSheet, type Sheet } from "@/app/lib/sprites";
 
 const cache = new Map<string, string>();
 
@@ -9,14 +9,15 @@ const cache = new Map<string, string>();
 // como fundo: `rows` diz quais quadros da folha entram em cada linha. Devolve
 // o endereço da imagem, ou undefined enquanto a arte não carregou.
 export function useTilePattern(sheet: Sheet, rows: string[][]): string | undefined {
-  const [ready, setReady] = useState(spritesReady);
+  // Espera só a folha usada (não a arte inteira do jogo).
+  const [ready, setReady] = useState(() => sheet.image !== null);
   useEffect(() => {
     let alive = true;
-    void loadSprites().then(() => alive && setReady(true));
+    void loadSheet(sheet).then(() => alive && setReady(true));
     return () => {
       alive = false;
     };
-  }, []);
+  }, [sheet]);
   if (!ready || !sheet.image) return undefined;
 
   const key = `${sheet.url}|${rows.map((row) => row.join(",")).join(";")}`;

@@ -1,5 +1,5 @@
+import { heldSlot } from "@/app/game/inventory";
 import type { CavePlayer, WeaponWait } from "@/app/types/cave";
-import { isReady } from "@/app/types/weapon";
 import { cheatOn } from "@/app/game/cheats";
 import { isPunch, PUNCH_BLOCK_COOLDOWN_MS } from "@/app/game/melee";
 
@@ -7,8 +7,8 @@ import { isPunch, PUNCH_BLOCK_COOLDOWN_MS } from "@/app/game/melee";
 // (R da Pistola, flecha do Arco) e soco que acertou um bloco. Vale a que
 // ainda tem mais a esperar; sem espera nenhuma, devolve null.
 export function weaponWait(player: CavePlayer, now: number): WeaponWait | null {
-  const slot = player.slots[player.selectedSlot];
-  if (!slot || !isReady(slot) || cheatOn(player, "noCooldown")) return null;
+  const slot = heldSlot(player);
+  if (cheatOn(player, "noCooldown")) return null;
 
   const waits: WeaponWait[] = [];
   const add = (readyAt: number, totalMs: number) => {
@@ -16,6 +16,8 @@ export function weaponWait(player: CavePlayer, now: number): WeaponWait | null {
   };
 
   add(player.lastPunchAt + slot.weapon.cooldown, slot.weapon.cooldown);
+  // be40: aplicando a poção, o anel mostra quanto falta para a cura cair.
+  if (player.healing) add(player.healing.endsAt, slot.weapon.potion?.applyMs ?? 0);
   if (slot.weapon.dashCooldown && player.lastDashAt !== undefined) add(player.lastDashAt + slot.weapon.dashCooldown, slot.weapon.dashCooldown);
   const reloadMs = slot.weapon.reloadMs ?? 0;
   add(player.reloadReadyAt, reloadMs);

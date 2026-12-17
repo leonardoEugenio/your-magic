@@ -1,18 +1,21 @@
 "use client";
 
-import { playHeardSounds, preloadSounds } from "@/app/lib/sound-player";
+import { preloadSounds } from "@/app/lib/sound-player";
+import { loadSprites } from "@/app/lib/sprites";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { towerSideVeto } from "@/app/lib/tower-lift";
 import { useScopeState } from "@/app/hooks/use-scope";
 import { useLobby } from "@/app/hooks/use-lobby";
 import { createSelfMotion, predictStep, reconcile, speedOf, viewSolid, type SelfMotion } from "@/app/lib/self-prediction";
 import { useNotice } from "@/app/hooks/use-notice";
+import { useChatLog } from "@/app/hooks/use-chat";
+import { useDryFire } from "@/app/hooks/use-dry-fire-hint";
 import { connectSocket, socketUrl } from "@/app/lib/reconnecting-socket";
 import { angleDifference, createAimThrottle, type AimThrottle } from "@/app/lib/aim-throttle";
-import { withLastSight, type ClientMessage, type ServerMessage } from "@/app/lib/room-messages";
+import type { ClientMessage, ServerMessage } from "@/app/lib/room-messages";
+import { decodeView, withViewDelta } from "@/app/lib/view-delta";
 import type { PlayerView } from "@/app/types/cave";
 import type { ShopItemId } from "@/app/types/shop";
-import type { SlotView } from "@/app/types/weapon";
 
 
 export function useRoom() {
@@ -28,17 +31,9 @@ export function useRoom() {
   const [view, setView] = useState<PlayerView | null>(null);
   const [aimAngle, setAimAngle] = useState(0);
   const [error, setError] = useState<string | null>(null);
-  // Forja: pedido à IA em andamento e o último erro dela (fica na própria forja).
-  const forgingRef = useRef(false);
-  const [forging, setForging] = useState(false);
-  const [forgeError, setForgeError] = useState<string | null>(null);
-  // Espaço (índice) da arma criada que ainda espera ficar pronta para ser revelada (be10).
-  const [awaitingSlot, setAwaitingSlot] = useState<number | null>(null);
-  // Arma revelada no cartão; `id` muda a cada revelação (reinicia o tremor e o tempo).
-  const [revealed, setRevealed] = useState<{ id: number; slot: SlotView } | null>(null);
-  // Erro da API da IA para o toast; `id` muda a cada erro (reinicia o tempo).
   const { notice, showNotice, dismissNotice } = useNotice();
-  const [apiError, setApiError] = useState<{ id: number; text: string } | null>(null);
+  const { dryFireId, playSounds } = useDryFire();
+  const { messages: chat, receive: receiveChat, clear: clearChat } = useChatLog();
 
   const send = useCallback((message: ClientMessage) => {
     // Sem a conexão aberta (ainda abrindo ou já caída) a mensagem é descartada: enviar
@@ -53,18 +48,10 @@ export function useRoom() {
   useEffect(() => {
     const onMessage = (event: MessageEvent) => {
       const message = JSON.parse(event.data) as ServerMessage;
-      if (forgingRef.current && (message.type === "error" || message.type === "forgeResult")) {
-        forgingRef.current = false;
-        setForging(false);
-        setForgeError(message.type === "error" ? message.message : null);
-        if (message.type === "forgeResult") setAwaitingSlot(message.slot);
-        const detail = message.type === "error" ? message.detail : undefined;
-        if (detail) setApiError((previous) => ({ id: (previous?.id ?? 0) + 1, text: detail }));
-        return;
-      }
       // be29: sons do mundo ao alcance: tocam direto, sem passar pelo estado do React.
-      if (message.type === "sounds") return playHeardSounds(message.sounds);
-      if (message.type === "notice") return showNotice(message.code);
+      if (message.type === "sounds") return playSounds(message.sounds, viewRef.current);
+      if (message.type === "notice") return showNotice(message.code, message.balance);
+      if (message.type === "chat") return receiveChat(message.entry);
       if (message.type === "error") return setError(message.message);
       setError(null);
       if (handleRoom(message)) {
@@ -72,18 +59,21 @@ export function useRoom() {
         if (message.type === "left" || (message.type === "lobby" && message.lobby.phase === "lobby")) {
           viewRef.current = null;
           setView(null);
+          clearChat();
         }
         return;
       }
       if (message.type === "view") {
-        if (!viewRef.current) preloadSounds(); // primeira view: baixa os sons antes do primeiro toque
-        viewRef.current = withLastSight(message.view, viewRef.current?.sightRows, viewRef.current?.teamRows);
+        // Primeira view: baixa os sons antes do primeiro toque, mas só depois da arte, que a caverna
+        // espera para aparecer (quem passou pela sala já tem tudo; isto cobre quem chega direto).
+        if (!viewRef.current) void loadSprites().then(preloadSounds);
+        viewRef.current = decodeView(message.view, viewRef.current);
         reconcile(selfMotion, viewRef.current, performance.now());
         setView(viewRef.current);
         // Antes de mirar ou andar, a mira (e o rosto) é a que o servidor conhece:
         // nasce olhando para o lado do time, como antes (be15). Depois, só a
         // daqui vale — uma view atrasada não pode desfazer a mira recém-virada.
-        const serverLook = message.view.self.lookAngle;
+        const serverLook = viewRef.current.self.lookAngle;
         if (!aimDecided.current && serverLook !== undefined) {
           aimAngleRef.current = serverLook;
           setAimAngle(serverLook);
@@ -92,14 +82,14 @@ export function useRoom() {
     };
     // Conexão caiu (servidor reiniciou, Wi-Fi piscou): volta para a tela inicial e
     // tenta de novo sozinha (reconnecting-socket.ts).
-    return connectSocket(socketUrl(), {
+    return connectSocket(withViewDelta(socketUrl()), {
       onSocket: (socket) => (socketRef.current = socket),
       onOpen: () => setConnected(true),
       onMessage,
       // Mesmo caminho de "saiu da sala": tela inicial, sem caverna.
       onClose: () => (setConnected(false), onMessage(new MessageEvent("message", { data: JSON.stringify({ type: "left" }) }))),
     });
-  }, [selfMotion, showNotice, handleRoom]);
+  }, [selfMotion, showNotice, playSounds, handleRoom, receiveChat, clearChat]);
 
 
   // Botão direito segurado com arma de luneta: mirando (a tela se afasta, anda a 1/3).
@@ -149,39 +139,17 @@ export function useRoom() {
   const buyItem = useCallback((item: ShopItemId) => send({ type: "buyItem", item }), [send]);
   const respawn = useCallback(() => send({ type: "respawn" }), [send]);
   const detonate = useCallback(() => send({ type: "detonate" }), [send]);
-
-  const forgeWeapon = useCallback(
-    (prompt: string) => {
-      forgingRef.current = true;
-      setForging(true);
-      setForgeError(null);
-      send({ type: "forgeWeapon", prompt });
-    },
-    [send],
-  );
-
-  // A arma pedida é revelada quando fica pronta: na hora, ou quando a construção termina.
-  const awaited = awaitingSlot === null ? null : view?.slotDetails[awaitingSlot];
-  if (awaited?.status === "pronta") {
-    setAwaitingSlot(null);
-    setRevealed({ id: (revealed?.id ?? 0) + 1, slot: awaited });
-  }
-  const dismissReveal = useCallback(() => setRevealed(null), []);
-
-  const dismissApiError = useCallback(() => setApiError(null), []);
+  // be40: F com o convite de cura: cura o aliado ferido colado.
+  const healAlly = useCallback(() => send({ type: "healAlly" }), [send]);
 
   return {
-    selfMotion, send, scoping, scope, draw,
+    selfMotion, send, chat, scoping, scope, draw,
     connected,
     rooms,
     view,
     aimAngle, setAimAngle: setAim,
     error,
-    forging,
-    forgeError,
-    revealed,
-    dismissReveal,
-    apiError, dismissApiError, notice, dismissNotice,
-    move, attack, selectSlot, cycleSlot, reload, buyItem, detonate, respawn, forgeWeapon,
+    notice, dismissNotice, dryFireId,
+    move, attack, selectSlot, cycleSlot, reload, buyItem, detonate, healAlly, respawn,
   };
 }

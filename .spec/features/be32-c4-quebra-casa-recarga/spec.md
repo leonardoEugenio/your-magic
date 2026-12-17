@@ -14,6 +14,8 @@ contada em C4: muro, portão e porta caem com 2; a parede da casa, com 3.
 Junto, o C4 fica mais caro: a recarga (R) passa a custar 20 de matéria mais
 5 de material industrial, e a loja cobra o mesmo.
 
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): o C4 e a recarga custam hoje 40 de matéria + 5 industrial. -->
+
 ## Histórias
 
 ### US-104 — C4 derruba construções e a casa do spawn
@@ -39,34 +41,42 @@ que dê para invadir a base e pegar a bandeira.
 - **Quando** o jogador explode os 2 C4, planta mais 1 no mesmo lugar e explode de novo
 - **Então** a parede continua de pé depois dos 2 primeiros e cai com o terceiro
 
-#### AC-326 — 1 C4 sozinho não derruba muro nem porta
+#### AC-326 — 1 C4 sozinho não derruba a porta
 
-- **Dado** um muro e uma porta inimigos colados a uma célula com 1 C4 do jogador
+- **Dado** uma porta inimiga colada a uma célula com 1 C4 do jogador
 - **Quando** o jogador explode o C4
-- **Então** os dois continuam de pé, rachados
+- **Então** a porta continua de pé, rachada (be52: o muro passou a cair com 1 C4, ver AC-508)
 
 ### US-105 — Recarga e compra do C4 custam matéria e material industrial
 
-Como dono do jogo, quero que o C4 custe 20 de matéria mais 5 de material
+Como dono do jogo, quero que o C4 custe 40 de matéria mais 5 de material
 industrial, tanto na loja quanto na recarga, para que ele não seja spammado.
 
-#### AC-327 — A loja vende o C4 por 20 de matéria mais 5 industrial
+#### AC-327 — A loja vende o C4 por 40 de matéria mais 5 industrial
 
-- **Dado** um jogador com 20 de matéria e 5 de material industrial
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): o C4 e a recarga custam 40 + 5 industrial (era 60 + 10 no código). -->
+
+- **Dado** um jogador com 40 de matéria e 5 de material industrial
 - **Quando** ele compra o C4 na loja
 - **Então** recebe o C4 e fica com 0 de matéria e 0 de material industrial; com 4 de industrial, a compra é recusada
 
-#### AC-328 — Recarregar o C4 custa 20 de matéria mais 5 industrial
+#### AC-328 — Recarregar o C4 custa 40 de matéria mais 5 industrial
 
-- **Dado** um jogador com o C4 sem carga, 20 de matéria e 5 de material industrial
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): o C4 e a recarga custam 40 + 5 industrial (era 60 + 10 no código). -->
+
+- **Dado** um jogador com o C4 sem carga, 40 de matéria e 5 de material industrial
 - **Quando** ele aperta R
 - **Então** o C4 enche e ele fica com 0 de matéria e 0 de material industrial
 
 #### AC-329 — Sem material industrial, a recarga do C4 é recusada
 
-- **Dado** um jogador com o C4 sem carga, 20 de matéria e 4 de material industrial
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): a recarga custa 40 + 5 industrial. -->
+
+<!-- Alterado pelo commit f1537be (baú da base e três munições): o aviso passou de "Sem material industrial para munição" para "Sem material industrial para a recarga". -->
+
+- **Dado** um jogador com o C4 sem carga, 40 de matéria e 4 de material industrial
 - **Quando** ele aperta R
-- **Então** o C4 continua vazio, nada é cobrado e ele recebe o aviso "Sem material industrial para munição"
+- **Então** o C4 continua vazio, nada é cobrado e ele recebe o aviso "Sem material industrial para a recarga"
 
 #### AC-330 — A tela mostra o custo da recarga com o material industrial
 

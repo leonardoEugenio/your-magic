@@ -1,7 +1,10 @@
 import { shotLiftCells, towerLiftCells } from "@/app/lib/tower-lift";
 import type { CSSProperties, ReactNode, RefObject } from "react";
 import { C4Sprite } from "@/app/components/cave/c4-sprite";
+import { GroundItems } from "@/app/components/cave/ground-items";
+import { Graves } from "@/app/components/cave/graves";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
+import { ShotImpacts } from "@/app/components/cave/shot-impacts";
 import { ProjectileSprite } from "@/app/components/cave/projectile-sprite";
 import { WallDebris } from "@/app/components/cave/wall-debris";
 import type { BreakingCell } from "@/app/hooks/use-cave-motion";
@@ -53,11 +56,14 @@ export function CameraLayer({ layerRef, view, username, breaking, children }: Pr
           <C4Sprite />
         </div>
       ))}
+      <Graves view={view} />
+      <GroundItems view={view} />
       {view.projectiles.map((projectile, index) => (
         <div key={`shot-${projectile.id ?? index}`} data-at={`${origin.x + projectile.x},${origin.y + projectile.y}`} className="projectile-slide absolute" style={shotPlacement(view, projectile)}>
           <ProjectileSprite projectile={projectile} />
         </div>
       ))}
+      <ShotImpacts view={view} />
       {others.map((other) => (
         <OtherPlayer key={other.username} player={other} lift={towerLiftCells(view, other.floor ?? 0, other.at?.x ?? origin.x + other.x, other.at?.y ?? origin.y + other.y)} />
       ))}
@@ -88,7 +94,7 @@ function Debris({ x, y, char }: { x: number; y: number; char: CellChar }) {
 function OtherPlayer({ player, lift }: { player: VisiblePlayer; lift: number }) {
   return (
     <div data-sprite-of={player.username} data-floor={player.floor ?? 0} className="absolute left-0 top-0" style={{ width: "var(--cell)", height: "var(--cell)" }}>
-      <PlayerSprite sprite={player} at={player.at} lift={lift} />
+      <PlayerSprite sprite={player} lift={lift} />
     </div>
   );
 }

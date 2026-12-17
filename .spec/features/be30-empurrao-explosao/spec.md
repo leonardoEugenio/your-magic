@@ -3,6 +3,8 @@
 > feature: be30-empurrao-explosao
 > status: pronta
 
+<!-- Ajuste direto de 2026-12-12: além do C4, o disparo da Shotgun empurra 1 bloco quem ele acerta (uma vez por disparo), com a mesma regra de empurrão. -->
+
 ## Contexto
 
 Hoje, quando o C4 explode perto de alguém que sobrevive, o boneco é jogado 3

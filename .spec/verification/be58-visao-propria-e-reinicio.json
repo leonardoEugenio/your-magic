@@ -1,0 +1,27 @@
+{
+  "feature": "be58-visao-propria-e-reinicio",
+  "timestamp": "2026-12-12T20:13:36.241Z",
+  "gitRev": "b23551b",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 825,
+  "results": {
+    "AC-544": {
+      "status": "pass",
+      "testName": "be58 — visão própria e reinício @spec:AC-544 o que um parceiro vê continua desconhecido para o outro, e não acompanha quem troca de time @spec:AC-544 o que um parceiro vê continua desconhecido para o outro, e não acompanha quem troca de time",
+      "method": "jest-json"
+    },
+    "AC-545": {
+      "status": "pass",
+      "testName": "be58 — visão própria e reinício @spec:AC-545 a memória de quem viu o buraco mostra o bloco de volta depois do ponto, e nada a mais @spec:AC-545 a memória de quem viu o buraco mostra o bloco de volta depois do ponto, e nada a mais",
+      "method": "jest-json"
+    },
+    "AC-546": {
+      "status": "pass",
+      "testName": "be58 — visão própria e reinício @spec:AC-546 a tela repinta a célula lembrada que mudou fora da visão @spec:AC-546 a tela repinta a célula lembrada que mudou fora da visão",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

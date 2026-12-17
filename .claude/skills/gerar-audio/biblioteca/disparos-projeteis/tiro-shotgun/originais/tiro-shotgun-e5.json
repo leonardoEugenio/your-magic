@@ -1,0 +1,14 @@
+{
+  "categoria": "disparos-projeteis",
+  "efeito": "tiro-shotgun",
+  "variacao": "e5",
+  "prompt": "single pump shotgun blast, loud deep boom with a sharp crack, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 0.88,
+  "sample_rate": 44100,
+  "sha256": "2b4ebb41c839e61796d44d0a1e90968a4ea09754723f7cadeaa471853e26f205",
+  "gerado_em": "2026-12-04T20:24:16.911Z"
+}

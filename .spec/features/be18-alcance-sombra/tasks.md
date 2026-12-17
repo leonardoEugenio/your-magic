@@ -20,7 +20,7 @@
 
 ## T-001 — Ampliar o raio de visão e cobrir com testes [concluida]
 - Refs: US-063, AC-206, AC-207
-- Arquivos: app/types/cave.ts, __tests__/game/vision.test.ts, __tests__/lib/cave-light.test.ts, __tests__/game/be17-luz.test.ts, __tests__/game/c4.test.ts, app/tests/interface-tela.spec.ts, app/tests/caverna.spec.ts, app/tests/forja-revelacao.spec.ts, app/tests/animacoes.spec.ts, app/tests/disparo.spec.ts, app/tests/golpe-automatico.spec.ts, app/tests/animacoes-caverna.spec.ts, app/tests/controles.spec.ts, app/tests/forja.spec.ts
+- Arquivos: app/types/cave.ts, __tests__/game/vision.test.ts, __tests__/lib/cave-light.test.ts, __tests__/game/be17-luz.test.ts, __tests__/game/c4.test.ts, app/tests/interface-tela.spec.ts, app/tests/caverna.spec.ts, app/tests/animacoes.spec.ts, app/tests/golpe-automatico.spec.ts, app/tests/animacoes-caverna.spec.ts, app/tests/controles.spec.ts
 - Notas: A janela passa a ter 21 × 19 células para acomodar nove células de visão em todas as direções; linha de visão continua bloqueando paredes.
 
 ## T-080 — Estender visão e luz até a linha de visão [em-andamento]

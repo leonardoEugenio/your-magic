@@ -1,0 +1,17 @@
+{
+  "categoria": "dash-movimento",
+  "efeito": "passos-terra",
+  "variacao": 4,
+  "prompt": "exactly one isolated footstep, a single heavy boot landing once on soft packed cave dirt, deep low-pitched muffled thud with a tiny soft earth crunch, only one impact then silence, no second step, no walking sequence, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": 4004,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "1f0ef4cd-2d41-4889-87f6-99affe35d244",
+  "duracao_s": 0.5,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "802ad6eaa1f07421e440ff5e19845a368be3a3d6073ac3ca447198245316c904",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/1f0ef4cd-2d41-4889-87f6-99affe35d244.wav",
+  "copiado_em": "2026-12-01T15:35:05.543Z"
+}

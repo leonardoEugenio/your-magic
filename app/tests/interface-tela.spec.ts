@@ -88,15 +88,13 @@ test("@spec:AC-089 a caverna aparece inteira, quadrada, centralizada e é o maio
 });
 
 for (const size of [DESKTOP, PHONE]) {
-  test(`@spec:AC-091 barra de armas e forja ficam abaixo da caverna, inteiras, em ${size.width} × ${size.height}`, async ({ browser }) => {
+  test(`@spec:AC-091 a barra de armas fica abaixo da caverna, inteira, em ${size.width} × ${size.height}`, async ({ browser }) => {
     const page = await enterCave(browser, size);
     const grid = (await page.getByRole("grid", { name: "Caverna" }).boundingBox())!;
     const bar = page.getByRole("list", { name: "Barra de armas" });
-    const forge = page.getByRole("form", { name: "Forja" });
     await expect(bar).toBeVisible();
-    await expect(forge).toBeVisible();
 
-    for (const part of [bar, forge, page.locator("[data-slot]").last(), page.getByRole("button", { name: "Criar arma" })]) {
+    for (const part of [bar, page.locator("[data-slot]").last()]) {
       const box = (await part.boundingBox())!;
       // Inteiro dentro da tela, abaixo da caverna e sem cobrir nenhuma célula.
       expect(box.x).toBeGreaterThanOrEqual(0);
@@ -105,10 +103,6 @@ for (const size of [DESKTOP, PHONE]) {
       expect(box.y).toBeGreaterThanOrEqual(grid.y + grid.height - 1);
       expect(overlaps(box, grid)).toBe(false);
     }
-
-    // Clicável: o campo da forja recebe o foco.
-    await page.getByLabel("Descreva sua arma").click();
-    await expect(page.getByLabel("Descreva sua arma")).toBeFocused();
   });
 }
 

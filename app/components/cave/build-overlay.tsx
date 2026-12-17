@@ -1,5 +1,7 @@
 import type { CSSProperties } from "react";
-import { BUILDABLE_TYPES, STRUCTURES, type BuildableType } from "@/app/types/structure";
+import { BuildCard } from "@/app/components/cave/build-card";
+import type { Team } from "@/app/types/room";
+import type { BuildableType } from "@/app/types/structure";
 
 const cells = (n: number) => `calc(var(--cell) * ${n})`;
 
@@ -38,33 +40,10 @@ export function BuildGhosts({ cells: placed, valid }: { cells: { x: number; y: n
   );
 }
 
-type BarProps = { item: BuildableType; points: number; onPick: (item: BuildableType) => void };
+// O armazém do time (os materiais dele pagam a construção; sem ele não se constrói).
+type BarProps = { item: BuildableType; team: Team; warehouse?: { points: number; industrial: number } };
 
-// Barra do modo construção, embaixo da caverna.
-export function BuildBar({ item, points, onPick }: BarProps) {
-  return (
-    <div
-      data-build-bar
-      className="absolute inset-x-0 bottom-2 z-20 mx-auto flex w-fit flex-col items-center gap-1 rounded bg-black/70 px-3 py-2 text-xs text-violet-100"
-    >
-      <div className="flex gap-2">
-        {BUILDABLE_TYPES.map((type, index) => {
-          const { name, cost } = STRUCTURES[type];
-          return (
-            <button
-              key={type}
-              type="button"
-              aria-pressed={item === type}
-              onMouseDown={(event) => event.preventDefault()}
-              onClick={() => onPick(type)}
-              className={`rounded border-2 px-2 py-1 ${item === type ? "border-amber-300 bg-cave-panel" : "border-cave-stone bg-cave-panel/60"}`}
-            >
-              {index + 1}. {name} <span className={points >= cost ? "text-cave-gold" : "text-red-400"}>({cost})</span>
-            </button>
-          );
-        })}
-      </div>
-      <p>Clique: construir · Botão direito: desmontar (devolve metade) · R: girar a torre (ela fica no lugar de um muro) · C ou Esc: sair</p>
-    </div>
-  );
+// be44: com o modo construção ligado e a roda fechada, o card da peça escolhida (build-card.tsx).
+export function BuildBar({ item, team, warehouse }: BarProps) {
+  return <BuildCard type={item} team={team} warehouse={warehouse} />;
 }

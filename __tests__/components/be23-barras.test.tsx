@@ -9,8 +9,6 @@ const PISTOL: SlotView = {
   weaponType: "projetil",
   description: "",
   price: 6,
-  progress: 6,
-  status: "pronta",
   ammo: 4,
   ammoCapacity: 6,
   ammoCost: 3,
@@ -32,9 +30,11 @@ describe("barras de status (be23)", () => {
     expect(ammoCell).toHaveClass("basis-1/3");
     expect(within(healthCell).getByRole("progressbar", { name: "Vida" })).toBeInTheDocument();
     expect(within(ammoCell).getByRole("progressbar", { name: "Munição" })).toBeInTheDocument();
-    // Ícone, moldura e preenchimento vêm da folha pixelada.
-    const pixelated = Array.from(strip.querySelectorAll<HTMLElement>("span")).filter((el) => el.style.imageRendering === "pixelated");
-    expect(pixelated.length).toBeGreaterThanOrEqual(10);
+    // Ícone, moldura e preenchimento vêm da folha pixelada: vida com ícone, moldura em 3 partes e
+    // preenchimento (5); munição com moldura e preenchimento (4) — antes dela vem a munição da
+    // arma da mão (be44), da folha de itens, fora da barra.
+    const pixelated = Array.from(strip.querySelectorAll<HTMLElement>("[data-bar] span")).filter((el) => el.style.imageRendering === "pixelated");
+    expect(pixelated.length).toBeGreaterThanOrEqual(9);
     expect(pixelated.every((el) => el.style.backgroundImage.includes("/sprites/hud/status.png"))).toBe(true);
     // Cheia de ponta a ponta do vão: o preenchimento começa 2 px (× 2) dentro da ponta da moldura, não depois dela.
     const fillArea = (healthCell.querySelector("[data-part='fill']") as HTMLElement).parentElement!;
@@ -76,9 +76,8 @@ describe("barras de status (be23)", () => {
 
   it("@spec:AC-264 o HUD de cima não tem a vida e o texto de munição não aparece", () => {
     const view = {
-      self: { username: "a", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps: 0, punches: 0, forges: 0, health: 50, dashes: 0 },
+      self: { username: "a", team: "vermelho", facing: "right", weapon: null, weaponType: null, steps: 0, punches: 0, purchases: 0, health: 50, dashes: 0 },
       points: 0,
-      arrowAngle: 0,
     } as unknown as PlayerView;
     const { container } = render(<CaveHud view={view} onSwitchTeam={() => {}} />);
     expect(container.querySelector("[data-hud='top']")).toBeInTheDocument();

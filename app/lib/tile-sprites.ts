@@ -24,17 +24,22 @@ function stoneFrame(prefix: string, front: boolean, rim: boolean): string {
 const STONE_PREFIX: Partial<Record<TileKind, string>> = { wall: "parede", rock: "rocha", dark: "escuro" };
 
 // A Torre de Vigia não vira tile: é um sprite alto, desenhado pela cena da torre (tower-scene.ts).
-const STRUCTURE_FRAME: Partial<Record<StructureType, [string, string]>> = {
+export const STRUCTURE_FRAME: Partial<Record<StructureType, [string, string]>> = {
   muro: ["muro", "muro-rachado"],
   portao: ["portao", "portao-rachado"],
   parede_casa: ["parede-casa", "parede-casa-rachada"],
   porta: ["porta", "porta-rachada"],
   escada: ["escada", "escada"],
+  armazem: ["armazem", "armazem"],
+  armazem_quebrado: ["armazem-quebrado", "armazem-quebrado"],
+  loja: ["loja", "loja"],
 };
 
 function paintFloor(ctx: CanvasRenderingContext2D, props: TileArtProps, left: number, top: number) {
   const { x, y, shadow, flag, mat, structure, bare } = props;
-  drawFrame(ctx, SHEETS.tiles, shadow ? "chao-sombra" : `chao-${cellHash(x, y, 7) % 4}`, left, top);
+  // Dentro da casa o piso é de pedra (be61); fora, o chão da caverna.
+  const ground = bare ? "piso-casa" : "chao";
+  drawFrame(ctx, SHEETS.tiles, shadow ? `${ground}-sombra` : `${ground}-${cellHash(x, y, 7) % 4}`, left, top);
   const plain = !shadow && !flag && !mat && !structure && !bare;
   if (plain && cellHash(x, y, 31) % 100 < DECOR_PERCENT) drawFrame(ctx, SHEETS.tiles, DECOR[cellHash(x, y, 32) % DECOR.length], left, top);
 }
@@ -55,18 +60,22 @@ function paintScrapFloor(ctx: CanvasRenderingContext2D, props: TileArtProps, lef
   }
 }
 
-// Minério na zona do meio fica sobre a pedra escura; nas outras, sobre a parede.
-function stonePrefix(kind: TileKind, x: number): string {
-  if (kind !== "ore") return STONE_PREFIX[kind] ?? "parede";
-  return zoneAt({ width: MAP_WIDTH }, x) === "meio" ? "escuro" : "parede";
+function stonePrefix(kind: TileKind): string {
+  return STONE_PREFIX[kind] ?? "parede";
+}
+
+// Quadro do bloco de minério: sobre a pedra escura na zona do meio, sobre a parede nas outras; 2 variações pela posição.
+function orePrefix(x: number, y: number): string {
+  const stone = zoneAt({ width: MAP_WIDTH }, x) === "meio" ? "minerio-escuro" : "minerio";
+  return `${stone}-${cellHash(x, y, 40) % 2}`;
 }
 
 function paintStone(ctx: CanvasRenderingContext2D, props: TileArtProps, left: number, top: number) {
   const { kind, x, y, front = false, rim = false, cracked, crackStage = 1 } = props;
-  const prefix = stonePrefix(kind, x);
+  // Minério é um bloco próprio (pedra e manchas azuis na mesma textura), com 2 variações pela posição.
+  const prefix = kind === "ore" ? orePrefix(x, y) : stonePrefix(kind);
   // A rocha não tem versão com borda clara.
   drawFrame(ctx, SHEETS.tiles, stoneFrame(prefix, front, prefix === "rocha" ? false : rim), left, top);
-  if (kind === "ore") drawFrame(ctx, SHEETS.tiles, `veios-minerio-${cellHash(x, y, 40) % 2}`, left, top);
   if (cracked && kind === "wall") drawFrame(ctx, SHEETS.tiles, "parede-rachada", left, top);
   // Bloco escuro: a rachadura cresce a cada estágio de vida perdida (be27).
   if (cracked && kind === "dark") drawFrame(ctx, SHEETS.tiles, `escuro-rachado-${crackStage}`, left, top);

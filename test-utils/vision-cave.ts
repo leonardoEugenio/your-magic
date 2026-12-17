@@ -9,7 +9,7 @@ export function makePlayer(id: string, team: Team, x: number, y: number): CavePl
   return {
     id, username: id, team, position: { x, y }, exact: { x, y }, points: 0, facing: "right", aimAngle: 0, lookAngle: 0,
     slots: [punchSlot(), ...Array<null>(SLOT_COUNT - 1).fill(null)], selectedSlot: 0, steps: 0, punches: 0,
-    forges: 0, lastMoveAt: 0, moveTokens: 0, walked: 0, inputSeq: 0, lastPunchAt: 0, health: 100, dashes: 0, reloadReadyAt: -Infinity,
+    purchases: 0, lastMoveAt: 0, moveTokens: 0, walked: 0, inputSeq: 0, lastPunchAt: 0, health: 100, dashes: 0, reloadReadyAt: -Infinity,
     floor: 0, industrial: 0,
   };
 }

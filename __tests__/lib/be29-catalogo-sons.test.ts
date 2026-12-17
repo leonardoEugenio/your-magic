@@ -21,7 +21,7 @@ describe("be29 — catálogo de sons", () => {
     for (const key of TODOS) {
       const spec = SOUND_CATALOG[key];
       expect(soundSpecSchema.safeParse(spec).success).toBe(true);
-      for (const file of spec.files) expect(fs.existsSync(path.join(PUBLICO, `${file}.wav`))).toBe(true);
+      for (const file of spec.files) expect(fs.existsSync(path.join(PUBLICO, `${file}.mp3`))).toBe(true);
     }
   });
 

@@ -1,0 +1,17 @@
+{
+  "categoria": "dash-movimento",
+  "efeito": "passos-terra",
+  "variacao": 4,
+  "prompt": "one single soft footstep on packed dirt ground in a cave, a leather boot step on earth and loose gravel, short muffled crunch followed by silence, quiet and pleasant, close mic, dry, no reverb, no music, no voice, video game footstep sound effect",
+  "seed": 4004,
+  "modelo": "audiocpp-stable-audio-3-sfx",
+  "licenca": "Stability AI Community License",
+  "uso_comercial": "conditional",
+  "id_mirli": "836ffbfc-809d-4524-8a4a-743a5cb30306",
+  "duracao_s": 0.264,
+  "sample_rate": 44100,
+  "canais": 2,
+  "sha256": "47484a796c0ec3b6fefb9077da418618a21d09df9973bc7543c05b9b1e68ecdf",
+  "arquivo_mirli": "/home/jubz/.mirli/sounds/836ffbfc-809d-4524-8a4a-743a5cb30306.wav",
+  "copiado_em": "2026-12-01T14:58:24.219Z"
+}

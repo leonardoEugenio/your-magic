@@ -116,7 +116,8 @@ test("@spec:AC-030 escolher o time deixa só a caverna na tela", async ({ browse
 
   await expect(teamList(page, "Vermelho")).toHaveCount(0);
   await expect(teamList(page, "Azul")).toHaveCount(0);
-  await expect(page.getByRole("button", { name: "Trocar de time" })).toBeVisible();
+  // A troca de time fica no menu do topo (be44).
+  await expect(page.locator('[data-hud="top"]').getByRole("button", { name: "Menu" })).toBeVisible();
 
   // A caverna ocupa a maior parte da altura da tela.
   const grid = await page.getByRole("grid", { name: "Caverna" }).boundingBox();
@@ -128,7 +129,8 @@ test("@spec:AC-031 trocar de time pela caverna", async ({ browser }) => {
   const page = await enterCave(browser);
   await expect(page.locator('[data-cell="r"]')).toHaveCount(1);
 
-  await page.getByRole("button", { name: "Trocar de time" }).click();
+  await page.locator('[data-hud="top"]').getByRole("button", { name: "Menu" }).click();
+  await page.getByRole("dialog", { name: "Menu" }).getByRole("button", { name: "Trocar de time" }).click();
   await expect(teamList(page, "Vermelho")).toBeVisible();
   await page.getByRole("button", { name: "Entrar no Azul" }).click();
 

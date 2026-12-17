@@ -1,0 +1,14 @@
+{
+  "categoria": "disparos-projeteis",
+  "efeito": "tiro-metralhadora",
+  "variacao": "e5",
+  "prompt": "single machine gun shot, one short sharp mechanical bang, metallic snap, tight and dry, close mic, no reverb, no music, no voice, video game turret gunshot sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 0.48,
+  "sample_rate": 44100,
+  "sha256": "5fc7c5d2f9a231fc71c57b479166383268a3d1cf4beaab4b916176af01c705a5",
+  "gerado_em": "2026-12-04T20:24:37.414Z"
+}

@@ -1,0 +1,47 @@
+{
+  "feature": "be60-chat-de-texto",
+  "timestamp": "2026-12-12T21:28:23.304Z",
+  "gitRev": "2aadb68",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 912,
+  "results": {
+    "AC-550": {
+      "status": "pass",
+      "testName": "be60 chat @spec:AC-550 Enter abre, Enter envia e fecha; Esc e texto vazio não enviam @spec:AC-550 Enter abre, Enter envia e fecha; Esc e texto vazio não enviam",
+      "method": "jest-json"
+    },
+    "AC-551": {
+      "status": "pass",
+      "testName": "be60 chat @spec:AC-551 Tab troca entre todos e equipe sem abrir a mochila, e o modo fica lembrado @spec:AC-551 Tab troca entre todos e equipe sem abrir a mochila, e o modo fica lembrado",
+      "method": "jest-json"
+    },
+    "AC-552": {
+      "status": "pass",
+      "testName": "be60 chat no servidor @spec:AC-552 mensagem para todos chega aos dois times com o nome e o time de quem escreveu @spec:AC-552 mensagem para todos chega aos dois times com o nome e o time de quem escreveu",
+      "method": "jest-json"
+    },
+    "AC-553": {
+      "status": "pass",
+      "testName": "be60 chat no servidor @spec:AC-553 mensagem de equipe não chega ao adversário @spec:AC-553 mensagem de equipe não chega ao adversário",
+      "method": "jest-json"
+    },
+    "AC-554": {
+      "status": "pass",
+      "testName": "be60 chat @spec:AC-554 some sem mensagens ou depois de 60 s, e volta com uma nova @spec:AC-554 some sem mensagens ou depois de 60 s, e volta com uma nova",
+      "method": "jest-json"
+    },
+    "AC-555": {
+      "status": "pass",
+      "testName": "be60 chat no servidor @spec:AC-555 recusa mensagem em branco, grande demais ou de modo inválido @spec:AC-555 recusa mensagem em branco, grande demais ou de modo inválido",
+      "method": "jest-json"
+    },
+    "AC-556": {
+      "status": "pass",
+      "testName": "be60 chat @spec:AC-556 na lápide o Enter e o espaço do chat não renascem @spec:AC-556 na lápide o Enter e o espaço do chat não renascem",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

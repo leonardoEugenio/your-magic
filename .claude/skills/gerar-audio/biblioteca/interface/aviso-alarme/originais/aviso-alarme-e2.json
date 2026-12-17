@@ -1,0 +1,14 @@
+{
+  "categoria": "interface",
+  "efeito": "aviso-alarme",
+  "variacao": "e2",
+  "prompt": "urgent short warning signal, two low brass horn blasts, close mic, dry, no reverb, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 1.2,
+  "sample_rate": 44100,
+  "sha256": "a77af8abaaf0aadd6b4c69bc24ace26ea125d49f29ee84fdb613336eb6b9b442",
+  "gerado_em": "2026-12-04T20:25:37.376Z"
+}

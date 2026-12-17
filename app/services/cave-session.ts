@@ -1,45 +1,46 @@
-import { addForgedWeapon, freeSlot, hasPendingWeapon, type ForgeOutcome } from "@/app/game/forge";
-import { reload, stepAutoReloads, stepProjectiles, type ReloadResult } from "@/app/game/projectile";
-import { stepDashes } from "@/app/game/dash";
-import { stepSpins } from "@/app/game/spin";
-import { stepKnockbacks } from "@/app/game/knockback";
-import { normalizeWeapon } from "@/app/game/weapon";
-import type { ForgeErrorCode } from "@/app/lib/room-messages";
-import { defaultWeaponGenerator, type WeaponGenerator } from "@/app/services/weapon-generator";
-import { clearOldExplosions, detonate } from "@/app/game/charge";
-import { buyItem } from "@/app/game/shop";
+import { reload, type ReloadResult } from "@/app/game/projectile";
+import { detonate } from "@/app/game/charge";
+import { buyItem, sellItem } from "@/app/game/shop";
 import { setCheat, topUp } from "@/app/game/cheats";
 import type { CheatId } from "@/app/types/cheats";
+import { stepCave } from "@/app/game/step-cave";
 import { build, dismantle, type BuildResult, type DismantleResult } from "@/app/game/structures";
 import type { BuildableType, TowerDirection } from "@/app/types/structure";
+import { reloadTurret, type TurretReloadResult } from "@/app/game/turret";
+import { healAlly } from "@/app/game/potion";
 import { attack, createCave, cycleSlot, look, move, removePlayer, selectSlot, spawnPlayer, switchTeam } from "@/app/game/cave";
 import { respawnPlayer } from "@/app/game/health";
 import { setAiming } from "@/app/game/scope";
 import { setDrawing } from "@/app/game/draw";
-import { dropFlag, MATCH_RESTART_MS, stepFlags } from "@/app/game/ctf";
+import { dropFlag, grabFlag, MATCH_RESTART_MS } from "@/app/game/ctf";
+import { dockBattery } from "@/app/game/battery-dock";
+import { discardItem, dropHeldItem } from "@/app/game/ground-items";
+import { lootItem, startLooting } from "@/app/game/grave";
+import { transfer, type TransferResult } from "@/app/game/warehouse";
+import type { ResourceId, TransferAmount, TransferDirection } from "@/app/types/resources";
 import { moveItem, quickMove, type ItemRef } from "@/app/game/inventory";
 import { generateMap } from "@/app/game/map";
+import { repair } from "@/app/game/base-buildings";
 import { buildView } from "@/app/game/vision";
-import type { BuyResult, ShopItemId } from "@/app/types/shop";
+import type { BuyResult, SellResult, ShopItemId } from "@/app/types/shop";
 import type { Cave, Notice, PlayerView } from "@/app/types/cave";
-import { stepMiner } from "@/app/game/miner";
 import { drainSounds, soundsHeardBy } from "@/app/game/sound";
 import type { HeardSound, SoundEvent } from "@/app/types/sound";
 import type { Team } from "@/app/types/room";
+import type { LootRule } from "@/app/types/loot";
+import { reportPing } from "@/app/game/roster";
+import { realPlayers } from "@/app/game/dummy";
 
 export type CaveSessionOptions = {
   // Semente do mapa. Sem ela, usa MAP_SEED (ambiente) ou uma semente aleatória.
   seed?: number;
   // Relógio injetável para os testes (milissegundos).
   now?: () => number;
-  // IA que cria as armas. Sem ela, usa o Gemini (ou a IA falsa com WEAPON_AI=fake).
-  generateWeapon?: WeaponGenerator;
+  // be42: bandeiras que um time captura para vencer (a sala escolhe; sem ela, a primeira vence).
+  capturesToWin?: number;
+  // be56: o que se perde ao morrer (a sala escolhe; sem ela, saque completo com materiais).
+  lootRule?: LootRule;
 };
-
-// `detail`: o erro da API da IA, para o toast do jogador (sem a chave).
-export type ForgeReply = ({ ok: true } & ForgeOutcome) | { ok: false; code: ForgeErrorCode; detail?: string };
-
-const DETAIL_MAX_LENGTH = 300;
 
 // A caverna atual e o ciclo de vida dos jogadores nela:
 // entra ao escolher time, renasce ao trocar, sai ao desconectar,
@@ -57,6 +58,9 @@ export type CaveSession = {
   // Inventário: troca dois espaços ou manda um item para o outro lado. Devolve true se mudou.
   moveItem(playerId: string, from: ItemRef, to: ItemRef): boolean;
   quickMove(playerId: string, from: ItemRef): boolean;
+  // be45: vende o item de um espaço (perto da loja da própria casa) ou o joga fora (cai no chão, como o G).
+  sellItem(playerId: string, from: ItemRef): SellResult;
+  discardItem(playerId: string, from: ItemRef): boolean;
   // Arco: começa ou para de puxar a corda. Devolve true se mudou.
   draw(playerId: string, on: boolean): boolean;
   reload(playerId: string): ReloadResult;
@@ -65,19 +69,32 @@ export type CaveSession = {
   step(): boolean;
   selectSlot(playerId: string, slot: number): boolean;
   cycleSlot(playerId: string, delta: 1 | -1): boolean;
-  forgeWeapon(playerId: string, prompt: string): Promise<ForgeReply>;
   // Loja: o servidor decide preço e atributos pelo catálogo.
   buyItem(playerId: string, itemId: ShopItemId): BuyResult;
   // A partida acabou e a tela de resultado já passou: a sala volta para o lobby.
   finished(): boolean;
-  // Tecla G: solta a bandeira. Devolve true se estava com ela.
-  dropFlag(playerId: string): boolean;
+  // Tecla G: solta a bandeira, se estiver com ela, ou o item da mão. Devolve true se largou algo.
+  drop(playerId: string): boolean;
+  // Armazém: passa um recurso do jogador para o armazém (ou de volta), se estiver perto dele.
+  transfer(playerId: string, resource: ResourceId, amount: TransferAmount, direction: TransferDirection): TransferResult;
   // Tecla F: explode os C4 do jogador. Devolve true se havia C4 para explodir.
   detonate(playerId: string): boolean;
+  // Tecla F perto da torreta do próprio time (be39): recarrega. "far" = não há torreta por perto (aí F detona o C4).
+  reloadTurret(playerId: string): TurretReloadResult;
+  // be44, tecla F: pega a bandeira inimiga ao alcance ou, sem ela, encaixa a bateria na mineradora; be54: sem
+  // nada disso, começa a saquear a lápide ao alcance; be61: por último, conserta a construção da base.
+  // Devolve true se fez algo (ou avisou que falta material).
+  interact(playerId: string): boolean;
+  // be54: tira um item da lápide saqueada para um espaço vazio do próprio inventário. Devolve true se tirou.
+  lootItem(playerId: string, graveId: number, from: ItemRef, to: ItemRef): boolean;
+  // be40: tecla F com poção na mão e aliado ferido colado: começa a curar ele. Devolve true se começou.
+  healAlly(playerId: string): boolean;
   // Está na lápide? Morto não anda, não ataca nem compra.
   isDead(playerId: string): boolean;
   // Renasce se o tempo da lápide acabou. Devolve true se renasceu.
   respawn(playerId: string): boolean;
+  // be44: guarda o último ping medido pelo navegador do jogador, que vai para a tabela de jogadores
+  reportPing(playerId: string, ms: number): void;
   // Cheats de teste: setCheat devolve true se mudou (em produção nunca muda);
   // cheatTick repõe os saldos infinitos antes de cada ação do jogador.
   setCheat(playerId: string, id: CheatId, on: boolean): boolean;
@@ -103,13 +120,10 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
   const fixedSeed = options.seed ?? seedFromEnvironment();
   const now = options.now ?? Date.now;
   const newMap = () => generateMap(fixedSeed ?? Math.floor(Math.random() * 2 ** 32));
-  let cave: Cave = createCave(newMap());
+  let cave: Cave = createCave(newMap(), options.capturesToWin, options.lootRule);
   // Número da partida: muda a cada mapa novo (a tela esquece o mapa antigo quando ele muda).
   let round = 1;
   let over = false;
-  const generateWeapon = options.generateWeapon ?? defaultWeaponGenerator();
-  // Jogadores com um pedido à IA em andamento (um por vez).
-  const forging = new Set<string>();
 
   return {
     enter(playerId, username, team) {
@@ -121,8 +135,9 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     leave(playerId) {
       if (!cave.players.has(playerId)) return;
       removePlayer(cave, playerId);
-      if (cave.players.size === 0) {
-        cave = createCave(newMap());
+      // be47: os espantalhos não seguram a partida: sem jogador de verdade, ela recomeça.
+      if (realPlayers(cave).length === 0) {
+        cave = createCave(newMap(), options.capturesToWin, options.lootRule);
         round += 1;
       }
     },
@@ -146,6 +161,16 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       return player !== undefined && quickMove(player, from);
     },
 
+    sellItem(playerId, from) {
+      const player = cave.players.get(playerId);
+      return player ? sellItem(cave, player, from) : "empty";
+    },
+
+    discardItem(playerId, from) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && discardItem(cave, player, from, now());
+    },
+
     draw(playerId, on) {
       const player = cave.players.get(playerId);
       return player !== undefined && setDrawing(player, on, now());
@@ -161,8 +186,8 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     attack(playerId, angle, special) {
       const result = attack(cave, playerId, now(), angle, special);
       // be17: plantar o C4 também muda o que os outros veem (o C4 aparece).
-      // "battery-failed", "ground-full" e "cell-full" (be31) deixam um aviso que precisa ser enviado.
-      return ["broke", "cracked", "swung", "shot", "planted", "battery", "battery-failed", "ground-full", "cell-full"].includes(result);
+      // "ground-full" e "cell-full" (be31) deixam um aviso que precisa ser enviado.
+      return ["broke", "cracked", "swung", "shot", "planted", "ground-full", "cell-full", "healing", "health-full"].includes(result);
     },
 
     reload(playerId) {
@@ -176,15 +201,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
         over = true;
         return false;
       }
-      const flagged = stepFlags(cave, now());
-      const moved = stepProjectiles(cave, now());
-      const dashed = stepDashes(cave, now());
-      const spun = stepSpins(cave, now());
-      const pushed = stepKnockbacks(cave, now());
-      const cleared = clearOldExplosions(cave, now());
-      const reloaded = stepAutoReloads(cave, now());
-      const mined = stepMiner(cave, now());
-      return flagged || moved || dashed || spun || pushed || cleared || reloaded || mined;
+      return stepCave(cave, now);
     },
 
     // Devolve true se a seleção mudou.
@@ -194,32 +211,6 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
 
     cycleSlot(playerId, delta) {
       return cycleSlot(cave, playerId, delta);
-    },
-
-    // Pede a arma à IA e a põe na barra. Sem espaço livre a IA nem é chamada.
-    // Se a IA falhar, nada muda (nem pontos nem barra).
-    async forgeWeapon(playerId, prompt) {
-      const player = cave.players.get(playerId);
-      if (!player) return { ok: false, code: "FORJA_FALHOU" };
-      if (hasPendingWeapon(player)) return { ok: false, code: "CONSTRUCAO_EM_ANDAMENTO" };
-      if (freeSlot(player) === -1) return { ok: false, code: "SEM_ESPACO" };
-      if (forging.has(playerId)) return { ok: false, code: "FORJA_OCUPADA" };
-
-      forging.add(playerId);
-      try {
-        const weapon = normalizeWeapon(await generateWeapon(prompt));
-        // A caverna pode ter sido refeita enquanto a IA pensava.
-        if (!cave.players.has(playerId)) return { ok: false, code: "FORJA_FALHOU" };
-        const outcome = addForgedWeapon(cave, playerId, weapon);
-        if (outcome) return { ok: true, ...outcome };
-        return { ok: false, code: hasPendingWeapon(player) ? "CONSTRUCAO_EM_ANDAMENTO" : "SEM_ESPACO" };
-      } catch (error) {
-        const detail = (error instanceof Error ? error.message : String(error)).slice(0, DETAIL_MAX_LENGTH);
-        console.warn("Falha ao gerar arma:", detail);
-        return { ok: false, code: "FORJA_FALHOU", detail };
-      } finally {
-        forging.delete(playerId);
-      }
     },
 
     build(playerId, item, x, y, direction) {
@@ -235,6 +226,11 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       topUp(cave.players.get(playerId));
     },
 
+    healAlly(playerId) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && healAlly(cave, player, now()) === "started";
+    },
+
     dismantle(playerId, x, y) {
       return dismantle(cave, playerId, x, y);
     },
@@ -247,6 +243,11 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       return cave.players.get(playerId)?.dead !== undefined;
     },
 
+    reportPing(playerId, ms) {
+      const player = cave.players.get(playerId);
+      if (player) reportPing(player, ms);
+    },
+
     respawn(playerId) {
       const player = cave.players.get(playerId);
       return player !== undefined && respawnPlayer(cave, player, now());
@@ -256,15 +257,35 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
       return over;
     },
 
-    dropFlag(playerId) {
+    drop(playerId) {
       const player = cave.players.get(playerId);
-      return player !== undefined && dropFlag(cave, player, now());
+      return player !== undefined && (dropFlag(cave, player, now()) || dropHeldItem(cave, player, now()));
+    },
+
+    transfer(playerId, resource, amount, direction) {
+      return transfer(cave, playerId, resource, amount, direction);
     },
 
     detonate(playerId) {
       if (!cave.charges.some((charge) => charge.ownerId === playerId)) return false;
       detonate(cave, playerId, now());
       return true;
+    },
+
+    reloadTurret(playerId) {
+      return reloadTurret(cave, playerId);
+    },
+
+    interact(playerId) {
+      const player = cave.players.get(playerId);
+      if (!player) return false;
+      const at = now();
+      return grabFlag(cave, player, at) || dockBattery(cave, player, at) || startLooting(cave, player, at) || repair(cave, player);
+    },
+
+    lootItem(playerId, graveId, from, to) {
+      const player = cave.players.get(playerId);
+      return player !== undefined && lootItem(cave, player, graveId, from, to);
     },
 
     viewFor(playerId) {
@@ -289,7 +310,7 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
     },
 
     playerIds() {
-      return [...cave.players.keys()];
+      return realPlayers(cave).map((player) => player.id);
     },
   };
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { memo, useCallback, useState } from "react";
 import { WeaponIcon } from "@/app/components/cave/item-icon";
 import { HudShortcut } from "@/app/components/cave/hud-shortcut";
 import type { PlayerView } from "@/app/types/cave";
@@ -8,9 +8,8 @@ import type { SlotView, WeaponType } from "@/app/types/weapon";
 
 type WeaponBarProps = {
   view: PlayerView;
-  // Abre o inventário (a mochila ao lado da barra) e a loja (a vendinha ao lado dela).
+  // Abre o inventário (a mochila ao lado da barra).
   onOpenBackpack?: () => void;
-  onOpenShop?: () => void;
 };
 
 export const WEAPON_TYPE_LABEL: Record<WeaponType, string> = {
@@ -20,26 +19,6 @@ export const WEAPON_TYPE_LABEL: Record<WeaponType, string> = {
   raio: "raio",
   area: "área",
 };
-
-// Barra de progresso da arma em construção: pontos de matéria já postos / preço.
-function SlotProgress({ slot }: { slot: SlotView }) {
-  const percent = Math.round((slot.progress / slot.price) * 100);
-  return (
-    <span
-      role="progressbar"
-      aria-label={`Construindo ${slot.name}`}
-      aria-valuemin={0}
-      aria-valuemax={slot.price}
-      aria-valuenow={slot.progress}
-      className="relative block h-3 w-full overflow-hidden bg-[#2a1f36] text-[9px] leading-3"
-    >
-      <span className="absolute inset-y-0 left-0 bg-[#a855f7]" style={{ width: `${percent}%` }} />
-      <span className="relative block text-center font-semibold text-white">
-        {slot.progress}/{slot.price}
-      </span>
-    </span>
-  );
-}
 
 function SlotDetails({ slot, id }: { slot: SlotView; id: string }) {
   return (
@@ -51,7 +30,7 @@ function SlotDetails({ slot, id }: { slot: SlotView; id: string }) {
       <strong className="block">{slot.name}</strong>
       {slot.description && <span className="block">{slot.description}</span>}
       <span className="block">Tipo: {WEAPON_TYPE_LABEL[slot.weaponType]}</span>
-      <span className="block">Preço: {slot.price} pontos de matéria</span>
+      <span className="block">Preço: {slot.price} materiais</span>
     </span>
   );
 }
@@ -89,14 +68,15 @@ type SlotCellProps = {
   slot: SlotView | null;
   selected: boolean;
   open: boolean;
-  onOpen: (open: boolean) => void;
+  onOpen: (index: number, open: boolean) => void;
 };
 
-function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps) {
+// memo: a casa só é refeita quando o que ela mostra muda (a tela do servidor chega ~30 vezes por segundo).
+const SlotCell = memo(function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps) {
   const detailsId = `slot-details-${index + 1}`;
   // Mouse por cima ou foco do teclado abrem os detalhes.
-  const show = () => slot && onOpen(true);
-  const hide = () => onOpen(false);
+  const show = () => slot && onOpen(index, true);
+  const hide = () => onOpen(index, false);
   // Paleta da caverna: dourado no selecionado, pedra roxa nos demais.
   const tone = selected
     ? "border-[#fbbf24] bg-[#3b2a4f] text-[#fbbf24] shadow-[0_0_0_2px_#1a1025,0_0_8px_#fbbf24]"
@@ -106,7 +86,6 @@ function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps
     "data-slot": index + 1,
     "data-selected": selected,
     "data-weapon": weapon ?? "",
-    "data-status": slot?.status ?? "",
   };
   return (
     <li
@@ -122,21 +101,21 @@ function SlotCell({ index, weapon, slot, selected, open, onOpen }: SlotCellProps
       <span className="self-start font-bold">{index + 1}</span>
       {weapon ? <SlotIcon slot={slot} weapon={weapon} /> : <EmptySlotIcon />}
       {weapon && <span className="w-full truncate text-center">{weapon}</span>}
-      {slot?.status === "construindo" && <SlotProgress slot={slot} />}
-      {slot?.status === "pronta" && slot.ammo !== null && (
+      {slot && slot.ammo !== null && (
         <span data-ammo className="text-[9px] font-semibold leading-3">{slot.ammo}/{slot.ammoCapacity}</span>
       )}
       {slot && open && <SlotDetails slot={slot} id={detailsId} />}
     </li>
   );
-}
+});
 
-export function WeaponBar({ view, onOpenBackpack = () => {}, onOpenShop = () => {} }: WeaponBarProps) {
+export function WeaponBar({ view, onOpenBackpack = () => {} }: WeaponBarProps) {
   const [openSlot, setOpenSlot] = useState<number | null>(null);
+  const toggleSlot = useCallback((index: number, open: boolean) => setOpenSlot(open ? index : null), []);
   const backpackFull = (view.backpack ?? []).every((slot) => slot !== null);
 
   return (
-    <div className="flex max-w-full items-center gap-1">
+    <div data-hud="weapon-row" className="flex max-w-full items-center gap-1">
       <ol aria-label="Barra de armas" className="flex max-w-full gap-1">
         {view.slots.map((weapon, index) => (
           <SlotCell
@@ -146,13 +125,12 @@ export function WeaponBar({ view, onOpenBackpack = () => {}, onOpenShop = () => 
             slot={view.slotDetails[index]}
             selected={index === view.selectedSlot}
             open={openSlot === index}
-            onOpen={(open) => setOpenSlot(open ? index : null)}
+            onOpen={toggleSlot}
           />
         ))}
       </ol>
       <span className="flex shrink-0 items-center gap-2 pl-2 sm:gap-3 sm:pl-3">
         <HudShortcut frame="mochila" label="Mochila" hotkey="TAB" onOpen={onOpenBackpack} data={{ "data-backpack-button": "" }} warn={backpackFull} />
-        <HudShortcut frame="loja" label="Loja" hotkey="B" onOpen={onOpenShop} />
       </span>
     </div>
   );

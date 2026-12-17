@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowIcon } from "@/app/components/cave/hud-icons";
+import { HighlightBox } from "@/app/components/cave/highlight";
 import type { PlayerView } from "@/app/types/cave";
 
 // Seta grande no alto da área do jogo, centralizada, enquanto a sua bandeira está
@@ -22,7 +23,7 @@ export function FlagArrow({ view, hidden }: { view: PlayerView; hidden: boolean 
           <ArrowIcon className="h-11 w-11" />
         </span>
       </span>
-      <span className="border-2 border-red-500/70 bg-[#1c1326]/85 px-2 py-0.5 text-xs font-bold text-red-200">{label}</span>
+      <HighlightBox tone="danger">{label}</HighlightBox>
     </div>
   );
 }

@@ -1,0 +1,142 @@
+{
+  "feature": "be44-hud-informacoes",
+  "timestamp": "2026-12-02T03:00:17.314Z",
+  "gitRev": "72363d1",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 763,
+  "results": {
+    "AC-430": {
+      "status": "pass",
+      "testName": "só a munição da arma da mão (be44) @spec:AC-430 pistola na mão: antes da barra só o ícone da munição leve com quanto ele leva @spec:AC-430 pistola na mão: antes da barra só o ícone da munição leve com quanto ele leva",
+      "method": "jest-json"
+    },
+    "AC-431": {
+      "status": "pass",
+      "testName": "só a munição da arma da mão (be44) @spec:AC-431 soco (mão vazia): antes da barra o punho, sem contador de munição @spec:AC-431 soco (mão vazia): antes da barra o punho, sem contador de munição",
+      "method": "jest-json"
+    },
+    "AC-432": {
+      "status": "pass",
+      "testName": "só a munição da arma da mão (be44) @spec:AC-432 a faixa de vida e munição não tem largura máxima própria: estica até a fileira de itens @spec:AC-432 a faixa de vida e munição não tem largura máxima própria: estica até a fileira de itens",
+      "method": "jest-json"
+    },
+    "AC-433": {
+      "status": "pass",
+      "testName": "be44 — placar em pixel art @spec:AC-433 desenha o placar com a folha hud/placar e lê o placar pelo leitor de tela @spec:AC-433 desenha o placar com a folha hud/placar e lê o placar pelo leitor de tela",
+      "method": "jest-json"
+    },
+    "AC-434": {
+      "status": "pass",
+      "testName": "be44 — placar em pixel art @spec:AC-434 o lado azul comemora por 1,2 s quando o azul pontua, e o vermelho não @spec:AC-434 o lado azul comemora por 1,2 s quando o azul pontua, e o vermelho não",
+      "method": "jest-json"
+    },
+    "AC-435": {
+      "status": "pass",
+      "testName": "be44 — topo e menu do jogo @spec:AC-435 o topo em pixel art: barra de pedra, FPS/ping na pílula de pedra, recursos na dourada, o placar no meio e o botão dourado do menu @spec:AC-435 o topo em pixel art: barra de pedra, FPS/ping na pílula de pedra, recursos na dourada, o placar no meio e o botão dourado do menu",
+      "method": "jest-json"
+    },
+    "AC-436": {
+      "status": "pass",
+      "testName": "be44 — topo e menu do jogo @spec:AC-436 o ícone do topo pede para abrir o menu, que vem na moldura da loja com Cheats, Trocar de time e Sair da sala @spec:AC-436 o ícone do topo pede para abrir o menu, que vem na moldura da loja com Cheats, Trocar de time e Sair da sala",
+      "method": "jest-json"
+    },
+    "AC-437": {
+      "status": "pass",
+      "testName": "be44 — topo e menu do jogo @spec:AC-437 cada botão do menu chama a sua ação: Cheats, Trocar de time e Sair da sala @spec:AC-437 cada botão do menu chama a sua ação: Cheats, Trocar de time e Sair da sala",
+      "method": "jest-json"
+    },
+    "AC-438": {
+      "status": "fail",
+      "testName": "@spec:AC-438 Esc fecha a loja, o inventário, o mapa, a lista de times ou o modo construção sem abrir o menu @spec:AC-438 Esc fecha a loja, o inventário, o mapa, a lista de times ou o modo construção sem abrir o menu",
+      "method": "jest-json"
+    },
+    "AC-439": {
+      "status": "pass",
+      "testName": "be44 — balões de ajuda @spec:AC-439 o convite da loja aparece num balão de pixel art com a tecla F, em cima da loja do próprio time @spec:AC-439 o convite da loja aparece num balão de pixel art com a tecla F, em cima da loja do próprio time",
+      "method": "jest-json"
+    },
+    "AC-449": {
+      "status": "pass",
+      "testName": "be44 — textos de ajuda e de evento em destaque @spec:AC-449 os balões e os avisos entram quicando e pulsam, dourados para o que dá para fazer e vermelhos para o que falta @spec:AC-449 os balões e os avisos entram quicando e pulsam, dourados para o que dá para fazer e vermelhos para o que falta",
+      "method": "jest-json"
+    },
+    "AC-440": {
+      "status": "pass",
+      "testName": "be44 — posição do armazém e da torreta na view @spec:AC-440 o armazém do time traz a célula do mapa onde ele está @spec:AC-440 o armazém do time traz a célula do mapa onde ele está",
+      "method": "jest-json"
+    },
+    "AC-441": {
+      "status": "pass",
+      "testName": "be44 — roda de construção @spec:AC-441 C abre a roda em pixel art com as peças em círculo (número, nome e preço), o X com C no meio e a ajuda @spec:AC-441 C abre a roda em pixel art com as peças em círculo (número, nome e preço), o X com C no meio e a ajuda",
+      "method": "jest-json"
+    },
+    "AC-442": {
+      "status": "pass",
+      "testName": "be44 — roda de construção @spec:AC-442 clicar numa peça ou apertar o número liga o modo com ela, fecha a roda e toca o clique @spec:AC-442 clicar numa peça ou apertar o número liga o modo com ela, fecha a roda e toca o clique",
+      "method": "jest-json"
+    },
+    "AC-443": {
+      "status": "pass",
+      "testName": "be44 — roda de construção @spec:AC-443 com o modo ligado, segurar C abre a roda; o toque rápido e o X saem do modo; fechar sem escolher toca a espada @spec:AC-443 com o modo ligado, segurar C abre a roda; o toque rápido e o X saem do modo; fechar sem escolher toca a espada",
+      "method": "jest-json"
+    },
+    "AC-444": {
+      "status": "pass",
+      "testName": "be44 — roda de construção @spec:AC-444 com a roda fechada, o número de um espaço com item sai do modo e deixa a tecla seguir; o de um espaço vazio não @spec:AC-444 com a roda fechada, o número de um espaço com item sai do modo e deixa a tecla seguir; o de um espaço vazio não",
+      "method": "jest-json"
+    },
+    "AC-445": {
+      "status": "pass",
+      "testName": "be44 — roda de construção @spec:AC-445 roda-fecha toca espada-corta-ar-v2 e roda-escolhe toca clique-mineradora-v1, no centro, com os arquivos em public/sounds @spec:AC-445 roda-fecha toca espada-corta-ar-v2 e roda-escolhe toca clique-mineradora-v1, no centro, com os arquivos em public/sounds",
+      "method": "jest-json"
+    },
+    "AC-450": {
+      "status": "pass",
+      "testName": "be44 — torreta da roda e card da construção @spec:AC-450 a casa da torreta na roda mostra a torreta inteira da folha hud/construcao, na cor do time @spec:AC-450 a casa da torreta na roda mostra a torreta inteira da folha hud/construcao, na cor do time",
+      "method": "jest-json"
+    },
+    "AC-451": {
+      "status": "pass",
+      "testName": "be44 — torreta da roda e card da construção @spec:AC-451 o card traz o desenho, o nome, o preço, a descrição com a vida e a ajuda dos botões @spec:AC-451 o card traz o desenho, o nome, o preço, a descrição com a vida e a ajuda dos botões",
+      "method": "jest-json"
+    },
+    "AC-446": {
+      "status": "pass",
+      "testName": "be44 — tabela de jogadores @spec:AC-446 abate conta para quem abateu, morte para quem morreu; aliado e mina não contam abate @spec:AC-446 abate conta para quem abateu, morte para quem morreu; aliado e mina não contam abate",
+      "method": "jest-json"
+    },
+    "AC-447": {
+      "status": "pass",
+      "testName": "be44 — tabela de jogadores @spec:AC-447 a view traz a tabela da sala: vermelho primeiro, mais capturas e abates em cima, com o ping informado @spec:AC-447 a view traz a tabela da sala: vermelho primeiro, mais capturas e abates em cima, com o ping informado",
+      "method": "jest-json"
+    },
+    "AC-448": {
+      "status": "pass",
+      "testName": "be44 — tabela de jogadores no menu @spec:AC-448 ao lado dos botões, a tabela Nome | Time | Abates | Mortes | Capturas | Ping, uma linha por jogador @spec:AC-448 ao lado dos botões, a tabela Nome | Time | Abates | Mortes | Capturas | Ping, uma linha por jogador",
+      "method": "jest-json"
+    },
+    "AC-452": {
+      "status": "pass",
+      "testName": "be44 — tecla F na bandeira e na mineradora @spec:AC-452 encostar na bandeira inimiga não pega; F pega @spec:AC-452 encostar na bandeira inimiga não pega; F pega",
+      "method": "jest-json"
+    },
+    "AC-453": {
+      "status": "pass",
+      "testName": "be44 — tecla F na bandeira e na mineradora @spec:AC-453 com a bateria na mochila, F perto do encaixe liga a mineradora e a bateria sai do inventário @spec:AC-453 com a bateria na mochila, F perto do encaixe liga a mineradora e a bateria sai do inventário",
+      "method": "jest-json"
+    },
+    "AC-454": {
+      "status": "pass",
+      "testName": "be44 — balões da bandeira e da mineradora @spec:AC-454 perto da bandeira inimiga, o balão 'F: pegar a bandeira' fica em cima dela; perto do encaixe, 'F: ligar a mineradora' @spec:AC-454 perto da bandeira inimiga, o balão 'F: pegar a bandeira' fica em cima dela; perto do encaixe, 'F: ligar a mineradora'",
+      "method": "jest-json"
+    },
+    "AC-455": {
+      "status": "pass",
+      "testName": "be44 — tecla F na bandeira e na mineradora @spec:AC-455 a ordem do F: cura, torreta, bandeira, mineradora, loja, armazém, C4 @spec:AC-455 a ordem do F: cura, torreta, bandeira, mineradora, loja, armazém, C4",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

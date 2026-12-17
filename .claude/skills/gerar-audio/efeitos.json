@@ -63,6 +63,67 @@
             "volume": 0.8,
             "falloff": "suave"
           }
+        },
+        "machado-golpe": {
+          "duracao_s": 0.8,
+          "prompt": "heavy battle axe swing, deep slow air whoosh ending in a hard heavy thud into the ground, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 7,
+            "fullVolumeRange": 2,
+            "volume": 0.9,
+            "falloff": "suave"
+          }
+        },
+        "machado-giro": {
+          "duracao_s": 1.0,
+          "prompt": "spinning heavy blade whirlwind, three quick deep air swishes in a row, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 7,
+            "fullVolumeRange": 2,
+            "volume": 0.8,
+            "falloff": "suave"
+          }
+        },
+        "picareta-pedra": {
+          "duracao_s": 0.5,
+          "prompt": "iron pickaxe striking hard stone once, sharp short metallic clank with a tiny rock chip, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 8,
+            "fullVolumeRange": 2,
+            "volume": 0.7,
+            "falloff": "suave"
+          }
+        },
+        "golpe-acerta-corpo": {
+          "duracao_s": 0.5,
+          "prompt": "blade hitting flesh and leather armor, short sharp slice with a dull thud, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 7,
+            "fullVolumeRange": 2,
+            "volume": 0.9,
+            "falloff": "suave"
+          }
+        },
+        "morte": {
+          "duracao_s": 0.9,
+          "prompt": "body collapsing to the ground, low thump followed by a short soft airy puff of smoke, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 9,
+            "fullVolumeRange": 2,
+            "volume": 0.9,
+            "falloff": "suave"
+          }
+        },
+        "renascer": {
+          "duracao_s": 1.0,
+          "prompt": "short magical respawn shimmer, soft rising sparkle with one gentle bright chime, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          }
         }
       }
     },
@@ -97,6 +158,16 @@
             "falloff": "linear"
           },
           "_uso": "Toca UMA vez quando um jogador chega a ~10 células da mina (não repete enquanto ele continua por perto). Discreto: volume 0,35."
+        },
+        "c4-planta": {
+          "duracao_s": 0.6,
+          "prompt": "small explosive charge pressed onto a surface, short sticky thud followed by one tiny electronic beep, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1.5,
+            "volume": 0.7,
+            "falloff": "suave"
+          }
         }
       }
     },
@@ -118,8 +189,24 @@
           "prompt": "quick light dodge swish of cloth, short, video game movement sound effect"
         },
         "passos-pedra": {
-          "duracao_s": 1.5,
-          "prompt": "four light footsteps on a stone cave floor, leather boots, dry, video game footsteps"
+          "duracao_s": 1,
+          "prompt": "one single soft footstep on a stone floor, a leather boot step, short muted heel tap followed by silence, quiet and pleasant, close mic, dry, no reverb, no music, no voice, video game footstep sound effect",
+          "audicao": {
+            "range": 5,
+            "fullVolumeRange": 1,
+            "volume": 0.5,
+            "falloff": "suave"
+          }
+        },
+        "passos-terra": {
+          "duracao_s": 1,
+          "prompt": "exactly one isolated footstep, a single heavy boot landing once on soft packed cave dirt, deep low-pitched muffled thud with a tiny soft earth crunch, only one impact then silence, no second step, no walking sequence, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 5.5,
+            "fullVolumeRange": 1,
+            "volume": 0.5,
+            "falloff": "suave"
+          }
         }
       }
     },
@@ -163,6 +250,46 @@
             "volume": 0.9,
             "falloff": "suave"
           }
+        },
+        "tiro-metralhadora": {
+          "duracao_s": 0.4,
+          "prompt": "single machine gun shot, one short sharp mechanical bang, metallic snap, tight and dry, close mic, no reverb, no music, no voice, video game turret gunshot sound effect",
+          "audicao": {
+            "range": 14,
+            "fullVolumeRange": 2,
+            "volume": 1,
+            "falloff": "suave"
+          }
+        },
+        "tiro-shotgun": {
+          "duracao_s": 0.9,
+          "prompt": "single pump shotgun blast, loud deep boom with a sharp crack, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 16,
+            "fullVolumeRange": 3,
+            "volume": 1,
+            "falloff": "suave"
+          }
+        },
+        "tiro-sniper": {
+          "duracao_s": 1.0,
+          "prompt": "single high caliber sniper rifle shot, very sharp powerful crack with a short low tail, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 20,
+            "fullVolumeRange": 3,
+            "volume": 1,
+            "falloff": "suave"
+          }
+        },
+        "arco-puxa": {
+          "duracao_s": 0.8,
+          "prompt": "wooden bow string being drawn back slowly, creaking tension stretch, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 4,
+            "fullVolumeRange": 1,
+            "volume": 0.6,
+            "falloff": "suave"
+          }
         }
       }
     },
@@ -180,6 +307,48 @@
         "cura": {
           "duracao_s": 1.5,
           "prompt": "healing spell, soft warm shimmering chimes rising gently, fantasy video game sound effect"
+        },
+        "cura-refrigerante": {
+          "duracao_s": 1.2,
+          "prompt": "soda can tab pop immediately followed by a long sustained fizzy hiss of carbonated gas escaping, pssssst, continuous, single action, foley, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1.5,
+            "volume": 0.6,
+            "falloff": "suave"
+          }
+        },
+        "cura-plin": {
+          "duracao_s": 0.8,
+          "prompt": "single bright metallic ping, a small steel bell struck once, clean high clear ring that decays quickly and pleasantly, one hit only, close mic, dry, no reverb, no music, no voice, video game healing sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1.5,
+            "volume": 0.6,
+            "falloff": "suave"
+          }
+        },
+        "cura-bolhas": {
+          "duracao_s": 0.8,
+          "referencia": "ref-1",
+          "prompt": "small cluster of air bubbles rising and popping in water, gentle glug, foley, close mic, dry, no reverb, no music, no voice, video game potion drinking sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1.5,
+            "volume": 0.6,
+            "falloff": "suave"
+          }
+        },
+        "cura-bolha-fim": {
+          "duracao_s": 0.2,
+          "referencia": "ref-1",
+          "prompt": "single water bubble plop, one short bloop, foley, close mic, dry, no reverb, no music, no voice, video game healing done sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1.5,
+            "volume": 0.6,
+            "falloff": "suave"
+          }
         }
       }
     },
@@ -244,6 +413,16 @@
             "falloff": "suave"
           },
           "_uso": "Enquanto a mineradora minera: tocar v1 e v2 em sequência, alternando, até o tempo de mineração acabar. Mais baixo que os outros sons da máquina."
+        },
+        "recarga-torreta": {
+          "duracao_s": 1.2,
+          "prompt": "ammunition belt being loaded into a metal turret, rattling bullet links sliding in, then a heavy mechanical latch click locking, dry, close mic, no music, no voice, video game reload sound effect",
+          "audicao": {
+            "range": 6,
+            "fullVolumeRange": 1.5,
+            "volume": 1,
+            "falloff": "suave"
+          }
         }
       }
     },
@@ -271,6 +450,127 @@
             "range": 1,
             "fullVolumeRange": 1,
             "volume": 0.2,
+            "falloff": "linear",
+            "pan": 0
+          }
+        },
+        "menu-clique": {
+          "duracao_s": 0.5,
+          "prompt": "single soft wooden button click, short dull tick, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          }
+        },
+        "menu-abre": {
+          "duracao_s": 0.5,
+          "prompt": "small wooden panel sliding open with a soft paper rustle, short, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          }
+        },
+        "menu-fecha": {
+          "duracao_s": 0.5,
+          "prompt": "small wooden panel closing with a soft thunk, short, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          }
+        },
+        "sem-municao": {
+          "duracao_s": 0.5,
+          "prompt": "empty gun dry fire, single hollow metallic trigger click, close mic, dry, no reverb, no music, no voice, video game sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          }
+        },
+        "aviso-bom": {
+          "duracao_s": 0.8,
+          "prompt": "pleasant short notification chime, two soft rising bell notes, close mic, dry, no reverb, no voice, video game sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          }
+        },
+        "aviso-alarme": {
+          "duracao_s": 1.2,
+          "prompt": "urgent short warning signal, two low brass horn blasts, close mic, dry, no reverb, no voice, video game sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          }
+        },
+        "bandeira-pega": {
+          "duracao_s": 1.0,
+          "prompt": "short heroic pickup sting, two quick rising brass notes, triumphant, close mic, dry, no reverb, no voice, video game sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          }
+        },
+        "bandeira-captura": {
+          "duracao_s": 1.5,
+          "prompt": "short point scored jingle, three bright rising notes with a bell sparkle, close mic, dry, no reverb, no voice, video game sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          }
+        },
+        "partida-comeca": {
+          "duracao_s": 1.5,
+          "prompt": "deep war horn blast signaling the start of a battle, single long horn note, close mic, dry, no reverb, no voice, video game sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          }
+        },
+        "vitoria": {
+          "duracao_s": 3.0,
+          "prompt": "short triumphant victory fanfare, bright brass and drums, clear ending, no voice, video game sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
+            "falloff": "linear",
+            "pan": 0
+          }
+        },
+        "derrota": {
+          "duracao_s": 2.5,
+          "prompt": "short sad defeat jingle, slow descending low brass notes, clear ending, no voice, video game sound effect",
+          "audicao": {
+            "range": 1,
+            "fullVolumeRange": 1,
+            "volume": 0.8,
             "falloff": "linear",
             "pan": 0
           }

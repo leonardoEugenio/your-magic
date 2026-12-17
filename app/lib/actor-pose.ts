@@ -1,4 +1,5 @@
 import { BOW_DRAW } from "@/app/game/draw";
+import { swingOf, windupEnd } from "@/app/lib/swing-pose";
 import type { WeaponArt } from "@/app/lib/weapon-art";
 import type { Direction } from "@/app/types/cave";
 
@@ -13,7 +14,7 @@ export const SWING_MS = 300;
 // O machado é pesado: o golpe dele demora mais para subir e descer.
 export const AXE_SWING_MS = 420;
 export const DASH_MS = 220;
-export const FORGE_MS = 600;
+export const PURCHASE_GLOW_MS = 600;
 export const MUZZLE_MS = 90;
 
 const DIRECTION_NAME: Record<Direction, string> = { down: "baixo", up: "cima", right: "direita", left: "esquerda" };
@@ -36,55 +37,35 @@ export const HAND: Record<Direction, { x: number; y: number }> = {
 
 export type WeaponPose = { rotation: number; dx: number; dy: number; scale: number; flipY: boolean };
 
-const radians = (degrees: number) => (degrees * Math.PI) / 180;
-const lerp = (from: number, to: number, t: number) => from + (to - from) * t;
-
-// Golpe em arco em três tempos: levanta a arma para trás (preparo), desce rápido
-// e com força até o fim do arco (impacto) e volta ao repouso. `angle` é o desvio
-// da mira em graus; `push` avança a arma na direção da mira, em pixels.
-const WINDUP_END = 0.28;
-const IMPACT_END = 0.55;
-const easeOut = (t: number) => 1 - (1 - t) ** 2;
-
-export function swingPhase(u: number): { angle: number; push: number } {
-  if (u < WINDUP_END) {
-    const t = u / WINDUP_END;
-    return { angle: lerp(0, -105, easeOut(t)), push: -2 * t };
-  }
-  if (u < IMPACT_END) {
-    const t = (u - WINDUP_END) / (IMPACT_END - WINDUP_END);
-    return { angle: lerp(-105, 60, t * t), push: lerp(-2, 5, t) };
-  }
-  const t = (u - IMPACT_END) / (1 - IMPACT_END);
-  return { angle: lerp(60, 0, easeOut(t)), push: lerp(5, 0, t) };
-}
-
-// Quanto o boneco avança com o golpe (pixels), forte no impacto.
-export function swingLunge(u: number): number {
-  return 3.5 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - WINDUP_END) / (1 - WINDUP_END))));
-}
-
-// Quanto do rastro do golpe aparece (0 a 1): nasce no impacto e some até o fim.
-export function slashAlpha(u: number): number {
-  if (u < WINDUP_END + 0.05) return 0;
-  return u < IMPACT_END ? 1 : Math.max(0, 1 - (u - IMPACT_END) / (1 - IMPACT_END));
-}
-
 // Arma apontando para a mira. `u` (0 a 1) é o andamento do golpe; sem golpe, `null`.
 // Espada e picareta varrem um arco; pistola e arco recuam; a bomba pula.
-export function weaponPose(art: WeaponArt, aimDegrees: number, u: number | null): WeaponPose {
+// `comboMove`: qual golpe do combo da espada está sendo dado (0 a 3).
+const radians = (degrees: number) => (degrees * Math.PI) / 180;
+// Quanto o cano levanta no coice do tiro, em graus (a shotgun é a que mais chuta).
+const DEFAULT_KICK = 10;
+const GUN_KICK: Record<string, number> = { shotgun: 16, sniper: 7 };
+
+// Quadro do clarão do tiro (folha efeitos/tiros): cada arma tem o seu; `sinceMs` desde o disparo.
+export function muzzleFrame(weaponFrame: string, sinceMs: number): string {
+  const gun = weaponFrame === "shotgun" || weaponFrame === "sniper" ? weaponFrame : "pistola";
+  return `clarao-${gun}-${sinceMs < MUZZLE_MS / 2 ? 0 : 1}`;
+}
+
+export function weaponPose(art: WeaponArt, aimDegrees: number, u: number | null, comboMove = 0): WeaponPose {
   const aim = radians(aimDegrees);
   let rotation = art.motion === "toss" ? 0 : aim - radians(art.baseAngle);
   let push = 0;
   let scale = 1;
   if (u !== null) {
     if (art.motion === "swing") {
-      const swing = swingPhase(u);
+      const swing = swingOf(art.frame, u, comboMove);
       rotation += radians(swing.angle);
       push = swing.push;
-      scale = 1 + 0.3 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - WINDUP_END) / 0.4)));
+      scale = 1 + 0.3 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - windupEnd(art.frame === "machado")) / 0.4)));
     } else if (art.motion === "recoil") {
       push = -3 * (1 - u);
+      // Arma de fogo dá um coice: o cano levanta e volta (mirando para a esquerda, o desenho está espelhado).
+      if (art.muzzle) rotation += radians(GUN_KICK[art.frame] ?? DEFAULT_KICK) * (1 - u) ** 2 * (Math.cos(aim) < 0 ? 1 : -1);
     } else {
       scale = 1 + 0.35 * Math.sin(Math.PI * u);
     }
@@ -94,6 +75,20 @@ export function weaponPose(art: WeaponArt, aimDegrees: number, u: number | null)
   return { rotation, dx: Math.cos(aim) * push, dy: Math.sin(aim) * push, scale: scale * (art.handScale ?? 1), flipY };
 }
 
+// be49: a boca do cano da arma na mão, em pixels a partir dos pés do boneco: a mão, o
+// recuo e o pixel do cano (`art.muzzle`) girado junto com a arma (e espelhado quando
+// ela vira para a esquerda). O clarão do tiro e o cone da dispersão saem daqui.
+export function gunTip(art: WeaponArt, aimDegrees: number, u: number | null, look: Direction): { x: number; y: number } | null {
+  if (!art.muzzle) return null;
+  const pose = weaponPose(art, aimDegrees, u);
+  const across = pose.flipY ? -1 : 1;
+  const ox = (art.muzzle.x - art.grip.x) * pose.scale;
+  const oy = (art.muzzle.y - art.grip.y) * pose.scale * across;
+  const [cos, sin] = [Math.cos(pose.rotation), Math.sin(pose.rotation)];
+  const hand = HAND[look];
+  return { x: hand.x + pose.dx + ox * cos - oy * sin, y: hand.y + pose.dy + ox * sin + oy * cos };
+}
+
 // O soco: o punho vai até 11 pixels à frente da mão e volta.
 export function fistReach(u: number): number {
   return 4 + 7 * Math.sin(Math.PI * u);
@@ -101,7 +96,8 @@ export function fistReach(u: number): number {
 
 // Giro do machado: uma volta a cada SPIN_TURN_MS. O corpo vira junto (cada
 // quadro olha para um lado) e a arma vai na ponta do braço, apontando para fora.
-export const SPIN_TURN_MS = 340;
+// be46: mais rápido (era 340 ms).
+export const SPIN_TURN_MS = 240;
 
 export function spinPose(now: number): { angle: number; look: Direction } {
   const angle = ((now / SPIN_TURN_MS) * 360) % 360;

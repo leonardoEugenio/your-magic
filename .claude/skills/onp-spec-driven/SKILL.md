@@ -124,6 +124,25 @@ fosse o gate mecânico.
    verdadeiro. Isso vale mesmo em tarefas pequenas ou "só um ajuste"; não
    deixe pra depois. Nunca marque a tarefa `[concluida]` com uma rota nova
    ou alterada sem essa atualização.
+8. **A documentação antiga nunca fica mentindo.** Toda mudança que altera,
+   remove ou troca uma regra ou um número que outra spec já descreve (preço,
+   dano, tempo, alcance, vida, tecla, comportamento) atualiza, no MESMO
+   commit, todo lugar que ainda diz o valor velho: critérios de aceite,
+   tabelas de catálogo, suposições, comentários de código e textos que o
+   jogador lê (descrição da loja, balões de ajuda). Isso vale também para
+   ajuste feito direto, sem feature nova. Como atualizar:
+   - **Critério de aceite** passa a dizer o valor de hoje e ganha, logo
+     abaixo do título, `<!-- Alterado por <feature ou commit>: o que mudou
+     (era X) -->`. O código AC-xxx não muda.
+   - **Algo removido** (regra que deixou de existir): o critério diz o novo
+     comportamento (ex.: "a parede fica inteira") com a nota explicando o
+     que saiu; não apague o critério.
+   - **Tabela ou suposição histórica** (o que a feature mudou na época):
+     não reescreva a história; ponha acima dela uma nota com os valores de
+     hoje e onde eles mudaram. Tabela que descreve a regra viva (ex.: vida
+     dos blocos) é corrigida direto, com a nota.
+   - A fonte dos números é o código; a spec nova cita qual AC antigo ela
+     substitui.
 
 ## Auto-dimensionamento
 
@@ -156,6 +175,11 @@ crie `tasks.md` — a fase foi pulada por engano.
   registre a resposta.
 - Rode `onp-spec audit` e leia os problemas apontados (critério incompleto,
   história sem critério, seção ausente...) — eles dizem o que falta.
+- **Procure o que a feature contradiz.** Para cada número ou regra que ela
+  muda, faça `grep` do item e do valor antigo em `.spec/features/*/spec.md`
+  e no código (descrições, comentários). Liste na spec, em uma seção
+  "Documentação que muda", cada AC/tabela/texto antigo afetado — e inclua
+  esses arquivos no `Arquivos:` da tarefa (regra 8 do contrato).
 - Detalhes de escrita: [escrevendo-specs.md](references/escrevendo-specs.md).
 
 ### 2. Projetar (features grandes)
@@ -256,6 +280,12 @@ produto).
   do OpenAPI (`app/lib/openapi/paths/**`) — método, parâmetros, corpo,
   respostas e erros. Confira isso ANTES de marcar `[concluida]`: rota sem
   entrada no Scalar é tarefa incompleta, mesmo com os testes passando.
+- **Mudou ou removeu regra/número? Atualize a documentação antiga no mesmo
+  commit** (regra 8 do contrato). Antes de marcar `[concluida]`, faça `grep`
+  do valor velho nas specs e no código: se ainda aparecer como regra atual
+  (sem nota `Alterado por`), a tarefa está incompleta. Vale também para
+  pedido de ajuste direto, fora de feature ("muda o preço da espada"): o
+  commit leva o código e as specs que citavam o valor velho.
 
 ### 6. Verificar e Auditar (o gate)
 

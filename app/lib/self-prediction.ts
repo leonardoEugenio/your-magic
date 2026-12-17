@@ -1,4 +1,4 @@
-import { MOVE_STEP_MS, stepBody, TURBO_SPEED, type Solid } from "@/app/game/body";
+import { MOVE_STEP_MS, SPIN_SPEED, stepBody, TURBO_SPEED, type Solid } from "@/app/game/body";
 import { isOpenGround } from "@/app/game/blocks";
 import type { CellChar, PlayerView } from "@/app/types/cave";
 import { isTowerCell, passes } from "@/app/types/structure";
@@ -47,7 +47,10 @@ export function viewSolid(view: PlayerView): Solid {
     return (x, y) => !(towers.has(`${x},${y}`) || houses.some((h) => x >= h.x && y >= h.y && x < h.x + h.size && y < h.y + h.size));
   }
   const built = new Map((view.structures ?? []).map((s) => [`${view.origin.x + s.x},${view.origin.y + s.y}`, s]));
+  // be61: o balcão da estação de cura também barra.
+  const stations = new Set((view.stations ?? []).map((s) => `${view.origin.x + s.x},${view.origin.y + s.y}`));
   return (x, y) => {
+    if (stations.has(`${x},${y}`)) return true;
     const structure = built.get(`${x},${y}`);
     // Portão do próprio time deixa passar; o resto das construções bloqueia.
     if (structure) return !passes(structure.type, structure.team, view.team);
@@ -57,8 +60,9 @@ export function viewSolid(view: PlayerView): Solid {
 
 // Um passo previsto. Devolve o número do pedido a mandar ao servidor.
 // Velocidade do passo: dobrada com o cheat de teste "turbo" (o servidor usa a mesma conta).
-// Turbo (cheat de teste) e a armadura vestida (be37), como o servidor faz.
-export const speedOf = (view: PlayerView) => (view.cheats?.includes("turbo") ? TURBO_SPEED : 1) * (view.armorSpeed ?? 1);
+// Turbo (cheat de teste), a armadura vestida (be37) e o giro do machado (be46), como o servidor faz.
+export const speedOf = (view: PlayerView) =>
+  (view.cheats?.includes("turbo") ? TURBO_SPEED : 1) * (view.armorSpeed ?? 1) * (view.self.spinning ? SPIN_SPEED : 1);
 
 // `speed`: 1, ou TURBO_SPEED com o cheat de teste (o servidor usa o mesmo).
 export function predictStep(motion: SelfMotion, dx: number, dy: number, solid: Solid, now: number, speed = 1, vetoed: Solid = () => false): number {

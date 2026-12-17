@@ -1,14 +1,14 @@
 {
   "feature": "be34-sons-construcao-mineradora",
-  "timestamp": "2026-11-30T02:57:27.950Z",
-  "gitRev": "c41fb46",
+  "timestamp": "2026-12-02T20:32:37.154Z",
+  "gitRev": "4b574d8",
   "command": "node scripts/verify-tests.mjs",
   "reporter": "jest-json",
   "exitCode": 1,
-  "testsParsed": 617,
+  "testsParsed": 826,
   "results": {
     "AC-335": {
-      "status": "pass",
+      "status": "fail",
       "testName": "be34 — construção e porta @spec:AC-335 construir um muro aceito registra construcao-colocada na célula; recusado não registra @spec:AC-335 construir um muro aceito registra construcao-colocada na célula; recusado não registra",
       "method": "jest-json"
     },

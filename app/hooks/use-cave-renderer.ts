@@ -1,5 +1,6 @@
 "use client";
 
+import { hitStopped } from "@/app/lib/hit-stop";
 import { useEffect, useLayoutEffect, useRef, type RefObject } from "react";
 import { createCaveScene, type SceneInput } from "@/app/lib/cave-scene";
 import type { Explored } from "@/app/lib/explored";
@@ -8,6 +9,7 @@ import { selfPosition, type SelfMotion } from "@/app/lib/self-prediction";
 import { advance, createMover, setTarget, type Mover } from "@/app/lib/smooth-motion";
 import { approachZoom, cellSize, centeredCamera, measure, placeDom, zoomFor, type Layout } from "@/app/lib/cave-layout";
 import type { LaserAim } from "@/app/lib/aim-laser";
+import { heldAimedInaccuracyOf, heldInaccuracyOf } from "@/app/lib/scope-view";
 import { createQualityWatch } from "@/app/lib/quality";
 import type { PlayerView } from "@/app/types/cave";
 
@@ -42,6 +44,8 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
   const aim = useRef(lookAngle);
   const scoped = useRef(scope);
   const zoom = useRef(1);
+  // Tamanho da célula na última medida do laço de quadros (0 = ainda não mediu).
+  const measuredCell = useRef(0);
 
   // Cada view nova: alvos novos para a câmera e para os outros jogadores.
   useLayoutEffect(() => {
@@ -61,7 +65,9 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
     }
     // Quem saiu da visão é esquecido; ao voltar, aparece direto no lugar.
     for (const name of others.current.keys()) if (!seen.has(name)) others.current.delete(name);
-    placeDom(cellSize(frame.current), cameraLayer.current, camera.current, others.current, zoom.current);
+    // A medida guardada pelo laço: ler o tamanho aqui, logo depois de o React mexer na página, forçaria
+    // o navegador a refazer o layout na hora a cada tela que chega.
+    placeDom(measuredCell.current || cellSize(frame.current), cameraLayer.current, camera.current, others.current, zoom.current);
     syncScene.current?.();
   });
 
@@ -138,6 +144,8 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
         // O horário do quadro pode vir antes do último lido: nunca anda para trás.
         const elapsed = Math.max(0, now - last);
         last = Math.max(last, now);
+        // Pausa do acerto: a tela segura o mesmo quadro por um instante (só o desenho espera).
+        if (hitStopped(now)) return;
         watchQuality(elapsed);
         advance(camera.current, elapsed);
         zoom.current = approachZoom(zoom.current, zoomFor(scoped.current), elapsed, scoped.current?.scope.zoomMs);
@@ -148,7 +156,7 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
         // Bonecos e bandeiras animam (quadro do corpo, arma, bandeira tremulando).
         const view = input.current.view;
         const self = selfMotion?.ready ? selfPosition(selfMotion, now) : (view.selfAt ?? null);
-        const animated = scene.update(now, { self, others: others.current, lookAngle: aim.current, selfDrawSince: drawStart?.current }, scoped.current);
+        const animated = scene.update(now, { self, others: others.current, lookAngle: aim.current, selfDrawSince: drawStart?.current }, scoped.current, heldInaccuracyOf(view), scoped.current && heldAimedInaccuracyOf(view));
         const frameElement = frame.current;
         if (!frameElement) return;
         // O canvas cobre a tela; a janela fica centralizada na área do jogo.
@@ -156,6 +164,7 @@ export function useCaveRenderer({ host, frame, cameraLayer, view, explored, shad
         // a refazer o layout da página logo depois de cada view.
         layout ??= measure(hostElement, frameElement);
         const { cell, left, top, width, height } = layout;
+        measuredCell.current = cell;
         if (cell === 0) return;
         const where = [camera.current.x, camera.current.y, cell, zoom.current, left, top, width, height, ...[...others.current.values()].flatMap((m) => [m.x, m.y])].join();
         if (where === placed && !dirty && !animated) return;

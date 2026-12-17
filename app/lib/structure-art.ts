@@ -112,7 +112,49 @@ const towerPlatform: Painter = (team) => [
   rect(6, 6, 4, 4, "#e8c547"),
 ];
 
+// be39: a torreta (reserva até a arte carregar; por cima vai o sprite de turret-scene.ts).
+const turret: Painter = (team) => [
+  rect(1, 2, 14, 13, INK),
+  rect(2, 3, 12, 11, "#8b93a7"),
+  rect(2, 5, 12, 2, TEAM_COLOR[team]),
+  rect(6, 7, 4, 4, "#3f3a52"),
+  rect(10, 8, 5, 2, "#c9cfdb"),
+];
+
+// Armazém (reserva até a arte carregar): caixote de madeira com a faixa do time e um barril de metal ao lado.
+const warehouse: Painter = (team) => [
+  rect(1, 6, 10, 9, INK),
+  rect(2, 7, 8, 7, "#a46c3a"),
+  rect(2, 7, 8, 2, "#d89e5e"),
+  rect(2, 10, 8, 2, TEAM_COLOR[team]),
+  rect(11, 6, 4, 9, INK),
+  rect(12, 7, 2, 7, "#b8c4d8"),
+];
+
+// be61: o armazém por consertar (reserva): o caixote aberto, tábuas soltas e o barril tombado.
+const brokenWarehouse: Painter = (team) => [
+  rect(1, 10, 9, 5, INK),
+  rect(2, 11, 7, 3, "#6e4f30"),
+  rect(2, 12, 3, 1, TEAM_COLOR[team]),
+  rect(3, 7, 2, 3, "#a46c3a"),
+  rect(7, 8, 4, 1, "#a46c3a"),
+  rect(9, 12, 6, 3, INK),
+  rect(10, 13, 4, 1, "#7d8799"),
+];
+
+// Loja da casa (reserva até a arte carregar): balcão de madeira com o toldo na cor do time.
+const shop: Painter = (team) => [
+  rect(1, 1, 14, 14, INK),
+  rect(2, 2, 12, 4, TEAM_COLOR[team]),
+  rect(2, 8, 12, 6, "#a46c3a"),
+  rect(2, 8, 12, 1, "#d89e5e"),
+  rect(7, 6, 2, 2, "#f2c24a"),
+];
+
 const ART: Record<string, Painter> = {
+  "structure/armazem": warehouse,
+  "structure/armazem_quebrado": brokenWarehouse,
+  "structure/loja": shop,
   "structure/muro": wall,
   "structure/portao": gate,
   "structure/parede_casa": houseWall,
@@ -120,6 +162,7 @@ const ART: Record<string, Painter> = {
   "structure/escada": stairs,
   "structure/torre_entrada": towerEntrance,
   "structure/torre_plataforma": towerPlatform,
+  "structure/torreta": turret,
 };
 
 // Rachaduras por cima quando a construção já perdeu metade da vida.

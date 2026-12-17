@@ -93,7 +93,7 @@ function sweep(cave: Cave, player: CavePlayer, dash: DashState): void {
 function hit(cave: Cave, player: CavePlayer, dash: DashState, enemy: CavePlayer): void {
   const taken = dash.hits[enemy.id] ?? 0;
   if (taken >= (dash.weapon.dashHitsPerEnemy ?? 1)) return;
-  damagePlayer(cave, player, enemy, playerDamageOf(dash.weapon), { how: "weapon", weapon: dash.weapon.name });
+  damagePlayer(cave, player, enemy, dash.weapon.dashPlayerDamage ?? playerDamageOf(dash.weapon), { how: "weapon", weapon: dash.weapon.name });
   dash.hits[enemy.id] = taken + 1;
   // be37: a resistência a empurrão da armadura encurta o empurrão.
   const push = resistedPushCells(dash.weapon.dashKnockback ?? 0, wornArmor(enemy));

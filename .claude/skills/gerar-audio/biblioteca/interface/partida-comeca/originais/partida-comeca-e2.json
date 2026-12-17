@@ -1,0 +1,14 @@
+{
+  "categoria": "interface",
+  "efeito": "partida-comeca",
+  "variacao": "e2",
+  "prompt": "deep war horn blast signaling the start of a battle, single long horn note, close mic, dry, no reverb, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 1.48,
+  "sample_rate": 44100,
+  "sha256": "de33c706a9653f348498f217b82a5022a18b64ba96ef062915598cdd70c31165",
+  "gerado_em": "2026-12-04T20:25:57.902Z"
+}

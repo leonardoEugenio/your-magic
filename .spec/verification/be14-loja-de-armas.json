@@ -27,11 +27,6 @@
       "testName": "loja no servidor @spec:AC-139 item fora do catálogo é recusado como mensagem inválida @spec:AC-139 item fora do catálogo é recusado como mensagem inválida",
       "method": "jest-json"
     },
-    "AC-140": {
-      "status": "pass",
-      "testName": "forja por IA desligada por padrão @spec:AC-140 sem a chave NEXT_PUBLIC_WEAPON_FORGE a forja não aparece; só com 'on' @spec:AC-140 sem a chave NEXT_PUBLIC_WEAPON_FORGE a forja não aparece; só com 'on'",
-      "method": "jest-json"
-    },
     "AC-141": {
       "status": "fail",
       "testName": "catálogo da loja @spec:AC-141 Picareta quebra a parede inteira num golpe e dá 1 ponto de matéria @spec:AC-141 Picareta quebra a parede inteira num golpe e dá 1 ponto de matéria",

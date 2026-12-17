@@ -1,0 +1,37 @@
+{
+  "feature": "be52-loja-industrial-no-card",
+  "timestamp": "2026-12-02T21:54:28.038Z",
+  "gitRev": "d62d752",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 833,
+  "results": {
+    "AC-504": {
+      "status": "pass",
+      "testName": "be52 — preços da loja @spec:AC-504 espada sai só com matéria @spec:AC-504 espada sai só com matéria",
+      "method": "jest-json"
+    },
+    "AC-505": {
+      "status": "pass",
+      "testName": "be52 — preços da loja @spec:AC-505 a Espada custa 12 de matéria @spec:AC-505 a Espada custa 12 de matéria",
+      "method": "jest-json"
+    },
+    "AC-506": {
+      "status": "pass",
+      "testName": "be52 — industrial no card da loja @spec:AC-506 o card da Pistola mostra 14 de matéria e 5 de industrial; o da Espada só a matéria @spec:AC-506 o card da Pistola mostra 14 de matéria e 5 de industrial; o da Espada só a matéria",
+      "method": "jest-json"
+    },
+    "AC-507": {
+      "status": "pass",
+      "testName": "be52 — preços da construção @spec:AC-507 muro custa 5 de matéria do armazém @spec:AC-507 muro custa 5 de matéria do armazém",
+      "method": "jest-json"
+    },
+    "AC-508": {
+      "status": "pass",
+      "testName": "be52 — C4 contra o muro @spec:AC-508 1 C4 derruba só o muro de lado; o da diagonal, o portão e o muro a 2 blocos ficam de pé @spec:AC-508 1 C4 derruba só o muro de lado; o da diagonal, o portão e o muro a 2 blocos ficam de pé",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

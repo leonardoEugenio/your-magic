@@ -5,6 +5,9 @@ import { parseClientMessage, type ClientMessage } from "@/app/lib/room-messages"
 import { createCaveSession, type CaveSession } from "@/app/services/cave-session";
 import { handleGameMessage, type Game } from "@/app/services/game-messages";
 import { createViewSender, send } from "@/app/services/view-sender";
+import { sendChat } from "@/app/services/chat-sender";
+import { acceptsViewDelta } from "@/app/lib/view-delta";
+import type { LootRule } from "@/app/types/loot";
 
 export const TICK_MS = 50;
 
@@ -14,17 +17,20 @@ export const TICK_MS = 50;
 
 type Room = { lobby: Lobby; sockets: Map<string, WebSocket>; game?: Game };
 
-export function attachRoomSocket(wss: WebSocketServer, newSession: () => CaveSession = createCaveSession) {
+// `newSession` recebe a meta de bandeiras (be42) e a regra de saque (be56) da sala.
+export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWin: number, lootRule: LootRule) => CaveSession = (capturesToWin, lootRule) => createCaveSession({ capturesToWin, lootRule })) {
   const rooms = new Map<string, Room>();
   const roomOf = new Map<string, Room>();
+  // Jogadores cujo navegador pediu a tela em pedaços (view-delta.ts).
+  const inPieces = new Set<string>();
 
   const fail = (socket: WebSocket, error: LobbyError) => send(socket, { type: "error", code: error, message: LOBBY_ERROR_MESSAGES[error] });
   const publicRooms = () => [...rooms.values()].filter((room) => !room.lobby.isPrivate).map((room) => lobbySummary(room.lobby));
   const broadcastLobby = (room: Room) => room.sockets.forEach((socket, id) => send(socket, { type: "lobby", lobby: lobbyView(room.lobby, id) }));
 
   function startGame(room: Room) {
-    const cave = newSession();
-    room.game = { cave, views: createViewSender(room.sockets, cave), aimPending: false };
+    const cave = newSession(room.lobby.capturesToWin, room.lobby.lootRule);
+    room.game = { cave, views: createViewSender(room.sockets, cave, (id) => inPieces.has(id)), aimPending: false };
     room.lobby.phase = "playing";
     for (const player of room.lobby.players.values()) cave.enter(player.id, player.username, player.team);
     broadcastLobby(room);
@@ -72,7 +78,7 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: () => CaveSes
     if (message.type === "createRoom") {
       leave(playerId);
       const code = newCode((candidate) => rooms.has(candidate));
-      const result = createLobby(code, { id: playerId, username: message.username.trim() }, { name: message.name, isPrivate: message.isPrivate, password: message.password });
+      const result = createLobby(code, { id: playerId, username: message.username.trim() }, { name: message.name, isPrivate: message.isPrivate, password: message.password, capturesToWin: message.capturesToWin, lootRule: message.lootRule });
       if (!result.ok) return fail(socket, result.error), true;
       const room: Room = { lobby: result.value, sockets: new Map() };
       rooms.set(code, room);
@@ -95,6 +101,11 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: () => CaveSes
       return true;
     }
     const room = roomOf.get(playerId);
+    if (message.type === "chat") {
+      // Só durante a partida.
+      if (room?.game) sendChat(room, playerId, message.channel, message.text);
+      return true;
+    }
     if (message.type === "lobbyTeam" && room) {
       const result = setLobbyTeam(room.lobby, playerId, message.team);
       if (!result.ok) return fail(socket, result.error), true;
@@ -137,8 +148,9 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: () => CaveSes
     rooms.forEach((room) => room.game?.views.dispose());
   });
 
-  wss.on("connection", (socket) => {
+  wss.on("connection", (socket, request?: { url?: string }) => {
     const playerId = randomUUID();
+    if (acceptsViewDelta(request?.url)) inPieces.add(playerId);
 
     socket.on("message", (data) => {
       const message = parseClientMessage(String(data));
@@ -146,12 +158,18 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: () => CaveSes
         send(socket, { type: "error", code: "MENSAGEM_INVALIDA", message: "Mensagem inválida" });
         return;
       }
-      if (message.type === "ping") return send(socket, { type: "pong", t: message.t });
+      if (message.type === "ping") {
+        if (message.last !== undefined) roomOf.get(playerId)?.game?.cave.reportPing(playerId, message.last);
+        return send(socket, { type: "pong", t: message.t });
+      }
       if (handleRoomMessage(socket, playerId, message)) return;
       const game = roomOf.get(playerId)?.game;
       if (game) handleGameMessage(game, socket, playerId, message);
     });
 
-    socket.on("close", () => leave(playerId));
+    socket.on("close", () => {
+      leave(playerId);
+      inPieces.delete(playerId);
+    });
   });
 }

@@ -5,9 +5,8 @@ import { startDash } from "@/app/game/dash";
 import { placeBattery, PRODUCE_MS, stepMiner } from "@/app/game/miner";
 import { stepProjectiles } from "@/app/game/projectile";
 import { drainSounds, emitSound, soundsHeardBy } from "@/app/game/sound";
-import { normalizeWeapon } from "@/app/game/weapon";
+import { testWeapon } from "@/test-utils/weapon";
 import { SOUND_CATALOG } from "@/app/lib/sound-catalog";
-import { punchValues } from "@/app/lib/weapon-schema";
 import { createCaveSession } from "@/app/services/cave-session";
 import { STARTING_PUNCH, type Cave } from "@/app/types/cave";
 import type { Weapon } from "@/app/types/weapon";
@@ -19,8 +18,8 @@ function range(name: string) {
   const ctx = setup();
   for (let y = 2; y <= 6; y++) for (let x = 2; x <= 17; x++) if (ctx.cave.map.cells[y * 20 + x] === "#") setCell(ctx.cave.map, x, y, ".");
   place(ctx.p1, 3, 3);
-  const weapon = { ...normalizeWeapon({ ...punchValues(), name, weapon_type: "projetil", damage: 1, max_range: 10, projectile_speed: 10, ammo_capacity: 6, ammo_cost: 1 }), price: 1, playerDamage: 10 } as Weapon;
-  ctx.p1.slots[1] = { weapon, progress: 1, ammo: 6 };
+  const weapon = { ...testWeapon({ name, weapon_type: "projetil", damage: 1, max_range: 10, projectile_speed: 10, ammo_capacity: 6, ammo_cost: 1 }), price: 1, playerDamage: 10 } as Weapon;
+  ctx.p1.slots[1] = { weapon, ammo: 6 };
   selectSlot(ctx.cave, "p1", 1);
   return ctx;
 }
@@ -89,7 +88,7 @@ describe("be29 — o motor registra o som de cada ação", () => {
 
     const mina = inNoMansLand();
     place(mina.p1, 60, 6);
-    mina.p1.slots[1] = { weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, progress: 0, ammo: 0 };
+    mina.p1.slots[1] = { weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, ammo: 0 };
     placeBattery(mina.cave, mina.p1, 1000);
     drainSounds(mina.cave);
     stepMiner(mina.cave, 1000 + PRODUCE_MS - 1);
@@ -119,7 +118,7 @@ describe("be29 — cada jogador recebe só o que ouve", () => {
     expect(drainSounds(cave)).toHaveLength(1);
     expect(drainSounds(cave)).toEqual([]);
 
-    const session = createCaveSession({ seed: 42, now: () => 1000, generateWeapon: async () => STARTING_PUNCH });
+    const session = createCaveSession({ seed: 42, now: () => 1000 });
     session.enter("p1", "merlin", "vermelho");
     const at = session.viewFor("p1")!.selfAt!;
     const eventos = [{ id: 7, key: "bomba" as const, position: { x: at.x + 3, y: at.y - 4 } }];

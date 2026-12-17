@@ -216,7 +216,7 @@
     "y": 0
    }
   },
-  "tapete": {
+  "armazem": {
    "frame": {
     "x": 17,
     "y": 25,
@@ -240,7 +240,7 @@
     "y": 0
    }
   },
-  "telhado": {
+  "armazem-quebrado": {
    "frame": {
     "x": 34,
     "y": 25,
@@ -264,9 +264,81 @@
     "y": 0
    }
   },
-  "bandeira-0": {
+  "loja": {
    "frame": {
     "x": 51,
+    "y": 25,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "tapete": {
+   "frame": {
+    "x": 68,
+    "y": 25,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "telhado": {
+   "frame": {
+    "x": 85,
+    "y": 25,
+    "w": 16,
+    "h": 16
+   },
+   "rotated": false,
+   "trimmed": false,
+   "spriteSourceSize": {
+    "x": 0,
+    "y": 0,
+    "w": 16,
+    "h": 16
+   },
+   "sourceSize": {
+    "w": 16,
+    "h": 16
+   },
+   "anchor": {
+    "x": 0,
+    "y": 0
+   }
+  },
+  "bandeira-0": {
+   "frame": {
+    "x": 102,
     "y": 25,
     "w": 16,
     "h": 24
@@ -290,7 +362,7 @@
   },
   "bandeira-1": {
    "frame": {
-    "x": 68,
+    "x": 119,
     "y": 25,
     "w": 16,
     "h": 24
@@ -314,8 +386,8 @@
   },
   "bandeira-2": {
    "frame": {
-    "x": 85,
-    "y": 25,
+    "x": 0,
+    "y": 50,
     "w": 16,
     "h": 24
    },
@@ -338,8 +410,8 @@
   },
   "bandeira-3": {
    "frame": {
-    "x": 102,
-    "y": 25,
+    "x": 17,
+    "y": 50,
     "w": 16,
     "h": 24
    },
@@ -375,7 +447,7 @@
   "format": "RGBA8888",
   "size": {
    "w": 135,
-   "h": 49
+   "h": 74
   },
   "scale": "1"
  }

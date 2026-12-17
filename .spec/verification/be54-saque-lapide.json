@@ -1,0 +1,57 @@
+{
+  "feature": "be54-saque-lapide",
+  "timestamp": "2026-12-04T22:35:50.592Z",
+  "gitRev": "98926aa",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 851,
+  "results": {
+    "AC-513": {
+      "status": "pass",
+      "testName": "be54 lápide ao morrer @spec:AC-513 ao morrer, os itens e metade dos materiais vão para a lápide e ele renasce só com o soco @spec:AC-513 ao morrer, os itens e metade dos materiais vão para a lápide e ele renasce só com o soco",
+      "method": "jest-json"
+    },
+    "AC-514": {
+      "status": "pass",
+      "testName": "be54 lápide ao morrer @spec:AC-514 a lápide some 1 minuto depois de cair, com o que tiver dentro @spec:AC-514 a lápide some 1 minuto depois de cair, com o que tiver dentro",
+      "method": "jest-json"
+    },
+    "AC-515": {
+      "status": "pass",
+      "testName": "be54 lápide ao morrer @spec:AC-515 o mapa guarda no máximo 10 lápides; a mais antiga sai @spec:AC-515 o mapa guarda no máximo 10 lápides; a mais antiga sai",
+      "method": "jest-json"
+    },
+    "AC-516": {
+      "status": "pass",
+      "testName": "be54 lápide e saque na tela @spec:AC-516 a tela desenha a lápide que vem na view, presa ao mapa @spec:AC-516 a tela desenha a lápide que vem na view, presa ao mapa",
+      "method": "jest-json"
+    },
+    "AC-517": {
+      "status": "pass",
+      "testName": "be54 lápide e saque na tela @spec:AC-517 perto da lápide, o balão em cima dela diz F: Saquear corpo e o F vai para o servidor @spec:AC-517 perto da lápide, o balão em cima dela diz F: Saquear corpo e o F vai para o servidor",
+      "method": "jest-json"
+    },
+    "AC-518": {
+      "status": "pass",
+      "testName": "be54 lápide e saque na tela @spec:AC-518 saqueando, o balão conta os segundos; o painel Lápide de {nome} mostra os itens @spec:AC-518 saqueando, o balão conta os segundos; o painel Lápide de {nome} mostra os itens",
+      "method": "jest-json"
+    },
+    "AC-519": {
+      "status": "pass",
+      "testName": "be54 saquear a lápide @spec:AC-519 afastar, morrer ou pegar a bandeira cancela o saque sem dar nada @spec:AC-519 afastar, morrer ou pegar a bandeira cancela o saque sem dar nada",
+      "method": "jest-json"
+    },
+    "AC-520": {
+      "status": "pass",
+      "testName": "be54 lápide e saque na tela @spec:AC-520 arrastar um item da lápide para um espaço do inventário pede o item ao servidor @spec:AC-520 arrastar um item da lápide para um espaço do inventário pede o item ao servidor",
+      "method": "jest-json"
+    },
+    "AC-521": {
+      "status": "pass",
+      "testName": "be54 lápide e saque na tela @spec:AC-521 sem o saque feito (ou longe), o inventário não mostra o painel da lápide @spec:AC-521 sem o saque feito (ou longe), o inventário não mostra o painel da lápide",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

@@ -1,0 +1,14 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "renascer",
+  "variacao": "e4",
+  "prompt": "short magical respawn shimmer, soft rising sparkle with one gentle bright chime, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 1,
+  "sample_rate": 44100,
+  "sha256": "9a1de8a338cc4884c71943c1b6e15abec9c075d83ca242a0e367f71a6a80b74a",
+  "gerado_em": "2026-12-04T20:24:09.050Z"
+}

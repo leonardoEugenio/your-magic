@@ -1,0 +1,14 @@
+{
+  "categoria": "interface",
+  "efeito": "sem-municao",
+  "variacao": "e2",
+  "prompt": "empty gun dry fire, single hollow metallic trigger click, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 0.48,
+  "sample_rate": 44100,
+  "sha256": "508d6dbc8c4870186e52eec51bd83756f13fb0fae69c431cb3de6efe217ca9ae",
+  "gerado_em": "2026-12-04T20:25:24.021Z"
+}

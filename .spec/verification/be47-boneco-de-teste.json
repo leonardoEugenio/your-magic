@@ -1,0 +1,47 @@
+{
+  "feature": "be47-boneco-de-teste",
+  "timestamp": "2026-12-02T16:24:23.836Z",
+  "gitRev": "4f9270d",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 795,
+  "results": {
+    "AC-473": {
+      "status": "pass",
+      "testName": "be47 — espantalho de teste ao lado da casa @spec:AC-473 cada casa tem um espantalho no quintal, com 100 de vida, fora do placar @spec:AC-473 cada casa tem um espantalho no quintal, com 100 de vida, fora do placar",
+      "method": "jest-json"
+    },
+    "AC-474": {
+      "status": "pass",
+      "testName": "be47 — espantalho de teste ao lado da casa @spec:AC-474 bater no espantalho tira a vida do golpe e conta um acerto; o outro time não o fere @spec:AC-474 bater no espantalho tira a vida do golpe e conta um acerto; o outro time não o fere",
+      "method": "jest-json"
+    },
+    "AC-475": {
+      "status": "pass",
+      "testName": "be47 — espantalho de teste ao lado da casa @spec:AC-475 o espantalho morre, volta em 2 s com a vida cheia e não conta no placar @spec:AC-475 o espantalho morre, volta em 2 s com a vida cheia e não conta no placar",
+      "method": "jest-json"
+    },
+    "AC-476": {
+      "status": "pass",
+      "testName": "be47 — espantalho de teste ao lado da casa @spec:AC-476 o dash fere o espantalho sem empurrá-lo, e a torreta não atira nele @spec:AC-476 o dash fere o espantalho sem empurrá-lo, e a torreta não atira nele",
+      "method": "jest-json"
+    },
+    "AC-477": {
+      "status": "pass",
+      "testName": "be47 — o dano aparece em cima do espantalho @spec:AC-477 cada queda de vida mostra -N que some em menos de 1 s; vida subindo não mostra @spec:AC-477 cada queda de vida mostra -N que some em menos de 1 s; vida subindo não mostra",
+      "method": "jest-json"
+    },
+    "AC-478": {
+      "status": "pass",
+      "testName": "be47 — arte do espantalho @spec:AC-478 morto, o espantalho pisca vermelho a cada 150 ms; vivo, cor normal @spec:AC-478 morto, o espantalho pisca vermelho a cada 150 ms; vivo, cor normal",
+      "method": "jest-json"
+    },
+    "AC-479": {
+      "status": "pass",
+      "testName": "be47 — arte do espantalho @spec:AC-479 a tela usa a folha do espantalho: parado e, logo depois do golpe, balançando @spec:AC-479 a tela usa a folha do espantalho: parado e, logo depois do golpe, balançando",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

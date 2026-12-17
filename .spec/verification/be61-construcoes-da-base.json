@@ -1,0 +1,67 @@
+{
+  "feature": "be61-construcoes-da-base",
+  "timestamp": "2026-12-13T00:11:27.081Z",
+  "gitRev": "a2752ff",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 946,
+  "results": {
+    "AC-557": {
+      "status": "pass",
+      "testName": "be61 — armazém quebrado @spec:AC-557 cada casa nasce com o armazém quebrado no canto de cima do lado da porta @spec:AC-557 cada casa nasce com o armazém quebrado no canto de cima do lado da porta",
+      "method": "jest-json"
+    },
+    "AC-558": {
+      "status": "pass",
+      "testName": "be61 — balões de conserto @spec:AC-558 perto do armazém quebrado, o balão em cima dele diz só o que falta, e o F vai para o servidor @spec:AC-558 perto do armazém quebrado, o balão em cima dele diz só o que falta, e o F vai para o servidor",
+      "method": "jest-json"
+    },
+    "AC-559": {
+      "status": "pass",
+      "testName": "be61 — armazém quebrado @spec:AC-559 o F entrega o que o jogador tem, até completar, e o armazém fica inteiro e vazio @spec:AC-559 o F entrega o que o jogador tem, até completar, e o armazém fica inteiro e vazio",
+      "method": "jest-json"
+    },
+    "AC-560": {
+      "status": "pass",
+      "testName": "be61 — armazém quebrado @spec:AC-560 destruído por um inimigo, volta a quebrado, o estoque se perde e o conserto recomeça @spec:AC-560 destruído por um inimigo, volta a quebrado, o estoque se perde e o conserto recomeça",
+      "method": "jest-json"
+    },
+    "AC-561": {
+      "status": "pass",
+      "testName": "be61 — balões de conserto @spec:AC-561 perto da estação quebrada, o balão pede materiais e industriais, só o que falta @spec:AC-561 perto da estação quebrada, o balão pede materiais e industriais, só o que falta",
+      "method": "jest-json"
+    },
+    "AC-562": {
+      "status": "pass",
+      "testName": "be61 — a estação no chão @spec:AC-562 quebrada é a base rachada; pronta, o círculo verde animado, no meio da célula dela @spec:AC-562 quebrada é a base rachada; pronta, o círculo verde animado, no meio da célula dela",
+      "method": "jest-json"
+    },
+    "AC-567": {
+      "status": "pass",
+      "testName": "be61 — arte das construções da base @spec:AC-567 o piso das casas é de lajes de pedra, diferente do chão da caverna @spec:AC-567 o piso das casas é de lajes de pedra, diferente do chão da caverna",
+      "method": "jest-json"
+    },
+    "AC-563": {
+      "status": "pass",
+      "testName": "be61 — estação de cura: cura @spec:AC-563 cura 5 a cada segundo, até o máximo @spec:AC-563 cura 5 a cada segundo, até o máximo",
+      "method": "jest-json"
+    },
+    "AC-564": {
+      "status": "pass",
+      "testName": "be61 — estação de cura: cura @spec:AC-564 levou dano: a cura para e só volta depois de 3 segundos sem dano @spec:AC-564 levou dano: a cura para e só volta depois de 3 segundos sem dano",
+      "method": "jest-json"
+    },
+    "AC-565": {
+      "status": "pass",
+      "testName": "be61 — quem se cura @spec:AC-565 a cada pulso sobe '+5' verde no boneco, as bolhas aparecem e o som de bolhas toca @spec:AC-565 a cada pulso sobe '+5' verde no boneco, as bolhas aparecem e o som de bolhas toca",
+      "method": "jest-json"
+    },
+    "AC-566": {
+      "status": "pass",
+      "testName": "be61 — espantalho só fora da produção @spec:AC-566 em produção uma partida nova não tem espantalho @spec:AC-566 em produção uma partida nova não tem espantalho",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

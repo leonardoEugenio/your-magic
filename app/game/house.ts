@@ -1,4 +1,4 @@
-import type { Cave, CavePlayer, House, Position } from "@/app/types/cave";
+import type { Cave, CaveMap, CavePlayer, House, Position } from "@/app/types/cave";
 import { VISION_RADIUS } from "@/app/types/cave";
 import type { Team } from "@/app/types/room";
 import type { StructureType } from "@/app/types/structure";
@@ -10,6 +10,8 @@ import { alignToTower } from "@/app/game/tower";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
 import { meleeTarget } from "@/app/game/melee-target";
 import { blocksBody, structureAt } from "@/app/game/structures";
+import { setCell } from "@/app/game/grid";
+import { buildingSpot } from "@/app/game/base-buildings";
 
 // Casa inicial (fase B): um cômodo de HOUSE_SIZE × HOUSE_SIZE com a bandeira
 // no meio, paredes na borda, porta virada para o meio do mapa e uma escada
@@ -27,22 +29,14 @@ export const houseAt = (cave: Cave, x: number, y: number) => cave.houses.find((h
 
 function place(cave: Cave, team: Team, at: Position, type: StructureType, indestructible = false) {
   const index = at.y * cave.map.width + at.x;
-  cave.map.cells[index] = ".";
+  setCell(cave.map, index, ".");
   cave.structures.set(index, { type, team, health: STRUCTURES[type].health, ownerId: "", ...(indestructible && { indestructible }) });
 }
 
-// Pilares da casa: o canto da parede e os dois blocos vizinhos dele, um "L" de 3
-// blocos em cada ponta. Seguram o telhado, que nunca cai: ninguém os quebra.
-const isPillar = (house: House, x: number, y: number) => {
-  const last = house.size - 1;
-  const dx = Math.min(x - house.x, house.x + last - x);
-  const dy = Math.min(y - house.y, house.y + last - y);
-  return (dx === 0 && dy <= 1) || (dy === 0 && dx <= 1);
-};
-
 // Ergue as duas casas (ao criar a caverna). A porta fica no lado que dá
-// para o meio do mapa; a escada, no canto de baixo do lado oposto. Os pilares
-// (os "L" das pontas) e a escada nunca quebram.
+// para o meio do mapa; a escada, no canto de baixo do lado oposto. A casa inteira (paredes,
+// porta, escada e loja) nunca quebra: o inimigo só entra pela porta, que fica aberta para ele. O armazém
+// já está lá dentro, quebrado, no canto de cima do lado da porta.
 export function buildHouses(cave: Cave): void {
   cave.houses = (["vermelho", "azul"] as Team[]).map((team) => {
     const flag = cave.map.flags[team];
@@ -54,17 +48,23 @@ export function buildHouses(cave: Cave): void {
       size: HOUSE_SIZE,
       door: { x: flag.x + toCenter * half, y: flag.y },
       stairs: { x: flag.x - toCenter * (half - 1), y: flag.y + half - 1 },
+      // A loja fica no canto de dentro de cima, longe da porta (a escada está no de baixo).
+      shop: { x: flag.x - toCenter * (half - 1), y: flag.y - (half - 1) },
     };
     for (let y = house.y; y < house.y + house.size; y++) {
       for (let x = house.x; x < house.x + house.size; x++) {
-        if (!inRoom(house, x, y)) place(cave, team, { x, y }, "parede_casa", isPillar(house, x, y));
+        if (!inRoom(house, x, y)) place(cave, team, { x, y }, "parede_casa", true);
       }
     }
-    place(cave, team, house.door, "porta");
+    place(cave, team, house.door, "porta", true);
     place(cave, team, house.stairs, "escada", true);
-    clearYard(cave, house);
+    place(cave, team, house.shop, "loja", true);
+    place(cave, team, buildingSpot(house, "armazem"), "armazem_quebrado", true);
+    clearYard(cave.map, house);
     return house;
   });
+  // A estação de cura também já está lá, quebrada, no canto de baixo do lado da porta.
+  cave.stations = cave.houses.map((house) => ({ team: house.team, at: buildingSpot(house, "estacao_cura"), built: false }));
 }
 
 // Quintal vazio em volta da casa, sem nada para quebrar (a rocha da borda
@@ -88,16 +88,16 @@ export function yardBounds(house: House): { x0: number; x1: number; y0: number; 
 
 // Limpa o quintal e fecha uma moldura de YARD_WALL células de parede em volta
 // dele: nenhum bolsão da caverna encosta no quintal; para sair, só minerando.
-function clearYard(cave: Cave, house: House) {
+export function clearYard(map: CaveMap, house: House) {
   const { x0, x1, y0, y1 } = yardBounds(house);
-  const { width, height } = cave.map;
+  const { width, height } = map;
   for (let y = y0 - YARD_WALL; y <= y1 + YARD_WALL; y++) {
     for (let x = x0 - YARD_WALL; x <= x1 + YARD_WALL; x++) {
       if (x <= 0 || y <= 0 || x >= width - 1 || y >= height - 1) continue;
       const index = y * width + x;
       const inside = x >= x0 && x <= x1 && y >= y0 && y <= y1;
-      if (inside && (cave.map.cells[index] === "#" || cave.map.cells[index] === "i")) cave.map.cells[index] = ".";
-      if (!inside && cave.map.cells[index] === ".") cave.map.cells[index] = "#";
+      if (inside && (map.cells[index] === "#" || map.cells[index] === "i")) setCell(map, index, ".");
+      if (!inside && map.cells[index] === ".") setCell(map, index, "#");
     }
   }
 }

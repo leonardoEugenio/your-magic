@@ -1,18 +1,20 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, type CSSProperties } from "react";
-import { IndustrialStatus } from "@/app/components/cave/ammo-status";
 import { CameraLayer, cellPlacement } from "@/app/components/cave/camera-layer";
 import { towerLiftCells } from "@/app/lib/tower-lift";
 import { BaseRing, BuildBar, BuildGhosts } from "@/app/components/cave/build-overlay";
+import { DropFlagHint, HelpHints } from "@/app/components/cave/help-hints";
+import { BuildWheel } from "@/app/components/cave/build-wheel";
 import { CaveGrid } from "@/app/components/cave/cave-grid";
-import { PerfStats } from "@/app/components/cave/perf-stats";
 import { useExplosionShake } from "@/app/components/cave/explosion-burst";
+import { useChargeSound, useMatchSounds } from "@/app/hooks/use-ui-sounds";
 import { usePlayerSounds } from "@/app/hooks/use-hurt-sound";
 import { useMinerHum } from "@/app/hooks/use-miner-hum";
+import { useHitFeel } from "@/app/hooks/use-hit-feel";
 import { shakeClass, useHurtFlash } from "@/app/hooks/use-hurt-flash";
 import { PlayerSprite } from "@/app/components/cave/player-sprite";
-import { buildCells, canBuildAt, cellUnderMouse, useBuildMode } from "@/app/hooks/use-build-mode";
+import { buildCells, canBuildAt, cellUnderMouse, type BuildMode } from "@/app/hooks/use-build-mode";
 import { useCaveMotion } from "@/app/hooks/use-cave-motion";
 import { useScope } from "@/app/hooks/use-scope";
 import { usePointerAim } from "@/app/hooks/use-pointer-aim";
@@ -23,12 +25,13 @@ import { HOLD_REPEAT_MS } from "@/app/hooks/use-move-keys";
 import type { SelfMotion } from "@/app/lib/self-prediction";
 import type { ClientMessage } from "@/app/lib/room-messages";
 import { VIEW_CELL_CSS } from "@/app/lib/view-box";
-import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type Position, type SpriteState } from "@/app/types/cave";
+import { VIEW_HEIGHT, VIEW_WIDTH, type PlayerView, type SpriteState } from "@/app/types/cave";
 
 export { cellPlacement };
 
 type CaveViewProps = {
   view: PlayerView;
+
   username: string;
   aimAngle?: number;
   onAim?: (angle: number) => void;
@@ -39,12 +42,11 @@ type CaveViewProps = {
   selfMotion?: SelfMotion;
   // Mensagens ao servidor (construir e desmontar, no modo construção).
   onSend?: (message: ClientMessage) => void;
-  // Botão direito com luneta na mão (sniper, pistola, binóculo): mirando ou não.
-  // `onDraw`: arco, começou ou parou de puxar a corda (anda a 1/3 puxando).
-  aiming?: { scoping: boolean; onScope: (on: boolean) => void; onDraw: (on: boolean) => void };
+  // Os modos do mouse. Mirar: botão direito com luneta na mão (sniper, pistola, binóculo); o arco puxa a corda
+  // pelo onDraw e anda a 1/3 puxando. Construir: o modo construção, ligado com C ou pela compra do armazém na
+  // loja, por isso ele vive na página.
+  modes: { aiming: { scoping: boolean; onScope: (on: boolean) => void; onDraw: (on: boolean) => void }; building: BuildMode };
 };
-
-const NOT_AIMING = { scoping: false, onScope: () => {}, onDraw: () => {} };
 
 export const CENTER_X = Math.floor(VIEW_WIDTH / 2);
 export const CENTER_Y = Math.floor(VIEW_HEIGHT / 2);
@@ -72,8 +74,8 @@ function angleFromCenter(event: React.MouseEvent<HTMLElement>): number | null {
 // Caverna (be15): terreno e sombra desenhados pelo PixiJS num canvas atrás de
 // tudo (cobrindo a tela, por trás dos HUDs). Por cima: a grade da janela sem
 // desenho, a camada da câmera, o próprio boneco no centro e a mira.
-export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {}, shadow = true, selfMotion, onSend = () => {}, aiming = NOT_AIMING }: CaveViewProps) {
-  const { scoping, onScope, onDraw } = aiming;
+export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim = () => {}, onAttack = () => {}, shadow = true, selfMotion, onSend = () => {}, modes }: CaveViewProps) {
+  const { aiming: { scoping, onScope, onDraw }, building } = modes;
   const { breaking } = useCaveMotion(view);
   const explored = useExplored(view);
   const host = useRef<HTMLDivElement>(null);
@@ -85,22 +87,32 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
   // C4 explodiu perto (be16): o canvas e o quadro tremem juntos.
   const shaking = useExplosionShake(view.explosions ?? NO_EXPLOSIONS, SELF_CELL);
   usePlayerSounds(view.hitsLanded, view.self.health, view.selectedSlot);
+  // Começo e fim da partida, e C4 plantado à vista.
+  useMatchSounds(view.match?.winner, view.team);
+  useChargeSound(view);
   // be34: zumbido da mineradora ligada, em loop enquanto a view o trouxer.
   useMinerHum(view.minerHum);
   // be22: levou dano → a tela treme e os cantos ficam vermelhos.
   const hurt = useHurtFlash(view.self.health);
-  const shake = shakeClass(hurt, shaking);
+  // Acertou alguém: pausa curtinha e tremida leve (se a tela já treme por dano ou explosão, vale essa).
+  const hitShake = useHitFeel(view.hitsLanded);
+  const shake = shakeClass(hurt, shaking) || hitShake;
   // Modo construção (fase A): o clique constrói em vez de atacar.
-  const building = useBuildMode(true);
   const attackHandlers = useHeldMouseAttack(aimAngle, onAim, onAttack, scope.start, bow.begin);
   usePointerAim({ frame, building, view, selfMotion, onAim });
 
+  // Clique no modo construção.
+  function clickBuild(event: React.MouseEvent<HTMLElement>) {
+    const cell = cellUnderMouse(event, view, selfMotion, frame.current);
+    onSend({ type: "build", item: building.item, ...cell, ...(building.item === "torre" && { direction: building.direction }) });
+  }
+
+  // Os convites da tecla F, em balões presos ao mapa (be44).
+  const mapHints = <HelpHints view={view} />;
   return (
     <>
-      <IndustrialStatus industrial={view.industrial ?? 0} />
       <div ref={host} data-cave-host aria-hidden="true" className={`pointer-events-none fixed inset-0 overflow-hidden ${shake}`} />
       {hurt.active && <div key={hurt.count} data-hurt aria-hidden="true" className="hurt-vignette pointer-events-none fixed inset-0 z-10" />}
-      <PerfStats />
       {/* O mouse vale na tela inteira (mirar, atacar, construir), mesmo longe do quadro: o centro
           desta camada é o centro do quadro, então o ângulo da mira sai igual de qualquer lugar. */}
       <div
@@ -116,7 +128,7 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
           if (!building.active) attackHandlers.onMouseDown(event);
         }}
         onClick={(event) => {
-          if (building.active) return onSend({ type: "build", item: building.item, ...cellUnderMouse(event, view, selfMotion, frame.current), ...(building.item === "torre" && { direction: building.direction }) });
+          if (building.active) return clickBuild(event);
           attackHandlers.onClick(event);
         }}
         className="fixed inset-0"
@@ -132,12 +144,15 @@ export function CaveView({ view, username, aimAngle = view.aimAngle ?? 0, onAim 
         <CaveGrid view={view} explored={explored} breaking={breaking} />
         <CameraLayer layerRef={cameraLayer} view={view} username={username} breaking={breaking}>
           {building.active && view.base && <BaseRing {...view.base} />}
+          {mapHints}
           {building.active && building.hover && <BuildGhosts cells={buildCells(building.item, building.hover, building.direction)} valid={canBuildAt(view, building.item, building.hover, selfMotion, building.direction)} />}
         </CameraLayer>
-        <SelfSprite sprite={view.self} lookAngle={aimAngle} at={view.selfAt} lift={view.selfAt ? towerLiftCells(view, view.selfFloor ?? 0, view.selfAt.x, view.selfAt.y) : 0} />
+        <DropFlagHint carrying={view.self.carryingFlag !== undefined} at={{ x: CENTER_X, y: CENTER_Y }} />
+        <SelfSprite sprite={view.self} lookAngle={aimAngle} lift={view.selfAt ? towerLiftCells(view, view.selfFloor ?? 0, view.selfAt.x, view.selfAt.y) : 0} />
       </div>
       </div>
-      {building.active && <BuildBar item={building.item} points={view.points} onPick={building.setItem} />}
+      {building.active && !building.wheelOpen && <BuildBar item={building.item} team={view.team} warehouse={view.warehouse} />}
+      {building.wheelOpen && <BuildWheel team={view.team} item={building.item} warehouse={view.warehouse} onPick={building.pick} onLeave={() => building.closeWheel(true)} onDismiss={() => building.closeWheel(false)} />}
     </>
   );
 }
@@ -205,10 +220,10 @@ function useHeldMouseAttack(aimAngle: number, onAim: (angle: number) => void, on
 }
 
 // O próprio boneco fica preso ao centro da tela; quem anda é a câmera.
-function SelfSprite({ sprite, lookAngle, at, lift }: { sprite: SpriteState; lookAngle: number; at?: Position; lift: number }) {
+function SelfSprite({ sprite, lookAngle, lift }: { sprite: SpriteState; lookAngle: number; lift: number }) {
   return (
     <div data-self-slot className="pointer-events-none absolute" style={cellPlacement(CENTER_X, CENTER_Y)}>
-      <PlayerSprite sprite={sprite} self lookAngle={lookAngle} at={at} lift={lift} />
+      <PlayerSprite sprite={sprite} self lookAngle={lookAngle} lift={lift} />
     </div>
   );
 }

@@ -13,7 +13,7 @@ Dois incômodos no ritmo do boneco:
    com 150 ms. O boneco alterna passos de 100 e 150 ms — anda aos trancos.
 2. **O ritmo de cavar foi posto no lugar errado.** A be07 subiu o intervalo do
    soco para 200 ms para cavar mais devagar. Só que o soco é a base de preço
-   de toda arma criada por IA (be05): o intervalo de todas as armas passou a
+   de toda arma: o intervalo de todas as armas passou a
    ser medido contra 200 ms. O ritmo de cavar sai do soco e vai para a
    **parede**: cada parede tem **2 de vida**, cada golpe tira o **dano** da
    arma e o soco volta a **100 ms** com dano 1. Cavar com o soco continua no
@@ -101,6 +101,8 @@ caras ou mais lentas.
 - Mudar o intervalo de andar (continua 100 ms em média).
 
 ## Suposições
+
+> Hoje (be57-reinicio-ao-pontuar): a parede rachada ou quebrada volta inteira quando um time marca um ponto.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|

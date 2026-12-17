@@ -210,6 +210,72 @@ function telhado(time) {
   return t;
 }
 
+
+// armazém (um por time, o jogador o coloca no mapa): uma pilha de caixotes e um barril de metal, com a
+// faixa do time na caixa grande. Visto em 3/4 sobre o chão (o resto do tile fica transparente).
+function armazemDoTime(time) {
+  return sprite(S, S, (t) => {
+    t.r(1, 7, 9, 8, base('madeira'));                       // caixote grande
+    t.r(2, 2, 6, 5, base('madeira'));                       // caixote pequeno em cima
+    t.e(12, 10.5, 3, 4.5, base('metal'));                   // barril
+    t.r(1, 10, 9, 2, base(time));                           // faixa do time no caixote grande
+  }, { tintaContorno: '#1c1326', depois: (t) => {
+    t.r(1, 7, 9, 1, tom('madeira', 0)); t.r(2, 2, 6, 1, tom('madeira', 0));            // topo claro dos caixotes
+    t.r(1, 14, 9, 1, tom('madeira', 3)); t.r(2, 6, 6, 1, tom('madeira', 2));          // base e junta escuras
+    t.linha(2, 8, 9, 13, tom('madeira', 2)); t.linha(9, 8, 2, 13, tom('madeira', 2)); // travessas em X no caixote grande
+    t.r(1, 10, 9, 1, tom(time, 0)); t.r(1, 11, 9, 1, tom(time, 2));                    // luz e sombra da faixa
+    t.r(4, 3, 1, 3, tom('madeira', 2));                                                  // tábua do caixote pequeno
+    t.r(10, 7, 4, 1, tom('metal', 0)); t.r(10, 9, 4, 1, tom('metal', 2)); t.r(10, 12, 4, 1, tom('metal', 2));   // aros do barril
+    t.p(10, 8, '#ffffff');
+    sombraChao(t, 8, 15.2, 7, 1);
+  } });
+}
+
+// armazém antes do conserto (be61): o caixote grande arrombado, com o X partido e a faixa rasgada, o
+// caixote pequeno caído de lado e o barril tombado, com as tábuas soltas no chão.
+function armazemQuebrado(time) {
+  return sprite(S, S, (t) => {
+    t.r(1, 8, 9, 7, base('madeira'));                       // caixote grande
+    t.apagar(1, 8, 2, 1); t.apagar(6, 8, 2, 2);             // beirada de cima quebrada
+    t.poli([[1, 6], [4, 2], [7, 5], [4, 9]], base('madeira'));   // caixote pequeno, caído de lado
+    t.e(12.5, 12.2, 3, 2.8, base('metal'));                 // barril tombado
+    t.r(1, 11, 3, 2, base(time)); t.r(7, 11, 3, 2, base(time));   // faixa do time rasgada no meio
+  }, { tintaContorno: '#1c1326', depois: (t) => {
+    t.r(3, 9, 1, 1, tom('madeira', 0)); t.r(8, 10, 2, 1, tom('madeira', 0));          // o que sobrou do topo claro
+    t.r(1, 14, 9, 1, tom('madeira', 3));
+    t.r(4, 10, 3, 3, TINTA); t.p(5, 9, TINTA); t.p(5, 13, TINTA); t.p(7, 11, TINTA);  // rombo
+    t.p(4, 10, tom('madeira', 2)); t.p(6, 12, tom('madeira', 2));                      // lascas na borda do rombo
+    t.linha(2, 9, 3, 10, tom('madeira', 2)); t.linha(8, 13, 9, 14, tom('madeira', 2)); // restos do X
+    t.linha(3, 5, 5, 7, tom('madeira', 3)); t.p(4, 4, TINTA);                          // tampa rachada
+    t.r(11, 10, 1, 5, tom('metal', 2)); t.r(14, 10, 1, 2, tom('metal', 2));            // aros, um deles partido
+    t.p(12, 11, TINTA); t.p(13, 12, TINTA); t.p(12, 13, TINTA);                        // amassado
+    t.linha(10, 7, 14, 4, tom('madeira', 1)); t.linha(10, 8, 14, 5, tom('madeira', 3));   // tábua solta
+    t.p(9, 4, tom('madeira', 0)); t.p(15, 8, tom('metal', 1));                          // farpas
+    sombraChao(t, 8, 15.2, 7.5, 1);
+  } });
+}
+
+// loja da casa (uma por time, já nasce pronta no cômodo): um balcão de madeira com toldo listrado nas cores do
+// time, uma moeda de ouro e uma poção em cima. Visto em 3/4 (o resto do tile fica transparente).
+function lojaDaCasa(time) {
+  return sprite(S, S, (t) => {
+    t.r(1, 1, 14, 5, base('tecidoBranco'));                 // toldo
+    for (let x = 1; x < 15; x += 4) t.r(x, 1, 2, 5, base(time));   // listras do time
+    t.r(2, 6, 2, 8, base('madeira')); t.r(12, 6, 2, 8, base('madeira'));   // postes
+    t.r(1, 9, 14, 6, base('madeira'));                      // balcão
+    t.r(1, 12, 14, 2, base('couro'));                       // faixa da frente
+  }, { tintaContorno: '#1c1326', depois: (t) => {
+    t.r(1, 1, 14, 1, tom('tecidoBranco', 0)); t.r(1, 5, 14, 1, tom('tecidoBranco', 2));   // luz e beiral do toldo
+    for (let x = 1; x < 15; x += 4) { t.r(x, 1, 2, 1, tom(time, 0)); t.r(x, 5, 2, 1, tom(time, 2)); }
+    for (let x = 3; x < 15; x += 4) t.p(x, 6, tom(time, 3));        // dentes do beiral
+    t.r(1, 9, 14, 1, tom('madeira', 0)); t.r(1, 14, 14, 1, tom('madeira', 3));
+    t.r(1, 12, 14, 1, tom('couro', 0)); t.p(7, 13, base('ouro')); t.p(8, 13, base('ouro'));
+    t.e(5, 8, 1.6, 1.2, base('ouro')); t.p(4, 7, tom('ouro', 0));   // moeda em cima do balcão
+    t.r(10, 7, 3, 2, base('vermelho')); t.p(10, 7, tom('vermelho', 0)); t.p(12, 8, tom('vermelho', 2)); t.p(11, 6, base('tecidoBranco'));   // poção
+    sombraChao(t, 8, 15.2, 7, 1);
+  } });
+}
+
 // bandeira 16 x 24 tremulando: o pano ondula em 4 quadros
 function bandeira(time, f) {
   return sprite(S, 24, (t) => {
@@ -229,7 +295,7 @@ export default function () {
     const quadros = {
       muro: muro(time, false), 'muro-rachado': muro(time, true), portao: portao(time, false), 'portao-rachado': portao(time, true),
       'parede-casa': paredeCasa(time, false), 'parede-casa-rachada': paredeCasa(time, true), porta: porta(time, false), 'porta-rachada': porta(time, true),
-      escada: escada(), tapete: tapete(time, time === 'vermelho' ? 'esquerda' : 'direita'), telhado: telhado(time),
+      escada: escada(), armazem: armazemDoTime(time), 'armazem-quebrado': armazemQuebrado(time), loja: lojaDaCasa(time), tapete: tapete(time, time === 'vermelho' ? 'esquerda' : 'direita'), telhado: telhado(time),
     };
     // a bandeira é mais alta: entra numa tela 16x24 junto com as outras pra a folha ficar arrumada
     const ancoras = {};

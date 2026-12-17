@@ -1,6 +1,7 @@
 import { type ActorFrame, createActors } from "@/app/lib/actor-scene";
 import type { Explored } from "@/app/lib/explored";
 import { createLaser, type LaserAim } from "@/app/lib/aim-laser";
+import { createSpreadCone } from "@/app/lib/spread-cone";
 import { createCtf } from "@/app/lib/ctf-scene";
 import { createExplosions } from "@/app/lib/explosion-scene";
 import { createFlags } from "@/app/lib/flag-scene";
@@ -8,7 +9,9 @@ import { createLamps } from "@/app/lib/lamp-scene";
 import { createMiner } from "@/app/lib/miner-scene";
 import { createFrames } from "@/app/lib/pixi-textures";
 import { createRoofs } from "@/app/lib/roof-scene";
+import { createStations } from "@/app/lib/station-scene";
 import { createTowers } from "@/app/lib/tower-scene";
+import { createTurrets } from "@/app/lib/turret-scene";
 import { createLightPixels, LIGHT_HEIGHT, LIGHT_WIDTH, writeLightAlphas } from "@/app/lib/light-map";
 import { CHUNK_CELLS, createMapChunks, TILE_PX } from "@/app/lib/map-chunks";
 import { knowledge } from "@/app/lib/tile-knowledge";
@@ -26,6 +29,9 @@ const FAR = 4 * Math.max(MAP_WIDTH, MAP_HEIGHT);
 
 export type SceneInput = { view: PlayerView; explored: Explored; shadow: boolean };
 
+// As construções que o chão desenha, sem o ângulo da torreta (be39): o cano girando não repinta o chão.
+const structuresKey = (view: PlayerView) => JSON.stringify((view.structures ?? []).map(({ x, y, type, team, health }) => [x, y, type, team, health]));
+
 export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"]>) {
   const world = new PIXI.Container();
   const terrain = new PIXI.Container();
@@ -38,11 +44,19 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   world.addChild(terrain, flagLayer, shade, overlay);
   stage.addChild(world);
   const frames = createFrames(PIXI);
+  // be61: a estação de cura é chão: fica por baixo de tudo desta camada.
+  const stationLayer = new PIXI.Container();
+  flagLayer.addChild(stationLayer);
+  const stations = createStations(PIXI, stationLayer, frames);
   const flags = createFlags(PIXI, flagLayer, frames);
   const minerLayer = new PIXI.Container();
   const lampLayer = new PIXI.Container();
   flagLayer.addChild(minerLayer, lampLayer);
   const miner = createMiner(PIXI, minerLayer, frames);
+  // be39: torretas (base e cano girando), junto da mineradora, embaixo da sombra.
+  const turretLayer = new PIXI.Container();
+  flagLayer.addChild(turretLayer);
+  const turrets = createTurrets(PIXI, turretLayer, frames);
   const roofLayer = new PIXI.Container();
   const actorLayer = new PIXI.Container();
   overlay.addChild(roofLayer, actorLayer);
@@ -57,6 +71,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   overlay.addChild(effectLayer);
   const explosions = createExplosions(PIXI, effectLayer);
   const laser = createLaser(PIXI, effectLayer);
+  const cone = createSpreadCone(PIXI, effectLayer);
   const ctf = createCtf(PIXI, effectLayer, frames);
 
   const sources = new Map<string, InstanceType<Pixi["CanvasSource"]>>();
@@ -108,7 +123,7 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
   // Views que só trazem outros jogadores e tiros andando não repintam nada.
   function groundChanged(input: SceneInput): boolean {
     const { view } = input;
-    const ground = [view.origin.x, view.origin.y, view.rows.join(""), JSON.stringify(view.cracks), JSON.stringify(view.structures), JSON.stringify(view.lit), view.reveal, view.miner !== undefined].join("|");
+    const ground = [view.origin.x, view.origin.y, view.rows.join(""), JSON.stringify(view.cracks), structuresKey(view), JSON.stringify(view.lit), view.reveal, view.miner !== undefined].join("|");
     const changed = painted === null || ground !== paintedGround || view.sightRows !== painted.view.sightRows || input.explored !== painted.explored;
     paintedGround = ground;
     return changed;
@@ -123,14 +138,18 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
         ground = groundChanged(input);
         if (ground) for (const key of chunks.sync(input.view, input.explored, painted === null)) sources.get(key)?.update();
         const { known, visibility } = knowledge(input.view, input.explored);
+        stations.sync(input.view);
         flags.sync(input.view, known);
+        if (painted && input.view.mapResets !== painted.view.mapResets) miner.reset();
         miner.sync(input.view.miner, performance.now());
         lamps.sync(input.view, known, visibility);
         roofs.sync(input.view);
         towers.sync(input.view);
+        turrets.sync(input.view);
         actors.sync(input.view, performance.now());
         explosions.sync(input.view, performance.now());
         laser.sync(input.view);
+        cone.sync(input.view);
         ctf.sync(input.view, performance.now());
       }
       shade.visible = input.shadow;
@@ -139,14 +158,17 @@ export function createCaveScene(PIXI: Pixi, stage: InstanceType<Pixi["Container"
     },
     // A cada quadro: animações (bandeira, bonecos). Devolve true se algo mudou na tela.
     // `aim`: a mira com luneta do próprio jogador (o laser), se estiver mirando.
-    update(now: number, frame: ActorFrame, aim?: LaserAim): boolean {
+    // `spread`: a dispersão da arma na mão (be49: o cone branco), se ela espalha.
+    update(now: number, frame: ActorFrame, aim?: LaserAim, spread?: number, aimedSpread?: number): boolean {
       const flagMoved = flags.update(now);
-      const minerMoved = miner.update(now);
+      const healing = stations.update(now);
+      const minerMoved = miner.update(now) || turrets.update(now);
       const lampsMoved = lamps.update(now);
       const exploding = explosions.update(now);
       const flagged = ctf.update(now);
-      const lasing = laser.update(frame.self, frame.lookAngle, aim) || flagged;
-      return actors.update(now, frame, pixel) || flagMoved || minerMoved || lampsMoved || exploding || lasing;
+      const coned = cone.update(now, frame.self, frame.lookAngle, spread, aimedSpread);
+      const lasing = laser.update(frame.self, frame.lookAngle, aim) || flagged || coned;
+      return actors.update(now, frame, pixel) || flagMoved || healing || minerMoved || lampsMoved || exploding || lasing;
     },
     // Câmera: `cell` px por célula; o canto da janela em (frameLeft, frameTop).
     place(cameraX: number, cameraY: number, cell: number, frameLeft: number, frameTop: number, resolution: number) {

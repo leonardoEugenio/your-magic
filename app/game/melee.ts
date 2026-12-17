@@ -3,7 +3,7 @@ import { cornerWall } from "@/app/game/corner";
 import { startDash } from "@/app/game/dash";
 import { snapStep } from "@/app/game/slide";
 import { emitSound } from "@/app/game/sound";
-import { isBreakable, isOpenGround } from "@/app/game/blocks";
+import { canBreakWith, isOpenGround } from "@/app/game/blocks";
 import { damagePlayer, playerDamageOf } from "@/app/game/health";
 import { BODY_HALF } from "@/app/game/body";
 import { meleeTarget } from "@/app/game/melee-target";
@@ -96,7 +96,8 @@ export function strike(cave: Cave, player: CavePlayer, weapon: Weapon, angle = a
     }
     // Bloco (parede ou construção) só quebra com o soco; a picareta cava em digStrike e o C4 explode.
     // A espada e as outras armas de perto param nele sem rachar nada.
-    if (isBreakable(cell) && isPunch(weapon)) return breakArea(cave, player, position, rayDirection, weapon, true) > 0 ? "broke" : "cracked";
+    // O minério industrial só quebra com a picareta: o soco para nele sem rachar nada.
+    if (canBreakWith(cell, weapon) && isPunch(weapon)) return breakArea(cave, player, position, rayDirection, weapon, true) > 0 ? "broke" : "cracked";
     blocked = true;
     break;
   }

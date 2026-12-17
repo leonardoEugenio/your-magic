@@ -10,6 +10,13 @@ export function isBreakable(cell: CellChar | null | undefined): boolean {
   return cell === "#" || cell === "D" || cell === "i" || cell === "m";
 }
 
+// O minério industrial é duro: só a Picareta (arma com `digArea`) o quebra. Soco, espada, tiro,
+// C4 e a explosão da mina terrestre não o quebram. As outras paredes seguem as regras de sempre.
+export function canBreakWith(cell: CellChar | null | undefined, weapon: { digArea?: unknown }): boolean {
+  if (cell === "i") return weapon.digArea !== undefined;
+  return isBreakable(cell);
+}
+
 // Chão livre para andar, atirar e golpear: o caminho, a sucata do ferro-velho
 // ("S") e as bandeiras ("r", "b"), que são só enfeite e não têm colisão.
 export function isOpenGround(cell: CellChar | null | undefined): boolean {

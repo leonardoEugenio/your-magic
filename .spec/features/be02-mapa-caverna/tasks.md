@@ -21,7 +21,7 @@
 - Notas: Depende de T-004. Funções sem I/O; tempo (`now`) injetado.
 
 ## T-006 — Visão em linha reta e seta para a bandeira [concluida]
-- Refs: US-006, US-007, AC-017, AC-018, AC-019, AC-020
+- Refs: US-006, AC-017, AC-018, AC-019
 - Arquivos: app/game/vision.ts, __tests__/game/vision.test.ts
 - Esforço: medio
 - Notas: Depende de T-004. Monta a caverna nos testes à mão (sem `cave.ts`),
@@ -35,7 +35,7 @@
   be01 (`__tests__/services/room-socket.test.ts`) precisam continuar passando.
 
 ## T-008 — Tela da caverna, painel e controles [concluida]
-- Refs: US-005, US-006, US-007, AC-009, AC-012, AC-013, AC-015, AC-017, AC-020
+- Refs: US-005, US-006, AC-009, AC-012, AC-013, AC-015, AC-017
 - Arquivos: app/hooks/use-room.ts, app/hooks/use-move-keys.ts, app/components/cave/cave-view.tsx, app/components/cave/cave-hud.tsx, app/page.tsx, playwright.config.ts, app/tests/caverna.spec.ts
 - Esforço: medio
 - Notas: Depende de T-007. Os testes E2E de be01 (`app/tests/sala.spec.ts`)

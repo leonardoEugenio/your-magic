@@ -12,7 +12,7 @@ const SELF: SpriteState = {
   weaponType: "corpo_a_corpo",
   steps: 0,
   punches: 0,
-  forges: 0, health: 100, dashes: 0,
+  purchases: 0, health: 100, dashes: 0,
 };
 
 const PUNCH: SlotView = {
@@ -20,8 +20,6 @@ const PUNCH: SlotView = {
   weaponType: "corpo_a_corpo",
   description: "Um soco.",
   price: 0,
-  progress: 0,
-  status: "pronta",
   ammo: null,
   ammoCapacity: null,
   ammoCost: null,
@@ -39,14 +37,13 @@ function viewWith(slot2: SlotView | null): PlayerView {
     selectedSlot: 0,
     points: 0,
     team: "vermelho",
-    arrowAngle: 0,
     projectiles: [],
     cracks: [],
   };
 }
 
 describe("barra de armas", () => {
-  it("@spec:AC-061 passar o mouse no espaço mostra descrição, tipo e preço", async () => {
+  it("passar o mouse no espaço mostra descrição, tipo e preço", async () => {
     render(
       <WeaponBar
         view={viewWith({
@@ -54,8 +51,6 @@ describe("barra de armas", () => {
           weaponType: "projetil",
           description: "Flechas que congelam.",
           price: 12,
-          progress: 12,
-          status: "pronta",
           ammo: null,
           ammoCapacity: null,
           ammoCost: null,
@@ -75,25 +70,11 @@ describe("barra de armas", () => {
     expect(screen.queryByRole("tooltip")).not.toBeInTheDocument();
   });
 
-  it("@spec:AC-061 o foco do teclado também mostra os detalhes", async () => {
-    render(<WeaponBar view={viewWith({ ...PUNCH, name: "Lança", description: "Longa.", price: 3, progress: 3 })} />);
+  it("o foco do teclado também mostra os detalhes", async () => {
+    render(<WeaponBar view={viewWith({ ...PUNCH, name: "Lança", description: "Longa.", price: 3 })} />);
     await userEvent.tab();
     await userEvent.tab();
     expect(screen.getByRole("tooltip")).toHaveTextContent("Lança");
-  });
-
-  it("@spec:AC-049 arma em construção mostra a barra de progresso pontos/preço", () => {
-    render(
-      <WeaponBar
-        view={viewWith({ ...PUNCH, name: "Lança", price: 5, progress: 2, status: "construindo" })}
-      />,
-    );
-    const slot = screen.getByText("Lança").closest("li")!;
-    const progress = within(slot).getByRole("progressbar");
-    expect(progress).toHaveAttribute("aria-valuenow", "2");
-    expect(progress).toHaveAttribute("aria-valuemax", "5");
-    expect(progress).toHaveTextContent("2/5");
-    expect(slot).toHaveAttribute("data-status", "construindo");
   });
 
   it("@spec:AC-103 mostra 9 espaços numerados: dourado e nome no selecionado, + nos vazios", () => {

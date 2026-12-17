@@ -1,0 +1,14 @@
+{
+  "categoria": "interface",
+  "efeito": "aviso-bom",
+  "variacao": "e1",
+  "prompt": "pleasant short notification chime, two soft rising bell notes, close mic, dry, no reverb, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 0.8,
+  "sample_rate": 44100,
+  "sha256": "451d99ac0386ffd98e6ad79021ef02498357751b8fb43660e742ed6fedf4b284",
+  "gerado_em": "2026-12-04T20:25:29.463Z"
+}

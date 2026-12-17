@@ -5,18 +5,11 @@ Ao trabalhar nesta base de código, priorize a legibilidade em detrimento de sol
 
 ## Sobre este projeto
 
-**Your Magic** é um jogo multiplayer 2D, visto de cima, em um mapa quadriculado simples, onde cada jogador cria a própria magia e luta contra os outros jogadores.
+**Your Magic** é um jogo multiplayer 2D, visto de cima, em um mapa quadriculado simples, onde cada jogador cava a caverna para juntar materiais, compra armas e equipamentos na loja e luta contra os outros jogadores.
 
 ### Objetivo
 
 Captura de bandeira: proteger a sua bandeira e capturar a do adversário.
-
-### Magia
-
-- A magia é gerada por IA a partir do prompt do jogador.
-- Pode ter funcionalidades de **ataque**, **cura** e **construção**.
-- Toda magia tem um **preço** para ser gerada.
-- O resultado **não é flexível ao prompt**: a IA interpreta o pedido, mas a magia final sempre respeita as regras e limites do jogo (o prompt não consegue burlar balanceamento nem preço).
 
 ## Key Directories
 
@@ -25,7 +18,7 @@ Captura de bandeira: proteger a sua bandeira e capturar a do adversário.
 * `app/game` - Motor do jogo (mapa, regras, simulação) — lógica pura, sem React
 * `app/hooks` - Hooks personalizados
 * `app/lib` - Funções utilitárias e configurações
-* `app/services` - Serviços e integrações externas (ex.: geração de magia por IA)
+* `app/services` - Serviços do servidor do jogo (salas, sessão da partida, WebSocket)
 * `app/types` - Tipos e interfaces TypeScript
 * `app/tests` - Testes E2E (Playwright)
 * `app/(routes)` - Agrupamento de rotas sem alterar a URL
@@ -55,16 +48,18 @@ Captura de bandeira: proteger a sua bandeira e capturar a do adversário.
 ## Architecture Guidelines
 
 - Componentes devem ser responsáveis principalmente pela apresentação e interação com o usuário.
-- Regras do jogo (movimento, colisão, bandeira, efeitos de magia) ficam em `app/game`, como funções puras testáveis.
+- Regras do jogo (movimento, colisão, bandeira, armas) ficam em `app/game`, como funções puras testáveis.
 - O servidor é a autoridade do estado da partida; o cliente nunca decide resultado de ações.
 - Regras de negócio e integrações ficam preferencialmente em `app/services`.
-- Validações de entrada devem utilizar schemas do Zod — inclusive a saída da IA ao gerar uma magia.
+- Validações de entrada devem utilizar schemas do Zod.
 - APIs devem validar os dados recebidos antes de executar regras de negócio.
 - Tipos compartilhados devem ficar em `app/types`.
 - Funções genéricas e reutilizáveis devem ficar em `app/lib`.
 - Novas abstrações arquiteturais devem ser discutidas antes de sua implementação.
 
 ## Anotações
+
+- Para mudar uma célula do mapa durante a partida, use `setCell(cave.map, index, char)` (`app/game/grid.ts`), nunca `cave.map.cells[i] = ...` direto: o `setCell` sobe a versão do mapa, e é por ela que a visão guardada de cada jogador sabe que precisa ser refeita.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

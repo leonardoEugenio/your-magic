@@ -1,0 +1,14 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "machado-golpe",
+  "variacao": "e1",
+  "prompt": "heavy battle axe swing, deep slow air whoosh ending in a hard heavy thud into the ground, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 0.8,
+  "sample_rate": 44100,
+  "sha256": "ccce4e3b5e42a25bb12d81dfdb3cb6c79580ec7a0ba0213a55082119acc2043b",
+  "gerado_em": "2026-12-04T20:23:30.787Z"
+}

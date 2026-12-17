@@ -2,15 +2,12 @@ import { spawnPlayer } from "@/app/game/cave";
 import { detonate } from "@/app/game/charge";
 import { stepKnockbacks } from "@/app/game/knockback";
 import { respawnPlayer } from "@/app/game/health";
-import { normalizeWeapon } from "@/app/game/weapon";
-import { punchValues } from "@/app/lib/weapon-schema";
+import { testWeapon } from "@/test-utils/weapon";
 import type { Weapon } from "@/app/types/weapon";
 import { setCell, setup } from "@/test-utils/cave-fixture";
 
 function c4(): Weapon {
-  const weapon = normalizeWeapon({
-    ...punchValues(),
-    name: "C4",
+  const weapon = testWeapon({ name: "C4",
     weapon_type: "projetil",
     damage: 2,
     explosion_enabled: true,
@@ -80,21 +77,23 @@ describe("C4 empurra quem sobrevive", () => {
     expect(ally.position).toEqual({ x: 8, y: 2 });
   });
 
-  it("@spec:AC-203 dono em cima ou colado no C4 morre sem ser empurrado e renasce na base com armas e matéria", () => {
+  it("@spec:AC-203 dono em cima ou colado no C4 morre sem ser empurrado e renasce na base só com o soco e metade da matéria", () => {
     for (const start of [{ x: 8, y: 2 }, { x: 9, y: 2 }]) {
       const { cave, p1 } = openCave();
       p1.position = { ...start };
       p1.aimAngle = 90;
       p1.points = 7;
-      p1.slots[1] = { weapon: c4(), progress: 1, ammo: 2 };
+      p1.slots[1] = { weapon: c4(), ammo: 2 };
       plantAt(cave, 8, 2);
       detonate(cave, "p1");
       expect(p1.dead).toBeDefined();
       expect(p1.position).toEqual(start);
       expect(respawnPlayer(cave, p1, p1.dead!.until)).toBe(true);
       expect(p1.health).toBe(100);
-      expect(p1.points).toBe(7);
-      expect(p1.slots[1]?.weapon.name).toBe("C4");
+      // be54: a arma e metade da matéria (3 de 7) ficaram na lápide.
+      expect(p1.points).toBe(4);
+      expect(p1.slots[1]).toBeNull();
+      expect(cave.graves.at(-1)?.slots[1]?.weapon.name).toBe("C4");
       // Renasceu na base vermelha (em volta de 4,4) e ficou onde renasceu.
       expect(Math.abs(p1.position.x - 4)).toBeLessThanOrEqual(2);
       expect(Math.abs(p1.position.y - 4)).toBeLessThanOrEqual(2);

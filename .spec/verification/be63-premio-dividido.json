@@ -1,0 +1,47 @@
+{
+  "feature": "be63-premio-dividido",
+  "timestamp": "2026-12-13T01:52:05.992Z",
+  "gitRev": "fe88f5e",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 964,
+  "results": {
+    "AC-573": {
+      "status": "pass",
+      "testName": "be63 — prêmio da mineradora dividido pelo tempo no círculo @spec:AC-573 cada um recebe pelo tempo que ficou no círculo @spec:AC-573 cada um recebe pelo tempo que ficou no círculo",
+      "method": "jest-json"
+    },
+    "AC-574": {
+      "status": "pass",
+      "testName": "be63 — prêmio da mineradora dividido pelo tempo no círculo @spec:AC-574 no 1 x 1 o inimigo não ganha nada @spec:AC-574 no 1 x 1 o inimigo não ganha nada",
+      "method": "jest-json"
+    },
+    "AC-575": {
+      "status": "pass",
+      "testName": "be63 — prêmio da mineradora dividido pelo tempo no círculo @spec:AC-575 quem morreu mantém o tempo que já tinha; quem saiu da sala fica fora da conta @spec:AC-575 quem morreu mantém o tempo que já tinha; quem saiu da sala fica fora da conta",
+      "method": "jest-json"
+    },
+    "AC-576": {
+      "status": "pass",
+      "testName": "be63 — prêmio da mineradora dividido pelo tempo no círculo @spec:AC-576 círculo vazio perde a missão; inimigo sozinho no fim leva só ele, mesmo com o time tendo estado lá @spec:AC-576 círculo vazio perde a missão; inimigo sozinho no fim leva só ele, mesmo com o time tendo estado lá",
+      "method": "jest-json"
+    },
+    "AC-577": {
+      "status": "pass",
+      "testName": "be63 — textos do prêmio dividido @spec:AC-577 o alerta na tela mostra o saldo da extração @spec:AC-577 o alerta na tela mostra o saldo da extração",
+      "method": "jest-json"
+    },
+    "AC-578": {
+      "status": "pass",
+      "testName": "be63 — textos do prêmio dividido @spec:AC-578 avisos, balão, loja e tutorial dizem que o prêmio é dividido @spec:AC-578 avisos, balão, loja e tutorial dizem que o prêmio é dividido",
+      "method": "jest-json"
+    },
+    "AC-579": {
+      "status": "pass",
+      "testName": "be63 — prêmio da mineradora dividido pelo tempo no círculo @spec:AC-579 depois da extração a mineradora espera 10 s antes de aceitar outra bateria @spec:AC-579 depois da extração a mineradora espera 10 s antes de aceitar outra bateria",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

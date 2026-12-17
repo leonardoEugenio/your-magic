@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { OreSparkles } from "@/app/components/cave/ore-sparkles";
 import type { CellChar } from "@/app/types/cave";
 
 // Destroços do bloco que acabou de quebrar (be21): um clarão, uma nuvem de
@@ -11,7 +12,7 @@ export type DebrisMaterial = "wall" | "dark" | "ore";
 export const DEBRIS_COLORS: Record<DebrisMaterial, [string, string, string]> = {
   wall: ["#ab8fce", "#7a5c9c", "#4a3563"],
   dark: ["#2f3d4f", "#1b2430", "#121923"],
-  ore: ["#ffc46b", "#e8922e", "#8a4a14"],
+  ore: ["#e6fdff", "#62e4ff", "#2f9cf0"],
 };
 
 export function debrisMaterial(char: CellChar): DebrisMaterial {
@@ -35,36 +36,50 @@ const PIECES = [
   { x: -0.45, y: -0.95, size: 0.12, spin: -280, tone: 2, delay: 35 },
 ];
 
+// Minério: os pedaços de tom 2 são lascas da pedra em volta; os outros são estilhaços de cristal
+// (losangos compridos, mais claros que a pedra), maiores que os pedaços de parede.
+const ORE_STONE = "#33243f";
+const SHARD = "polygon(50% 0, 100% 50%, 50% 100%, 0 50%)";
+
 export function WallDebris({ char = "#" }: { char?: CellChar }) {
   const material = debrisMaterial(char);
   const colors = DEBRIS_COLORS[material];
+  const isOre = material === "ore";
   return (
     <span className="pointer-events-none absolute inset-0" data-debris-material={material}>
       <span data-part="debris-flash" className="debris-flash absolute inset-0" style={{ background: colors[0] }} />
       <span
         data-part="debris-dust"
         className="debris-dust absolute left-1/2 top-1/2 h-full w-full rounded-full"
-        style={{ background: `radial-gradient(circle, ${colors[1]}cc 0%, ${colors[2]}66 45%, transparent 70%)` }}
+        style={{
+          background: `radial-gradient(circle, ${colors[1]}cc 0%, ${colors[2]}66 45%, transparent 70%)`,
+        }}
       />
-      {PIECES.map((piece) => (
-        <span
-          key={`${piece.x}${piece.y}`}
-          data-part="debris"
-          className="wall-debris absolute left-1/2 top-1/2"
-          style={
-            {
-              width: `${piece.size * 100}%`,
-              height: `${piece.size * 100}%`,
-              background: colors[piece.tone],
-              boxShadow: `inset -1px -1px 0 ${colors[2]}`,
-              animationDelay: `${piece.delay}ms`,
-              "--debris-x": piece.x,
-              "--debris-y": piece.y,
-              "--debris-spin": `${piece.spin}deg`,
-            } as CSSProperties
-          }
-        />
-      ))}
+      {isOre && <OreSparkles />}
+      {PIECES.map((piece) => {
+        const stone = isOre && piece.tone === 2;
+        const shard = isOre && !stone;
+        return (
+          <span
+            key={`${piece.x}${piece.y}`}
+            data-part="debris"
+            className="wall-debris absolute left-1/2 top-1/2"
+            style={
+              {
+                width: `${piece.size * (shard ? 70 : 100)}%`,
+                height: `${piece.size * (shard ? 150 : 100)}%`,
+                background: stone ? ORE_STONE : colors[piece.tone],
+                clipPath: shard ? SHARD : undefined,
+                boxShadow: shard ? undefined : `inset -1px -1px 0 ${colors[2]}`,
+                animationDelay: `${piece.delay}ms`,
+                "--debris-x": piece.x,
+                "--debris-y": piece.y,
+                "--debris-spin": `${piece.spin}deg`,
+              } as CSSProperties
+            }
+          />
+        );
+      })}
     </span>
   );
 }

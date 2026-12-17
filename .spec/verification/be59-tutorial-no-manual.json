@@ -1,0 +1,27 @@
+{
+  "feature": "be59-tutorial-no-manual",
+  "timestamp": "2026-12-12T23:42:33.467Z",
+  "gitRev": "0e14239",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 904,
+  "results": {
+    "AC-547": {
+      "status": "pass",
+      "testName": "be59: tutorial do manual @spec:AC-547 há uma cena para cada regra, e todo passo roda no motor do jogo @spec:AC-547 há uma cena para cada regra, e todo passo roda no motor do jogo",
+      "method": "jest-json"
+    },
+    "AC-548": {
+      "status": "pass",
+      "testName": "be59: tutorial do manual @spec:AC-548 o texto do balão quebra em linhas curtas sem perder palavras @spec:AC-548 o texto do balão quebra em linhas curtas sem perder palavras",
+      "method": "jest-json"
+    },
+    "AC-549": {
+      "status": "pass",
+      "testName": "be59: tutorial do manual @spec:AC-549 os balões trazem os valores das regras do jogo @spec:AC-549 os balões trazem os valores das regras do jogo",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

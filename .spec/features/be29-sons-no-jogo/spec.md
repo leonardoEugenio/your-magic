@@ -96,7 +96,6 @@ Como jogador, quero que o som não deixe o jogo mais lento, para continuar jogan
 ## Fora de escopo
 
 - Paredes abafarem o som, eco, som de fundo/música, volume geral nas configurações do jogador.
-- Sons das magias geradas pela IA (o catálogo e o perfil de audição já servem para elas depois).
 - Diferença entre telhado e chão para o som.
 
 ## Suposições

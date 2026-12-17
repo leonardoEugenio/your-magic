@@ -1,0 +1,14 @@
+{
+  "categoria": "interface",
+  "efeito": "bandeira-pega",
+  "variacao": "e1",
+  "prompt": "short heroic pickup sting, two quick rising brass notes, triumphant, close mic, dry, no reverb, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 1,
+  "sample_rate": 44100,
+  "sha256": "864edd70968eae326ac17d55b9bdc1594c79b80efb5bd12f7064fa0368fd3c41",
+  "gerado_em": "2026-12-04T20:25:42.735Z"
+}

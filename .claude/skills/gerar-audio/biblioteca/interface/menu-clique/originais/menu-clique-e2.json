@@ -1,0 +1,14 @@
+{
+  "categoria": "interface",
+  "efeito": "menu-clique",
+  "variacao": "e2",
+  "prompt": "single soft wooden button click, short dull tick, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 0.48,
+  "sample_rate": 44100,
+  "sha256": "236ec555fefead9e9ed67a1bf0c1d7212fc2dbd1ba4968cb1f04a0efdf29c9ea",
+  "gerado_em": "2026-12-04T20:25:01.634Z"
+}

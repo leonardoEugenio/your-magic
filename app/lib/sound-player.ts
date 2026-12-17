@@ -1,6 +1,6 @@
 import { hearingAt } from "@/app/game/sound";
 import { MASTER_VOLUME, SOUND_CATALOG, soundUrl } from "@/app/lib/sound-catalog";
-import type { HeardSound, LocalSoundKey, LoopSoundKey, SoundKey, SoundSpec } from "@/app/types/sound";
+import type { LocalSoundKey, LoopSoundKey, PlacedSound, SoundKey, SoundSpec } from "@/app/types/sound";
 
 // be29: tocador de sons do jogo (Web Audio), pensado para não pesar. Cada arquivo é baixado e
 // decodificado uma vez só (cache de AudioBuffer). Tocam no máximo MAX_VOICES sons ao mesmo tempo
@@ -48,11 +48,21 @@ function loadBuffer(audio: AudioContext, file: string): Promise<AudioBuffer | nu
   return buffer;
 }
 
-// Baixa e decodifica todos os sons antes do primeiro toque (o primeiro tiro não atrasa).
-export function preloadSounds(): void {
+// Baixa e decodifica todos os sons antes do primeiro toque (o primeiro tiro não atrasa). Poucos de
+// cada vez (PRELOAD_AT_ONCE): todos juntos disputavam a internet e o processador com a tela.
+const PRELOAD_AT_ONCE = 4;
+let preloading: Promise<void> | null = null;
+
+export function preloadSounds(): Promise<void> {
   const audio = audioContext();
-  if (!audio) return;
-  for (const spec of Object.values(SOUND_CATALOG)) for (const file of spec.files) void loadBuffer(audio, file);
+  if (!audio) return Promise.resolve();
+  if (preloading) return preloading;
+  const queue = [...new Set(Object.values(SOUND_CATALOG).flatMap((spec) => spec.files))];
+  const worker = async () => {
+    for (let file = queue.shift(); file; file = queue.shift()) await loadBuffer(audio, file);
+  };
+  preloading = Promise.all(Array.from({ length: PRELOAD_AT_ONCE }, worker)).then(() => undefined);
+  return preloading;
 }
 
 // As variações aprovadas de um som se alternam a cada toque.
@@ -94,8 +104,9 @@ export function playSound(key: SoundKey, { volume, pan }: Playback, now: number 
   });
 }
 
-// Sons do mundo que chegaram do servidor (já filtrados pelo alcance).
-export function playHeardSounds(sounds: HeardSound[]): void {
+// Sons do mundo, cada um na sua posição: os que chegaram do servidor (já filtrados pelo alcance)
+// e os que a própria tela percebeu.
+export function playHeardSounds(sounds: readonly PlacedSound[]): void {
   for (const { key, dx, dy } of sounds) playSound(key, playbackOf(key, dx, dy));
 }
 
@@ -157,6 +168,7 @@ export function updateLoopSound(key: LoopSoundKey, at: { dx: number; dy: number 
 
 // Só para testes: começa do zero (contexto, cache e contadores).
 export function resetSoundPlayer(): void {
+  preloading = null;
   for (const loop of loops.values()) loop.active = false;
   loops.clear();
   context = null;

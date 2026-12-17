@@ -11,13 +11,14 @@ import { inNoMansLand } from "@/test-utils/no-mans-land";
 const keys = (cave: Cave) => (cave.sounds ?? []).map((sound) => sound.key);
 
 // Anda `cells` células numa direção e devolve os sons registrados no caminho.
+// be41: andar também faz passo a cada célula; aqui só interessam porta e bip, então o passo sai da lista.
 let clock = 1000;
 function walk(cave: Cave, id: string, direction: StepDirection, cells: number) {
   for (let i = 0; i < cells; i++) {
     walkCell(cave, id, direction, clock);
     clock += 4 * MOVE_STEP_MS;
   }
-  return drainSounds(cave);
+  return drainSounds(cave).filter((sound) => sound.key !== "passo");
 }
 
 describe("be34 — construção e porta", () => {
@@ -62,7 +63,7 @@ describe("be34 — partida da mineradora", () => {
   it("@spec:AC-337 encaixar a bateria registra mineradora-liga na mineradora, ouvida até 50 células; recusado não registra", () => {
     const { cave, p1 } = inNoMansLand();
     place(p1, 60, 6);
-    p1.slots[1] = { weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, progress: 0, ammo: 0 };
+    p1.slots[1] = { weapon: { ...STARTING_PUNCH, name: "Bateria", battery: true }, ammo: 0 };
     expect(placeBattery(cave, p1, 1000)).toBe("placed");
     const eventos = drainSounds(cave);
     expect(eventos).toEqual([expect.objectContaining({ key: "mineradora-liga", position: cave.miner?.position })]);

@@ -44,12 +44,12 @@ Como jogador, quero que os sons novos tenham volume parecido com os outros, para
 
 - **Dado** o catálogo de sons e os arquivos de `public/sounds`
 - **Quando** se confere `moeda-compra` e `espada-corta-ar`
-- **Então** cada um tem parâmetros válidos e arquivo aprovado em WAV mono; a moeda toca no centro; os dois ficam abaixo da explosão e acima do clique da mineradora, e o catálogo todo continua cabendo em 15 dB
+- **Então** cada um tem parâmetros válidos e arquivo aprovado em WAV mono; a moeda toca no centro; os dois ficam abaixo da explosão e acima do clique da mineradora, e o catálogo todo continua cabendo em 15 dB (fora o passo, que a be43 deixou a −46 dB a pedido do usuário)
 
 ## Fora de escopo
 
-- Som de moeda na forja ou ao ganhar matéria.
-- Som de corte para o soco, a Picareta ou armas forjadas.
+- Som de moeda ao ganhar matéria.
+- Som de corte para o soco ou a Picareta.
 - Som do giro do Machado (`machado-giro`, ainda em geração na skill).
 - Tirar o clique da troca de item que toca junto quando a compra põe o item na mão (ASM-228 da be34).
 

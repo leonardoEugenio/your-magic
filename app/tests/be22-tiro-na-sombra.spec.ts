@@ -12,12 +12,16 @@ test("@spec:AC-256 o tiro de quem disparou fica por cima da sombra, até parar",
   await expect(page.locator("[data-shadow]")).toHaveAttribute("data-shadow", "on");
 
   // Matéria infinita e munição infinita, Pistola comprada na loja.
-  await page.getByTitle("Cheats de teste").click();
+  // Os cheats ficam no menu do topo (be44).
+  await page.locator('[data-hud="top"]').getByRole("button", { name: "Menu" }).click();
+  await page.getByRole("dialog", { name: "Menu" }).getByRole("button", { name: "Cheats" }).click();
   const cheats = page.getByRole("dialog", { name: "Cheats de teste" }).or(page.getByLabel("Cheats de teste"));
   await cheats.getByText("Matéria infinita").click();
   await cheats.getByText("Munição infinita").click();
   await page.getByRole("button", { name: "Fechar" }).click();
-  await page.getByTitle("Loja (B)").click();
+  // be44: a loja abre com F perto dela (o jogador nasce colado na loja da casa).
+  await expect(page.locator('[data-hud="interact-hint"] [data-line]')).toBeVisible();
+  await page.keyboard.press("f");
   await page.getByRole("listitem", { name: "Pistola" }).getByRole("button").click();
   await page.keyboard.press("Escape");
 

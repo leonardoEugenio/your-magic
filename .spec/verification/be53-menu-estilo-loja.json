@@ -1,0 +1,32 @@
+{
+  "feature": "be53-menu-estilo-loja",
+  "timestamp": "2026-12-04T21:36:50.085Z",
+  "gitRev": "1ce48ca",
+  "command": "node scripts/verify-tests.mjs",
+  "reporter": "jest-json",
+  "exitCode": 1,
+  "testsParsed": 758,
+  "results": {
+    "AC-509": {
+      "status": "pass",
+      "testName": "be53 — menu da partida no estilo da loja @spec:AC-509 o topo do menu é a faixa escura da loja, com MENU em branco e o fechar quadrado @spec:AC-509 o topo do menu é a faixa escura da loja, com MENU em branco e o fechar quadrado",
+      "method": "jest-json"
+    },
+    "AC-510": {
+      "status": "pass",
+      "testName": "be53 — menu da partida no estilo da loja @spec:AC-510 os botões são como as categorias da loja: emblema, nome, borda de pedra e plaquinha dos cheats @spec:AC-510 os botões são como as categorias da loja: emblema, nome, borda de pedra e plaquinha dos cheats",
+      "method": "jest-json"
+    },
+    "AC-511": {
+      "status": "pass",
+      "testName": "be53 — menu da partida no estilo da loja @spec:AC-511 a tabela da sala fica num painel escuro com borda de pedra, ocupando o resto da largura @spec:AC-511 a tabela da sala fica num painel escuro com borda de pedra, ocupando o resto da largura",
+      "method": "jest-json"
+    },
+    "AC-512": {
+      "status": "pass",
+      "testName": "be53 — menu da partida no estilo da loja @spec:AC-512 o menu abre e fecha com os sons da loja, uma vez cada @spec:AC-512 o menu abre e fecha com os sons da loja, uma vez cada",
+      "method": "jest-json"
+    }
+  },
+  "principles": {}
+}

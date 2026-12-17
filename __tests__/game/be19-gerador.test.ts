@@ -108,14 +108,14 @@ describe("be19 — gerador do mapa em zonas", () => {
     expect(far.map((pocket) => pocket.length).every((size) => size >= 2 && size <= 6)).toBe(true);
   });
 
-  it("@spec:AC-215 o minério é de 0,2% a 1% das paredes da base e de 1% a 4% das da terra de ninguém, e é mais comum no meio", () => {
+  it("@spec:AC-215 o minério é de 0,2% a 4% das paredes da base e de 1% a 8% das da terra de ninguém, e é mais comum no meio", () => {
     const ratios = TWENTY_SEEDS.map((seed) => oreRatios(generateMap(seed)));
     const base = average(ratios.map((r) => r.base));
     const middle = average(ratios.map((r) => r.meio));
     expect(base).toBeGreaterThanOrEqual(0.002);
-    expect(base).toBeLessThanOrEqual(0.01);
+    expect(base).toBeLessThanOrEqual(0.04); // be50: era 1%
     expect(middle).toBeGreaterThanOrEqual(0.01);
-    expect(middle).toBeLessThanOrEqual(0.04);
+    expect(middle).toBeLessThanOrEqual(0.08); // be50: era 4%
     expect(middle).toBeGreaterThan(base);
   });
 

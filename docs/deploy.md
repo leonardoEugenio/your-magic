@@ -5,7 +5,7 @@ O jogo tem duas partes:
 | Parte | O que é | Onde roda |
 |---|---|---|
 | **Páginas** | o Next (tela inicial, lobby, desenho da caverna) | **Vercel** |
-| **Servidor do jogo** | `game-server.ts`: WebSocket em `/ws`, salas na memória, relógio de 50 ms, forja com IA | **Fly.io** |
+| **Servidor do jogo** | `game-server.ts`: WebSocket em `/ws`, salas na memória, relógio de 50 ms | **Fly.io** |
 
 A Vercel não roda o servidor do jogo: as funções dela não guardam as salas na memória e derrubam a conexão no tempo
 máximo da função. Por isso o jogo roda separado, num processo que fica ligado.
@@ -23,9 +23,8 @@ fly launch --no-deploy --copy-config --name <nome-do-app>
 
 # Variáveis do servidor do jogo (ficam guardadas no Fly, NÃO vão em .env).
 fly secrets set \
-  GAME_ALLOWED_ORIGINS="https://<seu-projeto>.vercel.app,https://*.vercel.app" \
-  GEMINI_API_KEY="<sua chave>"
-# Opcionais: GEMINI_MODEL, MAP_SEED (mapa fixo), WEAPON_AI=fake (IA falsa, para teste)
+  GAME_ALLOWED_ORIGINS="https://<seu-projeto>.vercel.app,https://*.vercel.app"
+# Opcional: MAP_SEED (mapa fixo)
 
 # Publica (o Fly constrói o Dockerfile, não precisa de build local).
 fly deploy --ha=false
@@ -57,13 +56,10 @@ Em **Settings → Environment Variables** do projeto na Vercel:
 |---|---|---|
 | `NEXT_PUBLIC_GAME_SOCKET_URL` | `wss://<nome-do-app>.fly.dev/ws` | a página conecta no servidor do jogo |
 
-A forja de armas com IA fica desligada no site publicado (a variável `NEXT_PUBLIC_WEAPON_FORGE` não tem efeito em produção).
-
 Depois **refaça o deploy** (Deployments → Redeploy): variáveis `NEXT_PUBLIC_*` são embutidas na página na hora do
 build; mudar a variável sem refazer o build não tem efeito.
 
 Configurações do projeto (padrão da Vercel, não precisa mexer): Framework **Next.js**, Build Command `next build`.
-As chaves da IA (`GEMINI_API_KEY`...) **não** vão na Vercel — a forja roda no servidor do jogo.
 
 ## Variáveis — resumo
 
@@ -71,7 +67,6 @@ As chaves da IA (`GEMINI_API_KEY`...) **não** vão na Vercel — a forja roda n
 |---|---|---|
 | `NEXT_PUBLIC_GAME_SOCKET_URL` | ✅ | — |
 | `GAME_ALLOWED_ORIGINS` | — | ✅ (vazia = qualquer página conecta, com aviso no log) |
-| `GEMINI_API_KEY`, `GEMINI_MODEL`, `WEAPON_AI` | — | ✅ / opcional |
 | `MAP_SEED` | — | opcional |
 | `PORT` | — | já definida no `fly.toml` (8080) |
 

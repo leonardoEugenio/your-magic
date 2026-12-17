@@ -10,7 +10,9 @@ const listeners = new Set<() => void>();
 
 export function startPinging(socket: WebSocket): () => void {
   const ping = () => {
-    if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: "ping", t: performance.now() }));
+    // be44: junto vai o ping já medido, para a tabela de jogadores dos outros.
+    const last = currentPing();
+    if (socket.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: "ping", t: performance.now(), ...(last !== null && { last }) }));
   };
   // A resposta é reconhecida pelo começo do texto, sem ler a mensagem toda
   // (as views chegam muitas vezes por segundo).

@@ -1,0 +1,14 @@
+{
+  "categoria": "interface",
+  "efeito": "menu-abre",
+  "variacao": "e3",
+  "prompt": "small wooden panel sliding open with a soft paper rustle, short, close mic, dry, no reverb, no music, no voice, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 0.48,
+  "sample_rate": 44100,
+  "sha256": "24e8e2cc2cd0826a8948fd8f03f37c72005ac1818416760f6c5b8b8b208638bc",
+  "gerado_em": "2026-12-04T20:25:11.142Z"
+}

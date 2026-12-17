@@ -2,8 +2,7 @@ import { CATEGORY_LABEL } from "@/app/lib/shop-tabs";
 import { shopStats } from "@/app/lib/shop-stats";
 import type { ShopItem, ShopItemId } from "@/app/types/shop";
 import type { Weapon } from "@/app/types/weapon";
-import { MatterIcon } from "./hud-icons";
-import { WeaponIcon } from "./item-icon";
+import { ItemIcon, WeaponIcon } from "./item-icon";
 
 function StatList({ weapon }: { weapon: Weapon }) {
   return (
@@ -16,6 +15,24 @@ function StatList({ weapon }: { weapon: Weapon }) {
       ))}
     </dl>
   );
+}
+
+// Pacote de munição: quantas balas vêm (vão direto para o seu estoque, sem ocupar espaço).
+function PackInfo({ amount }: { amount: number }) {
+  return (
+    <dl className="flex flex-col gap-1 border-t-2 border-cave-stone-dark pt-2 text-sm">
+      <div className="flex justify-between gap-2">
+        <dt className="text-violet-300">Balas</dt>
+        <dd className="font-bold text-white">{amount}</dd>
+      </div>
+    </dl>
+  );
+}
+
+// O que o item mostra além da descrição: balas do pacote ou as características da arma.
+function ItemInfo({ item }: { item: ShopItem }) {
+  if (item.pack) return <PackInfo amount={item.pack.amount} />;
+  return <StatList weapon={item.weapon} />;
 }
 
 type Props = { item: ShopItem | null; reason: string | null; onBuy: (item: ShopItemId) => void };
@@ -43,14 +60,15 @@ export function ShopDetails({ item, reason, onBuy }: Props) {
       </div>
       <div className="flex pixel-scroll min-h-0 flex-1 flex-col gap-3 overflow-y-auto pr-1">
         <p className="text-sm leading-snug text-violet-200">{weapon.description}</p>
-        <StatList weapon={weapon} />
+        <ItemInfo item={item} />
       </div>
       <p className="flex shrink-0 flex-wrap items-center gap-1 border-t-2 border-cave-stone-dark pt-2 text-sm">
-        <MatterIcon className="h-4 w-4" />
-        <strong className="text-cave-gold">{weapon.price}</strong> de matéria
+        <ItemIcon frame="material" className="h-4 w-4" />
+        <strong className="text-cave-gold">{weapon.price}</strong> {weapon.price === 1 ? "material" : "materiais"}
         {weapon.industrialPrice ? (
           <>
             {" + "}
+            <ItemIcon frame="industrial" className="h-4 w-4" />
             <strong className="text-cyan-300">{weapon.industrialPrice}</strong> industrial
           </>
         ) : null}

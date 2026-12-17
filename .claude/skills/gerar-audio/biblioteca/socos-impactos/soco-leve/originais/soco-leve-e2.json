@@ -1,0 +1,14 @@
+{
+  "categoria": "socos-impactos",
+  "efeito": "soco-leve",
+  "variacao": "e2",
+  "prompt": "single quick punch hitting a body, short dry thud, close mic, no reverb, video game sound effect",
+  "seed": "sem seed (nuvem)",
+  "modelo": "elevenlabs-sound-effects",
+  "licenca": "ElevenLabs, plano payg",
+  "uso_comercial": "conferir o plano da conta",
+  "duracao_s": 0.6,
+  "sample_rate": 44100,
+  "sha256": "a2c63186f92187f788adf8ad1414453670a3f225293c9cda7c07c0b65fbe0735",
+  "gerado_em": "2026-12-04T20:23:24.252Z"
+}

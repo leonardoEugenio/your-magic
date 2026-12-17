@@ -18,10 +18,12 @@ bazucas); nesta feature ele só é coletado e aparece na tela.
 
 ### Zonas e blocos
 
-| Bloco | Onde | Vida | Soco (1) | Picareta (1, área 2×2) | Dá ao quebrar |
+<!-- Alterado por be21-golpe-no-bloco: a coluna da Picareta passou de "1, área 2×2" para "2, um bloco"; o bloco escuro cai no 3º golpe (AC deste arquivo, linha "com a Picareta (dano 2)"). -->
+
+| Bloco | Onde | Vida | Soco (1) | Picareta (2, um bloco) | Dá ao quebrar |
 |---|---|---|---|---|---|
 | Parede roxa `#` | base (50 colunas de cada lado) | 2 | 2 golpes | 1 golpe | 1 de matéria |
-| Bloco escuro `D` | terra de ninguém (colunas do meio) | 5 | 5 golpes | 2 golpes | 1 de matéria |
+| Bloco escuro `D` | terra de ninguém (colunas do meio) | 5 | 5 golpes | 3 golpes | 1 de matéria |
 | Minério industrial `i` | nas duas zonas (raro) | a do bloco da zona | — | — | 1 de material industrial |
 | Mineradora `M` | 1 por mapa, na terra de ninguém | não quebra | — | — | junta material industrial |
 | Mina terrestre `m` | em volta da mineradora | 5 | — | — | explode |
@@ -50,13 +52,15 @@ atravessar até a bandeira inimiga custe esforço.
 
 #### AC-212 — O bloco escuro aguenta 5 socos ou 3 golpes de Picareta
 
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): o bloco escuro passou a dar 2 de matéria (era 1). -->
+
 <!-- Alterado depois do merge: a Picareta voltou a bater com a força do soco (1 de dano), numa área de 2×2 (ASM-130). -->
 <!-- Alterado por be21-golpe-no-bloco: a Picareta quebra um bloco por golpe (o da frente), como o soco, com o dobro do dano (2). -->
 
 - **Dado** um jogador colado num bloco escuro
 - **Quando** ele dá 4 socos no bloco
 - **Então** o bloco continua de pé (rachado)
-- **E** o 5º soco quebra o bloco e dá 1 ponto de matéria
+- **E** o 5º soco quebra o bloco e dá 2 pontos de matéria
 - **E** com a Picareta (dano 2) o bloco escuro cai no 3º golpe e a parede roxa no 1º, um bloco por golpe
 
 #### AC-213 — Cavernas mais largas perto do spawn
@@ -81,8 +85,8 @@ construir drills automáticas, metralhadoras e bazucas.
 
 - **Dado** 20 mapas gerados com sementes diferentes
 - **Quando** se conta o minério industrial em cada zona
-- **Então** na base, em média, de 0,2% a 1% das paredes são minério
-- **E** na terra de ninguém, em média, de 1% a 4% das paredes são minério
+- **Então** na base, em média, de 0,2% a 4% das paredes são minério (o teto subiu de 1% para 4% no be50, a pedido do usuário)
+- **E** na terra de ninguém, em média, de 1% a 8% das paredes são minério (o teto subiu de 4% para 8% no be50)
 - **E** a proporção na terra de ninguém é maior que na base
 
 #### AC-216 — Quebrar o minério dá material industrial
@@ -117,15 +121,15 @@ industrial sozinha, para ter um ponto valioso a disputar com o outro time.
 - **Então** há exatamente 1 mineradora de 2 × 2 células, com o canto nas colunas 61 a 98 (a pelo menos 10 células das bases), no meio de um ferro-velho aberto de 8 × 8 (510de63, 8f59b7f)
 - **E** pelo menos uma célula vizinha a ela é caminho
 
-#### AC-220 — A mineradora produz com a bateria, até um limite
+#### AC-220 — A mineradora só trabalha com a bateria
 
-<!-- 510de63: a mineradora só liga com a bateria encaixada e entrega a quem está no ferro-velho. -->
+<!-- 510de63: a mineradora só liga com a bateria encaixada. be51: a entrega de 1 minério a cada 5 s saiu;
+     o prêmio vem de uma vez no fim do evento de permanência (be51-evento-mineradora, AC-494 e AC-495). -->
 
-- **Dado** uma mineradora com a bateria encaixada
-- **Quando** passa o tempo com um jogador no ferro-velho
-- **Então** ele recebe 1 de material industrial a cada 5 segundos
-- **E** sem bateria ela não produz nada
-- **E** sem ninguém no ferro-velho ela guarda no máximo 5, que vão para o primeiro que entrar
+- **Dado** uma mineradora sem bateria, ou com a bateria encaixada e um jogador no ferro-velho
+- **Quando** passa o tempo
+- **Então** sem bateria ela não dá nada a ninguém
+- **E** com bateria ela não entrega minério aos poucos (o prêmio é do evento do be51)
 
 #### AC-221 — A mineradora não quebra nem deixa passar
 
@@ -186,7 +190,7 @@ que cavar até ela seja arriscado.
 | ASM-127 | São 4 minas, a até 3 células da mineradora. A explosão tem raio de 2, mata quem estiver dentro (de qualquer time, inclusive quem minerou) e quebra paredes sem dar matéria | confirmada | Confirmado pelo dono do produto |
 | ASM-128 | O mapa maior (160 × 60) não pesa na tela nem na rede, porque a view continua mandando só a janela e a visão | confirmada | Confirmado pelo dono do produto |
 | ASM-130 | "Quebrar 2 unidades quadradas respeitando a resistência da mão" = área 2×2 à frente (reta: as 2 colunas à frente, na linha do jogador e na de baixo; diagonal: o quadrado do canto) e dano 1 em cada bloco, igual ao soco | aberta | — |
-| ASM-129 | O saldo de material industrial fica com o jogador ao morrer e ao trocar de time, como os pontos de matéria | confirmada | Confirmado pelo dono do produto |
+| ASM-129 | O saldo de material industrial fica com o jogador ao morrer e ao trocar de time, como os pontos de matéria. Nota histórica: hoje, ao morrer, vale a regra de saque da sala (be56); no padrão, metade do industrial vai para a lápide | confirmada | Confirmado pelo dono do produto |
 
 ## Perguntas em aberto
 

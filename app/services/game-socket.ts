@@ -2,6 +2,7 @@ import { createServer, type IncomingMessage, type Server, type ServerResponse } 
 import type { Duplex } from "node:stream";
 import { WebSocketServer } from "ws";
 import { attachRoomSocket } from "@/app/services/room-socket";
+import { logServerHealth } from "@/app/services/server-health";
 
 // Entrada do servidor do jogo (be36): o WebSocket das salas em /ws, usado tanto pelo
 // `server.ts` (dev: Next + jogo num processo só) quanto pelo `game-server.ts` (só o
@@ -10,7 +11,8 @@ import { attachRoomSocket } from "@/app/services/room-socket";
 export const ROOM_SOCKET_PATH = "/ws";
 export const HEALTH_PATH = "/health";
 
-type Options = { allowedOrigins?: string[] };
+// logHealth: escreve a saúde do servidor no log (só no servidor de produção, game-server.ts).
+type Options = { allowedOrigins?: string[]; logHealth?: boolean };
 
 // GAME_ALLOWED_ORIGINS: "https://a.vercel.app, https://*.vercel.app" → lista limpa.
 export function parseAllowedOrigins(raw: string | undefined): string[] {
@@ -41,11 +43,12 @@ function refuse(socket: Duplex, status: string) {
   socket.destroy();
 }
 
-export function createGameSocket({ allowedOrigins = [] }: Options = {}) {
+export function createGameSocket({ allowedOrigins = [], logHealth = false }: Options = {}) {
   // Mensagens comprimidas (permessage-deflate): views seguidas são quase iguais e,
   // com o dicionário mantido entre elas, viram poucos bytes na rede (Hamachi, Wi-Fi).
   const wss = new WebSocketServer({ noServer: true, perMessageDeflate: { threshold: 256 } });
   attachRoomSocket(wss);
+  const stopHealth = logHealth ? logServerHealth(wss) : () => {};
 
   // Devolve false quando o pedido não é do jogo (o Next cuida dele no dev).
   function handleUpgrade(req: IncomingMessage, socket: Duplex, head: Buffer): boolean {
@@ -66,7 +69,13 @@ export function createGameSocket({ allowedOrigins = [] }: Options = {}) {
     return true;
   }
 
-  return { handleUpgrade, close: () => wss.close() };
+  return {
+    handleUpgrade,
+    close: () => {
+      stopHealth();
+      wss.close();
+    },
+  };
 }
 
 // O host checa se o processo está de pé em /health; o resto do HTTP não existe aqui.

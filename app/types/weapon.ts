@@ -7,6 +7,8 @@ import type {
   WEAPON_TYPES,
   WeaponFieldName,
 } from "@/app/lib/weapon-schema";
+import type { AmmoKind } from "@/app/types/resources";
+import type { ShopItemId } from "@/app/types/shop";
 
 export type WeaponType = (typeof WEAPON_TYPES)[number];
 
@@ -23,7 +25,7 @@ export type WeaponSpec = { [K in WeaponFieldName]: FieldValue<(typeof WEAPON_FIE
   weapon_type: WeaponType;
 };
 
-// Arma montada pelo servidor: parâmetros + preço cobrado (o soco custa 0).
+// Arma do catálogo: parâmetros + preço cobrado (o soco custa 0).
 // `plantable` (C4 da loja, be14): Espaço planta o explosivo em vez de disparar.
 // be15 — `playerDamage`: dano em jogador (sem ele vale `damage`; o dano em
 // parede continua sendo `damage`) · `dash`: células que o boneco avança no
@@ -48,12 +50,14 @@ export type Scope = { cells: number; laser: "longo" | "nenhum"; zoomMs?: number 
 
 // Giro do machado (botão direito): dura `ms`, fere a cada `everyMs` quem estiver a até
 // `range` células, e só começa de novo `cooldown` ms depois do começo do anterior.
-export type Spin = { ms: number; everyMs: number; range: number; cooldown: number };
+// be46 — `damage`: dano de cada golpe do giro (sem ele vale o dano do golpe normal).
+export type Spin = { ms: number; everyMs: number; range: number; cooldown: number; damage?: number };
 
 // Chumbos da shotgun: `count` tiros de uma vez num leque de `spread` graus. O dano
 // de todos juntos cai com a distância: `near` colado, `far` no fim do alcance, e
-// `aimedNear` colado mirando (botão direito).
-export type Pellets = { count: number; spread: number; near: number; aimedNear: number; far: number };
+// `aimedNear` colado mirando (botão direito). `push`: quantas células o disparo empurra quem
+// acerta (uma vez por inimigo, não por chumbo).
+export type Pellets = { count: number; spread: number; aimedSpread: number; near: number; aimedNear: number; far: number; push: number };
 
 // Arco: segurar o clique puxa a corda. Cada nível vale a partir de `ms` segurando e
 // multiplica o alcance (`range`) e a velocidade (`speed`) da flecha. O dano não muda.
@@ -76,17 +80,28 @@ export type ArmorStats = {
   durability?: number;
 };
 
+// Poção (be40): `health` é a vida que cura (até o máximo), `applyMs` quanto a aplicação
+// demora e `speedGain`/`damageGain` os ganhos de velocidade e de dano (em 0 nas poções de
+// vida; o efeito deles ainda não existe, ASM-287).
+export type PotionStats = { health: number; applyMs: number; speedGain: number; damageGain: number };
+
 export type Weapon = WeaponSpec & {
   price: number;
+  // É poção (be40): o clique bebe, F cura o aliado colado; usada, some do espaço.
+  potion?: PotionStats;
   // É armadura: só ela vai no espaço de armadura do inventário (be37).
   armor?: ArmorStats;
   draw?: DrawLevel[];
   scope?: Scope;
   spin?: Spin;
   pellets?: Pellets;
+  // be48: até quantos graus para cada lado a bala sai da mira quando o jogador atira sem mirar ou andando.
+  inaccuracy?: number;
   plantable?: boolean;
   playerDamage?: number;
   dash?: number;
+  // be46: dano em jogador do dash (sem ele vale o do golpe normal).
+  dashPlayerDamage?: number;
   reloadMs?: number;
   autoReload?: boolean;
   structureDamage?: number;
@@ -108,15 +123,17 @@ export type Weapon = WeaponSpec & {
   battery?: boolean;
   // Material industrial cobrado na recarga, além de `ammo_cost` (C4, be32).
   ammoIndustrialCost?: number;
+  // Munição que a recarga (R) gasta, uma por tiro: leve (pistola), média (shotgun) ou pesada (sniper).
+  // Sem ela (arco, C4), a recarga continua custando `ammo_cost` de materiais.
+  ammoType?: AmmoKind;
 };
 
-// Um espaço ocupado da barra. Fica pronta quando `progress` chega a `weapon.price`.
+// Um espaço ocupado da barra.
 // `ammo`: tiros na carga (só armas de distância; corpo a corpo fica em 0).
 // `reloadAt`: quando termina a recarga automática em andamento (Arco, be15).
 // `durability`: o que resta da armadura com durabilidade (be37).
-export type WeaponSlot = { weapon: Weapon; progress: number; ammo: number; reloadAt?: number; durability?: number };
-
-export type SlotStatus = "pronta" | "construindo";
+// `shopId` (be45): o item da loja de onde ele veio; só com ele o item se vende.
+export type WeaponSlot = { weapon: Weapon; ammo: number; reloadAt?: number; durability?: number; shopId?: ShopItemId };
 
 // O que a barra mostra de cada espaço ocupado.
 export type SlotView = {
@@ -124,12 +141,12 @@ export type SlotView = {
   weaponType: WeaponType;
   description: string;
   price: number;
-  progress: number;
-  status: SlotStatus;
   // Munição (null para soco e corpo a corpo): tiros, tiros por carga, custo da recarga.
   ammo: number | null;
   ammoCapacity: number | null;
   ammoCost: number | null;
+  // Munição que a recarga gasta (sem ela, a recarga custa materiais: arco e C4).
+  ammoType?: AmmoKind;
   // Material industrial da recarga (be32); 0 quando a arma não cobra.
   ammoIndustrialCost?: number;
   // Mira com o botão direito (sniper, pistola, binóculo) e o alcance do tiro, para o laser.
@@ -137,13 +154,18 @@ export type SlotView = {
   range?: number;
   // Arco: segurar o clique puxa a corda (níveis em app/game/draw.ts).
   draw?: boolean;
+  // be48/be49: dispersão da arma (graus para cada lado), para o cone na frente da arma.
+  inaccuracy?: number;
+  // O mesmo, mirando: só a arma de chumbos (o cone fica nessa abertura enquanto se mira).
+  aimedInaccuracy?: number;
+  // be45: quanto a venda devolve (metade do preço). Sem ele, o item não se vende.
+  sellValue?: SellValue;
 };
+
+// be45: materiais e material industrial que a venda de um item devolve.
+export type SellValue = { matter: number; industrial: number };
 
 // Armas de distância soltam projétil e gastam munição; corpo a corpo, não.
 export function isRanged(weapon: Pick<WeaponSpec, "weapon_type">): boolean {
   return weapon.weapon_type !== "corpo_a_corpo";
-}
-
-export function isReady(slot: WeaponSlot): boolean {
-  return slot.progress >= slot.weapon.price;
 }

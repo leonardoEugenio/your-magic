@@ -9,8 +9,8 @@ export const NAME_PATTERN = /^[A-Za-z0-9_]{3,16}$/;
 export function NameCard({ name, onChange }: { name: string; onChange: (name: string) => void }) {
   const valid = NAME_PATTERN.test(name.trim());
   return (
-    <div className="flex w-full max-w-md items-center gap-3 border-4 border-[#6b4f8a] bg-[#140d1c]/95 p-2 pr-4 shadow-[0_0_0_3px_#0e0914,0_0_20px_rgba(168,85,247,0.35)]">
-      <div className="w-20 shrink-0">
+    <div className="menu-card flex w-full max-w-lg items-center gap-3 border-4 border-[#fbbf24]/70 bg-[#140d1c]/95 p-2 pr-4 shadow-[0_0_0_3px_#0e0914,0_8px_0_rgba(0,0,0,0.35),0_0_24px_rgba(251,191,36,0.25)]">
+      <div className="w-20 shrink-0 border-2 border-[#3b2a4f] bg-[#0b0710] sm:w-24">
         <InventoryHero team="vermelho" weapon={null} weaponType={null} />
       </div>
       <label className="flex min-w-0 flex-1 flex-col gap-1">

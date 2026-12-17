@@ -90,7 +90,7 @@ para ajustar tudo num lugar só.
 - **Quando** ele é validado
 - **Então** `construcao-colocada`, `porta-abre`, `porta-fecha`, `mineradora-liga`, `mineradora-ligada`, `bip-mina` e `troca-item` têm parâmetros válidos e arquivos aprovados que existem em `public/sounds/` (WAV mono); `mineradora-liga` e `mineradora-ligada` são ouvidos até 50 células; `troca-item` toca no centro
 
-#### AC-343 — Os sons discretos ficam abaixo do clique e tudo cabe em 15 dB
+#### AC-343 — Os sons discretos ficam abaixo do clique e tudo cabe em 15 dB (fora o passo, que a be43 deixou a −46 dB a pedido do usuário)
 
 - **Dado** o volume médio medido de cada arquivo (em dB) e o volume do catálogo
 - **Quando** se calcula o volume efetivo de cada som
@@ -112,7 +112,7 @@ para ajustar tudo num lugar só.
 | ASM-225 | Mineradora ligando e zumbido são ouvidos até 50 células, com volume cheio até 2 e queda suave | confirmada | pedido do usuário em 2026-11-30 ("todos os jogadores em 50 blocos") |
 | ASM-226 | O bip toca de novo quando o jogador sai para 10 células ou mais e volta; a distância é a euclidiana entre o centro do jogador e a célula da mina | aberta | — |
 | ASM-227 | Só o andar conta para a porta e para o bip: dash e empurrão da explosão que levam o jogador não tocam | aberta | — |
-| ASM-228 | A troca de item toca em toda mudança do espaço selecionado, inclusive quando a compra ou a forja põe o item na mão | aberta | — |
+| ASM-228 | A troca de item toca em toda mudança do espaço selecionado, inclusive quando a compra põe o item na mão | aberta | — |
 | ASM-229 | O zumbido começa 1,1 s depois do encaixe (duração do som de partida), para os dois não se sobreporem | aberta | — |
 | ASM-230 | Volumes efetivos alvo: troca de item −33 dB, bip −32, zumbido −31, portas −28, construção −27, partida da mineradora −25 (clique −30, tiro −24, explosão −22,8) | aberta | — |
 

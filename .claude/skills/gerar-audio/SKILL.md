@@ -1,6 +1,6 @@
 ---
 name: gerar-audio
-description: Gera efeitos sonoros de combate do Your Magic (socos, impactos, explosões, dash, passos, tiros, projéteis, carregamento de magia, cura, blocos rachando/quebrando) com o Mirli (antigo Soundbox) via MCP, localmente, em WAV, 5 variações por efeito, organizados por categoria e apresentados numa galeria para aprovação. Use quando pedirem "gera som", "efeito sonoro", "SFX", "áudio do jogo", "som de explosão/soco/dash/tiro", "biblioteca de sons" ou acionarem /gerar-audio.
+description: Gera efeitos sonoros de combate do Your Magic (socos, impactos, explosões, dash, passos, tiros, projéteis, carregamento de magia, cura, blocos rachando/quebrando) com o Mirli (antigo Soundbox) via MCP, localmente, em WAV, 5 variações por efeito, organizados por categoria e apresentados numa galeria para aprovação. Também busca referências na internet (Freesound CC0 e Pixabay, por palavras-chave em inglês), mostra 3 para a pessoa escolher e gera versões locais a partir da escolhida (mutações com ffmpeg + geração no Mirli). Use quando pedirem "gera som", "efeito sonoro", "SFX", "áudio do jogo", "som de explosão/soco/dash/tiro", "biblioteca de sons" ou acionarem /gerar-audio.
 ---
 
 # Áudio do Your Magic (Mirli via MCP)
@@ -17,7 +17,9 @@ O Mirli (era "Soundbox"; o repositório, o comando e as ferramentas MCP ainda se
 | `efeitos.json` | catálogo: categorias → efeitos → `prompt` (inglês) e `duracao_s`. Efeito novo entra aqui primeiro |
 | `kit/gerar.mjs` | gera as variações pelo Mirli (API HTTP) e escreve o lote; **retoma** de onde parou (variação já existente no Mirli não é refeita) |
 | `kit/organizar.mjs` | copia os WAVs do Mirli para a biblioteca, com um `.json` de metadados por variação. Nunca sobrescreve |
-| `kit/galeria.mjs` | monta `biblioteca/galeria.html` para ouvir e comparar as variações |
+| `kit/galeria.mjs` | monta `biblioteca/galeria.html` para ouvir e comparar as variações (e as referências, se houver) |
+| `kit/referencias.mjs` | `buscar`: procura no Freesound (só CC0) e no Pixabay e baixa 3 referências; `mutar`: gera variações locais `-mN` de uma referência com ffmpeg |
+| `biblioteca/<categoria>/<efeito>/referencias/ref-N.wav` | referências baixadas, com `ref-N.json` (fonte, autor, link, licença). Fora do git |
 | `biblioteca/<categoria>/<efeito>/originais/<efeito>-vN.wav` | as variações geradas, **intocadas** (fora do git, ver abaixo) |
 | `biblioteca/aprovados.json` | `{ "<categoria>/<efeito>": "<efeito>-vN" }` ou uma lista `["<efeito>-v1", "<efeito>-v2"]` quando o jogo sorteia entre variações |
 | `prontos/<categoria>/<efeito>-vN.wav` | cópia de cada variação aprovada (versionada, como os `prontos/` da skill pixel-art) |
@@ -97,6 +99,39 @@ O resumo do Mirli não é parecer jurídico: avise isso uma vez ao apresentar a 
    `{ categoria, efeito, variacao, arquivo, prompt, seed, modelo, licenca, uso_comercial, id_mirli }`.
 4. Na CPU leva uns 25 s por som de 2 s (medido aqui): 5 variações ≈ 2 min por efeito. Gere uma categoria por vez e conte para a pessoa o que já saiu.
 
+## 2b. A partir de uma referência da internet (Freesound + Pixabay)
+
+Use quando a pessoa pedir um som "parecido com algo de verdade", disser "busca uma referência" ou quando o prompt puro
+não estiver dando certo. É o fluxo padrão de pedido novo se `FREESOUND_API_KEY` ou `PIXABAY_API_KEY` estiver definida.
+
+**Chaves** (no `.env` da raiz; nomes no `.env.example`): `FREESOUND_API_KEY` (grátis em freesound.org/apiv2/apply) e/ou
+`PIXABAY_API_KEY`. Rode os comandos com `node --env-file=.env ...`. Sem chave nenhuma, siga só com o passo 2.
+**O Pixabay não documenta API de áudio** (só imagens e vídeos): o script tenta a rota `PIXABAY_AUDIO_URL`
+(padrão `https://pixabay.com/api/audio/`) e, se ela não devolver sons, avisa e segue só com o Freesound. Diga isso à pessoa
+se o Pixabay for pulado.
+
+1. **Palavras-chave em inglês.** Traduza o pedido para 2 a 5 palavras de material + ação (ex.: "cura com sininho" →
+   `small bell ding heal`; "porta de pedra" → `stone door slide`). Nada de nome de jogo ou marca. O efeito precisa estar
+   no `efeitos.json` (acrescente com prompt e `duracao_s`, como no passo 2.1).
+2. **Buscar 3 referências:**
+   `node --env-file=.env .claude/skills/gerar-audio/kit/referencias.mjs buscar <categoria/efeito> "<palavras>" [--max-s 3]`
+   Saem `ref-N.wav` (+ `.json`) em `biblioteca/<categoria>/<efeito>/referencias/`, alternando as fontes. Freesound entra
+   só com CC0; Pixabay com a Pixabay Content License (uso comercial e modificação liberados, revenda do arquivo cru proibida).
+   Rode a galeria (passo 4) e mostre as 3 numa tabela: `ref-N`, fonte, título, autor, duração, licença e o caminho absoluto.
+   **Pergunte qual vira a base** (ou se busca de novo com outras palavras). Pare aí até a resposta.
+3. **Gerar a partir da escolhida, pelos dois caminhos:**
+   - **Mutações (ffmpeg):** `node .claude/skills/gerar-audio/kit/referencias.mjs mutar <categoria/efeito> ref-N [--quantas 5]`
+     → `originais/<efeito>-m1..m5.wav`, cada uma com tom, tempo, equalização, filtros e ganho levemente sorteados por seed
+     (a receita fica no `.json`). Soam como a referência, mas não são a mesma gravação.
+   - **Original no Mirli:** o modelo de efeitos não aceita áudio de entrada (`supports.cover: false`), então a base entra
+     pelo texto: reescreva o `prompt` do efeito no `efeitos.json` descrevendo o som da referência (título, tags do `ref-N.json`
+     e o que se ouve), ajuste `duracao_s` para perto da duração dela (até 2 s), grave `"referencia": "ref-N"` no efeito e
+     gere as 5 variações como no passo 2 (`gerar.mjs`) e organize (passo 3). Saem `v1..v5`, 100% geradas aqui.
+4. Galeria (passo 4) com as `-mN` e as `vN` lado a lado. A aprovação é igual: qualquer nome (`cura-plin-m3`, `cura-plin-v2`) vale
+   no `aprovados.json`.
+
+Nunca aprove nem copie para `prontos/` um `ref-N` cru: ele é material de terceiros. Só o que foi gerado ou mutado aqui vai adiante.
+
 ## 3. Organizar (manter os originais)
 
 ```bash
@@ -132,9 +167,10 @@ novo (a escolhida fica marcada ✓). **Pare aí.**
 - Gerar com modelo de licença `no`/desconhecida, ou `conditional` sem o "ok" da pessoa.
 - Apagar ou sobrescrever qualquer WAV de `originais/` ou do `~/.mirli` (`soundbox.delete_sound` só se a pessoa pedir).
 - Instalar o Mirli ou baixar modelos sem perguntar.
+- Baixar referência fora do `referencias.mjs` (ele filtra a licença) ou referência do Freesound que não seja CC0.
 - Prompt com nome de jogo, marca ou som famoso ("som do Mario"): descreva material, ação e espaço.
 
 ## Git
 
-`biblioteca/**/originais/` fica fora do git (`.gitignore` da skill): 5 variações de ~20 efeitos passam de 100 MB. Os originais ficam no disco
+`biblioteca/**/originais/` e `biblioteca/**/referencias/*.wav` ficam fora do git (`.gitignore` da skill): 5 variações de ~20 efeitos passam de 100 MB. Os originais ficam no disco
 e no app do Mirli. Só `prontos/` (o aprovado) e os `.json` de metadados são versionados.

@@ -6,39 +6,50 @@ import {
   MAX_HEALTH,
   MOVE_BURST_STEPS,
   SLOT_COUNT,
-  punchSlot,
 } from "@/app/types/cave";
 import { angleForDirection, directionForAngle } from "@/app/game/grid";
-import { facingFor, MOVE_STEP_MS, stepBody, TURBO_SPEED } from "@/app/game/body";
+import { facingFor, MOVE_STEP_MS, SPIN_SPEED, stepBody, TURBO_SPEED } from "@/app/game/body";
 import { cheatOn } from "@/app/game/cheats";
 import { AIM_SPEED, aimingScope, setAiming } from "@/app/game/scope";
 import { startSpin } from "@/app/game/spin";
-import { BACKPACK_SIZE } from "@/app/game/inventory";
+import { BACKPACK_SIZE, heldSlot } from "@/app/game/inventory";
+import { noWarehouses } from "@/app/game/warehouse";
+import { noRepairs } from "@/app/game/base-buildings";
+import { emptyAmmo } from "@/app/types/resources";
 import { releaseDraw } from "@/app/game/draw";
-import { placeBattery } from "@/app/game/miner";
 import { blocksBody } from "@/app/game/structures";
 import { entranceBlocks, towerPairsOf } from "@/app/game/tower";
-import { stepSounds } from "@/app/game/step-sounds";
+import { footstep, stepSounds } from "@/app/game/step-sounds";
 import { blocksOnRoof, buildHouses, roofStrike, takeStairs } from "@/app/game/house";
 import { dashResting, isPunch, punchBlockResting, strike } from "@/app/game/melee";
 import { plant } from "@/app/game/charge";
+import { drinkPotion } from "@/app/game/potion";
 import { fire } from "@/app/game/projectile";
 import { findSpawn } from "@/app/game/spawn";
-import { isRanged, isReady } from "@/app/types/weapon";
+import { dummiesFor, pinDummy } from "@/app/game/dummy";
+import { isRanged, type WeaponSlot } from "@/app/types/weapon";
+import { emitSound } from "@/app/game/sound";
 import type { Team } from "@/app/types/room";
+import { DEFAULT_LOOT_RULE, type LootRule } from "@/app/types/loot";
 
 export type MoveResult = "moved" | "blocked" | "too-soon" | "unknown-player";
 // "shot": a arma de distância soltou um projétil · "no-ammo": sem munição.
-// "battery": a bateria foi encaixada na mineradora · "battery-failed": não deu (aviso na tela).
 // "ground-full": já há 20 itens no chão · "cell-full": já há 2 C4 na célula (be31, aviso na tela).
-export type AttackResult = "battery" | "battery-failed" | "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "ground-full" | "cell-full" | "no-weapon" | "too-soon" | "unknown-player";
+// "healing": começou a beber a poção (be40) · "health-full": vida cheia, nada gasto (aviso na tela).
+export type AttackResult = "healing" | "health-full" | "broke" | "cracked" | "swung" | "shot" | "planted" | "no-ammo" | "ground-full" | "cell-full" | "no-weapon" | "too-soon" | "unknown-player";
 
 // Recebe o mapa já gerado (generateMap, em app/game/map.ts) para manter estas regras puras.
-export function createCave(map: CaveMap): Cave {
-  const cave: Cave = { map, flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), houses: [], notices: [] };
+// `capturesToWin` (be42): quantas bandeiras um time captura para vencer (a sala escolhe).
+// `lootRule` (be56): o que se perde ao morrer (a sala também escolhe).
+export function createCave(map: CaveMap, capturesToWin = 1, lootRule: LootRule = DEFAULT_LOOT_RULE): Cave {
+  const cave: Cave = { map, startCells: [], flagStates: { vermelho: { status: "base" }, azul: { status: "base" } }, score: { vermelho: 0, azul: 0 }, capturesToWin, lootRule, players: new Map(), projectiles: [], charges: [], wallDamage: new Map(), explosions: [], structures: new Map(), warehouses: noWarehouses(), repairs: noRepairs(), stations: [], groundItems: [], graves: [], houses: [], notices: [] };
   buildHouses(cave);
+  // be57: o mapa do começo (já com os quintais limpos), para refazer o que for minerado.
+  cave.startCells = [...map.cells];
+  // be47: um espantalho de teste ao lado de cada casa.
+  for (const { id, username, team, home } of dummiesFor(cave)) pinDummy(spawnPlayer(cave, id, username, team), home);
   // A mineradora nasce desligada: só produz com a bateria encaixada.
-  if (map.miner) cave.miner = { position: { ...map.miner }, battery: null, stored: 0, nextAt: 0, lastTick: 0, inside: new Map() };
+  if (map.miner) cave.miner = { position: { ...map.miner }, battery: null, nextAt: 0, lastTick: 0 };
   return cave;
 }
 
@@ -54,16 +65,17 @@ export function spawnPlayer(cave: Cave, id: string, username: string, team: Team
     floor: 0,
     points: 0,
     industrial: 0,
+    ammoStock: emptyAmmo(),
     facing: team === "vermelho" ? "right" : "left",
     aimAngle: team === "vermelho" ? 0 : 180,
     lookAngle: team === "vermelho" ? 0 : 180,
-    slots: [punchSlot(), ...Array<null>(SLOT_COUNT - 1).fill(null)],
+    slots: Array<null>(SLOT_COUNT).fill(null),
     backpack: Array<null>(BACKPACK_SIZE).fill(null),
     armor: null,
     selectedSlot: 0,
     steps: 0,
     punches: 0,
-    forges: 0,
+    purchases: 0,
     lastMoveAt: -Infinity,
     moveTokens: MOVE_BURST_STEPS,
     walked: 0,
@@ -139,7 +151,9 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   // Mirando (botão direito com luneta) ou puxando a corda do arco, anda a 1/3 da velocidade.
   const slowed = aimingScope(player) !== undefined || player.drawingSince !== undefined;
   // be37: a armadura vestida muda o passo (−5% anda 95%).
-  const speed = (cheatOn(player, "turbo") ? TURBO_SPEED : 1) * (slowed ? AIM_SPEED : 1) * armorSpeedFactor(wornArmor(player));
+  // be46: girando o machado, anda 1,5 vez mais rápido.
+  const spinning = player.spinning ? SPIN_SPEED : 1;
+  const speed = (cheatOn(player, "turbo") ? TURBO_SPEED : 1) * (slowed ? AIM_SPEED : 1) * spinning * armorSpeedFactor(wornArmor(player));
   const { at } = stepBody(player.exact, dx, dy, solid, speed);
   // A escada da torre de vigia é uma parede pelos lados: só se entra de frente.
   if (player.floor === 0 && entranceBlocks(towerPairsOf(cave), at.x, at.y)) return "blocked";
@@ -154,6 +168,7 @@ export function move(cave: Cave, id: string, dx: number, dy: number, now: number
   while (player.walked >= 0.5) {
     player.walked -= 0.5;
     player.steps += 1;
+    footstep(cave, player);
   }
 
   return walked > 0 ? "moved" : "blocked";
@@ -166,8 +181,8 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
   const player = cave.players.get(id);
   if (!player) return "unknown-player";
 
-  const slot = player.slots[player.selectedSlot];
-  if (!slot || !isReady(slot)) return "no-weapon";
+  // Atalho vazio selecionado = mão vazia = soco.
+  const slot = heldSlot(player);
   // Com a bandeira na mão não se usa arma nem item (solta com G); com a partida acabada, nada.
   if (player.carrying || cave.winner) return "no-weapon";
   // O binóculo só mira (botão direito): o clique não bate.
@@ -184,14 +199,14 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
   player.aimAngle = angle ?? angleForDirection(player.facing);
   player.facing = directionForAngle(player.aimAngle);
   player.lookAngle = player.aimAngle;
-  // Bateria na mão: encaixa na mineradora (e some do inventário) se estiver perto do encaixe.
-  if (slot.weapon.battery && player.floor === 0) {
-    player.lastPunchAt = now;
-    if (placeBattery(cave, player, now) !== "placed") return "battery-failed";
-    player.slots[player.selectedSlot] = null;
-    player.selectedSlot = 0;
-    return "battery";
+  // be40: poção na mão: o clique esquerdo bebe (o direito não faz nada).
+  if (slot.weapon.potion) {
+    if (special) return "no-weapon";
+    const potion = drinkPotion(cave, player, now);
+    return potion === "started" ? "healing" : potion === "full" ? "health-full" : "too-soon";
   }
+  // be44 (ASM-318): a bateria encaixa com F (battery-dock.ts); o clique com ela na mão não faz nada.
+  if (slot.weapon.battery) return "no-weapon";
   // No telhado: nada de C4, e o golpe só acerta jogadores (não quebra blocos).
   if (player.floor === 1 && (slot.weapon.plantable || !isRanged(slot.weapon))) {
     if (slot.weapon.plantable) return "no-weapon";
@@ -202,6 +217,7 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
   }
   if (slot.weapon.plantable) {
     const planted = plant(cave, player);
+    if (planted === "no-ammo") return dryFire(cave, player, slot, now);
     if (planted !== "planted") return planted;
     player.lastPunchAt = now;
     player.punches += 1;
@@ -210,7 +226,7 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
   }
   // Arco: o nível da corda puxada decide alcance e velocidade da flecha.
   const draw = slot.weapon.draw ? releaseDraw(player, slot.weapon, now) : undefined;
-  if (isRanged(slot.weapon) && fire(cave, player, now, draw) === "no-ammo") return "no-ammo";
+  if (isRanged(slot.weapon) && fire(cave, player, now, draw) === "no-ammo") return dryFire(cave, player, slot, now);
 
   player.lastPunchAt = now;
   player.punches += 1;
@@ -219,6 +235,16 @@ export function attack(cave: Cave, id: string, now: number, angle?: number, spec
   const result = strike(cave, player, slot.weapon, player.aimAngle, now, special);
   if (isPunch(slot.weapon) && (result === "broke" || result === "cracked")) player.punchBlockAt = now;
   return result;
+}
+
+// be43: tentou atirar (ou plantar) sem munição: "plin" só para quem tentou. O gatilho seco conta o
+// intervalo da arma, para o som não repetir a cada pedido com o botão segurado. O arco voltando a
+// flecha sozinho (recarga automática) não toca: a munição não acabou, está voltando.
+function dryFire(cave: Cave, player: CavePlayer, slot: WeaponSlot, now: number): "no-ammo" {
+  if (slot.reloadAt !== undefined && slot.reloadAt > now) return "no-ammo";
+  player.lastPunchAt = now;
+  emitSound(cave, "sem-municao", player.exact, player.id);
+  return "no-ammo";
 }
 
 // Seleciona o espaço da barra (0 a 8). Devolve true se a seleção mudou.

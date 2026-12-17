@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { useTeamExplored } from "@/app/hooks/use-team-explored";
+import { useMemoryExplored } from "@/app/hooks/use-memory-explored";
 import { drawMap } from "@/app/lib/map-drawing";
 import type { PlayerView } from "@/app/types/cave";
 
 // Minimapa no canto de cima, à direita: só os arredores (RADIUS células para cada
-// lado), com o que o seu time já explorou, você no meio e os parceiros. O mapa
+// lado), com o que você já explorou, você no meio e os parceiros. O mapa
 // inteiro fica no M.
 
 const RADIUS = 15;
@@ -15,7 +15,7 @@ const SIDE = (RADIUS * 2 + 1) * CELL;
 
 export function Minimap({ view }: { view: PlayerView }) {
   const canvas = useRef<HTMLCanvasElement>(null);
-  const explored = useTeamExplored(view);
+  const explored = useMemoryExplored(view);
 
   useEffect(() => {
     const ctx = canvas.current?.getContext("2d");

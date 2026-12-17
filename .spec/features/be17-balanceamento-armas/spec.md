@@ -16,6 +16,8 @@ papel de reconhecimento e ao jogador escondido um risco novo.
 
 ### Catálogo (o que muda em relação à be16)
 
+<!-- Tabela da época da be17. Depois: Pistola a 450 ms entre balas (be22); Picareta de 1 bloco por golpe (be21); a Espada não racha bloco (commit cb6ac7e). -->
+
 | Item | Antes (be16) | Agora |
 |---|---|---|
 | Espada | dash de 2; dano só na célula da frente; racha um quadrado 3×3 de parede | mantém o dash; o dano pega uma faixa de 3 células de largura; racha só a parede da frente |
@@ -87,17 +89,20 @@ quebre pouca parede, para ela ser arma de combate e não de cavar.
 <!-- be22 (AC-249): a faixa de 3 vale no caminho todo, não só no fim do dash. -->
 
 - **Dado** um jogador com a Espada e um inimigo com 100 de vida na célula ao lado da célula da frente do fim do dash (uma célula para o lado da linha da mira)
+<!-- Alterado por be46-balanco-espada-machado: o dash tira 33 (AC-467). -->
+
 - **Quando** ele dá o dash
-- **Então** o inimigo fica com 90 de vida
+- **Então** o inimigo fica com 67 de vida
 - **E** um inimigo a 2 células para o lado não leva dano
 
-#### AC-191 — A Espada racha só a parede da frente
+#### AC-191 — A Espada não racha parede
 
 <!-- be22 (AC-248): o golpe na parede sai quando o dash termina. -->
+<!-- Alterado pelo commit cb6ac7e (sniper, binóculo, machado e shotgun): a Espada não racha mais bloco; só soco, Picareta e C4 quebram. -->
 
 - **Dado** um jogador com a Espada, de frente para uma parede inteira com paredes inteiras dos dois lados dela
 - **Quando** ele dá o dash até a parede
-- **Então** só a parede da frente leva o golpe (fica rachada)
+- **Então** o dash para antes da parede e nenhuma parede leva golpe
 - **E** as paredes vizinhas continuam inteiras
 
 ### US-059 — Picareta que cava em área
@@ -207,11 +212,12 @@ ilumine onde estoura e solte partículas, para a explosão ter impacto e risco.
 - **E** o aliado não perde vida e é empurrado para cima só até a célula antes da parede
 
 #### AC-203 — Dono colado ou em cima do C4 morre na explosão
+<!-- Alterado por be54-saque-lapide: ao morrer, os itens e metade da matéria ficam na lápide (era "renasce mantendo armas e matéria") -->
 
 - **Dado** o dono parado em cima do próprio C4 (ou a 1 bloco dele), com armas e pontos de matéria
 - **Quando** ele detona
 - **Então** ele leva 100 de dano e fica na lápide onde caiu, sem ser empurrado
-- **E** depois renasce na base com 100 de vida, mantendo armas e matéria (tela de morte, e92d4cc)
+- **E** depois renasce na base com 100 de vida, só com o soco e metade da matéria; as armas e a outra metade ficam na lápide (tela de morte, e92d4cc; be54)
 
 #### AC-204 — A explosão ilumina onde estourou
 
@@ -229,7 +235,7 @@ ilumine onde estoura e solte partículas, para a explosão ter impacto e risco.
 
 ## Fora de escopo
 
-- Preços da loja e armas criadas por IA (continuam como estão).
+- Preços da loja (continuam como estão).
 - Empurrão por armas que não sejam o C4.
 - Animação própria do empurrão do C4 (o boneco desliza como no movimento normal).
 - Luz de outras fontes (tochas, magia): só bala, flecha e explosão de C4.
@@ -239,7 +245,7 @@ ilumine onde estoura e solte partículas, para a explosão ter impacto e risco.
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
-| ASM-106 | Todo projétil (bala, flecha e projéteis das armas da IA) ilumina as células a até 1 célula dele (quadrado 3×3) e o rastro das até 3 células que acabou de percorrer | aberta | — |
+| ASM-106 | Todo projétil (bala, flecha e projéteis das outras armas) ilumina as células a até 1 célula dele (quadrado 3×3) e o rastro das até 3 células que acabou de percorrer | aberta | — |
 | ASM-107 | Célula iluminada é visível para qualquer jogador com linha de visão até ela (sem parede no meio), mesmo além das 7 células, desde que caiba na janela da tela | confirmada | Usuário escolheu "Quem tem linha de visão" em 2026-11-28 |
 | ASM-108 | A faixa de dano do dash da Espada é a célula da frente e as duas vizinhas perpendiculares à direção do dash (também na diagonal); cada inimigo nelas leva 10 | aberta | — |
 | ASM-109 | A Espada segue com o mesmo dano em parede: a parede da frente racha e quebra no segundo golpe | aberta | — |

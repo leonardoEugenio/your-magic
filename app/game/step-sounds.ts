@@ -5,6 +5,9 @@ import type { Cave, CavePlayer, Position } from "@/app/types/cave";
 
 // be34: sons que o andar do jogador dispara. Só o andar conta (dash e empurrão não, ASM-227).
 
+// be41: o passo soa a cada célula andada, ou seja, a cada 2 trocas de perna (ASM-293).
+export const LEG_CHANGES_PER_FOOTSTEP = 2;
+
 // Até onde o bip avisa da mina (em células, do centro do jogador ao centro da mina).
 export const MINE_BEEP_RANGE = 10;
 
@@ -41,4 +44,10 @@ function mineBeeps(cave: Cave, player: CavePlayer): void {
     }
   }
   player.nearMines = near;
+}
+
+// be41: chamado a cada troca de perna (meia célula andada). Toca na posição de quem anda; o alcance
+// (5 células) vem do perfil do catálogo, e paredes não abafam, então dá para ouvir quem está no escuro.
+export function footstep(cave: Cave, player: CavePlayer): void {
+  if (player.steps % LEG_CHANGES_PER_FOOTSTEP === 0) emitSound(cave, "passo", player.exact);
 }

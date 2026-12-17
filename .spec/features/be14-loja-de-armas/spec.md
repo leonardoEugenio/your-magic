@@ -5,9 +5,7 @@
 
 ## Contexto
 
-Por enquanto saímos da ideia de criar armas por IA (be05/be08/be10): o pedido
-livre é imprevisível e depende de uma API externa. No lugar dela entra uma
-**loja** com armas e equipamentos prontos — picareta, espada, arco, pistola e
+As armas vêm de uma **loja** com armas e equipamentos prontos — picareta, espada, arco, pistola e
 explosivo C4 — comprados com **pontos de matéria** (ganhos ao quebrar
 paredes). Preço e atributos de cada item são fixos e decididos pelo servidor.
 
@@ -18,6 +16,8 @@ Hoje os jogadores não têm vida: as armas só quebram paredes. Os itens se
 diferenciam pelo jeito de cavar (dano, alcance, tiros e explosão).
 
 ### Catálogo
+
+<!-- Tabela da época da be14. Valores de hoje (ajuste direto de 2026-12-12, economia de ataque): Picareta 10; Espada 25; Machado 40; Shotgun 90 + 15 industrial (alcance 8); C4 40 + 5 industrial (recarga igual). Arco 55; Pistola 100 + 10 industrial. A fonte dos números é app/game/shop-catalog.ts. -->
 
 | Item | Categoria | Tipo | Preço | Atributos |
 |---|---|---|---|---|
@@ -36,22 +36,26 @@ matéria, para saber exatamente o que vou ganhar e quanto custa.
 
 #### AC-136 — A loja abre e mostra o catálogo
 
-- **Dado** um jogador na caverna
-- **Quando** ele clica no botão "Loja" do HUD ou aperta a tecla B
+- **Dado** um jogador perto da loja da própria casa
+- **Quando** ele aperta F (be44: o botão "Loja" da barra e a tecla B saíram; a loja só abre na base)
 - **Então** abre o painel "Loja" com Picareta, Espada, Arco, Pistola e C4, cada um com nome, descrição e preço em pontos de matéria
-- **E** o botão "Fechar", a tecla Esc ou a tecla B de novo fecham o painel
+- **E** o botão "Fechar" ou a tecla Esc fecham o painel
 
 #### AC-137 — Comprar com saldo põe o item pronto na barra
 
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): a Picareta custa 10 (era 15 no código). -->
+
 - **Dado** um jogador com 8 pontos de matéria e espaço livre na barra
-- **Quando** ele compra a Picareta (preço 6)
+- **Quando** ele compra a Picareta (preço 10)
 - **Então** a Picareta aparece pronta no primeiro espaço livre e já fica na mão
 - **E** o saldo passa a 2 pontos de matéria
 
 #### AC-138 — Sem saldo ou sem espaço a compra é recusada
 
+<!-- Alterado por ajuste direto de 2026-12-12 (economia de ataque): a Picareta custa 10 (era 15 no código). -->
+
 - **Dado** um jogador com 5 pontos de matéria, ou com a barra cheia
-- **Quando** ele tenta comprar a Picareta (preço 6)
+- **Quando** ele tenta comprar a Picareta (preço 10)
 - **Então** o botão "Comprar" da Picareta fica desabilitado e explica o motivo ("Faltam 1 de matéria" ou "Barra cheia")
 - **E** se o pedido chegar mesmo assim ao servidor, ele recusa com o aviso "Matéria insuficiente para comprar" ou "Sem espaço livre na barra", e saldo e barra não mudam
 
@@ -61,13 +65,6 @@ matéria, para saber exatamente o que vou ganhar e quanto custa.
 - **Quando** o cliente pede a compra de um item que não existe no catálogo, ou manda preço/atributos junto do pedido
 - **Então** um item desconhecido é recusado como mensagem inválida
 - **E** o preço e os atributos enviados são ignorados: vale o catálogo do servidor
-
-#### AC-140 — A forja por IA sai da tela
-
-- **Dado** o jogo rodando com a configuração padrão
-- **Quando** o jogador entra na caverna
-- **Então** o campo "Descreva sua arma" e o botão "Criar arma" não aparecem
-- **E** a loja é o único jeito de conseguir armas novas
 
 ### US-044 — Cavar com cada item do jeito dele
 
@@ -86,10 +83,11 @@ melhor para cada situação.
 #### AC-142 — Espada alcança duas células
 
 <!-- be22 (AC-254): o dash anda até 3 células em 180 ms e racha a parede ao terminar. -->
+<!-- Alterado pelo commit cb6ac7e (sniper, binóculo, machado e shotgun): a Espada não racha mais bloco; o golpe normal (clique esquerdo) alcança 1,5 bloco e para na parede. -->
 
 - **Dado** um jogador com a Espada na mão, com caminho livre à frente e uma parede a 2 células
-- **Quando** ele bate com Espaço
-- **Então** a parede a 2 células leva o golpe (racha)
+- **Quando** ele bate com o clique esquerdo
+- **Então** o golpe alcança até 1,5 bloco e a parede a 2 células não leva nada (só soco, Picareta e C4 quebram bloco)
 
 #### AC-143 — Arco dispara flechas de alcance 7
 
@@ -102,7 +100,8 @@ melhor para cada situação.
 
 - **Dado** um jogador com a Pistola recém-comprada, mirando uma parede inteira
 - **Quando** ele dispara
-- **Então** a bala anda mais rápido que a flecha e quebra a parede inteira num tiro só
+<!-- Alterado pelo commit cb6ac7e (sniper, binóculo, machado e shotgun): tiro não quebra bloco; a bala para na parede. -->
+- **Então** a bala anda mais rápido que a flecha e para na parede, sem quebrá-la
 - **E** a carga começa com 6 balas e cai para 5 (números da be16/be17)
 
 #### AC-145 — C4: Espaço planta o explosivo
@@ -142,18 +141,18 @@ saber o que proteger e o que capturar.
 - Vida e dano em jogadores (as armas continuam só quebrando paredes).
 - Captura da bandeira (pegar, carregar, pontuar).
 - Vender, trocar ou largar itens da barra.
-- Arma "em construção" pela loja: só compra com saldo inteiro.
-- Apagar o código da forja por IA: ele fica no repositório, desligado.
+- Comprar a prazo: só compra com saldo inteiro.
 
 ## Suposições
+
+<!-- Valores de hoje (ajuste direto de 2026-12-12, economia de ataque): Picareta 10, Espada 25, C4 40 + 5 industrial, Arco 55, Pistola 100 + 10 industrial. -->
 
 | ID | Suposição | Status | Resolução |
 |---|---|---|---|
 | ASM-080 | A nova branch parte do trabalho da be13 commitado como "wip" | confirmada | Usuário escolheu "Commitar be13 antes" em 2026-11-28 |
-| ASM-081 | A forja por IA sai da tela mas o código fica; ela só aparece com `NEXT_PUBLIC_WEAPON_FORGE=on` (o servidor dos testes E2E liga, para os testes antigos da forja continuarem valendo) | aberta | Usuário escolheu "Tirar da tela, manter código" em 2026-11-28; a chave de ambiente é palpite |
 | ASM-082 | A compra só acontece com saldo inteiro; o item entra pronto e vai para a mão | confirmada | Usuário escolheu "Só compra com saldo" em 2026-11-28 |
 | ASM-083 | C4: Espaço planta na célula do próprio jogador (vários seguidos, até a carga acabar); a tecla F detona todos os C4 dele, com qualquer item na mão | confirmada | Usuário escolheu "Planta e detona" e "Espaço planta, tecla F detona" em 2026-11-28 |
-| ASM-084 | Preços da tabela do Catálogo (picareta 6, espada 8, arco 10, pistola 14, C4 20); os outros atributos são palpite | confirmada | Usuário escolheu "Mais caros (x2)" em 2026-11-28 |
+| ASM-084 | Preços da tabela do Catálogo (picareta 6, espada 8, arco 10, pistola 14, C4 20); os outros atributos são palpite. Depois: Espada 12 (be52), Pistola e C4 + 5 industrial (be48, be32) | confirmada | Usuário escolheu "Mais caros (x2)" em 2026-11-28 |
 | ASM-085 | O botão "Loja" fica no HUD de cima, ao lado de "Trocar de time"; com a loja aberta, as teclas do jogo ficam paradas (como na lista de times) | aberta | — |
 | ASM-086 | O bug das bandeiras é a célula `r`/`b` desenhada como chão comum na caverna (as imagens das bandeiras no menu de times carregam normalmente) | confirmada | Usuário respondeu "Sim, na caverna" em 2026-11-28 |
 | ASM-087 | Pode comprar o mesmo item mais de uma vez, enquanto houver espaço livre na barra | aberta | — |

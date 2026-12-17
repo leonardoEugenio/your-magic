@@ -1,10 +1,15 @@
 "use client";
 
+import { HighlightBox, KeyedText } from "@/app/components/cave/highlight";
+import { useDryFireVisible } from "@/app/hooks/use-dry-fire-hint";
 import type { CSSProperties } from "react";
 import sheet from "@/public/sprites/hud/status.json";
 import { WaitBorder } from "@/app/components/cave/wait-border";
 import { useWaitProgress } from "@/app/hooks/use-wait-progress";
+import { ItemIcon } from "@/app/components/cave/item-icon";
 import { MAX_HEALTH, type WeaponWait } from "@/app/types/cave";
+import { SlotIcon } from "@/app/components/cave/weapon-bar";
+import { AMMO_LABEL, type AmmoKind } from "@/app/types/resources";
 import type { SlotView } from "@/app/types/weapon";
 
 // Pixel art da skill pixel-art (be23): moldura em 3 partes, preenchimentos e ícones.
@@ -36,7 +41,8 @@ function frameStyle(name: FrameName, trimTop = 0, height?: number): CSSPropertie
 
 type BarProps = {
   label: string;
-  icon: FrameName;
+  // Ícone antes da barra (a de munição não tem: antes dela vem a munição da arma da mão).
+  icon?: FrameName;
   fill: FrameName;
   // Fração cheia da barra (0 a 1).
   fraction: number;
@@ -46,13 +52,15 @@ type BarProps = {
   text: string;
   wait?: WeaponWait;
   dataAttr: string;
+  // Ocupa o espaço que sobra ao lado de outro item (a reserva de munição).
+  grow?: boolean;
 };
 
-function Bar({ label, icon, fill, fraction, now, max, text, wait, dataAttr }: BarProps) {
+function Bar({ label, icon, fill, fraction, now, max, text, wait, dataAttr, grow = false }: BarProps) {
   const progress = useWaitProgress(wait);
   return (
-    <div className="flex min-w-0 items-center gap-1" data-bar={dataAttr}>
-      <span aria-hidden="true" className="shrink-0" style={{ width: BAR_PX, height: BAR_PX, ...frameStyle(icon) }} />
+    <div className={`flex min-w-0 items-center gap-1 ${grow ? "flex-1" : ""}`} data-bar={dataAttr}>
+      {icon && <span aria-hidden="true" className="shrink-0" style={{ width: BAR_PX, height: BAR_PX, ...frameStyle(icon) }} />}
       <div
         role="progressbar"
         aria-label={label}
@@ -92,39 +100,68 @@ type StatusBarsProps = {
   // Arma na mão (null quando não há).
   slot: SlotView | null;
   weaponWait?: WeaponWait;
+  // Munição que o jogador leva do tipo que a arma na mão gasta (sem ela, null).
+  reserve?: { kind: AmmoKind; amount: number } | null;
+  // Número da última tentativa de atirar sem munição (0 = nenhuma): o aviso aparece por 5 segundos a cada tentativa.
+  dryFireId?: number;
 };
 
-// Faixa logo acima da barra de armas: vida com 2/3 da largura e munição com 1/3 (be23).
-export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait }: StatusBarsProps) {
+// O que vem antes da barra de munição (be44): a munição que a arma da mão gasta, com quanto
+// o jogador leva dela; quando a arma não gasta munição (soco, corpo a corpo), o ícone da arma.
+function HandAmmo({ slot, reserve }: { slot: SlotView | null; reserve: { kind: AmmoKind; amount: number } | null }) {
+  if (reserve) {
+    return (
+      <span
+        title={`${AMMO_LABEL[reserve.kind]} que você leva`}
+        data-reserve={reserve.kind}
+        className="flex shrink-0 items-center text-[11px] font-bold text-white [text-shadow:1px_1px_0_#000]"
+      >
+        <ItemIcon frame={`municao-${reserve.kind}`} className="h-5 w-5" />
+        {reserve.amount}
+      </span>
+    );
+  }
+  // Mão vazia é o soco: o mesmo punho da barra de armas.
+  const weapon = slot?.name ?? "soco";
+  return (
+    <span data-hand-weapon={weapon} title={weapon} className="flex h-8 w-8 shrink-0 items-center justify-center">
+      <SlotIcon slot={slot} weapon={weapon} />
+    </span>
+  );
+}
+
+// Faixa logo acima da barra de armas, da largura da fileira de itens (be44). A vida ocupa
+// dois terços; no terço que sobra ficam a munição da arma da mão e a barra da arma (be23).
+export function StatusBars({ health, maxHealth = MAX_HEALTH, slot, weaponWait, reserve = null, dryFireId = 0 }: StatusBarsProps) {
+  const dryFireVisible = useDryFireVisible(dryFireId);
   // A vida pode ter casas decimais; a tela mostra arredondado para cima.
   const shownHealth = Math.ceil(Math.max(0, Math.min(maxHealth, health)));
   // Arma sem munição (soco e corpo a corpo): barra cheia, com "∞".
-  const ready = slot?.status === "pronta" ? slot : null;
+  const ready = slot ?? null;
   const hasAmmo = ready?.ammo != null && ready.ammoCapacity != null;
   const ammo = hasAmmo ? (ready?.ammo ?? 0) : 1;
   const capacity = hasAmmo ? (ready?.ammoCapacity ?? 1) : 1;
 
   return (
-    <div data-hud="status-bars" className="flex w-full max-w-xl flex-col gap-1" style={{ position: "relative" }}>
+    <div data-hud="status-bars" className="flex w-full flex-col gap-1" style={{ position: "relative" }}>
       {/* Avisos da arma em cima das barras. Ficam fora do fluxo (be26): aparecer
           ou sumir não muda a altura do rodapé, então a caverna não encolhe. */}
-      {hasAmmo && ammo === 0 && (
-        <p
-          role="alert"
-          className="pointer-events-none inset-x-0 mb-1 text-center text-sm font-semibold text-red-400 [text-shadow:1px_1px_0_#000]"
-          style={{ position: "absolute", bottom: "100%" }}
-        >
-          Sem munição: aperte R
+      {hasAmmo && ammo === 0 && dryFireVisible && (
+        <p role="alert" className="pointer-events-none inset-x-0 mb-2 flex justify-center text-center" style={{ position: "absolute", bottom: "100%" }}>
+          <HighlightBox tone="danger">
+            <KeyedText text={reserve?.amount === 0 ? "Sem munição: compre na loja da casa (F) ou pegue no armazém" : "Sem munição: aperte R"} />
+          </HighlightBox>
         </p>
       )}
       <div className="flex w-full gap-3">
         <div className="min-w-0 basis-2/3">
           <Bar label="Vida" icon="coracao" fill="vida" fraction={shownHealth / maxHealth} now={shownHealth} max={maxHealth} text={String(shownHealth)} dataAttr="health" />
         </div>
-        <div className="min-w-0 basis-1/3">
+        <div className="flex min-w-0 basis-1/3 items-center gap-1">
+          <HandAmmo slot={slot} reserve={reserve} />
           <Bar
+            grow
             label="Munição"
-            icon="municao-icone"
             fill="municao"
             fraction={capacity ? ammo / capacity : 1}
             now={ammo}
