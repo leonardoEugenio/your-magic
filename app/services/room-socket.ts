@@ -1,6 +1,6 @@
 import { randomUUID } from "node:crypto";
 import type { WebSocket, WebSocketServer } from "ws";
-import { createLobby, joinLobby, leaveLobby, LOBBY_ERROR_MESSAGES, lobbySummary, lobbyView, newCode, setLobbyTeam, type Lobby, type LobbyError } from "@/app/game/lobby";
+import { createLobby, joinLobby, leaveLobby, LOBBY_ERROR_MESSAGES, lobbySummary, lobbyView, newCode, setLobbySkin, setLobbyTeam, type Lobby, type LobbyError } from "@/app/game/lobby";
 import { parseClientMessage, type ClientMessage } from "@/app/lib/room-messages";
 import { createCaveSession, type CaveSession } from "@/app/services/cave-session";
 import { handleGameMessage, type Game } from "@/app/services/game-messages";
@@ -32,7 +32,7 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWi
     const cave = newSession(room.lobby.capturesToWin, room.lobby.lootRule);
     room.game = { cave, views: createViewSender(room.sockets, cave, (id) => inPieces.has(id)), aimPending: false };
     room.lobby.phase = "playing";
-    for (const player of room.lobby.players.values()) cave.enter(player.id, player.username, player.team);
+    for (const player of room.lobby.players.values()) cave.enter(player.id, player.username, player.team, player.skin);
     broadcastLobby(room);
     room.game.views.now();
   }
@@ -67,7 +67,7 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWi
     const player = room.lobby.players.get(playerId);
     // Entrou com a partida rolando: vai direto para o jogo, no time com menos gente.
     if (room.game && player) {
-      room.game.cave.enter(playerId, player.username, player.team);
+      room.game.cave.enter(playerId, player.username, player.team, player.skin);
       room.game.views.now();
     }
   }
@@ -115,12 +115,20 @@ export function attachRoomSocket(wss: WebSocketServer, newSession: (capturesToWi
       room.game?.views.now();
       return true;
     }
+    if (message.type === "lobbySkin" && room) {
+      const result = setLobbySkin(room.lobby, playerId, message.skin);
+      if (!result.ok) return fail(socket, result.error), true;
+      room.game?.cave.setSkin(playerId, message.skin);
+      broadcastLobby(room);
+      room.game?.views.now();
+      return true;
+    }
     if (message.type === "startMatch" && room) {
       if (room.lobby.hostId !== playerId) return fail(socket, "SO_ANFITRIAO"), true;
       if (!room.game) startGame(room);
       return true;
     }
-    return message.type === "lobbyTeam" || message.type === "startMatch";
+    return message.type === "lobbyTeam" || message.type === "lobbySkin" || message.type === "startMatch";
   }
 
   // Relógio do jogo (be08): a cada TICK_MS as partidas andam e quem vê recebe a view.

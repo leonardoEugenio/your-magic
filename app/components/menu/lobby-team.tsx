@@ -1,7 +1,7 @@
 "use client";
 
 import { ItemIcon } from "@/app/components/cave/item-icon";
-import { HeroFace } from "@/app/components/menu/scene-parts";
+import { SkinFace } from "@/app/components/menu/skin-sprite";
 import { MAX_PLAYERS } from "@/app/game/lobby";
 import type { LobbyView } from "@/app/game/lobby";
 import { buildingSheet } from "@/app/lib/sprites";
@@ -60,7 +60,7 @@ function Slot({ lobby, player, team, canJoin, onPick }: SlotProps) {
   const you = player.id === lobby.you;
   return (
     <li className={`lobby-card flex h-10 items-center gap-2 border-2 bg-[#0e0914] pr-2 ${you ? "border-[#fde68a]" : "border-white/10"}`}>
-      <HeroFace team={team} className="h-[2.1rem] w-10 shrink-0" />
+      <SkinFace skin={player.skin} team={team} className="h-[2.1rem] w-10 shrink-0" />
       <span className={`min-w-0 flex-1 truncate font-bold ${you ? "text-[#fde68a]" : "text-white"}`} title={player.username}>{player.username}</span>
       {you && <span className="shrink-0 bg-[#fde68a] px-1 text-[10px] font-black uppercase text-[#1c1326]">você</span>}
       {player.id === lobby.hostId && <ItemIcon frame="coroa" className="h-6 w-6 shrink-0" />}

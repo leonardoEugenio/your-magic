@@ -1,3 +1,4 @@
+import type { SkinId } from "@/app/game/skins";
 import { reload, type ReloadResult } from "@/app/game/projectile";
 import { detonate } from "@/app/game/charge";
 import { buyItem, sellItem } from "@/app/game/shop";
@@ -46,7 +47,9 @@ export type CaveSessionOptions = {
 // entra ao escolher time, renasce ao trocar, sai ao desconectar,
 // e o mapa é refeito quando o último jogador com time sai.
 export type CaveSession = {
-  enter(playerId: string, username: string, team: Team): void;
+  enter(playerId: string, username: string, team: Team, skin?: SkinId): void;
+  // Troca a skin (só aparência) de quem já está na caverna.
+  setSkin(playerId: string, skin: SkinId): void;
   leave(playerId: string): void;
   move(playerId: string, dx: number, dy: number, seq: number): boolean;
   // Com o botão direito, vale o golpe especial da arma (o dash da Espada).
@@ -126,10 +129,15 @@ export function createCaveSession(options: CaveSessionOptions = {}): CaveSession
   let over = false;
 
   return {
-    enter(playerId, username, team) {
+    enter(playerId, username, team, skin) {
       const player = cave.players.get(playerId);
-      if (!player) spawnPlayer(cave, playerId, username, team);
+      if (!player) spawnPlayer(cave, playerId, username, team).skin = skin;
       else if (player.team !== team) switchTeam(cave, playerId, team);
+    },
+
+    setSkin(playerId, skin) {
+      const player = cave.players.get(playerId);
+      if (player) player.skin = skin;
     },
 
     leave(playerId) {

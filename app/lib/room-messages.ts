@@ -10,6 +10,7 @@ import { RESOURCE_IDS, TRANSFER_AMOUNTS, TRANSFER_DIRECTIONS } from "@/app/types
 import { BUILDABLE_TYPES, TEAM_LIMITS, TOWER_DIRECTIONS } from "@/app/types/structure";
 import type { BuildResult } from "@/app/game/structures";
 import { TEAMS, type RoomError } from "@/app/types/room";
+import { SKIN_IDS } from "@/app/game/skins";
 import { CHAT_CHANNELS, CHAT_MAX_LENGTH, type ChatEntry } from "@/app/types/chat";
 import type { SentView } from "@/app/lib/view-delta";
 import { CAPTURE_GOALS, CODE_LENGTH, PASSWORD_MAX, ROOM_NAME_MAX, type LobbyError, type LobbyView, type RoomSummary } from "@/app/game/lobby";
@@ -24,6 +25,8 @@ export const clientMessageSchema = z.discriminatedUnion("type", [
   z.object({ type: z.literal("joinRoom"), username: z.string(), code: z.string().trim().toUpperCase().length(CODE_LENGTH), password: z.string().max(PASSWORD_MAX).optional() }),
   z.object({ type: z.literal("leaveRoom") }),
   z.object({ type: z.literal("lobbyTeam"), team: z.enum(TEAMS) }),
+  // Skin do boneco (só aparência): vale no lobby e na partida.
+  z.object({ type: z.literal("lobbySkin"), skin: z.enum(SKIN_IDS) }),
   z.object({ type: z.literal("startMatch") }),
   // be60: chat da partida, para todos ou só para o time.
   z.object({ type: z.literal("chat"), channel: z.enum(CHAT_CHANNELS), text: z.string().trim().min(1).max(CHAT_MAX_LENGTH) }),

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { HomeScreen } from "@/app/components/menu/home-screen";
+import type { SkinId } from "@/app/game/skins";
 import { LobbyScreen } from "@/app/components/menu/lobby-screen";
 import { useMatchPrefetch, useMenuClickSound } from "@/app/hooks/use-ui-sounds";
 import type { CaptureGoal, LobbyView, RoomSummary } from "@/app/game/lobby";
@@ -20,6 +21,7 @@ type Props = {
   onCreate: (username: string, name: string, isPrivate: boolean, password: string | undefined, capturesToWin: CaptureGoal) => void;
   onJoin: (username: string, code: string, password?: string) => void;
   onTeam: (team: Team) => void;
+  onSkin: (skin: SkinId) => void;
   onStart: () => void;
   onLeave: () => void;
 };
@@ -28,7 +30,7 @@ type Props = {
 // numa sala: a casa toca a saída pela porta e só então aparece a sala, do lado de fora.
 // Saiu da sala: volta para dentro da casa. Quem já chega dentro de uma sala (reconexão)
 // vai direto para ela.
-export function MenuFlow({ lobby, connected, error, rooms, onRefresh, onCreate, onJoin, onTeam, onStart, onLeave }: Props) {
+export function MenuFlow({ lobby, connected, error, rooms, onRefresh, onCreate, onJoin, onTeam, onSkin, onStart, onLeave }: Props) {
   useMenuClickSound();
   const [outside, setOutside] = useState(() => lobby !== null);
   const inRoom = lobby !== null;
@@ -44,6 +46,6 @@ export function MenuFlow({ lobby, connected, error, rooms, onRefresh, onCreate, 
     return () => window.clearTimeout(timer);
   }, [inRoom]);
 
-  if (lobby && outside) return <LobbyScreen lobby={lobby} error={error} onTeam={onTeam} onStart={onStart} onLeave={onLeave} />;
+  if (lobby && outside) return <LobbyScreen lobby={lobby} error={error} onTeam={onTeam} onSkin={onSkin} onStart={onStart} onLeave={onLeave} />;
   return <HomeScreen connected={connected} error={error} rooms={rooms} leaving={inRoom} onRefresh={onRefresh} onCreate={onCreate} onJoin={onJoin} />;
 }

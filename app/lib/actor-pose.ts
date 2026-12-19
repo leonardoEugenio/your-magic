@@ -78,15 +78,16 @@ export function weaponPose(art: WeaponArt, aimDegrees: number, u: number | null,
 // be49: a boca do cano da arma na mão, em pixels a partir dos pés do boneco: a mão, o
 // recuo e o pixel do cano (`art.muzzle`) girado junto com a arma (e espelhado quando
 // ela vira para a esquerda). O clarão do tiro e o cone da dispersão saem daqui.
-export function gunTip(art: WeaponArt, aimDegrees: number, u: number | null, look: Direction): { x: number; y: number } | null {
+// `anchor`: onde a mão está agora, quando ela não é a fixa do aventureiro (as skins novas têm braço próprio).
+export function gunTip(art: WeaponArt, aimDegrees: number, u: number | null, look: Direction, anchor?: { x: number; y: number }): { x: number; y: number } | null {
   if (!art.muzzle) return null;
   const pose = weaponPose(art, aimDegrees, u);
   const across = pose.flipY ? -1 : 1;
   const ox = (art.muzzle.x - art.grip.x) * pose.scale;
   const oy = (art.muzzle.y - art.grip.y) * pose.scale * across;
   const [cos, sin] = [Math.cos(pose.rotation), Math.sin(pose.rotation)];
-  const hand = HAND[look];
-  return { x: hand.x + pose.dx + ox * cos - oy * sin, y: hand.y + pose.dy + ox * sin + oy * cos };
+  const base = anchor ?? { x: HAND[look].x + pose.dx, y: HAND[look].y + pose.dy };
+  return { x: base.x + ox * cos - oy * sin, y: base.y + ox * sin + oy * cos };
 }
 
 // O soco: o punho vai até 11 pixels à frente da mão e volta.

@@ -1,3 +1,4 @@
+import type { SkinId } from "@/app/game/skins";
 import type { SoundEvent } from "@/app/types/sound";
 import type { LootRule } from "@/app/types/loot";
 import { punchValues } from "@/app/lib/weapon-schema";
@@ -114,6 +115,8 @@ export type CavePlayer = {
   id: string;
   username: string;
   team: Team;
+  // Skin escolhida na sala (só aparência).
+  skin?: SkinId;
   // Célula onde o centro do boneco está: é ela que as regras usam (visão,
   // golpe, tiro, C4).
   position: Position;
@@ -412,6 +415,8 @@ export type SpriteState = {
   // a armadura dá vida extra (sem ela, MAX_HEALTH).
   armor?: ArmorLook;
   maxHealth?: number;
+  // Skin escolhida na sala (só aparência); sem ela, o aventureiro original.
+  skin?: SkinId;
   // be40: quantas vezes foi curado por poção (a tela solta bolhas verdes a cada mudança).
   heals?: number;
 };
