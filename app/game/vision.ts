@@ -1,3 +1,4 @@
+import { DEFAULT_SKIN } from "@/app/game/skins";
 import { armorSpeedFactor, maxHealthOf, wornArmor } from "@/app/game/armor";
 import { rosterView } from "@/app/game/roster";
 import type {
@@ -97,6 +98,7 @@ function spriteOf(player: CavePlayer): SpriteState {
     ...(player.drawingSince !== undefined && { drawing: true }),
     ...(player.carrying && { carryingFlag: player.carrying }),
     ...(player.heals && { heals: player.heals }),
+    ...(player.skin && player.skin !== DEFAULT_SKIN && { skin: player.skin }),
     ...armorSprite(player),
   };
 }

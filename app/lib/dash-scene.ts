@@ -99,11 +99,12 @@ function placeStrip(fx: DashFx, frames: Frames, age: number, from: Point, hero: 
 }
 
 // Sombras do boneco: cada uma nasce onde ele está no seu momento e vai apagando ali.
-function placeGhosts(fx: DashFx, age: number, hero: Point, body: PixiTexture): void {
+function placeGhosts(fx: DashFx, age: number, hero: Point, body: PixiTexture, bodyScale: number): void {
   fx.ghosts.forEach((ghost, index) => {
     if (fx.ghostBorn[index] === undefined && age >= GHOST_AT[index]) {
       fx.ghostBorn[index] = age;
       ghost.texture = body;
+      ghost.scale.set(bodyScale);
       ghost.position.set(hero.x, hero.y);
     }
     const born = fx.ghostBorn[index];
@@ -129,9 +130,10 @@ function placeSparks(fx: DashFx, frames: Frames, age: number, hero: Point, rad: 
 
 // A cada quadro. `startedAt`: quando a tela viu o dash começar · `from`: pés do boneco no começo
 // do dash e `hero`: agora (px do mundo) · `body`: o desenho do boneco, para as sombras ·
-// `z`: a profundidade do boneco (as sombras e o risco ficam atrás dele; o corte, na frente).
+// `z`: a profundidade do boneco (as sombras e o risco ficam atrás dele; o corte, na frente) ·
+// `bodyScale`: o tamanho do desenho do corpo (as skins novas são desenhadas a 75%).
 // Devolve true enquanto o efeito está na tela.
-export function placeDashFx(fx: DashFx, frames: Frames, now: number, startedAt: number, from: Point, hero: Point, angle: number, body: PixiTexture, z: number): boolean {
+export function placeDashFx(fx: DashFx, frames: Frames, now: number, startedAt: number, from: Point, hero: Point, angle: number, body: PixiTexture, z: number, bodyScale = 1): boolean {
   const age = now - startedAt;
   if (age >= DASH_FX_MS) {
     // O quadro em que o efeito some ainda conta como mudança: a tela precisa ser redesenhada sem ele.
@@ -148,7 +150,7 @@ export function placeDashFx(fx: DashFx, frames: Frames, now: number, startedAt: 
   }
   const rad = (angle * Math.PI) / 180;
   placeStrip(fx, frames, age, from, hero, rad);
-  placeGhosts(fx, age, hero, body);
+  placeGhosts(fx, age, hero, body, bodyScale);
   placeSparks(fx, frames, age, hero, rad);
   const finalTexture = age < FINAL_AT ? null : frames(SHEETS.dashEspada, `final-${Math.floor((age - FINAL_AT) / FINAL_FRAME_MS)}`);
   fx.final.visible = finalTexture !== null;

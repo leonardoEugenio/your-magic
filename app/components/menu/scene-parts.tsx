@@ -2,6 +2,8 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import { ItemIcon } from "@/app/components/cave/item-icon";
+import { SkinPreview } from "@/app/components/menu/skin-sprite";
+import { DEFAULT_SKIN, type SkinId } from "@/app/game/skins";
 import { heroSheet, SHEETS, type Sheet, type Team } from "@/app/lib/sprites";
 
 // Peças das cenas do menu (folha cenarios/menu, skill pixel-art). Tudo é medido em pixels da
@@ -39,7 +41,12 @@ const IDLE_MS = 500;
 
 // O boneco do jogador na cena, na cor do time. `walking`: para que lado ele está andando
 // (os 4 quadros de andar); parado, ele olha para a tela e respira.
-export function SceneHero({ team, walking, className = "", style }: { team: Team; walking: "left" | "right" | null; className?: string; style?: CSSProperties }) {
+export function SceneHero({ team, walking, skin = DEFAULT_SKIN, className = "", style }: { team: Team; walking: "left" | "right" | null; skin?: SkinId; className?: string; style?: CSSProperties }) {
+  if (skin !== DEFAULT_SKIN) return <SkinPreview skin={skin} team={team} walking={walking} className={className} style={style} />;
+  return <AdventurerHero team={team} walking={walking} className={className} style={style} />;
+}
+
+function AdventurerHero({ team, walking, className = "", style }: { team: Team; walking: "left" | "right" | null; className?: string; style?: CSSProperties }) {
   const step = useFrameLoop(4, walking ? WALK_MS : IDLE_MS);
   const sheet = heroSheet(team);
   const side = walking === "left" ? "esquerda" : "direita";

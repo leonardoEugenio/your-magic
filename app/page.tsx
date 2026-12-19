@@ -127,7 +127,7 @@ export default function Home() {
   // Fora de sala: tela inicial (criar, código, salas abertas). Na sala sem partida: lobby.
   const lobby = rooms.lobby;
   if (!lobby || lobby.phase === "lobby" || !view) {
-    return <MenuFlow lobby={lobby} connected={connected} error={error} rooms={rooms.rooms} onRefresh={rooms.listRooms} onCreate={rooms.createRoom} onJoin={rooms.joinRoom} onTeam={rooms.setTeam} onStart={rooms.startMatch} onLeave={rooms.leaveRoom} />;
+    return <MenuFlow lobby={lobby} connected={connected} error={error} rooms={rooms.rooms} onRefresh={rooms.listRooms} onCreate={rooms.createRoom} onJoin={rooms.joinRoom} onTeam={rooms.setTeam} onSkin={rooms.setSkin} onStart={rooms.startMatch} onLeave={rooms.leaveRoom} />;
   }
 
   // Com time: tela cheia em três faixas — HUD superior, caverna e HUD inferior.
@@ -202,7 +202,7 @@ export default function Home() {
 
       {teamsOpen && (
         <div className="fixed inset-0 z-30 flex flex-col items-center justify-center gap-4 overflow-auto bg-cave-void/95 p-6">
-          <TeamSwitch lobby={lobby} onTeam={(team) => (rooms.setTeam(team), setTeamsOpen(false))} onClose={() => setTeamsOpen(false)} onLeave={rooms.leaveRoom} />
+          <TeamSwitch lobby={lobby} onTeam={(team) => (rooms.setTeam(team), setTeamsOpen(false))} onSkin={rooms.setSkin} onClose={() => setTeamsOpen(false)} onLeave={rooms.leaveRoom} />
         </div>
       )}
     </main>

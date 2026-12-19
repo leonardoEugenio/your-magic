@@ -1,5 +1,6 @@
 import { MAX_PLAYERS_PER_TEAM, usernameSchema } from "@/app/game/room";
 import { TEAMS, type Team } from "@/app/types/room";
+import { DEFAULT_SKIN, type SkinId } from "@/app/game/skins";
 import { DEFAULT_LOOT_RULE, type LootRule } from "@/app/types/loot";
 
 // Salas (lobby). Cada sala tem um código de 5 letras para chamar os amigos, um nome,
@@ -19,7 +20,7 @@ export const CAPTURE_GOALS = [1, 3, 5] as const;
 export type CaptureGoal = (typeof CAPTURE_GOALS)[number];
 export const DEFAULT_CAPTURE_GOAL: CaptureGoal = 3;
 
-export type LobbyPlayer = { id: string; username: string; team: Team };
+export type LobbyPlayer = { id: string; username: string; team: Team; skin: SkinId };
 export type Lobby = {
   code: string;
   name: string;
@@ -65,7 +66,7 @@ export function createLobby(code: string, host: { id: string; username: string }
   if (options.isPrivate && !password) return { ok: false, error: "SENHA_OBRIGATORIA" };
   const name = options.name.trim().slice(0, ROOM_NAME_MAX) || `Sala de ${host.username}`;
   const lobby: Lobby = { code, name, hostId: host.id, isPrivate: options.isPrivate, ...(options.isPrivate && { password }), capturesToWin: options.capturesToWin ?? DEFAULT_CAPTURE_GOAL, lootRule: options.lootRule ?? DEFAULT_LOOT_RULE, players: new Map(), phase: "lobby" };
-  lobby.players.set(host.id, { ...host, team: "vermelho" });
+  lobby.players.set(host.id, { ...host, team: "vermelho", skin: DEFAULT_SKIN });
   return { ok: true, value: lobby };
 }
 
@@ -76,7 +77,7 @@ export function joinLobby(lobby: Lobby, player: { id: string; username: string }
   if (lobby.players.size >= MAX_PLAYERS) return { ok: false, error: "SALA_CHEIA" };
   const wanted = player.username.toLowerCase();
   if ([...lobby.players.values()].some((other) => other.username.toLowerCase() === wanted)) return { ok: false, error: "USERNAME_EM_USO" };
-  const joined = { ...player, team: lighterTeam(lobby) };
+  const joined = { ...player, team: lighterTeam(lobby), skin: DEFAULT_SKIN };
   lobby.players.set(player.id, joined);
   return { ok: true, value: joined };
 }
@@ -86,6 +87,13 @@ export function setLobbyTeam(lobby: Lobby, playerId: string, team: Team): Result
   if (!player) return { ok: false, error: "SALA_INEXISTENTE" };
   if (player.team !== team && count(lobby, team) >= MAX_PLAYERS_PER_TEAM) return { ok: false, error: "TIME_CHEIO" };
   player.team = team;
+  return { ok: true, value: player };
+}
+
+export function setLobbySkin(lobby: Lobby, playerId: string, skin: SkinId): Result<LobbyPlayer> {
+  const player = lobby.players.get(playerId);
+  if (!player) return { ok: false, error: "SALA_INEXISTENTE" };
+  player.skin = skin;
   return { ok: true, value: player };
 }
 
